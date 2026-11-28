@@ -6,6 +6,7 @@ import { AGENTE } from "@/lib/studio/agenti";
 import { euro, nomeCliente } from "@/lib/studio/calcoli";
 import type { Campagna, Cliente, Dati, Fattura, Risposta, Servizio } from "@/lib/studio/tipi";
 import { Conti } from "./Conti";
+import { Numeri } from "./Numeri";
 import { Lavori } from "./Lavori";
 import { Moduli } from "./Moduli";
 import { Ufficio } from "./Ufficio";
@@ -17,7 +18,7 @@ import { briefSollecito, promemoria as calcolaPromemoria, type Promemoria } from
    Ogni modifica passa da `azione`, che salva e riceve i dati aggiornati.
    ============================================================= */
 
-export type Scheda = "ufficio" | "conti" | "lavori";
+export type Scheda = "ufficio" | "numeri" | "conti" | "lavori";
 export type Modale =
   | { tipo: "cliente"; cliente?: Cliente }
   | { tipo: "servizio"; clienteId?: number; servizio?: Servizio }
@@ -68,7 +69,7 @@ export function useStudio(): Contesto {
   return c;
 }
 
-const SCHEDE: { id: Scheda; nome: string }[] = [{ id: "ufficio", nome: "Ufficio" }, { id: "conti", nome: "Conti" }, { id: "lavori", nome: "Lavori" }];
+const SCHEDE: { id: Scheda; nome: string }[] = [{ id: "ufficio", nome: "Ufficio" }, { id: "numeri", nome: "Numeri" }, { id: "conti", nome: "Conti" }, { id: "lavori", nome: "Lavori" }];
 
 export function StudioApp({ iniziali }: { iniziali: Dati }) {
   const [dati, setDati] = useState(iniziali);
@@ -128,6 +129,9 @@ export function StudioApp({ iniziali }: { iniziali: Dati }) {
     const j = await azione("fattura.paga", { id: f.id, pagata: true });
     if (j.ok) avvisa(`+ ${euro(f.importo)} incassati da ${nomeCliente(j.dati.clienti, f.clienteId)}`, "soldi");
   }, [azione, avvisa]);
+
+  // il titolare non va contato tra le visite del sito: lo segniamo su questo browser
+  useEffect(() => { try { localStorage.setItem("apex-titolare", "1"); } catch { /* niente memoria */ } }, []);
 
   // scheda nell'indirizzo (#conti) così il ricarica non riporta all'ufficio
   useEffect(() => {
@@ -223,7 +227,7 @@ export function StudioApp({ iniziali }: { iniziali: Dati }) {
         <main className="st-corpo">
           {/* l'ufficio resta montato anche nelle altre schede: la scena non si ricarica e la telecamera resta dov'era */}
           <div className="st-strato" data-nascosto={scheda !== "ufficio" || undefined} aria-hidden={scheda !== "ufficio"}><Ufficio attivo={scheda === "ufficio"} /></div>
-          {scheda === "conti" ? <Conti /> : scheda === "lavori" ? <Lavori /> : null}
+          {scheda === "numeri" ? <Numeri /> : scheda === "conti" ? <Conti /> : scheda === "lavori" ? <Lavori /> : null}
         </main>
 
         {modale ? <Moduli modale={modale} chiudi={() => setModale(null)} /> : null}

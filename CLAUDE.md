@@ -124,3 +124,15 @@ rsms 3.19: quello di Google Fonts perde lettere col subset di pdf-lib). I suoi
 dati fissi (codice fiscale, residenza, IBAN, firme, numero di partenza) stanno
 nella variabile `STUDIO_MODELLO` su Vercel, non nel codice (il repo è pubblico).
 
+### Numeri ("Come sto andando")
+
+Scheda "Numeri" dello Studio (`components/studio/Numeri.tsx`): soldi del mese
+calcolati dalle ricevute (incassato, previsione, obiettivo, confronto col mese
+scorso allo stesso giorno), "cosa fare adesso", numeri del sito e clienti che
+rendono di più. Le visite di infoapex.eu le conta il sito stesso senza cookie:
+`components/VisiteSito.tsx` (nel layout principale) e i contatti passati da
+`track()` in `lib/track.ts` vanno a `api/track/sito`, tabella `sito_eventi`;
+`lib/studio/andamento.ts` li riassume per `api/studio/numeri`. Il browser del
+titolare non viene contato (lo Studio scrive `apex-titolare` in localStorage).
+Instagram e social: non ancora collegati (servono gli account su Zernio).
+

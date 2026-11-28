@@ -1,4 +1,5 @@
 import { track as vercelTrack } from "@vercel/analytics";
+import { contaSulSito } from "@/components/VisiteSito";
 
 type Props = Record<string, string | number | boolean>;
 
@@ -28,6 +29,8 @@ export function track(name: EventName, props: Props = {}) {
   try {
     vercelTrack(name, props);
   } catch {}
+  // i contatti finiscono anche nei numeri dello Studio (scheda Numeri)
+  if (name === "click_whatsapp" || name === "form_submit" || name === "click_email" || name === "click_instagram") contaSulSito(name);
   if (typeof window === "undefined") return;
   window.gtag?.("event", name, props);
   if (window.fbq) {

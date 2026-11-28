@@ -64,6 +64,29 @@ export async function seminaDemo(db: PgDatabase<PgQueryResultHKT, typeof schema>
   await db.insert(schema.monthlyNotes).values({ sito: SITO, mese: prec, it: "Dati di esempio. Il mese scorso è andato bene: prenotazioni in crescita, trainate da Google Ads, e costo per contatto in calo. Per il mese in corso proponiamo di spingere la riflessologia plantare, che ha il miglior ritorno.", zh: "示例数据。上个月表现不错：预约增长，主要来自 Google 广告，每次联系成本下降。本月建议重点推广足底反射疗法，它的回报最好。" });
   await db.insert(schema.settings).values({ sito: SITO, chiave: "treatwell_commissione", valore: "20" });
   await seminaStudioDemo(db);
+  await seminaSitoDemo(db, rnd);
+}
+
+/** Visite e contatti di esempio sul sito Apex, per la scheda Numeri in demo. */
+async function seminaSitoDemo(db: PgDatabase<PgQueryResultHKT, typeof schema>, rnd: () => number): Promise<void> {
+  const righe: (typeof schema.sitoEventi.$inferInsert)[] = [];
+  const PAGINE = ["/", "/", "/", "/portfolio", "/portfolio/essenza-d-oriente", "/privacy"];
+  const SORG: [string, number][] = [["google", 0.38], ["diretto", 0.24], ["social", 0.22], ["google_ads", 0.11], ["altro", 0.05]];
+  for (let g = 59; g >= 0; g--) {
+    const giorno = new Date(Date.now() - g * 86400_000);
+    const festivo = [0, 6].includes(giorno.getUTCDay());
+    const n = Math.round((festivo ? 14 : 26) * (1 + (59 - g) * 0.012) * (0.75 + rnd() * 0.5));
+    for (let v = 0; v < n; v++) {
+      const quando = new Date(giorno.getTime() - Math.floor(rnd() * 14) * 3600_000);
+      let r = rnd(), sorgente = "altro";
+      for (const [nome, p] of SORG) { if (r < p) { sorgente = nome; break; } r -= p; }
+      const dispositivo = rnd() < 0.72 ? "mobile" : "desktop";
+      const pagine = 1 + Math.floor(rnd() * 3.2);
+      for (let k = 0; k < pagine; k++) righe.push({ creatoIl: new Date(quando.getTime() + k * 40_000), sito: "infoapex.eu", evento: "pagina", pagina: k ? PAGINE[Math.floor(rnd() * PAGINE.length)] : "/", sorgente, dispositivo, nuova: k === 0 });
+      if (rnd() < 0.045) righe.push({ creatoIl: new Date(quando.getTime() + pagine * 40_000), sito: "infoapex.eu", evento: rnd() < 0.6 ? "click_whatsapp" : rnd() < 0.7 ? "form_submit" : "click_email", pagina: "/", sorgente, dispositivo });
+    }
+  }
+  for (let i = 0; i < righe.length; i += 500) await db.insert(schema.sitoEventi).values(righe.slice(i, i + 500));
 }
 
 /* -------------------------------------------------------------

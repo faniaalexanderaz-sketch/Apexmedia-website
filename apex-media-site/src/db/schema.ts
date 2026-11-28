@@ -180,3 +180,21 @@ export const studioRegole = pgTable("studio_regole", {
   testo: text("testo").notNull(),
   agente: text("agente"), // null = vale per tutti
 });
+
+/** Visite e contatti sul sito Apex (infoapex.eu), contati dal sito stesso: niente cookie e niente dati personali.
+    `evento`: "pagina" per ogni pagina vista, oppure il contatto ("click_whatsapp", "form_submit", "click_email").
+    `nuova`: è la prima pagina della visita (così le visite si contano senza riconoscere le persone). */
+export const sitoEventi = pgTable(
+  "sito_eventi",
+  {
+    id: serial("id").primaryKey(),
+    creatoIl: timestamp("creato_il", { withTimezone: true }).notNull().defaultNow(),
+    sito: text("sito").notNull(),
+    evento: text("evento").notNull(),
+    pagina: text("pagina").notNull(),
+    sorgente: text("sorgente").notNull(), // google_ads | google | social | diretto | altro
+    dispositivo: text("dispositivo").notNull(), // mobile | desktop
+    nuova: boolean("nuova").notNull().default(false),
+  },
+  (t) => [index("sito_eventi_sito_data_idx").on(t.sito, t.creatoIl)],
+);
