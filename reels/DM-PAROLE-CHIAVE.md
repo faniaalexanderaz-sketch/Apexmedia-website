@@ -340,3 +340,33 @@ Il principio: meno scelta, decisioni più veloci, più vendite.
 5) PROVA PER UN MESE E CONFRONTA
    Stesso periodo, prima e dopo: scontrino medio, tempo di attesa, sprechi.
 ```
+
+---
+
+## BOTTIGLIA (video discoteca)
+
+**Messaggio breve**
+```text
+Ecco come creare il tuo "momento fontanella" 👇
+Il principio: il cliente non paga solo il prodotto, paga il momento in cui si sente importante davanti agli altri.
+```
+
+**Contenuto: 5 idee**
+```text
+1) UN RITO RICONOSCIBILE
+   Un gesto sempre uguale quando qualcuno ordina il prodotto premium:
+   una campanella, una luce, una frase del personale, un piatto servito in modo speciale.
+
+2) FALLO VEDERE AGLI ALTRI
+   Il momento deve essere visibile in sala: chi guarda vuole viverlo anche lui.
+
+3) UN PRODOTTO "DA FESTA"
+   Crea un'opzione pensata per i compleanni, le promozioni, gli anniversari:
+   è lì che le persone vogliono sentirsi speciali.
+
+4) IL NOME DEL CLIENTE
+   Scrivilo sul piatto, sulla torta, sul cartellino. Il cliente lo fotografa.
+
+5) RENDILO FOTOGRAFABILE
+   Se il momento finisce in una storia Instagram, fa pubblicità al locale gratis.
+```

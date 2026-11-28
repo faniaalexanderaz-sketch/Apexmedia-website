@@ -2389,3 +2389,35 @@ Scrivi MENÙ e ti mando come tagliare il tuo menù senza perdere clienti.
 Fonte: Iyengar e Lepper, "When Choice is Demotivating", Journal of Personality and Social Psychology, 2000. Il bar e i numeri 40/12 sono un esempio.
 #bar #ristorazione #menu #marketing #psicologia #business #imprenditori #apexmedia
 ```
+
+---
+
+## 78. La bottiglia da 500 euro in discoteca (parola BOTTIGLIA) · TRIPLO HOOK
+
+Hook a 3 tempi: contesto (discoteca, bottiglia a 500 €), curiosità (al supermercato costa 30 €), ribaltamento (è la cosa che vende di più). Motion graphics neon: dal primo fotogramma drop di bassi, fasci di luce, fontanelle accese sulla bottiglia, folla che salta. Poi la parata con la cameriera, la sala che si gira, Veblen e il "consumo vistoso", il tavolo accanto che ne ordina un'altra. 53 s, loop: "E pensa che questa discoteca..." riporta a "Questa discoteca vende una bottiglia a 500 euro". File: `apex-discoteca/renders/apex-discoteca-9x16.mp4`.
+
+**TikTok**
+```text
+Una bottiglia a 500 euro in discoteca. Al supermercato costa 30. Eppure è la cosa che vende di più. Tu l'hai mai presa? SÌ o NO. Scrivi BOTTIGLIA per creare il tuo "momento fontanella".
+#discoteca #marketing #business #apexmedia
+```
+
+**Instagram**
+```text
+Questa discoteca vende una bottiglia a 500 euro. Al supermercato costa 30. Eppure è la cosa che vende di più in tutta la serata.
+
+Guarda cosa succede quando la ordini: le luci si abbassano, si accendono le fontanelle, e la bottiglia arriva in parata davanti a tutti. Tutta la sala si gira.
+
+Non stai pagando la vodka. Stai pagando quei 10 secondi in cui tutti guardano te.
+
+Nel 1899 l'economista americano Thorstein Veblen lo chiamava "consumo vistoso": certe cose le compriamo proprio perché costano tanto, e gli altri lo vedono. E spesso, appena parte la prima parata, il tavolo accanto ne ordina un'altra.
+
+Tu l'hai mai presa una bottiglia in discoteca? Scrivi SÌ o NO.
+
+La lezione: non vendere solo il prodotto. Vendi il momento in cui il cliente si sente importante.
+
+Scrivi BOTTIGLIA e ti mando come creare il tuo "momento fontanella" nella tua attività.
+
+Fonte: Thorstein Veblen, "The Theory of the Leisure Class" (1899). I prezzi 500 € e 30 € sono un esempio.
+#discoteca #nightlife #marketing #psicologia #business #ristorazione #imprenditori #apexmedia
+```
