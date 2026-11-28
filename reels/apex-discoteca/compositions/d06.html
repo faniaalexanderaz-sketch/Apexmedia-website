@@ -155,7 +155,7 @@
     enter(tl, "#d06-st", "L");
     tl.fromTo("#d06-cam", { scale: 1.07, rotationY: 3.0, rotationX: -1.2 }, { scale: 1.0, rotationY: -2.2, rotationX: 1.6, duration: 2.24, ease: "sine.inOut" }, 0);
     tl.fromTo("#d06-bg i", { x: -260, y: 180 }, { x: 260, y: -220, duration: 2.24, ease: "none", stagger: 0 }, 0);
-    tl.fromTo("#f-s-sp", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0.00);
+    gsap.set("#f-s-sp", { opacity: 1 });
     tl.fromTo("#f-s-r0", { scaleY: 0.2, opacity: 1 }, { scaleY: 1.25, opacity: 0.2, duration: 0.24, ease: "power1.out", transformOrigin: "50% 100%" }, 0.000);
     tl.fromTo("#f-s-r1", { scaleY: 0.2, opacity: 1 }, { scaleY: 1.25, opacity: 0.2, duration: 0.24, ease: "power1.out", transformOrigin: "50% 100%" }, 0.030);
     tl.fromTo("#f-s-r2", { scaleY: 0.2, opacity: 1 }, { scaleY: 1.25, opacity: 0.2, duration: 0.24, ease: "power1.out", transformOrigin: "50% 100%" }, 0.060);

@@ -27,7 +27,7 @@ def sparkler(p, x, y, s=1.0, n=14):
             f'<rect x="-8" y="0" width="16" height="40" fill="#bbbbbb"/></g></svg>')
 
 def sparkler_js(p, t0, t1, n=14):
-    js = [f'    tl.fromTo("#{p}-sp", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.12 }}, {t0:.2f});']
+    js = [f'    gsap.set("#{p}-sp", {{ opacity: 1 }});' if t0 <= 0 else f'    tl.fromTo("#{p}-sp", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.12 }}, {t0:.2f});']
     k = 0; t = t0
     while t < t1 - 0.1:
         i = k % n

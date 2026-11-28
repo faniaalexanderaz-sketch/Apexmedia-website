@@ -48,8 +48,8 @@ add('d01', 'start', 'supermercato', f'''      <div id="a-w" data-layout-allow-ov
     tl.fromTo("#a-n", { scale: 1 }, { scale: 1.12, duration: 0.11, yoyo: true, repeat: 3, ease: "power2.out" }, 0.0);
     punch(tl, "#a-n", «cinquecento», 1.18);
     shake(tl, "#a-w", «cinquecento» + 0.05, 16);''', ground='night', cam=False,
-    fx=[('drop', 'start', 0.0, 0.5), ('light', 'start', 0.0, 0.3), ('spark', 'start', 0.05, 0.3), ('cheer', 'start', 0.25, 0.2), ('cork', 'start', 0.5, 0.3),
-        ('register', 'cinquecento', 0.0, 0.2), ('hit', 'cinquecento', 0.0, 0.2)])
+    fx=[('drop', 'start', 0.0, 0.34), ('light', 'start', 0.0, 0.18), ('spark', 'start', 0.05, 0.14), ('cheer', 'start', 0.25, 0.08), ('cork', 'start', 0.5, 0.16),
+        ('register', 'cinquecento', 0.0, 0.14), ('hit', 'cinquecento', 0.0, 0.12)])
 
 # 2. CURIOSITY: "Al supermercato costa 30." (hard cut to a bright shelf, the same bottle, a 30 euro tag)
 add('d02', 'supermercato', 'eppure', f'''      <div data-layout-allow-overlap style="position:absolute;left:60px;right:60px;top:1240px;height:40px;border-radius:12px;background:#c9c2b4;border:8px solid {INK}"></div>
@@ -66,7 +66,7 @@ add('d03', 'eppure', 'resta', f'''      {small('c-e', 'eppure', 300, 76, GREY)}
       {Hd('c-t', 'vende <span class="neon" style="color:{PINK}">di più</span>', 1480, 130)}''', '''    tl.fromTo("#c-b0, #c-b1, #c-b2", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out", stagger: 0.12 }, 0.15);
     tl.fromTo("#c-b3", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "back.out(1.4)" }, «piu» - 0.7);
     tl.fromTo("#c-t", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2)" }, «piu» - 0.2);''', ground='night',
-    fx=[('swoosh', 'eppure', 0.0, 0.24), ('pop', 'eppure', 0.15, 0.14), ('pop', 'eppure', 0.27, 0.14), ('pop', 'eppure', 0.39, 0.14), ('riser', 'piu', -0.9, 0.12), ('cheer', 'piu', 0.0, 0.18)])
+    fx=[('swoosh', 'eppure', 0.0, 0.24), ('pop', 'eppure', 0.15, 0.14), ('pop', 'eppure', 0.27, 0.14), ('pop', 'eppure', 0.39, 0.14), ('riser', 'piu', -0.9, 0.12), ('cheer', 'piu', 0.0, 0.1)])
 
 # 4. "Resta fino alla fine, perché questo trucco funziona anche nella tua attività."
 JOBS = ['discoteca', 'ristorante', 'bar', 'negozio', 'palestra', 'la tua']
@@ -91,7 +91,7 @@ add('d05', 'guarda', 'davanti', f'''      {beams('e')}<div class="floor"></div>
     tl.fromTo("#e-par", { x: -1100 }, { x: 0, duration: 0.7, ease: "power2.out" }, «accendono» - 0.3);
 ''' + sparkler_js('e-s1', T['accendono'] - T['guarda'], T['davanti'] - T['guarda']) + sparkler_js('e-s2', T['accendono'] - T['guarda'] + 0.06, T['davanti'] - T['guarda']) + '''    tl.fromTo("#e-par", { y: 0 }, { y: -20, duration: 0.25, yoyo: true, repeat: 7, ease: "sine.inOut" }, «bottiglia2» - 0.3);
     tl.to("#e-l0, #e-l1, #e-l2, #e-l3", { opacity: 0.28, duration: 0.2 }, «arriva» + 0.2);''', ground='night',
-    fx=[('whoosh-short', 'guarda', 0.0, 0.2), ('light', 'luci', -0.1, 0.35), ('spark', 'accendono', 0.0, 0.32), ('spark', 'fontanelle', 0.4, 0.24), ('cheer', 'arriva', 0.0, 0.22)])
+    fx=[('whoosh-short', 'guarda', 0.0, 0.2), ('light', 'luci', -0.1, 0.2), ('spark', 'accendono', 0.0, 0.32), ('spark', 'fontanelle', 0.4, 0.24), ('cheer', 'arriva', 0.0, 0.22)])
 
 # 6. "...davanti a tutti. Tutta la sala si gira." (every head turns to the bottle)
 add('d06', 'davanti', 'non', f'''      {''.join(dancer(f'f-d{k}', [60, 300, 560, 800, 160, 680][k], [500, 450, 470, 520, 980, 980][k], k, 1.25) for k in range(6))}
@@ -129,7 +129,7 @@ add('d08', 'nel', 'certe', f'''      {Hd('h-y', '1899', 300, 240, GOLD)}
       <div id="h-s" data-layout-allow-overlap style="position:absolute;left:150px;top:1140px;width:780px;padding:36px 0;border:12px solid {PINK};border-radius:26px;text-align:center;font:800 92px/1 {SF};color:{PINK};transform:rotate(-6deg);opacity:0;box-shadow:0 0 40px rgba(255,42,109,0.5)">CONSUMO VISTOSO</div>''', '''    tl.fromTo("#h-y", { scale: 2.2, opacity: 0, rotation: -10 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.3, ease: "back.out(2)" }, 0.0);
     tl.fromTo("#h-c", { y: 1200, rotation: 6 }, { y: 0, rotation: 0, duration: 0.42, ease: "back.out(1.3)" }, «economista» - 0.3);
     stamp(tl, "#h-s", «consumo» - 0.1, -6);''', ground='night', mq='1899',
-    fx=[('hit', 'nel', 0.1, 0.25), ('swipe', 'economista', -0.3, 0.22), ('stamp', 'consumo', -0.1, 0.45)])
+    fx=[('hit', 'nel', 0.1, 0.12), ('swipe', 'economista', -0.3, 0.22), ('stamp', 'consumo', -0.1, 0.45)])
 
 # 9. "Certe cose le compriamo proprio perché costano tanto, e gli altri lo vedono." (price up, eyes everywhere)
 EYE = f'<svg viewBox="0 0 200 120" width="200" height="120"><path d="M10 60 Q100 -20 190 60 Q100 140 10 60 Z" fill="#fff" stroke="{INK}" stroke-width="8"/><circle cx="100" cy="60" r="30" fill="{VIOLET}" stroke="{INK}" stroke-width="7"/><circle cx="100" cy="60" r="12" fill="{INK}"/></svg>'
