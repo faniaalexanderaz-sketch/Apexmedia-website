@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { site } from "@/data/site";
 import { REGOLE_FISSE } from "@/lib/studio/regole";
 import { AGENTE, AGENTI, FUMATORI, POSTI_FUMO, POSTI_RELAX, POSTI_RIUNIONE, POSTI_VISITA, ZONE, postoScrivania, type Punto, type ZonaId } from "@/lib/studio/agenti";
@@ -87,7 +87,10 @@ export function Ufficio({ attivo }: { attivo: boolean }) {
   useEffect(() => {
     if (!treD) return;
     const t = setTimeout(() => scrivi3D("ok"), 20_000);
-    return () => clearTimeout(t);
+    // se esci o ricarichi tu la pagina non è un crash: un crash vero non arriva mai qui
+    const via = () => { if (leggi3D() === "prova") scrivi3D(null); };
+    window.addEventListener("pagehide", via);
+    return () => { clearTimeout(t); window.removeEventListener("pagehide", via); };
   }, [treD]);
   const giro = useGiro();
   const fumo = useFumo();
@@ -174,8 +177,8 @@ export function Ufficio({ attivo }: { attivo: boolean }) {
   return (
     <div className="st-ufficio" data-pannello={pannelloAperto || undefined} data-team={team} style={{ "--team": `${larghezzaTeam}px` } as React.CSSProperties}>
       <div className="st-scena">
-        {treD === false ? <Senza3D crash={crash} /> : treD ? (
-          <Confine3D alternativa={<Senza3D />}>
+        {treD === false ? <Senza3D crash={crash} zona={selezione ? "vicino" : zona} /> : treD ? (
+          <Confine3D alternativa={<Senza3D zona={selezione ? "vicino" : zona} />}>
         <Scena attivo={attivo} nome={site.founders[0].split(" ")[0]} agenti={modello.agenti} clienti={modello.clienti} altriClienti={modello.altriClienti} cassa={modello.cassa} ads={modello.ads} conteggi={modello.conteggi} regole={dati.regole.length} inAttesa={promemoria.length}
           zona={zona} selezione={selezione} coperto={coperto} onSeleziona={scegli}
           onFumetto={(id) => { const p = promemoria.find((x) => x.id === id); if (p) void esegui(p); }}
@@ -239,28 +242,38 @@ const CHIAVE_3D = "apex-studio-3d";
 function leggi3D(): string | null { try { return localStorage.getItem(CHIAVE_3D); } catch { return null; } }
 function scrivi3D(v: string | null) { try { if (v === null) localStorage.removeItem(CHIAVE_3D); else localStorage.setItem(CHIAVE_3D, v); } catch { /* niente memoria: pazienza */ } }
 
-function Senza3D({ crash }: { crash?: boolean }) {
+function Senza3D({ crash, zona }: { crash?: boolean; zona: string }) {
   const spento = !crash && leggi3D() === "spento";
+  const [aperto, setAperto] = useState(false);
+  // trascinando si sposta la foto a destra e sinistra, come girare lo sguardo nel 3D
+  const [x, setX] = useState(50);
+  const [vista, setVista] = useState(zona);
+  if (vista !== zona) { setVista(zona); setX(50); }
+  const presa = useRef<{ px: number; x: number } | null>(null);
   const riprova = (leggera: boolean) => { scrivi3D(null); window.location.replace(new URL(`/studio${leggera ? "?leggera=1" : ""}`, window.location.origin).href); };
+  const motivo = crash ? "L'ultima volta il 3D ha fatto chiudere la pagina su questo browser: per non buttarti fuori ti mostro lo studio in foto."
+    : spento ? "Hai spento il 3D su questo browser: ti mostro lo studio in foto."
+    : "Questo browser non riesce a disegnare il 3D (succede sui computer con la scheda grafica vecchia o senza i suoi driver): ti mostro lo studio in foto.";
   return (
-    <div className="st-niente3d" role="status">
-      {crash ? (
-        <>
-          <p><b>L&apos;ultima volta il 3D ha fatto chiudere la pagina su questo browser.</b></p>
-          <p>Per non buttarti fuori l&apos;ho tenuto spento. Team, chat, promemoria, Conti e Lavori funzionano lo stesso.</p>
-        </>
-      ) : spento ? (
-        <p><b>Hai spento il 3D su questo browser.</b> Team, chat, promemoria, Conti e Lavori funzionano lo stesso.</p>
-      ) : (
-        <>
-          <p><b>La grafica 3D non è disponibile in questo browser adesso.</b></p>
-          <p>Team, chat, promemoria, Conti e Lavori funzionano lo stesso. Di solito il 3D torna chiudendo del tutto il browser (Cmd+Q) o riavviando il computer.</p>
-        </>
-      )}
-      <div className="st-niente3d-bottoni">
-        <button type="button" className="st-btn st-btn-pieno" onClick={() => riprova(true)}>Prova il 3D leggero</button>
-        <button type="button" className="st-btn" onClick={() => riprova(false)}>Prova il 3D completo</button>
-        {!spento ? <button type="button" className="st-btn st-btn-testo" onClick={() => { scrivi3D("spento"); window.location.reload(); }}>Tienilo spento</button> : null}
+    <div className="st-foto" role="img" aria-label="Lo studio in foto"
+      onPointerDown={(e) => { presa.current = { px: e.clientX, x }; }}
+      onPointerMove={(e) => { const p = presa.current; if (p) setX(Math.max(0, Math.min(100, p.x - ((e.clientX - p.px) / e.currentTarget.clientWidth) * 120))); }}
+      onPointerUp={() => { presa.current = null; }} onPointerLeave={() => { presa.current = null; }}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- foto fisse già compresse, niente ottimizzatore */}
+      <img key={zona} src={`/studio/foto/${zona}.webp`} alt="" draggable={false} style={{ objectPosition: `${x}% 50%` }} />
+      <div className="st-foto-avviso" role="status">
+        <button type="button" className="st-foto-etichetta" onClick={() => setAperto((v) => !v)} aria-expanded={aperto}>Vista foto · 3D spento {aperto ? "×" : "?"}</button>
+        {aperto ? (
+          <div className="st-foto-spiega">
+            <p>{motivo}</p>
+            <p>Team, chat, promemoria, Conti e Lavori funzionano uguale. Le zone in basso cambiano la foto.</p>
+            <div className="st-niente3d-bottoni">
+              <button type="button" className="st-btn st-btn-pieno st-btn-mini" onClick={() => riprova(true)}>Prova il 3D leggero</button>
+              <button type="button" className="st-btn st-btn-mini" onClick={() => riprova(false)}>Prova il 3D completo</button>
+              {!spento ? <button type="button" className="st-btn st-btn-testo st-btn-mini" onClick={() => { scrivi3D("spento"); setAperto(false); }}>Resta in foto</button> : null}
+            </div>
+          </div>
+        ) : null}
       </div>
     </div>
   );
