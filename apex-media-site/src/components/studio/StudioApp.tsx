@@ -29,7 +29,8 @@ export type Modale =
   | { tipo: "tv" }
   | { tipo: "svuota" }
   | { tipo: "computer" }
-  | { tipo: "modelloFattura" };
+  | { tipo: "modelloFattura" }
+  | { tipo: "ricevuta"; clienteId?: number; fattura?: Fattura };
 
 type Avviso = { testo: string; tono: "ok" | "errore" | "soldi" };
 
@@ -210,6 +211,7 @@ export function StudioApp({ iniziali }: { iniziali: Dati }) {
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6l-1.6 2.7A1 1 0 0 0 5.3 17h13.4a1 1 0 0 0 .9-1.7L18 12.6V9a6 6 0 0 0-6-6Zm-2.5 15.5a2.5 2.5 0 0 0 5 0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
               {lista.length ? <span className="st-conta">{lista.length > 9 ? "9+" : lista.length}</span> : null}
             </button>
+            <button type="button" className="st-btn st-btn-ricevuta" onClick={() => setModale({ tipo: "ricevuta" })} aria-label="Nuova ricevuta"><span aria-hidden="true">€</span><i> Ricevuta</i></button>
             <button type="button" className="st-btn st-btn-pieno" onClick={() => setModale({ tipo: "lavoro" })}><span aria-hidden="true">+</span> Nuovo lavoro</button>
             <form method="post" action="/api/studio/logout"><button className="st-btn st-btn-testo" title="Esci dallo studio">Esci</button></form>
           </div>

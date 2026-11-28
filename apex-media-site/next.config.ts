@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   serverExternalPackages: ["@electric-sql/pglite"],
   // Il font dell’immagine Open Graph viene letto da disco a runtime: va incluso nel bundle serverless
-  outputFileTracingIncludes: { "/opengraph-image": ["./src/app/fonts/*"] },
+  outputFileTracingIncludes: { "/opengraph-image": ["./src/app/fonts/*"], "/api/studio/fatture/[id]/pdf": ["./src/lib/studio/ricevuta/*"] },
   partialPrefetching: true,
   turbopack: {
     rules: {

@@ -134,7 +134,9 @@ export const studioFatture = pgTable(
     emessaIl: text("emessa_il").notNull(), // YYYY-MM-DD
     scadenza: text("scadenza").notNull(), // YYYY-MM-DD
     pagataIl: text("pagata_il"), // YYYY-MM-DD, null = da incassare
-    numero: text("numero"), // "12/2026": si assegna da solo al primo PDF
+    numero: text("numero"), // "33": si assegna da solo
+    sottotitolo: text("sottotitolo"),
+    righe: text("righe"), // JSON: [{ titolo, punti, importo }]
   },
   (t) => [index("studio_fatture_cliente_idx").on(t.clienteId), uniqueIndex("studio_fatture_servizio_mese_uq").on(t.servizioId, t.mese)],
 );

@@ -3,7 +3,7 @@ import { db, modalitaDemo, schema } from "@/db";
 import { AGENTE, scegliAgente } from "./agenti";
 import { pianoDelMese } from "./piano";
 import { aggiungiGiorni, fineMese, mesePrima, servizioAttivoNelMese } from "./calcoli";
-import { CANALI, MODELLO_VUOTO, type Campagna, type Dati, type DatiFatturazione, type Fattura, type ModelloFattura, type Ricorrenza, type SchermoTv, type StatoLavoro } from "./tipi";
+import { CANALI, MODELLO_VUOTO, type Campagna, type Dati, type DatiFatturazione, type Fattura, type ModelloFattura, type RigaRicevuta, type Ricorrenza, type SchermoTv, type StatoLavoro } from "./tipi";
 
 /* =============================================================
    Dati dello Studio: lettura completa e tutte le modifiche.
@@ -33,6 +33,8 @@ async function aggiungiColonne(d: Awaited<ReturnType<typeof db>>): Promise<void>
   await d.execute(sql.raw('ALTER TABLE "studio_lavori" ADD COLUMN IF NOT EXISTS "chiave" text'));
   await d.execute(sql.raw(`ALTER TABLE "studio_clienti" ADD COLUMN IF NOT EXISTS "fatturazione" text DEFAULT '{}' NOT NULL`));
   await d.execute(sql.raw('ALTER TABLE "studio_fatture" ADD COLUMN IF NOT EXISTS "numero" text'));
+  await d.execute(sql.raw('ALTER TABLE "studio_fatture" ADD COLUMN IF NOT EXISTS "sottotitolo" text'));
+  await d.execute(sql.raw('ALTER TABLE "studio_fatture" ADD COLUMN IF NOT EXISTS "righe" text'));
 }
 function tabelle(): Promise<void> {
   if (!pronto) pronto = assicuraTabelle().catch((e) => { pronto = null; throw e; });
@@ -110,7 +112,7 @@ export async function caricaDati(): Promise<Dati> {
     modelloFattura: modello,
     clienti: clienti.map((c) => ({ id: c.id, nome: c.nome, settore: c.settore, colore: c.colore, sito: c.sito, attivo: c.attivo, note: c.note, fatturazione: leggiJson<DatiFatturazione>(c.fatturazione, {}) })),
     servizi: servizi.map((s) => ({ id: s.id, clienteId: s.clienteId, nome: s.nome, importo: num(s.importo), ricorrenza: s.ricorrenza as Ricorrenza, dal: s.dal, al: s.al })),
-    fatture: fatture.map((f) => ({ id: f.id, clienteId: f.clienteId, servizioId: f.servizioId, mese: f.mese, descrizione: f.descrizione, importo: num(f.importo), emessaIl: f.emessaIl, scadenza: f.scadenza, pagataIl: f.pagataIl, numero: f.numero })),
+    fatture: fatture.map(fatturaDaRiga),
     campagne: [...manuali, ...auto],
     lavori: lavori.map((l) => ({ id: l.id, agente: l.agente, clienteId: l.clienteId, titolo: l.titolo, brief: l.brief, stato: l.stato as StatoLavoro, risultato: l.risultato, revisione: l.revisione, scadenza: l.scadenza, creatoIl: l.creatoIl.toISOString(), aggiornatoIl: l.aggiornatoIl.toISOString() })),
     regole: regole.map((r) => ({ id: r.id, testo: r.testo, agente: r.agente, creatoIl: r.creatoIl.toISOString() })),
@@ -121,11 +123,41 @@ function leggiJson<T>(s: string | null | undefined, riserva: T): T {
   try { const v = JSON.parse(s ?? ""); return v && typeof v === "object" ? (v as T) : riserva; } catch { return riserva; }
 }
 
-/** Il tuo modello di fattura (intestazione, regime, IBAN), salvato nelle impostazioni. */
+function righeDa(s: string | null | undefined): RigaRicevuta[] {
+  try {
+    const v = JSON.parse(s ?? "");
+    if (!Array.isArray(v)) return [];
+    return v.filter((r) => r && typeof r.titolo === "string").map((r) => ({ titolo: String(r.titolo), punti: Array.isArray(r.punti) ? r.punti.filter((x: unknown) => typeof x === "string") : [], importo: Number(r.importo) || 0 }));
+  } catch { return []; }
+}
+function fatturaDaRiga(f: typeof S.studioFatture.$inferSelect): Fattura {
+  return { id: f.id, clienteId: f.clienteId, servizioId: f.servizioId, mese: f.mese, descrizione: f.descrizione, importo: num(f.importo), emessaIl: f.emessaIl, scadenza: f.scadenza, pagataIl: f.pagataIl, numero: f.numero, sottotitolo: f.sottotitolo ?? null, righe: righeDa(f.righe) };
+}
+
+/** I tuoi dati fissi (codice fiscale, IBAN, indirizzo) non stanno nel codice, che è pubblico:
+    arrivano dalla variabile STUDIO_MODELLO su Vercel e valgono finché non li cambi dallo Studio. */
+function modelloDiBase(): ModelloFattura {
+  return { ...MODELLO_VUOTO, ...leggiJson<Partial<ModelloFattura>>(process.env.STUDIO_MODELLO, {}) };
+}
+
+/** Il tuo modello di ricevuta (intestazione, firme, IBAN), salvato nelle impostazioni. */
 export async function leggiModello(): Promise<ModelloFattura> {
   const d = await db();
   const [r] = await d.select({ valore: S.settings.valore }).from(S.settings).where(and(eq(S.settings.sito, SITO_IMPOSTAZIONI), eq(S.settings.chiave, "fattura_modello"))).limit(1);
-  return { ...MODELLO_VUOTO, ...leggiJson<Partial<ModelloFattura>>(r?.valore, {}) };
+  const base = modelloDiBase();
+  const salvato = leggiJson<Partial<ModelloFattura>>(r?.valore, {});
+  // un campo lasciato vuoto nello Studio prende il valore di base
+  const out = { ...base } as Record<string, unknown>;
+  for (const [k, v] of Object.entries(salvato)) if (v !== "" && v !== null && v !== undefined) out[k] = v;
+  return out as ModelloFattura;
+}
+
+/** Il prossimo numero libero: dopo il più alto usato, mai sotto quello da cui hai detto di partire. */
+async function prossimoNumero(d: Awaited<ReturnType<typeof db>>): Promise<string> {
+  const usati = await d.select({ numero: S.studioFatture.numero }).from(S.studioFatture).where(sql`${S.studioFatture.numero} ~ '^[0-9]+$'`);
+  const max = usati.reduce((m, r) => Math.max(m, parseInt(r.numero ?? "", 10) || 0), 0);
+  const { primoNumero } = await leggiModello();
+  return String(Math.max(max + 1, Math.round(Number(primoNumero) || 1)));
 }
 
 /** Tutto quello che serve per stampare una fattura. Al primo PDF le dà il numero progressivo dell'anno. */
@@ -136,15 +168,12 @@ export async function fatturaPerPdf(n: number): Promise<{ fattura: Fattura; clie
   if (!f) return null;
   let numero = f.numero;
   if (!numero) {
-    const anno = f.emessaIl.slice(0, 4);
-    const usati = await d.select({ numero: S.studioFatture.numero }).from(S.studioFatture).where(sql`${S.studioFatture.numero} like ${"%/" + anno}`);
-    const max = usati.reduce((m, r) => Math.max(m, parseInt(r.numero ?? "", 10) || 0), 0);
-    numero = `${max + 1}/${anno}`;
+    numero = await prossimoNumero(d);
     await d.update(S.studioFatture).set({ numero }).where(eq(S.studioFatture.id, n));
   }
   const [c] = await d.select().from(S.studioClienti).where(eq(S.studioClienti.id, f.clienteId)).limit(1);
   return {
-    fattura: { id: f.id, clienteId: f.clienteId, servizioId: f.servizioId, mese: f.mese, descrizione: f.descrizione, importo: num(f.importo), emessaIl: f.emessaIl, scadenza: f.scadenza, pagataIl: f.pagataIl, numero },
+    fattura: { ...fatturaDaRiga(f), numero },
     cliente: { nome: c?.nome ?? "Cliente", fatturazione: leggiJson<DatiFatturazione>(c?.fatturazione, {}) },
     modello: await leggiModello(),
   };
@@ -292,16 +321,19 @@ export async function esegui(tipo: string, c: Corpo): Promise<number | undefined
       const descr = f.descrizione.replace(/,?\s*((0?[1-9]|1[0-2])\/\d{4}|(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)(\s+\d{4})?)\s*$/i, "").trim();
       const nomeMese = `${m.slice(5)}/${m.slice(0, 4)}`;
       const [r] = await d.insert(S.studioFatture).values({
-        clienteId: f.clienteId, servizioId: f.servizioId, mese: f.servizioId ? m : null, descrizione: `${descr}, ${nomeMese}`.slice(0, 160), importo: f.importo,
+        clienteId: f.clienteId, servizioId: f.servizioId, mese: f.servizioId ? m : null, descrizione: f.righe ? f.descrizione : `${descr}, ${nomeMese}`.slice(0, 160), importo: f.importo,
+        sottotitolo: f.sottotitolo, righe: f.righe, numero: await prossimoNumero(d),
         emessaIl: oggi, scadenza: aggiungiGiorni(oggi, modello.giorniScadenza || 15),
       }).returning({ id: S.studioFatture.id });
       return r.id;
     }
     case "fattura.modello": {
       const m = c.modello && typeof c.modello === "object" ? (c.modello as Record<string, unknown>) : {};
-      const testi = pulisciOggetto(m, ["intestazione", "titolare", "indirizzo", "piva", "cf", "email", "telefono", "sito", "iban", "intestatarioConto", "nota"]);
+      const testi = pulisciOggetto(m, ["intestazione", "titolare", "indirizzo", "piva", "cf", "email", "telefono", "sito", "iban", "intestatarioConto", "nota", "firme", "dicitura", "citta"]);
       const valore = JSON.stringify({
         ...MODELLO_VUOTO, ...testi,
+        tipo: m.tipo === "fattura" ? "fattura" : "ricevuta",
+        primoNumero: Math.min(1_000_000, Math.max(1, Math.round(Number(m.primoNumero) || 1))),
         regime: m.regime === "ordinario" ? "ordinario" : "forfettario",
         aliquota: Math.min(100, Math.max(0, Number(m.aliquota) || 22)),
         bolloACliente: m.bolloACliente !== false,
@@ -309,6 +341,48 @@ export async function esegui(tipo: string, c: Corpo): Promise<number | undefined
       });
       await d.insert(S.settings).values({ sito: SITO_IMPOSTAZIONI, chiave: "fattura_modello", valore, aggiornatoIl: new Date() }).onConflictDoUpdate({ target: [S.settings.sito, S.settings.chiave], set: { valore, aggiornatoIl: new Date() } });
       return;
+    }
+    case "ricevuta.crea": {
+      // tutto in un colpo dal telefono: cliente (nuovo o esistente, coi dati per la ricevuta), voci, numero
+      const fatt = c.fatturazione && typeof c.fatturazione === "object"
+        ? pulisciOggetto(c.fatturazione as Record<string, unknown>, ["ragioneSociale", "piva", "cf", "indirizzo", "cap", "citta", "provincia", "email", "pec", "sdi"]) : null;
+      let clienteId: number;
+      if (c.clienteId) {
+        clienteId = await clienteEsiste(id(c.clienteId, "cliente"));
+        if (fatt) {
+          const [vecchio] = await d.select({ f: S.studioClienti.fatturazione }).from(S.studioClienti).where(eq(S.studioClienti.id, clienteId)).limit(1);
+          await d.update(S.studioClienti).set({ fatturazione: JSON.stringify({ ...leggiJson<DatiFatturazione>(vecchio?.f, {}), ...fatt }) }).where(eq(S.studioClienti.id, clienteId));
+        }
+      } else {
+        const nome = testo(c.nomeCliente, "nome del cliente", 80);
+        const [r] = await d.insert(S.studioClienti).values({ nome, colore: "#5b2eff", fatturazione: JSON.stringify(fatt ?? {}) }).returning({ id: S.studioClienti.id });
+        clienteId = r.id;
+      }
+      const grezze = Array.isArray(c.righe) ? (c.righe as Record<string, unknown>[]) : [];
+      const righe: RigaRicevuta[] = grezze.slice(0, 6).map((r, i) => ({
+        titolo: testo(r.titolo, `voce ${i + 1}`, 80),
+        punti: (Array.isArray(r.punti) ? r.punti : []).filter((x): x is string => typeof x === "string" && !!x.trim()).slice(0, 4).map((x) => x.trim().slice(0, 140)),
+        importo: importo(r.importo, `Prezzo di "${String(r.titolo ?? "").slice(0, 30)}"`),
+      }));
+      if (!righe.length) throw new Errore("Aggiungi almeno una voce.");
+      const totale = Math.round(righe.reduce((t, r) => t + r.importo, 0) * 100) / 100;
+      const emessaIl = c.emessaIl ? data(c.emessaIl, "Data") : oggi;
+      const modello = await leggiModello();
+      const v = {
+        clienteId, descrizione: testo(c.oggetto, "oggetto", 160), sottotitolo: testo(c.sottotitolo, "nota", 160, false) || null,
+        righe: JSON.stringify(righe), importo: String(totale), emessaIl,
+        scadenza: c.scadenza ? data(c.scadenza, "Scadenza") : aggiungiGiorni(emessaIl, modello.giorniScadenza || 15),
+        pagataIl: c.pagata === true ? oggi : null,
+      };
+      if (c.id) {
+        const n = id(c.id);
+        const [vecchia] = await d.select({ pagataIl: S.studioFatture.pagataIl }).from(S.studioFatture).where(eq(S.studioFatture.id, n)).limit(1);
+        if (!vecchia) throw new Errore("Ricevuta non trovata.");
+        await d.update(S.studioFatture).set({ ...v, pagataIl: c.pagata === true ? (vecchia.pagataIl ?? oggi) : null }).where(eq(S.studioFatture.id, n));
+        return n;
+      }
+      const [r] = await d.insert(S.studioFatture).values({ ...v, numero: await prossimoNumero(d) }).returning({ id: S.studioFatture.id });
+      return r.id;
     }
     case "fattura.paga": {
       await d.update(S.studioFatture).set({ pagataIl: c.pagata === false ? null : c.pagataIl ? data(c.pagataIl, "Data incasso") : oggi }).where(eq(S.studioFatture.id, id(c.id)));

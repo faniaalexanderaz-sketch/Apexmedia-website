@@ -13,7 +13,7 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/api/studio/fattu
   const dati = await fatturaPerPdf(n);
   if (!dati) return new Response("Fattura non trovata", { status: 404 });
   const pdf = await pdfFattura(dati);
-  const nome = nomeFile(dati.fattura.numero, dati.cliente.fatturazione.ragioneSociale || dati.cliente.nome);
+  const nome = nomeFile(dati.fattura.numero, dati.cliente.fatturazione.ragioneSociale || dati.cliente.nome, dati.modello.tipo);
   const modo = req.nextUrl.searchParams.get("scarica") === "1" ? "attachment" : "inline";
   return new Response(Buffer.from(pdf), {
     headers: { "content-type": "application/pdf", "content-disposition": `${modo}; filename="${nome}"`, "cache-control": "private, no-store" },

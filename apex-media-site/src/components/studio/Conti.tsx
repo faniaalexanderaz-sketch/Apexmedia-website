@@ -154,8 +154,8 @@ export function Conti() {
         <div><h1>Conti</h1><p>{nomeMese(mese, true).replace(/^./, (l) => l.toUpperCase())} {anno}: quanto entra, cosa è entrato, cosa manca.</p></div>
         <div className="st-pagina-azioni">
           {calc.daGenerare > 0 ? <button type="button" className="st-btn" onClick={async () => { const r = await azione("fatture.genera", { mese }); if (r.ok) avvisa(calc.daGenerare === 1 ? "Creata la fattura del mese." : `Create ${calc.daGenerare} fatture del mese.`); }}>Crea le {calc.daGenerare === 1 ? "fattura" : `${calc.daGenerare} fatture`} di {nomeMese(mese, true)}</button> : null}
-          <button type="button" className="st-btn" onClick={() => apri({ tipo: "modelloFattura" })}>Modello fattura</button>
-          <button type="button" className="st-btn" onClick={() => apri({ tipo: "fattura" })}>+ Fattura</button>
+          <button type="button" className="st-btn" onClick={() => apri({ tipo: "modelloFattura" })}>Il tuo modello</button>
+          <button type="button" className="st-btn st-btn-pieno" onClick={() => apri({ tipo: "ricevuta" })}>+ Ricevuta</button>
           <button type="button" className="st-btn st-btn-pieno" onClick={() => apri({ tipo: "cliente" })}>+ Cliente</button>
         </div>
       </header>
@@ -198,7 +198,7 @@ export function Conti() {
         </div>
         {elenco.length === 0 ? <p className="st-carta st-vuoto-riga">{filtro === "aperte" ? "Niente da incassare." : "Nessuna fattura qui."}</p> : (
           <ul className="st-fatture">
-            {elenco.slice(0, 60).map((f) => <RigaFattura key={f.id} f={f} oggi={dati.oggi} cliente={dati.clienti.find((c) => c.id === f.clienteId)} incassa={() => incassa(f)} apri={() => apri({ tipo: "fattura", fattura: f })} annulla={async () => { await azione("fattura.paga", { id: f.id, pagata: false }); }}
+            {elenco.slice(0, 60).map((f) => <RigaFattura key={f.id} f={f} oggi={dati.oggi} cliente={dati.clienti.find((c) => c.id === f.clienteId)} incassa={() => incassa(f)} apri={() => apri({ tipo: "ricevuta", fattura: f })} annulla={async () => { await azione("fattura.paga", { id: f.id, pagata: false }); }}
               rinnova={async () => {
                 const w = apriFinestraPdf();
                 const r = await azione("fattura.rinnova", { id: f.id });

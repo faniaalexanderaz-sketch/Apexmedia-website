@@ -110,3 +110,17 @@ giardino con prato, albero e panchine, spa all'aperto sulla terrazza a destra
 provare la qualità piena su un computer lento: `/studio?alta=1`. Sul telefono
 i materiali sono più semplici e gli schermi si aggiornano solo da vicino:
 tenerlo così.
+
+### Ricevute (fatto a novembre 2026)
+
+Il titolare non ha partita IVA: emette ricevute per prestazione occasionale
+("fuori campo IVA"), niente XML/SdI. "Nuova ricevuta" (tasto € in alto e
+"+ Ricevuta" in Conti) è in `components/studio/Ricevuta.tsx`: cliente (dalla
+partita IVA si compila col registro VIES, `api/studio/piva`), pacchetti
+`PACCHETTI` in `tipi.ts` (300/500/700 al mese, sito a prezzo libero, dominio),
+azione `ricevuta.crea` in `dati.ts`. Il PDF (`lib/studio/pdf.ts`) rifà la sua
+ricevuta originale: font e logo in `lib/studio/ricevuta/` (Inter dalla release
+rsms 3.19: quello di Google Fonts perde lettere col subset di pdf-lib). I suoi
+dati fissi (codice fiscale, residenza, IBAN, firme, numero di partenza) stanno
+nella variabile `STUDIO_MODELLO` su Vercel, non nel codice (il repo è pubblico).
+

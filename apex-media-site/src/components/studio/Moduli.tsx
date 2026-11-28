@@ -10,6 +10,7 @@ import { useStudio, type Modale } from "./StudioApp";
 import { apriInClaude } from "./Team";
 import { Microfono } from "./Dettatura";
 import { convocaRiunione } from "./riunione";
+import { ModuloRicevuta } from "./Ricevuta";
 
 /* Tutte le finestre dello Studio: cliente, servizio, fattura, campagna, lavoro, risultato, obiettivo. */
 
@@ -446,13 +447,19 @@ function ModuloModelloFattura({ chiudi }: { chiudi: () => void }) {
   const [m, setM] = useState<ModelloFattura>(dati.modelloFattura);
   const campo = (k: keyof ModelloFattura) => ({ value: String(m[k] ?? ""), onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setM((x) => ({ ...x, [k]: e.target.value })) });
   return (
-    <Finestra titolo="Il tuo modello di fattura" sotto="Lo compili una volta: ogni PDF esce con questi dati, il logo Apex e la data giusta." chiudi={chiudi} larga>
+    <Finestra titolo="Il tuo modello" sotto="Lo compili una volta: ogni ricevuta esce con questi dati, il logo Apex, il numero e la data giusta." chiudi={chiudi} larga>
       <form className="st-modulo" onSubmit={(e) => { e.preventDefault(); void invia(async () => { const r = await azione("fattura.modello", { modello: m }); if (r.ok) { avvisa("Modello della fattura salvato."); chiudi(); } }); }}>
         <div className="st-riga">
           <label className="st-campo">Nome in alto<input data-primo {...campo("intestazione")} maxLength={80} /></label>
           <label className="st-campo">Titolare<small> nome e cognome o ragione sociale</small><input {...campo("titolare")} maxLength={120} /></label>
         </div>
-        <label className="st-campo">Indirizzo completo<input {...campo("indirizzo")} maxLength={200} placeholder="Via …, 15121 Alessandria (AL)" /></label>
+        <fieldset className="st-campo st-squadra"><legend>Che cosa emetti</legend>
+          <div className="st-chip-riga">
+            <button type="button" className="st-chip" aria-pressed={m.tipo === "ricevuta"} onClick={() => setM((x) => ({ ...x, tipo: "ricevuta" }))}>Ricevuta (senza partita IVA)</button>
+            <button type="button" className="st-chip" aria-pressed={m.tipo === "fattura"} onClick={() => setM((x) => ({ ...x, tipo: "fattura" }))}>Fattura (con partita IVA)</button>
+          </div>
+        </fieldset>
+        <label className="st-campo">Residenza o sede<small> su due righe: via, poi città</small><textarea {...campo("indirizzo")} rows={2} maxLength={200} placeholder={"Via …\nAlessandria (AL)"} /></label>
         <div className="st-riga">
           <label className="st-campo">Partita IVA<input {...campo("piva")} maxLength={20} inputMode="numeric" /></label>
           <label className="st-campo">Codice fiscale<input {...campo("cf")} maxLength={20} autoCapitalize="characters" /></label>
@@ -466,19 +473,26 @@ function ModuloModelloFattura({ chiudi }: { chiudi: () => void }) {
           <label className="st-campo">IBAN<input {...campo("iban")} maxLength={40} autoCapitalize="characters" /></label>
           <label className="st-campo">Intestatario del conto<input {...campo("intestatarioConto")} maxLength={120} /></label>
         </div>
-        <fieldset className="st-campo st-squadra"><legend>Regime fiscale</legend>
+        {m.tipo === "fattura" ? <fieldset className="st-campo st-squadra"><legend>Regime fiscale</legend>
           <div className="st-chip-riga">
             <button type="button" className="st-chip" aria-pressed={m.regime === "forfettario"} onClick={() => setM((x) => ({ ...x, regime: "forfettario" }))}>Forfettario (senza IVA)</button>
             <button type="button" className="st-chip" aria-pressed={m.regime === "ordinario"} onClick={() => setM((x) => ({ ...x, regime: "ordinario" }))}>Ordinario (con IVA)</button>
           </div>
-        </fieldset>
+        </fieldset> : null}
         <div className="st-riga">
-          {m.regime === "ordinario" ? <label className="st-campo">Aliquota IVA %<input inputMode="decimal" value={String(m.aliquota)} onChange={(e) => setM((x) => ({ ...x, aliquota: Number(e.target.value.replace(",", ".")) || 0 }))} /></label>
+          {m.tipo !== "fattura" ? null : m.regime === "ordinario" ? <label className="st-campo">Aliquota IVA %<input inputMode="decimal" value={String(m.aliquota)} onChange={(e) => setM((x) => ({ ...x, aliquota: Number(e.target.value.replace(",", ".")) || 0 }))} /></label>
             : <label className="st-spunta"><input type="checkbox" checked={m.bolloACliente} onChange={(e) => setM((x) => ({ ...x, bolloACliente: e.target.checked }))} /> Il bollo da 2 € lo paga il cliente<small> sopra 77,47 € si aggiunge da solo al totale</small></label>}
           <label className="st-campo">Giorni per pagare<input inputMode="numeric" value={String(m.giorniScadenza)} onChange={(e) => setM((x) => ({ ...x, giorniScadenza: Number(e.target.value) || 0 }))} /></label>
         </div>
-        <label className="st-campo">Nota in fondo<textarea {...campo("nota")} rows={2} maxLength={300} /></label>
-        <p className="st-nota">Il PDF è la copia di cortesia da mandare al cliente: la fattura valida per il Fisco resta quella elettronica che invii col tuo programma o il commercialista.</p>
+        <div className="st-riga">
+          <label className="st-campo">Chi firma<small> separati da virgola</small><input {...campo("firme")} maxLength={120} placeholder="Nome Cognome, Nome Cognome" /></label>
+          <label className="st-campo">Città in fondo<input {...campo("citta")} maxLength={60} /></label>
+        </div>
+        <div className="st-riga">
+          <label className="st-campo">Frase legale in fondo<input {...campo("dicitura")} maxLength={200} /></label>
+          <label className="st-campo">Numera da<small> la prossima non scende sotto</small><input inputMode="numeric" value={String(m.primoNumero)} onChange={(e) => setM((x) => ({ ...x, primoNumero: Number(e.target.value.replace(/\D/g, "")) || 1 }))} /></label>
+        </div>
+        {m.tipo === "fattura" ? <p className="st-nota">Il PDF è la copia di cortesia: la fattura valida per il Fisco resta quella elettronica inviata al Sistema di Interscambio.</p> : null}
         <Piede occupato={occupato} salva="Salva il modello" chiudi={chiudi} />
       </form>
     </Finestra>
@@ -619,5 +633,6 @@ export function Moduli({ modale, chiudi }: { modale: Modale; chiudi: () => void 
     case "svuota": return <ModuloSvuota chiudi={chiudi} />;
     case "computer": return <ModuloComputer chiudi={chiudi} />;
     case "modelloFattura": return <ModuloModelloFattura chiudi={chiudi} />;
+    case "ricevuta": return <ModuloRicevuta clienteId={modale.clienteId} fattura={modale.fattura} chiudi={chiudi} />;
   }
 }
