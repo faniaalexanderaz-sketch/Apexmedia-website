@@ -72,13 +72,17 @@ export function Ufficio({ attivo }: { attivo: boolean }) {
   // il 3D parte solo se il browser lo permette davvero; altrimenti resta tutto il resto dello Studio
   const [treD, setTreD] = useState<boolean | null>(null);
   // protezione dai crash: se l'ultima volta il 3D ha fatto chiudere la pagina, si riparte senza
-  const [crash, setCrash] = useState(false);
+  const [perche, setPerche] = useState<Perche>("assente");
   useEffect(() => {
     const t = setTimeout(() => {
       const prima = leggi3D();
-      if (prima === "prova" || prima === "spento") { setCrash(prima === "prova"); setTreD(false); return; }
-      const ok = webglDisponibile();
+      if (prima === "prova" || prima === "spento") { setPerche(prima === "prova" ? "crash" : "spento"); setTreD(false); return; }
+      // sul telefono il 3D parte da solo; sul computer solo se l'hai già acceso tu e la scheda grafica regge:
+      // su un computer vecchio il 3D forzato può bloccare tutto il sistema, non solo la pagina
+      const ok = telefono() ? webglDisponibile() : prima === "ok" && webglSicuro();
       if (ok) scrivi3D("prova");
+      // sul computer non si prova nemmeno la scheda finché non lo chiedi tu
+      else setPerche(!telefono() && prima === "ok" ? "assente" : "chiedi");
       setTreD(ok);
     }, 0);
     return () => clearTimeout(t);
@@ -177,8 +181,8 @@ export function Ufficio({ attivo }: { attivo: boolean }) {
   return (
     <div className="st-ufficio" data-pannello={pannelloAperto || undefined} data-team={team} style={{ "--team": `${larghezzaTeam}px` } as React.CSSProperties}>
       <div className="st-scena">
-        {treD === false ? <Senza3D crash={crash} zona={selezione ? "vicino" : zona} /> : treD ? (
-          <Confine3D alternativa={<Senza3D zona={selezione ? "vicino" : zona} />}>
+        {treD === false ? <Senza3D perche={perche} zona={selezione ? "vicino" : zona} /> : treD ? (
+          <Confine3D alternativa={<Senza3D perche="crash" zona={selezione ? "vicino" : zona} />}>
         <Scena attivo={attivo} nome={site.founders[0].split(" ")[0]} agenti={modello.agenti} clienti={modello.clienti} altriClienti={modello.altriClienti} cassa={modello.cassa} ads={modello.ads} conteggi={modello.conteggi} regole={dati.regole.length} inAttesa={promemoria.length}
           zona={zona} selezione={selezione} coperto={coperto} onSeleziona={scegli}
           onFumetto={(id) => { const p = promemoria.find((x) => x.id === id); if (p) void esegui(p); }}
@@ -242,36 +246,66 @@ const CHIAVE_3D = "apex-studio-3d";
 function leggi3D(): string | null { try { return localStorage.getItem(CHIAVE_3D); } catch { return null; } }
 function scrivi3D(v: string | null) { try { if (v === null) localStorage.removeItem(CHIAVE_3D); else localStorage.setItem(CHIAVE_3D, v); } catch { /* niente memoria: pazienza */ } }
 
-function Senza3D({ crash, zona }: { crash?: boolean; zona: string }) {
-  const spento = !crash && leggi3D() === "spento";
+type Perche = "crash" | "spento" | "chiedi" | "assente";
+function telefono() { return window.matchMedia("(pointer: coarse)").matches && !window.matchMedia("(any-pointer: fine)").matches; }
+
+/** Il 3D regge davvero? No se il browser lo farebbe senza scheda grafica, a pezzi o forzato su una scheda esclusa. */
+function webglSicuro(): boolean {
+  try {
+    const c = document.createElement("canvas");
+    const o = { failIfMajorPerformanceCaveat: true };
+    const gl = (c.getContext("webgl2", o) ?? c.getContext("webgl", o)) as WebGLRenderingContext | null;
+    if (!gl || gl.isContextLost()) return false;
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const scheda = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? "");
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(scheda);
+  } catch {
+    return false;
+  }
+}
+
+function Senza3D({ perche, zona }: { perche: Perche; zona: string }) {
   const [aperto, setAperto] = useState(false);
+  const [avviso, setAvviso] = useState("");
   // trascinando si sposta la foto a destra e sinistra, come girare lo sguardo nel 3D
   const [x, setX] = useState(50);
   const [vista, setVista] = useState(zona);
   if (vista !== zona) { setVista(zona); setX(50); }
   const presa = useRef<{ px: number; x: number } | null>(null);
-  const riprova = (leggera: boolean) => { scrivi3D(null); window.location.replace(new URL(`/studio${leggera ? "?leggera=1" : ""}`, window.location.origin).href); };
-  const motivo = crash ? "L'ultima volta il 3D ha fatto chiudere la pagina su questo browser: per non buttarti fuori ti mostro lo studio in foto."
-    : spento ? "Hai spento il 3D su questo browser: ti mostro lo studio in foto."
-    : "Questo browser non riesce a disegnare il 3D (succede sui computer con la scheda grafica vecchia o senza i suoi driver): ti mostro lo studio in foto.";
+  const riprova = (leggera: boolean) => {
+    if (!telefono() && !webglSicuro()) { setAvviso("Questo computer non regge il 3D: la scheda grafica non è adatta e potrebbe bloccare tutto il Mac. Lo tengo spento per sicurezza."); setAperto(true); return; }
+    scrivi3D(telefono() ? null : "ok");
+    window.location.replace(new URL(`/studio${leggera ? "?leggera=1" : ""}`, window.location.origin).href);
+  };
+  const puo = perche !== "assente";
+  const motivo = perche === "crash" ? "L'ultima volta il 3D ha fatto chiudere la pagina su questo browser: per non buttarti fuori ti mostro lo studio in foto."
+    : perche === "spento" ? "Hai spento il 3D su questo browser: ti mostro lo studio in foto."
+    : perche === "chiedi" ? "Sul computer il 3D parte solo quando lo chiedi tu, così un computer debole non si blocca."
+    : "Questo computer non regge il 3D (scheda grafica vecchia o senza i suoi driver): ti mostro lo studio in foto, senza rischi.";
   return (
     <div className="st-foto" role="img" aria-label="Lo studio in foto"
       onPointerDown={(e) => { presa.current = { px: e.clientX, x }; }}
       onPointerMove={(e) => { const p = presa.current; if (p) setX(Math.max(0, Math.min(100, p.x - ((e.clientX - p.px) / e.currentTarget.clientWidth) * 120))); }}
       onPointerUp={() => { presa.current = null; }} onPointerLeave={() => { presa.current = null; }}>
       {/* eslint-disable-next-line @next/next/no-img-element -- foto fisse già compresse, niente ottimizzatore */}
-      <img key={zona} src={`/studio/foto/${zona}.webp`} alt="" draggable={false} style={{ objectPosition: `${x}% 50%` }} />
+      <img key={zona} src={`/studio/foto/${zona}.webp`} alt="" draggable={false} style={{ objectPosition: `${x}% 50%` }}
+        onError={(e) => { const i = e.currentTarget; if (!i.src.endsWith("/vicino.webp")) i.src = "/studio/foto/vicino.webp"; }} />
       <div className="st-foto-avviso" role="status">
-        <button type="button" className="st-foto-etichetta" onClick={() => setAperto((v) => !v)} aria-expanded={aperto}>Vista foto · 3D spento {aperto ? "×" : "?"}</button>
+        <button type="button" className="st-foto-etichetta" onClick={() => setAperto((v) => !v)} aria-expanded={aperto}>Vista foto {aperto ? "×" : "?"}</button>
+        {perche === "chiedi" && !aperto ? <button type="button" className="st-btn st-btn-pieno st-btn-mini" onClick={() => riprova(false)}>Avvia il 3D</button> : null}
         {aperto ? (
           <div className="st-foto-spiega">
             <p>{motivo}</p>
             <p>Team, chat, promemoria, Conti e Lavori funzionano uguale. Le zone in basso cambiano la foto.</p>
-            <div className="st-niente3d-bottoni">
-              <button type="button" className="st-btn st-btn-pieno st-btn-mini" onClick={() => riprova(true)}>Prova il 3D leggero</button>
-              <button type="button" className="st-btn st-btn-mini" onClick={() => riprova(false)}>Prova il 3D completo</button>
-              {!spento ? <button type="button" className="st-btn st-btn-testo st-btn-mini" onClick={() => { scrivi3D("spento"); setAperto(false); }}>Resta in foto</button> : null}
-            </div>
+            {avviso ? <p><b>{avviso}</b></p> : null}
+            {puo && !avviso ? (
+              <div className="st-niente3d-bottoni">
+                <button type="button" className="st-btn st-btn-pieno st-btn-mini" onClick={() => riprova(true)}>Prova il 3D leggero</button>
+                <button type="button" className="st-btn st-btn-mini" onClick={() => riprova(false)}>Prova il 3D completo</button>
+                {perche !== "spento" ? <button type="button" className="st-btn st-btn-testo st-btn-mini" onClick={() => { scrivi3D("spento"); setAperto(false); }}>Resta in foto</button> : null}
+              </div>
+            ) : null}
           </div>
         ) : null}
       </div>

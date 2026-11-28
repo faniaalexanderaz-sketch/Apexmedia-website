@@ -807,7 +807,7 @@ body:has(.st-strato:not([data-nascosto]) .st-ufficio) .st { position: fixed; ins
 .st-foto:active { cursor: grabbing; }
 .st-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: st-foto-entra 0.5s ease-out; pointer-events: none; }
 @keyframes st-foto-entra { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
-.st-foto-avviso { position: absolute; top: 12px; right: 14px; z-index: 46; display: grid; justify-items: end; gap: 8px; max-width: min(380px, calc(100% - 28px)); }
+.st-foto-avviso { position: absolute; top: 62px; right: 14px; z-index: 46; display: grid; justify-items: end; gap: 8px; max-width: min(380px, calc(100% - 28px)); }
 .st-foto-etichetta { font: inherit; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 0; background: rgba(8, 8, 13, 0.72); color: #fff; backdrop-filter: blur(8px); cursor: pointer; }
 .st-foto-spiega { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(14px); border-radius: 18px; padding: 14px 16px; box-shadow: var(--ombra); display: grid; gap: 8px; font-size: 13.5px; color: var(--muto); cursor: default; }
 .st-foto-spiega .st-niente3d-bottoni { justify-content: flex-start; }
