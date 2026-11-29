@@ -25,27 +25,29 @@ R = Reel(T, THEME)
 add = R.add
 def hero(i, html, top, size=300, color=W, extra='', neon=False):
     return f'<div class="hero{" neon" if neon else ""}" id="{i}" data-layout-allow-overlap style="top:{top}px;font-size:{size}px;color:{color};{extra}">{html}</div>'
-def bottle(i, left, top, w):
-    return f'<div class="ob" id="{i}" data-layout-allow-overlap style="left:{left}px;top:{top}px;width:{w}px"><img src="assets/img/bottle.png"></div>'
+def bottle(i, left, top, w, src='greygoose'):
+    return f'<div class="ob" id="{i}" data-layout-allow-overlap style="left:{left}px;top:{top}px;width:{w}px"><img src="assets/img/{src}.png"></div>'
 D16 = round(T['END'] - T['epensa'], 2)   # the loop scene plays the parade clip from 0 to D16; the opening picks it up from D16
 
 # ================================================================ TRIPLE HOOK
-# 1. CONTEXT: "Questa discoteca vende una bottiglia a 500 euro." (real parade footage, a huge neon price slamming in)
+# 1. CONTEXT: "Questa discoteca vende una Grey Goose a 150 euro." (real parade footage, a huge neon price slamming in)
 add('d01', 'start', 'supermercato', f'''      {clip('a-v', 'parade.mp4', T['supermercato'], D16, 0.18)}
-      {hero('a-n', '500€', 300, 330, PINK, '', True)}''', '''    tl.fromTo("#a-v-w", { scale: 1.25 }, { scale: 1.05, duration: DUR, ease: "power2.out" }, 0);
+      {hero('a-n', '150€', 300, 330, PINK, '', True)}''', '''    tl.fromTo("#a-v-w", { scale: 1.25 }, { scale: 1.05, duration: DUR, ease: "power2.out" }, 0);
     tl.fromTo("#a-n", { scale: 1.12 }, { scale: 1, duration: 0.12, yoyo: true, repeat: 3, ease: "power2.out" }, 0);
     punch(tl, "#a-n", «cinquecento», 1.2);
     shake(tl, "#d01-cam", «cinquecento» + 0.05, 18);''', ground='dark',
     fx=[('drop', 'start', 0.0, 0.3), ('spark', 'start', 0.05, 0.14), ('light', 'start', 0.0, 0.16), ('cheer', 'start', 0.3, 0.08),
         ('register', 'cinquecento', 0.0, 0.14), ('hit', 'cinquecento', 0.0, 0.12)], cam=False)
 
-# 2. CURIOSITY: "Al supermercato costa 30." (bright supermarket shelf, slow push, a huge 30 €)
-add('d02', 'supermercato', 'eppure', f'''      <div class="img" id="b-i" data-layout-allow-overlap><img src="assets/img/shelf.png"></div>
-      <div data-layout-allow-overlap style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0) 45%)"></div>
-      {small('b-a', 'al supermercato', 300, 80, W)}
-      {hero('b-n', '30€', 400, 300, W)}''', '''    tl.fromTo("#b-i", { scale: 1.15, x: 40 }, { scale: 1.0, x: 0, duration: DUR, ease: "power2.out" }, 0);
-    tl.fromTo("#b-n", { scale: 2, opacity: 0, filter: "blur(20px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "expo.out" }, «trenta» - 0.25);''', ground='dark', tin='Z',
-    fx=[('glitch', 'supermercato', 0.0, 0.18), ('thud', 'trenta', -0.1, 0.3), ('ding', 'trenta', 0.05, 0.2)])
+# 2. CURIOSITY: "In negozio costa circa 40." (hard cut to a bright stage, the real bottle turns in 3D, a huge 40 €)
+add('d02', 'supermercato', 'eppure', f'''      <div data-layout-allow-overlap style="position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 55%, #ffffff, #e5e5ea)"></div>
+      <div data-layout-allow-overlap style="position:absolute;left:290px;top:1700px;width:500px;height:60px;border-radius:50%;background:radial-gradient(closest-side, rgba(0,0,0,0.35), rgba(0,0,0,0))"></div>
+      {bottle('b-bt', 420, 640, 240, 'greygoose')}
+      {small('b-a', 'in negozio', 280, 80, '#1d1d1f')}
+      {hero('b-n', '40€', 370, 280, '#1d1d1f')}''', '''    tl.fromTo("#b-bt", { rotationY: -60, y: 200, scale: 0.9, transformPerspective: 1400 }, { rotationY: 15, y: 0, scale: 1, duration: DUR, ease: "power3.out" }, 0);
+    tl.fromTo("#b-n", { scale: 2, opacity: 0, filter: "blur(20px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "expo.out" }, «trenta» - 0.25);
+    tl.fromTo("#b-a", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.2 }, 0.05);''', ground='white', tin='Z',
+    fx=[('glitch', 'supermercato', 0.0, 0.18), ('whoosh-short', 'supermercato', 0.05, 0.2), ('thud', 'trenta', -0.1, 0.3), ('ding', 'trenta', 0.05, 0.2)])
 
 # 3. REVERSAL: "Eppure è la cosa che vende di più in tutta la serata." (the bottle rises in 3D, number one of the night)
 ITEMS = [('birra', 0.34), ('cocktail', 0.52), ('shot', 0.44), ('bottiglia', 1.0)]
@@ -69,7 +71,7 @@ add('d04', 'resta', 'guarda', f'''      {small('d-a', 'resta fino', 420, 90, GRE
 # ================================================================ THE RITUAL
 # 5. "Guarda cosa succede quando la ordini. Le luci si abbassano." (the photoreal bottle turns in 3D, then the lights go out)
 add('d05', 'guarda', 'accendono', f'''      {small('e-a', 'quando la ordini', 300, 80, GREY)}
-      {bottle('e-bt', 330, 520, 420)}
+      {bottle('e-bt', 420, 480, 240)}
       <div id="e-dim" data-layout-allow-overlap style="position:absolute;inset:0;background:#000;opacity:0"></div>
       {hero('e-l', 'luci giù', 760, 220, W)}''', '''    tl.fromTo("#e-bt", { rotationY: -70, y: 300, transformPerspective: 1400 }, { rotationY: 20, y: 0, duration: 1.4, ease: "power3.out" }, 0.0);
     tl.fromTo("#e-a", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.22 }, 0.05);
@@ -92,7 +94,7 @@ add('d07', 'davanti', 'non', f'''      {clip('g-v', 'crowd.mp4', T['non'] - T['d
     fx=[('cheer', 'davanti', 0.1, 0.16), ('whoosh-short', 'sala', -0.5, 0.2)])
 
 # 8. "Non stai pagando la vodka. Stai pagando quei 10 secondi in cui tutti guardano te."
-add('d08', 'non', 'nel', f'''      {bottle('h-bt', 380, 400, 320)}
+add('d08', 'non', 'nel', f'''      {bottle('h-bt', 460, 380, 160)}
       <svg viewBox="0 0 400 400" width="560" height="560" style="position:absolute;left:260px;top:420px" data-layout-allow-overlap><path id="h-x" d="M40 40 L360 360 M360 40 L40 360" fill="none" stroke="{RED}" stroke-width="34" stroke-linecap="round"/></svg>
       {hero('h-a', 'non la vodka', 1100, 120, GREY)}
       {hero('h-n', '<span id="h-v">0</span>s', 420, 380, GOLD, 'opacity:0')}
@@ -128,8 +130,8 @@ add('d10', 'certe', 'espesso', f'''      {clip('j-v', 'crowd.mp4', T['espesso'] 
 
 # 11. "E spesso, appena parte la prima parata, il tavolo accanto ne ordina un'altra." (two bottles, the second one lights up, +1)
 add('d11', 'espesso', 'tu', f'''      {hero('k-t', 'il tavolo accanto', 300, 110)}
-      {bottle('k-b1', 130, 760, 330)}{spark_at('k-s1', 130, 760, 1.65, 1.3)}
-      {bottle('k-b2', 620, 760, 330)}{spark_at('k-s2', 620, 760, 1.65, 1.3)}
+      {bottle('k-b1', 170, 640, 170)}{spark_at('k-s1', 170, 640, 0.85, 1.2)}
+      {bottle('k-b2', 640, 700, 220, 'dom')}{spark_at('k-s2', 640, 700, 0.9, 1.2, 10)}
       {hero('k-p', '+1', 1450, 260, PINK, '', True)}''', sparkler_js('k-s1', 0.2, T['tu'] - T['espesso']) + '''    tl.fromTo("#k-b1", { y: 1000, rotationY: -40, transformPerspective: 1400 }, { y: 0, rotationY: 0, duration: 0.45, ease: "back.out(1.4)" }, 0.0);
     tl.fromTo("#k-t", { opacity: 0 }, { opacity: 1, duration: 0.2 }, «tavolo» - 0.4);
     tl.fromTo("#k-b2", { y: 1000, rotationY: 40, transformPerspective: 1400 }, { y: 0, rotationY: 0, duration: 0.45, ease: "back.out(1.4)" }, «ordina» - 0.55);
@@ -150,7 +152,7 @@ add('d12', 'tu', 'lezione', f'''      {hero('l-a', 'l’hai mai presa?', 320, 12
 add('d13', 'lezione', 'vendi', f'''      <div class="eyebrow" id="m-e" style="top:330px;opacity:1;color:{PINK};font-size:44px;letter-spacing:0.2em;font-weight:800">LA LEZIONE</div>
       {hero('m-a', 'non vendere', 440, 160)}
       {hero('m-b', 'solo il prodotto', 620, 110, GREY)}
-      {bottle('m-bt', 400, 860, 280)}''', '''    tl.fromTo("#m-a", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 0.3);
+      {bottle('m-bt', 440, 840, 200, 'dom')}''', '''    tl.fromTo("#m-a", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 0.3);
     tl.fromTo("#m-b", { opacity: 0 }, { opacity: 1, duration: 0.2 }, «prodotto» - 0.5);
     tl.fromTo("#m-bt", { y: 900, rotationY: 50, transformPerspective: 1400 }, { y: 0, rotationY: -15, duration: 0.5, ease: "back.out(1.3)" }, 0.5);
     tl.to("#m-bt", { opacity: 0.25, filter: "grayscale(1)", duration: 0.3 }, «prodotto» + 0.05);''', ground='dark',
@@ -178,13 +180,13 @@ add('d15', 'cta', 'mando', f'''      {small('o-a', 'scrivi nei commenti', 330, 6
 # 16. "...e ti mando come creare il tuo momento fontanella nella tua attività." (the DM, the bottle with a sparkler)
 add('d16', 'mando', 'epensa', f'''      {small('p-a', 'ti arriva in DM', 330, 66, GREY)}
       {dmcard('p', 470, 'Il tuo momento fontanella', 'come crearlo nella tua attività', dark=True, icon=PINK)}
-      {bottle('p-bt', 420, 1020, 240)}{spark_at('p-s', 420, 1020, 1.2, 1.0)}''', sparkler_js('p-s', T['fontanella'] - T['mando'] - 0.2, T['epensa'] - T['mando']) + '''    tl.fromTo("#p-dm", { y: -900, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "back.out(1.4)" }, 0.0);
+      {bottle('p-bt', 460, 1000, 160, 'dom')}{spark_at('p-s', 460, 1000, 0.65, 1.0, 10)}''', sparkler_js('p-s', T['fontanella'] - T['mando'] - 0.2, T['epensa'] - T['mando']) + '''    tl.fromTo("#p-dm", { y: -900, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "back.out(1.4)" }, 0.0);
     tl.fromTo("#p-doc", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)" }, 0.45);
     tl.fromTo("#p-bt", { y: 900, rotationY: -40, transformPerspective: 1400 }, { y: 0, rotationY: 0, duration: 0.45, ease: "back.out(1.4)" }, 0.6);''', ground='dark',
     fx=[('notif', 'mando', 0.0, 0.26), ('pop', 'mando', 0.45, 0.2), ('spark', 'fontanella', -0.2, 0.24)])
 
 # 17. loop: "E pensa che questa discoteca..." -> the opening picks the parade clip up exactly where this scene leaves it
 add('d17', 'epensa', 'END', f'''      {clip('z-v', 'parade.mp4', D16, 0.0, 0.18)}
-      {hero('z-n', '500€', 300, 330, PINK, '', True)}''', '''    tl.fromTo("#z-v-w", { scale: 1.45 }, { scale: 1.25, duration: DUR, ease: "none" }, 0);
+      {hero('z-n', '150€', 300, 330, PINK, '', True)}''', '''    tl.fromTo("#z-v-w", { scale: 1.45 }, { scale: 1.25, duration: DUR, ease: "none" }, 0);
     tl.fromTo("#z-n", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1.12, duration: DUR - 0.05, ease: "power2.in" }, 0);''', ground='dark', cam=False,
     fx=[('riser', 'epensa', -0.3, 0.2), ('spark', 'epensa', 0.2, 0.14)])

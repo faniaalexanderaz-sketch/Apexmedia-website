@@ -2392,19 +2392,19 @@ Fonte: Iyengar e Lepper, "When Choice is Demotivating", Journal of Personality a
 
 ---
 
-## 78. La bottiglia da 500 euro in discoteca (parola BOTTIGLIA) · TRIPLO HOOK
+## 78. La Grey Goose da 150 euro in discoteca (parola BOTTIGLIA) · TRIPLO HOOK
 
-Hook a 3 tempi: contesto (discoteca, bottiglia a 500 €), curiosità (al supermercato costa 30 €), ribaltamento (è la cosa che vende di più). Stile Apex (nero, scritte enormi, camera 3D) su riprese realistiche generate: la parata con le fontanelle, la sala che si gira coi telefoni, lo scaffale del supermercato, la bottiglia in 3D. Poi Veblen e il "consumo vistoso", il tavolo accanto che ne ordina un'altra. 53 s, loop invisibile: la clip della parata riparte esattamente da dove finisce. File: `apex-discoteca/renders/apex-discoteca-9x16.mp4`.
+Hook a 3 tempi: contesto (discoteca, Grey Goose a 150 €), curiosità (in negozio costa circa 40 €), ribaltamento (è la cosa che vende di più). Stile Apex (nero, scritte enormi, camera 3D) su riprese realistiche generate: la parata con le fontanelle, la sala che si gira coi telefoni, le bottiglie vere di Grey Goose e Dom Pérignon in 3D (foto fornite dal cliente). Poi Veblen e il "consumo vistoso", il tavolo accanto che ne ordina un'altra. 53 s, loop invisibile: la clip della parata riparte esattamente da dove finisce. File: `apex-discoteca/renders/apex-discoteca-9x16.mp4`.
 
 **TikTok**
 ```text
-Una bottiglia a 500 euro in discoteca. Al supermercato costa 30. Eppure è la cosa che vende di più. Tu l'hai mai presa? SÌ o NO. Scrivi BOTTIGLIA per creare il tuo "momento fontanella".
+Una Grey Goose a 150 euro in discoteca. In negozio costa circa 40. Eppure è la cosa che vende di più. Tu l'hai mai presa? SÌ o NO. Scrivi BOTTIGLIA per creare il tuo "momento fontanella".
 #discoteca #marketing #business #apexmedia
 ```
 
 **Instagram**
 ```text
-Questa discoteca vende una bottiglia a 500 euro. Al supermercato costa 30. Eppure è la cosa che vende di più in tutta la serata.
+Questa discoteca vende una Grey Goose a 150 euro. In negozio costa circa 40. Eppure è la cosa che vende di più in tutta la serata.
 
 Guarda cosa succede quando la ordini: le luci si abbassano, si accendono le fontanelle, e la bottiglia arriva in parata davanti a tutti. Tutta la sala si gira.
 
@@ -2418,6 +2418,6 @@ La lezione: non vendere solo il prodotto. Vendi il momento in cui il cliente si 
 
 Scrivi BOTTIGLIA e ti mando come creare il tuo "momento fontanella" nella tua attività.
 
-Fonte: Thorstein Veblen, "The Theory of the Leisure Class" (1899). I prezzi 500 € e 30 € sono un esempio.
+Fonte: Thorstein Veblen, "The Theory of the Leisure Class" (1899). Prezzi indicativi: in discoteca da circa 150 € (Grey Goose), in negozio circa 40 € per 70 cl (listino online 58 € con sconti). Il nome delle marche serve solo a descrivere il prodotto, nessuna collaborazione.
 #discoteca #nightlife #marketing #psicologia #business #ristorazione #imprenditori #apexmedia
 ```

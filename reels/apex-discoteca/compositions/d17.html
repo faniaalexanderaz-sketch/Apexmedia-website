@@ -68,8 +68,8 @@
   </style>
   <div id="root" data-composition-id="d17" data-width="1080" data-height="1920">
     <div id="d17-st" class="st dark" data-layout-allow-overlap>
-      <div class="vid" id="z-v-w" data-layout-allow-overlap style="transform-origin:50% 50%;"><video id="z-v" class="clip" src="assets/video/parade.mp4" data-start="0" data-duration="1.65" data-media-start="0.00" muted playsinline></video></div><div style="position:absolute;inset:0;background:rgba(0,0,0,0.18)"></div>
-      <div class="hero neon" id="z-n" data-layout-allow-overlap style="top:300px;font-size:330px;color:#ff2a6d;">500€</div>
+      <div class="vid" id="z-v-w" data-layout-allow-overlap style="transform-origin:50% 50%;"><video id="z-v" class="clip" src="assets/video/parade.mp4" data-start="0" data-duration="1.64" data-media-start="0.00" muted playsinline></video></div><div style="position:absolute;inset:0;background:rgba(0,0,0,0.18)"></div>
+      <div class="hero neon" id="z-n" data-layout-allow-overlap style="top:300px;font-size:330px;color:#ff2a6d;">150€</div>
     </div>
   </div>
   <script>
@@ -144,9 +144,9 @@
 
     const tl = gsap.timeline({ paused: true });
     enter(tl, "#d17-st", "L");
-    tl.fromTo("#z-v-w", { scale: 1.45 }, { scale: 1.25, duration: 1.65, ease: "none" }, 0);
-    tl.fromTo("#z-n", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1.12, duration: 1.65 - 0.05, ease: "power2.in" }, 0);
-    exit(tl, "#d17-st", "N", 1.48);
+    tl.fromTo("#z-v-w", { scale: 1.45 }, { scale: 1.25, duration: 1.64, ease: "none" }, 0);
+    tl.fromTo("#z-n", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1.12, duration: 1.64 - 0.05, ease: "power2.in" }, 0);
+    exit(tl, "#d17-st", "N", 1.47);
     window.__timelines["d17"] = tl;
   </script>
 </template>

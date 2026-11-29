@@ -73,7 +73,7 @@
       <div class="eyebrow" id="m-e" style="top:330px;opacity:1;color:#ff2a6d;font-size:44px;letter-spacing:0.2em;font-weight:800">LA LEZIONE</div>
       <div class="hero" id="m-a" data-layout-allow-overlap style="top:440px;font-size:160px;color:#ffffff;">non vendere</div>
       <div class="hero" id="m-b" data-layout-allow-overlap style="top:620px;font-size:110px;color:#8e8e93;">solo il prodotto</div>
-      <div class="ob" id="m-bt" data-layout-allow-overlap style="left:400px;top:860px;width:280px"><img src="assets/img/bottle.png"></div>
+      <div class="ob" id="m-bt" data-layout-allow-overlap style="left:440px;top:840px;width:200px"><img src="assets/img/dom.png"></div>
     </div>
     </div>
   </div>
@@ -149,13 +149,13 @@
 
     const tl = gsap.timeline({ paused: true });
     enter(tl, "#d13-st", "W");
-    tl.fromTo("#d13-cam", { scale: 1.0, rotationY: -3.0, rotationX: 1.6 }, { scale: 1.07, rotationY: 3.0, rotationX: -1.0, duration: 2.22, ease: "sine.inOut" }, 0);
-    tl.fromTo("#d13-bg i", { x: 260, y: -180 }, { x: -260, y: 220, duration: 2.22, ease: "none", stagger: 0 }, 0);
+    tl.fromTo("#d13-cam", { scale: 1.0, rotationY: -3.0, rotationX: 1.6 }, { scale: 1.07, rotationY: 3.0, rotationX: -1.0, duration: 2.23, ease: "sine.inOut" }, 0);
+    tl.fromTo("#d13-bg i", { x: 260, y: -180 }, { x: -260, y: 220, duration: 2.23, ease: "none", stagger: 0 }, 0);
     tl.fromTo("#m-a", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 0.3);
-    tl.fromTo("#m-b", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.48 - 0.5);
+    tl.fromTo("#m-b", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.50 - 0.5);
     tl.fromTo("#m-bt", { y: 900, rotationY: 50, transformPerspective: 1400 }, { y: 0, rotationY: -15, duration: 0.5, ease: "back.out(1.3)" }, 0.5);
-    tl.to("#m-bt", { opacity: 0.25, filter: "grayscale(1)", duration: 0.3 }, 1.48 + 0.05);
-    exit(tl, "#d13-st", "U", 2.05);
+    tl.to("#m-bt", { opacity: 0.25, filter: "grayscale(1)", duration: 0.3 }, 1.50 + 0.05);
+    exit(tl, "#d13-st", "U", 2.06);
     window.__timelines["d13"] = tl;
   </script>
 </template>

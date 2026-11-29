@@ -149,12 +149,12 @@
 
     const tl = gsap.timeline({ paused: true });
     enter(tl, "#d12-st", "R");
-    tl.fromTo("#d12-cam", { scale: 1.06, rotationY: 2.6, rotationX: 1.0 }, { scale: 1.0, rotationY: -3.0, rotationX: -1.6, duration: 3.34, ease: "sine.inOut" }, 0);
-    tl.fromTo("#d12-bg i", { x: -260, y: 180 }, { x: 260, y: -220, duration: 3.34, ease: "none", stagger: 0 }, 0);
-    tl.fromTo("#l-y", { x: -1100, rotationY: -40, transformPerspective: 1400 }, { x: 0, rotationY: 0, duration: 0.32, ease: "back.out(1.5)" }, 2.41 - 0.3);
-    tl.fromTo("#l-n", { x: 1100, rotationY: 40, transformPerspective: 1400 }, { x: 0, rotationY: 0, duration: 0.32, ease: "back.out(1.5)" }, 2.68 - 0.25);
-    tl.fromTo("#l-b", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.68 + 0.1);
-    exit(tl, "#d12-st", "W", 3.17);
+    tl.fromTo("#d12-cam", { scale: 1.06, rotationY: 2.6, rotationX: 1.0 }, { scale: 1.0, rotationY: -3.0, rotationX: -1.6, duration: 3.33, ease: "sine.inOut" }, 0);
+    tl.fromTo("#d12-bg i", { x: -260, y: 180 }, { x: 260, y: -220, duration: 3.33, ease: "none", stagger: 0 }, 0);
+    tl.fromTo("#l-y", { x: -1100, rotationY: -40, transformPerspective: 1400 }, { x: 0, rotationY: 0, duration: 0.32, ease: "back.out(1.5)" }, 2.40 - 0.3);
+    tl.fromTo("#l-n", { x: 1100, rotationY: 40, transformPerspective: 1400 }, { x: 0, rotationY: 0, duration: 0.32, ease: "back.out(1.5)" }, 2.65 - 0.25);
+    tl.fromTo("#l-b", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.65 + 0.1);
+    exit(tl, "#d12-st", "W", 3.16);
     window.__timelines["d12"] = tl;
   </script>
 </template>

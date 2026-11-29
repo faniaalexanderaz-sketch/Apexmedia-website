@@ -63,17 +63,18 @@
     .img img { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
     .bt { position: absolute; border-radius: 60px; font: 800 160px/260px "SF Pro Display"; text-align: center; }
 
-    #root { background: #000 !important; }
+    #root { background: #fff !important; }
 
   </style>
   <div id="root" data-composition-id="d02" data-width="1080" data-height="1920">
-    <div id="d02-st" class="st dark" data-layout-allow-overlap>
+    <div id="d02-st" class="st" data-layout-allow-overlap>
 <div id="d02-cam" class="cam" data-layout-allow-overlap>
       <div class="bgfx" id="d02-bg" data-layout-allow-overlap><i></i><i></i></div>
-      <div class="img" id="b-i" data-layout-allow-overlap><img src="assets/img/shelf.png"></div>
-      <div data-layout-allow-overlap style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0) 45%)"></div>
-      <div id="b-a" style="position:absolute;left:0;right:0;top:300px;text-align:center;font:600 80px/1.1 'SF Pro Display';letter-spacing:-0.02em;color:#ffffff;" data-layout-allow-overlap>al supermercato</div>
-      <div class="hero" id="b-n" data-layout-allow-overlap style="top:400px;font-size:300px;color:#ffffff;">30€</div>
+      <div data-layout-allow-overlap style="position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 55%, #ffffff, #e5e5ea)"></div>
+      <div data-layout-allow-overlap style="position:absolute;left:290px;top:1700px;width:500px;height:60px;border-radius:50%;background:radial-gradient(closest-side, rgba(0,0,0,0.35), rgba(0,0,0,0))"></div>
+      <div class="ob" id="b-bt" data-layout-allow-overlap style="left:420px;top:640px;width:240px"><img src="assets/img/greygoose.png"></div>
+      <div id="b-a" style="position:absolute;left:0;right:0;top:280px;text-align:center;font:600 80px/1.1 'SF Pro Display';letter-spacing:-0.02em;color:#1d1d1f;" data-layout-allow-overlap>in negozio</div>
+      <div class="hero" id="b-n" data-layout-allow-overlap style="top:370px;font-size:280px;color:#1d1d1f;">40€</div>
     </div>
     </div>
   </div>
@@ -149,11 +150,12 @@
 
     const tl = gsap.timeline({ paused: true });
     enter(tl, "#d02-st", "Z");
-    tl.fromTo("#d02-cam", { scale: 1.07, rotationY: 3.0, rotationX: -1.2 }, { scale: 1.0, rotationY: -2.2, rotationX: 1.6, duration: 1.50, ease: "sine.inOut" }, 0);
-    tl.fromTo("#d02-bg i", { x: -260, y: 180 }, { x: 260, y: -220, duration: 1.50, ease: "none", stagger: 0 }, 0);
-    tl.fromTo("#b-i", { scale: 1.15, x: 40 }, { scale: 1.0, x: 0, duration: 1.50, ease: "power2.out" }, 0);
-    tl.fromTo("#b-n", { scale: 2, opacity: 0, filter: "blur(20px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "expo.out" }, 1.04 - 0.25);
-    exit(tl, "#d02-st", "W", 1.33);
+    tl.fromTo("#d02-cam", { scale: 1.07, rotationY: 3.0, rotationX: -1.2 }, { scale: 1.0, rotationY: -2.2, rotationX: 1.6, duration: 1.69, ease: "sine.inOut" }, 0);
+    tl.fromTo("#d02-bg i", { x: -260, y: 180 }, { x: 260, y: -220, duration: 1.69, ease: "none", stagger: 0 }, 0);
+    tl.fromTo("#b-bt", { rotationY: -60, y: 200, scale: 0.9, transformPerspective: 1400 }, { rotationY: 15, y: 0, scale: 1, duration: 1.69, ease: "power3.out" }, 0);
+    tl.fromTo("#b-n", { scale: 2, opacity: 0, filter: "blur(20px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "expo.out" }, 1.03 - 0.25);
+    tl.fromTo("#b-a", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.2 }, 0.05);
+    exit(tl, "#d02-st", "W", 1.52);
     window.__timelines["d02"] = tl;
   </script>
 </template>
