@@ -53,33 +53,27 @@
     .duo-sh { position: absolute; left: 50%; top: 1037px; width: 1400px; height: 90px; margin-left: -700px; background: radial-gradient(closest-side, rgba(0,0,0,0.34), rgba(0,0,0,0)); transform-origin: 50% 50%; }
 
 
-    .st.nt { background: radial-gradient(120% 80% at 50% 30%, #2a0a4a 0%, #0d0221 60%, #05010f 100%); color: #fff; }
-    .nt .bgfx i:nth-child(1) { background: radial-gradient(closest-side, rgba(255,42,109,0.30), rgba(255,42,109,0)); }
-    .nt .bgfx i:nth-child(2) { background: radial-gradient(closest-side, rgba(5,217,232,0.25), rgba(5,217,232,0)); }
-    .nt .mq { -webkit-text-stroke: 4px rgba(255,255,255,0.08); }
-    .st.cr { background: #f7f0e6; color: #0a0a14; }
-    .cr .bgfx i:nth-child(1) { background: radial-gradient(closest-side, rgba(255,42,109,0.14), rgba(255,42,109,0)); }
-    .cr .bgfx i:nth-child(2) { background: radial-gradient(closest-side, rgba(5,217,232,0.16), rgba(5,217,232,0)); }
-    .neon { text-shadow: 0 0 18px currentColor, 0 0 50px currentColor; }
-    .tag { position: absolute; padding: 30px 52px 30px 90px; border-radius: 26px 90px 90px 26px; background: #f9c80e; color: #0a0a14; font: 700 120px/1 "SF Pro Display"; letter-spacing: -0.04em; border: 10px solid #0a0a14; box-shadow: 14px 14px 0 #0a0a14; white-space: nowrap; }
-    .tag::before { content: ""; position: absolute; left: 30px; top: 50%; width: 30px; height: 30px; margin-top: -15px; border-radius: 50%; background: #f7f0e6; border: 7px solid #0a0a14; box-sizing: border-box; }
-    .dn { position: absolute; width: 160px; height: 260px; }
-    .cd { position: absolute; border-radius: 40px; background: #1a0b33; border: 6px solid #05d9e8; box-shadow: 0 0 40px rgba(5,217,232,0.45); box-sizing: border-box; }
-    .bt { position: absolute; border-radius: 60px; border: 10px solid #0a0a14; box-shadow: 12px 12px 0 #0a0a14; font: 800 150px/240px "SF Pro Display"; text-align: center; box-sizing: border-box; }
-    .floor { position: absolute; left: -100px; right: -100px; top: 1560px; height: 500px; background: repeating-linear-gradient(90deg, rgba(255,42,109,0.25) 0 180px, rgba(5,217,232,0.22) 180px 360px, rgba(123,44,191,0.25) 360px 540px); transform: perspective(700px) rotateX(55deg); transform-origin: 50% 0; }
+    .dark .bgfx i:nth-child(1) { background: radial-gradient(closest-side, rgba(255,42,109,0.30), rgba(255,42,109,0)); }
+    .dark .bgfx i:nth-child(2) { background: radial-gradient(closest-side, rgba(5,217,232,0.24), rgba(5,217,232,0)); }
+    .neon { text-shadow: 0 0 24px currentColor, 0 0 70px currentColor; }
+    .hero { position: absolute; left: 0; right: 0; text-align: center; font: 800 300px/0.9 "SF Pro Display"; letter-spacing: -0.06em; color: #fff; }
+    .ob { position: absolute; }
+    .ob img { display: block; width: 100%; filter: drop-shadow(0 60px 60px rgba(0,0,0,0.7)); }
+    .img { position: absolute; inset: 0; overflow: hidden; }
+    .img img { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .bt { position: absolute; border-radius: 60px; font: 800 160px/260px "SF Pro Display"; text-align: center; }
 
-    #root { background: #0d0221 !important; }
+    #root { background: #000 !important; }
 
   </style>
   <div id="root" data-composition-id="d12" data-width="1080" data-height="1920">
-    <div id="d12-st" class="st nt" data-layout-allow-overlap>
+    <div id="d12-st" class="st dark" data-layout-allow-overlap>
 <div id="d12-cam" class="cam" data-layout-allow-overlap>
       <div class="bgfx" id="d12-bg" data-layout-allow-overlap><i></i><i></i></div>
-      <div class="eyebrow" id="l-e" style="top:300px;opacity:1;color:#ff2a6d;font-size:42px;letter-spacing:0.2em;font-weight:800">LA LEZIONE</div>
-      <div id="l-a" style="position:absolute;left:0;right:0;top:380px;text-align:center;font:700 110px/1.05 'SF Pro Display';letter-spacing:-0.045em;color:#fff;" data-layout-allow-overlap>non vendere solo</div>
-      <div id="l-b" style="position:absolute;left:0;right:0;top:510px;text-align:center;font:700 150px/1.05 'SF Pro Display';letter-spacing:-0.045em;color:#a59fc0;" data-layout-allow-overlap>il prodotto</div>
-      <div id="l-box" data-layout-allow-overlap style="position:absolute;left:340px;top:820px"><svg viewBox="0 0 400 320" width="400" height="320"><path d="M40 100 L200 40 L360 100 L200 160 Z" fill="#e2c08d" stroke="#0a0a14" stroke-width="10" stroke-linejoin="round"/><path d="M40 100 L200 160 V300 L40 240 Z" fill="#c9a46c" stroke="#0a0a14" stroke-width="10" stroke-linejoin="round"/><path d="M360 100 L200 160 V300 L360 240 Z" fill="#b58f57" stroke="#0a0a14" stroke-width="10" stroke-linejoin="round"/></svg></div>
-      <svg viewBox="0 0 400 400" width="420" height="420" style="position:absolute;left:330px;top:780px" data-layout-allow-overlap><path id="l-x" d="M50 50 L350 350 M350 50 L50 350" fill="none" stroke="#e63946" stroke-width="30" stroke-linecap="round"/></svg>
+      <div class="hero" id="l-a" data-layout-allow-overlap style="top:320px;font-size:120px;color:#ffffff;">l’hai mai presa?</div>
+      <div class="bt" id="l-y" style="left:110px;top:600px;width:860px;height:260px;background:#30d158;color:#fff" data-layout-allow-overlap>SÌ</div>
+      <div class="bt" id="l-n" style="left:110px;top:920px;width:860px;height:260px;background:#ff3b30;color:#fff" data-layout-allow-overlap>NO</div>
+      <div id="l-b" style="position:absolute;left:0;right:0;top:1260px;text-align:center;font:600 64px/1.1 'SF Pro Display';letter-spacing:-0.02em;color:#8e8e93;" data-layout-allow-overlap>scrivilo nei commenti</div>
     </div>
     </div>
   </div>
@@ -154,14 +148,13 @@
     const fold = (tl, id, a0, a1, t, d, ease) => { const o = { a: a0 }; tl.to(o, { a: a1, duration: d, ease: ease || "power3.inOut", onUpdate: () => duoSet(id, o.a) }, t); };
 
     const tl = gsap.timeline({ paused: true });
-    enter(tl, "#d12-st", "W");
-    tl.fromTo("#d12-cam", { scale: 1.06, rotationY: 2.6, rotationX: 1.0 }, { scale: 1.0, rotationY: -3.0, rotationX: -1.6, duration: 2.22, ease: "sine.inOut" }, 0);
-    tl.fromTo("#d12-bg i", { x: -260, y: 180 }, { x: 260, y: -220, duration: 2.22, ease: "none", stagger: 0 }, 0);
-    tl.fromTo("#l-a", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 0.3);
-    tl.fromTo("#l-box", { y: 900, rotation: 12 }, { y: 0, rotation: 0, duration: 0.4, ease: "back.out(1.5)" }, 0.5);
-    tl.fromTo("#l-b", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.48 - 0.4);
-    draw(tl, "#l-x", 1.48 - 0.05, 0.25);
-    exit(tl, "#d12-st", "U", 2.05);
+    enter(tl, "#d12-st", "R");
+    tl.fromTo("#d12-cam", { scale: 1.06, rotationY: 2.6, rotationX: 1.0 }, { scale: 1.0, rotationY: -3.0, rotationX: -1.6, duration: 3.34, ease: "sine.inOut" }, 0);
+    tl.fromTo("#d12-bg i", { x: -260, y: 180 }, { x: 260, y: -220, duration: 3.34, ease: "none", stagger: 0 }, 0);
+    tl.fromTo("#l-y", { x: -1100, rotationY: -40, transformPerspective: 1400 }, { x: 0, rotationY: 0, duration: 0.32, ease: "back.out(1.5)" }, 2.41 - 0.3);
+    tl.fromTo("#l-n", { x: 1100, rotationY: 40, transformPerspective: 1400 }, { x: 0, rotationY: 0, duration: 0.32, ease: "back.out(1.5)" }, 2.68 - 0.25);
+    tl.fromTo("#l-b", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.68 + 0.1);
+    exit(tl, "#d12-st", "W", 3.17);
     window.__timelines["d12"] = tl;
   </script>
 </template>

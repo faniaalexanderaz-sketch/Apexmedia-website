@@ -53,32 +53,27 @@
     .duo-sh { position: absolute; left: 50%; top: 1037px; width: 1400px; height: 90px; margin-left: -700px; background: radial-gradient(closest-side, rgba(0,0,0,0.34), rgba(0,0,0,0)); transform-origin: 50% 50%; }
 
 
-    .st.nt { background: radial-gradient(120% 80% at 50% 30%, #2a0a4a 0%, #0d0221 60%, #05010f 100%); color: #fff; }
-    .nt .bgfx i:nth-child(1) { background: radial-gradient(closest-side, rgba(255,42,109,0.30), rgba(255,42,109,0)); }
-    .nt .bgfx i:nth-child(2) { background: radial-gradient(closest-side, rgba(5,217,232,0.25), rgba(5,217,232,0)); }
-    .nt .mq { -webkit-text-stroke: 4px rgba(255,255,255,0.08); }
-    .st.cr { background: #f7f0e6; color: #0a0a14; }
-    .cr .bgfx i:nth-child(1) { background: radial-gradient(closest-side, rgba(255,42,109,0.14), rgba(255,42,109,0)); }
-    .cr .bgfx i:nth-child(2) { background: radial-gradient(closest-side, rgba(5,217,232,0.16), rgba(5,217,232,0)); }
-    .neon { text-shadow: 0 0 18px currentColor, 0 0 50px currentColor; }
-    .tag { position: absolute; padding: 30px 52px 30px 90px; border-radius: 26px 90px 90px 26px; background: #f9c80e; color: #0a0a14; font: 700 120px/1 "SF Pro Display"; letter-spacing: -0.04em; border: 10px solid #0a0a14; box-shadow: 14px 14px 0 #0a0a14; white-space: nowrap; }
-    .tag::before { content: ""; position: absolute; left: 30px; top: 50%; width: 30px; height: 30px; margin-top: -15px; border-radius: 50%; background: #f7f0e6; border: 7px solid #0a0a14; box-sizing: border-box; }
-    .dn { position: absolute; width: 160px; height: 260px; }
-    .cd { position: absolute; border-radius: 40px; background: #1a0b33; border: 6px solid #05d9e8; box-shadow: 0 0 40px rgba(5,217,232,0.45); box-sizing: border-box; }
-    .bt { position: absolute; border-radius: 60px; border: 10px solid #0a0a14; box-shadow: 12px 12px 0 #0a0a14; font: 800 150px/240px "SF Pro Display"; text-align: center; box-sizing: border-box; }
-    .floor { position: absolute; left: -100px; right: -100px; top: 1560px; height: 500px; background: repeating-linear-gradient(90deg, rgba(255,42,109,0.25) 0 180px, rgba(5,217,232,0.22) 180px 360px, rgba(123,44,191,0.25) 360px 540px); transform: perspective(700px) rotateX(55deg); transform-origin: 50% 0; }
+    .dark .bgfx i:nth-child(1) { background: radial-gradient(closest-side, rgba(255,42,109,0.30), rgba(255,42,109,0)); }
+    .dark .bgfx i:nth-child(2) { background: radial-gradient(closest-side, rgba(5,217,232,0.24), rgba(5,217,232,0)); }
+    .neon { text-shadow: 0 0 24px currentColor, 0 0 70px currentColor; }
+    .hero { position: absolute; left: 0; right: 0; text-align: center; font: 800 300px/0.9 "SF Pro Display"; letter-spacing: -0.06em; color: #fff; }
+    .ob { position: absolute; }
+    .ob img { display: block; width: 100%; filter: drop-shadow(0 60px 60px rgba(0,0,0,0.7)); }
+    .img { position: absolute; inset: 0; overflow: hidden; }
+    .img img { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .bt { position: absolute; border-radius: 60px; font: 800 160px/260px "SF Pro Display"; text-align: center; }
 
-    #root { background: #f7f0e6 !important; }
+    #root { background: #000 !important; }
 
   </style>
   <div id="root" data-composition-id="d02" data-width="1080" data-height="1920">
-    <div id="d02-st" class="st cr" data-layout-allow-overlap>
+    <div id="d02-st" class="st dark" data-layout-allow-overlap>
 <div id="d02-cam" class="cam" data-layout-allow-overlap>
       <div class="bgfx" id="d02-bg" data-layout-allow-overlap><i></i><i></i></div>
-      <div data-layout-allow-overlap style="position:absolute;left:60px;right:60px;top:1240px;height:40px;border-radius:12px;background:#c9c2b4;border:8px solid #0a0a14"></div>
-      <svg id="b-bt" viewBox="0 0 200 520" width="180" height="468" style="position:absolute;left:440px;top:740px;overflow:visible" data-layout-allow-overlap><rect x="78" y="10" width="44" height="40" rx="8" fill="#f9c80e" stroke="#0a0a14" stroke-width="8"/><path d="M82 50 H118 V150 Q180 190 180 260 V490 Q180 510 160 510 H40 Q20 510 20 490 V260 Q20 190 82 150 Z" fill="#1e2a3a" stroke="#0a0a14" stroke-width="10" stroke-linejoin="round"/><path d="M44 260 Q44 200 92 176" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity="0.45"/><rect x="38" y="300" width="124" height="130" rx="14" fill="#f9c80e" stroke="#0a0a14" stroke-width="8"/><path d="M60 340 H140 M70 372 H130 M80 400 H120" stroke="#0a0a14" stroke-width="10" stroke-linecap="round"/></svg><svg id="b-x1" viewBox="0 0 200 520" width="150" height="390" style="position:absolute;left:130px;top:820px;overflow:visible" data-layout-allow-overlap><rect x="78" y="10" width="44" height="40" rx="8" fill="#f9c80e" stroke="#0a0a14" stroke-width="8"/><path d="M82 50 H118 V150 Q180 190 180 260 V490 Q180 510 160 510 H40 Q20 510 20 490 V260 Q20 190 82 150 Z" fill="#1e2a3a" stroke="#0a0a14" stroke-width="10" stroke-linejoin="round"/><path d="M44 260 Q44 200 92 176" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity="0.45"/><rect x="38" y="300" width="124" height="130" rx="14" fill="#f9c80e" stroke="#0a0a14" stroke-width="8"/><path d="M60 340 H140 M70 372 H130 M80 400 H120" stroke="#0a0a14" stroke-width="10" stroke-linecap="round"/></svg><svg id="b-x2" viewBox="0 0 200 520" width="150" height="390" style="position:absolute;left:780px;top:820px;overflow:visible" data-layout-allow-overlap><rect x="78" y="10" width="44" height="40" rx="8" fill="#f9c80e" stroke="#0a0a14" stroke-width="8"/><path d="M82 50 H118 V150 Q180 190 180 260 V490 Q180 510 160 510 H40 Q20 510 20 490 V260 Q20 190 82 150 Z" fill="#1e2a3a" stroke="#0a0a14" stroke-width="10" stroke-linejoin="round"/><path d="M44 260 Q44 200 92 176" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity="0.45"/><rect x="38" y="300" width="124" height="130" rx="14" fill="#f9c80e" stroke="#0a0a14" stroke-width="8"/><path d="M60 340 H140 M70 372 H130 M80 400 H120" stroke="#0a0a14" stroke-width="10" stroke-linecap="round"/></svg>
-      <div class="tag" id="b-t" style="left:330px;top:1340px">30 €</div>
-      <div id="b-a" style="position:absolute;left:0;right:0;top:330px;text-align:center;font:600 80px/1.1 'SF Pro Display';letter-spacing:-0.02em;color:#7a746b;" data-layout-allow-overlap>al supermercato</div>
+      <div class="img" id="b-i" data-layout-allow-overlap><img src="assets/img/shelf.png"></div>
+      <div data-layout-allow-overlap style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0) 45%)"></div>
+      <div id="b-a" style="position:absolute;left:0;right:0;top:300px;text-align:center;font:600 80px/1.1 'SF Pro Display';letter-spacing:-0.02em;color:#ffffff;" data-layout-allow-overlap>al supermercato</div>
+      <div class="hero" id="b-n" data-layout-allow-overlap style="top:400px;font-size:300px;color:#ffffff;">30€</div>
     </div>
     </div>
   </div>
@@ -153,12 +148,12 @@
     const fold = (tl, id, a0, a1, t, d, ease) => { const o = { a: a0 }; tl.to(o, { a: a1, duration: d, ease: ease || "power3.inOut", onUpdate: () => duoSet(id, o.a) }, t); };
 
     const tl = gsap.timeline({ paused: true });
-    enter(tl, "#d02-st", "W");
+    enter(tl, "#d02-st", "Z");
     tl.fromTo("#d02-cam", { scale: 1.07, rotationY: 3.0, rotationX: -1.2 }, { scale: 1.0, rotationY: -2.2, rotationX: 1.6, duration: 1.50, ease: "sine.inOut" }, 0);
     tl.fromTo("#d02-bg i", { x: -260, y: 180 }, { x: 260, y: -220, duration: 1.50, ease: "none", stagger: 0 }, 0);
-    tl.fromTo("#b-bt, #b-x1, #b-x2", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2, stagger: 0.05 }, 0.0);
-    tl.fromTo("#b-t", { y: -1500, rotation: -25 }, { y: 0, rotation: -6, duration: 0.42, ease: "back.out(1.4)" }, 1.04 - 0.4);
-    exit(tl, "#d02-st", "U", 1.33);
+    tl.fromTo("#b-i", { scale: 1.15, x: 40 }, { scale: 1.0, x: 0, duration: 1.50, ease: "power2.out" }, 0);
+    tl.fromTo("#b-n", { scale: 2, opacity: 0, filter: "blur(20px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "expo.out" }, 1.04 - 0.25);
+    exit(tl, "#d02-st", "W", 1.33);
     window.__timelines["d02"] = tl;
   </script>
 </template>

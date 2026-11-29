@@ -2394,7 +2394,7 @@ Fonte: Iyengar e Lepper, "When Choice is Demotivating", Journal of Personality a
 
 ## 78. La bottiglia da 500 euro in discoteca (parola BOTTIGLIA) · TRIPLO HOOK
 
-Hook a 3 tempi: contesto (discoteca, bottiglia a 500 €), curiosità (al supermercato costa 30 €), ribaltamento (è la cosa che vende di più). Motion graphics neon: dal primo fotogramma drop di bassi, fasci di luce, fontanelle accese sulla bottiglia, folla che salta. Poi la parata con la cameriera, la sala che si gira, Veblen e il "consumo vistoso", il tavolo accanto che ne ordina un'altra. 53 s, loop: "E pensa che questa discoteca..." riporta a "Questa discoteca vende una bottiglia a 500 euro". File: `apex-discoteca/renders/apex-discoteca-9x16.mp4`.
+Hook a 3 tempi: contesto (discoteca, bottiglia a 500 €), curiosità (al supermercato costa 30 €), ribaltamento (è la cosa che vende di più). Stile Apex (nero, scritte enormi, camera 3D) su riprese realistiche generate: la parata con le fontanelle, la sala che si gira coi telefoni, lo scaffale del supermercato, la bottiglia in 3D. Poi Veblen e il "consumo vistoso", il tavolo accanto che ne ordina un'altra. 53 s, loop invisibile: la clip della parata riparte esattamente da dove finisce. File: `apex-discoteca/renders/apex-discoteca-9x16.mp4`.
 
 **TikTok**
 ```text
