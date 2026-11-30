@@ -2392,13 +2392,13 @@ Fonte: Iyengar e Lepper, "When Choice is Demotivating", Journal of Personality a
 
 ---
 
-## 78. La Grey Goose da 150 euro in discoteca (parola BOTTIGLIA) · TRIPLO HOOK
+## 78. La Grey Goose da 150 euro in discoteca: le 3 mosse (parola BOTTIGLIA) · TRIPLO HOOK
 
-Hook a 3 tempi: contesto (discoteca, Grey Goose a 150 €), curiosità (in negozio costa circa 40 €), ribaltamento (è la cosa che vende di più). Stile Apex (nero, scritte enormi, camera 3D) su riprese realistiche generate: la parata con le fontanelle, la sala che si gira coi telefoni, le bottiglie vere di Grey Goose e Dom Pérignon in 3D (foto fornite dal cliente). Poi Veblen e il "consumo vistoso", il tavolo accanto che ne ordina un'altra. 53 s, loop invisibile: la clip della parata riparte esattamente da dove finisce. File: `apex-discoteca/renders/apex-discoteca-9x16.mp4`.
+Hook a 3 tempi: contesto (discoteca, Grey Goose a 150 €), curiosità (in negozio costa circa 40 €), ribaltamento (è la cosa che vende di più). Poi i costi del locale e il guadagno a bottiglia, e le 3 mosse (prezzo alto, rito, contagio) con capitoli giganti in 3D. Stile Apex su riprese realistiche generate, bottiglie vere di Grey Goose e Dom Pérignon (foto del cliente), sottotitoli animati parola per parola con font diversi sulle parole chiave. 74 s, loop: la clip della parata riparte da dove finisce. File: `apex-discoteca/renders/apex-discoteca-9x16.mp4`.
 
 **TikTok**
 ```text
-Una Grey Goose a 150 euro in discoteca. In negozio costa circa 40. Eppure è la cosa che vende di più. Tu l'hai mai presa? SÌ o NO. Scrivi BOTTIGLIA per creare il tuo "momento fontanella".
+Una Grey Goose a 150 euro in discoteca. In negozio costa circa 40. Eppure è la cosa che vende di più. Il trucco sta in 3 mosse. Tu l'hai mai presa? SÌ o NO. Scrivi BOTTIGLIA per il tuo "momento fontanella".
 #discoteca #marketing #business #apexmedia
 ```
 
@@ -2406,11 +2406,13 @@ Una Grey Goose a 150 euro in discoteca. In negozio costa circa 40. Eppure è la 
 ```text
 Questa discoteca vende una Grey Goose a 150 euro. In negozio costa circa 40. Eppure è la cosa che vende di più in tutta la serata.
 
-Guarda cosa succede quando la ordini: le luci si abbassano, si accendono le fontanelle, e la bottiglia arriva in parata davanti a tutti. Tutta la sala si gira.
+E una discoteca ha un sacco di costi: affitto, DJ, sicurezza, camerieri, luci, SIAE. Ma su ogni bottiglia così ci guadagna circa 100 euro. Come fa a venderne così tante? Con 3 mosse.
 
-Non stai pagando la vodka. Stai pagando quei 10 secondi in cui tutti guardano te.
+1. Il prezzo alto. Non spaventa: fa parte dello spettacolo. Nel 1899 l'economista Thorstein Veblen lo chiamava "consumo vistoso": certe cose le compriamo proprio perché costano tanto, e gli altri lo sanno.
 
-Nel 1899 l'economista americano Thorstein Veblen lo chiamava "consumo vistoso": certe cose le compriamo proprio perché costano tanto, e gli altri lo vedono. E spesso, appena parte la prima parata, il tavolo accanto ne ordina un'altra.
+2. Il rito. Luci giù, fontanelle accese, la bottiglia arriva in parata davanti a tutti. Non stai pagando la vodka: stai pagando i 10 secondi in cui tutti guardano te.
+
+3. Il contagio. Spesso, appena parte la prima parata, il tavolo accanto vuole fare di più. E ordina un Dom Pérignon, da 300 euro in su.
 
 Tu l'hai mai presa una bottiglia in discoteca? Scrivi SÌ o NO.
 
@@ -2418,6 +2420,6 @@ La lezione: non vendere solo il prodotto. Vendi il momento in cui il cliente si 
 
 Scrivi BOTTIGLIA e ti mando come creare il tuo "momento fontanella" nella tua attività.
 
-Fonte: Thorstein Veblen, "The Theory of the Leisure Class" (1899). Prezzi indicativi: in discoteca da circa 150 € (Grey Goose), in negozio circa 40 € per 70 cl (listino online 58 € con sconti). Il nome delle marche serve solo a descrivere il prodotto, nessuna collaborazione.
+Fonte: Thorstein Veblen, "The Theory of the Leisure Class" (1899). Prezzi indicativi: Grey Goose in discoteca circa 150 €, in negozio circa 40 € (70 cl); Dom Pérignon in discoteca da 300 €. Il guadagno di circa 100 € è un calcolo (150 − 40, meno le fontanelle). I nomi delle marche servono solo a descrivere i prodotti, nessuna collaborazione.
 #discoteca #nightlife #marketing #psicologia #business #ristorazione #imprenditori #apexmedia
 ```

@@ -53,27 +53,36 @@
     .duo-sh { position: absolute; left: 50%; top: 1037px; width: 1400px; height: 90px; margin-left: -700px; background: radial-gradient(closest-side, rgba(0,0,0,0.34), rgba(0,0,0,0)); transform-origin: 50% 50%; }
 
 
+    @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Bebas"; src: url("assets/fonts/bebas-neue-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Monoton"; src: url("assets/fonts/monoton-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Playfair"; font-style: italic; font-weight: 400; src: url("assets/fonts/playfair-display-latin-400-italic.woff2") format("woff2"); }
+    @font-face { font-family: "Playfair"; font-style: italic; font-weight: 700; src: url("assets/fonts/playfair-display-latin-700-italic.woff2") format("woff2"); }
+
     .dark .bgfx i:nth-child(1) { background: radial-gradient(closest-side, rgba(255,42,109,0.30), rgba(255,42,109,0)); }
     .dark .bgfx i:nth-child(2) { background: radial-gradient(closest-side, rgba(5,217,232,0.24), rgba(5,217,232,0)); }
     .neon { text-shadow: 0 0 24px currentColor, 0 0 70px currentColor; }
     .hero { position: absolute; left: 0; right: 0; text-align: center; font: 800 300px/0.9 "SF Pro Display"; letter-spacing: -0.06em; color: #fff; }
+    .anton { font-family: "Anton"; font-weight: 400; letter-spacing: 0; }
+    .bebas { font-family: "Bebas"; font-weight: 400; letter-spacing: 0.02em; }
+    .play { font-family: "Playfair"; font-style: italic; font-weight: 700; letter-spacing: -0.01em; }
     .ob { position: absolute; }
     .ob img { display: block; width: 100%; filter: drop-shadow(0 60px 60px rgba(0,0,0,0.7)); }
-    .img { position: absolute; inset: 0; overflow: hidden; }
-    .img img { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
-    .bt { position: absolute; border-radius: 60px; font: 800 160px/260px "SF Pro Display"; text-align: center; }
+    .bt { position: absolute; border-radius: 60px; font: 400 200px/260px "Anton"; text-align: center; }
+    .rc { position: absolute; left: 190px; top: 380px; width: 700px; padding: 50px 60px 60px; background: #f4efe4; border-radius: 10px; box-shadow: 0 40px 80px rgba(0,0,0,0.6); font: 700 52px/1 "SF Pro Display"; color: #1d1d1f; transform-origin: 50% 0; }
+    .rc .ln { display: flex; justify-content: space-between; padding: 18px 0; border-bottom: 4px dashed #cfc6b3; }
+    .rc .ln i { font-style: normal; color: #ff3b30; }
+    .flash { position: absolute; inset: 0; background: #fff; opacity: 0; mix-blend-mode: screen; }
 
     #root { background: #000 !important; }
 
   </style>
-  <div id="root" data-composition-id="d05" data-width="1080" data-height="1920">
-    <div id="d05-st" class="st dark" data-layout-allow-overlap>
-<div id="d05-cam" class="cam" data-layout-allow-overlap>
-      <div class="bgfx" id="d05-bg" data-layout-allow-overlap><i></i><i></i></div>
-      <div id="e-a" style="position:absolute;left:0;right:0;top:300px;text-align:center;font:600 80px/1.1 'SF Pro Display';letter-spacing:-0.02em;color:#8e8e93;" data-layout-allow-overlap>quando la ordini</div>
-      <div class="ob" id="e-bt" data-layout-allow-overlap style="left:420px;top:480px;width:240px"><img src="assets/img/greygoose.png"></div>
-      <div id="e-dim" data-layout-allow-overlap style="position:absolute;inset:0;background:#000;opacity:0"></div>
-      <div class="hero" id="e-l" data-layout-allow-overlap style="top:760px;font-size:220px;color:#ffffff;">luci giù</div>
+  <div id="root" data-composition-id="s13" data-width="1080" data-height="1920">
+    <div id="s13-st" class="st dark" data-layout-allow-overlap>
+<div id="s13-cam" class="cam" data-layout-allow-overlap>
+      <div class="bgfx" id="s13-bg" data-layout-allow-overlap><i></i><i></i></div>
+      <div class="vid" id="m-v-w" data-layout-allow-overlap style="transform-origin:50% 50%;"><video id="m-v" class="clip" src="assets/video/crowd.mp4" data-start="0" data-duration="1.20" data-media-start="0.60" muted playsinline></video></div><div style="position:absolute;inset:0;background:rgba(0,0,0,0.15)"></div>
+      <div class="hero anton" id="m-t" data-layout-allow-overlap style="top:300px;font-size:190px;color:#ffffff;text-shadow:0 10px 50px rgba(0,0,0,0.8)">TUTTI<br>GUARDANO</div>
     </div>
     </div>
   </div>
@@ -148,14 +157,12 @@
     const fold = (tl, id, a0, a1, t, d, ease) => { const o = { a: a0 }; tl.to(o, { a: a1, duration: d, ease: ease || "power3.inOut", onUpdate: () => duoSet(id, o.a) }, t); };
 
     const tl = gsap.timeline({ paused: true });
-    enter(tl, "#d05-st", "I");
-    tl.fromTo("#d05-cam", { scale: 1.0, rotationY: -3.0, rotationX: 1.6 }, { scale: 1.07, rotationY: 3.0, rotationX: -1.0, duration: 3.21, ease: "sine.inOut" }, 0);
-    tl.fromTo("#d05-bg i", { x: 260, y: -180 }, { x: -260, y: 220, duration: 3.21, ease: "none", stagger: 0 }, 0);
-    tl.fromTo("#e-bt", { rotationY: -70, y: 300, transformPerspective: 1400 }, { rotationY: 20, y: 0, duration: 1.4, ease: "power3.out" }, 0.0);
-    tl.fromTo("#e-a", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.22 }, 0.05);
-    tl.to("#e-dim", { opacity: 0.92, duration: 0.12 }, 1.89 - 0.05);
-    tl.fromTo("#e-l", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.2, ease: "expo.out" }, 1.89 + 0.05);
-    exit(tl, "#d05-st", "S", 3.04);
-    window.__timelines["d05"] = tl;
+    enter(tl, "#s13-st", "W");
+    tl.fromTo("#s13-cam", { scale: 1.0, rotationY: -3.0, rotationX: 1.6 }, { scale: 1.07, rotationY: 3.0, rotationX: -1.0, duration: 1.20, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s13-bg i", { x: 260, y: -180 }, { x: -260, y: 220, duration: 1.20, ease: "none", stagger: 0 }, 0);
+    tl.fromTo("#m-v-w", { scale: 1.0, rotation: -2 }, { scale: 1.18, rotation: 1, duration: 1.20, ease: "sine.inOut" }, 0);
+    tl.fromTo("#m-t", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 0.46 - 0.4);
+    exit(tl, "#s13-st", "U", 1.03);
+    window.__timelines["s13"] = tl;
   </script>
 </template>

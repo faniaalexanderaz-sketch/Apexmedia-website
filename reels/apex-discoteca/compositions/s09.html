@@ -53,27 +53,41 @@
     .duo-sh { position: absolute; left: 50%; top: 1037px; width: 1400px; height: 90px; margin-left: -700px; background: radial-gradient(closest-side, rgba(0,0,0,0.34), rgba(0,0,0,0)); transform-origin: 50% 50%; }
 
 
+    @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Bebas"; src: url("assets/fonts/bebas-neue-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Monoton"; src: url("assets/fonts/monoton-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Playfair"; font-style: italic; font-weight: 400; src: url("assets/fonts/playfair-display-latin-400-italic.woff2") format("woff2"); }
+    @font-face { font-family: "Playfair"; font-style: italic; font-weight: 700; src: url("assets/fonts/playfair-display-latin-700-italic.woff2") format("woff2"); }
+
     .dark .bgfx i:nth-child(1) { background: radial-gradient(closest-side, rgba(255,42,109,0.30), rgba(255,42,109,0)); }
     .dark .bgfx i:nth-child(2) { background: radial-gradient(closest-side, rgba(5,217,232,0.24), rgba(5,217,232,0)); }
     .neon { text-shadow: 0 0 24px currentColor, 0 0 70px currentColor; }
     .hero { position: absolute; left: 0; right: 0; text-align: center; font: 800 300px/0.9 "SF Pro Display"; letter-spacing: -0.06em; color: #fff; }
+    .anton { font-family: "Anton"; font-weight: 400; letter-spacing: 0; }
+    .bebas { font-family: "Bebas"; font-weight: 400; letter-spacing: 0.02em; }
+    .play { font-family: "Playfair"; font-style: italic; font-weight: 700; letter-spacing: -0.01em; }
     .ob { position: absolute; }
     .ob img { display: block; width: 100%; filter: drop-shadow(0 60px 60px rgba(0,0,0,0.7)); }
-    .img { position: absolute; inset: 0; overflow: hidden; }
-    .img img { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
-    .bt { position: absolute; border-radius: 60px; font: 800 160px/260px "SF Pro Display"; text-align: center; }
+    .bt { position: absolute; border-radius: 60px; font: 400 200px/260px "Anton"; text-align: center; }
+    .rc { position: absolute; left: 190px; top: 380px; width: 700px; padding: 50px 60px 60px; background: #f4efe4; border-radius: 10px; box-shadow: 0 40px 80px rgba(0,0,0,0.6); font: 700 52px/1 "SF Pro Display"; color: #1d1d1f; transform-origin: 50% 0; }
+    .rc .ln { display: flex; justify-content: space-between; padding: 18px 0; border-bottom: 4px dashed #cfc6b3; }
+    .rc .ln i { font-style: normal; color: #ff3b30; }
+    .flash { position: absolute; inset: 0; background: #fff; opacity: 0; mix-blend-mode: screen; }
 
     #root { background: #000 !important; }
 
   </style>
-  <div id="root" data-composition-id="d12" data-width="1080" data-height="1920">
-    <div id="d12-st" class="st dark" data-layout-allow-overlap>
-<div id="d12-cam" class="cam" data-layout-allow-overlap>
-      <div class="bgfx" id="d12-bg" data-layout-allow-overlap><i></i><i></i></div>
-      <div class="hero" id="l-a" data-layout-allow-overlap style="top:320px;font-size:120px;color:#ffffff;">l’hai mai presa?</div>
-      <div class="bt" id="l-y" style="left:110px;top:600px;width:860px;height:260px;background:#30d158;color:#fff" data-layout-allow-overlap>SÌ</div>
-      <div class="bt" id="l-n" style="left:110px;top:920px;width:860px;height:260px;background:#ff3b30;color:#fff" data-layout-allow-overlap>NO</div>
-      <div id="l-b" style="position:absolute;left:0;right:0;top:1260px;text-align:center;font:600 64px/1.1 'SF Pro Display';letter-spacing:-0.02em;color:#8e8e93;" data-layout-allow-overlap>scrivilo nei commenti</div>
+  <div id="root" data-composition-id="s09" data-width="1080" data-height="1920">
+    <div id="s09-st" class="st dark" data-layout-allow-overlap>
+<div id="s09-cam" class="cam" data-layout-allow-overlap>
+      <div class="bgfx" id="s09-bg" data-layout-allow-overlap><i></i><i></i></div><div class="mq" id="s09-mq" data-layout-allow-overlap>1899 · 1899 · 1899 · 1899 · 1899 · </div>
+      <div class="hero anton" id="i-y" data-layout-allow-overlap style="top:300px;font-size:300px;color:#f9c80e;">1899</div>
+      <div class="card" id="i-c" style="left:110px;top:720px;width:860px;height:280px;border-radius:50px;background:#1c1c1e" data-layout-allow-overlap>
+        <div style="position:absolute;left:50px;top:50px;width:180px;height:180px;border-radius:50%;background:#2c2c2e;font:400 80px/180px Bebas;color:#fff;text-align:center">TV</div>
+        <div style="position:absolute;left:270px;top:60px;font:800 72px/1.05 'SF Pro Display';color:#fff">Thorstein Veblen</div>
+        <div style="position:absolute;left:272px;top:160px;font:600 44px/1 'SF Pro Display';color:#8e8e93">economista · Stati Uniti</div>
+      </div>
+      <div class="hero play neon" id="i-s" data-layout-allow-overlap style="top:1080px;font-size:150px;color:#ff2a6d;transform:rotate(-4deg)">consumo<br>vistoso</div>
     </div>
     </div>
   </div>
@@ -148,13 +162,14 @@
     const fold = (tl, id, a0, a1, t, d, ease) => { const o = { a: a0 }; tl.to(o, { a: a1, duration: d, ease: ease || "power3.inOut", onUpdate: () => duoSet(id, o.a) }, t); };
 
     const tl = gsap.timeline({ paused: true });
-    enter(tl, "#d12-st", "R");
-    tl.fromTo("#d12-cam", { scale: 1.06, rotationY: 2.6, rotationX: 1.0 }, { scale: 1.0, rotationY: -3.0, rotationX: -1.6, duration: 3.33, ease: "sine.inOut" }, 0);
-    tl.fromTo("#d12-bg i", { x: -260, y: 180 }, { x: 260, y: -220, duration: 3.33, ease: "none", stagger: 0 }, 0);
-    tl.fromTo("#l-y", { x: -1100, rotationY: -40, transformPerspective: 1400 }, { x: 0, rotationY: 0, duration: 0.32, ease: "back.out(1.5)" }, 2.40 - 0.3);
-    tl.fromTo("#l-n", { x: 1100, rotationY: 40, transformPerspective: 1400 }, { x: 0, rotationY: 0, duration: 0.32, ease: "back.out(1.5)" }, 2.65 - 0.25);
-    tl.fromTo("#l-b", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.65 + 0.1);
-    exit(tl, "#d12-st", "W", 3.16);
-    window.__timelines["d12"] = tl;
+    enter(tl, "#s09-st", "K");
+    tl.fromTo("#s09-cam", { scale: 1.0, rotationY: -3.0, rotationX: 1.6 }, { scale: 1.07, rotationY: 3.0, rotationX: -1.0, duration: 5.14, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s09-bg i", { x: 260, y: -180 }, { x: -260, y: 220, duration: 5.14, ease: "none", stagger: 0 }, 0);
+    tl.fromTo("#s09-mq", { x: -1400 }, { x: 0, duration: 5.14, ease: "none" }, 0);
+    tl.fromTo("#i-y", { scale: 2.2, opacity: 0, rotationX: 80, transformPerspective: 1200 }, { scale: 1, opacity: 1, rotationX: 0, duration: 0.32, ease: "back.out(1.6)" }, 0.0);
+    tl.fromTo("#i-c", { y: 1200, rotationY: 30, transformPerspective: 1400 }, { y: 0, rotationY: 0, duration: 0.42, ease: "back.out(1.2)" }, 1.13 - 0.3);
+    tl.fromTo("#i-s", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.26, ease: "power4.in" }, 3.98 - 0.2);
+    exit(tl, "#s09-st", "D", 4.97);
+    window.__timelines["s09"] = tl;
   </script>
 </template>

@@ -1,7 +1,10 @@
-KEYS = [('cinquecento', '150'), ('supermercato', 'negozio'), ('trenta', '40'), ('eppure', 'eppure'), ('piu', 'più'), ('serata', 'serata'), ('resta', 'resta'),
-        ('attivita', 'attività'), ('guarda', 'guarda'), ('ordini', 'ordini'), ('luci', 'luci'), ('accendono', 'accendono'), ('fontanelle', 'fontanelle'),
-        ('bottiglia2', 'bottiglia'), ('arriva', 'arriva'), ('davanti', 'davanti'), ('sala', 'sala'), ('gira', 'gira'), ('non', 'non'), ('vodka', 'vodka'),
-        ('dieci', 'dieci'), ('guardano', 'guardano'), ('nel', 'nel'), ('anno', '1899'), ('economista', 'economista'), ('veblen', 'weyblen'), ('consumo', 'consumo'),
-        ('certe', 'certe'), ('costano', 'costano'), ('altri', 'altri'), ('espesso', 'espesso'), ('parata', 'parata'), ('tavolo', 'tavolo'), ('ordina', 'ordina'),
-        ('tu', 'tu'), ('discoteca2', 'discoteca'), ('si', 'sì'), ('no', 'no'), ('lezione', 'lezione'), ('prodotto', 'prodotto'), ('vendi', 'vendi'),
-        ('importante', 'importante'), ('cta', 'scrivi'), ('bottigliaK', 'bottiglia'), ('mando', 'mando'), ('fontanella', 'fontanella'), ('epensa', 'pensa')]
+KEYS = [('cento50', '150'), ('negozio', 'negozio'), ('quaranta', '40'), ('eppure', 'eppure'), ('piu', 'più'), ('serata', 'serata'),
+        ('attenzione', 'attenzione'), ('costi', 'costi'), ('affitto', 'affitto'), ('dj', 'dj'), ('sicurezza', 'sicurezza'), ('camerieri', 'camerieri'),
+        ('luci', 'luci'), ('siae', 'cia'), ('ma', 'ma'), ('bottiglia', 'bottiglia'), ('guadagna', 'guadagna'), ('cento', '100'), ('come', 'come'),
+        ('tante', 'tante'), ('con', 'con'), ('tre', 'tre'), ('resta', 'eresta'), ('attivita', 'attività'), ('mossa1', 'mossa'), ('prezzo', 'prezzo'),
+        ('spaventa', 'spaventa'), ('spettacolo', 'spettacolo'), ('nel', 'nel'), ('economista', 'economista'), ('veblen', 'veblen'), ('consumo', 'consumo'),
+        ('certe', 'certe'), ('costano', 'costano'), ('altri', 'altri'), ('mossa2', 'mossa'), ('rito', 'rito'), ('luci2', 'luci'), ('accendono', 'accendono'),
+        ('arriva', 'arriva'), ('tutta', 'tutta'), ('sala', 'sala'), ('non', 'non'), ('vodka', 'vodka'), ('dieci', 'dieci'), ('guardano', 'guardano'),
+        ('mossa3', 'mossa'), ('contagio', 'contagio'), ('tavolo', 'tavolo'), ('ordina', 'eordina'), ('dom', 'dom'), ('trecento', '300'), ('tu', 'tu'),
+        ('si', 'sì'), ('no', 'no'), ('lezione', 'lezione'), ('prodotto', 'prodotto'), ('vendi', 'vendi'), ('importante', 'importante'), ('cta', 'scrivi'),
+        ('bottigliaK', 'bottiglia'), ('mando', 'mando'), ('fontanella', 'fontanella'), ('epensa', 'epensa')]
