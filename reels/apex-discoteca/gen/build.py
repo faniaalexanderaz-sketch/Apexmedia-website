@@ -1,6 +1,4 @@
-# builds apex-discoteca (scenes + the caption layer)
-import scenes, captions
-from times import T
+# builds apex-discoteca (scenes only: the big keyword titles are in the scenes, no running captions)
+import scenes
 P = '/home/user/Apexmedia-website/reels/apex-discoteca/'
 scenes.R.build(P, bed=scenes.BED, root=scenes.ROOT)
-captions.make(P, hide=[(T['cta'] - 0.1, T['epensa'])])
