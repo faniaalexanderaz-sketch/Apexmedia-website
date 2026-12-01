@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+/* YBD Studio: colori del brand. Su Panna lime/corallo/lilla non si usano come testo
+   (contrasto troppo basso): solo come fondo con testo Inchiostro sopra. */
+@theme {
+  --color-ink: #16121f;
+  --color-ink-2: #201a2c;
+  --color-ink-3: #2c2539;
+  --color-panna: #f6f1e7;
+  --color-panna-2: #ebe4d4;
+  --color-lime: #d4ff3a;
+  --color-corallo: #ff5a4e;
+  --color-corallo-scuro: #c8372d;
+  --color-lilla: #b9a8ff;
+  --color-fumo: #b8b0c6; /* testo secondario su Inchiostro: 8.9:1 */
+  --color-grafite: #5a5366; /* testo secondario su Panna: 6.6:1 */
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-scatto: cubic-bezier(0.2, 1.4, 0.4, 1);
+  --ease-uscita: cubic-bezier(0.4, 0, 1, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --wrap: min(1240px, 100% - 32px);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --wrap: min(1240px, 100% - 64px);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-panna);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.wrap {
+  width: var(--wrap);
+  margin-inline: auto;
+}
+
+.titolo {
+  font-family: var(--font-display);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.occhiello {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Sezioni: una per schermata su desktop, crescono con il contenuto sul telefono */
+.sezione {
+  padding-block: clamp(72px, 10vw, 128px);
+}
+
+.chiara {
+  background: var(--color-panna);
+  color: var(--color-ink);
+  color-scheme: light;
+}
+
+/* Pulsanti: rispondono a scatto al passaggio e si schiacciano al tocco */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-weight: 650;
+  font-size: 16px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 180ms var(--ease-scatto),
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 180ms ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(1px) scale(0.97);
+  transition-duration: 80ms;
+}
+.btn .freccia {
+  transition: transform 200ms var(--ease-scatto);
+}
+.btn:hover .freccia {
+  transform: translateX(4px);
+}
+.btn-lime {
+  background: var(--color-lime);
+  color: var(--color-ink);
+  box-shadow: 0 0 0 0 rgb(212 255 58 / 0);
+}
+.btn-lime:hover {
+  box-shadow: 0 10px 30px -10px rgb(212 255 58 / 0.6);
+}
+.btn-linea {
+  border: 1.5px solid currentColor;
+}
+.btn-linea:hover {
+  background: var(--color-panna);
+  color: var(--color-ink);
+  border-color: var(--color-panna);
+}
+.chiara .btn-linea:hover {
+  background: var(--color-ink);
+  color: var(--color-panna);
+  border-color: var(--color-ink);
+}
+.btn-ink {
+  background: var(--color-ink);
+  color: var(--color-panna);
+}
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Link con sottolineatura che si disegna */
+.link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size 220ms var(--ease-scatto);
+}
+.link:hover {
+  background-size: 100% 1.5px;
+}
+
+/* Schede cliccabili: salgono di 2px */
+.scheda-link {
+  transition:
+    transform 200ms var(--ease-scatto),
+    box-shadow 200ms ease;
+}
+.scheda-link:hover {
+  transform: translateY(-2px);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-lime);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.chiara :focus-visible {
+  outline-color: var(--color-ink);
+}
+
+/* Telefono che contiene i video demo: misura fissa, niente salti di layout */
+.telefono {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--color-ink-2);
+  box-shadow:
+    0 0 0 6px #0c0a12,
+    0 0 0 7px rgb(246 241 231 / 0.12),
+    0 30px 60px -20px rgb(0 0 0 / 0.6);
+}
+.telefono video,
+.telefono img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Elementi che entrano a scatto (li muove Movimento.tsx; senza JS restano visibili) */
+.js [data-scatto] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* Muro di video: due colonne che scorrono piano */
+@keyframes muro-su {
+  to {
+    transform: translateY(-50%);
+  }
+}
+.muro-colonna {
+  animation: muro-su 38s linear infinite;
+}
+.muro-colonna.lenta {
+  animation-duration: 46s;
+  animation-direction: reverse;
+}
+.muro:hover .muro-colonna,
+.muro[data-pausa="1"] .muro-colonna {
+  animation-play-state: paused;
+}
+
+/* Apertura con il logo (1 s, una volta per visita) */
+@keyframes intro-via {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.intro {
+  animation: intro-via 1.15s ease forwards;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-scatto] {
+    opacity: 1;
+    transform: none;
+  }
+  .muro-colonna {
+    animation: none;
+  }
+  .intro {
+    display: none;
+  }
+}
+
+/* Logo animato: Y e B scattano su, la D arriva da sinistra e lascia la scia (1 s) */
+@keyframes l-su {
+  0% { transform: translateY(40px); opacity: 0; }
+  60% { transform: translateY(-6px); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes l-dentro {
+  0% { transform: translateX(-90px); opacity: 0; }
+  55% { transform: translateX(8px); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes l-traccia {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes l-appare {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.logo-anim .l-y { animation: l-su 420ms var(--ease-scatto) both; }
+.logo-anim .l-b { animation: l-su 420ms var(--ease-scatto) 90ms both; }
+.logo-anim .l-d { animation: l-dentro 520ms var(--ease-scatto) 200ms both; }
+.logo-anim .l-scia1,
+.logo-anim .l-scia2 { stroke-dasharray: 1; animation: l-traccia 380ms ease-out 520ms both; }
+.logo-anim .l-scia2 { animation-delay: 600ms; }
+.logo-anim .l-tacca { animation: l-appare 200ms ease-out 700ms both; }
+.logo-anim-studio { animation: l-appare 260ms ease-out 640ms both; }
+.marchio-hover:hover .l-d { animation: l-dentro 420ms var(--ease-scatto); }
