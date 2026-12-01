@@ -37,6 +37,11 @@ html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
+/* Lenis gestisce lo scroll: quello "smooth" del browser lo farebbe tremare */
+html.lenis,
+html.lenis body {
+  scroll-behavior: auto;
+}
 
 body {
   background: var(--color-ink);

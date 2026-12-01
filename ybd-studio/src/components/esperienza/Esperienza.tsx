@@ -8,10 +8,13 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 import { POSE, S, decidiQualita, type Qualita } from "./stato";
 import Fiducia from "@/components/Fiducia";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
+// sul telefono la barra di Safari che entra/esce non deve ricalcolare tutto (causa scatti)
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 // la scena 3D arriva dopo: titolo e pulsante sono già lì
 const Scena = dynamic(() => import("./Scena"), { ssr: false });
@@ -60,7 +63,12 @@ export default function Esperienza() {
       // ---- la timeline 3D guidata dallo scroll ----
       const tl = gsap.timeline({
         defaults: { ease: "none" },
-        scrollTrigger: { trigger: "#esperienza", start: "top top", end: "bottom bottom", scrub: S.ridotto ? true : 0.6 },
+        scrollTrigger: {
+          trigger: "#esperienza",
+          start: "top top",
+          end: "bottom bottom",
+          scrub: S.ridotto || !matchMedia("(pointer: coarse)").matches ? true : 0.35,
+        },
       });
       const posa = (p: { c: readonly number[]; t: readonly number[]; tel: readonly number[] }) => ({
         cx: p.c[0], cy: p.c[1], cz: p.c[2], tx: p.t[0], ty: p.t[1], tz: p.t[2], dxTel: p.tel[0], dyTel: p.tel[1],
@@ -140,7 +148,7 @@ export default function Esperienza() {
   return (
     <div ref={radice}>
       {/* lo sfondo: immagine renderizzata dalla scena, poi il canvas WebGL fisso dietro tutta la pagina */}
-      <div className="fixed inset-0 -z-0" aria-hidden="true">
+      <div className="fixed inset-x-0 top-0 -z-0 h-[100lvh]" aria-hidden="true">
         <picture>
           <source media="(max-aspect-ratio: 9/10)" srcSet="/3d/statica-tel.webp" />
           <img

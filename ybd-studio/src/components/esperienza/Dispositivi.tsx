@@ -83,7 +83,7 @@ export const Schermo = forwardRef<THREE.Mesh, PropsSchermo>(function Schermo(
       const visibile = Math.abs(ndc.x) < 1.15 && Math.abs(ndc.y) < 1.15 && ndc.z < 1;
       if (visibile) chiedi(slug, a / (1 + v.distanceTo(camera.position)));
     }
-  });
+  }, -1);
 
   return (
     <mesh
@@ -158,7 +158,7 @@ export function Laptop({
     // il coperchio ruota sulla cerniera: 0 = chiuso, 1 = aperto a 108°
     if (cerniera.current) cerniera.current.rotation.x = -THREE.MathUtils.degToRad(108) * a;
     if (luce.current) luce.current.intensity = acceso() * 1.3 * Math.min(1, a * 1.4);
-  });
+  }, -2);
 
   return (
     <group {...resto}>

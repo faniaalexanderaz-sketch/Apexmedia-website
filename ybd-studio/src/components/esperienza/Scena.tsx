@@ -30,7 +30,7 @@ const TELEFONI = [
 
 const SPIRALE = { centro: [1.6, 0, -0.8] as const, raggio: 2.35, passoAngolo: 0.72, passoY: 0.86, base: 2.4, scala: 1.25 };
 
-const smorza = (dt: number, k: number) => (S.cattura ? 1 : 1 - Math.exp(-dt * k));
+const smorza = (dt: number, k: number) => (S.cattura ? 1 : 1 - Math.exp(-Math.min(dt, 0.1) * k));
 const vA = new THREE.Vector3();
 const vB = new THREE.Vector3();
 const vC = new THREE.Vector3();
@@ -59,7 +59,7 @@ function Camera({ schermo, video }: { schermo: React.RefObject<THREE.Mesh | null
       cam.fov = fov;
       cam.updateProjectionMatrix();
     }
-    tempo.current += dt;
+    tempo.current += Math.min(dt, 0.1);
 
     // posa di base (animata da GSAP), allontanata sul telefono verticale
     vA.set(S.cx, S.cy, S.cz);
@@ -163,7 +163,7 @@ function Telefoni() {
       g.scale.setScalar(1 + (SPIRALE.scala - 1) * k);
       g.visible = TELEFONI[i].tavolo !== null || ki > 0.001;
     });
-  });
+  }, -2);
 
   return (
     <>
@@ -300,7 +300,7 @@ export default function Scena({ qualita, onPronta }: { qualita: Qualita; onPront
   const segnalato = useRef(false);
   // un solo ciclo per tutto: il ticker di GSAP muove Lenis, ScrollTrigger e poi disegna la scena
   useEffect(() => {
-    (window as unknown as { __ybdPasso?: (ms: number) => void }).__ybdPasso = (ms) => advance(ms);
+    (window as unknown as { __ybdPasso?: (ms: number) => void }).__ybdPasso = (ms) => advance(ms / 1000);
     return () => {
       delete (window as unknown as { __ybdPasso?: unknown }).__ybdPasso;
     };
@@ -317,7 +317,8 @@ export default function Scena({ qualita, onPronta }: { qualita: Qualita; onPront
         toneMappingExposure: 1.1,
         preserveDrawingBuffer: false,
       }}
-      onCreated={({ gl }) => {
+      onCreated={({ gl, camera }) => {
+        (window as unknown as { __ybdCam?: THREE.Camera }).__ybdCam = camera;
         gl.setClearColor(FONDO);
         // diagnostica (draw call, triangoli) per le misure
         (window as unknown as { __ybdGl?: THREE.WebGLRenderer }).__ybdGl = gl;
