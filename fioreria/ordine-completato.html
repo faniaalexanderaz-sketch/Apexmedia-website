@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Grazie per il tuo ordine — Antica Fioreria del Centro</title>
+  <title>Grazie per il tuo ordine · Antica Fioreria del Centro</title>
   <meta name="robots" content="noindex" />
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" href="favicon-192.png" type="image/png" />
@@ -81,108 +81,130 @@
   <script src="cookie.js"></script>
   <script src="auth.js"></script>
   <script>
+    /* Questa pagina NON conferma niente da sola: chiede al server se il
+       pagamento è davvero riuscito (api/esito-pagamento, sola lettura).
+       L'ordine vero lo crea solo il webhook firmato di Stripe. Il
+       riepilogo e la conversione per Google Ads partono solo se il
+       pagamento risulta incassato, con l'importo letto da Stripe. */
     (function () {
-      /* contrassegno: nota diversa, si paga il corriere alla consegna */
-      if (/[?&]contrassegno=1(&|$)/.test(location.search)) {
-        document.getElementById('esitoNota').textContent =
-          'Pagamento alla consegna: tieni pronto l’importo indicato in contanti o con carta per il corriere. Riceverai comunque un’email di conferma con il riepilogo del tuo ordine.';
-      }
+      var $ = function (id) { return document.getElementById(id); };
+      var q = location.search;
+      var mSessione = q.match(/[?&]sessione=(cs_[A-Za-z0-9_]+)/);
+      var mNumero = q.match(/[?&]numero=([A-Z0-9-]{6,12})/);
+      var contrassegno = /[?&]contrassegno=1(&|$)/.test(q);
 
-      /* numero ordine: dalla sessione Stripe (?sessione=) o dal contrassegno
-         (?numero=, già calcolato dall'endpoint) — stesse ultime 8 cifre
-         mostrate nell'email di conferma */
-      var numeroOrdine = null;
-      var mSessione = location.search.match(/[?&]sessione=([^&]+)/);
-      var mNumero = location.search.match(/[?&]numero=([^&]+)/);
-      if (mSessione) numeroOrdine = decodeURIComponent(mSessione[1]).slice(-8).toUpperCase();
-      else if (mNumero) numeroOrdine = decodeURIComponent(mNumero[1]);
-
-      if (numeroOrdine) {
-        var elNumero = document.getElementById('esitoNumeroOrdine');
-        elNumero.textContent = 'Ordine #' + numeroOrdine;
-        elNumero.hidden = false;
-      }
-
-      /* riepilogo: dall'ordine pending (con sconto) o dal carrello */
       var ordine = null;
       try { ordine = JSON.parse(localStorage.getItem('afc-ordine-pending')); } catch (e) {}
-      if (!ordine) {
-        var cart = [];
-        try { cart = JSON.parse(localStorage.getItem('afc-cart') || '[]'); } catch (e) {}
-        if (cart.length) {
-          ordine = {
-            items: cart,
-            totale: cart.reduce(function (s, r) { return s + r.prezzo * r.qty; }, 0),
-            sconto: 0, coupon: null, data: new Date().toISOString()
-          };
-        }
+
+      function euro(n) { return '€ ' + (Number.isInteger(n) ? n : n.toFixed(2).replace('.', ',')); }
+
+      function testi(eyebrow, titoloHtml, lede, nota) {
+        document.querySelector('.esito .eyebrow').textContent = eyebrow;
+        document.querySelector('.esito h1').innerHTML = titoloHtml;
+        document.querySelector('.esito .lede').textContent = lede;
+        if (nota != null) $('esitoNota').textContent = nota;
       }
 
-      if (ordine && ordine.items.length) {
-        var lista = document.getElementById('riepilogoLista');
+      function mostraNumero(numero) {
+        $('esitoNumeroOrdine').textContent = 'Ordine #' + numero;
+        $('esitoNumeroOrdine').hidden = false;
+        var link = $('linkTraccia');
+        var email = ordine && ordine.email;
+        link.href = 'traccia-ordine.html?numero=' + encodeURIComponent(numero) + (email ? '&email=' + encodeURIComponent(email) : '');
+        link.hidden = false;
+      }
+
+      function mostraRiepilogo(totaleEuro) {
+        if (!ordine || !ordine.items || !ordine.items.length) return;
+        var lista = $('riepilogoLista');
         ordine.items.forEach(function (r) {
           var li = document.createElement('li');
-          li.innerHTML = '<span class="ri-nome"></span><span class="ri-prezzo">' +
-            r.qty + ' × € ' + r.prezzo + '</span>';
+          li.innerHTML = '<span class="ri-nome"></span><span class="ri-prezzo"></span>';
           li.querySelector('.ri-nome').textContent = r.nome;
+          li.querySelector('.ri-prezzo').textContent = r.qty + ' × ' + euro(Number(r.prezzo) || 0);
           lista.appendChild(li);
         });
-        if (ordine.spedizione) {
-          var liSped = document.createElement('li');
-          liSped.innerHTML = '<span class="ri-nome">Spedizione assicurata</span><span class="ri-prezzo">€ ' + ordine.spedizione + '</span>';
-          lista.appendChild(liSped);
-        }
-        if (ordine.contrassegno) {
-          var liCod = document.createElement('li');
-          liCod.innerHTML = '<span class="ri-nome">Contrassegno alla consegna</span><span class="ri-prezzo">€ ' + ordine.contrassegno + '</span>';
-          lista.appendChild(liCod);
-        }
-        var t = ordine.totale;
-        var tot = '€ ' + (Number.isInteger(t) ? t : t.toFixed(2).replace('.', ','));
-        if (ordine.sconto) tot += ' (coupon −' + ordine.sconto + '%)';
-        document.getElementById('riepilogoTotale').textContent = tot;
-        document.getElementById('riepilogo').hidden = false;
+        [['Spedizione assicurata', ordine.spedizione], ['Contrassegno alla consegna', ordine.contrassegno]].forEach(function (x) {
+          if (!x[1]) return;
+          var li = document.createElement('li');
+          li.innerHTML = '<span class="ri-nome"></span><span class="ri-prezzo"></span>';
+          li.querySelector('.ri-nome').textContent = x[0];
+          li.querySelector('.ri-prezzo').textContent = euro(Number(x[1]));
+          lista.appendChild(li);
+        });
+        $('riepilogoTotale').textContent = euro(totaleEuro) + (ordine.sconto ? ' (coupon −' + ordine.sconto + '%)' : '');
+        $('riepilogo').hidden = false;
+      }
 
-        /* registra nello storico dell'account e consuma il coupon */
-        if (typeof AFC !== 'undefined' && AFC.utenteCorrente()) {
+      /* conversione: una volta sola per ordine, solo con consenso cookie */
+      function tracciaAcquisto(id, totaleEuro) {
+        var fatti = [];
+        try { fatti = JSON.parse(localStorage.getItem('afc-acquisti-tracciati') || '[]'); } catch (e) {}
+        if (fatti.indexOf(id) !== -1) return;
+        fatti.push(id);
+        localStorage.setItem('afc-acquisti-tracciati', JSON.stringify(fatti.slice(-20)));
+        if (typeof AFC_COOKIE === 'undefined') return;
+        AFC_COOKIE.dataLayerPush({
+          event: 'purchase',
+          ecommerce: {
+            transaction_id: id, value: totaleEuro, currency: 'EUR',
+            items: (ordine && ordine.items || []).map(function (r) {
+              return { item_id: r.slug || r.extra || r.nome, item_name: r.nome, item_variant: r.taglia || undefined, price: r.prezzo, quantity: r.qty };
+            })
+          }
+        });
+      }
+
+      function concluso(numero, totaleEuro) {
+        mostraNumero(numero);
+        mostraRiepilogo(totaleEuro);
+        tracciaAcquisto(numero, totaleEuro);
+        if (ordine && typeof AFC !== 'undefined' && AFC.utenteCorrente()) {
           AFC.registraOrdine(ordine);
           if (ordine.coupon) AFC.segnaCouponUsato(ordine.coupon);
         }
-
-        /* evento di acquisto per Google Ads/Analytics (via Tag Manager) —
-           parte solo se l'utente ha accettato i cookie di misurazione */
-        if (typeof AFC_COOKIE !== 'undefined') {
-          var m = location.search.match(/[?&]sessione=([^&]+)/);
-          AFC_COOKIE.dataLayerPush({
-            event: 'purchase',
-            ecommerce: {
-              transaction_id: m ? m[1] : String(Date.now()),
-              value: t,
-              currency: 'EUR',
-              items: ordine.items.map(function (r) {
-                return { item_name: r.nome, price: r.prezzo, quantity: r.qty };
-              })
-            }
-          });
-        }
+        localStorage.removeItem('afc-cart');
+        localStorage.removeItem('afc-ordine-pending');
+        localStorage.removeItem('afc-coupon-attivo');
       }
 
-      /* bottone "Traccia il tuo ordine": sempre visibile dopo un ordine,
-         account o no. Se abbiamo numero ed email li precompiliamo nel
-         link; altrimenti si apre la pagina di ricerca vuota e il
-         cliente inserisce i dati a mano (li trova nell'email di conferma) */
-      var emailOrdine = ordine && ordine.consegna ? ordine.consegna.email : null;
-      var linkTraccia = document.getElementById('linkTraccia');
-      var parametriTraccia = [];
-      if (numeroOrdine) parametriTraccia.push('numero=' + encodeURIComponent(numeroOrdine));
-      if (emailOrdine) parametriTraccia.push('email=' + encodeURIComponent(emailOrdine));
-      linkTraccia.href = 'traccia-ordine.html' + (parametriTraccia.length ? '?' + parametriTraccia.join('&') : '');
-      linkTraccia.hidden = false;
+      /* 1) contrassegno: l'ordine è già registrato dal server */
+      if (contrassegno && mNumero) {
+        $('esitoNota').textContent = 'Paghi alla consegna: tieni pronto l’importo in contanti o con carta per il corriere. Ti arriva comunque un’email con il riepilogo.';
+        concluso(mNumero[1], ordine ? Number(ordine.totale) || 0 : 0);
+        return;
+      }
 
-      /* ordine concluso: si riparte puliti */
-      localStorage.removeItem('afc-cart');
-      localStorage.removeItem('afc-ordine-pending');
-      localStorage.removeItem('afc-coupon-attivo');
+      /* 2) pagamento online: si chiede l'esito al server */
+      if (mSessione) {
+        testi('Un attimo', 'Controllo il <em>pagamento</em>…', 'Ci vuole un secondo.', '');
+        fetch('/api/esito-pagamento?sessione=' + encodeURIComponent(mSessione[1]))
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (d && d.pagato) {
+              testi('Ordine confermato', 'Grazie per il tuo <em>ordine</em>.',
+                'La tua composizione viene imballata con cura e affidata al corriere: in 48/72 ore è da te, come appena uscita dalla bottega.',
+                'Ti abbiamo mandato un’email con il riepilogo dell’ordine.');
+              concluso(d.numeroOrdine, d.totaleCentesimi / 100);
+            } else if (d && d.inAttesa) {
+              testi('Pagamento in elaborazione', 'Ci siamo <em>quasi</em>.',
+                'La banca sta ancora confermando il pagamento. Appena arriva ti mandiamo l’email di conferma.', '');
+              mostraNumero(d.numeroOrdine);
+            } else {
+              throw new Error('non pagato');
+            }
+          })
+          .catch(function () {
+            testi('Pagamento non completato', 'Il pagamento non è <em>andato a buon fine</em>.',
+              'Non ti abbiamo addebitato nulla e il carrello è ancora lì. Puoi riprovare o scriverci su WhatsApp.', '');
+            var a = document.querySelector('.esito-azioni .btn-primary');
+            a.href = 'checkout.html'; a.textContent = 'Torna al pagamento';
+          });
+        return;
+      }
+
+      /* 3) nessun ordine da mostrare (pagina aperta a mano) */
+      location.replace('index.html');
     })();
   </script>
   <a class="whatsapp-float" href="https://wa.me/393273370547?text=Ciao%21%20Vorrei%20informazioni%20su%20una%20composizione." target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp">

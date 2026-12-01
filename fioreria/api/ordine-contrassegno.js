@@ -1,148 +1,80 @@
 /* =============================================================
-   ANTICA FIORERIA DEL CENTRO — ordine con pagamento alla consegna
-   Il contrassegno non passa da Stripe: qui registriamo subito
-   l'ordine, scaliamo le scorte e mandiamo la conferma via email —
-   esattamente come fa il webhook di Stripe dopo un pagamento
-   online, ma nel momento stesso dell'ordine, perché qui il
-   pagamento vero avviene di persona al corriere.
-   Il sovrapprezzo del contrassegno è fisso — € 15, uguale per
-   tutti gli ordini — e non viene mai scontato dal coupon.
+   ANTICA FIORERIA DEL CENTRO: ordine con pagamento alla consegna
+   Il contrassegno non passa da Stripe: l'ordine si registra subito
+   (si paga di persona al corriere). Come per il pagamento online,
+   dal sito arrivano solo articoli, coupon e dati di consegna: il
+   totale lo calcola il server. Limiti per IP ed email per evitare
+   ordini finti che bloccano le scorte.
    ============================================================= */
-const { sql, assicuraSchema } = require('./_db');
+const crypto = require('crypto');
+const { assicuraSchema } = require('./_db');
 const { inviaEmail } = require('./_email');
-const { afcProdotto } = require('../prodotti');
-const { emailConfermaOrdine, rigaArticolo, rigaExtra } = require('./_email-template');
+const { calcolaOrdine, nomeArticolo, registraOrdine, ErroreOrdine } = require('./_prezzi');
+const { leggiBody, ipRichiesta, dentroIlLimite, emailValida, validaConsegna, escapeHtml } = require('./_sicurezza');
+const { emailConfermaOrdine, rigaArticolo, rigaExtra, euro } = require('./_email-template');
 
-const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const COSTO_CONTRASSEGNO_CENT = 1500; // € 15, fisso per tutti
+/* numero d'ordine casuale e non indovinabile (niente numeri in fila) */
+function nuovoNumeroOrdine() {
+  var alfabeto = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  var b = crypto.randomBytes(8), s = '';
+  for (var i = 0; i < 8; i++) s += alfabeto[b[i] % alfabeto.length];
+  return s;
+}
 
 module.exports = async function handler(req, res) {
-  if (req.method !== 'POST') {
-    res.status(405).json({ error: 'Metodo non consentito' });
-    return;
-  }
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Metodo non consentito' });
 
-  var body = req.body || {};
-  if (typeof body === 'string') {
-    try { body = JSON.parse(body); } catch (e) {
-      res.status(400).json({ error: 'Richiesta non valida' });
-      return;
-    }
-  }
+  var body = leggiBody(req);
+  if (!body) return res.status(400).json({ error: 'Richiesta non valida' });
 
-  var items = Array.isArray(body.items) ? body.items : [];
-  if (!items.length) {
-    res.status(400).json({ error: 'Il carrello è vuoto' });
-    return;
-  }
-  if (items.length > 30) {
-    res.status(400).json({ error: 'Troppi articoli nel carrello' });
-    return;
-  }
+  var email = String(body.email || '').trim().toLowerCase();
+  if (!emailValida(email)) return res.status(400).json({ error: 'Serve un\'email valida per la conferma d\'ordine.' });
+  var v = validaConsegna(body.consegna);
+  if (v.errore) return res.status(400).json({ error: v.errore });
+  var c = v.consegna;
 
   try {
     await assicuraSchema();
+    if (!(await dentroIlLimite('cod-ip:' + ipRichiesta(req), 4, 60)) ||
+        !(await dentroIlLimite('cod-email:' + email, 3, 24 * 60))) {
+      return res.status(429).json({ error: 'Hai già fatto diversi ordini in contrassegno: per altri scrivici su WhatsApp, ti aiutiamo subito.' });
+    }
 
-    var scorteAttuali = {};
-    var righeScorte = (await sql`SELECT slug, quantita FROM prodotti_scorte`);
-    righeScorte.forEach(function (r) { scorteAttuali[r.slug] = r.quantita; });
+    var ordine = await calcolaOrdine(body.items, { coupon: body.coupon, email: email, contrassegno: true });
+    var numeroOrdine = nuovoNumeroOrdine();
+    var messaggio = (c.messaggio ? c.messaggio + '\n' : '') + '[Pagamento: contrassegno alla consegna]';
 
-    // coupon: stessa percentuale, stesso limite prudenziale del pagamento online
-    var scontoCoupon = Math.max(0, Math.min(20, parseInt(body.couponPct, 10) || 0));
-    var scorteRichieste = {};
-    var articoliDaScalare = [];
-    var totaleCentesimi = 0;
-
-    items.forEach(function (r) {
-      var nome = String(r.nome || 'Bouquet').slice(0, 120);
-      var prezzoPieno = Math.round(Number(r.prezzo) * 100);
-      var qty = Math.max(1, Math.min(20, parseInt(r.qty, 10) || 1));
-      if (!isFinite(prezzoPieno) || prezzoPieno < 100 || prezzoPieno > 100000) {
-        throw new Error('Importo non valido per "' + nome + '"');
-      }
-      var prezzo = Math.round(prezzoPieno * (1 - scontoCoupon / 100));
-      if (prezzo < 50) prezzo = 50;
-      totaleCentesimi += prezzo * qty;
-
-      var slug = typeof r.slug === 'string' ? r.slug.slice(0, 40) : null;
-      if (slug) {
-        scorteRichieste[slug] = (scorteRichieste[slug] || 0) + qty;
-        if (Object.prototype.hasOwnProperty.call(scorteAttuali, slug) &&
-            scorteRichieste[slug] > scorteAttuali[slug]) {
-          throw new Error('«' + nome + '» non è più disponibile in questa quantità');
-        }
-        articoliDaScalare.push([slug, qty]);
-      }
+    var id = await registraOrdine({
+      chiave: 'COD-' + numeroOrdine, numeroOrdine: numeroOrdine, email: email, articoli: ordine.articoli,
+      totaleCent: ordine.totaleCent, nome: c.nome, telefono: c.telefono, via: c.via, cap: c.cap,
+      citta: c.citta, messaggio: messaggio, giorno: c.giorno || null,
+      coupon: ordine.coupon ? ordine.coupon.codice : null
     });
+    if (!id) throw new Error('Numero ordine duplicato');
 
-    // il contrassegno sostituisce la spedizione assicurata (12/15€): non si
-    // paga due volte, quindi qui non si aggiunge mai — solo il sovrapprezzo fisso
-    totaleCentesimi += COSTO_CONTRASSEGNO_CENT;
-
-    var consegna = body.consegna || {};
-    var emailCliente = EMAIL_OK.test(body.email || '') ? body.email : null;
-
-    for (var i = 0; i < articoliDaScalare.length; i++) {
-      await sql`UPDATE prodotti_scorte
-                SET quantita = GREATEST(0, quantita - ${articoliDaScalare[i][1]})
-                WHERE slug = ${articoliDaScalare[i][0]}`;
+    try {
+      var righeArticoli = ordine.articoli.map(function (a) { return rigaArticolo(nomeArticolo(a), a[1]); }).join('');
+      var righeExtra = rigaExtra('Contrassegno alla consegna (spedizione inclusa)', euro(ordine.contrassegnoCent));
+      var indirizzoHtml = [c.nome, c.via, c.cap + ' ' + c.citta].map(escapeHtml).join('<br/>');
+      await inviaEmail({
+        to: email,
+        subject: 'Il tuo ordine è confermato · Antica Fioreria del Centro',
+        html: emailConfermaOrdine({
+          numeroOrdine: numeroOrdine, email: email, righeArticoli: righeArticoli, righeExtra: righeExtra,
+          totaleCentesimi: ordine.totaleCent,
+          avviso: 'Pagamento alla consegna: tieni pronto l\'importo in contanti o con carta per il corriere.',
+          indirizzoHtml: indirizzoHtml
+        })
+      });
+    } catch (err) {
+      console.error('Invio email conferma fallito:', err.message);
     }
 
-    var idOrdine = 'COD-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
-    var numeroOrdine = idOrdine.slice(-8).toUpperCase();
-    var messaggio = (String(consegna.messaggio || '').slice(0, 360) +
-      ' [Pagamento: contrassegno alla consegna, +€15]').trim().slice(0, 400);
-
-    await sql`INSERT INTO ordini
-      (sessione_stripe, numero_ordine, email, articoli, totale_centesimi, nome_ricevente, telefono, via, cap, citta, messaggio)
-      VALUES (
-        ${idOrdine},
-        ${numeroOrdine},
-        ${emailCliente},
-        ${JSON.stringify(articoliDaScalare)},
-        ${totaleCentesimi},
-        ${String(consegna.nome || '').slice(0, 200)},
-        ${String(consegna.telefono || '').slice(0, 60)},
-        ${String(consegna.via || '').slice(0, 200)},
-        ${String(consegna.cap || '').slice(0, 20)},
-        ${String(consegna.citta || '').slice(0, 100)},
-        ${messaggio}
-      )`;
-
-    // email di conferma: se SENDGRID_API_KEY non è configurata, inviaEmail
-    // non fa nulla — non deve mai far fallire la registrazione dell'ordine
-    if (emailCliente) {
-      try {
-        var righeArticoli = articoliDaScalare.map(function (a) {
-          var prod = afcProdotto(a[0]);
-          return rigaArticolo(prod ? prod.nome : a[0], a[1]);
-        }).join('');
-
-        var righeExtra = rigaExtra('Contrassegno alla consegna (spedizione inclusa)', '€ 15,00');
-
-        var indirizzoHtml = [consegna.nome, consegna.via, [consegna.cap, consegna.citta].filter(Boolean).join(' ')]
-          .filter(Boolean).join('<br/>') || null;
-
-        await inviaEmail({
-          to: emailCliente,
-          subject: 'Il tuo ordine è confermato — Antica Fioreria del Centro',
-          html: emailConfermaOrdine({
-            numeroOrdine: numeroOrdine,
-            email: emailCliente,
-            righeArticoli: righeArticoli,
-            righeExtra: righeExtra,
-            totaleCentesimi: totaleCentesimi,
-            avviso: 'Pagamento alla consegna: tieni pronto l\'importo in contanti o con carta per il corriere.',
-            indirizzoHtml: indirizzoHtml
-          })
-        });
-      } catch (err) {
-        console.error('Invio email conferma fallito:', err.message);
-      }
-    }
-
-    res.status(200).json({ ok: true, ordine: idOrdine, numeroOrdine: numeroOrdine });
+    return res.status(200).json({ ok: true, numeroOrdine: numeroOrdine, totaleCentesimi: ordine.totaleCent });
   } catch (err) {
-    res.status(500).json({ error: err.message || 'Errore imprevisto' });
+    if (err instanceof ErroreOrdine) return res.status(409).json({ error: err.message, codice: err.codice });
+    console.error('Contrassegno:', err);
+    return res.status(500).json({ error: 'Non siamo riusciti a registrare l\'ordine. Riprova tra poco o scrivici su WhatsApp.' });
   }
 };

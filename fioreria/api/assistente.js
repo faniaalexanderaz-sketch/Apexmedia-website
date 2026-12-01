@@ -9,16 +9,17 @@
    Protezioni contro l'abuso (anche senza furto di chiave, un
    endpoint pubblico può essere bombardato di richieste a nostre
    spese):
-   - blocca richieste da domini esterni (Origin/Referer diversi dal
-     nostro sito) — un widget copiato altrove non funziona;
-   - limite di lunghezza sul messaggio in ingresso;
-   - rate limit per IP salvato su Postgres (stessa tabella che il
-     sito già usa per scorte/ordini);
+   - blocca richieste senza Origin/Referer del nostro dominio (un
+     widget copiato altrove o uno script grezzo non funzionano);
+   - limite di lunghezza su messaggio e storico;
+   - limite per IP (20 l'ora, 60 al giorno) e tetto globale giornaliero
+     su Postgres (api/_sicurezza.js), così il costo massimo è noto;
    - max_tokens basso sulla risposta: risposte brevi, costo per
      richiesta prevedibile.
    ============================================================= */
-const { sql, assicuraSchema } = require('./_db');
+const { assicuraSchema } = require('./_db');
 const { AFC_PRODOTTI } = require('../prodotti');
+const { leggiBody, ipRichiesta, dentroIlLimite, pulisciTesto } = require('./_sicurezza');
 
 const DOMINI_CONSENTITI = [
   'anticafioreriadelcentro.it',
@@ -27,29 +28,20 @@ const DOMINI_CONSENTITI = [
   '127.0.0.1'
 ];
 
-const LIMITE_RICHIESTE_ORA = 20;
+const LIMITE_RICHIESTE_ORA = 20;         // per IP
+const LIMITE_RICHIESTE_GIORNO = 60;      // per IP
+const LIMITE_GLOBALE_GIORNO = 1500;      // tetto di spesa: tutti i visitatori insieme
 const LUNGHEZZA_MASSIMA_MESSAGGIO = 500;
-const STORICO_MASSIMO_MESSAGGI = 8; // ultimi turni, per non far crescere il costo a dismisura
+const STORICO_MASSIMO_MESSAGGI = 8;      // ultimi turni, per non far crescere il costo a dismisura
+const STORICO_MASSIMO_CARATTERI = 3000;
 
-async function assicuraTabellaLimiti() {
-  await sql`CREATE TABLE IF NOT EXISTS assistente_richieste (
-    id SERIAL PRIMARY KEY,
-    ip TEXT NOT NULL,
-    creato_il TIMESTAMPTZ NOT NULL DEFAULT now()
-  )`;
-  await sql`CREATE INDEX IF NOT EXISTS assistente_richieste_ip_idx ON assistente_richieste (ip, creato_il)`;
-}
-
+/* confronto esatto sul nome del dominio (non "contiene": evita
+   domini come anticafioreriadelcentro.it.sito-esterno.com) */
 function originConsentita(req) {
   var origin = req.headers.origin || req.headers.referer || '';
-  if (!origin) return true; // richieste dirette (curl/health check): non blocchiamo, il rate limit protegge comunque
-  return DOMINI_CONSENTITI.some(function (dominio) { return origin.indexOf(dominio) !== -1; });
-}
-
-function ipRichiesta(req) {
-  var forwarded = req.headers['x-forwarded-for'];
-  if (forwarded) return String(forwarded).split(',')[0].trim();
-  return req.socket && req.socket.remoteAddress || 'sconosciuto';
+  if (!origin) return false;
+  try { return DOMINI_CONSENTITI.indexOf(new URL(origin).hostname) !== -1; }
+  catch (e) { return false; }
 }
 
 /* Catalogo condensato per il prompt: una riga per prodotto, dati
@@ -61,14 +53,14 @@ function catalogoPerPrompt() {
     var cat = (p.cat || []).join(', ');
     return '- ' + p.nome + ' (' + p.slug + '): ' + (taglie || p.prezzo + '€') +
       (p.sconto ? ' [in offerta -' + p.sconto + '%]' : '') +
-      ' — categorie: ' + cat + ' — ' + p.desc + ' — ' + (p.avail || 'spedizione 48/72h');
+      ' · categorie: ' + cat + ' · ' + p.desc + ' · ' + (p.avail || 'spedizione 48/72h');
   }).join('\n');
 }
 
 function costruisciSystemPrompt() {
   return [
     'Sei l\'assistente virtuale di "Antica Fioreria del Centro", bottega di Alessandria dal 1953.',
-    'Vendiamo composizioni floreali ARTIFICIALI (seta e real touch) fatte a mano, non fiori freschi — durano anni, bastano una spolverata ogni tanto.',
+    'Vendiamo composizioni floreali ARTIFICIALI (seta e real touch) fatte a mano, non fiori freschi: durano anni, bastano una spolverata ogni tanto.',
     '',
     'INFORMAZIONI FISSE (usa solo queste, non inventare altro):',
     '- Ritiro gratuito in bottega: via Emilio Faà di Bruno 6, Alessandria.',
@@ -109,11 +101,8 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  var body = req.body || {};
-  if (typeof body === 'string') {
-    try { body = JSON.parse(body); } catch (e) { body = {}; }
-  }
-  var messaggio = typeof body.messaggio === 'string' ? body.messaggio.trim() : '';
+  var body = leggiBody(req) || {};
+  var messaggio = pulisciTesto(body.messaggio, LUNGHEZZA_MASSIMA_MESSAGGIO + 1, true);
   var storico = Array.isArray(body.storico) ? body.storico : [];
 
   if (!messaggio) {
@@ -121,32 +110,38 @@ module.exports = async function handler(req, res) {
     return;
   }
   if (messaggio.length > LUNGHEZZA_MASSIMA_MESSAGGIO) {
-    res.status(400).json({ error: 'Messaggio troppo lungo' });
+    res.status(400).json({ error: 'Messaggio troppo lungo: massimo ' + LUNGHEZZA_MASSIMA_MESSAGGIO + ' caratteri.' });
     return;
   }
 
   try {
     await assicuraSchema();
-    await assicuraTabellaLimiti();
 
     var ip = ipRichiesta(req);
-    var righeRecenti = await sql`
-      SELECT COUNT(*)::int AS n FROM assistente_richieste
-      WHERE ip = ${ip} AND creato_il > now() - interval '1 hour'
-    `;
-    if (righeRecenti[0].n >= LIMITE_RICHIESTE_ORA) {
-      res.status(429).json({ error: 'Troppe richieste, riprova tra un po\'.' });
+    var permesso = await dentroIlLimite('assistente-ora:' + ip, LIMITE_RICHIESTE_ORA, 60) &&
+                   await dentroIlLimite('assistente-giorno:' + ip, LIMITE_RICHIESTE_GIORNO, 24 * 60) &&
+                   await dentroIlLimite('assistente-tutti', LIMITE_GLOBALE_GIORNO, 24 * 60);
+    if (!permesso) {
+      res.status(429).json({ error: 'Per oggi ho risposto a tante domande: scrivici su WhatsApp al +39 327 337 0547, ti rispondiamo noi.' });
       return;
     }
-    await sql`INSERT INTO assistente_richieste (ip) VALUES (${ip})`;
 
-    // storico limitato: solo gli ultimi turni, testo pulito, ruoli validi
-    var messaggiStorico = storico
-      .slice(-STORICO_MASSIMO_MESSAGGI)
-      .filter(function (m) { return m && (m.ruolo === 'utente' || m.ruolo === 'assistente') && typeof m.testo === 'string'; })
-      .map(function (m) {
-        return { role: m.ruolo === 'utente' ? 'user' : 'assistant', content: m.testo.slice(0, LUNGHEZZA_MASSIMA_MESSAGGIO) };
-      });
+    // storico: ultimi turni, testo pulito, ruoli validi, alternati e
+    // che iniziano dall'utente; tetto totale di caratteri
+    var messaggiStorico = [];
+    var caratteri = 0;
+    storico.slice(-STORICO_MASSIMO_MESSAGGI).forEach(function (m) {
+      if (!m || (m.ruolo !== 'utente' && m.ruolo !== 'assistente') || typeof m.testo !== 'string') return;
+      var role = m.ruolo === 'utente' ? 'user' : 'assistant';
+      var ultimo = messaggiStorico[messaggiStorico.length - 1];
+      if ((!ultimo && role !== 'user') || (ultimo && ultimo.role === role)) return;
+      var testo = pulisciTesto(m.testo, LUNGHEZZA_MASSIMA_MESSAGGIO, true);
+      if (!testo || caratteri + testo.length > STORICO_MASSIMO_CARATTERI) return;
+      caratteri += testo.length;
+      messaggiStorico.push({ role: role, content: testo });
+    });
+    // l'ultimo messaggio dello storico deve essere dell'assistente
+    if (messaggiStorico.length && messaggiStorico[messaggiStorico.length - 1].role === 'user') messaggiStorico.pop();
 
     var risposta = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
@@ -177,6 +172,6 @@ module.exports = async function handler(req, res) {
     res.status(200).json({ risposta: testo || 'Non sono riuscita a rispondere, riprova tra poco o scrivici su WhatsApp.' });
   } catch (err) {
     console.error('Errore assistente:', err);
-    res.status(500).json({ error: err.message || 'Errore imprevisto' });
+    res.status(500).json({ error: 'Assistente momentaneamente non disponibile, riprova tra poco.' });
   }
 };

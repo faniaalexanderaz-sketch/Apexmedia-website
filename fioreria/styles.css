@@ -3210,13 +3210,11 @@ html.natale .promo-bar {
   white-space: nowrap;
 }
 .promo-bar .nat-cd:empty { display: none; }
-.promo-bar .nat-br { display: none; }
-.promo-bar .nat-corto { display: none; }
+/* testo della barra: lo scrive solo natale.js (una frase, nessun
+   doppione nascosto). Su telefono la seconda parte va a capo. */
 @media (max-width: 720px) {
-  .promo-bar .nat-br { display: inline; }
-  .promo-bar .nat-lungo { display: none; }
-  .promo-bar .nat-corto { display: inline; }
-  .promo-bar .nat-extra { font-weight: 500; opacity: .92; }
+  .promo-bar .nat-sep { display: none; }
+  .promo-bar .nat-extra { display: block; font-weight: 500; opacity: .92; }
   html.natale .promo-bar-ic { display: none; }
 }
 
@@ -3745,3 +3743,29 @@ html.natale .prod-mini-corpo::after {
 @media (prefers-reduced-motion: reduce) {
   html.natale .prod-mini::before, html.natale .prod-mini::after { animation: none; }
 }
+
+/* =============================================================
+   SCHEDA PRODOTTO: skeleton finché prodotto.js non ha i dati
+   (niente "…", "€ 0" o testi segnaposto visibili al caricamento)
+   ============================================================= */
+.skel {
+  display: inline-block;
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(46,75,58,.07) 0%, rgba(46,75,58,.13) 50%, rgba(46,75,58,.07) 100%);
+  background-size: 200% 100%;
+  animation: skel-onda 1.3s ease-in-out infinite;
+  vertical-align: middle;
+}
+.skel-briciola { width: 9em; height: .9em; }
+.skel-titolo { width: min(14em, 90%); height: .85em; }
+.skel-prezzo { width: 4.2em; height: 1em; }
+.skel-riga { display: block; width: 100%; height: .9em; margin: 0 0 .6em; }
+.skel-corta { width: 60%; }
+@keyframes skel-onda { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
+/* mentre carica: nessun pulsante o blocco che dipende dai dati */
+.prodotto-scheda.in-caricamento .taglie-blocco,
+.prodotto-scheda.in-caricamento .prodotto-riga,
+.prodotto-scheda.in-caricamento .pm-consegna,
+.prodotto-scheda.in-caricamento .prodotto-azioni,
+.prodotto-scheda.in-caricamento .rating { visibility: hidden; }

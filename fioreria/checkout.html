@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Completa l'ordine — Antica Fioreria del Centro</title>
+  <title>Completa l'ordine | Antica Fioreria del Centro</title>
   <meta name="robots" content="noindex" />
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" href="favicon-192.png" type="image/png" />
@@ -52,7 +52,7 @@
     <section class="co-sez" id="sezExtra">
       <h1 class="display co-titolo">Aggiungi un extra per <em>fare la differenza</em></h1>
       <div class="extra-griglia" id="extraGriglia">
-        <article class="extra-card" data-extra="Vaso in vetro" data-prezzo="10">
+        <article class="extra-card" data-extra-id="vaso">
           <figure class="extra-art" aria-hidden="true">
             <svg viewBox="0 0 80 80"><path d="M28 14h24v8c0 4-2 7-2 12v26a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6V34c0-5-2-8-2-12v-8Z" fill="none" stroke="#7E9478" stroke-width="2.4" stroke-linejoin="round"/><path d="M30 30h20" stroke="#9CAF94" stroke-width="2" stroke-linecap="round"/></svg>
           </figure>
@@ -63,7 +63,7 @@
           </div>
           <button class="extra-piu" type="button" aria-label="Aggiungi il vaso in vetro all'ordine">+</button>
         </article>
-        <article class="extra-card" data-extra="Biglietto scritto a mano" data-prezzo="5">
+        <article class="extra-card" data-extra-id="biglietto">
           <figure class="extra-art" aria-hidden="true">
             <svg viewBox="0 0 80 80"><rect x="16" y="24" width="48" height="34" rx="4" fill="none" stroke="#7E9478" stroke-width="2.4"/><path d="M16 28l24 16 24-16" fill="none" stroke="#9CAF94" stroke-width="2.2" stroke-linejoin="round"/></svg>
           </figure>
@@ -74,7 +74,7 @@
           </div>
           <button class="extra-piu" type="button" aria-label="Aggiungi il biglietto scritto a mano all'ordine">+</button>
         </article>
-        <article class="extra-card" data-extra="Cioccolatini artigianali" data-prezzo="8">
+        <article class="extra-card" data-extra-id="cioccolatini">
           <figure class="extra-art" aria-hidden="true">
             <svg viewBox="0 0 80 80"><rect x="18" y="26" width="44" height="30" rx="5" fill="none" stroke="#7E9478" stroke-width="2.4"/><path d="M33 26v30M47 26v30M18 41h44" stroke="#9CAF94" stroke-width="2"/></svg>
           </figure>
@@ -85,7 +85,7 @@
           </div>
           <button class="extra-piu" type="button" aria-label="Aggiungi i cioccolatini artigianali all'ordine">+</button>
         </article>
-        <article class="extra-card" data-extra="Candela botanica" data-prezzo="12">
+        <article class="extra-card" data-extra-id="candela">
           <figure class="extra-art" aria-hidden="true">
             <svg viewBox="0 0 80 80"><rect x="26" y="32" width="28" height="28" rx="4" fill="none" stroke="#7E9478" stroke-width="2.4"/><path d="M40 32v-7" stroke="#9CAF94" stroke-width="2.2" stroke-linecap="round"/><path d="M40 18c3 3 3 5 0 7-3-2-3-4 0-7Z" fill="#C2A45C"/></svg>
           </figure>
@@ -181,7 +181,7 @@
           </span>
           <span class="pag-metodo-testo">
             <strong>Contrassegno alla consegna</strong>
-            <span>Spedizione inclusa — paghi il corriere in contanti o con carta</span>
+            <span>Spedizione inclusa, paghi il corriere in contanti o con carta</span>
           </span>
           <span class="pag-metodo-prezzo">€ 15</span>
           <span class="pag-metodo-radio" aria-hidden="true"></span>
@@ -205,6 +205,7 @@
 
   <script src="cookie.js"></script>
   <script src="auth.js"></script>
+  <script src="prodotti.js"></script>
   <script src="checkout.js"></script>
   <script src="natale.js"></script>
   <a class="whatsapp-float" href="https://wa.me/393273370547?text=Ciao%21%20Vorrei%20informazioni%20su%20una%20composizione." target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp">

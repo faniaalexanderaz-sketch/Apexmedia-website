@@ -36,6 +36,7 @@ module.exports = async function handler(req, res) {
     await sql`UPDATE ordini SET stato = ${stato} WHERE id = ${id}`;
     res.status(200).json({ ok: true });
   } catch (err) {
-    res.status(500).json({ error: err.message || 'Errore imprevisto' });
+    console.error(err);
+    res.status(500).json({ error: 'Errore imprevisto, riprova tra poco' });
   }
 };

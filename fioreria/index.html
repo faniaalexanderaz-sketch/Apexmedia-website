@@ -10,7 +10,7 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Antica Fioreria del Centro" />
-  <meta property="og:title" content="Composizioni floreali natalizie e addobbi di Natale fatti a mano — Antica Fioreria del Centro" />
+  <meta property="og:title" content="Composizioni floreali natalizie e addobbi di Natale fatti a mano | Antica Fioreria del Centro" />
   <meta property="og:description" content="Bottega di Alessandria dal 1953. Composizioni floreali artificiali realizzate a mano, spedizione in tutta Italia in 48/72 ore." />
   <meta property="og:image" content="https://anticafioreriadelcentro.it/foto/hero.jpg" />
   <meta property="og:url" content="https://anticafioreriadelcentro.it/" />
@@ -66,7 +66,8 @@
   <!-- ================= BARRA SCONTO PRIMO ORDINE ================= -->
   <div class="promo-bar" id="promoBar" role="note">
     <svg class="promo-bar-ic" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.3 6.2 6.6.3-5.2 4.1 1.8 6.4L12 15.8l-5.5 3.7 1.8-6.4-5.2-4.1 6.6-.3z"/></svg>
-    <span class="promo-bar-testo"><strong>Natale</strong> — ordina entro il <strong>22<span class="nat-lungo"> dicembre</span><span class="nat-corto">/12</span></strong><span class="nat-lungo"> per riceverlo a Natale</span> <span class="nat-cd" id="natCountdown"></span><br class="nat-br" /><span class="nat-extra"><span class="nat-lungo"> · </span>Regalo e biglietto in omaggio · spedizione gratis da <strong>€&nbsp;99</strong></span></span>
+    <!-- testo di riserva senza date: il messaggio vero lo scrive natale.js per tutte le pagine -->
+    <span class="promo-bar-testo">Confezione regalo in omaggio · spedizione gratis da <strong>€&nbsp;99</strong></span>
     <button class="promo-bar-chiudi" id="promoBarChiudi" aria-label="Chiudi il messaggio">×</button>
   </div>
 
@@ -767,7 +768,7 @@
         </details>
         <details class="faq-item reveal">
           <summary>Sembrano fiori veri?</summary>
-          <p>Sì — è il nostro mestiere. Usiamo materiali di alta gamma (seta e real touch) e componiamo ogni pezzo a mano: quasi tutti se ne accorgono solo toccandoli. E a differenza dei fiori freschi restano così per anni: basta una spolverata ogni tanto, niente acqua.</p>
+          <p>Sì, è il nostro mestiere. Usiamo materiali di alta gamma (seta e real touch) e componiamo ogni pezzo a mano: quasi tutti se ne accorgono solo toccandoli. E a differenza dei fiori freschi restano così per anni: basta una spolverata ogni tanto, niente acqua.</p>
         </details>
         <details class="faq-item reveal">
           <summary>Posso aggiungere un biglietto o un vaso?</summary>
@@ -826,14 +827,14 @@
           <input id="newsEmail" type="email" autocomplete="email" placeholder="la-tua@email.it" required />
           <button class="btn btn-primary btn-sm" type="submit">Iscrivimi</button>
         </form>
-        <p class="news-ok" id="newsOk" role="status" hidden>Benvenuta nella newsletter — a presto, tra i fiori ✓</p>
+        <p class="news-ok" id="newsOk" role="status" hidden>Iscrizione fatta. A presto, tra i fiori ✓</p>
       </div>
     </div>
 
     <div class="footer-recensioni">
       <a href="#recensioni" id="vaiRecensioni">
         <span class="footer-stelle" aria-hidden="true">★★★★★</span>
-        Leggi le recensioni dei nostri clienti — <strong>4,9 su 5</strong>
+        Leggi le recensioni dei nostri clienti: <strong>4,9 su 5</strong>
       </a>
     </div>
 
@@ -915,7 +916,7 @@
       <input id="newsPopEmail" type="email" autocomplete="email" placeholder="la-tua@email.it" required />
       <button class="btn btn-primary" type="submit">Ricevi il codice</button>
     </form>
-    <p class="news-pop-ok" id="newsPopOk" role="status" hidden>Fatto — il codice <strong>BENVENUTO10</strong> è tuo ✓</p>
+    <p class="news-pop-ok" id="newsPopOk" role="status" hidden>Fatto: il codice <strong>BENVENUTO10</strong> è tuo ✓</p>
     <p class="news-pop-nota">Una mail ogni tanto, mai spam. Puoi disiscriverti quando vuoi.</p>
   </div>
 
@@ -923,8 +924,8 @@
   <script src="auth.js"></script>
   <script src="vendor/gsap/gsap-bundle.min.js"></script>
   <script src="animazioni.js"></script>
-  <script src="main.js"></script>
   <script src="prodotti.js"></script>
+  <script src="main.js"></script>
   <script src="natale.js"></script>
   <script src="catalogo.js"></script>
   <script src="assistente-fiorista.js"></script>

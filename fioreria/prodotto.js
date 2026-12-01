@@ -43,8 +43,9 @@
   }
 
   /* ---------- riempi la scheda ---------- */
-  document.title = prod.nome + ' — Antica Fioreria del Centro';
+  document.title = prod.nome + ' | Antica Fioreria del Centro';
   document.getElementById('brNome').textContent = prod.nome;
+  document.getElementById('brNome').classList.remove('skel', 'skel-briciola');
   document.getElementById('pNome').textContent = prod.nome;
   document.getElementById('pDesc').textContent = prod.descLunga;
 
@@ -58,7 +59,7 @@
     if (meta) meta.setAttribute('content', descBreve);
 
     var mappa = {
-      'meta[property="og:title"]': prod.nome + ' — Antica Fioreria del Centro',
+      'meta[property="og:title"]': prod.nome + ' | Antica Fioreria del Centro',
       'meta[property="og:description"]': descBreve,
       'meta[property="og:image"]': fotoAssoluta
     };
@@ -115,7 +116,7 @@
       var img = document.createElement('img');
       img.className = 'pf-slide';
       img.src = src;
-      img.alt = prod.nome + (elenco.length > 1 ? ' — foto ' + (i + 1) : '');
+      img.alt = prod.nome + (elenco.length > 1 ? ', foto ' + (i + 1) : '');
       img.loading = i === 0 ? 'eager' : 'lazy';
       img.onerror = function () { img.classList.add('no-foto'); };
       track.appendChild(img);
@@ -211,7 +212,7 @@
       pieno.hidden = true;
       sconto.hidden = true;
     }
-    nota.textContent = taglia.nota + (risparmioXL >= 5 ? ' — due M costerebbero ' + euro(dueM) + ', la XL costa ' + euro(prezzoTaglia(taglia)) + '.' : '');
+    nota.textContent = taglia.nota + (risparmioXL >= 5 ? '. Due M costerebbero ' + euro(dueM) + ', la XL costa ' + euro(prezzoTaglia(taglia)) + '.' : '');
     document.getElementById('qN').textContent = String(qty);
 
     var costoSpedizioneAttuale = afcSpedizioneCosto(prod, prod.tagliaUnica ? null : taglia);
@@ -250,6 +251,11 @@
 
   dipingiPrezzo();
 
+  /* dati reali pronti: via lo skeleton (vedi .in-caricamento in styles.css) */
+  var scheda = document.getElementById('pScheda');
+  scheda.classList.remove('in-caricamento');
+  scheda.removeAttribute('aria-busy');
+
   /* ---------- scorte in tempo reale ---------- */
   function mostraScorte(rimasti) {
     var pScorte = document.getElementById('pScorte');
@@ -260,7 +266,7 @@
       b.classList.remove('badge-oro');
       b.classList.add('badge-esaurito');
       b.hidden = false;
-      avail.querySelector('span').textContent = 'Al momento esaurito — torna presto';
+      avail.querySelector('span').textContent = 'Al momento esaurito, torna presto';
       avail.classList.add('avail-low');
       document.getElementById('pAggiungi').disabled = true;
       document.getElementById('pCompra').disabled = true;
@@ -310,7 +316,7 @@
   function aggiungi() {
     if (typeof AFC_CART === 'undefined') return;
     var costoSpedizione = afcSpedizioneCosto(prod, prod.tagliaUnica ? null : taglia);
-    for (var i = 0; i < qty; i++) AFC_CART.add(nomeCompleto(), prezzoCorrente(), prod.slug, costoSpedizione);
+    for (var i = 0; i < qty; i++) AFC_CART.add(nomeCompleto(), prezzoCorrente(), prod.slug, costoSpedizione, prod.tagliaUnica ? 'U' : taglia.id);
   }
   document.getElementById('pAggiungi').addEventListener('click', aggiungi);
   document.getElementById('pCompra').addEventListener('click', function () {

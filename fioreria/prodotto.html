@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Bouquet — Antica Fioreria del Centro</title>
+  <title>Composizione | Antica Fioreria del Centro</title>
   <meta name="description" content="Composizione floreale artificiale realizzata a mano dalla bottega di Alessandria. Spedizione in 48/72 ore in tutta Italia." />
 
   <meta property="og:type" content="product" />
@@ -23,7 +23,8 @@
 
   <div class="promo-bar" id="promoBar" role="note">
     <svg class="promo-bar-ic" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.3 6.2 6.6.3-5.2 4.1 1.8 6.4L12 15.8l-5.5 3.7 1.8-6.4-5.2-4.1 6.6-.3z"/></svg>
-    <span class="promo-bar-testo"><strong>Natale</strong> — ordina entro il <strong>22<span class="nat-lungo"> dicembre</span><span class="nat-corto">/12</span></strong><span class="nat-lungo"> per riceverlo a Natale</span> <span class="nat-cd" id="natCountdown"></span><br class="nat-br" /><span class="nat-extra"><span class="nat-lungo"> · </span>Regalo e biglietto in omaggio · spedizione gratis da <strong>€&nbsp;99</strong></span></span>
+    <!-- testo di riserva senza date: il messaggio vero lo scrive natale.js per tutte le pagine -->
+    <span class="promo-bar-testo">Confezione regalo in omaggio · spedizione gratis da <strong>€&nbsp;99</strong></span>
     <button class="promo-bar-chiudi" id="promoBarChiudi" aria-label="Chiudi il messaggio">×</button>
   </div>
 
@@ -53,10 +54,10 @@
     <nav class="briciole" aria-label="Percorso">
       <a href="index.html">Home</a> <span aria-hidden="true">›</span>
       <a href="collezione.html">Collezione</a> <span aria-hidden="true">›</span>
-      <span id="brNome">…</span>
+      <span id="brNome" class="skel skel-briciola"></span>
     </nav>
 
-    <article class="prodotto-scheda">
+    <article class="prodotto-scheda in-caricamento" id="pScheda" aria-busy="true">
       <figure class="prodotto-foto">
         <span class="badge" id="pBadge" hidden></span>
         <button class="heart" id="pCuore" aria-label="Salva nei preferiti" hidden>
@@ -73,14 +74,14 @@
       </figure>
 
       <div class="prodotto-info">
-        <h1 class="display" id="pNome">…</h1>
+        <h1 class="display" id="pNome"><span class="skel skel-titolo" aria-hidden="true"></span></h1>
 
         <div class="prodotto-acquisto-box">
           <p class="rating" id="pRating"></p>
           <p class="prodotto-prezzo">
             <s id="pPrezzoPieno" hidden></s>
-            <strong id="pPrezzo">€ 0</strong>
-            <span class="sconto-xl" id="pSconto" hidden>risparmi il 30%</span>
+            <strong id="pPrezzo"><span class="skel skel-prezzo" aria-hidden="true"></span></strong>
+            <span class="sconto-xl" id="pSconto" hidden></span>
           </p>
           <p class="prodotto-scorte" id="pScorte" hidden>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c2 3 4 5.2 4 8.4A4 4 0 1 1 8 10.4C8 7.2 10 5 12 2Z"/></svg>
@@ -91,7 +92,7 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10.2" r="1.7"/><path d="m6 18 4.6-4.6a1.5 1.5 0 0 1 2.1 0L18 18.6"/></svg>
           Taglia mostrata in foto: <strong id="pTagliaFotoVal"></strong>
         </p>
-        <p class="prodotto-desc" id="pDesc"></p>
+        <p class="prodotto-desc" id="pDesc"><span class="skel skel-riga" aria-hidden="true"></span><span class="skel skel-riga" aria-hidden="true"></span><span class="skel skel-riga skel-corta" aria-hidden="true"></span></p>
 
         <div class="taglie-blocco">
           <p class="pm-label">Taglia</p>
@@ -122,7 +123,7 @@
 
         <p class="pm-artigianale">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5 20.5 9.5 9.8 20.2 3.5 21.5l1.3-6.3L14.5 3.5Z"/><path d="m13 5 6 6"/></svg>
-          <span>Ogni composizione nasce in bottega, non su una linea di produzione: a seconda di cosa abbiamo a disposizione quel giorno e della lavorazione artigianale di ogni pezzo, il vaso e le sfumature dei fiori possono variare leggermente rispetto alla fotografia. Lo stile — quello resta sempre lo stesso, il nostro.</span>
+          <span>Ogni composizione nasce in bottega, non su una linea di produzione: a seconda di cosa abbiamo a disposizione quel giorno e della lavorazione artigianale di ogni pezzo, il vaso e le sfumature dei fiori possono variare leggermente rispetto alla fotografia. Lo stile invece resta sempre lo stesso: il nostro.</span>
         </p>
 
         <div class="card-actions prodotto-azioni">
@@ -161,8 +162,8 @@
   <script src="auth.js"></script>
   <script src="vendor/gsap/gsap-bundle.min.js"></script>
   <script src="animazioni.js"></script>
-  <script src="main.js"></script>
   <script src="prodotti.js"></script>
+  <script src="main.js"></script>
   <script src="natale.js"></script>
   <script src="prodotto.js"></script>
   <script src="assistente-fiorista.js"></script>

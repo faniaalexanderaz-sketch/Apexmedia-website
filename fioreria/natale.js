@@ -13,14 +13,23 @@
 (function () {
   'use strict';
 
-  var SCADENZA_CONSEGNA = new Date('2026-12-22T23:59:59+01:00'); // ultimo ordine per Natale
-  var FINE_CAMPAGNA = new Date('2026-12-27T00:00:00+01:00');      // dopo, tutto si spegne
+  /* date in un solo punto: AFC_NATALE in prodotti.js (le legge anche il server) */
+  var DATE = typeof AFC_NATALE !== 'undefined' ? AFC_NATALE
+    : { ultimoOrdine: '2026-12-22T23:59:59+01:00', fine: '2026-12-27T00:00:00+01:00' };
+  var SCADENZA_CONSEGNA = new Date(DATE.ultimoOrdine); // ultimo ordine per Natale
+  var FINE_CAMPAGNA = new Date(DATE.fine);             // dopo, tutto si spegne
   var LINK_NATALE = 'collezione.html?cat=natale';
+  var SOGLIA = typeof AFC_SOGLIA_SPEDIZIONE_GRATIS !== 'undefined' ? AFC_SOGLIA_SPEDIZIONE_GRATIS : 99;
+  // "22 dicembre": unico formato della data in tutto il sito
+  var DATA_ULTIMO_ORDINE = SCADENZA_CONSEGNA.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', timeZone: 'Europe/Rome' });
 
+  /* ---------- 0) barra promozionale: UNICA fonte del testo ----------
+     Le pagine contengono solo un testo di riserva senza date; qui si
+     decide il messaggio per tutte (home, collezione, prodotto). */
+  var testoBar = document.querySelector('#promoBar .promo-bar-testo');
   var ora = new Date();
   if (ora >= FINE_CAMPAGNA) {
-    var testoBar = document.querySelector('#promoBar .promo-bar-testo');
-    if (testoBar) testoBar.innerHTML = 'Primo ordine? <strong>−10%</strong> con <code>BENVENUTO10</code> · Spedizione gratis sopra <strong>€ 99</strong>';
+    if (testoBar) testoBar.innerHTML = 'Primo ordine? <strong>−10%</strong> con <code>BENVENUTO10</code> · spedizione gratis da <strong>€&nbsp;' + SOGLIA + '</strong>';
     return;
   }
   document.documentElement.classList.add('natale');
@@ -59,20 +68,21 @@
     return '<li>' + ICONA_REGALO + '<span><strong>Confezione regalo natalizia</strong> in omaggio</span></li>' +
       '<li>' + ICONA_PENNA + '<span><strong>Biglietto scritto a mano</strong> in omaggio</span></li>' +
       '<li>' + ICONA_FURGONE + '<span>' + (inTempo
-        ? '<strong>Consegna entro Natale</strong> per ordini entro il 22/12'
+        ? '<strong>Consegna entro Natale</strong> per ordini entro il ' + DATA_ULTIMO_ORDINE
         : 'Spedizioni di Natale chiuse: <strong>ritiro in bottega</strong> ad Alessandria') + '</span></li>';
   }
 
-  /* ---------- 1) barra in alto: conto alla rovescia ---------- */
+  /* ---------- 1) barra in alto: messaggio + conto alla rovescia ---------- */
   (function () {
-    var cd = document.getElementById('natCountdown');
-    var testo = document.querySelector('#promoBar .promo-bar-testo');
-    if (!testo) return;
+    if (!testoBar) return;
+    var extra = '<span class="nat-extra">Regalo e biglietto in omaggio · spedizione gratis da <strong>€&nbsp;' + SOGLIA + '</strong></span>';
     if (!inTempo) {
-      testo.innerHTML = '<strong>Natale in bottega</strong> — spedizioni per Natale chiuse: ritira in bottega ad Alessandria · confezione regalo e biglietto in omaggio';
+      testoBar.innerHTML = '<strong>Natale in bottega:</strong> ritira ad Alessandria <span class="nat-sep">·</span> ' + extra;
       return;
     }
-    if (!cd) return;
+    testoBar.innerHTML = '<strong>Ordina entro il ' + DATA_ULTIMO_ORDINE + '</strong> per riceverlo a Natale ' +
+      '<span class="nat-cd" id="natCountdown"></span> <span class="nat-sep">·</span> ' + extra;
+    var cd = document.getElementById('natCountdown');
     function aggiorna() {
       var t = quantoManca();
       if (!t) { location.reload(); return; }
@@ -258,11 +268,11 @@
     if (!griglia) return;
     var box = crea('div', 'natale-fascia');
     box.innerHTML = '<ul class="natale-promesse">' + promesse() + '</ul>' +
-      (inTempo ? '<p class="natale-fascia-cd">Ordina entro il 22 dicembre — <strong>' + quantoManca() + '</strong> · spedizione gratis sopra € 99</p>' : '');
+      (inTempo ? '<p class="natale-fascia-cd">Ordina entro il ' + DATA_ULTIMO_ORDINE + ': <strong>' + quantoManca() + '</strong> · spedizione gratis da € ' + SOGLIA + '</p>' : '');
     griglia.parentNode.insertBefore(box, griglia);
     // SEO: dopo collezione.js, che imposta titolo e H1 generici della categoria
     dopoGliAltri(function () {
-      document.title = 'Composizioni floreali natalizie e addobbi di Natale fatti a mano — Antica Fioreria del Centro';
+      document.title = 'Composizioni floreali natalizie e addobbi di Natale fatti a mano | Antica Fioreria del Centro';
       var meta = document.querySelector('meta[name="description"]');
       if (meta) meta.setAttribute('content', 'Composizioni floreali natalizie, centrotavola di Natale e oggettistica natalizia fatti a mano ad Alessandria dal 1953. Confezione regalo e biglietto in omaggio, consegna entro Natale in tutta Italia.');
       var eyebrow = document.querySelector('.shop-pagina .eyebrow');
@@ -278,7 +288,7 @@
         '<h2>Addobbi di Natale e idee regalo che durano</h2>' +
         '<p>Usali come addobbi natalizi per la tavola delle feste, il camino o l\'ingresso, oppure regalali: ' +
         'ogni ordine parte in confezione regalo natalizia con biglietto scritto a mano, in omaggio. ' +
-        'Spedizione assicurata in tutta Italia, gratuita da € 99; per riceverli a Natale ordina entro il 22 dicembre.</p>';
+        'Spedizione assicurata in tutta Italia, gratuita da € ' + SOGLIA + '. Per riceverli a Natale ordina entro il ' + DATA_ULTIMO_ORDINE + '.</p>';
       var main = document.querySelector('.shop-pagina');
       if (main) main.appendChild(testo);
     });
@@ -293,28 +303,28 @@
     var prodN = mP && typeof afcProdotto === 'function' ? afcProdotto(mP[1]) : null;
     if (prodN && prodN.cat.indexOf('natale') !== -1) {
       dopoGliAltri(function () {
-        document.title = prodN.nome + ' — ' + (prodN.seoNatale || 'composizione floreale natalizia fatta a mano') + ' | Antica Fioreria del Centro';
+        document.title = prodN.nome + ': ' + (prodN.seoNatale || 'composizione floreale natalizia fatta a mano') + ' | Antica Fioreria del Centro';
         var meta = document.querySelector('meta[name="description"]');
         if (meta) meta.setAttribute('content', prodN.desc + ' Idea regalo di Natale fatta a mano: confezione regalo e biglietto in omaggio, consegna entro Natale.');
       });
     }
     var p = crea('p', 'pm-natale', ICONA_REGALO + '<span>' + (inTempo
-      ? '<strong>Natale:</strong> confezione regalo e biglietto scritto a mano in omaggio · ordina entro il 22/12 per riceverlo a Natale'
+      ? '<strong>Natale:</strong> confezione regalo e biglietto scritto a mano in omaggio · ordina entro il ' + DATA_ULTIMO_ORDINE + ' per riceverlo a Natale'
       : '<strong>Natale:</strong> confezione regalo e biglietto scritto a mano in omaggio · ritiro in bottega ad Alessandria') + '</span>');
     consegna.parentNode.insertBefore(p, consegna);
   })();
 
   /* ---------- 6) checkout: il biglietto è in omaggio ---------- */
   (function () {
-    var bigliettoExtra = document.querySelector('.extra-card[data-extra="Biglietto scritto a mano"]');
+    var bigliettoExtra = document.querySelector('.extra-card[data-extra-id="biglietto"]');
     if (bigliettoExtra) bigliettoExtra.hidden = true; // a Natale non si paga: si scrive nel campo messaggio
     var lbl = document.querySelector('label[for="coMsg"]');
-    if (lbl) lbl.innerHTML = 'Biglietto scritto a mano <span class="hint">(in omaggio a Natale — facoltativo)</span>';
+    if (lbl) lbl.innerHTML = 'Biglietto scritto a mano <span class="hint">(in omaggio a Natale, facoltativo)</span>';
     var msg = document.getElementById('coMsg');
     if (msg) msg.placeholder = 'Scrivi qui le tue parole: le scriviamo a mano sul biglietto di Natale…';
     var sezExtra = document.querySelector('.extra-card');
     if (sezExtra) {
-      var nota = crea('p', 'co-natale', ICONA_REGALO + '<span><strong>Natale in bottega:</strong> ogni ordine parte in confezione regalo natalizia con biglietto scritto a mano, in omaggio. Spedizione gratis sopra € 99.</span>');
+      var nota = crea('p', 'co-natale', ICONA_REGALO + '<span><strong>Natale in bottega:</strong> ogni ordine parte in confezione regalo natalizia con biglietto scritto a mano, in omaggio. Spedizione gratis da € ' + SOGLIA + '.</span>');
       var griglia = sezExtra.parentNode;
       griglia.parentNode.insertBefore(nota, griglia);
     }

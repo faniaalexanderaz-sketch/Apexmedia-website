@@ -1,0 +1,10 @@
+# File di lavoro che NON devono finire online (prima erano scaricabili
+# da chiunque, es. /campagna-ads-settembre-2026.md)
+campagna-ads-*.md
+campagna-ads-*.pdf
+prompt-*.md
+merchant-center/*.py
+foto-originali/
+netlify/
+netlify.toml
+_redirects

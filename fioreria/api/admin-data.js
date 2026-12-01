@@ -22,7 +22,7 @@ module.exports = async function handler(req, res) {
 
     var ordini = (await sql`
       SELECT id, sessione_stripe, numero_ordine, email, articoli, totale_centesimi,
-             nome_ricevente, telefono, via, cap, citta, messaggio, stato, creato_il
+             nome_ricevente, telefono, via, cap, citta, messaggio, giorno_consegna, coupon, stato, creato_il
       FROM ordini ORDER BY creato_il DESC LIMIT 100`);
 
     var visiteOggi = (await sql`
@@ -38,6 +38,7 @@ module.exports = async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store');
     res.status(200).json({ scorte: scorte, ordini: ordini, visite: { oggi: visiteOggi, settimana: visite7gg, totali: visiteTotali } });
   } catch (err) {
-    res.status(500).json({ error: err.message || 'Errore imprevisto' });
+    console.error(err);
+    res.status(500).json({ error: 'Errore imprevisto, riprova tra poco' });
   }
 };

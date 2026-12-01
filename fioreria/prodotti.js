@@ -87,7 +87,7 @@ var AFC_PRODOTTI = [
     rating: ['4,9', 15],
     avail: 'Spedizione in 48/72h',
     desc: 'Peonie rosa e margherite viola, in una cesta intrecciata con manico.',
-    descLunga: 'Peonie rosa carico, margherite viola e lilla tra foglie di felce, raccolte in una graziosa cesta di bambù intrecciato con manico — pronta da regalare così com\'è, senza bisogno di un vaso. Il formato più informale e conviviale della collezione: perfetta per una visita, un compleanno o un pensiero portato a mano.'
+    descLunga: 'Peonie rosa carico, margherite viola e lilla tra foglie di felce, raccolte in una graziosa cesta di bambù intrecciato con manico, pronta da regalare così com\'è, senza bisogno di un vaso. Il formato più informale e conviviale della collezione: perfetta per una visita, un compleanno o un pensiero portato a mano.'
   },
   {
     slug: 'cesta-maggio',
@@ -260,7 +260,7 @@ var AFC_PRODOTTI = [
     rating: ['4,8', 2],
     avail: 'Spedizione in 48/72h',
     desc: 'Girasoli, rosa gialla e limone vero al tatto, con cannella e cardo secco, su piattino verde smerlato con fiocco di iuta.',
-    descLunga: 'Grandi girasoli dai petali dorati si aprono accanto a una rosa gialla e a un limone real touch, tra bastoncini di cannella veri, cardo secco viola e spighe dorate, il tutto raccolto su un piattino verde smerlato e chiuso da un fiocco di iuta grezza. Una composizione calda e materica che profuma d\'autunno anche senza profumare — perfetta come centrotavola o come regalo per chi ama i toni caldi della stagione.'
+    descLunga: 'Grandi girasoli dai petali dorati si aprono accanto a una rosa gialla e a un limone real touch, tra bastoncini di cannella veri, cardo secco viola e spighe dorate, il tutto raccolto su un piattino verde smerlato e chiuso da un fiocco di iuta grezza. Una composizione calda e materica che profuma d\'autunno anche senza profumare: perfetta come centrotavola o come regalo per chi ama i toni caldi della stagione.'
   },
   {
     slug: 'autunno-in-tavola',
@@ -365,7 +365,7 @@ var AFC_PRODOTTI = [
     rating: ['4,9', 4],
     avail: 'Spedizione in 48/72h',
     desc: 'Rose nere e bianche tra spirali d\'argento e cardo verde, su piatto specchiato.',
-    descLunga: 'Rose vellutate nere e rose bianche avorio, incorniciate da eleganti spirali metalliche color argento, cardo verde e foglie d\'edera, su un piatto dal riflesso specchiato. Una composizione moderna e di forte carattere, per chi cerca qualcosa di diverso dal solito bouquet — perfetta per un regalo scenografico o per un tavolo di design.'
+    descLunga: 'Rose vellutate nere e rose bianche avorio, incorniciate da eleganti spirali metalliche color argento, cardo verde e foglie d\'edera, su un piatto dal riflesso specchiato. Una composizione moderna e di forte carattere, per chi cerca qualcosa di diverso dal solito bouquet, perfetta per un regalo scenografico o per un tavolo di design.'
   },
   {
     slug: 'cristallo-autunno',
@@ -433,7 +433,7 @@ var AFC_PRODOTTI = [
     rating: ['5,0', 2],
     avail: 'Spedizione in 48/72h',
     desc: 'Grande bonsai di pino, alto 1,70 m e largo 1,50 m, con rose bianche tra i rami. Pezzo unico di altissima qualità.',
-    descLunga: 'Un bonsai di pino artificiale di grandi dimensioni — alto circa 1,70 m e largo 1,50 m — dal tronco intrecciato e nodoso, legato con corda naturale alla base in muschio, con rose bianche e felci che spuntano discretamente tra i rami. Realizzato con una cura fuori dal comune, ramo per ramo, per un effetto realistico che si nota solo da vicino. Un pezzo d\'arredo importante per un ingresso, uno studio o una hall: la presenza scenica di un albero vero, senza bisogno di luce né di annaffiature.'
+    descLunga: 'Un bonsai di pino artificiale di grandi dimensioni (alto circa 1,70 m e largo 1,50 m), dal tronco intrecciato e nodoso, legato con corda naturale alla base in muschio, con rose bianche e felci che spuntano discretamente tra i rami. Realizzato con una cura fuori dal comune, ramo per ramo, per un effetto realistico che si nota solo da vicino. Un pezzo d\'arredo importante per un ingresso, uno studio o una hall: la presenza scenica di un albero vero, senza bisogno di luce né di annaffiature.'
   },
   {
     slug: 'pettirosso-in-fiore',
@@ -482,7 +482,7 @@ var AFC_PRODOTTI = [
     rating: ['4,9', 4],
     avail: 'Spedizione in 48/72h',
     desc: 'Coppia di vasi a testa di dama in ceramica dipinta a mano, con tulipani bianchi e ranuncoli rosa.',
-    descLunga: 'Due vasi in ceramica a forma di testa di dama, dipinti a mano con dettagli diversi — una con fiocchi rossi a pois, l\'altra con collo arancio a pois neri — riempiti l\'una di tulipani bianchi, l\'altra di ranuncoli rosa e fiori di campo. Si vendono in coppia, per essere esposte insieme su una mensola o un comò. Nella foto sono raffigurate in taglia M.'
+    descLunga: 'Due vasi in ceramica a forma di testa di dama, dipinti a mano con dettagli diversi (una con fiocchi rossi a pois, l\'altra con collo arancio a pois neri), riempiti l\'una di tulipani bianchi, l\'altra di ranuncoli rosa e fiori di campo. Si vendono in coppia, per essere esposte insieme su una mensola o un comò. Nella foto sono raffigurate in taglia M.'
   },
   {
     slug: 'pinguino-panda',
@@ -643,7 +643,7 @@ var AFC_PRODOTTI = [
     rating: ['4,8', 4],
     avail: 'Spedizione in 48/72h',
     desc: 'Coroncina di fiori secchi nei toni del bordeaux, del senape e del lavanda, con nastro dorato.',
-    descLunga: 'Una piccola coroncina di fiori secchi ed essiccati — statice, elicriso e bacche — nei toni caldi del bordeaux, del senape e del lavanda polveroso, chiusa da un nastro dorato. La foto ne mostra due affiancate solo per mostrare il dettaglio della lavorazione: il prodotto in vendita è una singola coroncina, perfetta da appendere a una porta o da regalare come piccolo pensiero d\'autunno.'
+    descLunga: 'Una piccola coroncina di fiori secchi ed essiccati (statice, elicriso e bacche) nei toni caldi del bordeaux, del senape e del lavanda polveroso, chiusa da un nastro dorato. La foto ne mostra due affiancate solo per mostrare il dettaglio della lavorazione: il prodotto in vendita è una singola coroncina, perfetta da appendere a una porta o da regalare come piccolo pensiero d\'autunno.'
   },
   {
     slug: 'brocca-maggio',
@@ -687,7 +687,7 @@ var AFC_PRODOTTI = [
     rating: ['4,9', 2],
     avail: 'Spedizione in 48/72h',
     desc: 'Corona intrecciata di conchiglie naturali nei toni del bianco e del tortora, con perle e rametti di corallo.',
-    descLunga: 'Una corona interamente composta da conchiglie naturali — capesante, chiocciole, frammenti di corallo bianco e legno alla deriva — nei toni tenui del bianco, del tortora e del rosa conchiglia, punteggiata da piccole perle. Una ghirlanda che profuma di vacanza anche fuori stagione, perfetta su una porta d\'estate, in bagno o su una parete in stile marino.'
+    descLunga: 'Una corona interamente composta da conchiglie naturali (capesante, chiocciole, frammenti di corallo bianco e legno alla deriva) nei toni tenui del bianco, del tortora e del rosa conchiglia, punteggiata da piccole perle. Una ghirlanda che profuma di vacanza anche fuori stagione, perfetta su una porta d\'estate, in bagno o su una parete in stile marino.'
   },
   {
     slug: 'regina-capo',
@@ -707,7 +707,7 @@ var AFC_PRODOTTI = [
     rating: ['4,9', 2],
     avail: 'Spedizione in 48/72h',
     desc: 'Una maestosa protea rosa, ortensie color malva e una rosa rossa vellutata, su un\'elegante alzata in vetro verde smeraldo.',
-    descLunga: 'Una grande protea color rosa cipria — la "regina" dei fiori sudafricani — si apre al centro di ortensie color malva, una rosa rossa vellutata e delicati fiori lilla a spruzzo, tra larghe foglie tropicali, il tutto sollevato su un\'alzata in vetro verde smeraldo dal bordo dorato. Una composizione scenografica e rara, pensata per chi ama i fiori che non si vedono tutti i giorni.'
+    descLunga: 'Una grande protea color rosa cipria, la "regina" dei fiori sudafricani, si apre al centro di ortensie color malva, una rosa rossa vellutata e delicati fiori lilla a spruzzo, tra larghe foglie tropicali, il tutto sollevato su un\'alzata in vetro verde smeraldo dal bordo dorato. Una composizione scenografica e rara, pensata per chi ama i fiori che non si vedono tutti i giorni.'
   }
 ];
 
@@ -735,8 +735,72 @@ function afcProdotto(slug) {
   return null;
 }
 
+/* =============================================================
+   REGOLE DI PREZZO (fonte unica per sito e server)
+   Il sito le usa solo per MOSTRARE i prezzi. L'importo che si paga
+   lo ricalcola sempre il server (api/_prezzi.js) da queste stesse
+   tabelle: qualunque prezzo mandato dal browser viene ignorato.
+   ============================================================= */
+var AFC_SOGLIA_SPEDIZIONE_GRATIS = 99; // € di merce, dopo il coupon
+var AFC_COSTO_CONTRASSEGNO = 15;       // € fissi, sostituisce la spedizione
+var AFC_COUPON = { BENVENUTO10: 10 };  // codice: percentuale (solo primo ordine)
+
+/* campagna di Natale: date usate da natale.js (banner) e dal server
+   (biglietto in omaggio). Cambiarle solo qui. */
+var AFC_NATALE = {
+  ultimoOrdine: '2026-12-22T23:59:59+01:00', // consegna entro Natale
+  fine: '2026-12-27T00:00:00+01:00'          // dopo, la campagna si spegne
+};
+function afcNataleAttivo(ora) {
+  return (ora || new Date()) < new Date(AFC_NATALE.fine);
+}
+
+/* extra del checkout: id stabile, nome e prezzo in € */
+var AFC_EXTRA = {
+  vaso:        { nome: 'Vaso in vetro', prezzo: 10 },
+  biglietto:   { nome: 'Biglietto scritto a mano', prezzo: 5, omaggioANatale: true },
+  cioccolatini: { nome: 'Cioccolatini artigianali', prezzo: 8 },
+  candela:     { nome: 'Candela botanica', prezzo: 12 }
+};
+function afcPrezzoExtra(id, ora) {
+  var e = AFC_EXTRA[id];
+  if (!e) return null;
+  return (e.omaggioANatale && afcNataleAttivo(ora)) ? 0 : e.prezzo;
+}
+
+/* prezzo in € di un prodotto in una taglia (sconto prodotto incluso).
+   tagliaId: 'S'/'M'/'L'/'XL'/... oppure 'U' per i pezzi a taglia unica.
+   Restituisce null se la combinazione non esiste. */
+function afcTaglia(prod, tagliaId) {
+  if (!prod) return null;
+  if (prod.tagliaUnica) return tagliaId == null || tagliaId === 'U' ? { id: 'U', nome: 'Unica' } : null;
+  var lista = prod.taglie || AFC_TAGLIE;
+  for (var i = 0; i < lista.length; i++) if (lista[i].id === tagliaId) return lista[i];
+  return null;
+}
+function afcPrezzoProdotto(prod, tagliaId) {
+  var t = afcTaglia(prod, tagliaId);
+  if (!t) return null;
+  var base = prod.tagliaUnica ? prod.prezzo : (t.prezzo != null ? t.prezzo : afcPrezzoTaglia(prod.prezzo, t));
+  return afcPrezzoScontato(base, prod);
+}
+
+/* prezzo unitario in centesimi dopo il coupon: arrotondato riga per
+   riga, uguale a quello che il server manda al pagamento */
+function afcCentesimiConCoupon(prezzoEuro, pct) {
+  return Math.round(prezzoEuro * 100 * (100 - (pct || 0)) / 100);
+}
+
 /* esportato solo lato server (Node/Vercel): il browser ignora questo blocco,
    così le funzioni API possono riusare lo stesso catalogo senza duplicarlo */
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { AFC_PRODOTTI: AFC_PRODOTTI, AFC_TAGLIE: AFC_TAGLIE, afcProdotto: afcProdotto, afcPrezzoScontato: afcPrezzoScontato };
+  module.exports = {
+    AFC_PRODOTTI: AFC_PRODOTTI, AFC_TAGLIE: AFC_TAGLIE, AFC_EXTRA: AFC_EXTRA, AFC_COUPON: AFC_COUPON,
+    AFC_NATALE: AFC_NATALE, AFC_SOGLIA_SPEDIZIONE_GRATIS: AFC_SOGLIA_SPEDIZIONE_GRATIS,
+    AFC_COSTO_CONTRASSEGNO: AFC_COSTO_CONTRASSEGNO,
+    afcProdotto: afcProdotto, afcPrezzoScontato: afcPrezzoScontato, afcTaglia: afcTaglia,
+    afcPrezzoProdotto: afcPrezzoProdotto, afcPrezzoExtra: afcPrezzoExtra,
+    afcSpedizioneCosto: afcSpedizioneCosto, afcCentesimiConCoupon: afcCentesimiConCoupon,
+    afcNataleAttivo: afcNataleAttivo
+  };
 }

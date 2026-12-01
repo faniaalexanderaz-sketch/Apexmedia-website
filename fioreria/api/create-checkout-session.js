@@ -1,138 +1,95 @@
 /* =============================================================
-   ANTICA FIORERIA DEL CENTRO — crea la sessione di pagamento
-   Versione per Vercel Serverless Functions (porting da Netlify
-   Functions). Riceve il carrello dal sito, calcola l'importo
-   esatto (nessun prodotto registrato in anticipo su Stripe) e
-   apre una sessione di pagamento Stripe già pronta per carta,
-   PayPal, Apple Pay e Google Pay. La chiave segreta vive solo
-   qui, come variabile d'ambiente STRIPE_SECRET_KEY su Vercel —
-   mai nel sito.
+   ANTICA FIORERIA DEL CENTRO: crea la sessione di pagamento Stripe
+   Dal sito arrivano SOLO: articoli (slug + taglia + quantità, o id
+   dell'extra), codice coupon, email e dati di consegna. Prezzi,
+   sconto, spedizione e totale li calcola il server (api/_prezzi.js):
+   qualsiasi importo mandato dal browser viene ignorato.
+   Qui NON si crea l'ordine e NON si scalano le scorte: lo fa solo il
+   webhook firmato da Stripe (stripe-webhook.js) a pagamento riuscito.
    ============================================================= */
 const Stripe = require('stripe');
 const { sql, assicuraSchema } = require('./_db');
+const { calcolaOrdine, ErroreOrdine } = require('./_prezzi');
+const { leggiBody, ipRichiesta, dentroIlLimite, emailValida, validaConsegna } = require('./_sicurezza');
 
-const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const SITO = (process.env.SITO_URL || 'https://anticafioreriadelcentro.it').replace(/\/+$/, '');
+const ORIGINI_CONSENTITE = [SITO, 'https://anticafioreriadelcentro.it', 'https://www.anticafioreriadelcentro.it'];
+
+/* dopo il pagamento Stripe rimanda SOLO al nostro dominio: mai a
+   un'origine scelta da chi fa la richiesta (redirect verso siti falsi) */
+function origineRitorno(req) {
+  var o = String(req.headers.origin || '');
+  if (ORIGINI_CONSENTITE.indexOf(o) !== -1) return o;
+  if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o) && process.env.VERCEL_ENV !== 'production') return o;
+  return SITO;
+}
 
 module.exports = async function handler(req, res) {
-  if (req.method !== 'POST') {
-    res.status(405).json({ error: 'Metodo non consentito' });
-    return;
-  }
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Metodo non consentito' });
   if (!process.env.STRIPE_SECRET_KEY) {
-    res.status(501).json({ error: 'Stripe non è ancora configurato su questo sito' });
-    return;
+    return res.status(503).json({ error: 'Il pagamento online non è disponibile in questo momento. Scegli il contrassegno o scrivici su WhatsApp.' });
   }
 
-  var body = req.body || {};
-  if (typeof body === 'string') {
-    try { body = JSON.parse(body); } catch (e) {
-      res.status(400).json({ error: 'Richiesta non valida' });
-      return;
-    }
-  }
+  var body = leggiBody(req);
+  if (!body) return res.status(400).json({ error: 'Richiesta non valida' });
 
-  var items = Array.isArray(body.items) ? body.items : [];
-  if (!items.length) {
-    res.status(400).json({ error: 'Il carrello è vuoto' });
-    return;
-  }
-  if (items.length > 30) {
-    res.status(400).json({ error: 'Troppi articoli nel carrello' });
-    return;
-  }
+  var email = String(body.email || '').trim().toLowerCase();
+  if (!emailValida(email)) return res.status(400).json({ error: 'Serve un\'email valida per la conferma d\'ordine.' });
+  var v = validaConsegna(body.consegna);
+  if (v.errore) return res.status(400).json({ error: v.errore });
 
   try {
-    // controllo scorte: chi ha slug lo trova esaurito viene bloccato prima di Stripe
     await assicuraSchema();
-    var scorteAttuali = {};
-    var righeScorte = (await sql`SELECT slug, quantita FROM prodotti_scorte`);
-    righeScorte.forEach(function (r) { scorteAttuali[r.slug] = r.quantita; });
+    if (!(await dentroIlLimite('checkout:' + ipRichiesta(req), 20, 10))) {
+      return res.status(429).json({ error: 'Troppi tentativi ravvicinati: riprova tra qualche minuto.' });
+    }
 
-    var stripe = Stripe(process.env.STRIPE_SECRET_KEY);
-    var origin = req.headers.origin || ('https://' + req.headers.host);
-    var scorteRichieste = {};
+    var ordine = await calcolaOrdine(body.items, { coupon: body.coupon, email: email, contrassegno: false });
 
-    // coupon (es. BENVENUTO10): percentuale di sconto applicata all'importo
-    // effettivamente addebitato, così Stripe incassa esattamente il "Paga €X"
-    // mostrato al cliente. Il sistema coupon è lato dispositivo, quindi la
-    // percentuale è limitata prudenzialmente per contenere eventuali abusi.
-    var scontoCoupon = Math.max(0, Math.min(20, parseInt(body.couponPct, 10) || 0));
-
-    var lineItems = items.map(function (r) {
-      var nome = String(r.nome || 'Bouquet').slice(0, 120);
-      var prezzoPieno = Math.round(Number(r.prezzo) * 100); // in centesimi
-      var qty = Math.max(1, Math.min(20, parseInt(r.qty, 10) || 1));
-      if (!isFinite(prezzoPieno) || prezzoPieno < 100 || prezzoPieno > 100000) {
-        throw new Error('Importo non valido per "' + nome + '"');
-      }
-      var prezzo = Math.round(prezzoPieno * (1 - scontoCoupon / 100));
-      if (prezzo < 50) prezzo = 50; // minimo consentito da Stripe per EUR (0,50 €)
-      var slug = typeof r.slug === 'string' ? r.slug.slice(0, 40) : null;
-      if (slug) {
-        scorteRichieste[slug] = (scorteRichieste[slug] || 0) + qty;
-        if (Object.prototype.hasOwnProperty.call(scorteAttuali, slug) &&
-            scorteRichieste[slug] > scorteAttuali[slug]) {
-          throw new Error('«' + nome + '» non è più disponibile in questa quantità');
-        }
-      }
+    var lineItems = ordine.righe.filter(function (r) { return r.unitCent > 0; }).map(function (r) {
       return {
-        quantity: qty,
-        price_data: {
-          currency: 'eur',
-          unit_amount: prezzo,
-          product_data: { name: nome }
-        }
+        quantity: r.qty,
+        price_data: { currency: 'eur', unit_amount: r.unitCent, product_data: { name: r.nome.slice(0, 120) } }
       };
     });
-
-    // spedizione assicurata: 12€ (pacchi S/M) o 15€ (pacchi L/XL), mai scontata dal coupon
-    var TARIFFE_SPEDIZIONE = [12, 15, 50]; // S/M, L/XL, tariffa fissa (es. bonsai)
-    var spedizioneEuro = Number(body.spedizione);
-    if (TARIFFE_SPEDIZIONE.indexOf(spedizioneEuro) === -1) spedizioneEuro = 0;
-    if (spedizioneEuro > 0) {
+    if (ordine.spedizioneCent > 0) {
       lineItems.push({
         quantity: 1,
-        price_data: {
-          currency: 'eur',
-          unit_amount: spedizioneEuro * 100,
-          product_data: { name: 'Spedizione assicurata' }
-        }
+        price_data: { currency: 'eur', unit_amount: ordine.spedizioneCent, product_data: { name: 'Spedizione assicurata' } }
       });
     }
 
-    var consegna = body.consegna || {};
-    var emailCliente = EMAIL_OK.test(body.email || '') ? body.email : undefined;
-
-    // elenco compatto slug:quantità, letto dal webhook per scalare le scorte
-    var articoliCompatti = JSON.stringify(
-      items.filter(function (r) { return typeof r.slug === 'string'; })
-           .map(function (r) { return [r.slug.slice(0, 40), Math.max(1, Math.min(20, parseInt(r.qty, 10) || 1))]; })
-    ).slice(0, 480);
-
+    var origin = origineRitorno(req);
+    var stripe = Stripe(process.env.STRIPE_SECRET_KEY);
     var session = await stripe.checkout.sessions.create({
       mode: 'payment',
       line_items: lineItems,
       payment_method_types: ['card'],
       locale: 'it',
-      customer_email: emailCliente,
+      customer_email: email,
       success_url: origin + '/ordine-completato.html?sessione={CHECKOUT_SESSION_ID}',
       cancel_url: origin + '/pagamento-annullato.html',
-      metadata: {
-        articoli: articoliCompatti,
-        nome_ricevente: String(consegna.nome || '').slice(0, 200),
-        telefono: String(consegna.telefono || '').slice(0, 60),
-        via: String(consegna.via || '').slice(0, 200),
-        cap: String(consegna.cap || '').slice(0, 20),
-        citta: String(consegna.citta || '').slice(0, 100),
-        giorno_consegna: String(consegna.giorno || '').slice(0, 20),
-        messaggio: String(consegna.messaggio || '').slice(0, 400),
-        coupon: String(body.coupon || '').slice(0, 40),
-        spedizione: String(spedizioneEuro)
-      }
+      metadata: { coupon: ordine.coupon ? ordine.coupon.codice : '' }
     });
 
-    res.status(200).json({ url: session.url });
+    // il carrello calcolato qui resta sul server fino al webhook
+    await sql`INSERT INTO checkout_in_attesa (sessione_stripe, dati) VALUES (${session.id}, ${JSON.stringify({
+      email: email,
+      consegna: v.consegna,
+      articoli: ordine.articoli,
+      coupon: ordine.coupon ? ordine.coupon.codice : null,
+      spedizioneCent: ordine.spedizioneCent,
+      totaleCent: ordine.totaleCent
+    })})`;
+    if (Math.random() < 0.05) {
+      await sql`DELETE FROM checkout_in_attesa WHERE creato_il < now() - interval '3 days'`;
+    }
+
+    return res.status(200).json({ url: session.url, totaleCentesimi: ordine.totaleCent });
   } catch (err) {
-    res.status(500).json({ error: err.message || 'Errore imprevisto' });
+    if (err instanceof ErroreOrdine) return res.status(409).json({ error: err.message, codice: err.codice });
+    console.error('Checkout:', err);
+    return res.status(500).json({ error: 'Non siamo riusciti ad aprire il pagamento. Riprova tra poco o scrivici su WhatsApp.' });
   }
 };

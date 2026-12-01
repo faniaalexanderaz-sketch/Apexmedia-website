@@ -23,6 +23,15 @@
     var p = typeof afcProdotto === 'function' ? afcProdotto(slug) : null;
     return p ? p.nome : slug;
   }
+  /* riga salvata nell'ordine: [slug, qty, taglia] o ["extra:<id>", qty] */
+  function nomeArticolo(a) {
+    var slug = String(a[0] || '');
+    if (slug.indexOf('extra:') === 0) {
+      var e = typeof AFC_EXTRA !== 'undefined' ? AFC_EXTRA[slug.slice(6)] : null;
+      return e ? e.nome : slug.slice(6);
+    }
+    return nomeProdotto(slug) + (a[2] && a[2] !== 'U' ? ' (' + a[2] + ')' : '');
+  }
 
   /* ---------- schede ---------- */
   document.querySelectorAll('.dash-tab[data-pannello]').forEach(function (tab) {
@@ -126,7 +135,7 @@
     ordini.forEach(function (o) {
       var articoli = Array.isArray(o.articoli) ? o.articoli : [];
       var righeArticoli = articoli.map(function (a) {
-        return nomeProdotto(a[0]) + ' ×' + a[1];
+        return nomeArticolo(a) + ' ×' + a[1];
       }).join(', ');
 
       var li = document.createElement('li');
@@ -140,10 +149,20 @@
         '<span>' + data + '</span></div>' +
         '<p class="admin-ordine-numero">Ordine #' + numero + '</p>' +
         '<p class="admin-ordine-articoli"></p>' +
-        '<p class="admin-ordine-consegna"></p>';
-      li.querySelector('.admin-ordine-articoli').textContent = righeArticoli || '—';
+        '<p class="admin-ordine-consegna"></p>' +
+        '<p class="admin-ordine-consegna admin-ordine-extra"></p>';
+      // tutto quello che ha scritto il cliente entra solo come testo, mai come HTML
+      li.querySelector('.admin-ordine-articoli').textContent = righeArticoli || '-';
       var consegna = [o.nome_ricevente, o.via, o.cap, o.citta, o.telefono].filter(Boolean).join(' · ');
-      li.querySelector('.admin-ordine-consegna').textContent = (o.email ? o.email + ' — ' : '') + consegna;
+      li.querySelector('.admin-ordine-consegna').textContent = (o.email ? o.email + ' · ' : '') + consegna;
+      var extra = [
+        o.giorno_consegna ? 'Consegna: ' + o.giorno_consegna : '',
+        o.coupon ? 'Coupon ' + o.coupon : '',
+        o.messaggio ? 'Biglietto/note: ' + o.messaggio : ''
+      ].filter(Boolean).join(' · ');
+      var elExtra = li.querySelector('.admin-ordine-extra');
+      elExtra.textContent = extra;
+      elExtra.hidden = !extra;
 
       var righeStato = document.createElement('div');
       righeStato.className = 'admin-ordine-stato';

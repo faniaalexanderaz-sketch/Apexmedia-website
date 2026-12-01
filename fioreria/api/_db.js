@@ -43,6 +43,12 @@ const SCORTE_INIZIALI = {
 
 let schemaPronto = null;
 
+/* Il database è raggiungibile SOLO da queste funzioni server (la
+   stringa DATABASE_URL vive su Vercel, mai nel sito): il browser non
+   ha alcun accesso diretto, né in lettura né in scrittura. Ogni
+   lettura/scrittura passa da un endpoint /api che decide cosa è
+   permesso (prodotti e scorte in lettura per tutti; ordini e scorte
+   in scrittura solo dal webhook firmato o dal pannello admin). */
 async function assicuraSchema() {
   if (schemaPronto) return schemaPronto;
   schemaPronto = (async () => {
@@ -79,6 +85,18 @@ async function assicuraSchema() {
     await sql`ALTER TABLE ordini ADD COLUMN IF NOT EXISTS stato TEXT NOT NULL DEFAULT 'ricevuto'`;
     await sql`UPDATE ordini SET numero_ordine = UPPER(RIGHT(sessione_stripe, 8)) WHERE numero_ordine IS NULL`;
     await sql`CREATE INDEX IF NOT EXISTS ordini_numero_ordine_idx ON ordini (numero_ordine)`;
+    await sql`ALTER TABLE ordini ADD COLUMN IF NOT EXISTS giorno_consegna TEXT`;
+    await sql`ALTER TABLE ordini ADD COLUMN IF NOT EXISTS coupon TEXT`;
+    await sql`CREATE INDEX IF NOT EXISTS ordini_email_idx ON ordini (lower(email))`;
+
+    // carrello calcolato dal server e in attesa del pagamento: il webhook
+    // firmato da Stripe lo legge e solo allora crea l'ordine definitivo.
+    // Nessun dato qui è visibile dal sito.
+    await sql`CREATE TABLE IF NOT EXISTS checkout_in_attesa (
+      sessione_stripe TEXT PRIMARY KEY,
+      dati JSONB NOT NULL,
+      creato_il TIMESTAMPTZ NOT NULL DEFAULT now()
+    )`;
 
     // ON CONFLICT DO NOTHING rende l'inserimento sicuro anche se la
     // tabella ha già righe di un catalogo precedente: aggiunge solo
@@ -88,7 +106,7 @@ async function assicuraSchema() {
                  VALUES (${slug}, ${SCORTE_INIZIALI[slug]})
                  ON CONFLICT (slug) DO NOTHING`;
     }
-  })();
+  })().catch((err) => { schemaPronto = null; throw err; });
   return schemaPronto;
 }
 

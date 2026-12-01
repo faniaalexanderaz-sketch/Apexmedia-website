@@ -71,7 +71,7 @@
       var em = document.createElement('em');
       em.textContent = nomeCat.split(' ').slice(1).join(' ') || 'in bottega';
       h.appendChild(em);
-      document.title = nomeCat + ' — Antica Fioreria del Centro';
+      document.title = nomeCat + ' | Antica Fioreria del Centro';
     }
     /* ogni categoria è una pagina a sé per Google: canonica con ?cat= */
     var can = document.querySelector('link[rel="canonical"]');

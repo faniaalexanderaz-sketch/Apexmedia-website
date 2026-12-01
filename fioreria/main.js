@@ -93,7 +93,7 @@
     if (!soundBtn) return;
     soundBtn.setAttribute('aria-pressed', String(soundOn));
     soundBtn.classList.toggle('sound-off', !soundOn);
-    soundBtn.title = soundOn ? 'Suoni attivi — disattiva' : 'Suoni disattivati — attiva';
+    soundBtn.title = soundOn ? 'Suoni attivi: tocca per disattivarli' : 'Suoni disattivati: tocca per attivarli';
   }
   if (soundBtn) {
     soundBtn.addEventListener('click', function () {
@@ -142,17 +142,22 @@
     return cart.reduce(function (max, r) { return Math.max(max, r.spedizione || 12); }, 0);
   }
 
-  /* spedizione gratuita sopra SOGLIA_SPEDIZIONE_GRATIS € di merce (dopo
-     l'eventuale coupon). Vale solo per le tariffe normali 12/15€: le
-     tariffe fisse dei pezzi speciali (es. bonsai) restano. Stessa regola
-     in checkout.js: tenere i due valori uguali. */
-  var SOGLIA_SPEDIZIONE_GRATIS = 99;
+  /* Totali SOLO da mostrare: l'importo che si paga lo ricalcola il
+     server (api/_prezzi.js) con le stesse regole di prodotti.js.
+     Spedizione gratis sopra AFC_SOGLIA_SPEDIZIONE_GRATIS € di merce
+     (dopo il coupon), solo per le tariffe normali 12/15 €. */
+  var SOGLIA_SPEDIZIONE_GRATIS = typeof AFC_SOGLIA_SPEDIZIONE_GRATIS !== 'undefined' ? AFC_SOGLIA_SPEDIZIONE_GRATIS : 99;
 
   function totali() {
     var sub = cart.reduce(function (s, r) { return s + r.prezzo * r.qty; }, 0);
     var c = couponAttivo();
-    var sconto = c ? Math.round(sub * c.pct) / 100 : 0;
-    var merce = Math.round((sub - sconto) * 100) / 100;
+    var pct = c ? c.pct : 0;
+    // coupon arrotondato riga per riga, come fa il server
+    var merceCent = cart.reduce(function (s, r) {
+      return s + Math.round(r.prezzo * 100 * (100 - pct) / 100) * r.qty;
+    }, 0);
+    var merce = merceCent / 100;
+    var sconto = Math.round(sub * 100 - merceCent) / 100;
     var spedizione = spedizioneCorrente();
     var gratisPossibile = spedizione > 0 && spedizione <= 15;
     if (gratisPossibile && merce >= SOGLIA_SPEDIZIONE_GRATIS) spedizione = 0;
@@ -205,7 +210,7 @@
         salva(); render();
       });
       li.querySelector('.piu').addEventListener('click', function () {
-        r.qty += 1; salva(); render();
+        if (r.qty < 20) r.qty += 1; salva(); render();
       });
       li.querySelector('.cart-item-remove').addEventListener('click', function () {
         cart.splice(idx, 1); salva(); render();
@@ -222,10 +227,12 @@
     toastTimer = setTimeout(function () { elToast.hidden = true; }, 2600);
   }
 
-  function add(nome, prezzo, slug, costoSpedizione) {
+  /* nel carrello si salvano slug e taglia: al pagamento il server usa
+     solo quelli (il prezzo qui serve solo per mostrarlo) */
+  function add(nome, prezzo, slug, costoSpedizione, taglia) {
     var found = cart.find(function (r) { return r.nome === nome; });
-    if (found) found.qty += 1;
-    else cart.push({ nome: nome, prezzo: prezzo, qty: 1, slug: slug || null, spedizione: costoSpedizione || 12 });
+    if (found) found.qty = Math.min(20, found.qty + 1);
+    else cart.push({ nome: nome, prezzo: prezzo, qty: 1, slug: slug || null, taglia: taglia || null, spedizione: costoSpedizione || 12 });
     render();
     suonoAggiunta();
     toast('«' + nome + '» aggiunto al carrello');
@@ -353,7 +360,7 @@
         msg.hidden = false;
         localStorage.removeItem('afc-coupon-attivo');
       } else {
-        msg.textContent = c.descrizione + ' — applicato ✓';
+        msg.textContent = c.descrizione + ': applicato ✓';
         msg.hidden = false;
         localStorage.setItem('afc-coupon-attivo', code);
       }
@@ -379,7 +386,7 @@
         ev.preventDefault();
         var r = AFC.toggleWishlist(nome);
         if (r.richiedeLogin) {
-          toast('Accedi per salvare i preferiti — tocca il profilo in alto');
+          toast('Accedi per salvare i preferiti: tocca il profilo in alto');
           return;
         }
         heart.classList.toggle('salvato', r.salvato);
