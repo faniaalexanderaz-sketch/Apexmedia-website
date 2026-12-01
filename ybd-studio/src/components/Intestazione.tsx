@@ -31,9 +31,14 @@ export default function Intestazione() {
   }, [menu]);
 
   return (
+    <>
     <header
       className={`sticky top-0 z-50 transition-[background-color,box-shadow] duration-200 ${
-        scorso || menu ? "bg-ink/92 shadow-[0_1px_0_rgb(246_241_231/0.08)] backdrop-blur-md" : "bg-transparent"
+        menu
+          ? "bg-ink"
+          : scorso
+            ? "bg-ink/92 shadow-[0_1px_0_rgb(246_241_231/0.08)] backdrop-blur-md"
+            : "bg-transparent"
       }`}
     >
       <div className="wrap flex h-[68px] items-center justify-between gap-4">
@@ -75,11 +80,13 @@ export default function Intestazione() {
           </button>
         </div>
       </div>
+    </header>
 
+      {/* Il pannello sta fuori dalla barra: la sfocatura della barra lo confinerebbe nei suoi 68px */}
       <div
         id="menu-mobile"
         hidden={!menu}
-        className="fixed inset-x-0 bottom-0 top-[68px] z-40 bg-ink px-4 pb-[max(24px,env(safe-area-inset-bottom))] pt-6 lg:hidden"
+        className="fixed inset-0 z-40 overflow-y-auto bg-ink/97 px-4 pb-[max(24px,env(safe-area-inset-bottom))] pt-[92px] backdrop-blur-xl lg:hidden"
       >
         <nav aria-label="Menu" className="flex h-full flex-col">
           {[...VOCI, { href: "/accedi", label: "Accedi" }].map((v) => (
@@ -87,16 +94,17 @@ export default function Intestazione() {
               key={v.href}
               href={v.href}
               onClick={() => setMenu(false)}
-              className="titolo border-b border-panna/10 py-5 text-[40px]"
+              className="titolo border-b border-panna/10 py-4 text-[36px]"
             >
               {v.label}
             </Link>
           ))}
-          <Link href="/prova" onClick={() => setMenu(false)} className="btn btn-lime mt-auto w-full">
+          <span className="block min-h-8 flex-1" aria-hidden="true" />
+          <Link href="/prova" onClick={() => setMenu(false)} className="btn btn-lime w-full shrink-0">
             Prova il primo video a 49 € <span className="freccia" aria-hidden>→</span>
           </Link>
         </nav>
       </div>
-    </header>
+    </>
   );
 }
