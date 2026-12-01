@@ -17,6 +17,16 @@ it.
 `hookscore.py` is tuned on English: for Italian hooks use it only to discard
 obviously weak options, not to pick the winner.
 
+## YBD Studio (`ybd-studio/`)
+
+Brand separato di Alex: video animati in abbonamento ("Your Brand, Dynamic"). Sito Next.js nella
+cartella `ybd-studio/`, progetto Vercel `ybd-studio` (root directory `ybd-studio`), dominio previsto
+ybdstudio.it. Leggi `ybd-studio/README.md` prima di toccarlo. Colori: Inchiostro #16121F, Panna
+#F6F1E7, Lime #D4FF3A (poco), Corallo #FF5A4E, Lilla #B9A8FF; su Panna lime/corallo/lilla mai
+come testo. Titoli Bricolage Grotesque, testi Inter Tight. Logo: proposta 3 (D con scia lime) in
+`src/components/Logo.tsx`. I video del portfolio li manda Alex: non generarli. Niente recensioni o
+numeri inventati: la leva è "posti fondatori".
+
 ## Studio (`/studio`)
 
 L'area riservata del titolare: ufficio 3D degli agenti AI, conti, clienti e
