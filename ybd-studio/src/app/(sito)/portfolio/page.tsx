@@ -15,13 +15,13 @@ export default function PaginaPortfolio() {
     <>
       <section className="pb-24 pt-14 md:pt-20">
         <div className="wrap">
-          <p data-scatto="hero" className="occhiello text-lime">
+          <p data-entra="macchina" className="occhiello text-lime">
             Portfolio
           </p>
-          <h1 data-scatto="hero" className="titolo mt-5 max-w-[16ch] text-[clamp(48px,7vw,100px)]">
+          <h1 data-entra="lettere" data-ritardo="0.1" className="titolo mt-5 max-w-[16ch] text-[clamp(48px,7vw,100px)]">
             Video veri, divisi per tipo di attività
           </h1>
-          <p data-scatto="hero" className="mt-6 max-w-[54ch] text-[19px] text-fumo">
+          <p data-entra="blur" data-ritardo="0.35" className="mt-6 max-w-[54ch] text-[19px] text-fumo">
             Scegli il tuo settore e guarda come lo raccontiamo. Tocca un video per vederlo intero, con l&apos;audio.
           </p>
           <div data-scatto="hero" className="mt-10">

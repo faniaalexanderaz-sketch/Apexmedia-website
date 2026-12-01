@@ -17,13 +17,13 @@ export default function Stili() {
     <>
       <section className="pb-10 pt-14 md:pt-20">
         <div className="wrap">
-          <p data-scatto="hero" className="occhiello text-lime">
+          <p data-entra="macchina" className="occhiello text-lime">
             12 stili, tutti inclusi in ogni piano
           </p>
-          <h1 data-scatto="hero" className="titolo mt-5 max-w-[16ch] text-[clamp(48px,7vw,100px)]">
+          <h1 data-entra="lettere" data-ritardo="0.1" className="titolo mt-5 max-w-[16ch] text-[clamp(48px,7vw,100px)]">
             Scegli lo stile, al resto pensiamo noi
           </h1>
-          <p data-scatto="hero" className="mt-6 max-w-[54ch] text-[19px] text-fumo">
+          <p data-entra="blur" data-ritardo="0.35" className="mt-6 max-w-[54ch] text-[19px] text-fumo">
             Dove vedi un video, è un nostro lavoro vero in quello stile. Nel tuo abbonamento puoi cambiare stile a ogni
             richiesta.
           </p>

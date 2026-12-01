@@ -65,13 +65,13 @@ export default async function PaginaPrezzi({ searchParams }: PageProps<"/prezzi"
       <DomandeLd />
       <section className="pb-16 pt-14 md:pt-20">
         <div className="wrap">
-          <p data-scatto="hero" className="occhiello text-lime">
+          <p data-entra="macchina" className="occhiello text-lime">
             Canone fisso, niente sorprese
           </p>
-          <h1 data-scatto="hero" className="titolo mt-5 max-w-[18ch] text-[clamp(48px,7vw,100px)]">
+          <h1 data-entra="lettere" data-ritardo="0.1" className="titolo mt-5 max-w-[18ch] text-[clamp(48px,7vw,100px)]">
             Prezzi dei video animati in abbonamento
           </h1>
-          <p data-scatto="hero" className="mt-6 max-w-[56ch] text-[19px] text-fumo">
+          <p data-entra="blur" data-ritardo="0.35" className="mt-6 max-w-[56ch] text-[19px] text-fumo">
             Da {euro(PIANI[0].mensile)} al mese, consegna in 48 ore, revisioni illimitate. Paghi annuale e hai 2 mesi
             gratis.
           </p>
@@ -92,7 +92,7 @@ export default async function PaginaPrezzi({ searchParams }: PageProps<"/prezzi"
 
       <section className="chiara sezione">
         <div className="wrap">
-          <h2 data-scatto className="titolo text-[clamp(40px,5.6vw,76px)]">Il confronto completo</h2>
+          <h2 data-entra="righe" className="titolo text-[clamp(40px,5.6vw,76px)]">Il confronto completo</h2>
           <div data-scatto className="mt-10 overflow-x-auto rounded-[28px] bg-ink text-panna">
             <table className="w-full min-w-[720px] border-collapse text-left text-[16px]">
               <caption className="sr-only">Cosa è incluso in ogni piano</caption>
@@ -139,7 +139,7 @@ export default async function PaginaPrezzi({ searchParams }: PageProps<"/prezzi"
 
       <section className="sezione">
         <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.6fr]">
-          <h2 data-scatto className="titolo max-w-[12ch] text-[clamp(40px,5.6vw,76px)]">
+          <h2 data-entra="parole" className="titolo max-w-[12ch] text-[clamp(40px,5.6vw,76px)]">
             Domande sui prezzi
           </h2>
           <div data-scatto>

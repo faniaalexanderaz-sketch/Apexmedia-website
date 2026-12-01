@@ -34,10 +34,10 @@ export default function Prova() {
       <section className="relative">
         <div className="wrap grid min-h-[calc(100svh-68px)] items-center gap-12 py-12 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <p data-scatto="hero" className="occhiello text-lime">
+            <p data-entra="macchina" className="occhiello text-lime">
               Prova · {euro(PROVA.prezzo)} una volta, senza abbonamento
             </p>
-            <h1 data-scatto="hero" className="titolo mt-5 text-[clamp(48px,7vw,96px)]">
+            <h1 data-entra="lettere" data-ritardo="0.1" className="titolo mt-5 text-[clamp(48px,7vw,96px)]">
               Il tuo primo video animato a 49 €
             </h1>
             <ul data-scatto="hero" className="mt-8 flex flex-col gap-3 text-[18px]">
@@ -54,7 +54,7 @@ export default function Prova() {
               </BottoneCheckout>
               <p className="text-[15px] text-fumo">Pagamento sicuro con Stripe</p>
             </div>
-            <p data-scatto="hero" className="mt-6 max-w-[52ch] text-[16px] text-fumo">
+            <p data-entra="blur" data-ritardo="0.35" className="mt-6 max-w-[52ch] text-[16px] text-fumo">
               <strong className="font-semibold text-panna">Garanzia.</strong> {GARANZIA}
             </p>
           </div>
@@ -70,7 +70,7 @@ export default function Prova() {
 
       <section className="chiara sezione">
         <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-          <h2 data-scatto className="titolo max-w-[12ch] text-[clamp(40px,5.6vw,76px)]">
+          <h2 data-entra="righe" className="titolo max-w-[12ch] text-[clamp(40px,5.6vw,76px)]">
             Cosa succede dopo il pagamento
           </h2>
           <ol className="flex flex-col">

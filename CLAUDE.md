@@ -27,7 +27,7 @@ come testo. Titoli Bricolage Grotesque, testi Inter Tight. Logo: proposta 3 (D c
 `src/components/Logo.tsx`. I video del portfolio li manda Alex: non generarli. Niente recensioni o
 numeri inventati: la leva è "posti fondatori". Home in `src/components/home/`: telefoni e
 laptop disegnati in CSS (originali, niente marchi Apple) con i video veri dentro, animati
-in 3D CSS con GSAP (laptop che si apre, telefoni a ventaglio, sezione "Anatomia" fissata).
+in 3D CSS con GSAP (laptop che si apre, telefoni a ventaglio). Sezione "Il metodo YBD" (`home/Metodo.tsx`): triplo hook, promessa, open loop, payoff, una sola azione, loop finale. Ogni testo entra con un effetto diverso: `data-entra` in `Movimento.tsx`.
 Scartati da Alex: scena WebGL 3D e home "sala di montaggio" con timeline. Prezzi: Start 190,
 Growth 290, Pro 490 (tetto massimo), il resto "su richiesta" (`SU_RICHIESTA` in `offerta.ts`).
 

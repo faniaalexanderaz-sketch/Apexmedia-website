@@ -7,7 +7,7 @@ import BottoneCheckout from "@/components/BottoneCheckout";
 import { DomandeLd, Offerte } from "@/components/DatiStrutturati";
 import ScrollMorbido from "@/components/home/ScrollMorbido";
 import Hero from "@/components/home/Hero";
-import Anatomia from "@/components/home/Anatomia";
+import Metodo from "@/components/home/Metodo";
 import Settori from "@/components/home/Settori";
 import Formati from "@/components/home/Formati";
 import Passi from "@/components/home/Passi";
@@ -74,8 +74,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* anatomia: lunga, ferma sullo schermo */}
-      <Anatomia />
+      {/* il metodo YBD: come si costruisce un reel professionale */}
+      <section id="metodo" className="sezione scroll-mt-16">
+        <div className="wrap">
+          <Testa
+            occhiello="Il metodo YBD"
+            titolo="Come si fa davvero un reel che vende."
+            sotto="Ogni nostro video segue la stessa struttura: triplo hook, promessa, open loop, payoff, una sola azione e loop finale. Eccola, secondo per secondo."
+            effetti={["macchina", "lettere", "blur"]}
+          />
+          <div className="mt-14">
+            <Metodo />
+          </div>
+        </div>
+      </section>
 
       {/* portfolio per settore */}
       <section id="lavori" className="sezione scroll-mt-16">
