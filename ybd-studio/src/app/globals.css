@@ -559,3 +559,18 @@ details summary::-webkit-details-marker {
   height: 100%;
   object-fit: cover;
 }
+
+/* testi che entrano con GSAP: nascosti solo se c'è JavaScript, finché non arriva il loro turno */
+.js [data-entra] {
+  visibility: hidden;
+}
+/* le righe divise da SplitText con la maschera non tagliano le lettere basse (g, p, q) */
+.riga-divisa {
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-entra] {
+    visibility: visible;
+  }
+}

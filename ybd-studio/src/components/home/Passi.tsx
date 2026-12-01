@@ -71,9 +71,9 @@ export default function Passi() {
             </div>
           </Telefono>
         </div>
-        <p className="mt-10 text-[15px] font-semibold text-lime">01 · 1 minuto</p>
-        <p className="titolo mt-3 text-[34px]">Ti abboni</p>
-        <p className="mt-3 max-w-[32ch] text-fumo">Scegli il piano o parti dalla Prova a 49 €. Paghi con carta, niente contratti.</p>
+        <p data-entra="sinistra" className="mt-10 text-[15px] font-semibold text-lime">01 · 1 minuto</p>
+        <p data-entra="lettere" data-ritardo="0.1" className="titolo mt-3 text-[34px]">Ti abboni</p>
+        <p data-entra="sfuma" data-ritardo="0.3" className="mt-3 max-w-[32ch] text-fumo">Scegli il piano o parti dalla Prova a 49 €. Paghi con carta, niente contratti.</p>
       </div>
 
       {/* 2. mandi la richiesta */}
@@ -105,9 +105,9 @@ export default function Passi() {
             </div>
           </Telefono>
         </div>
-        <p className="mt-10 text-[15px] font-semibold text-lime">02 · 2 minuti</p>
-        <p className="titolo mt-3 text-[34px]">Mandi la richiesta</p>
-        <p className="mt-3 max-w-[32ch] text-fumo">Obiettivo, stile, testo dell&apos;offerta, link e logo. Un modulo e basta.</p>
+        <p data-entra="macchina" className="mt-10 text-[15px] font-semibold text-lime">02 · 2 minuti</p>
+        <p data-entra="parole" data-ritardo="0.1" className="titolo mt-3 text-[34px]">Mandi la richiesta</p>
+        <p data-entra="blur" data-ritardo="0.3" className="mt-3 max-w-[32ch] text-fumo">Obiettivo, stile, testo dell&apos;offerta, link e logo. Un modulo e basta.</p>
       </div>
 
       {/* 3. ricevi il video */}
@@ -124,9 +124,9 @@ export default function Passi() {
             </div>
           </Telefono>
         </div>
-        <p className="mt-10 text-[15px] font-semibold text-lime">03 · 48 ore</p>
-        <p className="titolo mt-3 text-[34px]">Ricevi il video</p>
-        <p className="mt-3 max-w-[32ch] text-fumo">Lo scarichi dalla tua area. Vuoi cambiare qualcosa? Le revisioni sono illimitate.</p>
+        <p data-entra="destra" className="mt-10 text-[15px] font-semibold text-lime">03 · 48 ore</p>
+        <p data-entra="righe" data-ritardo="0.1" className="titolo mt-3 text-[34px]">Ricevi il video</p>
+        <p data-entra="parole-blur" data-ritardo="0.3" className="mt-3 max-w-[32ch] text-fumo">Lo scarichi dalla tua area. Vuoi cambiare qualcosa? Le revisioni sono illimitate.</p>
       </div>
     </div>
   );

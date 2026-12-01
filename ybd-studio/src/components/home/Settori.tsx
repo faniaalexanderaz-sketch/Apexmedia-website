@@ -30,6 +30,8 @@ export default function Settori() {
   useGSAP(
     () => {
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      gsap.fromTo("[data-cambio]", { x: -40, filter: "blur(10px)", opacity: 0 }, { x: 0, filter: "blur(0px)", opacity: 1, duration: 0.8, stagger: 0.1, ease: "expo.out", clearProps: "filter" });
+      gsap.fromTo("[data-voce]", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, stagger: 0.07, delay: 0.2, ease: "power3.out" });
       const tel = gsap.utils.toArray<HTMLElement>("[data-ventaglio]");
       const n = tel.length;
       gsap.fromTo(
@@ -70,11 +72,11 @@ export default function Settori() {
 
       <div className="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)]">
         <div>
-          <p className="titolo text-[clamp(32px,3.8vw,52px)]">{SETTORI.find((s) => s.id === settore)?.nome}</p>
-          <p className="mt-5 max-w-[44ch] text-[18px] text-fumo">{SPIEGAZIONE[settore]}</p>
+          <p data-cambio className="titolo text-[clamp(32px,3.8vw,52px)]">{SETTORI.find((s) => s.id === settore)?.nome}</p>
+          <p data-cambio className="mt-5 max-w-[44ch] text-[18px] text-fumo">{SPIEGAZIONE[settore]}</p>
           <ul className="mt-8 divide-y divide-panna/10 border-y border-panna/10">
             {lavori.map((l) => (
-              <li key={l.slug}>
+              <li key={l.slug} data-voce>
                 <button
                   type="button"
                   onClick={() => setAperto(l)}

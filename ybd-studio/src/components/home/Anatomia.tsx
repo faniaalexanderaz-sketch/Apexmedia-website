@@ -61,7 +61,14 @@ export default function Anatomia() {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.set(testi.slice(1), { autoAlpha: 0, y: 40 });
+        // ogni passo entra in un modo diverso: da destra, dal blur, dal basso ruotando, crescendo
+        const entrate: gsap.TweenVars[] = [
+          {},
+          { x: 80, y: 0 },
+          { filter: "blur(18px)", y: 0, scale: 1.05 },
+          { y: 60, rotateX: -50, transformOrigin: "50% 100%" },
+        ];
+        testi.slice(1).forEach((t, k) => gsap.set(t, { autoAlpha: 0, ...entrate[k + 1] }));
         gsap.set(note, { autoAlpha: 0, x: -20 });
         const tl = gsap.timeline({
           defaults: { ease: "power3.inOut" },
@@ -85,8 +92,8 @@ export default function Anatomia() {
           tl.to(barre[i], { scaleX: 1, duration: 1, ease: "none" }, i);
           tl.to(note[i], { autoAlpha: 1, x: 0, duration: 0.25 }, i + 0.1);
           if (i > 0) {
-            tl.to(testi[i - 1], { autoAlpha: 0, y: -40, duration: 0.3 }, i);
-            tl.to(testi[i], { autoAlpha: 1, y: 0, duration: 0.35 }, i + 0.08);
+            tl.to(testi[i - 1], { autoAlpha: 0, x: i % 2 ? -60 : 0, y: i % 2 ? 0 : -40, filter: "blur(6px)", duration: 0.3 }, i);
+            tl.to(testi[i], { autoAlpha: 1, x: 0, y: 0, scale: 1, rotateX: 0, filter: "blur(0px)", duration: 0.4 }, i + 0.08);
             tl.to(note[i - 1], { autoAlpha: 0, duration: 0.2 }, i);
           }
         });
