@@ -2423,3 +2423,100 @@ Scrivi BOTTIGLIA e ti mando come creare il tuo "momento fontanella" nella tua at
 Fonte: Thorstein Veblen, "The Theory of the Leisure Class" (1899). Prezzi indicativi: Grey Goose in discoteca circa 150 €, in negozio circa 40 € (70 cl); Dom Pérignon in discoteca da 300 €. Il guadagno di circa 100 € è un calcolo (150 − 40, meno le fontanelle). I nomi delle marche servono solo a descrivere i prodotti, nessuna collaborazione.
 #discoteca #nightlife #marketing #psicologia #business #ristorazione #imprenditori #apexmedia
 ```
+
+---
+
+## 79. Essenza d'Oriente: sono arrivati i buoni regalo (Natale, loop)
+
+Video per la cliente Essenza d'Oriente: niente MOTION alla fine. Voce femminile del centro. Clip reali dei massaggi, pacco regalo, buono regalo verde e oro che ruota in 3D, i tre trattamenti, "per chi" (mamma, spalle tese, amica), telefono con la pagina "Acquista online" e il badge "presto online", poi WhatsApp. Non indica importi né scadenze. Loop: "Perché quest'anno, il regalo..." torna alla prima frase. File: `eo-buoni/renders/eo-buoni-9x16.mp4`.
+
+**TikTok**
+```text
+Il regalo di Natale che nessuno riporta indietro? Un'ora tutta per sé. Da Essenza d'Oriente sono arrivati i buoni regalo. Presto anche online.
+#buoniregalo #natale #massaggi #alessandria #essenzadoriente
+```
+
+**Instagram**
+```text
+Il regalo di Natale che nessuno riporta indietro? Un'ora tutta per sé.
+
+Da Essenza d'Oriente sono arrivati i buoni regalo 🎁
+Scegli il trattamento: massaggio con oli essenziali, Tuina Shiatsu o un'ora e mezza di massaggio Spa. Noi lo prepariamo, e chi lo riceve prenota il suo momento.
+
+Per la mamma che non si ferma mai. Per chi ha sempre le spalle tese. Per l'amica che dice "prima o poi me lo regalo".
+
+Tra poco i buoni regalo si potranno acquistare anche online, direttamente dal nostro sito, scegliendo l'importo.
+Intanto scrivici su WhatsApp: lo prepariamo noi per te.
+
+📍 Via San Lorenzo 46, Alessandria
+📲 WhatsApp 331 715 3533 · tutti i giorni 9:30 – 22:30
+
+Trattamenti olistici per il benessere, non prestazioni sanitarie.
+#buoniregalo #regalidinatale #massaggi #benessere #alessandria #essenzadoriente #natale
+```
+
+---
+
+## 80. Essenza d'Oriente: le offerte di Natale, -10% + 5 € per la prossima volta (loop)
+
+Video per la cliente Essenza d'Oriente: niente MOTION alla fine. "-10%" enorme sul massaggio reale, coupon "+5€ la prossima volta", dicembre pieno (strada di Natale, regali, cene, corse), il corpo che se lo ricorda (collo rigido, spalle su, a pezzi), i due coupon, i quattro trattamenti, WhatsApp. Non mostra prezzi scontati. Loop: "Perché a Natale, ricordati..." torna a "Dieci per cento di sconto". File: `eo-offerte/renders/eo-offerte-9x16.mp4`.
+
+**TikTok**
+```text
+-10% sul tuo massaggio + 5 € in regalo per la prossima volta. Le offerte di Natale di Essenza d'Oriente. Prenota su WhatsApp.
+#offertenatale #massaggi #alessandria #essenzadoriente
+```
+
+**Instagram**
+```text
+Dieci per cento di sconto. Più cinque euro in regalo per la prossima volta.
+Sono le offerte di Natale di Essenza d'Oriente 🎄
+
+Dicembre è il mese più pieno dell'anno: regali, cene, corse. E il corpo se lo ricorda. Il collo si irrigidisce, le spalle salgono e la sera sei a pezzi.
+
+Per Natale prenoti il tuo massaggio con il 10% di sconto, e alla fine ti regaliamo 5 € da usare la volta dopo.
+
+• Massaggio con oli essenziali, per cervicale e schiena
+• Tuina Shiatsu, lungo i meridiani
+• Riflessologia plantare
+• Massaggio Spa, un'ora e mezza solo per te
+
+Scrivici su WhatsApp e prenota il tuo momento.
+
+📍 Via San Lorenzo 46, Alessandria
+📲 WhatsApp 331 715 3533 · tutti i giorni 9:30 – 22:30
+
+Trattamenti olistici per il benessere, non prestazioni sanitarie.
+#offertenatale #massaggi #benessere #relax #alessandria #essenzadoriente #natale
+```
+
+---
+
+## 81. Essenza d'Oriente: il calendario dell'Avvento, un'offerta al giorno per i nuovi clienti (loop)
+
+Video per la cliente Essenza d'Oriente: niente MOTION alla fine. Calendario con 24 caselle che si aprono, il brand sul pacco regalo, "nuovi clienti", massaggio reale (telefono spento, spalle sciolte, respiri), la casella del giorno, il tasto Segui con la campanella, l'aeroplanino "mandalo a chi ne ha bisogno", indirizzo e WhatsApp. Le singole offerte non sono nominate. Loop: "Perché da oggi, ogni giorno..." torna al calendario chiuso. File: `eo-avvento/renders/eo-avvento-9x16.mp4`. Da pubblicare l'1 dicembre.
+
+**TikTok**
+```text
+24 giorni, 24 sorprese. Il calendario dell'Avvento di Essenza d'Oriente: ogni giorno un'offerta diversa per chi non è mai venuto. Seguici per scoprire quella di oggi.
+#calendarioavvento #massaggi #alessandria #essenzadoriente
+```
+
+**Instagram**
+```text
+24 giorni. 24 sorprese.
+
+Quest'anno Essenza d'Oriente ha il suo calendario dell'Avvento 🎄
+Ogni giorno, fino a Natale, una piccola offerta diversa, pensata per chi non è mai venuto da noi.
+
+Non hai mai provato un massaggio orientale? Questo è il momento giusto. Un'ora in cui il telefono resta spento, le spalle si sciolgono e finalmente respiri.
+
+L'offerta cambia ogni giorno: seguici, ogni giorno ti sveliamo quella nuova.
+E se conosci qualcuno che ne ha bisogno, mandagli questo video.
+
+📍 Via San Lorenzo 46, Alessandria
+📲 WhatsApp 331 715 3533 · tutti i giorni 9:30 – 22:30
+
+Trattamenti olistici per il benessere, non prestazioni sanitarie.
+#calendarioavvento #natale #massaggi #benessere #alessandria #essenzadoriente #nuoviclienti
+```
