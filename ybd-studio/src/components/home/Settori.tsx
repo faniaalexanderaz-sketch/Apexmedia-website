@@ -10,6 +10,8 @@ import Lettore from "@/components/Lettore";
 
 gsap.registerPlugin(useGSAP);
 
+const CON_MARCHI = ["apple-trucchi", "lancio-gioco", "temu-gioco"];
+
 const SPIEGAZIONE: Record<Settore, string> = {
   ristoranti:
     "Menu, piatti del giorno, serate, fidelizzazione. Video che fanno venire voglia di prenotare stasera, non la settimana prossima.",
@@ -18,6 +20,8 @@ const SPIEGAZIONE: Record<Settore, string> = {
   negozi:
     "Sconti, lanci, prodotti in evidenza. Video pensati per gli annunci, con l'offerta chiara nei primi secondi.",
   tech: "App, prodotti, lanci. Video che fanno capire cosa fa il tuo prodotto in 30 secondi, anche a chi non lo conosce.",
+  professionisti:
+    "Consulenti, commercialisti, formatori. Video che spiegano un concetto difficile in un minuto e ti fanno riconoscere come quello che ne sa.",
 };
 
 /** Il portfolio per settore: tre telefoni a ventaglio in 3D che si ricompongono a ogni cambio. */
@@ -25,7 +29,8 @@ export default function Settori() {
   const radice = useRef<HTMLDivElement>(null);
   const [settore, setSettore] = useState<Settore>("ristoranti");
   const [aperto, setAperto] = useState<Lavoro | null>(null);
-  const lavori = PORTFOLIO.filter((l) => l.settore === settore).slice(0, 3);
+  // in home niente video con marchi di altri (Apple, GTA, Temu): restano nella pagina Portfolio
+  const lavori = PORTFOLIO.filter((l) => l.settore === settore && !CON_MARCHI.includes(l.slug)).slice(0, 3);
 
   useGSAP(
     () => {
