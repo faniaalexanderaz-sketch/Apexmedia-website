@@ -66,23 +66,28 @@ export default function Hero() {
 
       <div className="wrap relative pt-14 text-center md:pt-20">
         <p data-su className="occhiello text-lime">
-          Video animati in abbonamento
+          Studio di produzione video · in abbonamento
         </p>
-        <h1 className="titolo mx-auto mt-6 max-w-[14ch] text-[clamp(48px,8.2vw,124px)]">
+        <h1 className="titolo mx-auto mt-6 max-w-[17ch] text-[clamp(44px,7.2vw,112px)]">
           <span className="block overflow-hidden pb-[0.06em]">
             <span data-riga className="block">
-              Video che fermano
+              Il reparto video
             </span>
           </span>
           <span className="block overflow-hidden pb-[0.06em]">
             <span data-riga className="block">
-              il pollice.
+              della tua azienda.
+            </span>
+          </span>
+          <span className="block overflow-hidden pb-[0.06em]">
+            <span data-riga className="block text-lime">
+              Senza doverlo assumere.
             </span>
           </span>
         </h1>
-        <p data-su className="mx-auto mt-7 max-w-[52ch] text-[18px] text-fumo md:text-[21px]">
-          Reels, TikTok e annunci per negozi, locali, app e professionisti. Consegna in 48 ore, a canone fisso, da 190 € al
-          mese.
+        <p data-su className="mx-auto mt-7 max-w-[56ch] text-[18px] text-fumo md:text-[21px]">
+          Strategia, copione, animazione e montaggio dei video per social, pubblicità e YouTube. Un team dedicato, consegna in
+          48 ore, a canone fisso da 190 € al mese.
         </p>
         <div data-su className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
           <Link href="/prova" className="btn btn-lime !min-h-14 !px-8 !text-[17px]">

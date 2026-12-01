@@ -33,9 +33,9 @@ export default function Immagine() {
           <span style={{ fontSize: 40, fontWeight: 700 }}>Studio</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 86, fontWeight: 800, lineHeight: 1, letterSpacing: -3 }}>Video che fermano il pollice.</div>
-          <div style={{ fontSize: 86, fontWeight: 800, lineHeight: 1.05, letterSpacing: -3, color: "#D4FF3A" }}>
-            In 48 ore, a prezzo fisso.
+          <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1, letterSpacing: -3 }}>Il reparto video della tua azienda.</div>
+          <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.05, letterSpacing: -3, color: "#D4FF3A" }}>
+            Senza doverlo assumere.
           </div>
         </div>
         <div style={{ display: "flex", gap: 18, fontSize: 30 }}>

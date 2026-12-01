@@ -26,11 +26,11 @@ const testi = Inter_Tight({
 export const metadata: Metadata = {
   metadataBase: new URL(SITO.url),
   title: {
-    default: "YBD Studio · Video animati in abbonamento, consegna in 48 ore",
+    default: "YBD Studio · Il reparto video della tua azienda, in abbonamento",
     template: "%s · YBD Studio",
   },
   description:
-    "Video animati per Reels, TikTok, Shorts e annunci Meta e Google. Canone fisso, consegna in 48 ore, revisioni illimitate. Prova il primo video a 49 €.",
+    "Studio di produzione video in abbonamento per aziende: video animati per social, pubblicità e YouTube. Team dedicato, consegna in 48 ore, da 190 € al mese. Prova il primo video a 49 €.",
   applicationName: "YBD Studio",
   openGraph: { type: "website", locale: "it_IT", siteName: "YBD Studio" },
   twitter: { card: "summary_large_image" },
