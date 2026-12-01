@@ -6,16 +6,16 @@ import { DomandeLd, Offerte } from "@/components/DatiStrutturati";
 import { GARANZIA, PIANI, PROVA, euro, postiFondatori } from "@/lib/offerta";
 
 export const metadata: Metadata = {
-  title: "Prezzi: da 290 € al mese, prova a 49 €",
+  title: "Prezzi: da 190 € al mese, prova a 49 €",
   description:
-    "Start 290 €/mese, Growth 590 €/mese, Scale 990 €/mese. Annuale con 2 mesi gratis. Prova a 49 € scalati se ti abboni entro 14 giorni. Disdici quando vuoi.",
+    "Start 190 €/mese, Growth 290 €/mese, Pro 490 €/mese. Annuale con 2 mesi gratis. Prova a 49 € scalati se ti abboni entro 14 giorni. Disdici quando vuoi.",
   alternates: { canonical: "/prezzi" },
 };
 
 type Riga = { voce: string; prova: string | boolean; valori: (string | boolean)[] };
 
 const RIGHE: Riga[] = [
-  { voce: "Video", prova: "1 da 15 s", valori: ["4 al mese", "10 al mese", "Illimitati"] },
+  { voce: "Video", prova: "1 da 15 s", valori: ["3 al mese", "6 al mese", "12 al mese"] },
   { voce: "Video in lavorazione insieme", prova: "1", valori: ["1", "1", "2"] },
   { voce: "Consegna", prova: "48 ore", valori: ["48 ore", "48 ore", "24 ore, con priorità"] },
   { voce: "Tutti i 12 stili", prova: true, valori: [true, true, true] },

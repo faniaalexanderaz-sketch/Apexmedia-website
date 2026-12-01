@@ -25,10 +25,11 @@ ybdstudio.it. Leggi `ybd-studio/README.md` prima di toccarlo. Colori: Inchiostro
 #F6F1E7, Lime #D4FF3A (poco), Corallo #FF5A4E, Lilla #B9A8FF; su Panna lime/corallo/lilla mai
 come testo. Titoli Bricolage Grotesque, testi Inter Tight. Logo: proposta 3 (D con scia lime) in
 `src/components/Logo.tsx`. I video del portfolio li manda Alex: non generarli. Niente recensioni o
-numeri inventati: la leva è "posti fondatori". Home = "sala di montaggio"
-(`src/components/montaggio/`): monitor con i video veri, timeline del portfolio
-che scorre sotto il cursore, barra del timecode fissa, animazioni GSAP (`data-taglio`).
-Il 3D WebGL è stato provato e scartato da Alex: niente 3D.
+numeri inventati: la leva è "posti fondatori". Home in `src/components/home/`: telefoni e
+laptop disegnati in CSS (originali, niente marchi Apple) con i video veri dentro, animati
+in 3D CSS con GSAP (laptop che si apre, telefoni a ventaglio, sezione "Anatomia" fissata).
+Scartati da Alex: scena WebGL 3D e home "sala di montaggio" con timeline. Prezzi: Start 190,
+Growth 290, Pro 490 (tetto massimo), il resto "su richiesta" (`SU_RICHIESTA` in `offerta.ts`).
 
 ## Studio (`/studio`)
 

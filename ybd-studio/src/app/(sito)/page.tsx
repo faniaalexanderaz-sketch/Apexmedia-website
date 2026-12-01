@@ -1,30 +1,35 @@
 import Link from "next/link";
 import Apertura from "@/components/Apertura";
-import Fiducia from "@/components/Fiducia";
 import Calcolatore from "@/components/Calcolatore";
 import Prezzi from "@/components/Prezzi";
 import Domande from "@/components/Domande";
 import BottoneCheckout from "@/components/BottoneCheckout";
 import { DomandeLd, Offerte } from "@/components/DatiStrutturati";
-import Montaggio from "@/components/montaggio/Montaggio";
-import Monitor from "@/components/montaggio/Monitor";
-import Lavori from "@/components/montaggio/Lavori";
-import Coda from "@/components/montaggio/Coda";
-import Nodi from "@/components/montaggio/Nodi";
-import Effetti from "@/components/montaggio/Effetti";
-import { GARANZIA, postiFondatori } from "@/lib/offerta";
+import ScrollMorbido from "@/components/home/ScrollMorbido";
+import Hero from "@/components/home/Hero";
+import Anatomia from "@/components/home/Anatomia";
+import Settori from "@/components/home/Settori";
+import Formati from "@/components/home/Formati";
+import Passi from "@/components/home/Passi";
+import Confronto from "@/components/home/Confronto";
+import { Telefono } from "@/components/home/Dispositivi";
+import { GARANZIA, SU_RICHIESTA, postiFondatori } from "@/lib/offerta";
+import { SITO } from "@/lib/sito";
 
-/** Intestazione di sezione: etichetta tecnica + titolo che entra "tagliato". */
-function Testa({ codice, titolo, sotto, chiara = false }: { codice: string; titolo: string; sotto?: string; chiara?: boolean }) {
+function Testa({ occhiello, titolo, sotto, chiara = false }: { occhiello: string; titolo: string; sotto?: string; chiara?: boolean }) {
   return (
-    <div className="mb-10 grid gap-4 md:grid-cols-[180px_1fr] md:gap-8">
-      <p className={`etichetta pt-3 ${chiara ? "text-grafite" : "text-lime"}`}>{codice}</p>
-      <div>
-        <h2 data-taglio className="titolo max-w-[18ch] text-[clamp(38px,5.4vw,76px)]">
-          {titolo}
-        </h2>
-        {sotto ? <p className={`mt-5 max-w-[54ch] text-[18px] md:text-[19px] ${chiara ? "text-grafite" : "text-fumo"}`}>{sotto}</p> : null}
-      </div>
+    <div className="max-w-[880px]">
+      <p data-scatto className={`occhiello ${chiara ? "text-grafite" : "text-lime"}`}>
+        {occhiello}
+      </p>
+      <h2 data-scatto className="titolo mt-5 text-[clamp(40px,6vw,88px)]">
+        {titolo}
+      </h2>
+      {sotto ? (
+        <p data-scatto className={`mt-6 max-w-[56ch] text-[18px] md:text-[21px] ${chiara ? "text-grafite" : "text-fumo"}`}>
+          {sotto}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -32,165 +37,167 @@ function Testa({ codice, titolo, sotto, chiara = false }: { codice: string; tito
 export default function Home() {
   const posti = postiFondatori();
   return (
-    <Montaggio>
+    <>
+      <ScrollMorbido />
       <Apertura />
       <Offerte />
       <DomandeLd />
-      {/* la barra del tempo fissa copre il fondo del footer: si lascia spazio */}
-      <style>{`footer{padding-bottom:110px!important}@media(min-width:1024px){footer{padding-bottom:84px!important}}`}</style>
 
-      {/* 00 · APERTURA */}
-      <section id="inizio" data-capitolo="Inizio" className="griglia relative -mt-[68px] pt-[68px]">
-        <div className="wrap grid min-h-[calc(100svh-68px)] grid-cols-[minmax(0,1fr)] items-center gap-10 py-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-14">
-          <div>
-            <p data-taglio="subito" className="etichetta inline-flex items-center gap-3 text-lime">
-              <span className="rec lampeggia" aria-hidden /> Video animati in abbonamento
-            </p>
-            <h1 className="titolo mt-6 text-[clamp(46px,7vw,104px)]">
-              <span data-taglio="subito" data-ritardo="0.05" className="block">
-                Video che fermano
-              </span>
-              <span data-taglio="subito" data-ritardo="0.15" className="block">
-                il pollice.
-              </span>
-              <span data-taglio="subito" data-ritardo="0.25" className="block text-lime">
-                48 ore. Prezzo fisso.
-              </span>
-            </h1>
-            <p className="mt-7 max-w-[46ch] text-[18px] text-fumo md:text-[20px]">
-              Reels, TikTok, Shorts e annunci per negozi, locali, app e professionisti. Mandi la richiesta, il video arriva
-              montato in 48 ore. Revisioni illimitate, un canone al mese.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link href="/prova" className="btn btn-lime !min-h-14 !px-7 !text-[17px]">
-                Prova il primo video a 49 € <span className="freccia" aria-hidden>→</span>
-              </Link>
-              <Link href="/prezzi" className="btn btn-linea !min-h-14 !px-7 !text-[17px]">
-                Guarda i prezzi
-              </Link>
-            </div>
-            <Fiducia className="mt-9 text-panna/90" />
-          </div>
-          <div className="mx-auto w-full max-w-[460px] lg:max-w-none">
-            <Monitor />
-          </div>
+      <Hero />
+
+      {/* il manifesto: una frase grande */}
+      <section className="sezione">
+        <div className="wrap">
+          <p data-scatto className="titolo max-w-[20ch] text-[clamp(34px,5vw,72px)] leading-[1.02]">
+            Non facciamo video belli e basta.{" "}
+            <span className="text-fumo">Facciamo video che la gente guarda fino alla fine, e poi compra.</span>
+          </p>
         </div>
       </section>
 
-      {/* 01 · LAVORI: la timeline */}
-      <section id="lavori" data-capitolo="Lavori" className="sezione">
+      {/* anatomia: lunga, ferma sullo schermo */}
+      <Anatomia />
+
+      {/* portfolio per settore */}
+      <section id="lavori" className="sezione scroll-mt-16">
         <div className="wrap">
           <Testa
-            codice="01 · Sequenza"
-            titolo="I nostri video, montati in fila."
-            sotto="Ristoranti, parrucchieri, negozi, app. Ogni clip è un lavoro vero: tocca e guardalo intero, con l'audio."
+            occhiello="Lavori veri, per settore"
+            titolo="Guarda cosa facciamo per il tuo lavoro."
+            sotto="Ogni telefono è un video fatto da noi. Tocca e guardalo intero, con l'audio."
           />
-        </div>
-        <div className="mx-auto w-[min(1480px,100%-32px)] md:w-[min(1480px,100%-64px)]">
-          <Lavori />
-        </div>
-        <div className="wrap mt-6">
-          <Link href="/portfolio" className="link font-semibold text-lime">
-            Tutto il portfolio, diviso per settore
+          <div className="mt-14">
+            <Settori />
+          </div>
+          <Link href="/portfolio" className="link mt-10 inline-block font-semibold text-lime">
+            Tutto il portfolio
           </Link>
         </div>
       </section>
 
-      {/* 02 · CONFRONTO */}
-      <section id="confronto" data-capitolo="Confronto" className="sezione">
+      {/* formati */}
+      <section className="sezione">
         <div className="wrap">
           <Testa
-            codice="02 · Render"
-            titolo="Un videomaker costa 400-800 € a video. E ci mette settimane."
-            sotto="Con YBD Studio paghi un canone fisso e i video arrivano ogni settimana. Scorri e guarda chi finisce prima."
+            occhiello="Ogni formato, nello stesso abbonamento"
+            titolo="Verticale per i social. Orizzontale per il sito."
+            sotto="Lo stesso video, adattato per ogni posto dove lo pubblichi. Nel piano Growth e Pro tutti i formati sono inclusi."
           />
-          <Coda />
-        </div>
-      </section>
-
-      {/* 03 · COME FUNZIONA */}
-      <section id="come-funziona" data-capitolo="Come funziona" className="sezione scroll-mt-16">
-        <div className="wrap">
-          <Testa codice="03 · Flusso" titolo="Tre passi, dal modulo al video finito." />
-          <Nodi />
-          <div className="mt-10">
-            <Link href="/prova" className="btn btn-lime">
-              Prova il primo video a 49 € <span className="freccia" aria-hidden>→</span>
-            </Link>
+          <div className="mt-16">
+            <Formati />
           </div>
         </div>
       </section>
 
-      {/* 04 · STILI */}
-      <section id="stili" data-capitolo="Stili" className="sezione">
+      {/* confronto prezzo a video */}
+      <section className="chiara sezione">
         <div className="wrap">
-          <Testa
-            codice="04 · Effetti"
-            titolo="Dodici stili. Uno per ogni annuncio."
-            sotto="Cerca il tuo settore o il tuo obiettivo e guarda lo stile che ti consigliamo."
-          />
-          <Effetti />
+          <Testa occhiello="Il conto" titolo="Lo stesso video, a una frazione del prezzo." chiara />
+          <div className="mt-16">
+            <Confronto />
+          </div>
         </div>
       </section>
 
-      {/* 05 · CALCOLO */}
-      <section id="calcolo" data-capitolo="Risparmio" className="chiara sezione">
+      {/* come funziona */}
+      <section id="come-funziona" className="sezione scroll-mt-16">
         <div className="wrap">
-          <Testa codice="05 · Calcolo" titolo="Quanto risparmi rispetto a un videomaker." chiara />
-          <Calcolatore />
+          <Testa occhiello="Come funziona" titolo="Dal modulo al video finito, in tre passi." />
+          <div className="mt-20">
+            <Passi />
+          </div>
         </div>
       </section>
 
-      {/* 06 · PREZZI */}
-      <section id="prezzi" data-capitolo="Prezzi" className="sezione scroll-mt-16">
+      {/* calcolatore */}
+      <section className="chiara sezione">
+        <div className="wrap">
+          <Testa occhiello="Fai i conti" titolo="Quanto risparmi rispetto a un videomaker." chiara />
+          <div className="mt-12">
+            <Calcolatore />
+          </div>
+        </div>
+      </section>
+
+      {/* prezzi */}
+      <section id="prezzi" className="sezione scroll-mt-16">
         <div className="wrap">
           <Testa
-            codice="06 · Esporta"
-            titolo="Prezzi chiari, video ogni settimana."
-            sotto="Paghi al mese, metti in pausa o disdici quando vuoi. Ai primi 20 clienti il prezzo resta bloccato per sempre."
+            occhiello="Prezzi"
+            titolo="Da 190 € al mese. Disdici quando vuoi."
+            sotto="Un canone fisso, i video ogni settimana. Ai primi 20 clienti il prezzo resta bloccato per sempre."
           />
-          <Prezzi posti={posti} />
-          <p className="mono mt-8 flex items-start gap-3 text-[14px]">
-            <span className="mt-0.5 text-lime" aria-hidden>
-              ■
+          <div className="mt-12">
+            <Prezzi posti={posti} />
+          </div>
+
+          {/* su richiesta */}
+          <div className="mt-6 rounded-[28px] bg-ink-2 p-7 ring-1 ring-panna/10 md:p-10">
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="occhiello text-lime">Su richiesta</p>
+                <p className="titolo mt-3 text-[clamp(30px,3.6vw,48px)]">Ti serve qualcosa in più?</p>
+              </div>
+              <a href={`mailto:${SITO.email}?subject=Preventivo%20YBD%20Studio`} className="btn btn-linea self-start md:self-auto">
+                Chiedi un preventivo <span className="freccia" aria-hidden>→</span>
+              </a>
+            </div>
+            <ul className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+              {SU_RICHIESTA.map((s) => (
+                <li key={s.nome} className="border-t border-panna/10 pt-5">
+                  <p className="font-semibold">{s.nome}</p>
+                  <p className="mt-1.5 text-[15px] text-fumo">{s.d}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <p className="mt-8 flex items-start gap-3 text-[17px]">
+            <span className="mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-lime text-[13px] font-bold text-ink" aria-hidden>
+              ✓
             </span>
             <span>
-              <span className="text-lime">GARANZIA</span> {GARANZIA}
+              <strong className="font-semibold">Garanzia.</strong> {GARANZIA}
             </span>
           </p>
         </div>
       </section>
 
-      {/* 07 · DOMANDE */}
-      <section id="domande" data-capitolo="Domande" className="sezione scroll-mt-16 !pt-0">
+      {/* domande */}
+      <section id="domande" className="sezione scroll-mt-16 !pt-0">
         <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.6fr]">
-          <div>
-            <p className="etichetta text-lime">07 · Marcatori</p>
-            <h2 data-taglio className="titolo mt-4 max-w-[12ch] text-[clamp(38px,5.4vw,76px)]">
-              Le domande di chi ci prova.
-            </h2>
+          <h2 data-scatto className="titolo max-w-[12ch] text-[clamp(40px,5.6vw,76px)]">
+            Le domande di chi ci prova.
+          </h2>
+          <div data-scatto>
+            <Domande />
           </div>
-          <Domande />
         </div>
       </section>
 
-      {/* 08 · EXPORT */}
-      <section id="fine" data-capitolo="Fine" className="border-t border-panna/10">
-        <div className="wrap flex min-h-[78svh] flex-col justify-center py-20">
-          <p className="etichetta text-lime">08 · Pronto per l&apos;esportazione</p>
-          <h2 data-taglio className="titolo mt-5 max-w-[14ch] text-[clamp(48px,8vw,124px)]">
-            Il primo video te lo montiamo a 49 €.
-          </h2>
-          <p className="mt-6 max-w-[48ch] text-[19px] text-fumo">
-            15 secondi nello stile che scegli, consegnato in 48 ore. Se ti abboni entro 14 giorni i 49 € te li scaliamo.
-          </p>
-          <div className="mt-9">
-            <BottoneCheckout piano="prova" className="btn btn-lime !min-h-14 !px-7 !text-[17px]">
-              Prova il primo video a 49 € <span className="freccia" aria-hidden>→</span>
-            </BottoneCheckout>
+      {/* chiusura */}
+      <section className="relative overflow-hidden bg-lime text-ink">
+        <div className="wrap grid items-center gap-12 py-24 md:grid-cols-[1.3fr_1fr] md:py-28">
+          <div>
+            <h2 data-scatto className="titolo max-w-[13ch] text-[clamp(48px,7.4vw,112px)]">
+              Il primo video te lo facciamo a 49 €.
+            </h2>
+            <p data-scatto className="mt-6 max-w-[46ch] text-[19px] text-ink/80">
+              15 secondi nello stile che scegli, consegnato in 48 ore. Se ti abboni entro 14 giorni i 49 € te li scaliamo.
+            </p>
+            <div data-scatto className="mt-9">
+              <BottoneCheckout piano="prova" className="btn btn-ink !min-h-14 !px-8 !text-[17px]">
+                Prova il primo video a 49 € <span className="freccia" aria-hidden>→</span>
+              </BottoneCheckout>
+            </div>
+          </div>
+          <div className="palco hidden justify-center md:flex">
+            <div data-scatto className="w-[58%] max-w-[260px] [transform:rotateY(-14deg)_rotateZ(3deg)]">
+              <Telefono slug="barbiere-prezzi" titolo="Esempio di video per un barbiere" />
+            </div>
           </div>
         </div>
       </section>
-    </Montaggio>
+    </>
   );
 }

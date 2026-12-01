@@ -42,7 +42,7 @@ export default function Immagine() {
           <span style={{ background: "#D4FF3A", color: "#16121F", padding: "12px 26px", borderRadius: 999, fontWeight: 700 }}>
             Prova il primo video a 49 €
           </span>
-          <span style={{ padding: "12px 0", color: "#B8B0C6" }}>Abbonamento da 290 €/mese</span>
+          <span style={{ padding: "12px 0", color: "#B8B0C6" }}>Abbonamento da 190 €/mese</span>
         </div>
       </div>
     ),

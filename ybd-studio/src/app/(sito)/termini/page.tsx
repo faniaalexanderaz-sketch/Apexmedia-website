@@ -24,7 +24,7 @@ export default function Termini() {
       <p>
         YBD Studio realizza video animati brevi (di norma da 6 a 30 secondi) per social e pubblicità, sulla base delle
         richieste che il cliente invia dalla propria area. I video si lavorano in ordine di arrivo: uno alla volta nei
-        piani Start e Growth, due alla volta nel piano Scale.
+        piani Start e Growth, due alla volta nel piano Pro.
       </p>
       <ul>
         <li>
@@ -37,7 +37,7 @@ export default function Termini() {
         ))}
       </ul>
       <p>
-        I tempi di consegna (48 ore lavorative, 24 nel piano Scale) partono quando la richiesta è completa e si contano
+        I tempi di consegna (48 ore lavorative, 24 nel piano Pro) partono quando la richiesta è completa e si contano
         dal lunedì al venerdì, festivi esclusi. &quot;Revisioni illimitate&quot; vuol dire che modifichiamo il video finché
         non corrisponde alla richiesta iniziale; un video nuovo, con un testo o uno scopo diverso, conta come nuova
         richiesta.

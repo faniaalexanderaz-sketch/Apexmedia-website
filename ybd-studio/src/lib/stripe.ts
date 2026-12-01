@@ -17,14 +17,17 @@ export function stripe() {
   return client;
 }
 
-export const chiavePrezzo = (piano: IdPiano | "prova", periodo: Periodo = "mensile") =>
-  piano === "prova" ? "ybd_prova" : `ybd_${piano}_${periodo}`;
+export const chiavePrezzo = (piano: IdPiano | "prova", periodo: Periodo = "mensile") => {
+  if (piano === "prova") return `ybd_prova_${PROVA.prezzo}`;
+  const p = PIANI.find((x) => x.id === piano)!;
+  return `ybd_${piano}_${periodo}_${p.mensile}`;
+};
 
 type VocePrezzo = { chiave: string; prodotto: string; descrizione: string; euro: number; ricorrente?: "month" | "year" };
 
 function catalogo(): VocePrezzo[] {
   const voci: VocePrezzo[] = [
-    { chiave: "ybd_prova", prodotto: "YBD Studio · Prova", descrizione: PROVA.cosa, euro: PROVA.prezzo },
+    { chiave: chiavePrezzo("prova"), prodotto: "YBD Studio · Prova", descrizione: PROVA.cosa, euro: PROVA.prezzo },
   ];
   for (const p of PIANI) {
     const descr = p.punti.join(" · ");
@@ -107,6 +110,6 @@ export async function creaCodiceProva(clienteStripe: string) {
 }
 
 export function pianoDaChiave(chiave?: string | null): { piano: IdPiano; periodo: Periodo } | null {
-  const m = chiave?.match(/^ybd_(start|growth|scale)_(mensile|annuale)$/);
+  const m = chiave?.match(/^ybd_(start|growth|scale)_(mensile|annuale)(_\d+)?$/);
   return m ? { piano: m[1] as IdPiano, periodo: m[2] as Periodo } : null;
 }

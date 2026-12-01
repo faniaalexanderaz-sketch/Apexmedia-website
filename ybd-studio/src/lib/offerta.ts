@@ -26,22 +26,22 @@ export const PIANI: Piano[] = [
   {
     id: "start",
     nome: "Start",
-    mensile: 290,
-    videoMese: 4,
+    mensile: 190,
+    videoMese: 3,
     allaVolta: 1,
     consegna: "48 ore lavorative",
-    punti: ["4 video al mese", "1 video alla volta", "Formati 9:16 e 1:1", "Revisioni illimitate"],
+    punti: ["3 video al mese", "Formati 9:16 e 1:1", "Consegna in 48 ore", "Revisioni illimitate"],
   },
   {
     id: "growth",
     nome: "Growth",
-    mensile: 590,
-    videoMese: 10,
+    mensile: 290,
+    videoMese: 6,
     allaVolta: 1,
     consegna: "48 ore lavorative",
     consigliato: true,
     punti: [
-      "10 video al mese",
+      "6 video al mese",
       "Tutti i formati (9:16, 1:1, 4:5, 16:9)",
       "Sottotitoli inclusi",
       "2 varianti di gancio per i test A/B",
@@ -50,19 +50,29 @@ export const PIANI: Piano[] = [
   },
   {
     id: "scale",
-    nome: "Scale",
-    mensile: 990,
-    videoMese: "illimitati",
+    nome: "Pro",
+    mensile: 490,
+    videoMese: 12,
     allaVolta: 2,
     consegna: "24 ore, con priorità",
     punti: [
-      "Video illimitati",
-      "2 video alla volta",
-      "Canale diretto con chi anima",
+      "12 video al mese",
+      "2 video in lavorazione insieme",
       "Consegna prioritaria in 24 ore",
+      "Canale diretto con chi anima",
       "Tutto quello che c'è in Growth",
     ],
   },
+];
+
+/** Servizi fuori abbonamento, su preventivo. */
+export const SU_RICHIESTA = [
+  { nome: "Video lunghi ed explainer", d: "Oltre i 30 secondi, per spiegare un servizio o un'app passo per passo." },
+  { nome: "Voce fuori campo professionale", d: "Speaker italiano o inglese, registrato in studio." },
+  { nome: "Versioni in altre lingue", d: "Testi, sottotitoli e voce adattati per l'estero." },
+  { nome: "Sigla e logo animato completo", d: "Il tuo marchio in movimento, con apertura e chiusura dei video." },
+  { nome: "Più video al mese", d: "Oltre i 12 del piano Pro, per lanci e periodi di saldi." },
+  { nome: "Per agenzie", d: "Video senza il nostro nome, da rivendere ai tuoi clienti." },
 ];
 
 /** Annuale: 2 mesi gratis, cioè 10 mensilità. */
@@ -82,8 +92,8 @@ export function postiFondatori(): number {
 export const VIDEOMAKER_A_VIDEO = 500;
 
 export function pianoGiusto(video: number): Piano {
-  if (video <= 4) return PIANI[0];
-  if (video <= 10) return PIANI[1];
+  if (video <= 3) return PIANI[0];
+  if (video <= 6) return PIANI[1];
   return PIANI[2];
 }
 
@@ -213,8 +223,8 @@ export const STILI: Stile[] = [
 
 export const FAQ: { d: string; r: string }[] = [
   {
-    d: "Cosa vuol dire \"illimitati\" nel piano Scale?",
-    r: "Che non c'è un tetto mensile: ci mandi tutte le richieste che vuoi e noi le lavoriamo due alla volta, in ordine. Appena ne consegniamo una, parte la successiva.",
+    d: "E se mi servono più video o qualcosa di speciale?",
+    r: "Scrivici: oltre ai piani facciamo su richiesta video lunghi, voce fuori campo, versioni in altre lingue, sigle animate e pacchetti con più video al mese. Ti mandiamo un preventivo in giornata.",
   },
   {
     d: "Quanto sono lunghi i video?",
