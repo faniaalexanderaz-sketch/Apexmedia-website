@@ -30,7 +30,7 @@ export const PIANI: Piano[] = [
     videoMese: 3,
     allaVolta: 1,
     consegna: "48 ore lavorative",
-    punti: ["3 video al mese, da 30 o 60 secondi", "Formati 9:16 e 1:1", "Consegna in 48 ore", "Revisioni illimitate"],
+    punti: ["3 video al mese, da 30 o 60 secondi a scelta", "Formati 9:16 e 1:1", "Consegna in 48 ore", "Revisioni illimitate"],
   },
   {
     id: "growth",
@@ -41,7 +41,7 @@ export const PIANI: Piano[] = [
     consegna: "48 ore lavorative",
     consigliato: true,
     punti: [
-      "6 video al mese, da 30 o 60 secondi",
+      "6 video al mese, da 30 o 60 secondi a scelta",
       "Tutti i formati (9:16, 1:1, 4:5, 16:9)",
       "Sottotitoli inclusi",
       "2 varianti di gancio per i test A/B",
@@ -56,7 +56,7 @@ export const PIANI: Piano[] = [
     allaVolta: 2,
     consegna: "24 ore, con priorità",
     punti: [
-      "12 video al mese, da 30 o 60 secondi",
+      "12 video al mese, da 30 o 60 secondi a scelta",
       "2 video in lavorazione insieme",
       "Consegna prioritaria in 24 ore",
       "Canale diretto con chi anima",
@@ -69,7 +69,7 @@ export const PIANI: Piano[] = [
 export const DURATE = {
   base: 30,
   lunga: 60,
-  nota: "Ogni video dura fino a 30 secondi. Ti serve più spazio? Scegli 60 secondi nel modulo: un video da 60 secondi conta come due del tuo piano.",
+  nota: "Scegli tu la durata di ogni video: 30 o 60 secondi, senza costi in più. È un tasto nel modulo quando prenoti il video.",
 };
 
 /**
@@ -259,7 +259,7 @@ export const FAQ: { d: string; r: string }[] = [
   },
   {
     d: "Quanto sono lunghi i video?",
-    r: "Ogni video dura fino a 30 secondi, la misura che funziona meglio su Reels, TikTok, Shorts e negli annunci. Se ti serve più spazio scegli 60 secondi nel modulo: conta come due video del tuo piano. Per video lunghi da YouTube c'è il pacchetto YouTube.",
+    r: "Li scegli tu, video per video: 30 secondi, la misura che funziona meglio su Reels, TikTok e negli annunci, oppure 60 secondi quando c'è più da raccontare. Puoi sceglierli da 30 o da 60 secondi: quando prenoti il video c'è un tasto, lo tocchi e basta, senza costi in più. Per video lunghi da YouTube c'è il pacchetto YouTube.",
   },
   {
     d: "Posso mettere in pausa l'abbonamento?",

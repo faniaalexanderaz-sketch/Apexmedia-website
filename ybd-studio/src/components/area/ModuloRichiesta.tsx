@@ -3,7 +3,8 @@
 import { useActionState } from "react";
 import { creaRichiesta } from "@/lib/azioni";
 import type { Esito } from "@/lib/regole";
-import { DURATA_YOUTUBE, DURATE_SOCIAL, FORMATI, OBIETTIVI } from "@/lib/moduli";
+import { DURATA_YOUTUBE, FORMATI, OBIETTIVI } from "@/lib/moduli";
+import SceltaDurata from "../SceltaDurata";
 import { STILI } from "@/lib/offerta";
 import CaricaFile from "./CaricaFile";
 import { Copertina } from "../VideoDemo";
@@ -95,16 +96,23 @@ export default function ModuloRichiesta({
             ))}
         </select>
         <Errore e={c.formato} />
-        <label htmlFor="durata" className="mt-5 block font-semibold">
-          Durata
-        </label>
-        <select id="durata" name="durata" className={campo} defaultValue={youtube ? "600" : "30"} aria-invalid={!!c.durata}>
-          {Object.entries(youtube ? DURATA_YOUTUBE : soloVerticale ? { "30": DURATE_SOCIAL["30"] } : DURATE_SOCIAL).map(([k, v]) => (
-            <option key={k} value={k}>
-              {v}
-            </option>
-          ))}
-        </select>
+        <p className="mt-5 font-semibold">Durata</p>
+        {youtube ? (
+          <>
+            <input type="hidden" name="durata" value="600" />
+            <p className="mt-2 text-fumo">{DURATA_YOUTUBE["600"]}</p>
+          </>
+        ) : soloVerticale ? (
+          <>
+            <input type="hidden" name="durata" value="30" />
+            <p className="mt-2 text-fumo">Con la Prova il video dura 15 secondi.</p>
+          </>
+        ) : (
+          <div className="mt-2 flex flex-wrap items-center gap-3">
+            <SceltaDurata nome="durata" />
+            <span className="text-[15px] text-fumo">Scegli tu, senza costi in più.</span>
+          </div>
+        )}
         <Errore e={c.durata} />
       </fieldset>
 

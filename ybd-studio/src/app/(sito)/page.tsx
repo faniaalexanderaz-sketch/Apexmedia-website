@@ -15,6 +15,7 @@ import Confronto from "@/components/home/Confronto";
 import { Telefono } from "@/components/home/Dispositivi";
 import { DURATE, GARANZIA, SU_RICHIESTA, postiFondatori } from "@/lib/offerta";
 import PacchettoYouTube from "@/components/PacchettoYouTube";
+import SceltaDurata from "@/components/SceltaDurata";
 import { SITO } from "@/lib/sito";
 
 type Effetto = "sinistra" | "destra" | "sfuma" | "blur" | "lettere" | "parole" | "righe" | "macchina" | "parole-blur" | "scala";
@@ -165,9 +166,12 @@ export default function Home() {
           <div className="mt-12">
             <Prezzi posti={posti} />
           </div>
-          <p data-entra="parole-blur" className="mt-5 text-[16px] text-fumo">
-            <span className="font-semibold text-panna">Video da 30 o 60 secondi.</span> {DURATE.nota.replace("Ogni video dura fino a 30 secondi. ", "")}
-          </p>
+          <div data-entra="blur" className="mt-5 flex flex-col gap-4 rounded-[22px] bg-ink-2 p-5 ring-1 ring-panna/10 sm:flex-row sm:items-center">
+            <SceltaDurata />
+            <p className="text-[16px] text-fumo">
+              <span className="font-semibold text-panna">30 o 60 secondi, scegli tu.</span> {DURATE.nota.replace("Scegli tu la durata di ogni video: 30 o 60 secondi, senza costi in più. ", "")} Nessun costo in più.
+            </p>
+          </div>
 
           {/* pacchetto premium YouTube */}
           <div className="mt-10">

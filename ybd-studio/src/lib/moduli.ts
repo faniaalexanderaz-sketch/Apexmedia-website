@@ -4,8 +4,8 @@ export const OBIETTIVI = {
   conoscere: "Far conoscere il brand",
   lanciare: "Lanciare una novità",
 };
-/** Durate che il cliente può scegliere. Un video da 60 s vale 2 del piano. */
-export const DURATE_SOCIAL = { "30": "Fino a 30 secondi", "60": "Fino a 60 secondi (vale 2 video)" };
+/** Durate che il cliente può scegliere, senza costi in più. */
+export const DURATE_SOCIAL = { "30": "30 secondi", "60": "60 secondi" };
 export const DURATA_YOUTUBE = { "600": "Video lungo per YouTube (oltre 10 minuti)" };
 
 export const FORMATI = {

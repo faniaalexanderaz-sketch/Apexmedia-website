@@ -42,9 +42,6 @@ export async function creaRichiesta(_: Esito, f: FormData): Promise<Esito> {
   if (c.stato === "prova" && dati.formato !== "9:16") campi.formato = "Con la Prova il video è verticale 9:16.";
   const durateOk = c.piano === "youtube" && c.stato !== "prova" ? [600] : c.stato === "prova" ? [30] : [30, 60];
   if (!durateOk.includes(dati.durata)) campi.durata = "Scegli la durata del video.";
-  // un video da 60 secondi vale 2: deve esserci posto per entrambi
-  if (dati.durata === 60 && typeof disp.restano === "number" && disp.restano < 2)
-    campi.durata = "Questo mese ti resta un solo video: scegli 30 secondi.";
   if (Object.keys(campi).length) return { errore: "Controlla i campi segnati.", campi };
 
   const nuova = await uno<{ id: number }>(

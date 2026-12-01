@@ -90,7 +90,7 @@ export default async function Area({ searchParams }: PageProps<"/area">) {
             {disp.puo
               ? disp.restano === "illimitati"
                 ? "Richieste illimitate: le lavoriamo in ordine."
-                : `Ti restano ${disp.restano} video questo mese (uno da 60 secondi ne vale 2).`
+                : `Ti restano ${disp.restano} video questo mese.`
               : disp.motivo}
           </p>
           {c.stato === "prova" && c.codice_sconto && c.codice_scade && new Date(c.codice_scade) > new Date() ? (
