@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { STILI, VIDEO_PRONTI } from "@/lib/offerta";
+import { STILI } from "@/lib/offerta";
+import { esempioPerStile } from "@/lib/portfolio";
 
 /** Testo chiaro o scuro a seconda del fondo. */
 function scuro(hex: string) {
@@ -43,10 +44,49 @@ export function Copertina({ slug, className }: { slug: string; className?: strin
   );
 }
 
+/** Anteprima muta di un video: scarica solo quando è vicina allo schermo, parte quando si vede. */
+export function Anteprima({ src, poster, titolo }: { src: string; poster: string; titolo: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const fermo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          if (v.preload === "none") {
+            v.preload = "auto";
+            v.src = src;
+          }
+          if (!fermo) v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      },
+      { rootMargin: "200px 0px", threshold: 0.15 },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, [src]);
+
+  return (
+    <video
+      ref={ref}
+      muted
+      loop
+      playsInline
+      preload="none"
+      poster={poster}
+      aria-label={titolo}
+      disablePictureInPicture
+    />
+  );
+}
+
 /**
- * Video demo dentro un telefono. Se lo stile non ha ancora il video vero mostra la copertina.
- * Il video non scarica niente finché non è vicino allo schermo, parte quando si vede, si ferma quando esce.
- * Muto, in loop, playsinline. Misura fissa 9:16: quando carica non sposta nulla.
+ * Lo stile dentro un telefono: se nel portfolio c'è un video in quello stile mostra la sua anteprima,
+ * altrimenti la copertina grafica. Misura fissa 9:16: quando carica non sposta nulla.
  */
 export default function VideoDemo({
   slug,
@@ -59,43 +99,14 @@ export default function VideoDemo({
   colore?: string;
   className?: string;
 }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  const pronto = VIDEO_PRONTI.includes(slug);
-
-  useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
-    const fermo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          if (v.preload === "none") {
-            v.preload = "auto";
-            v.src = `/demo/${slug}.mp4`;
-          }
-          if (!fermo) v.play().catch(() => {});
-        } else {
-          v.pause();
-        }
-      },
-      { rootMargin: "200px 0px", threshold: 0.15 },
-    );
-    io.observe(v);
-    return () => io.disconnect();
-  }, [slug]);
-
+  const esempio = esempioPerStile(slug);
   return (
     <div className={`telefono [container-type:inline-size] ${className ?? ""}`} style={{ backgroundColor: colore }}>
-      {pronto ? (
-        <video
-          ref={ref}
-          muted
-          loop
-          playsInline
-          preload="none"
-          poster={`/demo/${slug}.jpg`}
-          aria-label={`Video demo: ${titolo}`}
-          disablePictureInPicture
+      {esempio ? (
+        <Anteprima
+          src={`/portfolio/${esempio.slug}-anteprima.mp4`}
+          poster={`/portfolio/${esempio.slug}.jpg`}
+          titolo={`Esempio di ${titolo}: ${esempio.titolo}`}
         />
       ) : (
         <Copertina slug={slug} />

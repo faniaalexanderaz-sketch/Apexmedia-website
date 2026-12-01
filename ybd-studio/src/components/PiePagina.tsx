@@ -15,6 +15,7 @@ export default function PiePagina() {
         </div>
         <nav aria-label="Servizio" className="flex flex-col gap-2">
           <p className="occhiello mb-2 text-fumo">Servizio</p>
+          <Link className="link w-fit py-1" href="/portfolio">Portfolio</Link>
           <Link className="link w-fit py-1" href="/stili">I 12 stili</Link>
           <Link className="link w-fit py-1" href="/prezzi">Prezzi</Link>
           <Link className="link w-fit py-1" href="/prova">Prova a 49 €</Link>

@@ -211,13 +211,6 @@ export const STILI: Stile[] = [
   },
 ];
 
-/**
- * Stili che hanno già il video vero nel portfolio. Per aggiungerne uno: metti
- * public/demo/<slug>.mp4 (verticale 9:16, muto, max ~2 MB) e public/demo/<slug>.jpg (copertina),
- * poi aggiungi lo slug qui. Gli altri mostrano la copertina grafica dello stile.
- */
-export const VIDEO_PRONTI: string[] = [];
-
 export const FAQ: { d: string; r: string }[] = [
   {
     d: "Cosa vuol dire \"illimitati\" nel piano Scale?",

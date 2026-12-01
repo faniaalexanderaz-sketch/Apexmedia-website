@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Logo from "./Logo";
 
 const VOCI = [
+  { href: "/portfolio", label: "Portfolio" },
   { href: "/stili", label: "Stili" },
   { href: "/prezzi", label: "Prezzi" },
   { href: "/#come-funziona", label: "Come funziona" },

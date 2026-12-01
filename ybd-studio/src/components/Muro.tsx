@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { STILI } from "@/lib/offerta";
-import VideoDemo from "./VideoDemo";
+import { PORTFOLIO } from "@/lib/portfolio";
+import { Anteprima } from "./VideoDemo";
 
-/** Il muro di video demo dell'apertura: due colonne che scorrono piano (si ferma al passaggio). */
+/** Il muro di video del portfolio nell'apertura: due colonne che scorrono piano (si ferma al passaggio). */
 export default function Muro() {
   const [pausa, setPausa] = useState(false);
-  const a = STILI.filter((_, i) => i % 2 === 0);
-  const b = STILI.filter((_, i) => i % 2 === 1);
+  const a = PORTFOLIO.filter((_, i) => i % 2 === 0);
+  const b = PORTFOLIO.filter((_, i) => i % 2 === 1);
 
   return (
     <div className="muro relative h-full" data-pausa={pausa ? "1" : "0"}>
@@ -16,7 +16,9 @@ export default function Muro() {
         {[a, b].map((col, k) => (
           <div key={k} className={`muro-colonna flex flex-col gap-4 ${k ? "lenta pt-24" : ""}`}>
             {[...col, ...col].map((s, i) => (
-              <VideoDemo key={`${s.slug}-${i}`} slug={s.slug} titolo={s.nome} colore={s.colore} />
+              <div key={`${s.slug}-${i}`} className="telefono">
+                <Anteprima src={`/portfolio/${s.slug}-anteprima.mp4`} poster={`/portfolio/${s.slug}.jpg`} titolo={s.titolo} />
+              </div>
             ))}
           </div>
         ))}

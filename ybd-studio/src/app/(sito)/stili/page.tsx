@@ -3,6 +3,7 @@ import Link from "next/link";
 import VideoDemo from "@/components/VideoDemo";
 import BottoneCheckout from "@/components/BottoneCheckout";
 import { STILI } from "@/lib/offerta";
+import { esempioPerStile } from "@/lib/portfolio";
 
 export const metadata: Metadata = {
   title: "I 12 stili dei video animati",
@@ -23,8 +24,8 @@ export default function Stili() {
             Scegli lo stile, al resto pensiamo noi
           </h1>
           <p data-scatto="hero" className="mt-6 max-w-[54ch] text-[19px] text-fumo">
-            Ogni demo è un video vero fatto da noi per un marchio di fantasia. Nel tuo abbonamento puoi cambiare stile
-            a ogni richiesta.
+            Dove vedi un video, è un nostro lavoro vero in quello stile. Nel tuo abbonamento puoi cambiare stile a ogni
+            richiesta.
           </p>
           <nav data-scatto="hero" aria-label="Vai allo stile" className="mt-8 flex flex-wrap gap-2">
             {STILI.map((s) => (
@@ -64,7 +65,14 @@ export default function Stili() {
                   <dd className="mt-2">{s.esempio}</dd>
                 </div>
               </dl>
-              <p className="mt-6 text-[15px] text-fumo">Demo per: {s.marchio} (marchio di fantasia)</p>
+              {esempioPerStile(s.slug) ? (
+                <p className="mt-6 text-[15px] text-fumo">
+                  Nel video: {esempioPerStile(s.slug)!.titolo}.{" "}
+                  <Link href="/portfolio" className="link text-panna">
+                    Guarda il portfolio
+                  </Link>
+                </p>
+              ) : null}
               <div className="mt-8">
                 <BottoneCheckout piano="prova" stile={s.slug} className="btn btn-lime">
                   Prova questo stile a 49 € <span className="freccia" aria-hidden>→</span>

@@ -1,6 +1,9 @@
 import Link from "next/link";
 import Apertura from "@/components/Apertura";
 import Muro from "@/components/Muro";
+import Portfolio from "@/components/Portfolio";
+import { Anteprima } from "@/components/VideoDemo";
+import { PORTFOLIO } from "@/lib/portfolio";
 import Fiducia from "@/components/Fiducia";
 import VideoDemo from "@/components/VideoDemo";
 import Calcolatore from "@/components/Calcolatore";
@@ -69,8 +72,10 @@ export default function Home() {
 
         {/* Sul telefono: tre video affiancati sotto il titolo */}
         <div className="wrap -mt-2 grid grid-cols-3 gap-3 pb-14 lg:hidden">
-          {STILI.slice(0, 3).map((s) => (
-            <VideoDemo key={s.slug} slug={s.slug} titolo={s.nome} colore={s.colore} className="!rounded-[18px]" />
+          {PORTFOLIO.slice(0, 3).map((l) => (
+            <div key={l.slug} className="telefono !rounded-[18px]">
+              <Anteprima src={`/portfolio/${l.slug}-anteprima.mp4`} poster={`/portfolio/${l.slug}.jpg`} titolo={l.titolo} />
+            </div>
           ))}
         </div>
       </section>
@@ -145,7 +150,24 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. Galleria degli stili */}
+      {/* 4. Portfolio per tipo di attività */}
+      <section id="portfolio" className="sezione scroll-mt-16 !pt-0">
+        <div className="wrap">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <h2 data-scatto className="titolo max-w-[16ch] text-[clamp(40px,5.6vw,76px)]">
+              Guarda cosa facciamo per il tuo settore
+            </h2>
+            <Link data-scatto href="/portfolio" className="btn btn-linea self-start md:self-auto">
+              Tutto il portfolio <span className="freccia" aria-hidden>→</span>
+            </Link>
+          </div>
+          <div data-scatto className="mt-10">
+            <Portfolio limite={8} />
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Galleria degli stili */}
       <section className="chiara sezione">
         <div className="wrap">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
