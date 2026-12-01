@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Prezzi, { Spunta } from "@/components/Prezzi";
+import PacchettoYouTube from "@/components/PacchettoYouTube";
 import Domande from "@/components/Domande";
 import VistaPrezzi from "@/components/VistaPrezzi";
 import { DomandeLd, Offerte } from "@/components/DatiStrutturati";
@@ -16,6 +17,7 @@ type Riga = { voce: string; prova: string | boolean; valori: (string | boolean)[
 
 const RIGHE: Riga[] = [
   { voce: "Video", prova: "1 da 15 s", valori: ["3 al mese", "6 al mese", "12 al mese"] },
+  { voce: "Durata", prova: "15 s", valori: ["30 o 60 s", "30 o 60 s", "30 o 60 s"] },
   { voce: "Video in lavorazione insieme", prova: "1", valori: ["1", "1", "2"] },
   { voce: "Consegna", prova: "48 ore", valori: ["48 ore", "48 ore", "24 ore, con priorità"] },
   { voce: "Tutti i 12 stili", prova: true, valori: [true, true, true] },
@@ -86,6 +88,9 @@ export default async function PaginaPrezzi({ searchParams }: PageProps<"/prezzi"
               <strong className="font-semibold">Garanzia.</strong> {GARANZIA}
             </span>
           </p>
+          <div className="mt-10">
+            <PacchettoYouTube />
+          </div>
           <p className="mt-3 text-[15px] text-fumo">Prezzi in euro. Il trattamento IVA è indicato in fattura.</p>
         </div>
       </section>

@@ -52,6 +52,7 @@ create table if not exists ybd_richieste (
   aggiornato_il timestamptz not null default now()
 );
 create index if not exists ybd_richieste_cliente on ybd_richieste(cliente_id);
+alter table ybd_richieste add column if not exists durata integer not null default 30;
 create table if not exists ybd_accessi (
   token_hash text primary key,
   email text not null,
@@ -102,7 +103,7 @@ export type Cliente = {
   nome: string | null;
   stripe_cliente: string | null;
   stripe_abbonamento: string | null;
-  piano: "start" | "growth" | "scale" | null;
+  piano: "start" | "growth" | "scale" | "youtube" | null;
   periodo: "mensile" | "annuale" | null;
   stato: StatoCliente;
   fondatore: boolean;
@@ -138,6 +139,7 @@ export type Richiesta = {
   video_url: string | null;
   modifiche: { testo: string; quando: string }[];
   da_prova: boolean;
+  durata: number; // secondi: 30, 60 o 600 (YouTube, oltre 10 minuti)
   creato_il: string;
   aggiornato_il: string;
 };

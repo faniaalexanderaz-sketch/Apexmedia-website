@@ -5,7 +5,7 @@ import { assicuraCliente, q, uno, type Cliente, type StatoCliente } from "@/lib/
 import { creaLinkAccesso } from "@/lib/sessione";
 import { bottone, inviaEmail, p } from "@/lib/email";
 import { eventoMeta } from "@/lib/meta";
-import { PIANI, PROVA, euro } from "@/lib/offerta";
+import { TUTTI_I_PIANI as PIANI, PROVA, euro } from "@/lib/offerta";
 
 /**
  * Stripe ci avvisa qui di pagamenti e cambi di abbonamento: attiviamo o togliamo l'accesso.

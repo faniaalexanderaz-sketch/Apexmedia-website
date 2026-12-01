@@ -1,6 +1,6 @@
 import "server-only";
 import Stripe from "stripe";
-import { PIANI, PROVA, prezzoAnnuo, type IdPiano, type Periodo } from "./offerta";
+import { PROVA, TUTTI_I_PIANI, prezzoAnnuo, type IdPiano, type Periodo } from "./offerta";
 
 /**
  * Stripe. Su Vercel servono STRIPE_SECRET_KEY (sk_test_... per le prove) e STRIPE_WEBHOOK_SECRET (whsec_...).
@@ -19,7 +19,7 @@ export function stripe() {
 
 export const chiavePrezzo = (piano: IdPiano | "prova", periodo: Periodo = "mensile") => {
   if (piano === "prova") return `ybd_prova_${PROVA.prezzo}`;
-  const p = PIANI.find((x) => x.id === piano)!;
+  const p = TUTTI_I_PIANI.find((x) => x.id === piano)!;
   return `ybd_${piano}_${periodo}_${p.mensile}`;
 };
 
@@ -29,7 +29,7 @@ function catalogo(): VocePrezzo[] {
   const voci: VocePrezzo[] = [
     { chiave: chiavePrezzo("prova"), prodotto: "YBD Studio · Prova", descrizione: PROVA.cosa, euro: PROVA.prezzo },
   ];
-  for (const p of PIANI) {
+  for (const p of TUTTI_I_PIANI) {
     const descr = p.punti.join(" · ");
     voci.push({ chiave: chiavePrezzo(p.id, "mensile"), prodotto: `YBD Studio · ${p.nome}`, descrizione: descr, euro: p.mensile, ricorrente: "month" });
     voci.push({ chiave: chiavePrezzo(p.id, "annuale"), prodotto: `YBD Studio · ${p.nome}`, descrizione: descr, euro: prezzoAnnuo(p), ricorrente: "year" });
@@ -110,6 +110,6 @@ export async function creaCodiceProva(clienteStripe: string) {
 }
 
 export function pianoDaChiave(chiave?: string | null): { piano: IdPiano; periodo: Periodo } | null {
-  const m = chiave?.match(/^ybd_(start|growth|scale)_(mensile|annuale)(_\d+)?$/);
+  const m = chiave?.match(/^ybd_(start|growth|scale|youtube)_(mensile|annuale)(_\d+)?$/);
   return m ? { piano: m[1] as IdPiano, periodo: m[2] as Periodo } : null;
 }

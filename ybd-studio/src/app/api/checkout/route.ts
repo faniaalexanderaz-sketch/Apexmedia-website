@@ -3,7 +3,7 @@ import { STRIPE_ATTIVO, chiavePrezzo, idPrezzo, stripe } from "@/lib/stripe";
 import { sessione } from "@/lib/sessione";
 import { STILI, postiFondatori, type IdPiano, type Periodo } from "@/lib/offerta";
 
-const PIANI_OK = ["prova", "start", "growth", "scale"] as const;
+const PIANI_OK = ["prova", "start", "growth", "scale", "youtube"] as const;
 
 /** Riceve il modulo dei pulsanti "Scegli…" e porta alla pagina di pagamento Stripe. */
 export async function POST(req: NextRequest) {

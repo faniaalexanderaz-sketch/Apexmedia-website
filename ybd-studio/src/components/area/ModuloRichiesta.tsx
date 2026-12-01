@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { creaRichiesta } from "@/lib/azioni";
 import type { Esito } from "@/lib/regole";
-import { FORMATI, OBIETTIVI } from "@/lib/moduli";
+import { DURATA_YOUTUBE, DURATE_SOCIAL, FORMATI, OBIETTIVI } from "@/lib/moduli";
 import { STILI } from "@/lib/offerta";
 import CaricaFile from "./CaricaFile";
 import { Copertina } from "../VideoDemo";
@@ -19,7 +19,15 @@ function Errore({ e }: { e?: string }) {
   ) : null;
 }
 
-export default function ModuloRichiesta({ soloVerticale, stileIniziale }: { soloVerticale: boolean; stileIniziale?: string }) {
+export default function ModuloRichiesta({
+  soloVerticale,
+  stileIniziale,
+  youtube = false,
+}: {
+  soloVerticale: boolean;
+  stileIniziale?: string;
+  youtube?: boolean;
+}) {
   const [esito, azione, invio] = useActionState<Esito, FormData>(creaRichiesta, null);
   const c = esito?.campi ?? {};
 
@@ -73,7 +81,7 @@ export default function ModuloRichiesta({ soloVerticale, stileIniziale }: { solo
       </fieldset>
 
       <fieldset>
-        <legend className="titolo text-[26px]">3. Formato</legend>
+        <legend className="titolo text-[26px]">3. Formato e durata</legend>
         <label htmlFor="formato" className="sr-only">
           Formato
         </label>
@@ -87,6 +95,17 @@ export default function ModuloRichiesta({ soloVerticale, stileIniziale }: { solo
             ))}
         </select>
         <Errore e={c.formato} />
+        <label htmlFor="durata" className="mt-5 block font-semibold">
+          Durata
+        </label>
+        <select id="durata" name="durata" className={campo} defaultValue={youtube ? "600" : "30"} aria-invalid={!!c.durata}>
+          {Object.entries(youtube ? DURATA_YOUTUBE : soloVerticale ? { "30": DURATE_SOCIAL["30"] } : DURATE_SOCIAL).map(([k, v]) => (
+            <option key={k} value={k}>
+              {v}
+            </option>
+          ))}
+        </select>
+        <Errore e={c.durata} />
       </fieldset>
 
       <fieldset className="flex flex-col gap-6">

@@ -13,7 +13,8 @@ import Formati from "@/components/home/Formati";
 import Passi from "@/components/home/Passi";
 import Confronto from "@/components/home/Confronto";
 import { Telefono } from "@/components/home/Dispositivi";
-import { GARANZIA, SU_RICHIESTA, postiFondatori } from "@/lib/offerta";
+import { DURATE, GARANZIA, SU_RICHIESTA, postiFondatori } from "@/lib/offerta";
+import PacchettoYouTube from "@/components/PacchettoYouTube";
 import { SITO } from "@/lib/sito";
 
 type Effetto = "sinistra" | "destra" | "sfuma" | "blur" | "lettere" | "parole" | "righe" | "macchina" | "parole-blur" | "scala";
@@ -163,6 +164,14 @@ export default function Home() {
           />
           <div className="mt-12">
             <Prezzi posti={posti} />
+          </div>
+          <p data-entra="parole-blur" className="mt-5 text-[16px] text-fumo">
+            <span className="font-semibold text-panna">Video da 30 o 60 secondi.</span> {DURATE.nota.replace("Ogni video dura fino a 30 secondi. ", "")}
+          </p>
+
+          {/* pacchetto premium YouTube */}
+          <div className="mt-10">
+            <PacchettoYouTube />
           </div>
 
           {/* su richiesta */}

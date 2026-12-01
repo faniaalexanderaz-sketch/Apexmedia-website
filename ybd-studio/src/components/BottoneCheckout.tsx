@@ -14,7 +14,7 @@ export default function BottoneCheckout({
   children,
   onInvio,
 }: {
-  piano: "prova" | "start" | "growth" | "scale";
+  piano: "prova" | "start" | "growth" | "scale" | "youtube";
   periodo?: "mensile" | "annuale";
   stile?: string;
   className?: string;

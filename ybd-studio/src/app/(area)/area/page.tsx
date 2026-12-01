@@ -6,7 +6,7 @@ import { q, STATI_RICHIESTA, type Richiesta } from "@/lib/db";
 import { disponibili } from "@/lib/regole";
 import { OBIETTIVI } from "@/lib/moduli";
 import { pausaAbbonamento } from "@/lib/azioni";
-import { PIANI, STILI, euro } from "@/lib/offerta";
+import { TUTTI_I_PIANI as PIANI, STILI, euro } from "@/lib/offerta";
 import ChiediModifica from "@/components/area/ChiediModifica";
 import { Copertina } from "@/components/VideoDemo";
 
@@ -90,7 +90,7 @@ export default async function Area({ searchParams }: PageProps<"/area">) {
             {disp.puo
               ? disp.restano === "illimitati"
                 ? "Richieste illimitate: le lavoriamo in ordine."
-                : `Puoi mandare ancora ${disp.restano} ${disp.restano === 1 ? "richiesta" : "richieste"} questo mese.`
+                : `Ti restano ${disp.restano} video questo mese (uno da 60 secondi ne vale 2).`
               : disp.motivo}
           </p>
           {c.stato === "prova" && c.codice_sconto && c.codice_scade && new Date(c.codice_scade) > new Date() ? (

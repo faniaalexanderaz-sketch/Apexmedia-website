@@ -28,6 +28,7 @@ export async function creaRichiesta(_: Esito, f: FormData): Promise<Esito> {
     link: testo(f, "link", 500),
     logo: testo(f, "logo_url", 800),
     scadenza: testo(f, "scadenza", 10),
+    durata: Number(testo(f, "durata", 4) || 30),
     note: testo(f, "note", 1500),
   };
   const campi: Record<string, string> = {};
@@ -39,12 +40,17 @@ export async function creaRichiesta(_: Esito, f: FormData): Promise<Esito> {
   if (dati.logo && !/^https:\/\//.test(dati.logo)) campi.logo_url = "Il logo non è stato caricato bene, riprova.";
   if (dati.scadenza && !/^\d{4}-\d{2}-\d{2}$/.test(dati.scadenza)) campi.scadenza = "Data non valida.";
   if (c.stato === "prova" && dati.formato !== "9:16") campi.formato = "Con la Prova il video è verticale 9:16.";
+  const durateOk = c.piano === "youtube" && c.stato !== "prova" ? [600] : c.stato === "prova" ? [30] : [30, 60];
+  if (!durateOk.includes(dati.durata)) campi.durata = "Scegli la durata del video.";
+  // un video da 60 secondi vale 2: deve esserci posto per entrambi
+  if (dati.durata === 60 && typeof disp.restano === "number" && disp.restano < 2)
+    campi.durata = "Questo mese ti resta un solo video: scegli 30 secondi.";
   if (Object.keys(campi).length) return { errore: "Controlla i campi segnati.", campi };
 
   const nuova = await uno<{ id: number }>(
-    `insert into ybd_richieste (cliente_id, obiettivo, stile, formato, testo, link, logo_url, scadenza, note, da_prova)
-     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) returning id`,
-    [c.id, dati.obiettivo, dati.stile, dati.formato, dati.testo, dati.link || null, dati.logo || null, dati.scadenza || null, dati.note || null, c.stato === "prova"],
+    `insert into ybd_richieste (cliente_id, obiettivo, stile, formato, testo, link, logo_url, scadenza, note, da_prova, durata)
+     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) returning id`,
+    [c.id, dati.obiettivo, dati.stile, dati.formato, dati.testo, dati.link || null, dati.logo || null, dati.scadenza || null, dati.note || null, c.stato === "prova", dati.durata],
   );
   if (c.stato === "prova") await q("update ybd_clienti set prova_usata = true where id = $1", [c.id]);
 

@@ -1,4 +1,4 @@
-import { FAQ, PIANI, PROVA, prezzoAnnuo } from "@/lib/offerta";
+import { FAQ, TUTTI_I_PIANI as PIANI, PROVA, prezzoAnnuo } from "@/lib/offerta";
 import { SITO } from "@/lib/sito";
 
 export function Organizzazione() {

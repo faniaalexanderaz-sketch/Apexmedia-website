@@ -1,6 +1,6 @@
 // Tutto quello che YBD Studio vende: piani, stili, domande. Un solo posto da cambiare.
 
-export type IdPiano = "start" | "growth" | "scale";
+export type IdPiano = "start" | "growth" | "scale" | "youtube";
 export type Periodo = "mensile" | "annuale";
 
 export const PROVA = {
@@ -30,7 +30,7 @@ export const PIANI: Piano[] = [
     videoMese: 3,
     allaVolta: 1,
     consegna: "48 ore lavorative",
-    punti: ["3 video al mese", "Formati 9:16 e 1:1", "Consegna in 48 ore", "Revisioni illimitate"],
+    punti: ["3 video al mese, da 30 o 60 secondi", "Formati 9:16 e 1:1", "Consegna in 48 ore", "Revisioni illimitate"],
   },
   {
     id: "growth",
@@ -41,7 +41,7 @@ export const PIANI: Piano[] = [
     consegna: "48 ore lavorative",
     consigliato: true,
     punti: [
-      "6 video al mese",
+      "6 video al mese, da 30 o 60 secondi",
       "Tutti i formati (9:16, 1:1, 4:5, 16:9)",
       "Sottotitoli inclusi",
       "2 varianti di gancio per i test A/B",
@@ -56,7 +56,7 @@ export const PIANI: Piano[] = [
     allaVolta: 2,
     consegna: "24 ore, con priorità",
     punti: [
-      "12 video al mese",
+      "12 video al mese, da 30 o 60 secondi",
       "2 video in lavorazione insieme",
       "Consegna prioritaria in 24 ore",
       "Canale diretto con chi anima",
@@ -65,9 +65,40 @@ export const PIANI: Piano[] = [
   },
 ];
 
+/** Durata dei video dei piani social. */
+export const DURATE = {
+  base: 30,
+  lunga: 60,
+  nota: "Ogni video dura fino a 30 secondi. Ti serve più spazio? Scegli 60 secondi nel modulo: un video da 60 secondi conta come due del tuo piano.",
+};
+
+/**
+ * Pacchetto YouTube: video lunghi (oltre 10 minuti) per un canale. Separato dai piani social,
+ * è il servizio premium. Si cambia qui (prezzo, quantità, cosa include).
+ */
+export const YOUTUBE: Piano = {
+  id: "youtube",
+  nome: "YouTube",
+  mensile: 1990,
+  videoMese: 8,
+  allaVolta: 2,
+  consegna: "2 video a settimana, a calendario",
+  punti: [
+    "8 video al mese da oltre 10 minuti",
+    "Ricerca e scrittura del copione",
+    "Voce fuori campo e montaggio animato",
+    "Miniatura, titolo e descrizione per ogni video",
+    "Pensati per la monetizzazione: oltre 8 minuti puoi inserire le pubblicità a metà video",
+    "2 giri di revisione per video",
+  ],
+};
+
+/** Tutti i piani che si possono comprare (social + YouTube). */
+export const TUTTI_I_PIANI: Piano[] = [...PIANI, YOUTUBE];
+
 /** Servizi fuori abbonamento, su preventivo. */
 export const SU_RICHIESTA = [
-  { nome: "Video lunghi ed explainer", d: "Oltre i 30 secondi, per spiegare un servizio o un'app passo per passo." },
+  { nome: "Explainer singoli", d: "Un video da 1-3 minuti per spiegare un servizio o un'app passo per passo." },
   { nome: "Voce fuori campo professionale", d: "Speaker italiano o inglese, registrato in studio." },
   { nome: "Versioni in altre lingue", d: "Testi, sottotitoli e voce adattati per l'estero." },
   { nome: "Sigla e logo animato completo", d: "Il tuo marchio in movimento, con apertura e chiusura dei video." },
@@ -228,7 +259,7 @@ export const FAQ: { d: string; r: string }[] = [
   },
   {
     d: "Quanto sono lunghi i video?",
-    r: "Da 6 a 30 secondi, la durata che funziona su Reels, TikTok, Shorts e negli annunci. Gli explainer arrivano a 30 secondi. Per durate più lunghe scrivici prima.",
+    r: "Ogni video dura fino a 30 secondi, la misura che funziona meglio su Reels, TikTok, Shorts e negli annunci. Se ti serve più spazio scegli 60 secondi nel modulo: conta come due video del tuo piano. Per video lunghi da YouTube c'è il pacchetto YouTube.",
   },
   {
     d: "Posso mettere in pausa l'abbonamento?",

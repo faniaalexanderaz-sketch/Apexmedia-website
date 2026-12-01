@@ -1,6 +1,6 @@
 import "server-only";
 import { uno, type Cliente } from "./db";
-import { PIANI } from "./offerta";
+import { TUTTI_I_PIANI as PIANI } from "./offerta";
 export { FORMATI, OBIETTIVI } from "./moduli";
 
 export type Esito = { errore?: string; campi?: Record<string, string>; ok?: string } | null;
@@ -16,7 +16,7 @@ export async function disponibili(c: Cliente): Promise<{ puo: boolean; motivo?: 
   const piano = PIANI.find((x) => x.id === c.piano);
   if (!piano || piano.videoMese === "illimitati") return { puo: true, restano: "illimitati" };
   const r = await uno<{ n: number }>(
-    "select count(*)::int as n from ybd_richieste where cliente_id = $1 and da_prova = false and creato_il >= date_trunc('month', now())",
+    "select coalesce(sum(case when durata = 60 then 2 else 1 end), 0)::int as n from ybd_richieste where cliente_id = $1 and da_prova = false and creato_il >= date_trunc('month', now())",
     [c.id],
   );
   const restano = piano.videoMese - (r?.n ?? 0);

@@ -23,6 +23,7 @@ export default async function Nuova({ searchParams }: PageProps<"/area/nuova">) 
         {disp.puo ? (
           <ModuloRichiesta
             soloVerticale={chi.cliente.stato === "prova"}
+            youtube={chi.cliente.piano === "youtube" && chi.cliente.stato !== "prova"}
             stileIniziale={typeof sp.stile === "string" ? sp.stile : undefined}
           />
         ) : (

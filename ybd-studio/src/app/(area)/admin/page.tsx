@@ -6,7 +6,7 @@ import { MODALITA_DEMO, q, STATI_RICHIESTA, type Richiesta } from "@/lib/db";
 import { OBIETTIVI } from "@/lib/moduli";
 import { STRIPE_ATTIVO } from "@/lib/stripe";
 import { EMAIL_ATTIVE } from "@/lib/email";
-import { PIANI, STILI, postiFondatori } from "@/lib/offerta";
+import { TUTTI_I_PIANI as PIANI, STILI, postiFondatori } from "@/lib/offerta";
 import SchedaAdmin from "@/components/area/SchedaAdmin";
 import PreparaStripe from "@/components/area/PreparaStripe";
 
@@ -121,7 +121,9 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
                   <dt className="text-fumo">Stile</dt>
                   <dd>{STILI.find((s) => s.slug === r.stile)?.nome}</dd>
                   <dt className="text-fumo">Formato</dt>
-                  <dd>{r.formato}</dd>
+                  <dd>
+                    {r.formato} · {r.durata >= 600 ? "YouTube, oltre 10 min" : `${r.durata} s`}
+                  </dd>
                   <dt className="text-fumo">Testo</dt>
                   <dd className="whitespace-pre-line">{r.testo}</dd>
                   {r.link ? (

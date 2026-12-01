@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Legale from "@/components/Legale";
 import { TITOLARE } from "@/lib/titolare";
-import { GARANZIA, PIANI, PROVA, euro } from "@/lib/offerta";
+import { GARANZIA, TUTTI_I_PIANI as PIANI, PROVA, euro } from "@/lib/offerta";
 import { SITO } from "@/lib/sito";
 
 export const metadata: Metadata = {
