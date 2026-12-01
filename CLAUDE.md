@@ -25,7 +25,10 @@ ybdstudio.it. Leggi `ybd-studio/README.md` prima di toccarlo. Colori: Inchiostro
 #F6F1E7, Lime #D4FF3A (poco), Corallo #FF5A4E, Lilla #B9A8FF; su Panna lime/corallo/lilla mai
 come testo. Titoli Bricolage Grotesque, testi Inter Tight. Logo: proposta 3 (D con scia lime) in
 `src/components/Logo.tsx`. I video del portfolio li manda Alex: non generarli. Niente recensioni o
-numeri inventati: la leva è "posti fondatori".
+numeri inventati: la leva è "posti fondatori". Home = "sala di montaggio"
+(`src/components/montaggio/`): monitor con i video veri, timeline del portfolio
+che scorre sotto il cursore, barra del timecode fissa, animazioni GSAP (`data-taglio`).
+Il 3D WebGL è stato provato e scartato da Alex: niente 3D.
 
 ## Studio (`/studio`)
 

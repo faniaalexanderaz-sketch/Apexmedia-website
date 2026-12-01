@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter_Tight } from "next/font/google";
+import { Bricolage_Grotesque, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SITO } from "@/lib/sito";
 import Consenso from "@/components/Consenso";
@@ -8,6 +8,13 @@ const titoli = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
   display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "700"],
 });
 
 const testi = Inter_Tight({
@@ -38,7 +45,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="it" className={`${titoli.variable} ${testi.variable}`} suppressHydrationWarning>
+    <html lang="it" className={`${titoli.variable} ${testi.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         {/* Segna che c'è JavaScript: solo allora gli elementi partono nascosti per entrare a scatto */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

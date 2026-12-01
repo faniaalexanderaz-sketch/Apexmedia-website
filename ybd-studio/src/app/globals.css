@@ -17,6 +17,7 @@
 
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   --ease-scatto: cubic-bezier(0.2, 1.4, 0.4, 1);
   --ease-uscita: cubic-bezier(0.4, 0, 1, 1);
@@ -291,3 +292,127 @@ details summary::-webkit-details-marker {
 .logo-anim .l-tacca { animation: l-appare 200ms ease-out 700ms both; }
 .logo-anim-studio { animation: l-appare 260ms ease-out 640ms both; }
 .marchio-hover:hover .l-d { animation: l-dentro 420ms var(--ease-scatto); }
+
+/* ================= Sala di montaggio ================= */
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "zero" 1;
+  letter-spacing: 0.02em;
+}
+.etichetta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+/* pannello di un programma: bordo sottile e barra in alto */
+.pannello {
+  position: relative;
+  border: 1px solid rgb(246 241 231 / 0.12);
+  background: var(--color-ink-2);
+}
+.pannello-testa {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-bottom: 1px solid rgb(246 241 231 / 0.1);
+  background: #1b1625;
+}
+.pannello-testa .pallini {
+  display: flex;
+  gap: 6px;
+}
+.pannello-testa .pallini i {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: rgb(246 241 231 / 0.18);
+}
+/* crocini di inquadratura agli angoli */
+.crocini {
+  position: relative;
+}
+.crocini::before,
+.crocini::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  border-color: var(--color-lime);
+  border-style: solid;
+}
+.crocini::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+.crocini::after {
+  right: -1px;
+  bottom: -1px;
+  border-width: 0 2px 2px 0;
+}
+/* sfondo a griglia del montaggio (righe sottilissime) */
+.griglia {
+  background-image:
+    linear-gradient(rgb(246 241 231 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(246 241 231 / 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+/* righello con le tacche del tempo */
+.righello {
+  height: 22px;
+  background-image:
+    linear-gradient(90deg, rgb(246 241 231 / 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(246 241 231 / 0.14) 1px, transparent 1px);
+  background-size: 120px 100%, 12px 40%;
+  background-repeat: repeat-x;
+  background-position: 0 0, 0 100%;
+}
+/* il cursore di riproduzione */
+.testina {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-lime);
+  box-shadow: 0 0 12px rgb(212 255 58 / 0.6);
+  pointer-events: none;
+}
+.testina::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -6px;
+  width: 14px;
+  height: 10px;
+  background: var(--color-lime);
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%);
+}
+/* "taglio": l'elemento entra come una clip tagliata dal cursore (lo anima Montaggio.tsx) */
+.js [data-taglio] {
+  clip-path: inset(0 100% 0 0);
+}
+.rec {
+  width: 9px;
+  height: 9px;
+  border-radius: 99px;
+  background: var(--color-corallo);
+  box-shadow: 0 0 0 4px rgb(255 90 78 / 0.18);
+}
+@keyframes lampeggio {
+  50% {
+    opacity: 0.25;
+  }
+}
+.lampeggia {
+  animation: lampeggio 1.2s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-taglio] {
+    clip-path: none;
+  }
+}
