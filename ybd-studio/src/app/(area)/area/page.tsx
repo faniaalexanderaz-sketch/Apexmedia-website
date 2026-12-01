@@ -8,6 +8,7 @@ import { OBIETTIVI } from "@/lib/moduli";
 import { pausaAbbonamento } from "@/lib/azioni";
 import { PIANI, STILI, euro } from "@/lib/offerta";
 import ChiediModifica from "@/components/area/ChiediModifica";
+import { Copertina } from "@/components/VideoDemo";
 
 export const metadata: Metadata = { title: "La tua area", robots: { index: false } };
 
@@ -144,8 +145,9 @@ export default async function Area({ searchParams }: PageProps<"/area">) {
               return (
                 <li key={r.id} className="grid gap-5 rounded-[28px] bg-ink-2 p-5 ring-1 ring-panna/10 md:grid-cols-[120px_1fr] md:p-6">
                   <div className="hidden md:block">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/demo/${r.stile}.jpg`} alt="" width={120} height={213} className="aspect-[9/16] w-full rounded-2xl object-cover" />
+                    <span className="relative block aspect-[9/16] w-full overflow-hidden rounded-2xl [container-type:inline-size]">
+                      <Copertina slug={r.stile} />
+                    </span>
                   </div>
                   <div className="flex flex-col gap-3">
                     <div className="flex flex-wrap items-center gap-3">

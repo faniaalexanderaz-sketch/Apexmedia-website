@@ -2,7 +2,6 @@ import { NextResponse, type NextRequest } from "next/server";
 import { STRIPE_ATTIVO, chiavePrezzo, idPrezzo, stripe } from "@/lib/stripe";
 import { sessione } from "@/lib/sessione";
 import { STILI, postiFondatori, type IdPiano, type Periodo } from "@/lib/offerta";
-import { SITO } from "@/lib/sito";
 
 const PIANI_OK = ["prova", "start", "growth", "scale"] as const;
 
@@ -13,10 +12,10 @@ export async function POST(req: NextRequest) {
   const periodo: Periodo = f.get("periodo") === "annuale" ? "annuale" : "mensile";
   const stile = STILI.some((s) => s.slug === f.get("stile")) ? String(f.get("stile")) : "";
   if (!PIANI_OK.includes(piano as (typeof PIANI_OK)[number])) {
-    return NextResponse.redirect(new URL("/prezzi", SITO.url), 303);
+    return NextResponse.redirect(new URL("/prezzi", req.nextUrl.origin), 303);
   }
   if (!STRIPE_ATTIVO) {
-    return NextResponse.redirect(new URL("/prezzi?avviso=pagamenti", SITO.url), 303);
+    return NextResponse.redirect(new URL("/prezzi?avviso=pagamenti", req.nextUrl.origin), 303);
   }
 
   const s = stripe();
@@ -36,8 +35,8 @@ export async function POST(req: NextRequest) {
     const prezzo = await idPrezzo(chiavePrezzo(piano as IdPiano | "prova", periodo));
     const base = {
       line_items: [{ price: prezzo, quantity: 1 }],
-      success_url: `${SITO.url}/grazie?tipo=${piano === "prova" ? "prova" : "abbonamento"}&session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${SITO.url}${piano === "prova" ? "/prova" : "/prezzi"}`,
+      success_url: `${req.nextUrl.origin}/grazie?tipo=${piano === "prova" ? "prova" : "abbonamento"}&session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${req.nextUrl.origin}${piano === "prova" ? "/prova" : "/prezzi"}`,
       locale: "it" as const,
       metadata: meta,
       billing_address_collection: "required" as const,
@@ -74,6 +73,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.redirect(url!, 303);
   } catch (e) {
     console.error("Checkout:", e);
-    return NextResponse.redirect(new URL("/prezzi?avviso=errore", SITO.url), 303);
+    return NextResponse.redirect(new URL("/prezzi?avviso=errore", req.nextUrl.origin), 303);
   }
 }

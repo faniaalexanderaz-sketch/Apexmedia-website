@@ -6,6 +6,7 @@ import type { Esito } from "@/lib/regole";
 import { FORMATI, OBIETTIVI } from "@/lib/moduli";
 import { STILI } from "@/lib/offerta";
 import CaricaFile from "./CaricaFile";
+import { Copertina } from "../VideoDemo";
 
 const campo =
   "mt-2 min-h-14 w-full rounded-2xl border border-panna/20 bg-ink-2 px-4 text-[17px] text-panna placeholder:text-fumo/70";
@@ -60,16 +61,9 @@ export default function ModuloRichiesta({ soloVerticale, stileIniziale }: { solo
                 className="peer sr-only"
               />
               <span className="block overflow-hidden rounded-2xl ring-2 ring-transparent transition peer-checked:ring-lime peer-focus-visible:ring-panna">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={`/demo/${s.slug}.jpg`}
-                  alt=""
-                  loading="lazy"
-                  width={270}
-                  height={480}
-                  className="aspect-[9/16] w-full object-cover transition-transform duration-200 group-hover:scale-[1.03]"
-                  style={{ backgroundColor: s.colore }}
-                />
+                <span className="relative block aspect-[9/16] w-full [container-type:inline-size] transition-transform duration-200 group-hover:scale-[1.03]">
+                  <Copertina slug={s.slug} />
+                </span>
               </span>
               <span className="mt-2 block text-[14px] font-semibold leading-tight">{s.nome}</span>
             </label>

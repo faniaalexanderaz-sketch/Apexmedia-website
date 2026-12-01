@@ -1,8 +1,7 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { chiudiSessione } from "@/lib/sessione";
-import { SITO } from "@/lib/sito";
 
-export async function POST() {
+export async function POST(req: NextRequest) {
   await chiudiSessione();
-  return NextResponse.redirect(new URL("/", SITO.url), 303);
+  return NextResponse.redirect(new URL("/", req.nextUrl.origin), 303);
 }

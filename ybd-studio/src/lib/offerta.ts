@@ -70,7 +70,7 @@ export const prezzoAnnuo = (p: Piano) => p.mensile * 10;
 export const equivalenteMese = (p: Piano) => Math.round(prezzoAnnuo(p) / 12);
 
 export const euro = (n: number) =>
-  new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
+  new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0, useGrouping: "always" }).format(n);
 
 export const POSTI_FONDATORI_TOTALI = 20;
 /** Lo cambi da Vercel con NEXT_PUBLIC_POSTI_FONDATORI (numero di posti ancora liberi). */
@@ -210,6 +210,13 @@ export const STILI: Stile[] = [
     colore: "#F2EEFF",
   },
 ];
+
+/**
+ * Stili che hanno già il video vero nel portfolio. Per aggiungerne uno: metti
+ * public/demo/<slug>.mp4 (verticale 9:16, muto, max ~2 MB) e public/demo/<slug>.jpg (copertina),
+ * poi aggiungi lo slug qui. Gli altri mostrano la copertina grafica dello stile.
+ */
+export const VIDEO_PRONTI: string[] = [];
 
 export const FAQ: { d: string; r: string }[] = [
   {

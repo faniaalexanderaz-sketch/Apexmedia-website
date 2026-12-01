@@ -6,7 +6,6 @@ import { creaLinkAccesso } from "@/lib/sessione";
 import { bottone, inviaEmail, p } from "@/lib/email";
 import { eventoMeta } from "@/lib/meta";
 import { PIANI, PROVA, euro } from "@/lib/offerta";
-import { SITO } from "@/lib/sito";
 
 /**
  * Stripe ci avvisa qui di pagamenti e cambi di abbonamento: attiviamo o togliamo l'accesso.
@@ -39,7 +38,7 @@ export async function POST(req: NextRequest) {
         await abbonamentoCambiato(evento.data.object);
         break;
       case "invoice.payment_failed":
-        await pagamentoFallito(evento.data.object);
+        await pagamentoFallito(evento.data.object, req.nextUrl.origin);
         break;
     }
   } catch (e) {
@@ -56,7 +55,7 @@ async function pagamentoCompletato(s: Stripe.Checkout.Session, req: NextRequest)
   if (!email) return;
   const cliente = await assicuraCliente(email, s.customer_details?.name);
   const idStripe = typeof s.customer === "string" ? s.customer : s.customer?.id;
-  const link = `${SITO.url}${await creaLinkAccesso(email)}`;
+  const link = `${req.nextUrl.origin}${await creaLinkAccesso(email)}`;
   const m = s.metadata ?? {};
 
   if (s.mode === "payment") {
@@ -80,7 +79,7 @@ async function pagamentoCompletato(s: Stripe.Checkout.Session, req: NextRequest)
               `Se ti abboni entro il ${codice.scade.toLocaleDateString("it-IT")} i 49 € ti vengono scalati da soli. Il tuo codice, nel caso servisse: ${codice.codice}.`,
             )
           : "") +
-        p("Il link vale 30 minuti. Scaduto? Rientra da " + `${SITO.url}/accedi` + " con questa email."),
+        p("Il link vale 30 minuti. Scaduto? Rientra da " + `${req.nextUrl.origin}/accedi` + " con questa email."),
     );
     if (m.consenso === "1")
       await eventoMeta({
@@ -113,7 +112,7 @@ async function pagamentoCompletato(s: Stripe.Checkout.Session, req: NextRequest)
       p(`Il tuo abbonamento${piano ? ` ${piano.nome}` : ""} è attivo. Da ora puoi mandarci le richieste: le lavoriamo in ordine e le consegniamo in ${piano?.consegna ?? "48 ore lavorative"}.`) +
         bottone("Manda la prima richiesta", link) +
         p("Pausa, cambio piano, fatture e disdetta: tutto dalla tua area cliente.") +
-        p("Il link vale 30 minuti. Scaduto? Rientra da " + `${SITO.url}/accedi` + " con questa email."),
+        p("Il link vale 30 minuti. Scaduto? Rientra da " + `${req.nextUrl.origin}/accedi` + " con questa email."),
     );
     if (m.consenso === "1")
       await eventoMeta({
@@ -150,13 +149,13 @@ async function abbonamentoCambiato(a: Stripe.Subscription) {
   );
 }
 
-async function pagamentoFallito(f: Stripe.Invoice) {
+async function pagamentoFallito(f: Stripe.Invoice, origine: string) {
   const email = f.customer_email;
   if (!email) return;
   await inviaEmail(
     email,
     "Il pagamento non è andato a buon fine",
     p(`Non siamo riusciti ad addebitare ${euro((f.amount_due ?? 0) / 100)}. Aggiorna la carta dalla tua area cliente per non fermare i video.`) +
-      bottone("Aggiorna la carta", `${SITO.url}/accedi`),
+      bottone("Aggiorna la carta", `${origine}/accedi`),
   );
 }

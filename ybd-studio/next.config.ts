@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Pagine dinamiche "classiche": area cliente, admin e pagamenti leggono cookie e database a ogni richiesta
+  cacheComponents: false,
   turbopack: {
     rules: {
       "*.css": {
