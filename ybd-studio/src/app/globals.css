@@ -574,3 +574,15 @@ details summary::-webkit-details-marker {
     visibility: visible;
   }
 }
+
+/* Il sito non scorre mai di lato (come un'app): quello che esce dai bordi mentre
+   si anima viene tagliato. "clip" e non "hidden", così sticky e pin continuano a funzionare. */
+html,
+body {
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  max-width: 100%;
+}
+main {
+  overflow-x: clip;
+}
