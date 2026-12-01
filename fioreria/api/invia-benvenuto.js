@@ -5,32 +5,37 @@
    SENDGRID_API_KEY o qualcosa va storto, risponde comunque 200.
    ============================================================= */
 const { inviaEmail } = require('./_email');
+const { assicuraSchema } = require('./_db');
+const { leggiBody, ipRichiesta, dentroIlLimite, emailValida } = require('./_sicurezza');
 
-const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
+/* Limiti: senza, chiunque potrebbe usare questo endpoint per mandare
+   email a indirizzi a caso a nome della bottega (spam, account SendGrid
+   bloccato). Max 3 iscrizioni l'ora per IP e 1 email ogni 30 giorni
+   per indirizzo. Risponde sempre { ok: true } per non rivelare nulla. */
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'Metodo non consentito' });
     return;
   }
 
-  var body = req.body || {};
-  if (typeof body === 'string') {
-    try { body = JSON.parse(body); } catch (e) { body = {}; }
-  }
-
-  var email = String(body.email || '').trim();
-  if (!EMAIL_OK.test(email)) {
+  var body = leggiBody(req) || {};
+  var email = String(body.email || '').trim().toLowerCase();
+  if (!emailValida(email)) {
     res.status(400).json({ error: 'Email non valida' });
     return;
   }
 
   try {
-    await inviaEmail({
-      to: email,
-      subject: 'Il tuo 10% di benvenuto — Antica Fioreria del Centro',
-      html: emailBenvenuto()
-    });
+    await assicuraSchema();
+    var ok = await dentroIlLimite('benvenuto-ip:' + ipRichiesta(req), 3, 60) &&
+             await dentroIlLimite('benvenuto-email:' + email, 1, 30 * 24 * 60);
+    if (ok) {
+      await inviaEmail({
+        to: email,
+        subject: 'Il tuo 10% di benvenuto · Antica Fioreria del Centro',
+        html: emailBenvenuto()
+      });
+    }
   } catch (err) {
     console.error('Invio email benvenuto fallito:', err.message);
   }

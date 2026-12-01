@@ -2,7 +2,7 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "anticafioreria.vercel.app" }],
+      "has": [{ "type": "host", "value": "anticafioreriadelcentro.vercel.app" }],
       "destination": "https://anticafioreriadelcentro.it/:path*",
       "permanent": true
     }
@@ -10,5 +10,31 @@
   "rewrites": [
     { "source": "/ordine-completato", "destination": "/ordine-completato.html" },
     { "source": "/pagamento-annullato", "destination": "/pagamento-annullato.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(self)" }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/(admin|account|checkout|ordine-completato|traccia-ordine)(.html)?",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" },
+        { "key": "Referrer-Policy", "value": "no-referrer" }
+      ]
+    }
   ]
 }

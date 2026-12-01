@@ -2,13 +2,12 @@
    ANTICA FIORERIA DEL CENTRO — checkout in-sito
    Extra → Consegna → Pagamento, tutto su questa pagina.
 
-   Il pagamento vero avviene tramite una funzione serverless
-   (netlify/functions/create-checkout-session.js) che crea al volo
-   una sessione di pagamento per l'importo esatto del carrello —
-   nessun prodotto da registrare uno per uno. Finché la funzione
-   non è online (Netlify Functions + chiave segreta configurati),
-   il pagamento gira in MODALITÀ DEMO: l'ordine si registra lo
-   stesso ma nessun addebito reale viene tentato.
+   Al server (api/create-checkout-session.js, api/ordine-contrassegno.js)
+   si mandano SOLO articoli (slug + taglia + quantità, id degli extra),
+   codice coupon e dati di consegna. Il totale mostrato qui è solo
+   un'anteprima: quello vero lo calcola il server. Se il server dice
+   di no (scorte, coupon, rete) il cliente vede il motivo e resta qui:
+   nessuna pagina di "ordine completato" senza un ordine vero.
    ============================================================= */
 (function () {
   'use strict';
@@ -16,7 +15,8 @@
   var cart = [];
   try { cart = JSON.parse(localStorage.getItem('afc-cart') || '[]'); } catch (e) { cart = []; }
 
-  var COSTO_CONTRASSEGNO = 15; // fisso, uguale per tutti gli ordini
+  var COSTO_CONTRASSEGNO = typeof AFC_COSTO_CONTRASSEGNO !== 'undefined' ? AFC_COSTO_CONTRASSEGNO : 15;
+  var SOGLIA_GRATIS = typeof AFC_SOGLIA_SPEDIZIONE_GRATIS !== 'undefined' ? AFC_SOGLIA_SPEDIZIONE_GRATIS : 99;
   var contrassegno = false;
 
   var elToast = document.getElementById('toast');
@@ -32,6 +32,30 @@
     return '€ ' + (Number.isInteger(n) ? n : n.toFixed(2).replace('.', ','));
   }
   function salva() { localStorage.setItem('afc-cart', JSON.stringify(cart)); }
+
+  /* prezzi del carrello riallineati al catalogo attuale (il carrello può
+     essere stato salvato giorni fa): l'anteprima resta uguale a ciò che
+     poi calcola il server */
+  if (typeof afcProdotto === 'function') {
+    cart.forEach(function (r) {
+      var idExtra = r.extra;
+      if (!idExtra && !r.slug) {
+        for (var k in AFC_EXTRA) if (AFC_EXTRA[k].nome === r.nome) idExtra = k;
+        if (idExtra) r.extra = idExtra;
+      }
+      if (idExtra && AFC_EXTRA[idExtra]) { r.prezzo = afcPrezzoExtra(idExtra); r.qty = 1; return; }
+      var p = r.slug ? afcProdotto(r.slug) : null;
+      if (!p) return;
+      if (!r.taglia) {
+        var m = /\(([^)]+)\)\s*$/.exec(r.nome || '');
+        var lista = p.taglie || AFC_TAGLIE;
+        r.taglia = p.tagliaUnica ? 'U' : (m ? (lista.filter(function (t) { return t.nome === m[1] || t.id === m[1]; })[0] || {}).id : null);
+      }
+      var prezzo = afcPrezzoProdotto(p, r.taglia);
+      if (prezzo != null) r.prezzo = prezzo;
+    });
+    salva();
+  }
 
   /* carrello vuoto: invita a tornare allo shop */
   if (!cart.length) {
@@ -58,17 +82,21 @@
   function totali() {
     var sub = cart.reduce(function (s, r) { return s + r.prezzo * r.qty; }, 0);
     var c = coupon();
-    var sconto = c ? Math.round(sub * c.pct) / 100 : 0;
-    // col contrassegno la spedizione assicurata (12/15€) non si aggiunge:
-    // il sovrapprezzo di €15 la sostituisce, non si paga due volte
-    // spedizione gratuita sopra 99€ di merce (dopo il coupon), solo per le
-    // tariffe normali 12/15€ — stessa regola di main.js
+    var pct = c ? c.pct : 0;
+    // coupon arrotondato riga per riga, come fa il server
+    var merceCent = cart.reduce(function (s, r) {
+      return s + Math.round(r.prezzo * 100 * (100 - pct) / 100) * r.qty;
+    }, 0);
+    var sconto = Math.round(sub * 100 - merceCent) / 100;
+    // col contrassegno la spedizione non si aggiunge: il sovrapprezzo fisso
+    // la sostituisce. Spedizione gratis sopra la soglia (dopo il coupon),
+    // solo per le tariffe normali 12/15 €
     var spedizione = contrassegno ? 0 : spedizioneCorrente();
-    if (spedizione > 0 && spedizione <= 15 && (sub - sconto) >= 99) spedizione = 0;
+    if (spedizione > 0 && spedizione <= 15 && merceCent / 100 >= SOGLIA_GRATIS) spedizione = 0;
     var extraContrassegno = contrassegno ? COSTO_CONTRASSEGNO : 0;
     return {
       sub: sub, coupon: c, sconto: sconto, spedizione: spedizione, contrassegno: extraContrassegno,
-      tot: Math.round((sub - sconto) * 100) / 100 + spedizione + extraContrassegno
+      tot: merceCent / 100 + spedizione + extraContrassegno
     };
   }
   function riepilogo() {
@@ -100,7 +128,7 @@
     }
     document.getElementById('riepTot').textContent = euro(t.tot);
     document.getElementById('btnPagaTesto').textContent = contrassegno
-      ? 'Conferma l\'ordine — ' + euro(t.tot) + ' alla consegna'
+      ? 'Conferma l\'ordine: ' + euro(t.tot) + ' alla consegna'
       : 'Paga ' + euro(t.tot);
   }
   riepilogo();
@@ -126,14 +154,20 @@
     metodoContrassegno.addEventListener('click', function () { selezionaMetodo(true); });
   }
 
-  /* ---------- extra ---------- */
-  document.querySelectorAll('.extra-card').forEach(function (card) {
-    var nome = card.getAttribute('data-extra');
-    var prezzo = parseInt(card.getAttribute('data-prezzo'), 10);
+  /* ---------- extra ----------
+     id e prezzo dal catalogo condiviso (AFC_EXTRA in prodotti.js): il
+     prezzo scritto nella pagina serve solo da segnaposto senza JS */
+  document.querySelectorAll('.extra-card[data-extra-id]').forEach(function (card) {
+    var id = card.getAttribute('data-extra-id');
+    if (typeof AFC_EXTRA === 'undefined' || !AFC_EXTRA[id]) { card.hidden = true; return; }
+    var nome = AFC_EXTRA[id].nome;
+    var prezzo = afcPrezzoExtra(id);
+    var elPrezzo = card.querySelector('.extra-prezzo');
+    if (elPrezzo) elPrezzo.textContent = prezzo ? euro(prezzo) : 'In omaggio';
     var btn = card.querySelector('.extra-piu');
 
     function inCarrello() {
-      return cart.some(function (r) { return r.nome === nome; });
+      return cart.some(function (r) { return r.extra === id || (!r.slug && r.nome === nome); });
     }
     function dipingi() {
       var dentro = inCarrello();
@@ -143,10 +177,10 @@
     }
     btn.addEventListener('click', function () {
       if (inCarrello()) {
-        cart = cart.filter(function (r) { return r.nome !== nome; });
+        cart = cart.filter(function (r) { return !(r.extra === id || (!r.slug && r.nome === nome)); });
         toast('«' + nome + '» tolto dall\'ordine');
       } else {
-        cart.push({ nome: nome, prezzo: prezzo, qty: 1 });
+        cart.push({ nome: nome, prezzo: prezzo, qty: 1, extra: id });
         toast('«' + nome + '» aggiunto all\'ordine ✓');
       }
       salva(); riepilogo(); dipingi();
@@ -240,6 +274,41 @@
   var btnPaga = document.getElementById('btnPaga');
   var pagMsg = document.getElementById('pagMsg');
 
+  /* al server va solo cosa e quanto: mai prezzi o totali */
+  function articoliPerServer() {
+    return cart.map(function (r) {
+      if (r.extra) return { extra: r.extra, qty: 1 };
+      if (!r.slug) return { nome: r.nome, qty: r.qty }; // extra salvato prima dell'aggiornamento
+      return { slug: r.slug, taglia: r.taglia || null, nome: r.nome, qty: r.qty };
+    });
+  }
+
+  function errorePagamento(messaggio, codice) {
+    if (codice === 'coupon') {
+      // coupon non valido per questa email: si toglie e si ricalcola
+      localStorage.removeItem('afc-coupon-attivo');
+    }
+    riepilogo();
+    pagMsg.textContent = messaggio || 'Qualcosa non ha funzionato. Riprova tra poco o scrivici su WhatsApp.';
+    pagMsg.hidden = false;
+    btnPaga.disabled = false;
+    btnPaga.classList.remove('btn-wait');
+    pagMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function chiama(url, dati) {
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dati)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (d) {
+        if (!res.ok) { var e = new Error(d.error || ''); e.codice = d.codice; throw e; }
+        return d;
+      });
+    });
+  }
+
   btnPaga.addEventListener('click', function () {
     pagMsg.hidden = true;
     btnPaga.disabled = true;
@@ -254,84 +323,37 @@
       cap: document.getElementById('coCap').value.trim(),
       citta: document.getElementById('coCitta').value.trim(),
       giorno: dataInput.value,
-      messaggio: document.getElementById('coMsg').value.trim(),
-      email: document.getElementById('coEmail').value.trim()
+      messaggio: document.getElementById('coMsg').value.trim()
     };
-    var ordine = {
-      items: cart,
-      totale: t.tot,
-      spedizione: t.spedizione,
-      contrassegno: t.contrassegno,
-      metodoPagamento: contrassegno ? 'contrassegno' : 'online',
-      sconto: t.coupon ? t.coupon.pct : 0,
-      coupon: t.coupon ? t.coupon.codice : null,
-      consegna: consegna,
-      data: new Date().toISOString()
+    var email = document.getElementById('coEmail').value.trim();
+    var richiesta = {
+      items: articoliPerServer(),
+      coupon: t.coupon ? t.coupon.codice : '',
+      email: email,
+      consegna: consegna
     };
-    localStorage.setItem('afc-ordine-pending', JSON.stringify(ordine));
 
-    function demo(motivo) {
-      if (motivo) console.warn('Checkout in modalità demo: ' + motivo);
-      setTimeout(function () {
-        location.href = 'ordine-completato.html?demo=1' + (contrassegno ? '&contrassegno=1' : '');
-      }, 700);
+    /* copia locale solo per il riepilogo nella pagina di conferma */
+    function salvaRiepilogo(totaleCentesimi) {
+      localStorage.setItem('afc-ordine-pending', JSON.stringify({
+        items: cart, totale: totaleCentesimi / 100, spedizione: t.spedizione, contrassegno: t.contrassegno,
+        sconto: t.coupon ? t.coupon.pct : 0, coupon: t.coupon ? t.coupon.codice : null,
+        email: email, data: new Date().toISOString()
+      }));
     }
 
-    /* contrassegno: niente Stripe, si registra subito l'ordine (scorte,
-       email di conferma) tramite la funzione dedicata — il pagamento
-       vero avviene di persona al corriere alla consegna */
     if (contrassegno) {
-      fetch('/api/ordine-contrassegno', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          items: cart.map(function (r) { return { nome: r.nome, prezzo: r.prezzo, qty: r.qty, slug: r.slug }; }),
-          spedizione: t.spedizione,
-          couponPct: t.coupon ? t.coupon.pct : 0,
-          coupon: t.coupon ? t.coupon.codice : '',
-          email: consegna.email,
-          consegna: consegna
-        })
-      }).then(function (res) {
-        if (!res.ok) return res.json().catch(function () { return {}; }).then(function (d) {
-          throw new Error(d.error || ('HTTP ' + res.status));
-        });
-        return res.json();
-      }).then(function (data) {
-        var numero = data && data.numeroOrdine ? '&numero=' + encodeURIComponent(data.numeroOrdine) : '';
-        location.href = 'ordine-completato.html?contrassegno=1' + numero;
-      }).catch(function (err) {
-        demo(err && err.message);
-      });
+      chiama('/api/ordine-contrassegno', richiesta).then(function (d) {
+        salvaRiepilogo(d.totaleCentesimi);
+        location.href = 'ordine-completato.html?contrassegno=1&numero=' + encodeURIComponent(d.numeroOrdine);
+      }).catch(function (err) { errorePagamento(err.message, err.codice); });
       return;
     }
 
-    /* prova il pagamento reale tramite la funzione serverless.
-       Se non è ancora configurata (funzione assente, chiave mancante,
-       errore di rete) l'ordine resta comunque registrato e si passa
-       in modalità demo, senza bloccare mai il cliente. */
-    fetch('/api/create-checkout-session', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        items: cart.map(function (r) { return { nome: r.nome, prezzo: r.prezzo, qty: r.qty, slug: r.slug }; }),
-        totale: t.tot,
-        spedizione: t.spedizione,
-        couponPct: t.coupon ? t.coupon.pct : 0,
-        coupon: t.coupon ? t.coupon.codice : '',
-        email: consegna.email,
-        consegna: consegna
-      })
-    }).then(function (res) {
-      if (!res.ok) return res.json().catch(function () { return {}; }).then(function (d) {
-        throw new Error(d.error || ('HTTP ' + res.status));
-      });
-      return res.json();
-    }).then(function (data) {
-      if (!data || !data.url) throw new Error('Risposta senza URL di pagamento');
-      location.href = data.url;
-    }).catch(function (err) {
-      demo(err && err.message);
-    });
+    chiama('/api/create-checkout-session', richiesta).then(function (d) {
+      if (!d.url) throw new Error('');
+      salvaRiepilogo(d.totaleCentesimi);
+      location.href = d.url;
+    }).catch(function (err) { errorePagamento(err.message, err.codice); });
   });
 })();

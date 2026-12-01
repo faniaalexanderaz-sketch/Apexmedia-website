@@ -1,6 +1,8 @@
+# Il sito di produzione gira su Vercel (cartella api/). Qui niente
+# funzioni: la vecchia copia del checkout accettava i prezzi dal
+# browser ed è stata rimossa.
 [build]
   publish = "."
-  functions = "netlify/functions"
 
 [[redirects]]
   from = "/ordine-completato"

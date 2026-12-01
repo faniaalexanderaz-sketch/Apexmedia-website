@@ -191,7 +191,7 @@
       li.innerHTML =
         '<div class="ordine-info"><strong>' + new Date(o.data).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) + '</strong>' +
         '<span class="ordine-righe"></span>' +
-        '<span class="ordine-tot">Totale € ' + o.totale + (o.sconto ? ' <em>(coupon −' + o.sconto + '%)</em>' : '') + '</span></div>' +
+        '<span class="ordine-tot">Totale € ' + (Number(o.totale) || 0) + (o.sconto ? ' <em>(coupon −' + (parseInt(o.sconto, 10) || 0) + '%)</em>' : '') + '</span></div>' +
         '<button class="btn btn-ghost btn-sm">Riordina</button>';
       li.querySelector('.ordine-righe').textContent = righe;
       li.querySelector('button').addEventListener('click', function () {
@@ -231,7 +231,7 @@
       li.className = 'coupon-item' + (c.usato ? ' usato' : '');
       li.innerHTML = '<span class="coupon-codice">' + c.codice + '</span>' +
         '<span class="coupon-desc">' + c.descrizione + '</span>' +
-        '<span class="coupon-stato">' + (c.usato ? 'Utilizzato' : 'Disponibile — inseriscilo nel carrello') + '</span>';
+        '<span class="coupon-stato">' + (c.usato ? 'Utilizzato' : 'Disponibile: inseriscilo nel carrello') + '</span>';
       lista.appendChild(li);
     });
   }

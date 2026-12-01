@@ -7,6 +7,14 @@
    compatibili con la maggior parte dei client di posta.
    ============================================================= */
 const ORIGINE = 'https://anticafioreriadelcentro.it';
+
+/* ogni valore che arriva da un ordine passa da qui prima di finire
+   nell'HTML dell'email: niente tag o link iniettati dal cliente */
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
 const WHATSAPP = 'https://wa.me/393273370547?text=Ciao%21%20Ho%20una%20domanda%20sul%20mio%20ordine.';
 
 function euro(centesimi) {
@@ -20,9 +28,9 @@ function euro(centesimi) {
      (facoltativo)
    } */
 function emailConfermaOrdine(opts) {
-  var numeroOrdine = opts.numeroOrdine || '';
-  var trackingUrl = ORIGINE + '/traccia-ordine.html?numero=' + encodeURIComponent(numeroOrdine) +
-    (opts.email ? '&email=' + encodeURIComponent(opts.email) : '');
+  var numeroOrdine = esc(opts.numeroOrdine || '');
+  var trackingUrl = esc(ORIGINE + '/traccia-ordine.html?numero=' + encodeURIComponent(opts.numeroOrdine || '') +
+    (opts.email ? '&email=' + encodeURIComponent(opts.email) : ''));
 
   var rigaAvviso = opts.avviso
     ? '<tr><td style="padding:0 40px 24px;">' +
@@ -105,16 +113,16 @@ function emailConfermaOrdine(opts) {
 /* riga articolo pronta per la tabella email */
 function rigaArticolo(nome, qty) {
   return '<tr>' +
-    '<td style="padding:10px 0;border-bottom:1px solid #ECE8E1;font-family:Georgia,\'Times New Roman\',serif;color:#24352B;font-size:15px;">' + nome + '</td>' +
-    '<td style="padding:10px 0;border-bottom:1px solid #ECE8E1;font-family:Georgia,\'Times New Roman\',serif;color:#5A6B5E;font-size:15px;text-align:right;">× ' + qty + '</td>' +
+    '<td style="padding:10px 0;border-bottom:1px solid #ECE8E1;font-family:Georgia,\'Times New Roman\',serif;color:#24352B;font-size:15px;">' + esc(nome) + '</td>' +
+    '<td style="padding:10px 0;border-bottom:1px solid #ECE8E1;font-family:Georgia,\'Times New Roman\',serif;color:#5A6B5E;font-size:15px;text-align:right;">× ' + (parseInt(qty, 10) || 1) + '</td>' +
     '</tr>';
 }
 
 /* riga extra (spedizione / contrassegno) pronta per la tabella email */
 function rigaExtra(etichetta, euroTesto) {
   return '<tr>' +
-    '<td style="padding:10px 0;font-family:Georgia,\'Times New Roman\',serif;color:#5A6B5E;font-size:14px;">' + etichetta + '</td>' +
-    '<td style="padding:10px 0;font-family:Georgia,\'Times New Roman\',serif;color:#5A6B5E;font-size:14px;text-align:right;">' + euroTesto + '</td>' +
+    '<td style="padding:10px 0;font-family:Georgia,\'Times New Roman\',serif;color:#5A6B5E;font-size:14px;">' + esc(etichetta) + '</td>' +
+    '<td style="padding:10px 0;font-family:Georgia,\'Times New Roman\',serif;color:#5A6B5E;font-size:14px;text-align:right;">' + esc(euroTesto) + '</td>' +
     '</tr>';
 }
 

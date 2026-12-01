@@ -51,7 +51,7 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', 'Preferenze cookie');
     box.innerHTML =
-      '<p class="cookie-testo">Usiamo cookie <strong>tecnici</strong>, indispensabili per far funzionare carrello e account, e — solo se accetti — quelli del <strong>circuito di pagamento</strong> e quelli di <strong>misurazione e pubblicità</strong> (Google), per capire come va il sito e mostrare annunci più utili. <a href="cookie-policy.html">Scopri di più</a></p>' +
+      '<p class="cookie-testo">Usiamo cookie <strong>tecnici</strong>, indispensabili per far funzionare carrello e account, e, solo se accetti, quelli del <strong>circuito di pagamento</strong> e quelli di <strong>misurazione e pubblicità</strong> (Google), per capire come va il sito e mostrare annunci più utili. <a href="cookie-policy.html">Scopri di più</a></p>' +
       '<div class="cookie-azioni">' +
         '<button class="btn btn-ghost btn-sm" type="button" id="cookieRifiuta">Rifiuta</button>' +
         '<button class="btn btn-primary btn-sm" type="button" id="cookieAccetta">Accetta</button>' +

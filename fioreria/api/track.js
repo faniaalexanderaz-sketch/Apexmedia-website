@@ -14,7 +14,12 @@ module.exports = async function handler(req, res) {
   if (typeof body === 'string') {
     try { body = JSON.parse(body); } catch (e) { body = {}; }
   }
-  var percorso = String(body.percorso || '/').slice(0, 200);
+  // solo percorsi del sito (es. "/prodotto.html"), niente testo arbitrario
+  var percorso = String(body.percorso || '/').split('?')[0].slice(0, 120);
+  if (!/^\/[A-Za-z0-9._\/-]*$/.test(percorso)) {
+    res.status(204).end();
+    return;
+  }
 
   try {
     await assicuraSchema();
