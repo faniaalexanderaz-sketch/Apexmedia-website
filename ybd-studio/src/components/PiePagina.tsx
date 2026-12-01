@@ -5,7 +5,7 @@ import BottoneCookie from "./BottoneCookie";
 
 export default function PiePagina() {
   return (
-    <footer className="border-t border-panna/10 bg-ink pb-[max(32px,env(safe-area-inset-bottom))] pt-16">
+    <footer className="relative z-10 border-t border-panna/10 bg-ink pb-[max(32px,env(safe-area-inset-bottom))] pt-16">
       <div className="wrap grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo forma="blocco" className="text-[56px] text-panna" />
