@@ -1,0 +1,380 @@
+[
+  {
+    "text": "4",
+    "start": 0,
+    "end": 0.27,
+    "id": "w0"
+  },
+  {
+    "text": "massaggi.",
+    "start": 0.27,
+    "end": 1.18,
+    "id": "w1"
+  },
+  {
+    "text": "Uno",
+    "start": 1.18,
+    "end": 1.36,
+    "id": "w2"
+  },
+  {
+    "text": "è",
+    "start": 1.36,
+    "end": 1.46,
+    "id": "w3"
+  },
+  {
+    "text": "il",
+    "start": 1.46,
+    "end": 1.55,
+    "id": "w4"
+  },
+  {
+    "text": "tuo.",
+    "start": 1.55,
+    "end": 1.93,
+    "id": "w5"
+  },
+  {
+    "text": "Rispondi",
+    "start": 1.93,
+    "end": 2.37,
+    "id": "w6"
+  },
+  {
+    "text": "di",
+    "start": 2.37,
+    "end": 2.48,
+    "id": "w7"
+  },
+  {
+    "text": "getto.",
+    "start": 2.48,
+    "end": 2.86,
+    "id": "w8"
+  },
+  {
+    "text": "Collo",
+    "start": 2.88,
+    "end": 3.08,
+    "id": "w9"
+  },
+  {
+    "text": "rigido",
+    "start": 3.08,
+    "end": 3.38,
+    "id": "w10"
+  },
+  {
+    "text": "da",
+    "start": 3.38,
+    "end": 3.47,
+    "id": "w11"
+  },
+  {
+    "text": "scrivania?",
+    "start": 3.47,
+    "end": 4.04,
+    "id": "w12"
+  },
+  {
+    "text": "Massaggio",
+    "start": 4.04,
+    "end": 4.68,
+    "id": "w13"
+  },
+  {
+    "text": "con",
+    "start": 4.68,
+    "end": 4.86,
+    "id": "w14"
+  },
+  {
+    "text": "oli",
+    "start": 4.86,
+    "end": 5.04,
+    "id": "w15"
+  },
+  {
+    "text": "essenziali",
+    "start": 5.04,
+    "end": 5.64,
+    "id": "w16"
+  },
+  {
+    "text": "per",
+    "start": 5.64,
+    "end": 5.82,
+    "id": "w17"
+  },
+  {
+    "text": "cervicale",
+    "start": 5.82,
+    "end": 6.37,
+    "id": "w18"
+  },
+  {
+    "text": "e",
+    "start": 6.37,
+    "end": 6.41,
+    "id": "w19"
+  },
+  {
+    "text": "schiena.",
+    "start": 6.5,
+    "end": 7.01,
+    "id": "w20"
+  },
+  {
+    "text": "Vuoi",
+    "start": 7.08,
+    "end": 7.27,
+    "id": "w21"
+  },
+  {
+    "text": "una",
+    "start": 7.27,
+    "end": 7.45,
+    "id": "w22"
+  },
+  {
+    "text": "pressione",
+    "start": 7.45,
+    "end": 8,
+    "id": "w23"
+  },
+  {
+    "text": "vera",
+    "start": 8,
+    "end": 8.24,
+    "id": "w24"
+  },
+  {
+    "text": "all'orientale?",
+    "start": 8.24,
+    "end": 9.32,
+    "id": "w25"
+  },
+  {
+    "text": "Tui",
+    "start": 9.32,
+    "end": 9.4,
+    "id": "w26"
+  },
+  {
+    "text": "nasciazzo",
+    "start": 9.4,
+    "end": 10.17,
+    "id": "w27"
+  },
+  {
+    "text": "lungo",
+    "start": 10.2,
+    "end": 10.46,
+    "id": "w28"
+  },
+  {
+    "text": "i",
+    "start": 10.46,
+    "end": 10.51,
+    "id": "w29"
+  },
+  {
+    "text": "meridiani.",
+    "start": 10.51,
+    "end": 11.07,
+    "id": "w30"
+  },
+  {
+    "text": "In",
+    "start": 11.2,
+    "end": 11.24,
+    "id": "w31"
+  },
+  {
+    "text": "piedi",
+    "start": 11.24,
+    "end": 11.5,
+    "id": "w32"
+  },
+  {
+    "text": "tutto",
+    "start": 11.5,
+    "end": 11.77,
+    "id": "w33"
+  },
+  {
+    "text": "il",
+    "start": 11.77,
+    "end": 11.87,
+    "id": "w34"
+  },
+  {
+    "text": "giorno?",
+    "start": 12.01,
+    "end": 12.35,
+    "id": "w35"
+  },
+  {
+    "text": "Riflessologia",
+    "start": 12.35,
+    "end": 12.94,
+    "id": "w36"
+  },
+  {
+    "text": "plantare.",
+    "start": 13.08,
+    "end": 13.62,
+    "id": "w37"
+  },
+  {
+    "text": "Vuoi",
+    "start": 13.62,
+    "end": 13.79,
+    "id": "w38"
+  },
+  {
+    "text": "sparire",
+    "start": 13.86,
+    "end": 14.2,
+    "id": "w39"
+  },
+  {
+    "text": "per",
+    "start": 14.2,
+    "end": 14.52,
+    "id": "w40"
+  },
+  {
+    "text": "un'ora",
+    "start": 14.52,
+    "end": 14.76,
+    "id": "w41"
+  },
+  {
+    "text": "e",
+    "start": 14.76,
+    "end": 14.82,
+    "id": "w42"
+  },
+  {
+    "text": "mezza?",
+    "start": 14.82,
+    "end": 15.25,
+    "id": "w43"
+  },
+  {
+    "text": "Massaggio",
+    "start": 15.25,
+    "end": 15.81,
+    "id": "w44"
+  },
+  {
+    "text": "spa.",
+    "start": 15.81,
+    "end": 16.12,
+    "id": "w45"
+  },
+  {
+    "text": "Corpo",
+    "start": 16.22,
+    "end": 16.44,
+    "id": "w46"
+  },
+  {
+    "text": "completo.",
+    "start": 16.57,
+    "end": 17.16,
+    "id": "w47"
+  },
+  {
+    "text": "Qual",
+    "start": 17.16,
+    "end": 17.27,
+    "id": "w48"
+  },
+  {
+    "text": "è",
+    "start": 17.4,
+    "end": 17.44,
+    "id": "w49"
+  },
+  {
+    "text": "il",
+    "start": 17.44,
+    "end": 17.5,
+    "id": "w50"
+  },
+  {
+    "text": "tuo?",
+    "start": 17.63,
+    "end": 17.88,
+    "id": "w51"
+  },
+  {
+    "text": "Scrivilo",
+    "start": 17.89,
+    "end": 18.28,
+    "id": "w52"
+  },
+  {
+    "text": "nei",
+    "start": 18.35,
+    "end": 18.5,
+    "id": "w53"
+  },
+  {
+    "text": "commenti",
+    "start": 18.5,
+    "end": 18.96,
+    "id": "w54"
+  },
+  {
+    "text": "o",
+    "start": 19,
+    "end": 19.01,
+    "id": "w55"
+  },
+  {
+    "text": "prenotalo",
+    "start": 19.01,
+    "end": 19.64,
+    "id": "w56"
+  },
+  {
+    "text": "subito",
+    "start": 19.64,
+    "end": 20,
+    "id": "w57"
+  },
+  {
+    "text": "su",
+    "start": 20,
+    "end": 20.04,
+    "id": "w58"
+  },
+  {
+    "text": "whatsapp.",
+    "start": 20.1,
+    "end": 20.8,
+    "id": "w59"
+  },
+  {
+    "text": "Ericorda,",
+    "start": 20.8,
+    "end": 21.57,
+    "id": "w60"
+  },
+  {
+    "text": "4",
+    "start": 21.57,
+    "end": 21.81,
+    "id": "w61"
+  },
+  {
+    "text": "massaggi.",
+    "start": 21.81,
+    "end": 22.48,
+    "id": "w62"
+  }
+]

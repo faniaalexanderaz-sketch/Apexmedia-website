@@ -2624,3 +2624,62 @@ Intanto scrivici su WhatsApp e lo prepariamo per te.
 Trattamenti olistici per il benessere, non prestazioni sanitarie.
 #buoniregalo #regalidinatale #massaggi #benessere #alessandria #essenzadoriente #natale
 ```
+
+---
+
+## 85. Essenza d'Oriente: 4 massaggi, uno è il tuo (veloce, loop)
+
+Video per la cliente Essenza d'Oriente, ritmo veloce: un cambio di scena ogni 1,3 secondi circa, un suono su ogni stacco. Hook nel primo secondo: massaggio reale + "4 MASSAGGI" enorme + colpo di basso. Mini quiz: collo rigido da scrivania → oli essenziali; pressione vera all'orientale → Tuina Shiatsu; in piedi tutto il giorno → riflessologia plantare; sparire per 90 minuti → massaggio Spa. Poi "qual è il tuo? scrivilo nei commenti" e WhatsApp. Nessun prezzo, nessuna promessa medica. Loop: "E ricorda..." torna a "4 massaggi. Uno è il tuo". File: `eo-massaggi/renders/eo-massaggi-9x16.mp4`.
+
+**TikTok**
+```text
+4 massaggi, uno è il tuo. Collo rigido, pressione vera, in piedi tutto il giorno o voglia di sparire per 90 minuti? Scrivi il numero nei commenti.
+#massaggi #benessere #alessandria #essenzadoriente
+```
+
+**Instagram**
+```text
+4 massaggi. Uno è il tuo. Rispondi di getto 👇
+
+1. Collo rigido da scrivania? Massaggio con oli essenziali, per cervicale e schiena.
+2. Vuoi una pressione vera, all'orientale? Tuina Shiatsu, lungo i meridiani.
+3. In piedi tutto il giorno? Riflessologia plantare.
+4. Vuoi sparire per un'ora e mezza? Massaggio Spa, corpo completo.
+
+Qual è il tuo? Scrivi il numero nei commenti, o prenotalo subito su WhatsApp.
+
+📍 Via San Lorenzo 46, Alessandria
+📲 WhatsApp 331 715 3533 · tutti i giorni 9:30 – 22:30
+
+Trattamenti olistici per il benessere, non prestazioni sanitarie.
+#massaggi #massaggio #benessere #relax #alessandria #essenzadoriente #tuina #riflessologia
+```
+
+---
+
+## 86. Essenza d'Oriente: Tuina, "spingere e afferrare" (veloce, loop)
+
+Video per la cliente Essenza d'Oriente, ritmo veloce: un cambio di scena ogni 1,1 secondi circa, un suono su ogni stacco. Hook nel primo secondo: pressione reale sulla schiena + "SPINGERE" + l'ideogramma 推 + colpo di basso. Spiega il nome: 推拿 (tuī ná) = spingere e afferrare, massaggio cinese praticato da secoli; niente carezze ma pressioni e impastamenti; linea dei meridiani punto per punto; da Essenza d'Oriente è il Tuina Shiatsu da 50 minuti. Poi WhatsApp. Nessuna promessa medica. Loop: "prova anche tu cosa vuol dire..." torna a "Spingere. E afferrare." File: `eo-tuina/renders/eo-tuina-9x16.mp4`.
+
+**TikTok**
+```text
+Tuina in cinese significa "spingere e afferrare". Il massaggio cinese che si pratica da secoli: niente carezze, solo mani che lavorano davvero. Da Essenza d'Oriente, 50 minuti.
+#tuina #massaggiocinese #alessandria #essenzadoriente
+```
+
+**Instagram**
+```text
+Spingere. E afferrare.
+In cinese si dice 推拿: Tuina.
+
+È il massaggio che in Cina si pratica da secoli. Niente carezze: pressioni, impastamenti e mani che lavorano davvero, lungo la linea dei meridiani, punto per punto.
+
+Da Essenza d'Oriente lo trovi come Tuina Shiatsu: 50 minuti, solo per te.
+Scrivici su WhatsApp e prova anche tu cosa vuol dire.
+
+📍 Via San Lorenzo 46, Alessandria
+📲 WhatsApp 331 715 3533 · tutti i giorni 9:30 – 22:30
+
+Trattamenti olistici per il benessere, non prestazioni sanitarie.
+#tuina #massaggiocinese #shiatsu #massaggi #benessere #alessandria #essenzadoriente
+```

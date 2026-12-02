@@ -1,0 +1,386 @@
+[
+  {
+    "text": "spingere",
+    "start": 0.02,
+    "end": 0.64,
+    "id": "w0"
+  },
+  {
+    "text": "e",
+    "start": 0.78,
+    "end": 0.81,
+    "id": "w1"
+  },
+  {
+    "text": "afferrare.",
+    "start": 0.81,
+    "end": 1.87,
+    "id": "w2"
+  },
+  {
+    "text": "In",
+    "start": 1.87,
+    "end": 2.02,
+    "id": "w3"
+  },
+  {
+    "text": "cinese",
+    "start": 2.02,
+    "end": 2.48,
+    "id": "w4"
+  },
+  {
+    "text": "si",
+    "start": 2.48,
+    "end": 2.63,
+    "id": "w5"
+  },
+  {
+    "text": "dice",
+    "start": 2.63,
+    "end": 2.93,
+    "id": "w6"
+  },
+  {
+    "text": "tui",
+    "start": 2.98,
+    "end": 3.16,
+    "id": "w7"
+  },
+  {
+    "text": "na,",
+    "start": 3.16,
+    "end": 3.4,
+    "id": "w8"
+  },
+  {
+    "text": "è",
+    "start": 3.53,
+    "end": 3.57,
+    "id": "w9"
+  },
+  {
+    "text": "il",
+    "start": 3.57,
+    "end": 3.67,
+    "id": "w10"
+  },
+  {
+    "text": "massaggio",
+    "start": 3.67,
+    "end": 4.12,
+    "id": "w11"
+  },
+  {
+    "text": "che",
+    "start": 4.12,
+    "end": 4.24,
+    "id": "w12"
+  },
+  {
+    "text": "in",
+    "start": 4.24,
+    "end": 4.32,
+    "id": "w13"
+  },
+  {
+    "text": "Cina",
+    "start": 4.32,
+    "end": 4.63,
+    "id": "w14"
+  },
+  {
+    "text": "si",
+    "start": 4.63,
+    "end": 4.8,
+    "id": "w15"
+  },
+  {
+    "text": "pratica",
+    "start": 4.8,
+    "end": 5.2,
+    "id": "w16"
+  },
+  {
+    "text": "da",
+    "start": 5.2,
+    "end": 5.28,
+    "id": "w17"
+  },
+  {
+    "text": "secoli.",
+    "start": 5.28,
+    "end": 5.8,
+    "id": "w18"
+  },
+  {
+    "text": "Niente",
+    "start": 5.8,
+    "end": 6.21,
+    "id": "w19"
+  },
+  {
+    "text": "carezze,",
+    "start": 6.21,
+    "end": 6.74,
+    "id": "w20"
+  },
+  {
+    "text": "pressioni,",
+    "start": 6.88,
+    "end": 7.62,
+    "id": "w21"
+  },
+  {
+    "text": "impastamenti",
+    "start": 7.62,
+    "end": 8.46,
+    "id": "w22"
+  },
+  {
+    "text": "e",
+    "start": 8.46,
+    "end": 8.53,
+    "id": "w23"
+  },
+  {
+    "text": "mani",
+    "start": 8.53,
+    "end": 8.81,
+    "id": "w24"
+  },
+  {
+    "text": "che",
+    "start": 8.81,
+    "end": 9.02,
+    "id": "w25"
+  },
+  {
+    "text": "lavorano",
+    "start": 9.02,
+    "end": 9.58,
+    "id": "w26"
+  },
+  {
+    "text": "davvero.",
+    "start": 9.6,
+    "end": 10.19,
+    "id": "w27"
+  },
+  {
+    "text": "Si",
+    "start": 10.2,
+    "end": 10.38,
+    "id": "w28"
+  },
+  {
+    "text": "segue",
+    "start": 10.38,
+    "end": 10.64,
+    "id": "w29"
+  },
+  {
+    "text": "la",
+    "start": 10.64,
+    "end": 10.76,
+    "id": "w30"
+  },
+  {
+    "text": "linea",
+    "start": 10.76,
+    "end": 11.04,
+    "id": "w31"
+  },
+  {
+    "text": "dei",
+    "start": 11.04,
+    "end": 11.13,
+    "id": "w32"
+  },
+  {
+    "text": "meridiani,",
+    "start": 11.15,
+    "end": 11.28,
+    "id": "w33"
+  },
+  {
+    "text": "punto",
+    "start": 11.3,
+    "end": 11.65,
+    "id": "w34"
+  },
+  {
+    "text": "per",
+    "start": 11.65,
+    "end": 11.86,
+    "id": "w35"
+  },
+  {
+    "text": "punto.",
+    "start": 11.87,
+    "end": 12.45,
+    "id": "w36"
+  },
+  {
+    "text": "Da",
+    "start": 12.45,
+    "end": 12.61,
+    "id": "w37"
+  },
+  {
+    "text": "Essenza",
+    "start": 12.61,
+    "end": 13.12,
+    "id": "w38"
+  },
+  {
+    "text": "d'Oriente",
+    "start": 13.12,
+    "end": 13.76,
+    "id": "w39"
+  },
+  {
+    "text": "lo",
+    "start": 13.76,
+    "end": 13.91,
+    "id": "w40"
+  },
+  {
+    "text": "trovi",
+    "start": 13.91,
+    "end": 14.27,
+    "id": "w41"
+  },
+  {
+    "text": "come",
+    "start": 14.27,
+    "end": 14.56,
+    "id": "w42"
+  },
+  {
+    "text": "tui",
+    "start": 14.56,
+    "end": 14.79,
+    "id": "w43"
+  },
+  {
+    "text": "na",
+    "start": 14.82,
+    "end": 14.94,
+    "id": "w44"
+  },
+  {
+    "text": "shiatsu,",
+    "start": 14.94,
+    "end": 15.59,
+    "id": "w45"
+  },
+  {
+    "text": "50",
+    "start": 15.59,
+    "end": 16.04,
+    "id": "w46"
+  },
+  {
+    "text": "minuti,",
+    "start": 16.04,
+    "end": 16.76,
+    "id": "w47"
+  },
+  {
+    "text": "solo",
+    "start": 16.76,
+    "end": 17.2,
+    "id": "w48"
+  },
+  {
+    "text": "per",
+    "start": 17.21,
+    "end": 17.32,
+    "id": "w49"
+  },
+  {
+    "text": "te.",
+    "start": 17.32,
+    "end": 17.52,
+    "id": "w50"
+  },
+  {
+    "text": "Scrivici",
+    "start": 17.52,
+    "end": 18.09,
+    "id": "w51"
+  },
+  {
+    "text": "su",
+    "start": 18.1,
+    "end": 18.17,
+    "id": "w52"
+  },
+  {
+    "text": "Whatsapp",
+    "start": 18.3,
+    "end": 18.83,
+    "id": "w53"
+  },
+  {
+    "text": "e",
+    "start": 18.83,
+    "end": 18.9,
+    "id": "w54"
+  },
+  {
+    "text": "prova",
+    "start": 18.9,
+    "end": 19.27,
+    "id": "w55"
+  },
+  {
+    "text": "anche",
+    "start": 19.27,
+    "end": 19.64,
+    "id": "w56"
+  },
+  {
+    "text": "tu",
+    "start": 19.64,
+    "end": 19.78,
+    "id": "w57"
+  },
+  {
+    "text": "cosa",
+    "start": 19.78,
+    "end": 20.07,
+    "id": "w58"
+  },
+  {
+    "text": "vuol",
+    "start": 20.07,
+    "end": 20.3,
+    "id": "w59"
+  },
+  {
+    "text": "dire",
+    "start": 20.44,
+    "end": 20.64,
+    "id": "w60"
+  },
+  {
+    "text": "spingere",
+    "start": 20.64,
+    "end": 21.22,
+    "id": "w61"
+  },
+  {
+    "text": "e",
+    "start": 21.22,
+    "end": 21.29,
+    "id": "w62"
+  },
+  {
+    "text": "afferrare.",
+    "start": 21.29,
+    "end": 22.04,
+    "id": "w63"
+  }
+]
