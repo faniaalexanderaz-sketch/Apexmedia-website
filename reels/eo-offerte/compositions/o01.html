@@ -61,8 +61,8 @@
   <div id="root" data-composition-id="o01" data-width="1080" data-height="1920">
     <div id="o01-st" class="st" data-layout-allow-overlap>
       <div class="vid" id="a-v-w" data-layout-allow-overlap><video id="a-v" class="clip" src="assets/video/clip1.mp4" data-start="0" data-duration="1.32" data-media-start="3.0" muted playsinline></video></div><div class="shade "></div>
-      <div id="a-t1" class="tx t-d sh" style="top:300px;font-size:330px;color:#EAD9A0;font-weight:600" data-layout-allow-overlap>−10%</div>
-      <div id="a-t2" class="tx t-x sh" style="top:700px;font-size:116px;color:#F4F2EC;" data-layout-allow-overlap>sul massaggio</div>
+      <div id="a-t1" class="tx t-x sh" style="top:300px;font-size:300px;color:#EAD9A0;" data-layout-allow-overlap>-10%</div>
+      <div id="a-t2" class="tx t-x sh" style="top:640px;font-size:100px;color:#F4F2EC;" data-layout-allow-overlap>sul massaggio</div>
       <div class="flash" id="o01-fl"></div>
     </div>
   </div>
@@ -89,8 +89,8 @@
     const tl = gsap.timeline({ paused: true });
     enter(tl, "#o01-st", "N");
     tl.fromTo("#a-v-w", { scale: 1.16 }, { scale: 1.081, duration: 1.32, ease: "none" }, 0);
-    tl.fromTo("#a-t1", { scale: 1.3 }, { scale: 1, duration: 0.4, ease: "expo.out" }, 0);
-    tl.fromTo("#a-t2", { scale: 1.3 }, { scale: 1, duration: 0.4, ease: "expo.out" }, 0);
+    tl.fromTo("#a-t1", { scale: 1.12 }, { scale: 1, duration: 0.4, ease: "expo.out" }, 0);
+    tl.fromTo("#a-t2", { scale: 1.12 }, { scale: 1, duration: 0.4, ease: "expo.out" }, 0);
     window.__timelines["o01"] = tl;
   </script>
 </template>
