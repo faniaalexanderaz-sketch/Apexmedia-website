@@ -4,155 +4,282 @@
 <meta charset="utf-8">
 <title>Contratto Apex Media · Bagnarino S.r.l.</title>
 <style>
-@font-face { font-family: 'Fraunces'; src: url('../fonts/fraunces-latin-standard-normal.woff2') format('woff2'); font-weight: 100 900; }
-@font-face { font-family: 'Hanken Grotesk'; src: url('../fonts/hanken-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
-@font-face { font-family: 'IBM Plex Mono'; src: url('../fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
+@font-face { font-family: 'Space Grotesk'; src: url('stile/SpaceGrotesk-500.ttf'); font-weight: 500; }
+@font-face { font-family: 'Space Grotesk'; src: url('stile/SpaceGrotesk-700.ttf'); font-weight: 700; }
+@font-face { font-family: 'Inter'; src: url('stile/Inter-400.ttf'); font-weight: 400; }
+@font-face { font-family: 'Inter'; src: url('stile/Inter-500.ttf'); font-weight: 500; }
+@font-face { font-family: 'Inter'; src: url('stile/Inter-600.ttf'); font-weight: 600; }
 @page { size: A4; margin: 0; }
-:root { --testo: #111; --grigio: #4A4A4A; --linea: #9A9A9A; --tenue: #D5D5D5; --fondo: #F1F1F1; }
+:root {
+  --viola: #5b2eff; --ink: #17161f; --testo: #2a2934; --grigio: #6d6c78; --chiaro: #97969f;
+  --lavA: #f1edff; --lavB: #f7f5ff; --lavBordo: #ddd3ff; --lavFondo: #b9a7ff;
+  --cremaA: #fffdf7; --cremaB: #fff3d6; --cremaBordo: #f2dfa9; --cremaFondo: #e8c96b; --lineaCrema: #efe3c2;
+  --oroA: #fff2bd; --oroB: #fde58a; --oroBordo: #eccb5c; --oroFondo: #d9b23a;
+}
 * { box-sizing: border-box; }
 html, body { margin: 0; background: #fff; }
-body { font-family: 'Hanken Grotesk', system-ui, sans-serif; color: var(--testo); font-size: 9.4pt; line-height: 1.42; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.pagina { width: 210mm; height: 297mm; padding: 12mm 15mm 10mm; display: flex; flex-direction: column; overflow: hidden; page-break-after: always; }
+body { font-family: 'Inter', system-ui, sans-serif; color: var(--testo); font-size: 12.2px; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.pagina { width: 794px; height: 1123px; padding: 40px 57px 26px; display: flex; flex-direction: column; overflow: hidden; page-break-after: always; position: relative; }
 .pagina:last-child { page-break-after: auto; }
+b, strong { font-weight: 600; color: var(--ink); }
 
-.testa { display: flex; align-items: center; gap: 3mm; padding-bottom: 3mm; border-bottom: .6mm solid var(--testo); }
-.testa img { width: 9mm; height: 9mm; border-radius: 2mm; }
-.testa-nome b { display: block; font-size: 9pt; letter-spacing: .26em; }
-.testa-nome span { font-size: 6pt; letter-spacing: .14em; text-transform: uppercase; color: var(--grigio); font-weight: 700; }
-.testa h1 { margin: 0 0 0 auto; font-family: 'Fraunces', serif; font-weight: 500; font-size: 15pt; text-align: right; line-height: 1.1; }
-.testa h1 small { display: block; font-family: 'Hanken Grotesk', sans-serif; font-size: 7.6pt; color: var(--grigio); font-weight: 400; margin-top: 1mm; }
+/* testa */
+.testa { display: flex; align-items: center; gap: 22px; margin-bottom: 22px; }
+.testa img { width: 78px; height: 78px; border-radius: 50%; }
+.marchio b { display: block; font-family: 'Space Grotesk'; font-weight: 700; font-size: 17px; letter-spacing: .32em; color: var(--ink); }
+.marchio span { display: block; margin-top: 4px; font-size: 8.5px; letter-spacing: .3em; color: var(--grigio); text-transform: uppercase; }
+.titolo { margin-left: auto; text-align: right; }
+.titolo h1 { margin: 0 0 10px; font-family: 'Space Grotesk'; font-weight: 500; font-size: 37px; line-height: 1; color: var(--ink); letter-spacing: -.01em; }
+.pillole { display: flex; gap: 8px; justify-content: flex-end; }
+.pillola { padding: 5px 13px; border-radius: 99px; background: #fff; border: .7px solid #e6e1f6; box-shadow: 0 1.5px 0 #e9e4fb; font-size: 9.5px; color: var(--grigio); white-space: nowrap; }
+.pillola b { margin-left: 6px; color: var(--ink); }
+.testa.piccola { margin-bottom: 18px; }
+.testa.piccola img { width: 46px; height: 46px; }
+.testa.piccola .marchio b { font-size: 13px; }
+.testa.piccola .titolo h1 { font-size: 22px; margin: 0; }
 
-.parti { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin: 4mm 0 1mm; }
-.parte { background: var(--fondo); padding: 3mm 3.5mm; font-size: 8.6pt; line-height: 1.45; }
-.parte .ruolo { font-family: 'IBM Plex Mono', monospace; font-size: 6.8pt; letter-spacing: .12em; text-transform: uppercase; color: var(--grigio); display: block; margin-bottom: 1mm; }
-.parte b { font-size: 10pt; }
+/* riquadri */
+.riq { border-radius: 16px; padding: 20px 24px; position: relative; }
+.lav { background: linear-gradient(180deg, var(--lavA), var(--lavB)); border: .7px solid var(--lavBordo); box-shadow: 0 3px 0 var(--lavFondo), 0 6px 14px rgba(107,85,200,.06); }
+.crema { background: linear-gradient(180deg, var(--cremaA), var(--cremaB)); border: .7px solid var(--cremaBordo); box-shadow: 0 3px 0 var(--cremaFondo), 0 6px 14px rgba(107,85,200,.05); }
+.oro { background: linear-gradient(180deg, var(--oroA), var(--oroB)); border: .7px solid var(--oroBordo); box-shadow: 0 3px 0 var(--oroFondo), 0 6px 14px rgba(160,120,20,.08); }
+.bianco { background: #fff; border: .7px solid #e6e1f6; box-shadow: 0 2.5px 0 #e2dcf7, 0 6px 14px rgba(107,85,200,.04); }
+.etichetta { font-size: 8.5px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--viola); margin-bottom: 9px; }
 
-h2 { display: flex; align-items: baseline; gap: 2.4mm; margin: 4mm 0 1.4mm; padding-bottom: 1mm; border-bottom: .3mm solid var(--testo); font-size: 9.6pt; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
-h2 .n { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 8.6pt; }
-p { margin: 0 0 1.4mm; }
-ul { margin: .6mm 0 1.4mm; padding-left: 4.5mm; }
-li { margin: .5mm 0; }
-.colonne { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; }
+.oggetto { display: flex; gap: 30px; align-items: flex-end; margin-bottom: 26px; }
+.oggetto .sx { flex: 1; }
+.oggetto h2 { margin: 0 0 8px; font-family: 'Inter'; font-weight: 500; font-size: 20px; color: var(--ink); }
+.oggetto p { margin: 0; color: var(--testo); }
+.cifra { text-align: right; white-space: nowrap; }
+.cifra .etichetta { margin-bottom: 4px; }
+.cifra .n { font-family: 'Space Grotesk'; font-weight: 700; font-size: 44px; line-height: 1; color: var(--ink); letter-spacing: -.02em; }
+.cifra .n i { font-style: normal; font-size: 22px; color: var(--viola); margin-right: 5px; }
+.cifra small { display: block; margin-top: 6px; font-size: 9.5px; color: var(--grigio); }
 
-table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 1mm 0 1.6mm; }
-th { text-align: left; font-size: 6.8pt; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; padding: 1.2mm 2mm 1.2mm 0; border-bottom: .3mm solid var(--testo); }
-td { padding: 1.6mm 2mm 1.6mm 0; border-bottom: .2mm solid var(--tenue); vertical-align: top; }
-td.e, th.e { text-align: right; white-space: nowrap; padding-right: 0; font-family: 'IBM Plex Mono', monospace; }
-tr.tot td { border-top: .5mm solid var(--testo); border-bottom: 0; font-weight: 800; }
-.nota { font-size: 8pt; color: var(--grigio); }
+.parti { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 24px; }
+.parti h3 { margin: 0 0 10px; font-family: 'Inter'; font-weight: 500; font-size: 17px; color: var(--ink); }
+.voce { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 8px 0; border-top: .7px solid var(--lineaCrema); font-size: 11.2px; }
+.voce span { font-size: 8px; letter-spacing: .2em; text-transform: uppercase; color: var(--chiaro); padding-top: 2px; }
 
-.firme { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7mm; margin-top: 9mm; }
-.firma { font-size: 8.2pt; }
-.firma .spazio { height: 16mm; border-bottom: .3mm solid var(--linea); margin-bottom: 1.4mm; }
-.firma span { display: block; color: var(--grigio); font-size: 7.4pt; }
-.luogo { margin-top: 6mm; font-size: 9pt; }
+.sezione { display: flex; align-items: center; gap: 14px; margin: 4px 0 13px; font-size: 9px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--ink); }
+.sezione::after { content: ''; flex: 1; height: .8px; background: #dedbe6; }
+.sezione .n { color: var(--viola); }
 
-.piede { display: flex; justify-content: space-between; margin-top: auto; padding-top: 2.4mm; border-top: .3mm solid var(--tenue); font-size: 6.6pt; color: var(--grigio); letter-spacing: .08em; text-transform: uppercase; }
+.servizio { display: grid; grid-template-columns: 38px 1fr auto; gap: 18px; align-items: start; margin-bottom: 28px; }
+.badge { width: 38px; height: 38px; border-radius: 10px; background: #fff8e4; border: .7px solid var(--cremaBordo); display: grid; place-items: center; font-family: 'Space Grotesk'; font-weight: 500; font-size: 15px; color: var(--ink); }
+.servizio h3 { margin: 6px 0 4px; font-family: 'Inter'; font-weight: 600; font-size: 16px; color: var(--ink); }
+.servizio .sotto { margin: 0 0 10px; color: var(--grigio); font-size: 11.2px; }
+.prezzo { padding: 8px 15px; border-radius: 10px; background: #fff6db; border: .7px solid #f5e3ad; font-family: 'Space Grotesk'; font-weight: 700; font-size: 15px; color: var(--ink); white-space: nowrap; text-align: right; }
+.prezzo small { display: block; font-family: 'Inter'; font-weight: 500; font-size: 8.5px; letter-spacing: .1em; color: var(--grigio); text-transform: uppercase; }
+ul.punti { list-style: none; margin: 0; padding: 0; column-count: 2; column-gap: 24px; }
+ul.punti li { position: relative; break-inside: avoid; margin-bottom: 7px; padding-left: 14px; font-size: 11.2px; line-height: 1.45; }
+ul.punti li::before { content: ''; position: absolute; left: 0; top: 6px; width: 5px; height: 5px; border-radius: 50%; background: var(--viola); }
+.nota { margin: 12px 0 0; padding-top: 10px; border-top: .7px solid var(--lineaCrema); font-size: 10.6px; color: var(--grigio); }
+
+/* compensi */
+.righe { padding: 6px 24px; margin-bottom: 16px; }
+.riga { display: grid; grid-template-columns: 1fr 190px 120px; gap: 14px; align-items: center; padding: 12px 0; border-top: .7px solid var(--lineaCrema); }
+.riga:first-child { border-top: 0; }
+.riga .quando { font-size: 10.6px; color: var(--grigio); }
+.riga .imp { text-align: right; font-family: 'Space Grotesk'; font-weight: 700; font-size: 15px; color: var(--ink); white-space: nowrap; }
+.totale { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; margin-bottom: 26px; }
+.totale .etichetta { color: var(--ink); margin-bottom: 3px; }
+.totale p { margin: 0; font-size: 10.6px; color: var(--testo); }
+.totale .n { font-family: 'Space Grotesk'; font-weight: 700; font-size: 31px; color: var(--ink); }
+.pagare { padding: 16px 24px; margin-bottom: 0; font-size: 11.2px; }
+.pagare p { margin: 0; }
+
+/* condizioni */
+.griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+.cond { padding: 16px 20px; }
+.cond.largo { grid-column: 1 / -1; }
+.cond h4 { margin: 0 0 7px; display: flex; gap: 9px; align-items: baseline; font-family: 'Inter'; font-weight: 600; font-size: 13px; color: var(--ink); }
+.cond h4 span { font-family: 'Space Grotesk'; font-weight: 700; font-size: 10px; color: var(--viola); letter-spacing: .08em; }
+.cond p { margin: 0; font-size: 11px; line-height: 1.52; }
+.cond ul { margin: 0; padding: 0; list-style: none; }
+.cond ul li { position: relative; padding-left: 13px; margin: 3px 0; font-size: 11px; line-height: 1.45; }
+.cond ul li::before { content: ''; position: absolute; left: 0; top: 6px; width: 4.5px; height: 4.5px; border-radius: 50%; background: var(--viola); }
+
+.firme { padding: 18px 24px 16px; margin-top: auto; margin-bottom: 18px; }
+.firme .testo { display: flex; justify-content: space-between; align-items: baseline; }
+.firme .luogo { font-size: 11px; color: var(--testo); }
+.firme .tre { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 8px; }
+.firme .spazio { height: 52px; border-bottom: .8px solid #c9b98a; margin-bottom: 7px; }
+.firme .nome { font-size: 8.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--testo); }
+.firme .per { font-size: 9.5px; color: var(--grigio); margin-top: 2px; }
+
+.piede { display: flex; justify-content: space-between; margin-top: auto; padding-top: 10px; border-top: .8px solid #e4e2ea; font-size: 8.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--chiaro); }
+.firme + .piede { margin-top: 0; }
 </style>
 </head>
 <body>
 
+<!-- PAGINA 1 -->
 <section class="pagina">
   <div class="testa">
-    <img src="apex-logo.png" alt="">
-    <div class="testa-nome"><b>APEX MEDIA</b><span>Performance marketing agency</span></div>
-    <h1>Contratto di servizi<small>Sito web con prenotazioni e gestione dei social · Bagnarino Coworking</small></h1>
+    <img src="stile/apex-logo.png" alt="Apex Media">
+    <div class="marchio"><b>APEX MEDIA</b><span>Performance agency</span></div>
+    <div class="titolo">
+      <h1>Contratto</h1>
+      <div class="pillole"><span class="pillola">Cliente<b>Bagnarino S.r.l.</b></span><span class="pillola">Data<b>18/11/2026</b></span></div>
+    </div>
+  </div>
+
+  <div class="riq lav oggetto">
+    <div class="sx">
+      <div class="etichetta">Oggetto</div>
+      <h2>Sito web con prenotazioni e gestione dei social</h2>
+      <p>Apex Media realizza per il Cliente il sito web con prenotazioni di Bagnarino Coworking e ne cura la presenza online con la gestione mensile dei social, alle condizioni di questo contratto.</p>
+    </div>
+    <div class="cifra">
+      <div class="etichetta">Per partire</div>
+      <div class="n"><i>€</i>850</div>
+      <small>poi € 300 / mese · € 50 / anno</small>
+    </div>
   </div>
 
   <div class="parti">
-    <div class="parte"><span class="ruolo">Fornitore</span><b>Apex Media</b><br>di Alexander Fania e Federico Delfino<br>Via Scazzola 17, 15121 Alessandria<br>studio@infoapex.eu</div>
-    <div class="parte"><span class="ruolo">Cliente</span><b>Bagnarino S.r.l.</b><br>P. IVA 01588170066<br>Corso Lamarmora 46, Alessandria<br>nella persona di Marcella Bagnarino</div>
+    <div class="riq crema">
+      <div class="etichetta">Fornitore</div>
+      <h3>Apex Media</h3>
+      <div class="voce"><span>Titolari</span><div>Alexander Fania<br>Federico Delfino</div></div>
+      <div class="voce"><span>Sede</span><div>Via Scazzola 17<br>15121 Alessandria (AL)</div></div>
+      <div class="voce"><span>Email</span><div>studio@infoapex.eu</div></div>
+    </div>
+    <div class="riq crema">
+      <div class="etichetta">Cliente</div>
+      <h3>Bagnarino S.r.l.</h3>
+      <div class="voce"><span>P. IVA</span><div>01588170066</div></div>
+      <div class="voce"><span>Sede</span><div>Corso Lamarmora 46<br>Alessandria</div></div>
+      <div class="voce"><span>Titolare</span><div>Marcella Bagnarino</div></div>
+    </div>
   </div>
 
-  <h2><span class="n">01</span>Oggetto</h2>
-  <p>Apex Media realizza per il Cliente il sito web con prenotazioni di Bagnarino Coworking e ne cura la presenza online con la gestione mensile dei social, alle condizioni di questo contratto.</p>
+  <div class="sezione"><span class="n">01</span>Cosa comprende</div>
 
-  <h2><span class="n">02</span>Sito web · acquisto una tantum</h2>
-  <p>Il sito <b>bagnarinocoworking.it</b> è una web app che si apre dal browser, senza nulla da scaricare. Comprende:</p>
-  <div class="colonne">
-    <ul>
-      <li><b>Prenotazione online</b> della scrivania, con i posti liberi in vista</li>
-      <li><b>Avvisi automatici</b> al cliente (conferma e promemoria) e alla titolare a ogni prenotazione</li>
-      <li><b>Area riservata</b> installabile sul telefono: prenotazioni, incassi, clienti abituali</li>
-      <li><b>Listino e pacchetti</b> (giornata, 10 ingressi, mese)</li>
-    </ul>
-    <ul>
-      <li><b>Fidelity card</b> digitale Bagnarino Card</li>
-      <li><b>WhatsApp</b> integrato e richiesta di recensioni Google</li>
-      <li><b>SEO di base</b> e scheda Google Maps</li>
-      <li><b>Privacy e cookie</b> secondo il GDPR</li>
-    </ul>
+  <div class="riq crema servizio">
+    <div class="badge">1</div>
+    <div>
+      <h3>Sito web · acquisto una tantum</h3>
+      <p class="sotto">Il sito <b>bagnarinocoworking.it</b> è una web app che si apre dal browser, senza nulla da scaricare. Comprende:</p>
+      <ul class="punti">
+        <li><b>Prenotazione online</b> della scrivania, con i posti liberi in vista</li>
+        <li><b>Fidelity card</b> digitale Bagnarino Card</li>
+        <li><b>Avvisi automatici</b> al cliente (conferma e promemoria) e alla titolare a ogni prenotazione</li>
+        <li><b>WhatsApp</b> integrato e richiesta di recensioni Google</li>
+        <li><b>Area riservata</b> installabile sul telefono: prenotazioni, incassi, clienti abituali</li>
+        <li><b>SEO di base</b> e scheda Google Maps</li>
+        <li><b>Listino e pacchetti</b> (giornata, 10 ingressi, mese)</li>
+        <li><b>Privacy e cookie</b> secondo il GDPR</li>
+      </ul>
+      <p class="nota">Il sito è consegnato funzionante e online. Dopo la consegna, le correzioni di errori sono comprese. Le funzioni nuove (per esempio pagamento online, sala riunioni, altre postazioni) si concordano a parte con un preventivo scritto.</p>
+    </div>
+    <div class="prezzo">€ 500<small>una tantum</small></div>
   </div>
-  <p>Il sito è consegnato funzionante e online. Dopo la consegna, le correzioni di errori sono comprese. Le funzioni nuove (per esempio pagamento online, sala riunioni, altre postazioni) si concordano a parte con un preventivo scritto.</p>
 
-  <h2><span class="n">03</span>Gestione social · ogni mese</h2>
-  <p>Profili gestiti: <b>Instagram, Facebook e TikTok</b>. Ogni mese comprende:</p>
-  <div class="colonne">
-    <ul>
-      <li><b>8 video</b> (Reel e TikTok)</li>
-      <li><b>8 post</b> personalizzati</li>
-      <li>Piano editoriale, testi e grafiche, pubblicazione</li>
-      <li>Profili ottimizzati (foto, descrizione, link)</li>
-    </ul>
-    <ul>
-      <li>Gestione delle <b>sponsorizzate Meta</b> (budget pubblicitario a parte)</li>
-      <li><b>Report mensile</b>: incasso, occupazione, prenotazioni dal sito, cosa cambiamo</li>
-      <li>Supporto su WhatsApp nei giorni lavorativi</li>
-    </ul>
-  </div>
-  <p>I contenuti non usati in un mese non si accumulano sul mese dopo.</p>
-
-  <h2><span class="n">04</span>Compensi</h2>
-  <table>
-    <tr><th>Voce</th><th>Quando</th><th class="e">Importo</th></tr>
-    <tr><td><b>Sito web con prenotazioni</b></td><td>Una volta sola, alla firma</td><td class="e">€ 500</td></tr>
-    <tr><td><b>Gestione social</b> (punto 03)</td><td>Ogni mese, a inizio mese</td><td class="e">€ 300 / mese</td></tr>
-    <tr><td><b>Dominio</b> bagnarinocoworking.it, registrazione e rinnovo</td><td>Una volta all'anno</td><td class="e">€ 50 / anno</td></tr>
-    <tr class="tot"><td>Per partire (sito + primo mese + primo anno di dominio)</td><td></td><td class="e">€ 850</td></tr>
-  </table>
-  <p>Pagamento in contanti o con bonifico. A ogni pagamento Apex Media rilascia il documento fiscale. Il budget delle sponsorizzate (Meta, Google) è pagato dal Cliente direttamente alle piattaforme e non è compreso nei compensi.</p>
-
-  <div class="piede"><span>Apex Media · Bagnarino S.r.l.</span><span>1 / 2</span></div>
+  <div class="piede"><span>Apex Media · Alessandria</span><span>Contratto · Bagnarino S.r.l. · 1 / 3</span></div>
 </section>
 
+<!-- PAGINA 2 -->
 <section class="pagina">
-  <div class="testa">
-    <img src="apex-logo.png" alt="">
-    <div class="testa-nome"><b>APEX MEDIA</b><span>Performance marketing agency</span></div>
-    <h1>Contratto di servizi<small>Durata e condizioni</small></h1>
+  <div class="testa piccola">
+    <img src="stile/apex-logo.png" alt="Apex Media">
+    <div class="marchio"><b>APEX MEDIA</b><span>Performance agency</span></div>
+    <div class="titolo"><h1>Contratto</h1></div>
   </div>
 
-  <h2><span class="n">05</span>Durata e disdetta</h2>
-  <p>Il contratto decorre dal <b>18 novembre 2026</b>. La gestione social ha un impegno minimo di <b>3 mesi</b>; dopo si rinnova di mese in mese. Ciascuna parte può disdirla con un messaggio scritto (email o WhatsApp) almeno <b>30 giorni</b> prima della fine del mese. La disdetta non tocca il sito, che resta al Cliente.</p>
-
-  <h2><span class="n">06</span>Cosa fa il Cliente</h2>
-  <ul>
-    <li>Dà gli accessi necessari (profili social, profilo Google, email) e li tiene validi.</li>
-    <li>Fornisce informazioni corrette su orari, prezzi e servizi e avvisa dei cambiamenti.</li>
-    <li>Rende disponibili gli spazi per foto e video. L'allestimento degli spazi è a suo carico.</li>
-    <li>Approva o chiede modifiche ai contenuti entro 3 giorni lavorativi; senza risposta si pubblicano.</li>
-  </ul>
-
-  <h2><span class="n">07</span>Proprietà e accessi</h2>
-  <p>Una volta pagato, il sito, il dominio, i testi, le foto e i video realizzati per Bagnarino appartengono al Cliente. Gli account social e Google restano intestati al Cliente; alla fine del rapporto Apex Media restituisce gli accessi e consegna i file. Apex Media può mostrare il lavoro nel proprio portfolio, senza dati riservati.</p>
-
-  <h2><span class="n">08</span>Risultati</h2>
-  <p>Apex Media lavora per riempire le postazioni e misura i risultati ogni mese, ma non può garantire un numero di clienti o di prenotazioni: dipendono anche dal mercato e dalle piattaforme. Se un'azione non rende, la si ferma e si sposta il budget dove funziona.</p>
-
-  <h2><span class="n">09</span>Privacy e riservatezza</h2>
-  <p>I dati dei clienti del coworking sono del Cliente, che ne è titolare. Apex Media li tratta solo per far funzionare il sito e le comunicazioni, secondo il GDPR, e non li cede a nessuno. Le parti tengono riservate le informazioni dell'altra.</p>
-
-  <h2><span class="n">10</span>Varie</h2>
-  <p>Le modifiche a questo contratto valgono solo se scritte. Per ogni controversia è competente il Foro di Alessandria.</p>
-
-  <p class="luogo">Alessandria, 18 novembre 2026</p>
-  <div class="firme">
-    <div class="firma"><div class="spazio"></div>Marcella Bagnarino<span>per Bagnarino S.r.l.</span></div>
-    <div class="firma"><div class="spazio"></div>Alexander Fania<span>per Apex Media</span></div>
-    <div class="firma"><div class="spazio"></div>Federico Delfino<span>per Apex Media</span></div>
+  <div class="riq crema servizio">
+    <div class="badge">2</div>
+    <div>
+      <h3>Gestione social · ogni mese</h3>
+      <p class="sotto">Profili gestiti: <b>Instagram, Facebook e TikTok</b>. Ogni mese comprende:</p>
+      <ul class="punti">
+        <li><b>8 video</b> (Reel e TikTok)</li>
+        <li>Gestione delle <b>sponsorizzate Meta</b> (budget pubblicitario a parte)</li>
+        <li><b>8 post</b> personalizzati</li>
+        <li><b>Report mensile</b>: incasso, occupazione, prenotazioni dal sito, cosa cambiamo</li>
+        <li>Piano editoriale, testi e grafiche, pubblicazione</li>
+        <li>Supporto su WhatsApp nei giorni lavorativi</li>
+        <li>Profili ottimizzati (foto, descrizione, link)</li>
+      </ul>
+      <p class="nota">I contenuti non usati in un mese non si accumulano sul mese dopo.</p>
+    </div>
+    <div class="prezzo">€ 300<small>al mese</small></div>
   </div>
 
-  <div class="piede"><span>Apex Media · Bagnarino S.r.l.</span><span>2 / 2</span></div>
+  <div class="sezione"><span class="n">02</span>Compensi</div>
+
+  <div class="riq crema righe">
+    <div class="riga"><div><b>Sito web con prenotazioni</b></div><div class="quando">Una volta sola, alla firma</div><div class="imp">€ 500</div></div>
+    <div class="riga"><div><b>Gestione social</b> (punto 2)</div><div class="quando">Ogni mese, a inizio mese</div><div class="imp">€ 300 / mese</div></div>
+    <div class="riga"><div><b>Dominio</b> bagnarinocoworking.it, registrazione e rinnovo</div><div class="quando">Una volta all'anno</div><div class="imp">€ 50 / anno</div></div>
+  </div>
+
+  <div class="riq oro totale">
+    <div><div class="etichetta">Per partire</div><p>Sito + primo mese + primo anno di dominio</p></div>
+    <div class="n">€ 850</div>
+  </div>
+
+  <div class="sezione"><span class="n">03</span>Come pagare</div>
+  <div class="riq lav pagare">
+    <p>Pagamento in contanti o con bonifico. A ogni pagamento Apex Media rilascia il documento fiscale. Il budget delle sponsorizzate (Meta, Google) è pagato dal Cliente direttamente alle piattaforme e non è compreso nei compensi.</p>
+  </div>
+
+  <div class="piede"><span>Apex Media · Alessandria</span><span>Contratto · Bagnarino S.r.l. · 2 / 3</span></div>
+</section>
+
+<!-- PAGINA 3 -->
+<section class="pagina">
+  <div class="testa piccola">
+    <img src="stile/apex-logo.png" alt="Apex Media">
+    <div class="marchio"><b>APEX MEDIA</b><span>Performance agency</span></div>
+    <div class="titolo"><h1>Contratto</h1></div>
+  </div>
+
+  <div class="sezione"><span class="n">04</span>Condizioni</div>
+
+  <div class="griglia">
+  <div class="riq bianco cond largo">
+    <h4><span>04</span>Durata e disdetta</h4>
+    <p>Il contratto decorre dal <b>18 novembre 2026</b>. La gestione social ha un impegno minimo di <b>3 mesi</b>; dopo si rinnova di mese in mese. Ciascuna parte può disdirla con un messaggio scritto (email o WhatsApp) almeno <b>30 giorni</b> prima della fine del mese. La disdetta non tocca il sito, che resta al Cliente.</p>
+  </div>
+    <div class="riq bianco cond largo">
+      <h4><span>05</span>Cosa fa il Cliente</h4>
+      <ul>
+        <li>Dà gli accessi necessari (profili social, profilo Google, email) e li tiene validi.</li>
+        <li>Fornisce informazioni corrette su orari, prezzi e servizi e avvisa dei cambiamenti.</li>
+        <li>Rende disponibili gli spazi per foto e video. L'allestimento degli spazi è a suo carico.</li>
+        <li>Approva o chiede modifiche ai contenuti entro 3 giorni lavorativi; senza risposta si pubblicano.</li>
+      </ul>
+    </div>
+    <div class="riq bianco cond">
+      <h4><span>06</span>Proprietà e accessi</h4>
+      <p>Una volta pagato, il sito, il dominio, i testi, le foto e i video realizzati per Bagnarino appartengono al Cliente. Gli account social e Google restano intestati al Cliente; alla fine del rapporto Apex Media restituisce gli accessi e consegna i file. Apex Media può mostrare il lavoro nel proprio portfolio, senza dati riservati.</p>
+    </div>
+    <div class="riq bianco cond">
+      <h4><span>07</span>Risultati</h4>
+      <p>Apex Media lavora per riempire le postazioni e misura i risultati ogni mese, ma non può garantire un numero di clienti o di prenotazioni: dipendono anche dal mercato e dalle piattaforme. Se un'azione non rende, la si ferma e si sposta il budget dove funziona.</p>
+    </div>
+    <div class="riq bianco cond">
+      <h4><span>08</span>Privacy e riservatezza</h4>
+      <p>I dati dei clienti del coworking sono del Cliente, che ne è titolare. Apex Media li tratta solo per far funzionare il sito e le comunicazioni, secondo il GDPR, e non li cede a nessuno. Le parti tengono riservate le informazioni dell'altra.</p>
+    </div>
+    <div class="riq bianco cond">
+      <h4><span>09</span>Varie</h4>
+      <p>Le modifiche a questo contratto valgono solo se scritte. Per ogni controversia è competente il Foro di Alessandria.</p>
+    </div>
+  </div>
+
+  <div class="riq crema firme">
+    <div class="testo"><div class="etichetta">Firme</div><div class="luogo">Alessandria, 18 novembre 2026</div></div>
+    <div class="tre">
+      <div><div class="spazio"></div><div class="nome">Marcella Bagnarino</div><div class="per">per Bagnarino S.r.l.</div></div>
+      <div><div class="spazio"></div><div class="nome">Alexander Fania</div><div class="per">per Apex Media</div></div>
+      <div><div class="spazio"></div><div class="nome">Federico Delfino</div><div class="per">per Apex Media</div></div>
+    </div>
+  </div>
+
+  <div class="piede"><span>Apex Media · Alessandria</span><span>Contratto · Bagnarino S.r.l. · 3 / 3</span></div>
 </section>
 
 </body>
