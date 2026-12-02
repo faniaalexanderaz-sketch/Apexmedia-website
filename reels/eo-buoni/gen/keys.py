@@ -1,4 +1,5 @@
-KEYS = [('regalo', 'regalo'), ('indietro', 'indietro'), ('unora', "un'ora"), ('se', 'sé'), ('da', 'da'), ('buoni', 'buoni'), ('scegli', 'scegli'),
-        ('massaggio', 'massaggio'), ('tui', 'tui'), ('mezza', 'mezza'), ('noi', 'noi'), ('riceve', 'riceve'), ('per1', 'per'), ('mamma', 'mamma'),
-        ('per2', 'per'), ('spalle', 'spalle'), ('per3', 'per'), ('amica', 'amica'), ('regalo2', 'regalo'), ('etra', 'etra'), ('online', 'online'),
-        ('sito', 'sito'), ('importo', 'importo'), ('intanto', 'intanto'), ('whatsapp', 'whatsapp'), ('perche', 'perché'), ('regalo3', 'regalo')]
+KEYS = [('regalare', 'regalare'), ('regala', 'regala'), ('unora', "un'ora"), ('pace', 'pace'), ('sono', 'sono'), ('buoni', 'buoni'), ('essenza', 'essenza'),
+        ('scegli', 'scegli'), ('oli', 'oli'), ('tuina', 'twin'), ('massaggio', 'massaggio'), ('unora2', "un'ora"), ('noi', 'noi'), ('incartiamo', 'incartiamo'),
+        ('chi', 'echi'), ('prenota', 'prenota'), ('momento', 'momento'), ('per1', 'per'), ('mamma', 'mamma'), ('per2', 'per'), ('papa', 'papà'),
+        ('schiena', 'schiena'), ('per3', 'per'), ('amica', 'amica'), ('ferma', 'ferma'), ('presto', 'epresto'), ('online', 'online'), ('sito', 'sito'),
+        ('scegliendo', 'scegliendo'), ('importo', 'importo'), ('intanto', 'intanto'), ('whatsapp', 'whatsapp'), ('prepariamo', 'prepariamo'), ('te', 'te')]

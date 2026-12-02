@@ -2428,6 +2428,8 @@ Fonte: Thorstein Veblen, "The Theory of the Leisure Class" (1899). Prezzi indica
 
 ## 79. Essenza d'Oriente: sono arrivati i buoni regalo (Natale, loop)
 
+> Versione lenta sostituita: il file ora contiene la versione veloce, descrizione al punto 84.
+
 Video per la cliente Essenza d'Oriente: niente MOTION alla fine. Voce femminile del centro. Clip reali dei massaggi, pacco regalo, buono regalo verde e oro che ruota in 3D, i tre trattamenti, "per chi" (mamma, spalle tese, amica), telefono con la pagina "Acquista online" e il badge "presto online", poi WhatsApp. Non indica importi né scadenze. Loop: "Perché quest'anno, il regalo..." torna alla prima frase. File: `eo-buoni/renders/eo-buoni-9x16.mp4`.
 
 **TikTok**
@@ -2458,6 +2460,8 @@ Trattamenti olistici per il benessere, non prestazioni sanitarie.
 ---
 
 ## 80. Essenza d'Oriente: le offerte di Natale, -10% + 5 € per la prossima volta (loop)
+
+> Versione lenta sostituita: il file ora contiene la versione veloce, descrizione al punto 83.
 
 Video per la cliente Essenza d'Oriente: niente MOTION alla fine. "-10%" enorme sul massaggio reale, coupon "+5€ la prossima volta", dicembre pieno (strada di Natale, regali, cene, corse), il corpo che se lo ricorda (collo rigido, spalle su, a pezzi), i due coupon, i quattro trattamenti, WhatsApp. Non mostra prezzi scontati. Loop: "Perché a Natale, ricordati..." torna a "Dieci per cento di sconto". File: `eo-offerte/renders/eo-offerte-9x16.mp4`.
 
@@ -2519,4 +2523,104 @@ E se conosci qualcuno che ne ha bisogno, mandagli questo video.
 
 Trattamenti olistici per il benessere, non prestazioni sanitarie.
 #calendarioavvento #natale #massaggi #benessere #alessandria #essenzadoriente #nuoviclienti
+```
+
+---
+
+## 82. Essenza d'Oriente: la card fedeltà, 2 timbri regalati + regalo di Natale al 7° timbro (veloce, loop)
+
+Video per la cliente Essenza d'Oriente, ritmo veloce: un cambio di scena ogni 1,3 secondi circa, un suono su ogni stacco. Hook nel primo secondo: timbro reale sulla card + "2 TIMBRI" enorme + colpo di basso. Card con 12 caselle (7ª e 12ª sono i regali), i due timbri che cadono, card cartacea e sul telefono, 5 trattamenti, i timbri dal 3 al 7, pacco che si apre, panettone e pandoro, vino, "dall'1 al 25 dicembre", 12° timbro "i regali diventano 2", consegna al banco, WhatsApp. I regali del 12° timbro non sono descritti. Loop: "E ricorda: due timbri..." torna all'inizio. File: `eo-card/renders/eo-card-9x16.mp4`.
+
+**TikTok**
+```text
+2 timbri regalati prima ancora di entrare. Arriva la card fedeltà di Essenza d'Oriente: al 7° timbro panettone o pandoro + una bottiglia di vino. Dall'1 al 25 dicembre.
+#cardfedelta #natale #massaggi #alessandria #essenzadoriente
+```
+
+**Instagram**
+```text
+2 timbri. Regalati. Prima ancora di entrare.
+
+Da Essenza d'Oriente arriva la card fedeltà: la trovi cartacea in centro oppure online sul nostro sito.
+
+12 timbri in tutto, e i primi 2 te li regaliamo noi, già timbrati.
+Ti bastano 5 trattamenti, uno qualsiasi, e al 7° timbro ti aspetta il regalo di Natale: panettone o pandoro e una bottiglia di vino.
+Il regalo di Natale vale dall'1 al 25 dicembre.
+
+E non finisce qui: al 12° timbro i regali diventano due.
+
+Chiedi la tua card al prossimo trattamento, o scrivici subito su WhatsApp.
+
+📍 Via San Lorenzo 46, Alessandria
+📲 WhatsApp 331 715 3533 · tutti i giorni 9:30 – 22:30
+
+Trattamenti olistici per il benessere, non prestazioni sanitarie.
+#cardfedelta #regalidinatale #panettone #massaggi #benessere #alessandria #essenzadoriente
+```
+
+---
+
+## 83. Essenza d'Oriente: le offerte di Natale, -10% + 5 € (versione veloce, loop)
+
+Rifatto più veloce: voce più rapida, un cambio di scena ogni 1,2 secondi circa, scritte grandi in alto, un suono su ogni stacco. Hook nel primo secondo: massaggio reale + "-10% SUL MASSAGGIO" + colpo di basso. Poi "+5€ in regalo", dicembre che ti distrugge (regali, cene, corse), collo rigido, spalle di pietra, i 4 trattamenti uno per stacco, 90 minuti, WhatsApp. Non mostra prezzi scontati. Loop: "Perché a Natale..." torna a "-10%". File: `eo-offerte/renders/eo-offerte-9x16.mp4`.
+
+**TikTok**
+```text
+-10% sul massaggio + 5 € in regalo per la volta dopo. Solo a Natale, da Essenza d'Oriente. Prenota su WhatsApp.
+#offertenatale #massaggi #alessandria #essenzadoriente
+```
+
+**Instagram**
+```text
+-10% sul massaggio. +5 € in regalo. Solo a Natale, da Essenza d'Oriente 🎄
+
+Dicembre ti distrugge: regali, cene, corse. Collo rigido, spalle di pietra.
+Fermati un'ora.
+
+Prenoti il tuo massaggio con il 10% di sconto, e alla fine ti regaliamo 5 € per la volta dopo.
+
+• Massaggio con oli essenziali
+• Tuina Shiatsu
+• Riflessologia plantare
+• Massaggio Spa da un'ora e mezza
+
+Scrivici adesso su WhatsApp e prenota il tuo momento.
+
+📍 Via San Lorenzo 46, Alessandria
+📲 WhatsApp 331 715 3533 · tutti i giorni 9:30 – 22:30
+
+Trattamenti olistici per il benessere, non prestazioni sanitarie.
+#offertenatale #massaggi #benessere #relax #alessandria #essenzadoriente #natale
+```
+
+---
+
+## 84. Essenza d'Oriente: i buoni regalo di Natale (versione veloce, loop)
+
+Rifatto più veloce: voce più rapida, un cambio di scena ogni 1,2 secondi circa, scritte grandi, un suono su ogni stacco. Hook nel primo secondo: pacco regalo reale + "NON SAI COSA REGALARE?" + colpo di basso. Poi "un'ora di pace", buono regalo che ruota in 3D, i 3 trattamenti, "noi lo incartiamo", la busta consegnata, mamma / papà con la schiena a pezzi / l'amica, presto online sul sito scegliendo l'importo, WhatsApp. Nessun importo né scadenza. Loop: "Perché quest'anno..." torna alla domanda iniziale. File: `eo-buoni/renders/eo-buoni-9x16.mp4`.
+
+**TikTok**
+```text
+Non sai cosa regalare? Regala un'ora di pace. Sono arrivati i buoni regalo di Essenza d'Oriente. Scrivici su WhatsApp e lo prepariamo noi.
+#buoniregalo #natale #massaggi #alessandria #essenzadoriente
+```
+
+**Instagram**
+```text
+Non sai cosa regalare? Regala un'ora di pace 🎁
+
+Sono arrivati i buoni regalo di Essenza d'Oriente.
+Scegli tu: massaggio con oli essenziali, Tuina Shiatsu o massaggio Spa da un'ora e mezza.
+Noi lo incartiamo, e chi lo riceve prenota il suo momento.
+
+Per la mamma. Per il papà con la schiena a pezzi. Per l'amica che non si ferma mai.
+
+Presto li potrai comprare anche online, sul nostro sito, scegliendo tu l'importo.
+Intanto scrivici su WhatsApp e lo prepariamo per te.
+
+📍 Via San Lorenzo 46, Alessandria
+📲 WhatsApp 331 715 3533 · tutti i giorni 9:30 – 22:30
+
+Trattamenti olistici per il benessere, non prestazioni sanitarie.
+#buoniregalo #regalidinatale #massaggi #benessere #alessandria #essenzadoriente #natale
 ```

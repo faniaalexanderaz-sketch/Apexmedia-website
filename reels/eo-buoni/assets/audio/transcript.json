@@ -1,656 +1,470 @@
 [
   {
-    "text": "Il",
-    "start": 0.01,
-    "end": 0.13,
+    "text": "Non",
+    "start": 0,
+    "end": 0.16,
     "id": "w0"
   },
   {
-    "text": "regalo",
-    "start": 0.13,
-    "end": 0.51,
+    "text": "sai",
+    "start": 0.16,
+    "end": 0.32,
     "id": "w1"
   },
   {
-    "text": "di",
-    "start": 0.51,
-    "end": 0.64,
+    "text": "cosa",
+    "start": 0.32,
+    "end": 0.53,
     "id": "w2"
   },
   {
-    "text": "Natale",
-    "start": 0.64,
-    "end": 1.02,
+    "text": "regalare?",
+    "start": 0.53,
+    "end": 1.06,
     "id": "w3"
   },
   {
-    "text": "che",
-    "start": 1.02,
-    "end": 1.21,
+    "text": "Regala",
+    "start": 1.2,
+    "end": 1.52,
     "id": "w4"
   },
   {
-    "text": "nessuno",
-    "start": 1.21,
-    "end": 1.66,
+    "text": "un'ora",
+    "start": 1.52,
+    "end": 1.91,
     "id": "w5"
   },
   {
-    "text": "riporta",
-    "start": 1.66,
-    "end": 2.11,
+    "text": "di",
+    "start": 1.91,
+    "end": 2.04,
     "id": "w6"
   },
   {
-    "text": "indietro?",
-    "start": 2.11,
-    "end": 3.08,
+    "text": "pace.",
+    "start": 2.04,
+    "end": 2.47,
     "id": "w7"
   },
   {
-    "text": "Un'ora",
-    "start": 3.09,
-    "end": 3.77,
+    "text": "Sono",
+    "start": 2.6,
+    "end": 2.78,
     "id": "w8"
   },
   {
-    "text": "tutta",
-    "start": 3.77,
-    "end": 4.35,
+    "text": "arrivati",
+    "start": 2.78,
+    "end": 3.12,
     "id": "w9"
   },
   {
-    "text": "per",
-    "start": 4.35,
-    "end": 4.7,
+    "text": "i",
+    "start": 3.2,
+    "end": 3.26,
     "id": "w10"
   },
   {
-    "text": "sé.",
-    "start": 4.7,
-    "end": 5.04,
+    "text": "buoni",
+    "start": 3.26,
+    "end": 3.54,
     "id": "w11"
   },
   {
-    "text": "Da",
-    "start": 5.05,
-    "end": 5.17,
+    "text": "regalo",
+    "start": 3.54,
+    "end": 3.94,
     "id": "w12"
   },
   {
-    "text": "Essenza",
-    "start": 5.17,
-    "end": 5.64,
+    "text": "di",
+    "start": 3.94,
+    "end": 4.12,
     "id": "w13"
   },
   {
-    "text": "d'Oriente",
-    "start": 5.64,
-    "end": 6.18,
+    "text": "Essenza",
+    "start": 4.12,
+    "end": 4.58,
     "id": "w14"
   },
   {
-    "text": "sono",
-    "start": 6.22,
-    "end": 6.49,
+    "text": "d'Oriente.",
+    "start": 4.58,
+    "end": 5.16,
     "id": "w15"
   },
   {
-    "text": "arrivati",
-    "start": 6.49,
-    "end": 7.03,
+    "text": "Scegli",
+    "start": 5.16,
+    "end": 5.52,
     "id": "w16"
   },
   {
-    "text": "i",
-    "start": 7.03,
-    "end": 7.05,
+    "text": "tu.",
+    "start": 5.57,
+    "end": 5.82,
     "id": "w17"
   },
   {
-    "text": "buoni",
-    "start": 7.11,
-    "end": 7.42,
+    "text": "Oli",
+    "start": 5.85,
+    "end": 6.02,
     "id": "w18"
   },
   {
-    "text": "regalo.",
-    "start": 7.42,
-    "end": 8.12,
+    "text": "essenziali,",
+    "start": 6.02,
+    "end": 6.77,
     "id": "w19"
   },
   {
-    "text": "Scegli",
-    "start": 8.13,
-    "end": 8.5,
+    "text": "twin",
+    "start": 6.77,
+    "end": 7.02,
     "id": "w20"
   },
   {
-    "text": "il",
-    "start": 8.5,
-    "end": 8.63,
+    "text": "ashiatsu",
+    "start": 7.02,
+    "end": 7.51,
     "id": "w21"
   },
   {
-    "text": "trattamento,",
-    "start": 8.63,
-    "end": 9.52,
+    "text": "o",
+    "start": 7.51,
+    "end": 7.57,
     "id": "w22"
   },
   {
-    "text": "un",
-    "start": 9.52,
-    "end": 9.63,
+    "text": "il",
+    "start": 7.57,
+    "end": 7.64,
     "id": "w23"
   },
   {
     "text": "massaggio",
-    "start": 9.65,
-    "end": 10.25,
+    "start": 7.76,
+    "end": 8.25,
     "id": "w24"
   },
   {
-    "text": "con",
-    "start": 10.25,
-    "end": 10.45,
+    "text": "spada",
+    "start": 8.25,
+    "end": 8.66,
     "id": "w25"
   },
   {
-    "text": "oli",
-    "start": 10.45,
-    "end": 10.65,
+    "text": "a",
+    "start": 8.66,
+    "end": 8.7,
     "id": "w26"
   },
   {
-    "text": "essenziali,",
-    "start": 10.65,
-    "end": 11.48,
+    "text": "un'ora",
+    "start": 8.7,
+    "end": 8.97,
     "id": "w27"
   },
   {
-    "text": "un",
-    "start": 11.49,
-    "end": 11.63,
+    "text": "e",
+    "start": 8.97,
+    "end": 9.01,
     "id": "w28"
   },
   {
-    "text": "Tui",
-    "start": 11.63,
-    "end": 11.85,
+    "text": "mezza.",
+    "start": 9.01,
+    "end": 9.44,
     "id": "w29"
   },
   {
-    "text": "Nashiatsu",
-    "start": 11.85,
-    "end": 12.52,
+    "text": "Noi",
+    "start": 9.44,
+    "end": 9.74,
     "id": "w30"
   },
   {
-    "text": "o",
-    "start": 12.52,
-    "end": 12.55,
+    "text": "lo",
+    "start": 9.74,
+    "end": 9.88,
     "id": "w31"
   },
   {
-    "text": "un'ora",
-    "start": 12.62,
-    "end": 13.03,
+    "text": "incartiamo.",
+    "start": 9.88,
+    "end": 10.58,
     "id": "w32"
   },
   {
-    "text": "e",
-    "start": 13.03,
-    "end": 13.1,
+    "text": "Echi",
+    "start": 10.58,
+    "end": 10.79,
     "id": "w33"
   },
   {
-    "text": "mezza",
-    "start": 13.1,
-    "end": 13.47,
+    "text": "lo",
+    "start": 10.79,
+    "end": 10.9,
     "id": "w34"
   },
   {
-    "text": "di",
-    "start": 13.47,
-    "end": 13.62,
+    "text": "riceve,",
+    "start": 10.9,
+    "end": 11.34,
     "id": "w35"
   },
   {
-    "text": "massaggio",
-    "start": 13.62,
-    "end": 14.16,
+    "text": "prenota",
+    "start": 11.34,
+    "end": 11.71,
     "id": "w36"
   },
   {
-    "text": "spa.",
-    "start": 14.52,
-    "end": 14.84,
+    "text": "il",
+    "start": 11.71,
+    "end": 11.82,
     "id": "w37"
   },
   {
-    "text": "Noi",
-    "start": 14.85,
-    "end": 15.07,
+    "text": "suo",
+    "start": 11.82,
+    "end": 11.94,
     "id": "w38"
   },
   {
-    "text": "lo",
-    "start": 15.07,
-    "end": 15.23,
+    "text": "momento.",
+    "start": 11.99,
+    "end": 12.6,
     "id": "w39"
   },
   {
-    "text": "prepariamo",
-    "start": 15.23,
-    "end": 16,
+    "text": "Per",
+    "start": 12.6,
+    "end": 12.74,
     "id": "w40"
   },
   {
-    "text": "e",
-    "start": 16.02,
-    "end": 16.09,
+    "text": "la",
+    "start": 12.74,
+    "end": 12.83,
     "id": "w41"
   },
   {
-    "text": "chi",
-    "start": 16.09,
-    "end": 16.33,
+    "text": "mamma,",
+    "start": 12.83,
+    "end": 13.16,
     "id": "w42"
   },
   {
-    "text": "lo",
-    "start": 16.33,
-    "end": 16.49,
+    "text": "per",
+    "start": 13.16,
+    "end": 13.36,
     "id": "w43"
   },
   {
-    "text": "riceve",
-    "start": 16.49,
-    "end": 16.96,
+    "text": "il",
+    "start": 13.36,
+    "end": 13.48,
     "id": "w44"
   },
   {
-    "text": "prenota",
-    "start": 16.96,
-    "end": 17.5,
+    "text": "papà",
+    "start": 13.48,
+    "end": 13.76,
     "id": "w45"
   },
   {
-    "text": "il",
-    "start": 17.5,
-    "end": 17.53,
+    "text": "con",
+    "start": 13.76,
+    "end": 13.96,
     "id": "w46"
   },
   {
-    "text": "suo",
-    "start": 17.88,
-    "end": 17.9,
+    "text": "la",
+    "start": 13.96,
+    "end": 14.04,
     "id": "w47"
   },
   {
-    "text": "momento.",
-    "start": 17.9,
-    "end": 18.52,
+    "text": "schiena",
+    "start": 14.04,
+    "end": 14.4,
     "id": "w48"
   },
   {
-    "text": "Per",
-    "start": 18.53,
-    "end": 18.76,
+    "text": "a",
+    "start": 14.45,
+    "end": 14.46,
     "id": "w49"
   },
   {
-    "text": "la",
-    "start": 18.76,
-    "end": 18.92,
+    "text": "pezzi,",
+    "start": 14.46,
+    "end": 14.81,
     "id": "w50"
   },
   {
-    "text": "mamma",
-    "start": 18.92,
-    "end": 19.25,
+    "text": "per",
+    "start": 14.81,
+    "end": 14.97,
     "id": "w51"
   },
   {
-    "text": "che",
-    "start": 19.32,
-    "end": 19.55,
+    "text": "l'amica",
+    "start": 14.97,
+    "end": 15.33,
     "id": "w52"
   },
   {
-    "text": "non",
-    "start": 19.55,
-    "end": 19.79,
+    "text": "che",
+    "start": 15.33,
+    "end": 15.49,
     "id": "w53"
   },
   {
-    "text": "si",
-    "start": 19.79,
-    "end": 19.95,
+    "text": "non",
+    "start": 15.49,
+    "end": 15.65,
     "id": "w54"
   },
   {
-    "text": "ferma",
-    "start": 19.95,
-    "end": 20.33,
+    "text": "si",
+    "start": 15.65,
+    "end": 15.75,
     "id": "w55"
   },
   {
-    "text": "mai.",
-    "start": 20.33,
-    "end": 20.84,
+    "text": "ferma",
+    "start": 15.75,
+    "end": 16.01,
     "id": "w56"
   },
   {
-    "text": "Per",
-    "start": 20.85,
-    "end": 21.05,
+    "text": "mai.",
+    "start": 16.01,
+    "end": 16.31,
     "id": "w57"
   },
   {
-    "text": "chi",
-    "start": 21.05,
-    "end": 21.26,
+    "text": "Epresto",
+    "start": 16.36,
+    "end": 16.69,
     "id": "w58"
   },
   {
-    "text": "ha",
-    "start": 21.26,
-    "end": 21.37,
+    "text": "li",
+    "start": 16.69,
+    "end": 16.79,
     "id": "w59"
   },
   {
-    "text": "sempre",
-    "start": 21.39,
-    "end": 21.83,
+    "text": "compri",
+    "start": 16.79,
+    "end": 17.1,
     "id": "w60"
   },
   {
-    "text": "le",
-    "start": 21.83,
-    "end": 21.91,
+    "text": "anche",
+    "start": 17.1,
+    "end": 17.36,
     "id": "w61"
   },
   {
-    "text": "spalle",
-    "start": 21.98,
-    "end": 22.39,
+    "text": "online,",
+    "start": 17.36,
+    "end": 17.92,
     "id": "w62"
   },
   {
-    "text": "tese.",
-    "start": 22.39,
-    "end": 22.92,
+    "text": "sul",
+    "start": 17.92,
+    "end": 18.1,
     "id": "w63"
   },
   {
-    "text": "Per",
-    "start": 22.93,
-    "end": 23.16,
+    "text": "nostro",
+    "start": 18.18,
+    "end": 18.49,
     "id": "w64"
   },
   {
-    "text": "l'amica",
-    "start": 23.16,
-    "end": 23.65,
+    "text": "sito,",
+    "start": 18.49,
+    "end": 18.86,
     "id": "w65"
   },
   {
-    "text": "che",
-    "start": 23.72,
-    "end": 23.96,
+    "text": "scegliendo",
+    "start": 18.86,
+    "end": 19.47,
     "id": "w66"
   },
   {
-    "text": "dice",
-    "start": 23.96,
-    "end": 24.28,
+    "text": "tu",
+    "start": 19.47,
+    "end": 19.59,
     "id": "w67"
   },
   {
-    "text": "prima",
-    "start": 24.28,
-    "end": 24.68,
+    "text": "l'importo.",
+    "start": 19.59,
+    "end": 20.34,
     "id": "w68"
   },
   {
-    "text": "o",
-    "start": 24.69,
-    "end": 24.74,
+    "text": "Intanto",
+    "start": 20.34,
+    "end": 20.78,
     "id": "w69"
   },
   {
-    "text": "poi",
-    "start": 24.82,
-    "end": 25,
+    "text": "scrivici",
+    "start": 20.78,
+    "end": 21.27,
     "id": "w70"
   },
   {
-    "text": "me",
-    "start": 25.01,
-    "end": 25.17,
+    "text": "su",
+    "start": 21.29,
+    "end": 21.4,
     "id": "w71"
   },
   {
-    "text": "lo",
-    "start": 25.17,
-    "end": 25.32,
+    "text": "WhatsApp",
+    "start": 21.4,
+    "end": 22,
     "id": "w72"
   },
   {
-    "text": "regalo.",
-    "start": 25.32,
-    "end": 25.88,
+    "text": "e",
+    "start": 22,
+    "end": 22.23,
     "id": "w73"
   },
   {
-    "text": "Etra",
-    "start": 25.89,
-    "end": 26.14,
+    "text": "lo",
+    "start": 22.24,
+    "end": 22.32,
     "id": "w74"
   },
   {
-    "text": "poco",
-    "start": 26.19,
-    "end": 26.52,
+    "text": "prepariamo",
+    "start": 22.32,
+    "end": 22.68,
     "id": "w75"
   },
   {
-    "text": "i",
-    "start": 26.52,
-    "end": 26.6,
+    "text": "per",
+    "start": 22.68,
+    "end": 22.82,
     "id": "w76"
   },
   {
-    "text": "buoni",
-    "start": 26.6,
-    "end": 26.95,
+    "text": "te.",
+    "start": 22.83,
+    "end": 23.11,
     "id": "w77"
-  },
-  {
-    "text": "regalo",
-    "start": 27.02,
-    "end": 27.48,
-    "id": "w78"
-  },
-  {
-    "text": "li",
-    "start": 27.48,
-    "end": 27.64,
-    "id": "w79"
-  },
-  {
-    "text": "potrai",
-    "start": 27.64,
-    "end": 28.16,
-    "id": "w80"
-  },
-  {
-    "text": "acquistare",
-    "start": 28.16,
-    "end": 28.57,
-    "id": "w81"
-  },
-  {
-    "text": "anche",
-    "start": 28.92,
-    "end": 29,
-    "id": "w82"
-  },
-  {
-    "text": "online,",
-    "start": 29,
-    "end": 29.68,
-    "id": "w83"
-  },
-  {
-    "text": "direttamente",
-    "start": 29.69,
-    "end": 30.41,
-    "id": "w84"
-  },
-  {
-    "text": "dal",
-    "start": 30.41,
-    "end": 30.59,
-    "id": "w85"
-  },
-  {
-    "text": "nostro",
-    "start": 30.59,
-    "end": 30.96,
-    "id": "w86"
-  },
-  {
-    "text": "sito,",
-    "start": 30.96,
-    "end": 31.36,
-    "id": "w87"
-  },
-  {
-    "text": "scegliendo",
-    "start": 31.36,
-    "end": 32.06,
-    "id": "w88"
-  },
-  {
-    "text": "tu",
-    "start": 32.06,
-    "end": 32.19,
-    "id": "w89"
-  },
-  {
-    "text": "l'importo.",
-    "start": 32.19,
-    "end": 33.08,
-    "id": "w90"
-  },
-  {
-    "text": "Intanto",
-    "start": 33.09,
-    "end": 33.6,
-    "id": "w91"
-  },
-  {
-    "text": "scrivici",
-    "start": 33.6,
-    "end": 34.22,
-    "id": "w92"
-  },
-  {
-    "text": "su",
-    "start": 34.26,
-    "end": 34.38,
-    "id": "w93"
-  },
-  {
-    "text": "WhatsApp",
-    "start": 34.38,
-    "end": 35.04,
-    "id": "w94"
-  },
-  {
-    "text": "e",
-    "start": 35.04,
-    "end": 35.09,
-    "id": "w95"
-  },
-  {
-    "text": "lo",
-    "start": 35.15,
-    "end": 35.28,
-    "id": "w96"
-  },
-  {
-    "text": "prepariamo",
-    "start": 35.28,
-    "end": 35.76,
-    "id": "w97"
-  },
-  {
-    "text": "noi",
-    "start": 36.12,
-    "end": 36.3,
-    "id": "w98"
-  },
-  {
-    "text": "per",
-    "start": 36.3,
-    "end": 36.54,
-    "id": "w99"
-  },
-  {
-    "text": "te,",
-    "start": 36.54,
-    "end": 36.72,
-    "id": "w100"
-  },
-  {
-    "text": "perché",
-    "start": 36.73,
-    "end": 37.14,
-    "id": "w101"
-  },
-  {
-    "text": "quest'anno",
-    "start": 37.14,
-    "end": 37.79,
-    "id": "w102"
-  },
-  {
-    "text": "il",
-    "start": 37.86,
-    "end": 37.96,
-    "id": "w103"
-  },
-  {
-    "text": "regalo",
-    "start": 37.96,
-    "end": 38.37,
-    "id": "w104"
-  },
-  {
-    "text": "che",
-    "start": 38.37,
-    "end": 38.54,
-    "id": "w105"
-  },
-  {
-    "text": "nessuno",
-    "start": 38.62,
-    "end": 39.06,
-    "id": "w106"
-  },
-  {
-    "text": "riporta",
-    "start": 39.06,
-    "end": 39.41,
-    "id": "w107"
-  },
-  {
-    "text": "indietro.",
-    "start": 39.75,
-    "end": 40.25,
-    "id": "w108"
   }
 ]

@@ -1,4 +1,6 @@
-KEYS = [('sconto', 'sconto'), ('piu', 'più'), ('cinque', '5'), ('volta', 'volta'), ('sono', 'sono'), ('offerte', 'offerte'), ('dicembre', 'dicembre'),
-        ('regali', 'regali'), ('cene', 'cene'), ('corse', 'corse'), ('corpo', 'corpo'), ('collo', 'collo'), ('spalle', 'spalle'), ('sera', 'sera'),
-        ('per', 'per'), ('prenoti', 'prenoti'), ('dieci2', '10'), ('fine', 'fine'), ('cinque2', '5'), ('volta2', 'volta'), ('oli', 'oli'),
-        ('tuina', 'tuina'), ('riflesso', 'riflessologia'), ('mezza', 'mezza'), ('scrivici', 'scrivici'), ('perche', 'perché'), ('natale3', 'natale')]
+KEYS = [('dieci', '10'), ('piu', 'più'), ('cinque', '5'), ('regalo', 'regalo'), ('solo', 'solo'), ('natale', 'natale'), ('da', 'dai'),
+        ('dicembre', 'dicembre'), ('distrugge', 'distrugge'), ('regali', 'regali'), ('cene', 'cene'), ('corse', 'corse'), ('collo', 'collo'),
+        ('spalle', 'spalle'), ('pietra', 'pietra'), ('fermati', 'fermati'), ('unora', "un'ora"), ('prenoti', 'prenoti'), ('massaggio', 'massaggio'),
+        ('dieci2', '10'), ('sconto', 'sconto'), ('alla', 'alla'), ('regaliamo', 'regaliamo'), ('cinque2', '5'), ('volta', 'volta'), ('oli', 'oli'),
+        ('tuina', 'twina'), ('rifle', 'riflessologia'), ('massaggio2', 'massaggio'), ('spa', 'spa'), ('unora2', "un'ora"), ('mezza', 'mezza'),
+        ('scrivici', 'scrivici'), ('whatsapp', 'whatsapp'), ('prenota', 'prenota'), ('momento', 'momento'), ('perche', 'perché'), ('natale2', 'natale')]

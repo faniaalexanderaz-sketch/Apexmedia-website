@@ -69,9 +69,9 @@ class Reel:
             open(P + 'compositions/over.html', 'w').write(scene('over', END, o['body'], o['js'].replace('DUR', '%.2f' % END), o['css']))
             hosts.append(f'<div id="over" data-composition-id="over" data-composition-src="compositions/over.html" data-start="0" data-duration="{END}" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:50;pointer-events:none"></div>')
         FF = '\n'.join('      ' + l.strip() for l in CSS.split('\n') if '@font-face' in l)
-        DUR = {'whoosh-short': 0.5, 'whoosh': 0.55, 'whoosh-cinematic': 1.0, 'key-press': 0.4, 'click-soft': 0.35, 'click': 0.36, 'pop': 0.6, 'typing': 0.75, 'sparkle': 1.2, 'impact-bass-1': 1.6, 'ping': 1.3, 'riser': 1.4}
+        DUR = {'whoosh-short': 0.5, 'whoosh': 0.55, 'whoosh-cinematic': 1.0, 'key-press': 0.4, 'click-soft': 0.35, 'click': 0.36, 'pop': 0.6, 'typing': 0.75, 'sparkle': 1.2, 'impact-bass-1': 1.6, 'ping': 1.3, 'riser': 1.4, 'stamp': 1.0, 'hit': 1.2, 'swoosh': 0.57, 'glass': 1.0, 'cork': 1.0, 'ding': 0.94, 'boom': 1.6, 'swipe': 0.8, 'notif': 1.0, 'bass-drop': 1.6, 'glitch': 0.6, 'clink': 1.2, 'spark': 1.2}
         new = sorted((max(0.0, t), n, v) for s in self.SC for n, t, v in s['fx'])
-        busy = {k: 0.0 for k in range(12, 26)}; fxs = []
+        busy = {k: 0.0 for k in range(12, 40)}; fxs = []
         for k, (t, n, v) in enumerate(new):
             d = min(DUR[n], END - t)
             if d <= 0.05: continue
