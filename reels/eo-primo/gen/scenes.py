@@ -13,8 +13,8 @@ V0 = 5.0
 RATE = 0.06
 DL = round(T['END'] - T['perche'], 3)
 GOLD = '#EAD9A0'
-HOOK = lambda p, hidden=False: (f'''      {tx(p + '1', 'mai fatto un', 240, 120, PAPER, 't-x sh', 'opacity:0' if hidden else '')}
-      {tx(p + '2', 'massaggio', 380, 190, GOLD, 't-x sh', 'opacity:0' if hidden else '')}
+HOOK = lambda p, hidden=False: (f'''      {tx(p + '1', 'mai fatto un', 250, 105, PAPER, 't-x sh', 'opacity:0' if hidden else '')}
+      {tx(p + '2', 'massaggio', 385, 132, GOLD, 't-x sh', 'opacity:0' if hidden else '')}
       {tx(p + '3', 'da noi?', 580, 150, PAPER, 't-di sh', 'font-size:150px' + (';opacity:0' if hidden else ''))}''')
 CHIPS = ['Oli essenziali', 'Tuina Shiatsu', 'Riflessologia', 'Massaggio Spa']
 
