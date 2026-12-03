@@ -101,3 +101,32 @@ def stars(p, top, s=150, color='#F4C542'):
     gap = 20; x0 = (1080 - 5 * s - 4 * gap) // 2
     return ''.join(f'<svg id="{p}-s{k}" class="{p}-st" viewBox="0 0 24 24" width="{s}" height="{s}" style="position:absolute;left:{x0 + k * (s + gap)}px;top:{top}px" data-layout-allow-overlap>'
                    f'<path d="M12 1.5 L15 8.6 L22.6 9.2 L16.8 14.2 L18.6 21.6 L12 17.6 L5.4 21.6 L7.2 14.2 L1.4 9.2 L9 8.6 Z" fill="{color}"/></svg>' for k in range(5))
+
+def neck(p, top=520, color=PAPER, accent='#EAD9A0'):
+    """side profile: torso fixed, neck + head in #{p}-g pivoting at the base of the neck (facing right); the angle arc is #{p}-arc"""
+    return (f'<svg id="{p}" viewBox="0 0 600 700" width="760" height="887" style="position:absolute;left:160px;top:{top}px" data-layout-allow-overlap>'
+            f'<path d="M150 700 C150 560 190 470 300 455 C410 470 450 560 450 700 Z" fill="{color}" opacity="0.9"/>'
+            f'<line x1="300" y1="455" x2="300" y2="170" stroke="{accent}" stroke-width="5" stroke-dasharray="14 12" opacity="0.7"/>'
+            f'<path id="{p}-arc" d="M300 230 A225 225 0 0 1 495 342" fill="none" stroke="{accent}" stroke-width="10" stroke-linecap="round"/>'
+            f'<g id="{p}-g" style="transform-origin:300px 455px;transform-box:view-box">'
+            f'<rect x="268" y="330" width="64" height="140" rx="30" fill="{color}"/>'
+            f'<circle cx="300" cy="245" r="105" fill="{color}"/>'
+            f'<path d="M398 230 L432 262 L398 272 Z" fill="{color}"/>'
+            f'<circle cx="352" cy="225" r="10" fill="#142019"/></g></svg>')
+
+def sole(p, left=290, top=560, w=500, color=PAPER, dot=CUORE):
+    """a stylised right foot sole seen from below; reflex dots are .{p}-dot, zone lines are .{p}-zn"""
+    h = round(w * 1.9)
+    toes = ''.join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r * 1.2:.0f}" fill="{color}"/>' for x, y, r in ((95, 70, 44), (165, 48, 30), (215, 56, 26), (258, 74, 22), (293, 100, 19)))
+    dots = ''.join(f'<circle class="{p}-dot" cx="{x}" cy="{y}" r="13" fill="{dot}"/>' for x, y in ((95, 70), (165, 50), (120, 200), (200, 215), (150, 300), (230, 330), (130, 420), (210, 450), (165, 560), (150, 640)))
+    zones = ''.join(f'<line class="{p}-zn" x1="{40 + k * 28}" y1="0" x2="{40 + k * 28}" y2="720" stroke="#EAD9A0" stroke-width="4" stroke-dasharray="10 10"/>' for k in range(10))
+    return (f'<svg id="{p}" viewBox="0 0 340 720" width="{w}" height="{h}" style="position:absolute;left:{left}px;top:{top}px" data-layout-allow-overlap>'
+            f'{toes}<path d="M60 130 C40 230 50 330 80 430 C100 520 90 600 110 660 C130 715 210 720 230 670 C250 610 250 540 270 460 C300 340 320 230 310 150 C300 115 240 105 170 112 C120 116 75 112 60 130 Z" fill="{color}"/>'
+            f'{zones}{dots}</svg>')
+
+def pie(p, left=340, top=560, d=400, base='rgba(244,242,236,0.18)', fill=CUORE):
+    """a disc with one quarter wedge #{p}-q (scale it in)"""
+    r = d / 2
+    return (f'<svg id="{p}" viewBox="0 0 {d} {d}" width="{d}" height="{d}" style="position:absolute;left:{left}px;top:{top}px" data-layout-allow-overlap>'
+            f'<circle cx="{r}" cy="{r}" r="{r - 4}" fill="{base}" stroke="#F4F2EC" stroke-width="6"/>'
+            f'<path id="{p}-q" d="M{r} {r} L{r} 4 A{r - 4} {r - 4} 0 0 1 {d - 4} {r} Z" fill="{fill}"/></svg>')

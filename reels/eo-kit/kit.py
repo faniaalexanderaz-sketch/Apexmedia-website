@@ -35,7 +35,7 @@ def wa(i, top):
 def lockup(i, top, full=True, color=PAPER):
     extra = (f'<div id="{i}-rule" style="width:420px;height:3px;background:{ORO};margin:30px auto 26px;transform-origin:center"></div>'
              f'<div style="font:500 40px/1.3 Jost;color:{color}">Via San Lorenzo 46 · Alessandria</div>'
-             f'<div style="font:500 36px/1.3 Jost;color:{color};opacity:0.72;margin-top:8px">5,0 <span style="color:{ORO}">★</span> · 146 recensioni Google</div>') if full else ''
+             f'<div style="font:500 36px/1.3 Jost;color:{color};opacity:0.72;margin-top:8px">5,0 <span style="color:{ORO}">★</span> · 171 recensioni Google</div>') if full else ''
     return (f'<div id="{i}" style="position:absolute;left:0;right:0;top:{top}px;text-align:center" data-layout-allow-overlap>'
             f'<div style="font:500 96px/1.05 Fraunces;letter-spacing:-0.025em;color:{color}">Essenza d’Oriente</div>'
             f'<div style="font:400 50px/1.3 \'EO Han\';letter-spacing:0.14em;margin-top:14px;color:{color}">东方之<span style="color:{CUORE}">心</span>养生馆</div>{extra}</div>')

@@ -1,0 +1,11 @@
+KEYS = [('piedi', 'piedi'), ('e', 'e'), ('mai', 'mai'), ('ogni', 'ogni'), ('trentatre', '33'), ('piu', 'più'), ('tutti', 'tutti'), ('cinquantadue', '52'),
+        ('duecentosei', '206'), ('chiudi', 'chiudi'), ('scarpe', 'scarpe'), ('ma', 'ma'), ('strana', 'strana'), ('altra', 'altra'), ('chi', 'chi'),
+        ('idea', 'idea'), ('te', 'te'), ('trenta', '30'), ('mille', '1913'), ('stati', 'stati'), ('medico', 'medico'), ('william', 'william'),
+        ('fitzgerald', 'fitzgerald'), ('specialista', 'specialista'), ('orecchio', 'orecchio'), ('naso', 'naso'), ('gola', 'gola'), ('preme', 'preme'),
+        ('mani', 'mani'), ('prima', 'prima'), ('intervento', 'intervento'), ('secondo', 'secondo'), ('meno', 'meno'), ('dolore', 'dolore'),
+        ('divide', 'divide'), ('dieci', '10'), ('testa', 'testa'), ('chiama', 'chiama'), ('terapia', 'terapia'), ('zonale', 'zonale'), ('negli', 'negli'),
+        ('fisioterapista', 'fisioterapista'), ('eunice', 'eunice'), ('ingham', 'ingham'), ('prende', 'prende'), ('pianta', 'pianta'), ('piede', 'piede'),
+        ('punto', 'punto'), ('nel', 'nel'), ('libro', 'libro'), ('mappa', 'mappa'), ('eda', 'da lì'), ('riflessologia', 'riflessologia'),
+        ('plantare', 'plantare'), ('ad', 'ad'), ('alessandria', 'alessandria'), ('essenza', 'essenza'), ('quaranta', '40'), ('minuti', 'minuti'),
+        ('solo', 'solo'), ('via', 'via'), ('lorenzo', 'lorenzo'), ('aperti', 'aperti'), ('giorni', 'giorni'), ('scrivici', 'scrivici'),
+        ('whatsapp', 'whatsapp'), ('ricordati', 'ricordati')]

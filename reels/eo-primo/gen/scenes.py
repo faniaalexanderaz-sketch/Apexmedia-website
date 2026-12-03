@@ -1,6 +1,6 @@
 # Essenza d'Oriente, "4 cose da sapere prima del tuo primo massaggio" (fast loop).
 # Facts: open every day 9:30-22:30; booking by WhatsApp 331 715 3533; treatments as on the site; Via San Lorenzo 46, Alessandria;
-# 5,0 stars on Google with 146 reviews (as shown on the centre's listing). No prices, no medical claims.
+# 5,0 stars on Google with 171 reviews (as shown on the centre's listing). No prices, no medical claims.
 import sys
 sys.path.insert(0, '../../eo-kit'); sys.path.insert(0, '.')
 from fast import *
@@ -100,7 +100,7 @@ S_('p13', 'quattro2', 'cinque', f'''      {badge('m-b', 4)}
       {tx('m-t2', 'Alessandria', 990, 140, GOLD, 't-di', 'font-size:140px')}''', f'''{slam('#m-b', 0.0, 2.0)}{drop('#m-pin', 0.3)}{slam('#m-t1', '«lorenzo» - 0.2')}{up('#m-t2', '«alessandria» - 0.05')}''', ink=True, tr='P',
     fx=[('ding', 'quattro2', 0.0, 0.2), ('pop', 'quattro2', 0.35, 0.2), ('key-press', 'lorenzo', -0.2, 0.2)])
 
-# 14. "Cinque stelle su Google, con 146 recensioni."
+# 14. "Cinque stelle su Google, con 171 recensioni."
 S_('p14', 'cinque', 'adesso', f'''      {tx('n-t0', '5,0', 260, 260, GOLD, 't-x')}
       {stars('n', 600)}
       {tx('n-t1', 'su Google', 820, 120, PAPER, 't-x')}
@@ -108,7 +108,7 @@ S_('p14', 'cinque', 'adesso', f'''      {tx('n-t0', '5,0', 260, 260, GOLD, 't-x'
       {tx('n-t2', 'recensioni', 1300, 110, GOLD, 't-x')}''', f'''{slam('#n-t0', 0.0)}
     tl.fromTo(".n-st", {{ scale: 0, rotation: -60, transformOrigin: "50% 50%" }}, {{ scale: 1, rotation: 0, duration: 0.24, ease: "back.out(3)", stagger: 0.08 }}, 0.15);
 {up('#n-t1', '«google» - 0.1')}{slam('#n-n', '«centoq» - 0.1')}
-    count(tl, "#n-n", 0, 146, «centoq» - 0.1, 0.6);
+    count(tl, "#n-n", 0, 171, «centoq» - 0.1, 0.6);
 {up('#n-t2', '«recensioni» - 0.05')}''', ink=True, tr='D',
     fx=[('sparkle', 'cinque', 0.15, 0.2)] + [('click', 'cinque', 0.15 + 0.08 * k, 0.18) for k in range(0, 5, 2)] + [('typing', 'centoq', -0.1, 0.2)])
 

@@ -2723,7 +2723,7 @@ Trattamenti olistici per il benessere, non prestazioni sanitarie.
 
 ## 88. Essenza d'Oriente: 4 cose da sapere prima del tuo primo massaggio (veloce, loop)
 
-Video per la cliente Essenza d'Oriente, ritmo veloce: un cambio di scena ogni 1,9 secondi circa con animazioni dentro ogni scena, un suono su ogni stacco. Hook nel primo secondo: massaggio reale + "MAI FATTO UN MASSAGGIO DA NOI?" + colpo di basso. Poi numeri 1-4: aperti tutti i giorni 9:30 - 22:30; prenoti con un messaggio su WhatsApp; scegli tra i 4 trattamenti; Via San Lorenzo 46 con pin; 5,0 stelle e 146 recensioni Google. Loop: "Perché se non sei mai venuto..." torna alla domanda iniziale. File: `eo-primo/renders/eo-primo-9x16.mp4`.
+Video per la cliente Essenza d'Oriente, ritmo veloce: un cambio di scena ogni 1,9 secondi circa con animazioni dentro ogni scena, un suono su ogni stacco. Hook nel primo secondo: massaggio reale + "MAI FATTO UN MASSAGGIO DA NOI?" + colpo di basso. Poi numeri 1-4: aperti tutti i giorni 9:30 - 22:30; prenoti con un messaggio su WhatsApp; scegli tra i 4 trattamenti; Via San Lorenzo 46 con pin; 5,0 stelle e 171 recensioni Google (aggiornato da 146). Loop: "Perché se non sei mai venuto..." torna alla domanda iniziale. File: `eo-primo/renders/eo-primo-9x16.mp4`.
 
 **TikTok**
 ```text
@@ -2738,7 +2738,7 @@ Non hai mai fatto un massaggio da noi? 4 cose da sapere, veloci 👇
 1. Siamo aperti tutti i giorni, dalle 9:30 alle 22:30.
 2. Prenoti in un attimo, con un messaggio su WhatsApp.
 3. Scegli tu il trattamento: oli essenziali per cervicale e schiena, Tuina Shiatsu lungo i meridiani, riflessologia plantare o massaggio Spa da un'ora e mezza.
-4. Ci trovi in Via San Lorenzo 46, ad Alessandria. 5 stelle su Google, con 146 recensioni.
+4. Ci trovi in Via San Lorenzo 46, ad Alessandria. 5 stelle su Google, con 171 recensioni.
 
 Adesso sai tutto. Scrivici su WhatsApp e prenota il tuo primo massaggio.
 
@@ -2747,4 +2747,76 @@ Adesso sai tutto. Scrivici su WhatsApp e prenota il tuo primo massaggio.
 
 Trattamenti olistici per il benessere, non prestazioni sanitarie.
 #primomassaggio #massaggi #benessere #relax #alessandria #essenzadoriente
+```
+
+---
+
+## 89. Essenza d'Oriente: il tuo collo sta reggendo 27 chili (educativo, virale, loop)
+
+Video da 62 secondi pensato per l'algoritmo: non parla del centro finché non ha dato valore. Hook nel primo secondo: persona piegata sul telefono + "IL TUO TELEFONO 200 G" + colpo di basso, poi a 4 secondi "27 KG" su rosso. Promessa subito ("resta fino alla fine, ti dico come toglierteli di dosso"), poi il dato spiegato con un omino animato che piega la testa: 5, 12, 18, 22, 27 kg. Seconda svolta: "il numero peggiore è un altro" (2-4 ore al giorno, fino a 1.400 ore l'anno). Payoff: alza il telefono all'altezza degli occhi + massaggio con oli essenziali per cervicale e schiena (60 min). Loop: "E adesso, alza la testa. Perché..." torna a "Il tuo telefono pesa 200 grammi". File: `eo-collo/renders/eo-collo-9x16.mp4`.
+
+Fonte dei numeri: studio di Kenneth Hansraj, chirurgo della colonna, Surgical Technology International, 2014 (ripreso da NPR il 20/11/2014). I valori originali sono in libbre: 10-12 / 27 / 40 / 49 / 60 lb a 0 / 15 / 30 / 45 / 60 gradi, convertiti in chili e arrotondati.
+
+**TikTok**
+```text
+Il tuo telefono pesa 200 grammi. Il tuo collo, mentre lo guardi, ne regge 27 chili. Ecco perché.
+#collo #cervicale #postura #alessandria #essenzadoriente
+```
+
+**Instagram**
+```text
+Il tuo telefono pesa 200 grammi. Ma il tuo collo, adesso, sta reggendo 27 chili.
+
+Nel 2014 un chirurgo della colonna americano, Kenneth Hansraj, ha calcolato quanto pesa la testa sul collo man mano che la pieghi in avanti:
+· testa dritta: circa 5 kg
+· 15 gradi: 12 kg
+· 30 gradi: 18 kg
+· 45 gradi: 22 kg
+· 60 gradi, la classica posizione da telefono: 27 kg
+
+E secondo lo stesso studio stiamo così dalle 2 alle 4 ore al giorno: fino a 1.400 ore l'anno.
+
+Cosa puoi fare:
+1. Alza il telefono all'altezza degli occhi, non abbassare la testa.
+2. Quando il collo è già bloccato, regalati un massaggio con oli essenziali per cervicale e schiena: 60 minuti.
+
+📍 Via San Lorenzo 46, Alessandria
+📲 WhatsApp 331 715 3533 · tutti i giorni 9:30 – 22:30
+
+Fonte: K. Hansraj, Surgical Technology International, 2014. Trattamenti olistici per il benessere, non prestazioni sanitarie.
+#collo #cervicale #postura #smartphone #massaggi #alessandria #essenzadoriente
+```
+
+---
+
+## 90. Essenza d'Oriente: un quarto delle tue ossa è nei piedi (educativo, storytelling, loop)
+
+Video da 61 secondi, curiosità + storia. Hook nel primo secondo: piedi nudi che camminano + "1/4 DELLE TUE OSSA È QUI" + colpo di basso. Numeri del piede con contatori (26 ossa, 33 articolazioni, più di 100 tra muscoli, tendini e legamenti; 52 ossa su 206 con il grafico a torta). Svolta: "la parte più strana è un'altra, te lo racconto in 30 secondi". Storia: 1913, Stati Uniti, il medico William Fitzgerald e la terapia zonale (10 zone); anni '30, la fisioterapista Eunice Ingham porta le zone sulla pianta del piede; 1938, il suo libro con la mappa dei punti. Payoff: da lì parte la riflessologia plantare moderna, che da Essenza d'Oriente dura 40 o 60 minuti. Loop: "E ricordati:" torna a "Un quarto delle ossa del tuo corpo sta nei piedi". File: `eo-piedi/renders/eo-piedi-9x16.mp4`.
+
+Fonti: Arthritis Foundation, "Anatomy of the Foot" (26 ossa, 33 articolazioni, più di 100 tra muscoli, tendini e legamenti, circa un quarto delle ossa del corpo); storia della riflessologia: University of Minnesota, "Taking Charge of Your Health & Wellbeing", ed EBSCO Research Starters. Nessuna promessa di effetti sulla salute: Fitzgerald è citato con "secondo lui".
+
+**TikTok**
+```text
+Un quarto delle ossa del tuo corpo sta nei piedi. E la storia di chi ha avuto l'idea di massaggiarli è ancora più strana.
+#piedi #riflessologia #curiosità #alessandria #essenzadoriente
+```
+
+**Instagram**
+```text
+Un quarto delle ossa del tuo corpo sta nei piedi 👣
+
+Ogni piede ha 26 ossa, 33 articolazioni e più di 100 tra muscoli, tendini e legamenti. Tutti e due insieme: 52 ossa, su 206.
+
+E la riflessologia plantare da dove arriva?
+1913, Stati Uniti: il medico William Fitzgerald divide il corpo in 10 zone e la chiama "terapia zonale".
+Anni '30: la fisioterapista Eunice Ingham porta quelle zone sulla pianta del piede, punto per punto.
+1938: pubblica il suo libro, con la mappa dei punti del piede. Da lì parte la riflessologia plantare moderna.
+
+Ad Alessandria la puoi provare da noi: 40 o 60 minuti, solo per i tuoi piedi.
+
+📍 Via San Lorenzo 46, Alessandria
+📲 WhatsApp 331 715 3533 · tutti i giorni 9:30 – 22:30
+
+Trattamenti olistici per il benessere, non prestazioni sanitarie.
+#piedi #riflessologiaplantare #riflessologia #benessere #alessandria #essenzadoriente
 ```

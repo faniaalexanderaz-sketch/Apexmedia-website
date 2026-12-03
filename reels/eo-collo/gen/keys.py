@@ -1,0 +1,12 @@
+KEYS = [('grammi', 'grammi'), ('ma', 'ma'), ('adesso', 'adesso'), ('reggendo', 'reggendo'), ('ventisette', '27'), ('resta', 'resta'), ('fine', 'fine'),
+        ('perche', 'perché'), ('dosso', 'dosso'), ('nel', 'nel'), ('chirurgo', 'chirurgo'), ('colonna', 'colonna'), ('americano', 'americano'),
+        ('calcolo', 'calcolo'), ('semplice', 'semplice'), ('quanto', 'quanto'), ('pesa', 'pesa'), ('man', 'man'), ('avanti', 'avanti'),
+        ('testa', 'testa'), ('pieghi', 'pieghi'), ('trenta', '30'), ('quarantacinque', '45'), ('sessanta', '60'), ('classica', 'classica'),
+        ('ventisette2', '27'), ('piu', 'più'), ('valigia', 'valigia'), ('ma2', 'ma'), ('peggiore', 'peggiore'), ('questo', 'questo'),
+        ('secondo', 'secondo'), ('studio', 'studio'), ('stiamo', 'stiamo'), ('due', '2'), ('giorno', 'giorno'), ('cioe', 'cioè'), ('mille', '1400'),
+        ('anno', 'anno'), ('ecco', 'ecco'), ('duro', 'duro'), ('sasso', 'sasso'), ('allora', 'allora'), ('prima', 'prima'), ('alza', 'alza'),
+        ('altezza', 'altezza'), ('occhi', 'occhi'), ('non', 'non'), ('abbassare', 'abbassare'), ('seconda', 'seconda'), ('quella', 'quella'),
+        ('promesso', 'promesso'), ('quando', 'quando'), ('bloccato', 'bloccato'), ('serve', 'serve'), ('massaggio', 'massaggio'), ('ad', 'ad'),
+        ('essenza', 'essenza'), ('ce', "c'è"), ('oli', 'oli'), ('per', 'per'), ('schiena', 'schiena'), ('sessanta2', '60'), ('minuti', 'minuti'),
+        ('via', 'via'), ('lorenzo', 'lorenzo'), ('aperti', 'aperti'), ('giorni', 'giorni'), ('fino', 'fino'), ('dieci', '10'), ('scrivici', 'scrivici'),
+        ('whatsapp', 'whatsapp'), ('eadesso', 'adesso'), ('alza2', 'alza')]
