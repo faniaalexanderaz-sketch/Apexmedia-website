@@ -91,11 +91,11 @@
     const pop = (tl, sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(2.4)" }, t);
 
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s19-cam", { scale: 1 }, { scale: 1.05, duration: 1.77, ease: "none" }, 0);
+    tl.fromTo("#s19-cam", { scale: 1 }, { scale: 1.05, duration: 1.49, ease: "none" }, 0);
     tl.fromTo("#s19-st", { scale: 1.25 }, { scale: 1, duration: 0.32, ease: "expo.out" }, 0);
     tl.fromTo("#s19-fl", { opacity: 0.55 }, { opacity: 0, duration: 0.25, ease: "power2.out" }, 0);
     tl.fromTo("#s-t1", { scale: 2.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, 0.0);
-    tl.fromTo("#s-t2", { scale: 2.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, 1.10 - 0.05);
+    tl.fromTo("#s-t2", { scale: 2.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, 0.83 - 0.05);
     tl.fromTo("#s-b1", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.15);
     tl.fromTo("#s-dots", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.6);
 

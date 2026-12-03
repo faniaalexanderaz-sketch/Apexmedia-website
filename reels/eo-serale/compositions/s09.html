@@ -61,7 +61,7 @@
   <div id="root" data-composition-id="s09" data-width="1080" data-height="1920">
     <div id="s09-st" class="st" data-layout-allow-overlap>
 <div id="s09-cam" class="cam" data-layout-allow-overlap>
-      <div class="vid" id="i-v-w" data-layout-allow-overlap><video id="i-v" class="clip" src="assets/video/desk.mp4" data-start="0" data-duration="1.85" data-media-start="1.8" muted playsinline></video></div><div class="shade "></div>
+      <div class="vid" id="i-v-w" data-layout-allow-overlap><video id="i-v" class="clip" src="assets/video/desk.mp4" data-start="0" data-duration="1.87" data-media-start="1.8" muted playsinline></video></div><div class="shade "></div>
       <div id="i-t1" class="tx t-x sh" style="top:250px;font-size:99px;color:#F4F2EC;" data-layout-allow-overlap>collo bloccato</div>
       <div id="i-t2" class="tx t-x sh" style="top:420px;font-size:115px;color:#EAD9A0;" data-layout-allow-overlap>8 ore al pc?</div>
       <div class="flash" id="s09-fl"></div>
@@ -89,9 +89,9 @@
     const pop = (tl, sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(2.4)" }, t);
 
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s09-cam", { scale: 1 }, { scale: 1.05, duration: 1.85, ease: "none" }, 0);
+    tl.fromTo("#s09-cam", { scale: 1 }, { scale: 1.05, duration: 1.87, ease: "none" }, 0);
     enter(tl, "#s09-st", "L");
-    tl.fromTo("#i-v-w", { scale: 1.4 }, { scale: 1.28, duration: 1.85, ease: "none" }, 0);
+    tl.fromTo("#i-v-w", { scale: 1.4 }, { scale: 1.28, duration: 1.87, ease: "none" }, 0);
     tl.fromTo("#i-t1", { scale: 2.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, 0.0);
     tl.fromTo("#i-t2", { scale: 2.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, 1.30 - 0.5);
 

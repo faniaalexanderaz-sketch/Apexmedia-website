@@ -2688,19 +2688,19 @@ Trattamenti olistici per il benessere, non prestazioni sanitarie.
 
 ---
 
-## 87. Essenza d'Oriente: esci dal lavoro alle 7, alle 8 sei sul lettino (veloce, loop)
+## 87. Essenza d'Oriente: chiudi il computer alle 7, alle 8 sei sul lettino (veloce, loop)
 
-Video per la cliente Essenza d'Oriente, ritmo veloce: un cambio di scena ogni 1,5 secondi circa, un suono su ogni stacco. Hook nel primo secondo: ufficio di sera + "ESCI ALLE 19:00" + colpo di basso. Poi "20:00 sei sul lettino", aperti tutti i giorni (L M M G V S D), 9:30 - 22:30, "non ho tempo" barrato, i 4 trattamenti, chat WhatsApp "c'è posto stasera?". Non promette disponibilità. Loop: "E ricorda..." torna a "esci alle 19:00". File: `eo-serale/renders/eo-serale-9x16.mp4`.
+Video per la cliente Essenza d'Oriente, ritmo veloce: un cambio di scena ogni 1,5 secondi circa, un suono su ogni stacco. Hook nel primo secondo: ufficio di sera + "CHIUDI IL PC 19:00" + colpo di basso. Poi "20:00 sei sul lettino", aperti tutti i giorni (L M M G V S D), 9:30 - 22:30, "non ho tempo" barrato, i 4 trattamenti, chat WhatsApp "c'è posto stasera?". Non promette disponibilità. Loop: "E ricorda..." torna a "Chiudi il computer alle 7". Voce rifatta: la prima versione diceva "eschi". File: `eo-serale/renders/eo-serale-9x16.mp4`.
 
 **TikTok**
 ```text
-Esci dal lavoro alle 7, alle 8 sei sul lettino. Essenza d'Oriente è aperto tutti i giorni fino alle 22:30. "Non ho tempo" non vale più.
+Chiudi il computer alle 7, alle 8 sei sul lettino. Essenza d'Oriente è aperto tutti i giorni fino alle 22:30. "Non ho tempo" non vale più.
 #massaggi #dopolavoro #alessandria #essenzadoriente
 ```
 
 **Instagram**
 ```text
-Esci dal lavoro alle 7. Alle 8 sei sul lettino.
+Chiudi il computer alle 7. Alle 8 sei sul lettino.
 
 Da Essenza d'Oriente siamo aperti tutti i giorni, dalle 9:30 alle 22:30.
 Quindi "non ho tempo" non vale più.

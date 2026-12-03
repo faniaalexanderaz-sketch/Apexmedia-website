@@ -1,4 +1,4 @@
-# Essenza d'Oriente, "Esci dal lavoro alle 7, alle 8 sei sul lettino" (fast loop).
+# Essenza d'Oriente, "Chiudi il computer alle 7, alle 8 sei sul lettino" (fast loop).
 # Facts: open every day 9:30-22:30 (as published by the centre); treatments and descriptions as on the site
 # (oli essenziali per cervicale e schiena, Tuina Shiatsu lungo i meridiani, riflessologia plantare, massaggio Spa 90 min).
 # "Ti diciamo se c'è posto": availability is not promised. No prices, no medical claims.
@@ -14,7 +14,7 @@ V0 = 2.2
 RATE = 0.06
 DL = round(T['END'] - T['ricorda'], 3)
 GOLD = '#EAD9A0'
-HOOK = lambda p, hidden=False: (f'''      {tx(p + '1', 'esci alle', 250, 130, PAPER, 't-x sh', 'opacity:0' if hidden else '')}
+HOOK = lambda p, hidden=False: (f'''      {tx(p + '1', 'chiudi il pc', 250, 115, PAPER, 't-x sh', 'opacity:0' if hidden else '')}
       {tx(p + '2', '19:00', 400, 300, GOLD, 't-x sh', 'opacity:0' if hidden else '')}''')
 
 # 1. "Esci dal lavoro alle sette," (hook: the office at night + the hour + hit)

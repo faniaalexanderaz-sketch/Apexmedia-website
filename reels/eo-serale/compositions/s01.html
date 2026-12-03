@@ -61,7 +61,7 @@
   <div id="root" data-composition-id="s01" data-width="1080" data-height="1920">
     <div id="s01-st" class="st" data-layout-allow-overlap>
       <div class="vid" id="a-v-w" data-layout-allow-overlap><video id="a-v" class="clip" src="assets/video/laptop.mp4" data-start="0" data-duration="1.97" data-media-start="2.2" muted playsinline></video></div><div class="shade "></div>
-      <div id="a-t1" class="tx t-x sh" style="top:250px;font-size:130px;color:#F4F2EC;" data-layout-allow-overlap>esci alle</div>
+      <div id="a-t1" class="tx t-x sh" style="top:250px;font-size:115px;color:#F4F2EC;" data-layout-allow-overlap>chiudi il pc</div>
       <div id="a-t2" class="tx t-x sh" style="top:400px;font-size:277px;color:#EAD9A0;" data-layout-allow-overlap>19:00</div>
       <div class="flash" id="s01-fl"></div>
     </div>
@@ -90,7 +90,7 @@
     enter(tl, "#s01-st", "N");
     tl.fromTo("#a-v-w", { scale: 1.16 }, { scale: 1.042, duration: 1.97, ease: "none" }, 0);
     tl.fromTo("#a-t1, #a-t2", { scale: 1.12 }, { scale: 1, duration: 0.4, ease: "expo.out" }, 0);
-    tl.fromTo("#a-t2", { x: -14 }, { x: 0, duration: 0.3, ease: "elastic.out(1.2,0.3)", immediateRender: false }, 1.31 - 0.05);
+    tl.fromTo("#a-t2", { x: -14 }, { x: 0, duration: 0.3, ease: "elastic.out(1.2,0.3)", immediateRender: false }, 1.33 - 0.05);
 
     window.__timelines["s01"] = tl;
   </script>

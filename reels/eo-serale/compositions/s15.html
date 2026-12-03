@@ -61,7 +61,7 @@
   <div id="root" data-composition-id="s15" data-width="1080" data-height="1920">
     <div id="s15-st" class="st" data-layout-allow-overlap>
 <div id="s15-cam" class="cam" data-layout-allow-overlap>
-      <div class="vid" id="o-v-w" data-layout-allow-overlap><video id="o-v" class="clip" src="assets/video/feet.mp4" data-start="0" data-duration="1.49" data-media-start="0.8" muted playsinline></video></div><div class="shade "></div>
+      <div class="vid" id="o-v-w" data-layout-allow-overlap><video id="o-v" class="clip" src="assets/video/feet.mp4" data-start="0" data-duration="1.44" data-media-start="0.8" muted playsinline></video></div><div class="shade "></div>
       <div id="o-t1" class="tx t-x sh" style="top:250px;font-size:154px;color:#F4F2EC;" data-layout-allow-overlap>riflesso-</div>
       <div id="o-t2" class="tx t-x sh" style="top:420px;font-size:170px;color:#F4F2EC;" data-layout-allow-overlap>logia</div>
       <div id="o-t3" class="tx t-di sh" style="top:600px;font-size:180px;color:#EAD9A0;font-size:180px" data-layout-allow-overlap>plantare</div>
@@ -90,12 +90,12 @@
     const pop = (tl, sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(2.4)" }, t);
 
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s15-cam", { scale: 1 }, { scale: 1.05, duration: 1.49, ease: "none" }, 0);
+    tl.fromTo("#s15-cam", { scale: 1 }, { scale: 1.05, duration: 1.44, ease: "none" }, 0);
     enter(tl, "#s15-st", "L");
-    tl.fromTo("#o-v-w", { scale: 1.16 }, { scale: 1.05, duration: 1.49, ease: "none" }, 0);
+    tl.fromTo("#o-v-w", { scale: 1.16 }, { scale: 1.05, duration: 1.44, ease: "none" }, 0);
     tl.fromTo("#o-t1", { scale: 2.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, 0.0);
     tl.fromTo("#o-t2", { scale: 2.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, 0.2);
-    tl.fromTo("#o-t3", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.84 - 0.05);
+    tl.fromTo("#o-t3", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.78 - 0.05);
 
     window.__timelines["s15"] = tl;
   </script>

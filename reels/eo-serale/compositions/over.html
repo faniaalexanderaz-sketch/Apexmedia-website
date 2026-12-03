@@ -78,7 +78,7 @@
       fl.forEach((el, k) => { const cyc = 3 + (k % 4), ph = (k * 0.618) % 1, q = (o.p * cyc + ph) % 1; const sway = Math.sin(2 * Math.PI * (o.p * (2 + (k % 3)) + ph)) * (18 + (k % 5) * 8); el.style.transform = "translate(" + sway.toFixed(1) + "px," + (q * 2060 - 70).toFixed(1) + "px)"; });
       bu.forEach((el, k) => { const b = 0.62 + 0.38 * Math.sin(2 * Math.PI * (o.p * (7 + (k % 5)) + k * 0.27)); el.style.opacity = b.toFixed(2); el.style.transform = "scale(" + (0.86 + 0.2 * b).toFixed(3) + ")"; });
     };
-    tl.to(o, { p: 1, duration: 30.09, ease: "none", onUpdate: upd }, 0); upd();
+    tl.to(o, { p: 1, duration: 29.85, ease: "none", onUpdate: upd }, 0); upd();
     window.__timelines["over"] = tl;
   </script>
 </template>

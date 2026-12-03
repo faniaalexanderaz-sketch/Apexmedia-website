@@ -61,7 +61,7 @@
   <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
     <div id="s11-st" class="st" data-layout-allow-overlap>
 <div id="s11-cam" class="cam" data-layout-allow-overlap>
-      <div class="vid" id="k-v-w" data-layout-allow-overlap><video id="k-v" class="clip" src="assets/video/clip1.mp4" data-start="0" data-duration="1.52" data-media-start="6.0" muted playsinline></video></div><div class="shade "></div>
+      <div class="vid" id="k-v-w" data-layout-allow-overlap><video id="k-v" class="clip" src="assets/video/clip1.mp4" data-start="0" data-duration="1.58" data-media-start="6.0" muted playsinline></video></div><div class="shade "></div>
       <div id="k-t1" class="tx t-x sh" style="top:260px;font-size:154px;color:#F4F2EC;" data-layout-allow-overlap>cervicale</div>
       <div id="k-t2" class="tx t-x sh" style="top:440px;font-size:154px;color:#EAD9A0;" data-layout-allow-overlap>e schiena</div>
       <div class="flash" id="s11-fl"></div>
@@ -89,11 +89,11 @@
     const pop = (tl, sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(2.4)" }, t);
 
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s11-cam", { scale: 1 }, { scale: 1.05, duration: 1.52, ease: "none" }, 0);
+    tl.fromTo("#s11-cam", { scale: 1 }, { scale: 1.05, duration: 1.58, ease: "none" }, 0);
     enter(tl, "#s11-st", "U");
-    tl.fromTo("#k-v-w", { scale: 1.16 }, { scale: 1.05, duration: 1.52, ease: "none" }, 0);
+    tl.fromTo("#k-v-w", { scale: 1.16 }, { scale: 1.05, duration: 1.58, ease: "none" }, 0);
     tl.fromTo("#k-t1", { scale: 2.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, 0.1);
-    tl.fromTo("#k-t2", { scale: 2.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, 0.85 - 0.1);
+    tl.fromTo("#k-t2", { scale: 2.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, 0.78 - 0.1);
 
     window.__timelines["s11"] = tl;
   </script>
