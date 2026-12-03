@@ -27,7 +27,7 @@ def num(sid, k0, k1, n, word, sub='', red=False, extra='', xjs='', fx=()):
       {tx(sid + '-s', sub, 960, 80, PAPER, 't-x')}""" if sub else ''}{extra}''',
        f'''{slam('#' + sid + '-n', 0.0)}
     count(tl, "#{sid}-n", 0, {n}, 0.0, 0.45);
-{up('#' + sid + '-w', 0.2)}''' + (up('#' + sid + '-s', 0.35) if sub else '') + xjs, ink=True, tr='P', fx=[('typing', k0, 0.0, 0.16)] + list(fx))
+{up('#' + sid + '-w', 0.2)}''' + (up('#' + sid + '-s', 0.35) if sub else '') + xjs, ink=True, tr='P', css=f'    .{sid}-f-zn {{ opacity: 0; }}\n', fx=[('typing', k0, 0.0, 0.16)] + list(fx))
 
 # 1. "Un quarto delle ossa del tuo corpo sta nei piedi." (hook: bare feet + 1/4 + hit)
 S_('s01', 'start', 'e', f'''      {vid('a-v', 'walk.mp4', T['e'], V0)}
