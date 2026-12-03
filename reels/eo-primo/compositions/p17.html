@@ -60,7 +60,7 @@
   </style>
   <div id="root" data-composition-id="p17" data-width="1080" data-height="1920">
     <div id="p17-st" class="st" data-layout-allow-overlap>
-      <div class="vid" id="w-v-w" data-layout-allow-overlap><video id="w-v" class="clip" src="assets/video/clip1.mp4" data-start="0" data-duration="1.79" data-media-start="3.21" muted playsinline></video></div><div class="shade "></div>
+      <div class="vid" id="w-v-w" data-layout-allow-overlap><video id="w-v" class="clip" src="assets/video/clip1.mp4" data-start="0" data-duration="1.87" data-media-start="3.13" muted playsinline></video></div><div class="shade "></div>
       <div id="w-t0" class="tx t-x sh" style="top:330px;font-size:81px;color:#EAD9A0;" data-layout-allow-overlap>perché se non sei</div>
       <div id="w-t00" class="tx t-x sh" style="top:450px;font-size:120px;color:#F4F2EC;" data-layout-allow-overlap>mai venuto…</div>
       <div id="w-t1" class="tx t-x sh" style="top:250px;font-size:105px;color:#F4F2EC;opacity:0" data-layout-allow-overlap>mai fatto un</div>
@@ -92,11 +92,11 @@
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#p17-st", { scale: 1.25 }, { scale: 1, duration: 0.32, ease: "expo.out" }, 0);
     tl.fromTo("#p17-fl", { opacity: 0.55 }, { opacity: 0, duration: 0.25, ease: "power2.out" }, 0);
-    tl.fromTo("#w-v-w", { scale: 1.267 }, { scale: 1.16, duration: 1.79, ease: "none" }, 0);
+    tl.fromTo("#w-v-w", { scale: 1.272 }, { scale: 1.16, duration: 1.87, ease: "none" }, 0);
     tl.fromTo("#w-t0", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.0);
     tl.fromTo("#w-t00", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.4);
-    tl.to("#w-t0, #w-t00", { opacity: 0, duration: 0.08 }, 1.79 - 0.12);
-    tl.fromTo("#w-t1, #w-t2, #w-t3", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1.12, duration: 0.01 }, 1.79 - 0.06);
+    tl.to("#w-t0, #w-t00", { opacity: 0, duration: 0.08 }, 1.87 - 0.12);
+    tl.fromTo("#w-t1, #w-t2, #w-t3", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1.12, duration: 0.01 }, 1.87 - 0.06);
     window.__timelines["p17"] = tl;
   </script>
 </template>

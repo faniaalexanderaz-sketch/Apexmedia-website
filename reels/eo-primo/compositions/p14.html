@@ -91,16 +91,16 @@
     const pop = (tl, sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(2.4)" }, t);
 
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#p14-cam", { scale: 1 }, { scale: 1.05, duration: 3.08, ease: "none" }, 0);
+    tl.fromTo("#p14-cam", { scale: 1 }, { scale: 1.05, duration: 3.44, ease: "none" }, 0);
     enter(tl, "#p14-st", "D");
     tl.fromTo("#n-t0", { scale: 2.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, 0.0);
 
     tl.fromTo(".n-st", { scale: 0, rotation: -60, transformOrigin: "50% 50%" }, { scale: 1, rotation: 0, duration: 0.24, ease: "back.out(3)", stagger: 0.08 }, 0.15);
-    tl.fromTo("#n-t1", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.76 - 0.1);
-    tl.fromTo("#n-n", { scale: 2.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, 1.51 - 0.1);
+    tl.fromTo("#n-t1", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.82 - 0.1);
+    tl.fromTo("#n-n", { scale: 2.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, 1.78 - 0.1);
 
-    count(tl, "#n-n", 0, 146, 1.51 - 0.1, 0.6);
-    tl.fromTo("#n-t2", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 2.14 - 0.05);
+    count(tl, "#n-n", 0, 171, 1.78 - 0.1, 0.6);
+    tl.fromTo("#n-t2", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 2.31 - 0.05);
 
     window.__timelines["p14"] = tl;
   </script>
