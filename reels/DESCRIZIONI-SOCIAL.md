@@ -2659,6 +2659,8 @@ Trattamenti olistici per il benessere, non prestazioni sanitarie.
 
 ## 86. Essenza d'Oriente: Tuina, "spingere e afferrare" (veloce, loop)
 
+> DA NON PUBBLICARE: presenta la traduzione letterale dei due caratteri come significato del nome. In cinese Tuina è la parola per "massaggio" (indicazione dello staff del centro). Da rifare se serve.
+
 Video per la cliente Essenza d'Oriente, ritmo veloce: un cambio di scena ogni 1,1 secondi circa, un suono su ogni stacco. Hook nel primo secondo: pressione reale sulla schiena + "SPINGERE" + l'ideogramma 推 + colpo di basso. Spiega il nome: 推拿 (tuī ná) = spingere e afferrare, massaggio cinese praticato da secoli; niente carezze ma pressioni e impastamenti; linea dei meridiani punto per punto; da Essenza d'Oriente è il Tuina Shiatsu da 50 minuti. Poi WhatsApp. Nessuna promessa medica. Loop: "prova anche tu cosa vuol dire..." torna a "Spingere. E afferrare." File: `eo-tuina/renders/eo-tuina-9x16.mp4`.
 
 **TikTok**
@@ -2682,4 +2684,67 @@ Scrivici su WhatsApp e prova anche tu cosa vuol dire.
 
 Trattamenti olistici per il benessere, non prestazioni sanitarie.
 #tuina #massaggiocinese #shiatsu #massaggi #benessere #alessandria #essenzadoriente
+```
+
+---
+
+## 87. Essenza d'Oriente: esci dal lavoro alle 7, alle 8 sei sul lettino (veloce, loop)
+
+Video per la cliente Essenza d'Oriente, ritmo veloce: un cambio di scena ogni 1,5 secondi circa, un suono su ogni stacco. Hook nel primo secondo: ufficio di sera + "ESCI ALLE 19:00" + colpo di basso. Poi "20:00 sei sul lettino", aperti tutti i giorni (L M M G V S D), 9:30 - 22:30, "non ho tempo" barrato, i 4 trattamenti, chat WhatsApp "c'è posto stasera?". Non promette disponibilità. Loop: "E ricorda..." torna a "esci alle 19:00". File: `eo-serale/renders/eo-serale-9x16.mp4`.
+
+**TikTok**
+```text
+Esci dal lavoro alle 7, alle 8 sei sul lettino. Essenza d'Oriente è aperto tutti i giorni fino alle 22:30. "Non ho tempo" non vale più.
+#massaggi #dopolavoro #alessandria #essenzadoriente
+```
+
+**Instagram**
+```text
+Esci dal lavoro alle 7. Alle 8 sei sul lettino.
+
+Da Essenza d'Oriente siamo aperti tutti i giorni, dalle 9:30 alle 22:30.
+Quindi "non ho tempo" non vale più.
+
+• Collo bloccato dopo 8 ore al computer? Massaggio con oli essenziali, per cervicale e schiena.
+• Vuoi una pressione vera? Tuina Shiatsu, lungo i meridiani.
+• In piedi tutto il giorno? Riflessologia plantare.
+• Oppure spegni tutto per un'ora e mezza con il massaggio Spa.
+
+Scrivici su WhatsApp, anche all'ultimo momento, e ti diciamo se c'è posto stasera.
+
+📍 Via San Lorenzo 46, Alessandria
+📲 WhatsApp 331 715 3533 · tutti i giorni 9:30 – 22:30
+
+Trattamenti olistici per il benessere, non prestazioni sanitarie.
+#massaggi #dopolavoro #benessere #relax #alessandria #essenzadoriente
+```
+
+---
+
+## 88. Essenza d'Oriente: 4 cose da sapere prima del tuo primo massaggio (veloce, loop)
+
+Video per la cliente Essenza d'Oriente, ritmo veloce: un cambio di scena ogni 1,9 secondi circa con animazioni dentro ogni scena, un suono su ogni stacco. Hook nel primo secondo: massaggio reale + "MAI FATTO UN MASSAGGIO DA NOI?" + colpo di basso. Poi numeri 1-4: aperti tutti i giorni 9:30 - 22:30; prenoti con un messaggio su WhatsApp; scegli tra i 4 trattamenti; Via San Lorenzo 46 con pin; 5,0 stelle e 146 recensioni Google. Loop: "Perché se non sei mai venuto..." torna alla domanda iniziale. File: `eo-primo/renders/eo-primo-9x16.mp4`.
+
+**TikTok**
+```text
+Mai fatto un massaggio da Essenza d'Oriente? 4 cose da sapere in 30 secondi: orari, come prenoti, i trattamenti e dove siamo.
+#primomassaggio #massaggi #alessandria #essenzadoriente
+```
+
+**Instagram**
+```text
+Non hai mai fatto un massaggio da noi? 4 cose da sapere, veloci 👇
+
+1. Siamo aperti tutti i giorni, dalle 9:30 alle 22:30.
+2. Prenoti in un attimo, con un messaggio su WhatsApp.
+3. Scegli tu il trattamento: oli essenziali per cervicale e schiena, Tuina Shiatsu lungo i meridiani, riflessologia plantare o massaggio Spa da un'ora e mezza.
+4. Ci trovi in Via San Lorenzo 46, ad Alessandria. 5 stelle su Google, con 146 recensioni.
+
+Adesso sai tutto. Scrivici su WhatsApp e prenota il tuo primo massaggio.
+
+📍 Via San Lorenzo 46, Alessandria
+📲 WhatsApp 331 715 3533 · tutti i giorni 9:30 – 22:30
+
+Trattamenti olistici per il benessere, non prestazioni sanitarie.
+#primomassaggio #massaggi #benessere #relax #alessandria #essenzadoriente
 ```

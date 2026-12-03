@@ -77,3 +77,27 @@ def S(R, sid, k0, k1, body, js, fx=(), tr='P', ink=False, css='', snd='whoosh-sh
          'N': ''}.get(tr) or f'    enter(tl, "#{sid}-st", "{tr}");\n'
     fxs = ([(snd, k0, -0.04, 0.2)] if snd else []) + list(fx)
     R.add(sid, k0, k1, body + f'\n      <div class="flash" id="{sid}-fl"></div>', t + js, CSSF + css, fxs, ink, cam)
+
+# --- info pieces: week row, numbered badge, chat bubble, map pin, Google stars ---
+def week(p, top, color=PAPER, on='#EAD9A0'):
+    """seven day tiles L M M G V S D; each is #{p}-d{k}"""
+    days = 'LMMGVSD'; w = 118; gap = 18; x0 = (1080 - 7 * w - 6 * gap) // 2
+    return ''.join(f'<div id="{p}-d{k}" style="position:absolute;left:{x0 + k * (w + gap)}px;top:{top}px;width:{w}px;height:{w}px;border-radius:26px;'
+                   f'background:{on};color:{INK};font:800 64px/{w}px Jost;text-align:center" data-layout-allow-overlap>{d}</div>' for k, d in enumerate(days))
+
+def badge(i, n, left=440, top=230, d=200, bg=CUORE):
+    return (f'<div id="{i}" style="position:absolute;left:{left}px;top:{top}px;width:{d}px;height:{d}px;border-radius:50%;background:{bg};color:{PAPER};'
+            f'font:600 {round(d*0.62)}px/{d}px Fraunces;text-align:center;box-shadow:0 20px 50px -14px rgba(0,0,0,0.6)" data-layout-allow-overlap>{n}</div>')
+
+def bubble(i, text, top, me=True):
+    bg, col, side = ('#DCF8C6', INK, 'right:90px;border-radius:44px 44px 8px 44px') if me else (PAPER, INK, 'left:90px;border-radius:44px 44px 44px 8px')
+    return f'<div id="{i}" style="position:absolute;{side};top:{top}px;max-width:820px;padding:30px 44px;background:{bg};color:{col};font:500 56px/1.2 Jost;box-shadow:0 20px 50px -18px rgba(0,0,0,0.6)" data-layout-allow-overlap>{text}</div>'
+
+def pin(i, left=390, top=560, s=300, color=CUORE):
+    return (f'<svg id="{i}" viewBox="0 0 100 130" width="{s}" height="{s*1.3:.0f}" style="position:absolute;left:{left}px;top:{top}px" data-layout-allow-overlap>'
+            f'<path d="M50 126 C50 126 8 74 8 46 A42 42 0 0 1 92 46 C92 74 50 126 50 126 Z" fill="{color}" stroke="{PAPER}" stroke-width="4"/><circle cx="50" cy="46" r="17" fill="{PAPER}"/></svg>')
+
+def stars(p, top, s=150, color='#F4C542'):
+    gap = 20; x0 = (1080 - 5 * s - 4 * gap) // 2
+    return ''.join(f'<svg id="{p}-s{k}" class="{p}-st" viewBox="0 0 24 24" width="{s}" height="{s}" style="position:absolute;left:{x0 + k * (s + gap)}px;top:{top}px" data-layout-allow-overlap>'
+                   f'<path d="M12 1.5 L15 8.6 L22.6 9.2 L16.8 14.2 L18.6 21.6 L12 17.6 L5.4 21.6 L7.2 14.2 L1.4 9.2 L9 8.6 Z" fill="{color}"/></svg>' for k in range(5))

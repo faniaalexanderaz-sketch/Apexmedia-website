@@ -1,0 +1,572 @@
+[
+  {
+    "text": "Eschi",
+    "start": 0,
+    "end": 0.35,
+    "id": "w0"
+  },
+  {
+    "text": "dal",
+    "start": 0.35,
+    "end": 0.53,
+    "id": "w1"
+  },
+  {
+    "text": "lavoro",
+    "start": 0.58,
+    "end": 0.99,
+    "id": "w2"
+  },
+  {
+    "text": "alle",
+    "start": 0.99,
+    "end": 1.18,
+    "id": "w3"
+  },
+  {
+    "text": "7,",
+    "start": 1.31,
+    "end": 1.63,
+    "id": "w4"
+  },
+  {
+    "text": "alle",
+    "start": 1.63,
+    "end": 1.85,
+    "id": "w5"
+  },
+  {
+    "text": "8",
+    "start": 1.97,
+    "end": 2.08,
+    "id": "w6"
+  },
+  {
+    "text": "sei",
+    "start": 2.21,
+    "end": 2.34,
+    "id": "w7"
+  },
+  {
+    "text": "sul",
+    "start": 2.34,
+    "end": 2.55,
+    "id": "w8"
+  },
+  {
+    "text": "lettino.",
+    "start": 2.55,
+    "end": 3.14,
+    "id": "w9"
+  },
+  {
+    "text": "Da",
+    "start": 3.17,
+    "end": 3.25,
+    "id": "w10"
+  },
+  {
+    "text": "Essenza",
+    "start": 3.25,
+    "end": 3.63,
+    "id": "w11"
+  },
+  {
+    "text": "d'Oriente",
+    "start": 3.63,
+    "end": 4.06,
+    "id": "w12"
+  },
+  {
+    "text": "siamo",
+    "start": 4.14,
+    "end": 4.38,
+    "id": "w13"
+  },
+  {
+    "text": "aperti",
+    "start": 4.38,
+    "end": 4.76,
+    "id": "w14"
+  },
+  {
+    "text": "tutti",
+    "start": 4.76,
+    "end": 5.08,
+    "id": "w15"
+  },
+  {
+    "text": "i",
+    "start": 5.08,
+    "end": 5.16,
+    "id": "w16"
+  },
+  {
+    "text": "giorni,",
+    "start": 5.16,
+    "end": 5.65,
+    "id": "w17"
+  },
+  {
+    "text": "dalle",
+    "start": 5.65,
+    "end": 5.95,
+    "id": "w18"
+  },
+  {
+    "text": "9",
+    "start": 5.95,
+    "end": 6.12,
+    "id": "w19"
+  },
+  {
+    "text": "e",
+    "start": 6.12,
+    "end": 6.19,
+    "id": "w20"
+  },
+  {
+    "text": "mezza",
+    "start": 6.19,
+    "end": 6.49,
+    "id": "w21"
+  },
+  {
+    "text": "del",
+    "start": 6.49,
+    "end": 6.56,
+    "id": "w22"
+  },
+  {
+    "text": "mattino",
+    "start": 6.69,
+    "end": 7.01,
+    "id": "w23"
+  },
+  {
+    "text": "alle",
+    "start": 7.13,
+    "end": 7.24,
+    "id": "w24"
+  },
+  {
+    "text": "10",
+    "start": 7.37,
+    "end": 7.7,
+    "id": "w25"
+  },
+  {
+    "text": "e",
+    "start": 7.7,
+    "end": 7.76,
+    "id": "w26"
+  },
+  {
+    "text": "mezza",
+    "start": 7.76,
+    "end": 8.05,
+    "id": "w27"
+  },
+  {
+    "text": "di",
+    "start": 8.05,
+    "end": 8.18,
+    "id": "w28"
+  },
+  {
+    "text": "sera.",
+    "start": 8.33,
+    "end": 8.7,
+    "id": "w29"
+  },
+  {
+    "text": "Quindi",
+    "start": 8.75,
+    "end": 9.21,
+    "id": "w30"
+  },
+  {
+    "text": "non",
+    "start": 9.3,
+    "end": 9.51,
+    "id": "w31"
+  },
+  {
+    "text": "ho",
+    "start": 9.51,
+    "end": 9.63,
+    "id": "w32"
+  },
+  {
+    "text": "tempo,",
+    "start": 9.67,
+    "end": 10.32,
+    "id": "w33"
+  },
+  {
+    "text": "non",
+    "start": 10.32,
+    "end": 10.33,
+    "id": "w34"
+  },
+  {
+    "text": "vale",
+    "start": 10.36,
+    "end": 10.76,
+    "id": "w35"
+  },
+  {
+    "text": "più.",
+    "start": 10.76,
+    "end": 11.36,
+    "id": "w36"
+  },
+  {
+    "text": "Collo",
+    "start": 11.36,
+    "end": 11.61,
+    "id": "w37"
+  },
+  {
+    "text": "bloccato",
+    "start": 11.66,
+    "end": 12.01,
+    "id": "w38"
+  },
+  {
+    "text": "dopo",
+    "start": 12.01,
+    "end": 12.21,
+    "id": "w39"
+  },
+  {
+    "text": "otto",
+    "start": 12.21,
+    "end": 12.41,
+    "id": "w40"
+  },
+  {
+    "text": "ore",
+    "start": 12.41,
+    "end": 12.44,
+    "id": "w41"
+  },
+  {
+    "text": "al",
+    "start": 12.57,
+    "end": 12.66,
+    "id": "w42"
+  },
+  {
+    "text": "computer?",
+    "start": 12.66,
+    "end": 13.21,
+    "id": "w43"
+  },
+  {
+    "text": "Massaggio",
+    "start": 13.21,
+    "end": 13.67,
+    "id": "w44"
+  },
+  {
+    "text": "con",
+    "start": 13.67,
+    "end": 13.82,
+    "id": "w45"
+  },
+  {
+    "text": "oli",
+    "start": 13.82,
+    "end": 13.96,
+    "id": "w46"
+  },
+  {
+    "text": "essenziali",
+    "start": 13.98,
+    "end": 14.42,
+    "id": "w47"
+  },
+  {
+    "text": "per",
+    "start": 14.5,
+    "end": 14.72,
+    "id": "w48"
+  },
+  {
+    "text": "cervicale",
+    "start": 14.72,
+    "end": 15.25,
+    "id": "w49"
+  },
+  {
+    "text": "e",
+    "start": 15.3,
+    "end": 15.35,
+    "id": "w50"
+  },
+  {
+    "text": "schiena.",
+    "start": 15.35,
+    "end": 15.91,
+    "id": "w51"
+  },
+  {
+    "text": "Vuoi",
+    "start": 16.02,
+    "end": 16.24,
+    "id": "w52"
+  },
+  {
+    "text": "una",
+    "start": 16.25,
+    "end": 16.42,
+    "id": "w53"
+  },
+  {
+    "text": "pressione",
+    "start": 16.42,
+    "end": 16.97,
+    "id": "w54"
+  },
+  {
+    "text": "vera?",
+    "start": 16.97,
+    "end": 17.36,
+    "id": "w55"
+  },
+  {
+    "text": "Tui",
+    "start": 17.45,
+    "end": 17.57,
+    "id": "w56"
+  },
+  {
+    "text": "na",
+    "start": 17.57,
+    "end": 17.69,
+    "id": "w57"
+  },
+  {
+    "text": "shiatsu",
+    "start": 17.69,
+    "end": 18.09,
+    "id": "w58"
+  },
+  {
+    "text": "lungo",
+    "start": 18.11,
+    "end": 18.48,
+    "id": "w59"
+  },
+  {
+    "text": "i",
+    "start": 18.48,
+    "end": 18.51,
+    "id": "w60"
+  },
+  {
+    "text": "meridiani.",
+    "start": 18.53,
+    "end": 19.16,
+    "id": "w61"
+  },
+  {
+    "text": "In",
+    "start": 19.16,
+    "end": 19.28,
+    "id": "w62"
+  },
+  {
+    "text": "piedi",
+    "start": 19.28,
+    "end": 19.6,
+    "id": "w63"
+  },
+  {
+    "text": "tutto",
+    "start": 19.6,
+    "end": 19.9,
+    "id": "w64"
+  },
+  {
+    "text": "il",
+    "start": 19.9,
+    "end": 20.02,
+    "id": "w65"
+  },
+  {
+    "text": "giorno?",
+    "start": 20.02,
+    "end": 20.56,
+    "id": "w66"
+  },
+  {
+    "text": "Riflessologia",
+    "start": 20.56,
+    "end": 21.34,
+    "id": "w67"
+  },
+  {
+    "text": "a",
+    "start": 21.34,
+    "end": 21.4,
+    "id": "w68"
+  },
+  {
+    "text": "plantare.",
+    "start": 21.4,
+    "end": 22.05,
+    "id": "w69"
+  },
+  {
+    "text": "Oppure",
+    "start": 22.05,
+    "end": 22.42,
+    "id": "w70"
+  },
+  {
+    "text": "spegni",
+    "start": 22.42,
+    "end": 22.78,
+    "id": "w71"
+  },
+  {
+    "text": "tutto",
+    "start": 22.78,
+    "end": 23.08,
+    "id": "w72"
+  },
+  {
+    "text": "per",
+    "start": 23.08,
+    "end": 23.26,
+    "id": "w73"
+  },
+  {
+    "text": "un'ora",
+    "start": 23.26,
+    "end": 23.61,
+    "id": "w74"
+  },
+  {
+    "text": "e",
+    "start": 23.61,
+    "end": 23.66,
+    "id": "w75"
+  },
+  {
+    "text": "mezza",
+    "start": 23.73,
+    "end": 24.07,
+    "id": "w76"
+  },
+  {
+    "text": "con",
+    "start": 24.12,
+    "end": 24.24,
+    "id": "w77"
+  },
+  {
+    "text": "il",
+    "start": 24.24,
+    "end": 24.35,
+    "id": "w78"
+  },
+  {
+    "text": "massaggio",
+    "start": 24.35,
+    "end": 24.85,
+    "id": "w79"
+  },
+  {
+    "text": "spa.",
+    "start": 24.85,
+    "end": 25.17,
+    "id": "w80"
+  },
+  {
+    "text": "Scrivici",
+    "start": 25.17,
+    "end": 25.59,
+    "id": "w81"
+  },
+  {
+    "text": "su",
+    "start": 25.59,
+    "end": 25.65,
+    "id": "w82"
+  },
+  {
+    "text": "WhatsApp,",
+    "start": 25.77,
+    "end": 26.26,
+    "id": "w83"
+  },
+  {
+    "text": "anche",
+    "start": 26.26,
+    "end": 26.54,
+    "id": "w84"
+  },
+  {
+    "text": "all'ultimo",
+    "start": 26.54,
+    "end": 27.06,
+    "id": "w85"
+  },
+  {
+    "text": "momento,",
+    "start": 27.07,
+    "end": 27.57,
+    "id": "w86"
+  },
+  {
+    "text": "e",
+    "start": 27.57,
+    "end": 27.6,
+    "id": "w87"
+  },
+  {
+    "text": "ti",
+    "start": 27.63,
+    "end": 27.73,
+    "id": "w88"
+  },
+  {
+    "text": "diciamo",
+    "start": 27.73,
+    "end": 28.23,
+    "id": "w89"
+  },
+  {
+    "text": "se",
+    "start": 28.23,
+    "end": 28.3,
+    "id": "w90"
+  },
+  {
+    "text": "c'è",
+    "start": 28.36,
+    "end": 28.5,
+    "id": "w91"
+  },
+  {
+    "text": "posto",
+    "start": 28.5,
+    "end": 28.81,
+    "id": "w92"
+  },
+  {
+    "text": "stasera.",
+    "start": 28.83,
+    "end": 29.5,
+    "id": "w93"
+  },
+  {
+    "text": "Ericorda...",
+    "start": 29.5,
+    "end": 30,
+    "id": "w94"
+  }
+]

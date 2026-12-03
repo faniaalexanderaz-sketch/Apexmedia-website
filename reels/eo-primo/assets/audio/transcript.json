@@ -1,0 +1,584 @@
+[
+  {
+    "text": "Non",
+    "start": 0,
+    "end": 0.15,
+    "id": "w0"
+  },
+  {
+    "text": "hai",
+    "start": 0.15,
+    "end": 0.3,
+    "id": "w1"
+  },
+  {
+    "text": "mai",
+    "start": 0.3,
+    "end": 0.41,
+    "id": "w2"
+  },
+  {
+    "text": "fatto",
+    "start": 0.52,
+    "end": 0.71,
+    "id": "w3"
+  },
+  {
+    "text": "un",
+    "start": 0.71,
+    "end": 0.81,
+    "id": "w4"
+  },
+  {
+    "text": "massaggio",
+    "start": 0.81,
+    "end": 1.28,
+    "id": "w5"
+  },
+  {
+    "text": "da",
+    "start": 1.28,
+    "end": 1.38,
+    "id": "w6"
+  },
+  {
+    "text": "noi?",
+    "start": 1.38,
+    "end": 1.62,
+    "id": "w7"
+  },
+  {
+    "text": "Quattro",
+    "start": 1.78,
+    "end": 2.14,
+    "id": "w8"
+  },
+  {
+    "text": "cose",
+    "start": 2.14,
+    "end": 2.38,
+    "id": "w9"
+  },
+  {
+    "text": "da",
+    "start": 2.38,
+    "end": 2.5,
+    "id": "w10"
+  },
+  {
+    "text": "sapere,",
+    "start": 2.5,
+    "end": 2.99,
+    "id": "w11"
+  },
+  {
+    "text": "veloci.",
+    "start": 2.99,
+    "end": 3.44,
+    "id": "w12"
+  },
+  {
+    "text": "1.",
+    "start": 3.44,
+    "end": 3.78,
+    "id": "w13"
+  },
+  {
+    "text": "Siamo",
+    "start": 3.78,
+    "end": 4,
+    "id": "w14"
+  },
+  {
+    "text": "aperti",
+    "start": 4.11,
+    "end": 4.38,
+    "id": "w15"
+  },
+  {
+    "text": "tutti",
+    "start": 4.38,
+    "end": 4.65,
+    "id": "w16"
+  },
+  {
+    "text": "i",
+    "start": 4.66,
+    "end": 4.71,
+    "id": "w17"
+  },
+  {
+    "text": "giorni,",
+    "start": 4.71,
+    "end": 5.07,
+    "id": "w18"
+  },
+  {
+    "text": "dalle",
+    "start": 5.2,
+    "end": 5.42,
+    "id": "w19"
+  },
+  {
+    "text": "9.30",
+    "start": 5.42,
+    "end": 6.1,
+    "id": "w20"
+  },
+  {
+    "text": "alle",
+    "start": 6.1,
+    "end": 6.23,
+    "id": "w21"
+  },
+  {
+    "text": "10.30",
+    "start": 6.37,
+    "end": 7.15,
+    "id": "w22"
+  },
+  {
+    "text": "di",
+    "start": 7.15,
+    "end": 7.34,
+    "id": "w23"
+  },
+  {
+    "text": "sera.",
+    "start": 7.34,
+    "end": 7.71,
+    "id": "w24"
+  },
+  {
+    "text": "2.",
+    "start": 7.72,
+    "end": 8.04,
+    "id": "w25"
+  },
+  {
+    "text": "Prenoti",
+    "start": 8.04,
+    "end": 8.4,
+    "id": "w26"
+  },
+  {
+    "text": "in",
+    "start": 8.41,
+    "end": 8.52,
+    "id": "w27"
+  },
+  {
+    "text": "un",
+    "start": 8.52,
+    "end": 8.62,
+    "id": "w28"
+  },
+  {
+    "text": "attimo,",
+    "start": 8.63,
+    "end": 9.06,
+    "id": "w29"
+  },
+  {
+    "text": "con",
+    "start": 9.06,
+    "end": 9.21,
+    "id": "w30"
+  },
+  {
+    "text": "un",
+    "start": 9.21,
+    "end": 9.33,
+    "id": "w31"
+  },
+  {
+    "text": "messaggio",
+    "start": 9.33,
+    "end": 9.81,
+    "id": "w32"
+  },
+  {
+    "text": "su",
+    "start": 9.82,
+    "end": 9.91,
+    "id": "w33"
+  },
+  {
+    "text": "WhatsApp.",
+    "start": 9.94,
+    "end": 10.44,
+    "id": "w34"
+  },
+  {
+    "text": "3.",
+    "start": 10.44,
+    "end": 10.82,
+    "id": "w35"
+  },
+  {
+    "text": "Scegli",
+    "start": 10.82,
+    "end": 11.2,
+    "id": "w36"
+  },
+  {
+    "text": "tu",
+    "start": 11.2,
+    "end": 11.33,
+    "id": "w37"
+  },
+  {
+    "text": "il",
+    "start": 11.33,
+    "end": 11.46,
+    "id": "w38"
+  },
+  {
+    "text": "trattamento,",
+    "start": 11.46,
+    "end": 12.3,
+    "id": "w39"
+  },
+  {
+    "text": "oli",
+    "start": 12.3,
+    "end": 12.48,
+    "id": "w40"
+  },
+  {
+    "text": "essenziali",
+    "start": 12.52,
+    "end": 13.12,
+    "id": "w41"
+  },
+  {
+    "text": "per",
+    "start": 13.12,
+    "end": 13.23,
+    "id": "w42"
+  },
+  {
+    "text": "cervicale",
+    "start": 13.37,
+    "end": 13.89,
+    "id": "w43"
+  },
+  {
+    "text": "e",
+    "start": 13.92,
+    "end": 13.95,
+    "id": "w44"
+  },
+  {
+    "text": "schiena.",
+    "start": 13.95,
+    "end": 14.55,
+    "id": "w45"
+  },
+  {
+    "text": "Tui",
+    "start": 14.56,
+    "end": 14.74,
+    "id": "w46"
+  },
+  {
+    "text": "na",
+    "start": 14.74,
+    "end": 14.86,
+    "id": "w47"
+  },
+  {
+    "text": "shiatsu,",
+    "start": 14.86,
+    "end": 15.41,
+    "id": "w48"
+  },
+  {
+    "text": "lungo",
+    "start": 15.41,
+    "end": 15.72,
+    "id": "w49"
+  },
+  {
+    "text": "i",
+    "start": 15.72,
+    "end": 15.77,
+    "id": "w50"
+  },
+  {
+    "text": "meridiani,",
+    "start": 15.78,
+    "end": 16.42,
+    "id": "w51"
+  },
+  {
+    "text": "riflessologia",
+    "start": 16.52,
+    "end": 17.26,
+    "id": "w52"
+  },
+  {
+    "text": "plantare",
+    "start": 17.29,
+    "end": 17.87,
+    "id": "w53"
+  },
+  {
+    "text": "o",
+    "start": 17.87,
+    "end": 18.04,
+    "id": "w54"
+  },
+  {
+    "text": "il",
+    "start": 18.04,
+    "end": 18.07,
+    "id": "w55"
+  },
+  {
+    "text": "massaggio",
+    "start": 18.07,
+    "end": 18.55,
+    "id": "w56"
+  },
+  {
+    "text": "spa,",
+    "start": 18.55,
+    "end": 18.8,
+    "id": "w57"
+  },
+  {
+    "text": "da",
+    "start": 18.81,
+    "end": 18.84,
+    "id": "w58"
+  },
+  {
+    "text": "un'ora",
+    "start": 18.93,
+    "end": 19.16,
+    "id": "w59"
+  },
+  {
+    "text": "e",
+    "start": 19.16,
+    "end": 19.28,
+    "id": "w60"
+  },
+  {
+    "text": "mezza.",
+    "start": 19.28,
+    "end": 20.28,
+    "id": "w61"
+  },
+  {
+    "text": "4.",
+    "start": 20.28,
+    "end": 20.62,
+    "id": "w62"
+  },
+  {
+    "text": "Ci",
+    "start": 20.62,
+    "end": 20.73,
+    "id": "w63"
+  },
+  {
+    "text": "trovi",
+    "start": 20.73,
+    "end": 20.9,
+    "id": "w64"
+  },
+  {
+    "text": "in",
+    "start": 21.06,
+    "end": 21.12,
+    "id": "w65"
+  },
+  {
+    "text": "via",
+    "start": 21.12,
+    "end": 21.29,
+    "id": "w66"
+  },
+  {
+    "text": "San",
+    "start": 21.29,
+    "end": 21.46,
+    "id": "w67"
+  },
+  {
+    "text": "Lorenzo",
+    "start": 21.46,
+    "end": 21.86,
+    "id": "w68"
+  },
+  {
+    "text": "46,",
+    "start": 21.86,
+    "end": 22.32,
+    "id": "w69"
+  },
+  {
+    "text": "ad",
+    "start": 22.32,
+    "end": 22.44,
+    "id": "w70"
+  },
+  {
+    "text": "Alessandria.",
+    "start": 22.52,
+    "end": 23.24,
+    "id": "w71"
+  },
+  {
+    "text": "5",
+    "start": 23.24,
+    "end": 23.45,
+    "id": "w72"
+  },
+  {
+    "text": "stelle",
+    "start": 23.45,
+    "end": 23.79,
+    "id": "w73"
+  },
+  {
+    "text": "su",
+    "start": 23.91,
+    "end": 24,
+    "id": "w74"
+  },
+  {
+    "text": "Google,",
+    "start": 24,
+    "end": 24.55,
+    "id": "w75"
+  },
+  {
+    "text": "con",
+    "start": 24.55,
+    "end": 24.75,
+    "id": "w76"
+  },
+  {
+    "text": "146",
+    "start": 24.75,
+    "end": 25.38,
+    "id": "w77"
+  },
+  {
+    "text": "recensioni.",
+    "start": 25.38,
+    "end": 26.32,
+    "id": "w78"
+  },
+  {
+    "text": "Adesso",
+    "start": 26.32,
+    "end": 26.54,
+    "id": "w79"
+  },
+  {
+    "text": "sai",
+    "start": 26.72,
+    "end": 26.9,
+    "id": "w80"
+  },
+  {
+    "text": "tutto.",
+    "start": 26.9,
+    "end": 27.44,
+    "id": "w81"
+  },
+  {
+    "text": "Scrivici",
+    "start": 27.44,
+    "end": 27.84,
+    "id": "w82"
+  },
+  {
+    "text": "su",
+    "start": 27.97,
+    "end": 28.07,
+    "id": "w83"
+  },
+  {
+    "text": "WhatsApp",
+    "start": 28.07,
+    "end": 28.64,
+    "id": "w84"
+  },
+  {
+    "text": "e",
+    "start": 28.64,
+    "end": 28.7,
+    "id": "w85"
+  },
+  {
+    "text": "prenota",
+    "start": 28.7,
+    "end": 29.12,
+    "id": "w86"
+  },
+  {
+    "text": "il",
+    "start": 29.12,
+    "end": 29.22,
+    "id": "w87"
+  },
+  {
+    "text": "tuo",
+    "start": 29.22,
+    "end": 29.38,
+    "id": "w88"
+  },
+  {
+    "text": "primo",
+    "start": 29.38,
+    "end": 29.65,
+    "id": "w89"
+  },
+  {
+    "text": "massaggio.",
+    "start": 29.65,
+    "end": 30.32,
+    "id": "w90"
+  },
+  {
+    "text": "Perché",
+    "start": 30.32,
+    "end": 30.6,
+    "id": "w91"
+  },
+  {
+    "text": "se",
+    "start": 30.6,
+    "end": 30.7,
+    "id": "w92"
+  },
+  {
+    "text": "non",
+    "start": 30.7,
+    "end": 30.74,
+    "id": "w93"
+  },
+  {
+    "text": "sei",
+    "start": 30.9,
+    "end": 30.98,
+    "id": "w94"
+  },
+  {
+    "text": "mai",
+    "start": 30.98,
+    "end": 31.12,
+    "id": "w95"
+  },
+  {
+    "text": "venuto...",
+    "start": 31.12,
+    "end": 31.87,
+    "id": "w96"
+  }
+]
