@@ -47,6 +47,13 @@ export const showcase: ShowcaseItem[] = [
     fallback: "attounico",
   },
   {
+    image: "/showcase/sito-6.jpg",
+    name: "YBD Studio",
+    work: "Sito con telefoni e laptop animati in 3D, calcolo del risparmio e richiesta del primo video online",
+    url: "https://ybd-studio.vercel.app",
+    fallback: "ybd",
+  },
+  {
     image: "/showcase/sito-5.jpg",
     name: "Star Clean",
     work: "Sito orientato ai preventivi, con richiesta in tre domande e confronto prima e dopo",

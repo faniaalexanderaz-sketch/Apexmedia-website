@@ -60,6 +60,16 @@ export const portfolio: PortfolioItem[] = [
     shots: { ...shot("attounico"), full: { src: "/work/attounico-full.webp", width: 1200, height: 5579 } },
   },
   {
+    slug: "ybd",
+    name: "YBD Studio",
+    sector: "Studio di produzione video in abbonamento",
+    work: "Sito con telefoni e laptop animati in 3D, calcolo del risparmio e richiesta del primo video online",
+    url: "https://ybd-studio.vercel.app",
+    domain: "ybd-studio.vercel.app",
+    caption: "YBD Studio — sito e richieste del primo video",
+    shots: { ...shot("ybd"), full: { src: "/work/ybd-full.webp", width: 1200, height: 13083 } },
+  },
+  {
     slug: "starclean",
     name: "Star Clean",
     sector: "Impresa di pulizie civili e industriali",
