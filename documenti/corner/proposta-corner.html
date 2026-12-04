@@ -2,371 +2,298 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<title>CORNER Concept Store · Proposta Apex Media</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>CORNER Concept Store · Proposta sito e-commerce · Apex Media</title>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   @page { size: A4; margin: 0; }
   :root{
     --crema:#e9e4d8; --carta:#f2eee4; --ombra:#ddd6c6; --oliva:#6b6a4e; --terracotta:#a8694a;
     --marrone:#6b4330; --ocra:#b3934f; --verde:#1e3326; --notte:#10201a; --arancio:#e2581c;
-    --ruggine:#9a4a30; --rosa:#d2a99b; --linea:rgba(107,67,48,.22);
+    --rosa:#d2a99b; --linea:rgba(107,67,48,.22);
     --display:"Bodoni Moda",Didot,serif; --sans:"Montserrat",Arial,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{background:#cfc8b8}
-  body{font-family:var(--sans);color:var(--verde);-webkit-font-smoothing:antialiased;font-size:8.6pt;line-height:1.55}
+  body{font-family:var(--sans);color:var(--verde);-webkit-font-smoothing:antialiased;font-size:10pt;line-height:1.5}
   .page{width:210mm;height:297mm;background:var(--crema);position:relative;overflow:hidden;margin:0 auto 10mm;page-break-after:always;display:flex;flex-direction:column}
   @media print{ html,body{background:var(--crema)} .page{margin:0} }
-  .pad{padding:0 15mm}
 
-  /* testata */
-  .testata{display:flex;align-items:center;justify-content:space-between;padding:9mm 15mm 5mm;border-bottom:1px solid var(--linea)}
+  .testata{display:flex;align-items:center;justify-content:space-between;padding:8mm 14mm 4.5mm;border-bottom:1px solid var(--linea)}
   .apex{display:flex;align-items:center;gap:3mm}
-  .apex img{width:13mm;height:13mm}
-  .apex b{display:block;font-weight:700;letter-spacing:.22em;font-size:7.6pt}
-  .apex span{display:block;font-size:6.4pt;letter-spacing:.24em;color:var(--marrone);text-transform:uppercase}
-  .rif{text-align:right;font-size:6.6pt;letter-spacing:.2em;text-transform:uppercase;color:var(--marrone);line-height:1.7}
-  .rif strong{color:var(--verde);font-weight:700}
+  .apex img{width:12.5mm;height:12.5mm}
+  .apex b{display:block;font-weight:700;letter-spacing:.2em;font-size:8.6pt}
+  .apex span{display:block;font-size:7pt;letter-spacing:.2em;color:var(--marrone);text-transform:uppercase}
+  .rif{text-align:right;font-size:7.4pt;letter-spacing:.16em;text-transform:uppercase;color:var(--marrone);line-height:1.6}
+  .rif strong{color:var(--verde)}
+  .fascia{height:11mm;background:url(img/parati-fascia.svg) repeat-x left center/auto 100%;border-bottom:1px solid var(--linea)}
 
-  .occhiello{font-size:6.8pt;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--marrone)}
-  .titolo{font-family:var(--display);font-weight:500;line-height:.98;letter-spacing:-.005em;font-optical-sizing:auto}
-  .corsivo{font-family:var(--display);font-style:italic;font-weight:400}
-  h2.titolo{font-size:25pt;margin-top:1.5mm}
-  p{color:var(--marrone)}
-  p strong,li strong{color:var(--verde);font-weight:700}
+  .corpo{padding:0 14mm}
+  .sez{display:flex;align-items:center;gap:3mm;margin-bottom:2mm}
+  .sez .n{display:inline-flex;align-items:center;justify-content:center;height:6mm;min-width:10mm;border-radius:99px;background:var(--verde);color:var(--crema);font-size:8pt;font-weight:700;letter-spacing:.06em}
+  .sez .t{font-size:8pt;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--marrone)}
+  h1,h2{font-family:var(--display);font-weight:500;line-height:1;letter-spacing:-.005em}
+  h2{font-size:27pt}
+  h2 em,h1 em{font-style:italic;font-weight:400;color:var(--terracotta)}
+  .lead{font-size:10.5pt;color:var(--marrone);margin-top:2.5mm;max-width:150mm}
+  .lead strong{color:var(--verde)}
 
-  .num{display:inline-flex;align-items:center;justify-content:center;min-width:8mm;height:4.6mm;border-radius:99px;background:var(--verde);color:var(--crema);font-size:6.6pt;font-weight:700;letter-spacing:.06em;padding:0 2mm;margin-right:2mm;vertical-align:1px}
-  .fascia{height:13mm;background:url(img/parati-fascia.svg) repeat-x left center/auto 100%;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
-  .piede{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:4mm 15mm 7mm;font-size:6.4pt;letter-spacing:.2em;text-transform:uppercase;color:var(--marrone)}
-  .piede .pillole{display:flex;gap:1.6mm}
-  .piede .pillole i{width:1.6mm;height:3.4mm;border-radius:99px;display:block}
+  .piede{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:4mm 14mm 6.5mm;font-size:7pt;letter-spacing:.18em;text-transform:uppercase;color:var(--marrone);border-top:1px solid var(--linea)}
+  .pillole{display:flex;gap:1.6mm}
+  .pillole i{width:1.7mm;height:3.6mm;border-radius:99px;display:block}
 
-  /* PAGINA 1 */
-  .apertura{display:grid;grid-template-columns:1.12fr .88fr;gap:8mm;padding:7mm 15mm 0}
-  .apertura h1{font-size:35pt;margin:2.5mm 0 3mm;white-space:nowrap}
-  .apertura h1 em{font-style:italic;font-weight:400;color:var(--terracotta)}
-  .sottotitolo{font-family:var(--display);font-style:italic;font-size:12pt;color:var(--verde);line-height:1.3;margin-bottom:3mm}
-  .apertura p{font-size:8.4pt;margin-bottom:2.2mm}
-  .foto{position:relative;background:var(--ombra);overflow:hidden}
-  .foto img{width:100%;height:100%;object-fit:cover;display:block}
-  .eroe{height:112mm;border:1px solid var(--linea)}
-  .didascalia{font-size:6.6pt;color:var(--marrone);margin-top:1.5mm}
-  .qr{display:flex;gap:3.5mm;align-items:center;margin-top:3mm;padding:3mm;border:1px solid var(--verde);border-radius:3mm;background:var(--carta)}
-  .qr img{width:16mm;height:16mm}
-  .qr b{display:block;font-family:var(--display);font-size:12pt;font-weight:600;line-height:1.1}
-  .qr span{display:block;font-size:7pt;color:var(--marrone);margin-top:1mm}
-  .qr u{text-decoration:none;font-weight:700;color:var(--verde);letter-spacing:.01em}
+  /* ---------- PAGINA 1 ---------- */
+  .copertina{display:grid;grid-template-columns:1fr 70mm;gap:8mm;padding:8mm 14mm 0}
+  .copertina .occ{font-size:8pt;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--marrone)}
+  .copertina h1{font-size:42pt;margin:3mm 0 4mm}
+  .copertina .sotto{font-size:11.5pt;color:var(--marrone);line-height:1.5}
+  .copertina .sotto strong{color:var(--verde)}
+  .qr{display:flex;gap:4mm;align-items:center;margin-top:6mm;padding:3.5mm 4mm;border:1.5px solid var(--verde);border-radius:3mm;background:var(--carta)}
+  .qr img{width:20mm;height:20mm}
+  .qr b{display:block;font-size:11pt;font-weight:700}
+  .qr span{display:block;font-size:9pt;color:var(--marrone);margin-top:.6mm}
+  .qr u{text-decoration:none;font-weight:700;color:var(--verde)}
+  .eroe{height:96mm;border:1px solid var(--linea);overflow:hidden;background:var(--ombra)}
+  .eroe img{width:100%;height:100%;object-fit:cover;display:block}
 
-  .direzione{padding:9mm 15mm 0}
-  .direzione .intesta{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;margin-bottom:4mm}
-  .direzione .intesta p{max-width:78mm;font-size:8.2pt}
-  .quattro{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--linea);border-left:1px solid var(--linea)}
-  .quattro > div{border-right:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:3mm 3.2mm 3.2mm;background:var(--carta)}
-  .quattro h3{font-family:var(--display);font-size:11.5pt;font-weight:600;line-height:1.08;margin:2.4mm 0 1.8mm}
-  .quattro p{font-size:7pt;line-height:1.45}
-  .mini{height:13mm;display:flex;align-items:center}
-  .mini.carta{background:url(img/parati.svg) center/auto 160%;border-radius:2mm}
-  .swatch{display:flex;gap:1.3mm;align-items:flex-end}
-  .swatch i{display:block;width:4.2mm;height:11mm;border-radius:99px;border:1px solid rgba(0,0,0,.06)}
-  .swatch i.a{background:var(--crema)} .swatch i.b{background:var(--verde)} .swatch i.c{background:var(--terracotta)}
-  .swatch i.d{background:var(--oliva)} .swatch i.e{background:var(--ocra)} .swatch i.f{background:var(--arancio);height:7mm}
-  .tipo{display:flex;align-items:baseline;gap:2.5mm}
+  .sintesi{margin:8mm 14mm 0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--verde);color:var(--crema);border-radius:1.5mm;overflow:hidden}
+  .sintesi div{padding:5mm 5mm 5.5mm}
+  .sintesi div + div{border-left:1px solid rgba(233,228,216,.18)}
+  .sintesi .k{font-size:7.6pt;font-weight:700;letter-spacing:.2em;color:var(--ocra)}
+  .sintesi b{display:block;font-family:var(--display);font-weight:500;font-size:15pt;line-height:1.1;margin:2mm 0 2mm}
+  .sintesi p{font-size:9pt;color:rgba(233,228,216,.85);line-height:1.45}
+
+  .direzione{padding:8mm 14mm 0}
+  .stile{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:4.5mm}
+  .stile > div{background:var(--carta);border:1px solid var(--linea);border-radius:1.5mm;padding:3.5mm 3.5mm 4mm}
+  .stile .vis{height:13mm;display:flex;align-items:center;margin-bottom:3mm}
+  .stile h3{font-size:10.5pt;font-weight:700;line-height:1.2;margin-bottom:1.2mm}
+  .stile p{font-size:8.8pt;color:var(--marrone);line-height:1.4}
+  .vis.carta{background:url(img/parati.svg) center/auto 160%;border-radius:1.5mm}
+  .sw{display:flex;gap:1.4mm;align-items:flex-end}
+  .sw i{display:block;width:4.4mm;height:12mm;border-radius:99px;border:1px solid rgba(0,0,0,.07)}
+  .tipo{display:flex;align-items:baseline;gap:3mm}
   .tipo .aa{font-family:var(--display);font-size:30pt;line-height:1}
-  .tipo .bb{font-family:var(--sans);font-size:18pt;font-weight:700;line-height:1}
-  .mini.logo img{height:12mm}
-  .citazione{margin:9mm 15mm 0;padding:5mm 0 0;border-top:1px solid var(--linea);display:flex;gap:6mm;align-items:center}
-  .citazione q{font-family:var(--display);font-style:italic;font-size:12.5pt;line-height:1.25;color:var(--verde);quotes:"“" "”"}
-  .citazione span{font-size:7pt;color:var(--marrone);white-space:nowrap;letter-spacing:.14em;text-transform:uppercase}
+  .tipo .bb{font-size:19pt;font-weight:700;line-height:1}
+  .vis.logo img{height:12mm}
 
-  /* PAGINA 2 */
-  .p2top{padding:7mm 15mm 0;display:flex;justify-content:space-between;align-items:flex-end;gap:10mm}
-  .p2top > div{flex:1}
-  .p2top > p{width:72mm;flex:none;font-size:8.2pt}
-  .schermi{display:grid;grid-template-columns:1fr 43mm;gap:5mm;padding:5mm 15mm 0;align-items:start}
+  /* ---------- PAGINA 2 ---------- */
+  .schermi{display:grid;grid-template-columns:1fr 40mm;gap:5mm;padding:5mm 14mm 0;align-items:start}
   .desk{border:1px solid var(--verde);border-radius:2.4mm;overflow:hidden;background:var(--notte)}
-  .desk .barra{height:4.2mm;display:flex;gap:1.2mm;align-items:center;padding:0 2.4mm;background:var(--verde)}
-  .desk .barra i{width:1.5mm;height:1.5mm;border-radius:50%;background:var(--ocra);opacity:.8}
-  .desk .barra u{margin-left:3mm;font-size:5.6pt;color:var(--crema);text-decoration:none;letter-spacing:.06em;opacity:.85}
+  .desk .barra{height:4.4mm;display:flex;gap:1.2mm;align-items:center;padding:0 2.4mm;background:var(--verde)}
+  .desk .barra i{width:1.5mm;height:1.5mm;border-radius:50%;background:var(--ocra)}
+  .desk .barra u{margin-left:3mm;font-size:6.2pt;color:var(--crema);text-decoration:none;letter-spacing:.04em}
   .desk img{display:block;width:100%}
-  .tel{border:2.2mm solid var(--notte);border-radius:6mm;overflow:hidden;height:83mm;background:var(--notte)}
+  .tel{border:2.2mm solid var(--notte);border-radius:6mm;overflow:hidden;height:79mm;background:var(--notte)}
   .tel img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;border-radius:3.6mm}
-  .funzioni{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:5mm 15mm 0;border-top:1.5px solid var(--verde)}
-  .funzioni > div{padding:3.4mm 3.2mm 0 0}
-  .funzioni > div + div{padding-left:3.4mm;border-left:1px solid var(--linea)}
-  .funzioni h3{font-family:var(--display);font-size:14pt;font-weight:600;line-height:1;margin:1.5mm 0 2.2mm}
-  .funzioni h3 em{font-weight:400;color:var(--terracotta)}
-  .funzioni ul{list-style:none}
-  .funzioni li{font-size:7pt;line-height:1.4;color:var(--marrone);padding:1.5mm 0;border-top:1px solid var(--linea)}
-  .funzioni li:first-child{border-top:0;padding-top:0}
-  .drop{margin:5mm 15mm 0;display:grid;grid-template-columns:1.25fr 1fr;background:var(--verde);color:var(--crema);border-radius:1mm;overflow:hidden}
-  .drop .img{background:url(img/s-drop-foto.jpg) center 22%/cover}
-  .drop .testo{padding:4.5mm 5.5mm 3mm}
-  .drop .occhiello{color:var(--ocra)}
-  .drop h3{font-family:var(--display);font-size:14.5pt;font-weight:500;line-height:1.05;margin:2mm 0 2.5mm;color:var(--crema)}
-  .drop h3 em{color:var(--rosa);font-weight:400}
-  .drop p{color:rgba(233,228,216,.85);font-size:7.6pt;margin-bottom:2mm}
-  .drop p strong{color:var(--crema)}
-  .nota{margin:3.5mm 15mm 0;font-size:6.7pt;color:var(--marrone);display:flex;gap:2mm;align-items:flex-start}
-  .nota b{flex:none;font-weight:700;color:var(--verde);letter-spacing:.14em;text-transform:uppercase;font-size:6.2pt;border:1px solid var(--linea);border-radius:99px;padding:.4mm 2mm}
 
-  /* PAGINA 3 */
-  .fasi{display:grid;grid-template-columns:repeat(3,1fr);margin:5mm 15mm 0;gap:3mm}
-  .fase{background:var(--carta);border:1px solid var(--linea);border-radius:1.2mm;padding:3.6mm 3.6mm 3.8mm;position:relative}
-  .fase .quando{font-size:6.4pt;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--terracotta)}
-  .fase h3{font-family:var(--display);font-size:13pt;font-weight:600;line-height:1.05;margin:1.4mm 0 2mm}
-  .fase ul{list-style:none}
-  .fase li{font-size:7.1pt;line-height:1.42;color:var(--marrone);padding-left:3mm;position:relative;margin-bottom:1.1mm}
-  .fase li::before{content:"";position:absolute;left:0;top:1.3mm;width:1.2mm;height:2mm;border-radius:99px;background:var(--ocra)}
-  .canali{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin:6mm 15mm 0}
-  .canale h3{font-family:var(--display);font-size:17pt;font-weight:500;line-height:1;margin:1.5mm 0 2.6mm}
-  .canale h3 em{color:var(--terracotta);font-weight:400}
-  .voce{display:grid;grid-template-columns:20mm 1fr;gap:3mm;padding:2.1mm 0;border-top:1px solid var(--linea)}
-  .voce b{font-size:7.1pt;font-weight:700;color:var(--verde);line-height:1.35}
-  .voce span{font-size:7.1pt;line-height:1.45;color:var(--marrone)}
-  .obiettivi{margin:6mm 15mm 0;background:var(--verde);color:var(--crema);border-radius:1mm;padding:5mm 6mm;display:grid;grid-template-columns:44mm 1fr;gap:6mm;position:relative;overflow:hidden}
-  .obiettivi .occhiello{color:var(--ocra)}
-  .obiettivi h3{font-family:var(--display);font-size:17pt;font-weight:500;line-height:1.02;margin-top:2mm}
-  .obiettivi h3 em{color:var(--rosa);font-weight:400}
-  .obiettivi ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 5mm}
-  .obiettivi li{font-size:7.3pt;line-height:1.42;color:rgba(233,228,216,.86);padding-left:6.5mm;position:relative}
-  .obiettivi li strong{color:var(--crema);display:block;font-size:7.8pt;margin-bottom:.4mm}
-  .obiettivi li::before{counter-increment:o;content:counter(o,decimal-leading-zero);position:absolute;left:0;top:.2mm;font-size:6.4pt;font-weight:700;color:var(--ocra)}
-  .obiettivi ol{counter-reset:o}
-  .passi{margin:6mm 15mm 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-top:1.5px solid var(--verde)}
-  .passi div{padding:3mm 4mm 0 0}
-  .passi div + div{padding-left:4mm;border-left:1px solid var(--linea)}
-  .passi .n{font-family:var(--display);font-size:22pt;line-height:1;color:var(--terracotta)}
-  .passi b{display:block;font-size:8pt;margin:1.4mm 0 .8mm}
-  .passi span{font-size:7.1pt;color:var(--marrone);line-height:1.45;display:block}
-  .firma{margin:6mm 15mm 0;display:flex;justify-content:space-between;align-items:flex-end}
-  .firma .grazie{font-family:var(--display);font-style:italic;font-size:16pt;line-height:1.15;max-width:110mm}
-  .firma .chi{text-align:right;font-size:7pt;color:var(--marrone);line-height:1.6}
-  .firma .chi b{display:block;color:var(--verde);font-size:8pt;letter-spacing:.14em;text-transform:uppercase}
+  .funz{display:grid;grid-template-columns:1fr 1fr;gap:0 7mm;margin:6mm 14mm 0}
+  .f{display:grid;grid-template-columns:8mm 1fr;gap:3mm;padding:2.6mm 0;border-top:1px solid var(--linea)}
+  .f .ic{width:8mm;height:8mm;border-radius:50%;background:var(--verde);color:var(--crema);display:flex;align-items:center;justify-content:center;font-size:7.6pt;font-weight:700}
+  .f h3{font-size:10.5pt;font-weight:700;line-height:1.25}
+  .f p{font-size:9pt;color:var(--marrone);line-height:1.4;margin-top:.5mm}
+
+  .eventi{margin:5mm 14mm 0;display:grid;grid-template-columns:1fr 74mm;gap:6mm;background:var(--verde);color:var(--crema);border-radius:1.5mm;padding:5mm 5.5mm;align-items:center}
+  .eventi .k{font-size:7.6pt;font-weight:700;letter-spacing:.2em;color:var(--ocra);text-transform:uppercase}
+  .eventi h3{font-family:var(--display);font-weight:500;font-size:19pt;line-height:1.05;margin:2mm 0 2.5mm}
+  .eventi h3 em{color:var(--rosa);font-style:italic;font-weight:400}
+  .eventi p{font-size:9.2pt;color:rgba(233,228,216,.86);line-height:1.45}
+  .eventi p + p{margin-top:1.6mm}
+  .eventi p strong{color:var(--crema)}
+  .eventi img{width:100%;display:block;border-radius:1mm}
+
+  /* ---------- PAGINA 3 ---------- */
+  .canali{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin:6mm 14mm 0}
+  .canale .testa{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1.5px solid var(--verde);padding-bottom:2mm;margin-bottom:1mm}
+  .canale .testa h3{font-family:var(--display);font-size:19pt;font-weight:500}
+  .canale .testa span{font-size:7.6pt;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--terracotta)}
+  .voce{padding:2.6mm 0;border-bottom:1px solid var(--linea)}
+  .voce b{display:block;font-size:10.5pt;line-height:1.25}
+  .voce span{display:block;font-size:9pt;color:var(--marrone);line-height:1.4;margin-top:.6mm}
+
+  .obiettivi{margin:7mm 14mm 0}
+  .fasi{margin:7mm 14mm 0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--verde)}
+  .fasi > div{padding:3mm 4mm 0 0}
+  .fasi > div + div{padding-left:4mm;border-left:1px solid var(--linea)}
+  .fasi .q{font-size:7.6pt;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--terracotta)}
+  .fasi b{display:block;font-size:10.5pt;margin:1mm 0 .8mm}
+  .fasi span{display:block;font-size:9pt;color:var(--marrone);line-height:1.4}
+  .ob{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:4mm}
+  .ob div{background:var(--carta);border:1px solid var(--linea);border-top:3px solid var(--terracotta);border-radius:1.2mm;padding:3.5mm 3.5mm 4mm}
+  .ob b{display:block;font-size:10.5pt;line-height:1.25}
+  .ob span{display:block;font-size:8.8pt;color:var(--marrone);line-height:1.4;margin-top:1.4mm}
+
+  .passi{margin:7mm 14mm 0;background:var(--verde);color:var(--crema);border-radius:1.5mm;padding:5mm 6mm}
+  .passi .k{font-size:7.6pt;font-weight:700;letter-spacing:.2em;color:var(--ocra);text-transform:uppercase}
+  .passi .riga{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:3mm}
+  .passi .riga > div{display:grid;grid-template-columns:9mm 1fr;gap:2.5mm;align-items:start}
+  .passi .riga .nn{font-family:var(--display);font-size:24pt;line-height:.9;color:var(--rosa)}
+  .passi .riga b{display:block;font-size:10.5pt}
+  .passi .riga span{display:block;font-size:9pt;color:rgba(233,228,216,.82);line-height:1.4;margin-top:.6mm}
+  .chiusura{margin:6mm 14mm 0;display:flex;justify-content:space-between;align-items:flex-end;gap:8mm}
+  .chiusura p{font-family:var(--display);font-style:italic;font-size:15pt;line-height:1.2;color:var(--verde)}
+  .chiusura .chi{text-align:right;font-size:8.6pt;color:var(--marrone);line-height:1.55;white-space:nowrap}
+  .chiusura .chi b{display:block;color:var(--verde);letter-spacing:.16em;text-transform:uppercase}
 </style>
 </head>
 <body>
 
-<!-- ============ PAGINA 1 ============ -->
+<!-- ================= PAGINA 1 ================= -->
 <section class="page">
   <header class="testata">
     <div class="apex"><img src="img/apex-logo.png" alt="Apex Media"><div><b>APEX MEDIA</b><span>Performance agency</span></div></div>
-    <div class="rif">Proposta riservata per<br><strong>CORNER Concept Store</strong> · Alessandria<br>Dicembre 2026</div>
+    <div class="rif">Proposta per<br><strong>CORNER Concept Store</strong><br>Alessandria · Dicembre 2026</div>
   </header>
 
-  <div class="apertura">
+  <div class="copertina">
     <div>
-      <p class="occhiello">Il negozio online di CORNER</p>
-      <h1 class="titolo">Via Modena 15,<br><em>aperta anche</em><br>di notte.</h1>
-      <p class="sottotitolo">Lo stesso negozio che i vostri clienti amano, in tasca a chi non è ancora passato da Alessandria.</p>
-      <p>Dal 2017 CORNER si riconosce a colpo d'occhio: la carta da parati anni '70, i manichini vestiti come persone vere, il cartellone di <strong>Gnute da Corner</strong> in vetrina, i capi scelti uno per uno. Ma chi vi scopre su Instagram oggi <strong>non ha un posto dove comprare</strong>: deve scrivervi, chiedere la taglia, aspettare. E spesso lascia perdere.</p>
-      <p>Vi abbiamo preparato una demo funzionante: <strong>vetrina, catalogo e cassa in un solo posto</strong>, con la faccia di CORNER e non quella di un modello qualsiasi. Questo foglio vi accompagna mentre la sfogliate.</p>
+      <p class="occ">Proposta sito e-commerce</p>
+      <h1>Il negozio di CORNER, <em>online.</em></h1>
+      <p class="sotto">Un sito dove vedere <strong>tutto il catalogo</strong>, scegliere la taglia e <strong>comprare in due minuti</strong>, da Alessandria e da tutta Italia. Con lo stile del vostro negozio.</p>
       <div class="qr">
-        <img src="img/qr.png" alt="QR del sito demo">
-        <div><b>Apritela dal telefono.</b><span>Inquadrate il codice o scrivete <u>cornerconceptstore.vercel.app</u>. È lì che la useranno i vostri clienti.</span></div>
+        <img src="img/qr.png" alt="Codice QR del sito">
+        <div><b>Guarda la demo dal telefono</b><span>Inquadra il codice o apri<br><u>cornerconceptstore.vercel.app</u></span></div>
       </div>
     </div>
-    <div>
-      <div class="foto eroe"><img src="img/hero-vetrina.jpg" alt="Il manichino di CORNER con giacca camo e fodera arancione davanti alla carta da parati"></div>
-      <p class="didascalia">La foto d'apertura del sito è la vostra vetrina vera, non una foto di catalogo.</p>
-    </div>
+    <div class="eroe"><img src="img/hero-vetrina.jpg" alt="La vetrina di CORNER"></div>
+  </div>
+
+  <div class="sintesi">
+    <div><span class="k">01 · VENDERE</span><b>Tutto il catalogo, sempre aperto</b><p>Ogni capo con foto, prezzo e taglie. Si compra anche quando il negozio è chiuso.</p></div>
+    <div><span class="k">02 · RICONOSCERSI</span><b>Lo stile di CORNER, non un modello</b><p>Colori, logo e foto vengono dal vostro negozio. Chi entra nel sito vi riconosce.</p></div>
+    <div><span class="k">03 · FARSI TROVARE</span><b>Su Google e su Instagram</b><p>Chi vi cerca online trova il sito, e dal sito arriva in cassa o in negozio.</p></div>
   </div>
 
   <div class="direzione">
-    <div class="intesta">
-      <div><p class="occhiello"><span class="num">01</span>Direzione artistica</p><h2 class="titolo">Il negozio, <span class="corsivo">non un template.</span></h2></div>
-      <p>Ogni scelta grafica viene da via Modena: colori, caratteri e decorazioni li abbiamo presi dalle pareti, dal biglietto da visita e dalle vetrine. Chi entra nel sito deve sentirsi <strong>dentro CORNER</strong>, non su un e-commerce come tanti.</p>
-    </div>
-    <div class="quattro">
+    <div class="sez"><span class="n">01</span><span class="t">Direzione artistica</span></div>
+    <h2>Il sito ha la faccia <em>del negozio.</em></h2>
+    <p class="lead">Ogni scelta grafica viene da via Modena: <strong>pareti, biglietto da visita e vetrine.</strong></p>
+    <div class="stile">
       <div>
-        <div class="mini carta"></div>
-        <h3>La carta da parati diventa firma</h3>
-        <p>Il motivo anni '70 del negozio, ridisegnato a mano in vettoriale: fa da cornice ai drop e separa le sezioni. Nitido su ogni schermo.</p>
+        <div class="vis"><div class="sw"><i style="background:var(--crema)"></i><i style="background:var(--verde)"></i><i style="background:var(--terracotta)"></i><i style="background:var(--oliva)"></i><i style="background:var(--ocra)"></i></div></div>
+        <h3>Colori</h3><p>Crema, verde bosco, terracotta e ocra: gli stessi del negozio.</p>
       </div>
       <div>
-        <div class="mini"><div class="swatch"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i><i class="f"></i></div></div>
-        <h3>Colori presi dal negozio</h3>
-        <p>Crema come la carta, mai bianco. <strong>Verde bosco</strong> per testi e acquisti. Terracotta, oliva e ocra dalla parete. L'arancio solo su "pezzo unico".</p>
+        <div class="vis"><div class="tipo"><span class="aa">Aa</span><span class="bb">Aa</span></div></div>
+        <h3>Caratteri</h3><p>Titoli eleganti da rivista di moda, prezzi e taglie chiari sul telefono.</p>
       </div>
       <div>
-        <div class="mini"><div class="tipo"><span class="aa">Aa</span><span class="bb">Aa</span></div></div>
-        <h3>Sartoriale e leggibile</h3>
-        <p><strong>Bodoni</strong> per i titoli, con il passo di una rivista di moda. <strong>Montserrat</strong> per prezzi, taglie e bottoni: chiari anche sul telefono.</p>
+        <div class="vis carta"></div>
+        <h3>Carta da parati</h3><p>Il motivo anni '70 del negozio, ridisegnato e usato come firma.</p>
       </div>
       <div>
-        <div class="mini logo"><img src="img/corner-logo.svg" alt="Logo CORNER"></div>
-        <h3>Il vostro marchio, intatto</h3>
-        <p>Il logo è ridisegnato dal biglietto da visita, con le sei pillole colorate. Le pillole tornano in tutto il sito: filtri, etichette, taglie.</p>
+        <div class="vis logo"><img src="img/corner-logo.svg" alt="Logo CORNER"></div>
+        <h3>Logo e foto vere</h3><p>Il logo del biglietto da visita e le foto dei vostri capi, non di catalogo.</p>
       </div>
     </div>
   </div>
-
-  <div class="citazione">
-    <q>Ogni capo ha una storia, e noi saremo felici di raccontarvela.</q>
-    <span>Il vostro tono, parola per parola</span>
-  </div>
-
-  <div class="piede" style="margin-top:auto">
-    <span>Apex Media × CORNER</span>
-    <span class="pillole"><i style="background:var(--terracotta)"></i><i style="background:var(--oliva)"></i><i style="background:var(--marrone)"></i><i style="background:var(--ombra)"></i><i style="background:var(--ombra)"></i><i style="background:var(--ocra)"></i></span>
-    <span>01 / 03</span>
-  </div>
-</section>
-
-<!-- ============ PAGINA 2 ============ -->
-<section class="page">
-  <div class="fascia"></div>
-  <div class="p2top">
-    <div><p class="occhiello"><span class="num">02</span>Il sito, pezzo per pezzo</p><h2 class="titolo">Dal manichino <span class="corsivo">alla cassa</span><br>in tre tocchi.</h2></div>
-    <p>Il sito è pensato per una cosa sola: <strong>far passare chi guarda a chi compra</strong>, senza attriti. Ogni sezione ha un compito preciso, dalla prima foto fino alla conferma d'ordine.</p>
-  </div>
-
-  <div class="schermi">
-    <div class="desk"><div class="barra"><i></i><i></i><i></i><u>cornerconceptstore.vercel.app</u></div><img src="img/s-home.jpg" alt="Home del sito CORNER su computer"></div>
-    <div class="tel"><img src="img/m-prodotto.jpg" alt="Scheda prodotto sul telefono"></div>
-  </div>
-
-  <div class="funzioni">
-    <div>
-      <p class="occhiello">01</p>
-      <h3>Scoprire</h3>
-      <ul>
-        <li><strong>La vetrina in home.</strong> Il manichino con i capi numerati 01, 02, 03 e il prezzo sotto: si compra il look, non solo il capo.</li>
-        <li><strong>Catalogo con filtri</strong> per categoria, taglia e marchio: Barbour, Sergio Tacchini, Sundek, SKFK e la selezione CORNER.</li>
-        <li><strong>Nuovi arrivi</strong> sempre in cima: un motivo per tornare ogni settimana.</li>
-      </ul>
-    </div>
-    <div>
-      <p class="occhiello">02</p>
-      <h3>Scegliere</h3>
-      <ul>
-        <li><strong>Giacenza per ogni taglia.</strong> Le taglie finite si vedono barrate, nessun ordine impossibile.</li>
-        <li><strong>Pezzo unico e Venduto</strong>, in evidenza: la scarsità fa decidere.</li>
-        <li><strong>Abbinalo con:</strong> tre capi suggeriti per completare il look e alzare lo scontrino.</li>
-        <li><strong>Guida taglie</strong> e WhatsApp diretto per chi ha un dubbio.</li>
-      </ul>
-    </div>
-    <div>
-      <p class="occhiello">03</p>
-      <h3>Comprare</h3>
-      <ul>
-        <li><strong>Cassa in due minuti,</strong> senza registrazione: email, indirizzo, fatto.</li>
-        <li><strong>Carta, PayPal, Satispay</strong> e <strong>Klarna in 3 rate</strong>: un capo da 235 € diventa tre rate da 78 €.</li>
-        <li><strong>Spedizione BRT 24/48h,</strong> gratis sopra i 150 €: un invito ad aggiungere un capo.</li>
-      </ul>
-    </div>
-    <div>
-      <p class="occhiello">04</p>
-      <h3>Tornare <em>in negozio</em></h3>
-      <ul>
-        <li><strong>Ritiro gratis in via Modena:</strong> chi compra online entra in negozio, e spesso esce con un capo in più.</li>
-        <li><strong>Gnute da Corner:</strong> il cartellone dei ritratti in bianco e nero portato online, con il rimando a Instagram.</li>
-        <li><strong>Indirizzo, orari e mappa</strong> sempre a portata di dito.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="drop">
-    <div class="testo">
-      <p class="occhiello">L'evento della settimana</p>
-      <h3>Vintage Barbour Days: <em>il sabato diventa un appuntamento.</em></h3>
-      <p>Cerate Barbour di seconda mano, numerate una per una, con un <strong>conto alla rovescia</strong> fino a sabato alle 19:30, come sulla vostra locandina. Quando una giacca è venduta, è venduta.</p>
-      <p>Dà a Instagram una storia ogni settimana e ai clienti <strong>un motivo vero per non rimandare</strong>.</p>
-    </div>
-    <div class="img"></div>
-  </div>
-
-  <p class="nota"><b>Demo</b><span>Nella demo i pagamenti sono simulati e alcuni capi (le giacche Barbour, i ritratti) usano foto di esempio. Nel sito vero ci vanno i vostri capi, le vostre giacenze e le vostre foto: la struttura è già pronta per riceverli.</span></p>
 
   <div class="piede">
     <span>Apex Media × CORNER</span>
     <span class="pillole"><i style="background:var(--terracotta)"></i><i style="background:var(--oliva)"></i><i style="background:var(--marrone)"></i><i style="background:var(--ombra)"></i><i style="background:var(--ombra)"></i><i style="background:var(--ocra)"></i></span>
-    <span>02 / 03</span>
+    <span>1 / 3</span>
   </div>
 </section>
 
-<!-- ============ PAGINA 3 ============ -->
+<!-- ================= PAGINA 2 ================= -->
 <section class="page">
   <div class="fascia"></div>
-  <div class="p2top">
-    <div><p class="occhiello"><span class="num">03</span>Come lo faremmo partire</p><h2 class="titolo">Un sito bello <span class="corsivo">non basta.</span><br>Deve farsi trovare.</h2></div>
-    <p>La nostra proposta non si ferma alla consegna del sito: lo accendiamo su <strong>Google</strong> e su <strong>Instagram</strong>, perché i primi ordini arrivino da persone che oggi non sanno ancora che CORNER esiste.</p>
+  <div class="corpo" style="padding-top:7mm">
+    <div class="sez"><span class="n">02</span><span class="t">Le funzioni del sito</span></div>
+    <h2>Cosa può fare <em>il sito.</em></h2>
   </div>
 
-  <div class="fasi">
-    <div class="fase">
-      <p class="quando">Fase 1 · Allestimento</p>
-      <h3>Il catalogo vero</h3>
-      <ul>
-        <li>Servizio fotografico in negozio, sui vostri manichini e sulla vostra parete.</li>
-        <li>Capi, taglie e giacenze caricati da noi.</li>
-        <li>Pagamenti attivati a vostro nome, privacy e cookie in regola.</li>
-        <li>Un dominio vostro, da scegliere insieme.</li>
-      </ul>
+  <div class="schermi">
+    <div class="desk"><div class="barra"><i></i><i></i><i></i><u>cornerconceptstore.vercel.app</u></div><img src="img/s-home.jpg" alt="Home del sito su computer"></div>
+    <div class="tel"><img src="img/m-prodotto.jpg" alt="Scheda prodotto sul telefono"></div>
+  </div>
+
+  <div class="funz">
+    <div class="f"><span class="ic">1</span><div><h3>Catalogo completo</h3><p>Tutti i capi con foto, prezzo e taglie. Filtri per categoria, taglia e marchio.</p></div></div>
+    <div class="f"><span class="ic">2</span><div><h3>Taglie sempre aggiornate</h3><p>Le taglie finite si vedono subito. "Pezzo unico" e "Venduto" in evidenza.</p></div></div>
+    <div class="f"><span class="ic">3</span><div><h3>Cassa in due minuti</h3><p>Nessuna registrazione: bastano email e indirizzo.</p></div></div>
+    <div class="f"><span class="ic">4</span><div><h3>Tutti i pagamenti</h3><p>Carta, PayPal, Satispay e Klarna in 3 rate senza interessi.</p></div></div>
+    <div class="f"><span class="ic">5</span><div><h3>Spedizione o ritiro in negozio</h3><p>BRT in 24/48h, gratis sopra i 150 €. Oppure ritiro gratis in via Modena.</p></div></div>
+    <div class="f"><span class="ic">6</span><div><h3>"Abbinalo con"</h3><p>Ogni capo suggerisce tre capi per completare il look.</p></div></div>
+    <div class="f"><span class="ic">7</span><div><h3>Consiglio su WhatsApp</h3><p>Un tocco per scrivervi una domanda su taglia o abbinamento.</p></div></div>
+    <div class="f"><span class="ic">8</span><div><h3>Nuovi arrivi in home</h3><p>Gli ultimi capi sempre in prima pagina: un motivo per tornare.</p></div></div>
+  </div>
+
+  <div class="eventi">
+    <div>
+      <p class="k">Eventi in negozio</p>
+      <h3>Ogni evento ha <em>la sua vetrina online.</em></h3>
+      <p>Come i <strong>Vintage Barbour Days</strong> del 13 e 14 novembre: ogni nuovo evento lo mettiamo in home con la sua locandina e i suoi capi.</p>
+      <p>Poi lo <strong>pubblicizziamo su Instagram e Google</strong>, così arriva anche chi non passa da via Modena.</p>
     </div>
-    <div class="fase">
-      <p class="quando">Fase 2 · Lancio</p>
-      <h3>Il primo drop online</h3>
-      <ul>
-        <li>Annuncio su Instagram una settimana prima, con anteprima dei pezzi.</li>
-        <li>Primo Vintage Barbour Days in contemporanea, negozio e sito.</li>
-        <li>Sito, Google e social collegati dallo stesso giorno.</li>
-      </ul>
-    </div>
-    <div class="fase">
-      <p class="quando">Fase 3 · Crescita</p>
-      <h3>Ogni settimana, meglio</h3>
-      <ul>
-        <li>Leggiamo cosa guardano e cosa comprano i clienti.</li>
-        <li>Spingiamo i capi che vendono, cambiamo quelli che restano fermi.</li>
-        <li>Un resoconto chiaro, una volta al mese.</li>
-      </ul>
-    </div>
+    <img src="img/s-evento.jpg" alt="La locandina dell'evento sul sito">
+  </div>
+
+  <div class="piede">
+    <span>Apex Media × CORNER</span>
+    <span class="pillole"><i style="background:var(--terracotta)"></i><i style="background:var(--oliva)"></i><i style="background:var(--marrone)"></i><i style="background:var(--ombra)"></i><i style="background:var(--ombra)"></i><i style="background:var(--ocra)"></i></span>
+    <span>2 / 3</span>
+  </div>
+</section>
+
+<!-- ================= PAGINA 3 ================= -->
+<section class="page">
+  <div class="fascia"></div>
+  <div class="corpo" style="padding-top:7mm">
+    <div class="sez"><span class="n">03</span><span class="t">Il piano di lancio</span></div>
+    <h2>Come lo facciamo <em>conoscere.</em></h2>
+    <p class="lead">Un sito funziona solo se la gente lo trova. Per questo non ci fermiamo alla consegna: <strong>lo portiamo su Google e su Instagram.</strong></p>
   </div>
 
   <div class="canali">
     <div class="canale">
-      <p class="occhiello">Su Google</p>
-      <h3>Chi cerca, <em>vi trova.</em></h3>
-      <div class="voce"><b>Scheda Google</b><span>Il vostro profilo su Google Maps completo: foto del negozio, orari, link diretto al sito e un post a ogni drop. Le recensioni dei clienti, con risposte firmate CORNER.</span></div>
-      <div class="voce"><b>Google Shopping</b><span>I vostri capi, con foto e prezzo, nei risultati di Google e Google Immagini, senza costi di pubblicità. Chi cerca "Barbour vintage" può trovare la vostra giacca.</span></div>
-      <div class="voce"><b>Ricerca locale</b><span>Il sito è già scritto per Google: ogni capo ha la sua pagina e il negozio ha indirizzo e orari leggibili dai motori di ricerca. Obiettivo: comparire tra i primi per "concept store Alessandria".</span></div>
+      <div class="testa"><h3>Google</h3><span>Farsi trovare</span></div>
+      <div class="voce"><b>Scheda Google del negozio</b><span>Foto, orari, recensioni e il link al sito, su Google Maps e nelle ricerche.</span></div>
+      <div class="voce"><b>Prodotti su Google Shopping</b><span>I vostri capi con foto e prezzo nei risultati di Google, senza costi di pubblicità.</span></div>
+      <div class="voce"><b>Primi nelle ricerche locali</b><span>Obiettivo: comparire tra i primi per "concept store Alessandria" e per i vostri marchi.</span></div>
     </div>
     <div class="canale">
-      <p class="occhiello">Sui social</p>
-      <h3>Dal like <em>all'acquisto.</em></h3>
-      <div class="voce"><b>Instagram</b><span>Ogni post e ogni storia portano a una pagina prodotto, non solo a un like. Catalogo collegato, così i capi si possono taggare nei post.</span></div>
-      <div class="voce"><b>Il drop in 3 tempi</b><span>Giovedì l'anteprima, venerdì il Reel, sabato il conto alla rovescia nelle storie fino alle 19:30.</span></div>
-      <div class="voce"><b>Gnute da Corner</b><span>I ritratti diventano una rubrica fissa: facce di Alessandria con il capo che indossano, comprabile in un tocco.</span></div>
-      <div class="voce"><b>Pubblicità mirata</b><span>Campagne piccole e misurabili su Alessandria e dintorni, e su chi ha già guardato un capo sul sito senza comprarlo.</span></div>
+      <div class="testa"><h3>Social</h3><span>Farsi scegliere</span></div>
+      <div class="voce"><b>Instagram collegato al sito</b><span>I capi taggati nei post: dal post alla scheda prodotto in un tocco.</span></div>
+      <div class="voce"><b>Un piano di contenuti</b><span>Nuovi arrivi, look della settimana ed eventi, con un calendario fisso.</span></div>
+      <div class="voce"><b>Pubblicità mirata</b><span>Campagne su Alessandria e dintorni, e su chi ha già guardato un capo sul sito.</span></div>
     </div>
+  </div>
+
+  <div class="fasi">
+    <div><p class="q">Fase 1 · Preparazione</p><b>Il catalogo vero</b><span>Foto dei capi in negozio, taglie e prezzi, pagamenti e dominio vostro.</span></div>
+    <div><p class="q">Fase 2 · Lancio</p><b>Tutto acceso insieme</b><span>Sito, scheda Google e annuncio su Instagram nello stesso giorno.</span></div>
+    <div><p class="q">Fase 3 · Crescita</p><b>Ogni mese, meglio</b><span>Un resoconto chiaro: cosa vende, da dove arriva la gente, cosa migliorare.</span></div>
   </div>
 
   <div class="obiettivi">
-    <div><p class="occhiello">I nostri obiettivi</p><h3>Cosa vogliamo <em>misurare</em> nei primi 90 giorni.</h3></div>
-    <ol>
-      <li><strong>Ordini online veri</strong>Vendite da clienti fuori Alessandria, che oggi non comprano da voi.</li>
-      <li><strong>Più gente in via Modena</strong>Ritiri in negozio e visite che partono da Google Maps.</li>
-      <li><strong>Instagram che vende</strong>Visite al sito e acquisti partiti dai vostri post, non solo cuori.</li>
-      <li><strong>Drop esauriti</strong>Ogni Vintage Barbour Days chiuso con i pezzi venduti entro sabato.</li>
-    </ol>
+    <div class="sez"><span class="n">04</span><span class="t">I nostri obiettivi</span></div>
+    <h2 style="font-size:22pt">Cosa misuriamo <em>nei primi 90 giorni.</em></h2>
+    <div class="ob">
+      <div><b>Ordini online</b><span>Vendite anche da fuori Alessandria.</span></div>
+      <div><b>Più visite in negozio</b><span>Ritiri e clienti arrivati da Google Maps.</span></div>
+      <div><b>Instagram che vende</b><span>Acquisti partiti dai post, non solo like.</span></div>
+      <div><b>Eventi pieni</b><span>Ogni evento annunciato prima, online e in negozio.</span></div>
+    </div>
   </div>
 
   <div class="passi">
-    <div><span class="n">1</span><b>Guardate la demo</b><span>Dal telefono, con calma, come farebbe un vostro cliente.</span></div>
-    <div><span class="n">2</span><b>Diteci cosa vi piace</b><span>Cosa tenere, cosa cambiare, cosa manca. Lo sistemiamo noi.</span></div>
-    <div><span class="n">3</span><b>Fissiamo la partenza</b><span>Vi portiamo il piano di lancio con date, tempi e costi.</span></div>
+    <p class="k">Prossimi passi</p>
+    <div class="riga">
+      <div><span class="nn">1</span><div><b>Guardate la demo</b><span>Dal telefono, come farebbe un vostro cliente.</span></div></div>
+      <div><span class="nn">2</span><div><b>Diteci cosa cambiare</b><span>Cosa tenere, cosa togliere, cosa manca.</span></div></div>
+      <div><span class="nn">3</span><div><b>Fissiamo la partenza</b><span>Foto dei capi, catalogo, pagamenti e piano di lancio.</span></div></div>
+    </div>
   </div>
 
-  <div class="firma">
-    <p class="grazie">CORNER è già un posto speciale.<br>Noi vorremmo solo farlo trovare a più persone.</p>
+  <div class="chiusura">
+    <p>CORNER è già un posto speciale.<br>Vogliamo farlo trovare a più persone.</p>
     <div class="chi"><b>Apex Media</b>Performance agency<br>infoapex.eu</div>
   </div>
 
   <div class="piede">
     <span>Apex Media × CORNER</span>
     <span class="pillole"><i style="background:var(--terracotta)"></i><i style="background:var(--oliva)"></i><i style="background:var(--marrone)"></i><i style="background:var(--ombra)"></i><i style="background:var(--ombra)"></i><i style="background:var(--ocra)"></i></span>
-    <span>03 / 03</span>
+    <span>3 / 3</span>
   </div>
 </section>
 

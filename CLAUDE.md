@@ -153,12 +153,16 @@ Instagram e social: non ancora collegati (servono gli account su Zernio).
 
 ## CORNER Concept Store (demo e-commerce)
 
-Sito Next.js nella cartella `corner-concept-store/` del branch `claude/zen-heisenberg-00phvx`
-(non è su `main`). Progetto Vercel `corner-concept-store`, Root Directory `corner-concept-store`.
+Sito Next.js nella cartella `corner-concept-store/` del branch `claude/sharp-allen-ggow8k`
+(non è su `main`; la versione vecchia è su `claude/zen-heisenberg-00phvx`). In home: sezione
+"Eventi in negozio" (locandina dell'ultimo evento, elenco in `EVENTI` di `lib/drop.ts`: i Vintage
+Barbour Days erano il 13 e 14 novembre, niente conto alla rovescia) e "Ricerca, passione e stile"
+(`home/Metodo.tsx`). Tolta su richiesta di Alex la sezione "Gnute da Corner" con i ritratti in bianco
+e nero: non rimetterla. Progetto Vercel `corner-concept-store`, Root Directory `corner-concept-store`.
 Indirizzo da dare al cliente: https://cornerconceptstore.vercel.app (`cornerstore.vercel.app` è di
 un altro). `NEXT_PUBLIC_SITE_URL` in produzione punta lì: sitemap, robots e canonical per Google.
 Il progetto ha "Ignored Build Step" = `exit 0`, così i push sugli altri siti non lo ricostruiscono.
-Per ripubblicarlo: metti `exit 1`, `create_deployment` con target production dal branch, poi
+Per ripubblicarlo: metti `exit 1`, `create_deployment` con target production e `gitSource` del branch, poi
 rimetti `exit 0`. Proposta per il cliente (3 pagine, stile CORNER, logo Apex Media):
 `documenti/corner/Proposta-CORNER-Apex-Media.pdf`, sorgente `proposta-corner.html` (PDF con
 Playwright, A4, `printBackground`).
