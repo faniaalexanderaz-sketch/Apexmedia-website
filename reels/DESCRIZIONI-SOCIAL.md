@@ -2820,3 +2820,111 @@ Ad Alessandria la puoi provare da noi: 40 o 60 minuti, solo per i tuoi piedi.
 Trattamenti olistici per il benessere, non prestazioni sanitarie.
 #piedi #riflessologiaplantare #riflessologia #benessere #alessandria #essenzadoriente
 ```
+
+---
+
+## 91. La parrucchiera che a dicembre incassa i soldi di febbraio (parola REGALO) · TRIPLO HOOK
+
+Hook a 3 tempi: contesto (parrucchiera a dicembre, monete che cadono dal primo fotogramma), curiosità (incassa i soldi di febbraio), ribaltamento (zero sconti, eppure 40 trattamenti già venduti). Poi la storia del buono regalo sul bancone, il conto d'esempio (40 buoni × 50 € = 2.000 €, con scritta ESEMPIO), i 3 motivi (soldi subito, clienti nuove portate da un'amica, il cliente spende più del valore del buono) e le 3 mosse (buono bello, alla cassa, nelle storie). Motion graphics flat con movimenti 3D, un taglio ogni 1-2 secondi, un suono su ogni taglio. 60 s, loop: "E pensa che questa parrucchiera..." torna all'inizio. File: `apex-buono-regalo/renders/apex-buono-regalo-9x16.mp4`.
+
+**TikTok**
+```text
+Questa parrucchiera a dicembre incassa i soldi di febbraio. Zero sconti. Il terzo motivo è quello che porta più soldi. Tu li vendi già i buoni regalo? Scrivi REGALO e ti mando le frasi per venderlo alla cassa.
+#parrucchiere #marketing #natale #apexmedia
+```
+
+**Instagram**
+```text
+Questa parrucchiera a dicembre incassa i soldi di febbraio. Non ha fatto nessuno sconto. Eppure ha già venduto 40 trattamenti che farà l'anno prossimo.
+
+Come? A dicembre tutti cercano un regalo e quasi nessuno sa cosa prendere. Lei mette sul bancone una cosa sola: un buono regalo, in una busta elegante, pronto da incartare.
+
+Esempio: 40 buoni da 50 € sono 2.000 €, incassati prima di gennaio, quando l'agenda di solito si svuota.
+
+I 3 motivi per cui funziona:
+1. I soldi entrano subito.
+2. Chi riceve il buono può essere una cliente nuova, portata da un'amica e non dalla pubblicità.
+3. Il buono vale 50 €, ma piega e colore ne costano 70: la differenza la paga lei, volentieri.
+
+Le 3 mosse per farlo anche tu:
+1. Il buono deve essere bello, da regalare. Non un foglietto.
+2. Mettilo dove si paga e chiedi: "Vuoi farne uno per Natale?"
+3. Pubblicalo nelle storie con scritto "regalo dell'ultimo minuto".
+
+Tu li vendi già i buoni regalo? Scrivilo nei commenti.
+
+Scrivi REGALO e ti mando le frasi per venderlo alla cassa.
+
+I numeri del video sono un esempio di calcolo, non dati di un salone reale.
+#parrucchiere #parrucchieri #salone #buonoregalo #natale #marketing #imprenditori #apexmedia
+```
+
+---
+
+## 92. A gennaio l'agenda era vuota: i 3 messaggi WhatsApp (parola GENNAIO) · TRIPLO HOOK
+
+Hook a 3 tempi: contesto (agenda di gennaio vuota, timbro VUOTA), ribaltamento (quest'anno è piena fino a febbraio, le righe si riempiono), curiosità (zero euro in pubblicità, sono bastati 3 messaggi su WhatsApp). Poi il mese lento, la rubrica con 300 clienti, i 3 messaggi scritti in diretta su un telefono (il ritorno, i posti liberati, porta un'amica), il conto d'esempio (300 messaggi, 1 su 10 risponde, 30 appuntamenti × 40 € = 1.200 €, con scritta ESEMPIO). Motion graphics flat con movimenti 3D, un taglio ogni 1-2 secondi, un suono su ogni taglio. 60 s, loop: "E pensa che a gennaio..." torna a "A gennaio la sua agenda era vuota". File: `apex-gennaio/renders/apex-gennaio-9x16.mp4`.
+
+**TikTok**
+```text
+A gennaio la sua agenda era vuota. Quest'anno è piena fino a febbraio, con zero euro di pubblicità. Le sono bastati 3 messaggi su WhatsApp. Scrivi GENNAIO e ti mando i 3 messaggi pronti da copiare.
+#parrucchiere #estetista #marketing #whatsapp #apexmedia
+```
+
+**Instagram**
+```text
+A gennaio la sua agenda era vuota. Quest'anno è piena fino a febbraio. E non ha speso un euro in pubblicità: le sono bastati 3 messaggi su WhatsApp.
+
+Per tanti parrucchieri ed estetiste gennaio è uno dei mesi più lenti: dopo le feste la gente rimanda. Lei invece apre la rubrica.
+
+Messaggio 1: "Ciao Giulia, è passato un po' dall'ultima volta. Ti tengo un posto la prossima settimana?" Personale, con il nome, con una domanda.
+
+Messaggio 2, il lunedì: "Ho liberato 2 posti giovedì pomeriggio. Il primo che risponde lo prende." Pochi posti e una scadenza vera.
+
+Messaggio 3: "Porta un'amica a gennaio." A lei il primo trattamento scontato, a te un regalo.
+
+Facciamo i conti (esempio): 300 messaggi, se risponde una cliente su 10 sono 30 appuntamenti. A 40 € l'uno, 1.200 €. A gennaio.
+
+Tu a gennaio scrivi ai tuoi clienti o aspetti che tornino? Scrivilo nei commenti.
+
+Scrivi GENNAIO e ti mando i 3 messaggi pronti da copiare.
+
+I numeri del video sono un esempio di calcolo. Scrivi solo ai clienti che ti hanno lasciato il numero.
+#parrucchiere #estetista #centroestetico #whatsapp #gennaio #marketing #imprenditori #apexmedia
+```
+
+---
+
+## 93. La musica del tuo ristorante decide quanto spendono i clienti (parola MUSICA) · TRIPLO HOOK
+
+Hook a 3 tempi: contesto (la musica del tuo ristorante, cassa che spara note dal primo fotogramma), affermazione (decide quanto spendono i clienti, lo scontrino si stampa), curiosità (quasi nessuno la sceglie davvero; "il trucco cambia tra pranzo e cena"). Poi lo studio di Ronald Milliman (1986): alcune sere musica lenta, altre veloce, stesso locale e stesso menù; con la musica lenta i clienti restavano più a lungo a tavola e spendevano di più al bar. Applicazione: a cena ritmo lento (un altro calice, il dolce), a pranzo ritmo più veloce (i tavoli girano). Metronomi, orologi e bicchieri animati, un taglio ogni 1-2 secondi, un suono su ogni taglio. 46 s, loop: "E pensa che la musica..." torna all'inizio. File: `apex-musica/renders/apex-musica-9x16.mp4`.
+
+Fonte: Ronald E. Milliman, "The Influence of Background Music on the Behavior of Restaurant Patrons", Journal of Consumer Research, vol. 13, n. 2, 1986. Nel video sono riportati solo i risultati qualitativi, senza percentuali. Il consiglio per il pranzo è un'applicazione dello stesso risultato (musica veloce, permanenza più breve), non un dato dello studio.
+
+**TikTok**
+```text
+La musica del tuo ristorante decide quanto spendono i clienti. E quasi nessuno la sceglie davvero. Il trucco cambia tra pranzo e cena. Scrivi MUSICA e ti mando come scegliere la musica giusta.
+#ristorante #ristorazione #marketing #apexmedia
+```
+
+**Instagram**
+```text
+La musica del tuo ristorante decide quanto spendono i clienti. E quasi nessun ristoratore la sceglie davvero.
+
+Nel 1986 un ricercatore americano, Ronald Milliman, ha fatto un esperimento in un ristorante: alcune sere musica lenta, altre sere musica veloce. Stesso locale, stesso menù.
+
+Con la musica lenta i clienti restavano più a lungo a tavola. E spendevano di più al bar.
+
+Quindi:
+· A cena, musica lenta. Il cliente si rilassa, ordina un altro calice, magari il dolce.
+· A pranzo, quando hai la fila e pochi tavoli, musica più veloce. Si mangia, si libera il tavolo, entra il prossimo.
+
+Il ritmo non è un dettaglio. È una leva.
+
+Tu nel tuo locale la musica la scegli, o va la radio? Scrivilo nei commenti.
+
+Scrivi MUSICA e ti mando come scegliere la musica giusta per ogni momento.
+
+Fonte: R. E. Milliman, Journal of Consumer Research, 1986.
+#ristorante #ristorazione #ristoratori #musica #marketing #psicologia #imprenditori #apexmedia
+```

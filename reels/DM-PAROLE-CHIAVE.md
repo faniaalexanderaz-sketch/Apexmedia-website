@@ -370,3 +370,100 @@ Il principio: il cliente non paga solo il prodotto, paga il momento in cui si se
 5) RENDILO FOTOGRAFABILE
    Se il momento finisce in una storia Instagram, fa pubblicità al locale gratis.
 ```
+
+---
+
+## REGALO (video buono regalo parrucchiera)
+
+**Messaggio breve**
+```text
+Ecco le frasi per vendere il buono regalo alla cassa.
+Il principio: a dicembre il cliente cerca un regalo e non sa cosa prendere. Se glielo proponi tu, nel momento giusto, gli risolvi un problema.
+```
+
+**Contenuto: 6 frasi da usare alla cassa**
+```text
+1) MENTRE PAGA
+   "Hai già pensato ai regali di Natale? Abbiamo i buoni regalo, sono già pronti da incartare."
+
+2) SE DICE "NON SO COSA REGALARE"
+   "Un buono si sceglie in 10 secondi, e chi lo riceve si sceglie il trattamento che vuole."
+
+3) PER CHI HA FRETTA
+   "Lo trovi già in busta, scegli solo l'importo. Te lo preparo adesso."
+
+4) PER LA MAMMA, L'AMICA, LA COLLEGA
+   "C'è qualcuno che ti chiede sempre dove ti fai i capelli? Ecco il regalo perfetto."
+
+5) PER GLI ULTIMI GIORNI
+   "È il regalo dell'ultimo minuto che non sembra dell'ultimo minuto."
+
+6) DOPO IL SÌ
+   "Vuoi farne due? Uno da regalare e uno da tenere per te a gennaio."
+
+Consigli pratici:
+- Il buono deve essere bello: busta, carta spessa, un nastro. Niente foglietti.
+- Tienilo sul bancone, visibile, vicino alla cassa.
+- Metti una scadenza chiara (es. 6 mesi) e scrivi cosa comprende.
+- Pubblicalo nelle storie con la scritta "regalo dell'ultimo minuto".
+```
+
+---
+
+## GENNAIO (video 3 messaggi WhatsApp)
+
+**Messaggio breve**
+```text
+Ecco i 3 messaggi pronti da copiare.
+Il principio: a gennaio non serve pubblicità. Ti servono i clienti che hai già in rubrica, con un messaggio personale.
+```
+
+**Contenuto: i 3 messaggi**
+```text
+MESSAGGIO 1: IL RITORNO (a chi non vedi da qualche mese)
+"Ciao [Nome], è passato un po' dall'ultima volta! Ti tengo un posto la prossima settimana? Dimmi tu il giorno."
+Perché funziona: personale, con il nome, e finisce con una domanda facile.
+
+MESSAGGIO 2: I POSTI LIBERI (il lunedì, a tutti)
+"Buongiorno! Ho liberato 2 posti giovedì pomeriggio. Il primo che risponde lo prende."
+Perché funziona: pochi posti e una scadenza vera. Scrivi solo posti che hai davvero.
+
+MESSAGGIO 3: PORTA UN'AMICA
+"Ciao [Nome]! A gennaio, se porti un'amica, a lei il primo trattamento è scontato e a te c'è un regalo. Vuoi che vi prenoti insieme?"
+Perché funziona: il cliente fa da passaparola e viene premiato.
+
+Regole d'oro:
+- Messaggi uno per uno, con il nome. Niente catene impersonali.
+- Rispetta la privacy: scrivi solo a chi ti ha lasciato il numero e non ha chiesto di non essere contattato.
+- Mai più di un messaggio a settimana alla stessa persona.
+- Segna chi risponde: a febbraio sai già chi richiamare.
+```
+
+---
+
+## MUSICA (video musica nel ristorante)
+
+**Messaggio breve**
+```text
+Ecco come scegliere la musica giusta per ogni momento del tuo locale.
+Il principio: il ritmo della musica cambia quanto tempo i clienti restano a tavola. Usalo a tuo favore.
+```
+
+**Contenuto: la guida in 5 punti**
+```text
+1) A CENA: RITMO LENTO
+   Musica tranquilla, volume basso. Il cliente si rilassa, resta di più e ordina più facilmente un altro calice o il dolce.
+   (Studio di Ronald Milliman, 1986, Journal of Consumer Research: con la musica lenta i clienti restavano più a lungo e spendevano di più al bar.)
+
+2) A PRANZO: RITMO PIÙ VELOCE
+   Quando c'è la fila e i tavoli sono pochi, un ritmo più vivace aiuta a far girare i tavoli.
+
+3) NIENTE RADIO A CASO
+   Pubblicità, notiziari e canzoni che cambiano genere ogni 3 minuti rompono l'atmosfera. Fai una playlist tua.
+
+4) IL VOLUME CONTA
+   I clienti devono parlare senza alzare la voce. Se devono urlare, la musica è troppo alta.
+
+5) IN REGOLA
+   Per la musica in un locale pubblico servono le licenze (in Italia SIAE e diritti connessi) oppure servizi di musica per locali già in regola.
+```
