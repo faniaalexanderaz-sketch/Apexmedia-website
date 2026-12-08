@@ -64,12 +64,12 @@ function APEX3D(FILM, cfg) {
   const WIDE_L = { eye: [[-290, 220, 440], [-200, 198, 380]], look: [[10, 105, -80], [5, 105, -90]], fov: [60, 56], ease: "drift", aperture: 0.6, focus: [0, 100, -100] };
   const WIDE_R = { eye: [[290, 220, 440], [200, 198, 380]], look: [[-10, 105, -80], [-5, 105, -90]], fov: [60, 56], ease: "drift", aperture: 0.6, focus: [0, 100, -100] };
   const BED = { eye: [[60, 178, 0], [25, 168, -45]], look: [[-122, 100, -195], [-124, 102, -198]], fov: [44, 40], ease: "drift", aperture: 1.0 };
-  const FACE = { eye: [[-45, 168, -70], [-62, 165, -105]], look: [[-125, 152, -262], [-125, 154, -262]], fov: [36, 32], ease: "drift", aperture: 1.6, focus: [-125, 154, -262] };
+  const FACE = { eye: [[-10, 190, -40], [-30, 184, -70]], look: [[-125, 130, -230], [-125, 132, -230]], fov: [44, 40], ease: "drift", aperture: 1.6, focus: [-125, 154, -262] };
   const DESK = { eye: [[30, 176, 190], [62, 166, 222]], look: [[230, 124, 338], [232, 126, 338]], fov: [46, 42], ease: "drift", aperture: 0.9 };
   const DESK_R = { eye: [[380, 170, 200], [350, 164, 225]], look: [[228, 120, 345], [230, 122, 345]], fov: [44, 40], ease: "drift", aperture: 1.0 };
   const AG = { eye: [[188, 172, 262], [200, 164, 272]], look: [[214, 106, 318], [214, 106, 318]], fov: [32, 28], ease: "drift", aperture: 1.6, focus: [214, 106, 318] };
   const SOFA = { eye: [[-40, 128, 405], [-72, 116, 372]], look: [[-236, 98, 300], [-232, 96, 300]], fov: [40, 37], ease: "drift", aperture: 1.3, focus: [-290, 110, 300] };
-  const PHONE = { eye: [[150, 160, 250], [128, 154, 222]], look: [[20, 140, 90], [22, 142, 90]], fov: [40, 36], ease: "drift", aperture: 1.2 };
+  const PHONE = { eye: [[195, 178, 390], [165, 170, 350]], look: [[20, 132, 90], [22, 134, 90]], fov: [46, 42], ease: "drift", aperture: 1.2 };
   const ENTRY = { eye: [[60, 172, 140], [40, 166, 170]], look: [[240, 120, 290], [235, 122, 290]], fov: [48, 44], ease: "drift", aperture: 0.9 };
   const LD = { keyPos: [-100, 310, 120], target: [230, 90, 340], pt: [[230, 190, 300], 1.0, "#ffe2c8"] }, LS = { target: [-220, 60, 300], pt: [[-205, 160, 300], 1.1, "#ffe2c8"] };
   const COLD = { key: 0.8, keyCol: "#dfe8ff", amb: 0.55, pt: [[0, 200, 0], 0.5, "#cfd8ff"] };
