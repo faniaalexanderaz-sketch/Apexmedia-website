@@ -17,7 +17,7 @@
     const dyn = spec.dyn === undefined ? 1 : spec.dyn;
     if (dyn) { const { add, sub, mul, len, lerp3 } = C4, AMP = 1.55, MAXLEN = spec.maxShot || 2.3;
       const vary = (c, k) => { if (!Array.isArray(c.eye) || !Array.isArray(c.look)) return c; const e0 = c.eye[0], l0 = c.look[0], l1 = c.look[c.look.length - 1], e1 = add(e0, mul(sub(c.eye[c.eye.length - 1], e0), AMP)), f = Array.isArray(c.fov) ? c.fov : [c.fov || 32, c.fov || 32], fv = (m) => [f[0] * m, (f[0] + (f[1] - f[0]) * AMP) * m];
-        if (k % 3 === 1) return Object.assign({}, c, { eye: [lerp3(e0, l0, 0.24), lerp3(e1, l1, 0.36)], fov: fv(0.84) });
+        if (k % 3 === 1) { const pu = spec.punch || [0.24, 0.36, 0.84]; return Object.assign({}, c, { eye: [lerp3(e0, l0, pu[0]), lerp3(e1, l1, pu[1])], fov: fv(pu[2]) }); }
         if (k % 3 === 2) { const d = sub(l0, e0), L = Math.hypot(d[0], d[2]) || 1, sg = k % 2 ? 1 : -1, pp = [(d[2] / L) * len(d) * 0.17 * sg, 6, (-d[0] / L) * len(d) * 0.17 * sg]; return Object.assign({}, c, { eye: [add(e0, pp), add(e1, mul(pp, 0.35))], fov: fv(0.93) }); }
         return Object.assign({}, c, { eye: [e0, e1], fov: fv(1) }); };
       /* no face close-ups: a camera aimed at head height always frames the whole figure (diorama distance), seen slightly from above */

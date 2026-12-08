@@ -9,7 +9,7 @@
   const WIDE_R = { eye: [[320, 250, 425], [240, 228, 395]], look: [[-50, 95, 20], [-45, 95, 10]], fov: [64, 60], ease: "drift", aperture: 0.6, focus: [-60, 100, -60] };
   const SPK = { eye: [[70, 150, 10], [48, 146, -8]], look: [[-24, 124, -116], [-24, 126, -116]], fov: [36, 32], ease: "drift", aperture: 1.6, focus: [-24, 124, -116] };
   const T1 = { eye: [[10, 158, 215], [40, 150, 180]], look: [[150, 105, 40], [160, 112, 40]], fov: [44, 40], ease: "drift", aperture: 1.0, focus: [170, 110, 40] };
-  const T1F = { eye: [[300, 150, 130], [276, 146, 112]], look: [[176, 108, 40], [178, 110, 40]], fov: [36, 32], ease: "drift", aperture: 1.6, focus: [190, 118, 40] };
+  const T1F = { eye: [[140, 176, 215], [152, 168, 196]], look: [[150, 98, 40], [150, 100, 40]], fov: [44, 40], ease: "drift", aperture: 1.3, focus: [150, 100, 40] };
   const BAR = { eye: [[-40, 176, 70], [-80, 166, 25]], look: [[-170, 106, -112], [-172, 108, -112]], fov: [42, 38], ease: "drift", aperture: 1.0 };
   const T2 = { eye: [[10, 178, 350], [-40, 166, 305]], look: [[-170, 84, 150], [-170, 86, 150]], fov: [46, 42], ease: "drift", aperture: 1.0 };
   const DOOR = { eye: [[-120, 190, 300], [-150, 180, 270]], look: [[260, 120, 380], [250, 122, 380]], fov: [50, 46], ease: "drift", aperture: 0.8 };
@@ -24,8 +24,8 @@
   /* flying notes from the speaker (screen space), slow = few and floating, fast = many and quick */
   const notes = (g, t, t0, t1, quick) => { if (t < t0 || t >= t1) return; const p = C4.project([-24, 140, -116]); if (!p) return; const n = quick ? 9 : 5, sp = quick ? 1.6 : 0.6; g.save(); g.textAlign = "center"; g.textBaseline = "middle"; for (let i = 0; i < n; i++) { const u = ((t - t0) * sp + i / n) % 1, x = p[0] + s(u * 6 + i) * 70 + (i % 2 ? 1 : -1) * u * 260, y = p[1] - u * 520; g.globalAlpha = Math.min(1, u * 4) * (1 - u); g.font = "900 " + (54 + (i % 3) * 14) + "px DejaVu Sans, sans-serif"; g.fillStyle = i % 3 ? "#fff" : quick ? RED : YEL; g.shadowColor = "rgba(0,0,0,0.5)"; g.shadowBlur = 12; g.fillText(i % 2 ? "♪" : "♫", x, y); } g.restore(); };
   /* tempo pulse: a bar that beats slow or fast */
-  const pulse = (g, t, t0, t1, quick, label) => { if (t < t0 || t >= t1) return; const a = smooth(seg(t, t0, t0 + 0.25)), bpm = quick ? 2.4 : 1.0, b = Math.pow(0.5 + 0.5 * Math.cos(t * bpm * 2 * PI), 6); g.save(); g.globalAlpha = a; g.fillStyle = "rgba(12,12,14,0.78)"; g.beginPath(); g.roundRect(290, 200, 500, 110, 55); g.fill(); g.fillStyle = quick ? RED : YEL; g.beginPath(); g.arc(360, 255, 22 + 14 * b, 0, 6.3); g.fill(); g.fillStyle = "#fff"; g.font = '900 40px "Unbounded"'; g.textBaseline = "middle"; g.fillText(label, 410, 258); g.restore(); };
-  const FILM = C4.film({ WT: __W__, VOEND: __VOEND__, caps: __CAPS__, cta: [134, 135], motion: [], end: 149, tail: 0.3, look: "set", maxShot: 1.6, models: ["speaker"],
+  const pulse = (g, t, t0, t1, quick, label) => { if (t < t0 || t >= t1) return; const a = smooth(seg(t, t0, t0 + 0.25)), bpm = quick ? 2.4 : 1.0, b = Math.pow(0.5 + 0.5 * Math.cos(t * bpm * 2 * PI), 6); g.save(); g.globalAlpha = a; g.fillStyle = "rgba(12,12,14,0.78)"; g.beginPath(); g.roundRect(290, 110, 500, 110, 55); g.fill(); g.fillStyle = quick ? RED : YEL; g.beginPath(); g.arc(360, 165, 22 + 14 * b, 0, 6.3); g.fill(); g.fillStyle = "#fff"; g.font = '900 40px "Unbounded"'; g.textBaseline = "middle"; g.fillText(label, 410, 168); g.restore(); };
+  const FILM = C4.film({ WT: __W__, VOEND: __VOEND__, caps: __CAPS__, cta: [134, 135], motion: [], end: 149, tail: 0.3, look: "set", maxShot: 1.6, punch: [0.08, 0.14, 0.94], models: ["speaker"],
     sets: { tr: { type: "pizzeria", args: [{ trattoria: true }], off: 0, light: "pizza", grade: GE } },
     sfx: [["impact-bass-1", 5, 0.32], ["thud", 29, 0.4], ["clink", 84, 0.34], ["sparkle", 87, 0.3], ["click", 98, 0.3], ["cash", 69, 0.36], ["impact-bass-1", 117, 0.34], ["pop", 110, 0.2]],
     cast: (A, mk, ex) => {

@@ -11,7 +11,7 @@
   const FACE = { eye: [[-10, 190, -40], [-30, 184, -70]], look: [[-125, 130, -230], [-125, 132, -230]], fov: [44, 40], ease: "drift", aperture: 1.6, focus: [-125, 154, -262] };
   const DESK = { eye: [[30, 176, 190], [62, 166, 222]], look: [[230, 124, 338], [232, 126, 338]], fov: [46, 42], ease: "drift", aperture: 0.9 };
   const DESK_R = { eye: [[380, 170, 200], [350, 164, 225]], look: [[228, 120, 345], [230, 122, 345]], fov: [44, 40], ease: "drift", aperture: 1.0 };
-  const AG = { eye: [[188, 172, 262], [200, 164, 272]], look: [[214, 106, 318], [214, 106, 318]], fov: [32, 28], ease: "drift", aperture: 1.6, focus: [214, 106, 318] };
+  const AG = { eye: [[170, 190, 228], [184, 182, 240]], look: [[222, 118, 340], [222, 120, 342]], fov: [42, 38], ease: "drift", aperture: 1.3, focus: [214, 106, 318] };
   const SOFA = { eye: [[-40, 128, 405], [-72, 116, 372]], look: [[-236, 98, 300], [-232, 96, 300]], fov: [40, 37], ease: "drift", aperture: 1.3, focus: [-290, 110, 300] };
   const PHONE = { eye: [[195, 178, 390], [165, 170, 350]], look: [[20, 132, 90], [22, 134, 90]], fov: [46, 42], ease: "drift", aperture: 1.2 };
   const ENTRY = { eye: [[60, 172, 140], [40, 166, 170]], look: [[240, 120, 290], [235, 122, 290]], fov: [48, 44], ease: "drift", aperture: 0.9 };
@@ -33,7 +33,7 @@
     g.font = '500 40px "Unbounded"'; const lines = [], maxw = 640; let cur = ""; words.slice(0, Math.max(n, 0)).forEach((w) => { const tt = cur ? cur + " " + w : w; if (g.measureText(tt).width > maxw && cur) { lines.push(cur); cur = w; } else cur = tt; }); if (cur) lines.push(cur);
     if (lines.length) { const bh = 56 * lines.length + 60, bw = Math.min(720, Math.max(...lines.map((l) => g.measureText(l).width)) + 70), bx = 930 - bw, by = y0 + 150; g.fillStyle = "#d4f5c4"; g.beginPath(); g.roundRect(bx, by, bw, bh, 26); g.fill(); g.fillStyle = "#14161a"; lines.forEach((l, i) => g.fillText(l, bx + 35, by + 50 + i * 56)); g.fillStyle = "#4fa3e0"; g.font = '900 26px "Unbounded"'; if (n >= words.length) g.fillText("✓✓", bx + bw - 64, by + bh - 22); }
     g.restore(); };
-  const FILM = C4.film({ WT: __W__, VOEND: __VOEND__, caps: __CAPS__, cta: [176, 177], motion: [], end: 189, tail: 0.3, look: "set", maxShot: 1.6,
+  const FILM = C4.film({ WT: __W__, VOEND: __VOEND__, caps: __CAPS__, cta: [176, 177], motion: [], end: 189, tail: 0.3, look: "set", maxShot: 1.6, punch: [0.08, 0.14, 0.94],
     sets: { spa: { type: "beauty", args: [], off: 0, light: "soft", grade: { contrast: 1.06, sat: 1.08, vignette: 0.55 } } },
     sfx: [["thud", 5, 0.4], ["sparkle", 9, 0.32], ["notif", 25, 0.4], ["notif", 74, 0.36], ["typing", 75, 0.22], ["notif", 99, 0.36], ["typing", 102, 0.22], ["notif", 121, 0.36], ["typing", 122, 0.22], ["cash", 158, 0.42], ["impact-bass-1", 144, 0.3], ["tick", 153, 0.3]],
     cast: (A, mk, ex) => {
@@ -84,7 +84,7 @@
       /* the question */
       { a: 162, b: 176, set: "spa", cam: WIDE_L, stage: (t, A) => busy(t, A) },
       { a: 176, b: 189, set: "spa", cam: DESK, light: LD, stage: (t, A) => { atDesk(t, A); full(A, true); } },
-      { end: true, set: "spa", cam: { eye: [[176, 180, 250], AG.eye[0]], look: [[214, 106, 318], AG.look[0]], fov: [36, 32], ease: "drift", aperture: 1.4 }, light: LD, stage: (t, A) => { atDesk(t, A, sad); full(A, false); } },
+      { end: true, set: "spa", cam: { eye: [[160, 196, 216], AG.eye[0]], look: [[222, 118, 340], AG.look[0]], fov: [44, 42], ease: "drift", aperture: 1.4 }, light: LD, stage: (t, A) => { atDesk(t, A, sad); full(A, false); } },
     ] });
   const CFG = { accent: RED,
     heroes: [[0, "a gennaio la sua agenda", "ERA VUOTA", "grey"], [7, "quest'anno è", "PIENA", "grnxl"], [13, "non ha speso", "UN EURO", "box"], [19, "in", "PUBBLICITÀ", "white"], [21, "sono bastati", "3 MESSAGGI", "grn"], [26, "su", "WHATSAPP", "grnxl"],
