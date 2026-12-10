@@ -1,0 +1,508 @@
+@import "tailwindcss";
+
+/* Nolo Studio: quasi nero, rosso con bagliore, bianco. Titoli Archivo (largo e stretto), testi Manrope. */
+@theme {
+  --color-notte: #060405;
+  --color-notte-2: #0e0a0b;
+  --color-notte-3: #171113;
+  --color-rosso: #e23b33;
+  --color-rosso-scuro: #b82a24;
+  --color-bianco: #ffffff;
+  --color-cenere: #a9a3a3; /* testo secondario: 8.1:1 sul nero */
+  --color-linea: rgb(255 255 255 / 0.1);
+
+  --font-titolo: var(--font-archivo), "Arial Black", ui-sans-serif, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-morbido: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --wrap: min(1280px, 100% - 32px);
+  --barra: 64px;
+}
+@media (min-width: 768px) {
+  :root {
+    --wrap: min(1280px, 100% - 80px);
+    --barra: 76px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--barra) + 12px);
+  -webkit-text-size-adjust: 100%;
+  background: var(--color-notte);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-notte);
+  color: var(--color-bianco);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Grana leggera su tutto (SVG in linea, niente file) e vignettatura ai bordi */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 70;
+}
+body::before {
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+body::after {
+  background: radial-gradient(ellipse 120% 90% at 50% 45%, transparent 55%, rgb(0 0 0 / 0.55) 100%);
+}
+
+/* Componenti: nello strato "components", così le classi di Tailwind (utilities) li possono sempre correggere */
+@layer components {
+.wrap {
+  width: var(--wrap);
+  margin-inline: auto;
+}
+
+/* ---------- Tipografia ---------- */
+
+.titolo {
+  font-family: var(--font-titolo);
+  font-weight: 900;
+  font-stretch: 100%;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.largo {
+  font-stretch: 125%;
+  letter-spacing: -0.035em;
+}
+.corsivo {
+  font-family: var(--font-archivo-corsivo), var(--font-titolo);
+  font-style: italic;
+}
+/* Parole in rosso con un bagliore morbido */
+.rosso {
+  color: var(--color-rosso);
+  text-shadow:
+    0 0 18px rgb(226 59 51 / 0.45),
+    0 0 42px rgb(226 59 51 / 0.25);
+}
+.testo b,
+.testo strong {
+  color: var(--color-bianco);
+  font-weight: 700;
+}
+.testo .rosso {
+  font-weight: 700;
+  text-shadow: 0 0 14px rgb(226 59 51 / 0.35);
+}
+
+/* Etichetta: maiuscolo rosso, lettere distanziate, linee sottili ai lati */
+.etichetta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--color-rosso);
+  /* compensa lo spazio dopo l'ultima lettera */
+  padding-left: 0.35em;
+}
+.etichetta::before,
+.etichetta::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-rosso));
+}
+.etichetta::after {
+  background: linear-gradient(270deg, transparent, var(--color-rosso));
+}
+.etichetta.sinistra::before {
+  display: none;
+}
+.etichetta.sinistra {
+  padding-left: 0;
+}
+
+.trattino {
+  display: block;
+  width: 44px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-rosso);
+  box-shadow: 0 0 12px rgb(226 59 51 / 0.8);
+}
+
+/* ---------- Bagliori ---------- */
+
+.bagliore {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, rgb(226 59 51 / 0.55), rgb(184 42 36 / 0.18) 55%, transparent 100%);
+  filter: blur(10px);
+}
+
+/* Logo NOLO: argento-bianco con alone rosso */
+.logo-nolo path {
+  fill: url(#argento);
+}
+.logo-alone {
+  filter: drop-shadow(0 0 24px rgb(226 59 51 / 0.55)) drop-shadow(0 0 70px rgb(226 59 51 / 0.35));
+}
+
+/* ---------- Pulsanti ---------- */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 0 28px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition:
+    transform 200ms var(--ease-morbido),
+    box-shadow 200ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+.btn:active {
+  transform: scale(0.97);
+  transition-duration: 80ms;
+}
+.btn-rosso {
+  color: #fff;
+  background: linear-gradient(180deg, #f0544b 0%, var(--color-rosso) 45%, var(--color-rosso-scuro) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 10px 30px -8px rgb(226 59 51 / 0.75),
+    0 0 0 1px rgb(255 255 255 / 0.04);
+}
+@media (hover: hover) {
+  .btn-rosso:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.3),
+      0 16px 40px -8px rgb(226 59 51 / 0.9);
+  }
+  .btn-scuro:hover {
+    border-color: rgb(226 59 51 / 0.6);
+    transform: translateY(-2px);
+  }
+  .btn:hover .freccia {
+    transform: translateX(3px);
+  }
+}
+.btn .freccia {
+  transition: transform 220ms var(--ease-morbido);
+}
+.btn-scuro {
+  color: #fff;
+  background: rgb(255 255 255 / 0.04);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  backdrop-filter: blur(8px);
+}
+.icona-tonda {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-rosso);
+  color: var(--color-rosso);
+  box-shadow: 0 0 12px rgb(226 59 51 / 0.35);
+}
+.btn-piccolo {
+  min-height: 42px;
+  padding: 0 16px;
+  font-size: 14px;
+  gap: 8px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-rosso);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* ---------- Riquadri ---------- */
+
+.riquadro-rosso {
+  border: 1.5px solid rgb(226 59 51 / 0.75);
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgb(226 59 51 / 0.08), rgb(226 59 51 / 0.02) 60%, rgb(6 4 5 / 0.6));
+  box-shadow:
+    0 0 0 1px rgb(226 59 51 / 0.08),
+    0 0 36px -6px rgb(226 59 51 / 0.45),
+    inset 0 0 40px -20px rgb(226 59 51 / 0.5);
+}
+.riquadro {
+  border: 1px solid var(--color-linea);
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.04), rgb(255 255 255 / 0.01));
+}
+
+.sezione {
+  position: relative;
+  padding-block: clamp(88px, 12vw, 160px);
+}
+
+/* Scorrimento orizzontale con aggancio, senza barra */
+.scorri {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.scorri::-webkit-scrollbar {
+  display: none;
+}
+.scorri > * {
+  scroll-snap-align: center;
+  flex: none;
+}
+
+/* Puntino che pulsa */
+.puntino {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--color-rosso);
+  box-shadow: 0 0 10px var(--color-rosso);
+}
+.puntino::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-rosso);
+  animation: pulsa 1.8s ease-out infinite;
+}
+@keyframes pulsa {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .puntino::after {
+    animation: none;
+  }
+}
+
+/* ---------- Movimento (GSAP) ----------
+   Con JavaScript le righe dei titoli partono sotto la maschera; senza JS o con
+   "riduci movimento" restano ferme e visibili. */
+.riga {
+  display: block;
+  overflow: hidden;
+  /* spazio per il corsivo e il bagliore che escono dalla maschera */
+  padding: 0.06em 0.12em 0.1em;
+  margin: -0.06em -0.12em -0.1em;
+}
+.riga > span {
+  display: inline-block;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-righe]:not(.dentro) .riga > span {
+    transform: translateY(110%);
+  }
+  .js [data-sale]:not(.dentro) {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+/* ---------- Dispositivi disegnati (originali, nessun marchio) ---------- */
+
+.portatile {
+  position: relative;
+  width: 100%;
+}
+.portatile-schermo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px 14px 4px 4px;
+  padding: 2.2% 2.2% 3.2%;
+  background: linear-gradient(180deg, #2a2526, #141012);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    0 30px 60px -20px rgb(0 0 0 / 0.8);
+}
+.portatile-schermo::before {
+  /* fotocamera */
+  content: "";
+  position: absolute;
+  top: 0.9%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 9px;
+  background: #3a3334;
+}
+.portatile-schermo > div {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #000;
+}
+.portatile-base {
+  position: relative;
+  height: 14px;
+  margin: 0 -6%;
+  border-radius: 2px 2px 14px 14px;
+  background: linear-gradient(180deg, #4a4344 0%, #2b2526 40%, #171213 100%);
+  box-shadow: 0 18px 30px -12px rgb(0 0 0 / 0.9);
+}
+.portatile-base::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 16%;
+  height: 5px;
+  transform: translateX(-50%);
+  border-radius: 0 0 6px 6px;
+  background: #1a1516;
+}
+.telefono {
+  position: relative;
+  aspect-ratio: 390 / 844;
+  border-radius: 13% / 6%;
+  padding: 3.2%;
+  background: linear-gradient(145deg, #3a3334, #120e0f 60%);
+  box-shadow:
+    inset 0 0 0 1.5px rgb(255 255 255 / 0.14),
+    0 30px 60px -18px rgb(0 0 0 / 0.9);
+}
+.telefono > div {
+  position: relative;
+  height: 100%;
+  border-radius: 10.5% / 4.9%;
+  overflow: hidden;
+  background: #000;
+}
+.telefono > div::before {
+  /* isola della fotocamera, forma nostra: capsula piccola */
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 1.8%;
+  left: 50%;
+  width: 22%;
+  height: 2.6%;
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: #000;
+}
+
+/* ---------- Dettagli ---------- */
+
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .piu {
+  transform: rotate(45deg);
+}
+.piu {
+  transition: transform 260ms var(--ease-morbido);
+}
+
+.legale h2 {
+  font-family: var(--font-titolo);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  font-size: 28px;
+  line-height: 1;
+  margin-top: 28px;
+}
+.legale li {
+  margin-left: 20px;
+  list-style: disc;
+}
+.legale a {
+  color: var(--color-rosso);
+  text-decoration: underline;
+}
+
+.campo {
+  width: 100%;
+  min-height: 60px;
+  padding: 0 20px;
+  border-radius: 16px;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  background: rgb(255 255 255 / 0.04);
+  font-size: 19px; /* sopra 16px: iPhone non ingrandisce */
+  color: #fff;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.campo::placeholder {
+  color: rgb(169 163 163 / 0.6);
+}
+.campo:focus {
+  border-color: var(--color-rosso);
+  box-shadow: 0 0 0 4px rgb(226 59 51 / 0.18);
+}
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-intro] [data-lettera],
+  .js [data-intro-alone],
+  .js [data-intro-etichetta] {
+    opacity: 0;
+  }
+}
+
+}

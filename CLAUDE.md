@@ -31,6 +31,20 @@ in 3D CSS con GSAP (laptop che si apre, telefoni a ventaglio). Sezione "Il metod
 Scartati da Alex: scena WebGL 3D e home "sala di montaggio" con timeline. Prezzi: Start 190,
 Growth 290, Pro 490 (tetto dei piani social; video da 30 o 60 s a scelta, senza costi in più: un tasto nel modulo, `SceltaDurata.tsx`), pacchetto premium YouTube 1.990 (8 video oltre 10 min, `YOUTUBE` in `offerta.ts`), il resto "su richiesta" (`SU_RICHIESTA`).
 
+## Nolo Studio (`nolo-studio/`)
+
+Brand di Alex: siti web, landing page e app su misura a rate ("Il tuo sito, a rate come uno
+smartphone"). Sito Next.js nella cartella `nolo-studio/`, progetto Vercel `nolo-studio` (root directory
+`nolo-studio`), dominio previsto nolostudio.it. Leggi `nolo-studio/README.md` prima di toccarlo.
+Colori: fondo #060405 con bagliori rossi, rosso #E23B33 (gradiente con #B82A24), bianco, grigio caldo
+#A9A3A3. Titoli Archivo 900 enormi (righe normali e larghe 125, parola rossa in corsivo), testi Manrope.
+Logo NOLO in SVG in `src/components/Logo.tsx`. Prezzi, pacchetti, FAQ e testi SOLO in
+`src/lib/offerta.ts`: Lancio 300 € o 50 € + 12 × 27 €, Crescita 500 € o 50 € + 12 × 45 € ("la scelta
+furba"), Fuori Scala 700 € o 50 € + 12 × 65 €; prezzi finali, mai "+ IVA". Posti del mese da
+`NEXT_PUBLIC_POSTI_LIBERI`/`_TOTALI`, scadenza vera a fine mese. Prenotazioni nella tabella
+`nolo_richieste` + email con Resend. Niente numeri, recensioni o clienti inventati; niente volti generati
+finché non c'è la foto di Alex. Le immagini dell'hero le ha mandate Alex (`public/img/`).
+
 ## Studio (`/studio`)
 
 L'area riservata del titolare: ufficio 3D degli agenti AI, conti, clienti e
