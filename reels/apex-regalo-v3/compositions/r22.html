@@ -72,8 +72,8 @@
   </style>
   <div id="root" data-composition-id="r22" data-width="1080" data-height="1920">
     <div id="r22-st" class="st dark" data-layout-allow-overlap>
-<div class="ph" id="v-p" style="opacity:1;transform-origin:50% 50%;"><img src="assets/img/buono.jpg"></div>
-<div class="ph" id="v-p2" style="opacity:0;transform-origin:50% 50%;"><img src="assets/img/buste.jpg"></div>
+<div class="ph" id="v-p" style="opacity:1;transform-origin:50% 50%;"><video id="v-p-v" class="clip" src="assets/video/buono.mp4" data-start="0" data-duration="3.40" data-media-start="0.55" muted playsinline></video></div>
+<div class="ph" id="v-p2" style="opacity:0;transform-origin:50% 50%;"><video id="v-p2-v" class="clip" src="assets/video/buste.mp4" data-start="0" data-duration="3.40" data-media-start="0.55" muted playsinline></video></div>
 <div class="vig"></div>
 <div class="chip" id="v-c" style="left:80px;top:230px;background:#fff;color:#111;transform:rotate(-4deg);opacity:0">1</div>
 <div id="v-f" style="position:absolute;left:620px;top:300px;width:300px;height:200px;background:#f4f1ea;box-shadow:0 20px 40px rgba(0,0,0,0.5);transform:rotate(8deg);font:600 30px/1.2 'SF Pro Display';color:#555;padding:24px;opacity:0">buono<br>da 50€<i id="v-x" style="position:absolute;left:-30px;right:-30px;top:90px;height:20px;border-radius:10px;background:#e63946;transform:rotate(-24deg);transform-origin:0 50%"></i></div>
@@ -157,7 +157,7 @@
     tl.fromTo("#v-p", { x: 0, y: 0, scale: 1.05 }, { x: -30, y: -20, scale: 1.0, duration: 3.40, ease: "none" }, 0);
     tl.fromTo("#v-p2", { x: 0, y: 0, scale: 1.2 }, { x: -30, y: -20, scale: 1.14, duration: 3.40, ease: "none" }, 0);
     tl.fromTo("#v-p2", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 2.00 - 0.1);
-    tl.fromTo("#v-p2 img", { scale: 1.08 }, { scale: 1, duration: 0.3, ease: "expo.out", immediateRender: false }, 2.00 - 0.1);
+    tl.fromTo("#v-p2 > *", { scale: 1.08 }, { scale: 1, duration: 0.3, ease: "expo.out", immediateRender: false }, 2.00 - 0.1);
     tl.fromTo("#v-c", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.26, ease: "back.out(2.6)" }, 0.00);
     tl.fromTo("#v-f", { opacity: 0, y: -300 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(1.6)" }, 2.77 - 0.35);
     tl.fromTo("#v-x", { scaleX: 0 }, { scaleX: 1, duration: 0.16, ease: "power3.out" }, 2.77 + 0.05);

@@ -72,8 +72,8 @@
   </style>
   <div id="root" data-composition-id="r10" data-width="1080" data-height="1920">
     <div id="r10-st" class="st dark" data-layout-allow-overlap>
-<div class="ph" id="j-p" style="opacity:1;transform-origin:50% 50%;"><img src="assets/img/salone.jpg"></div>
-<div class="ph" id="j-p2" style="opacity:0;transform-origin:50% 50%;"><img src="assets/img/buono.jpg"></div>
+<div class="ph" id="j-p" style="opacity:1;transform-origin:50% 50%;"><video id="j-p-v" class="clip" src="assets/video/hook.mp4" data-start="0" data-duration="2.19" data-media-start="1.50" muted playsinline></video></div>
+<div class="ph" id="j-p2" style="opacity:0;transform-origin:50% 50%;"><video id="j-p2-v" class="clip" src="assets/video/buono.mp4" data-start="0" data-duration="2.19" data-media-start="1.50" muted playsinline></video></div>
 <div class="vig"></div>
 <div class="sm wsplit" id="j-s" style="top:1010px">lei mette sul bancone</div>
 <div class="bg" id="j-t" style="top:1110px;font-size:96px;opacity:0"><span style="color:#fff">UNA COSA SOLA</span></div>
@@ -154,7 +154,7 @@
     tl.fromTo("#j-p", { x: 0, y: 0, scale: 1.0 }, { x: -30, y: -20, scale: 1.05, duration: 2.19, ease: "none" }, 0);
     tl.fromTo("#j-p2", { x: 0, y: 0, scale: 1.1 }, { x: -30, y: -20, scale: 1.04, duration: 2.19, ease: "none" }, 0);
     tl.fromTo("#j-p2", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 1.60 - 0.1);
-    tl.fromTo("#j-p2 img", { scale: 1.08 }, { scale: 1, duration: 0.3, ease: "expo.out", immediateRender: false }, 1.60 - 0.1);
+    tl.fromTo("#j-p2 > *", { scale: 1.08 }, { scale: 1, duration: 0.3, ease: "expo.out", immediateRender: false }, 1.60 - 0.1);
     wordsIn(tl, "#j-s", 0.00, 0.06);
     tl.fromTo("#j-t", { opacity: 0, scale: 1.7, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: "power4.in" }, 1.60 - 0.15);
     shake(tl, "#j-t", 1.60 - 0.15 + 0.2, 10);

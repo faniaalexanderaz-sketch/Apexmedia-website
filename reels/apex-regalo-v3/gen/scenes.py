@@ -32,14 +32,27 @@ def L(t):
     return t if isinstance(t, str) else '%.2f' % t
 
 # ---------------------------------------------------------------- photo layer: full bleed, slow drift, optional appearance time (in-scene cut)
+import os, re
+CLIPS = {'salone': 'hook'}  # photos whose moving version is another clip
+_ms = {}
 def PH(i, img, at=None, x=(0, -30), y=(0, -20), s=(1.0, 1.06), origin='50% 50%', dur='DUR', filt=''):
+    """a full-bleed background: the micro-clip made from this photo when it exists (assets/video/<name>.mp4), else the photo"""
     op = '0' if at is not None else '1'
-    html = f'<div class="ph" id="{i}" style="opacity:{op};transform-origin:{origin};{filt}"><img src="assets/img/{img}.jpg"></div>'
+    clip = CLIPS.get(img, img)
+    here = os.path.dirname(os.path.abspath(__file__))
+    if os.path.exists(os.path.join(here, '..', 'assets', 'video', clip + '.mp4')):
+        k = _ms.get(clip, 0); _ms[clip] = k + 1
+        ms = [0.0, 1.5, 0.7, 2.2][k % 4]
+        media = (f'<video id="{i}-v" class="clip" src="assets/video/{clip}.mp4" data-start="0" data-duration="__DUR__" '
+                 f'data-media-start="{ms:.2f}" muted playsinline></video>')
+    else:
+        media = f'<img src="assets/img/{img}.jpg">'
+    html = f'<div class="ph" id="{i}" style="opacity:{op};transform-origin:{origin};{filt}">{media}</div>'
     t0 = L(at) if at is not None else '0'
     js = (f'    tl.fromTo("#{i}", {{ x: {x[0]}, y: {y[0]}, scale: {s[0]} }}, {{ x: {x[1]}, y: {y[1]}, scale: {s[1]}, duration: {dur}, ease: "none" }}, 0);\n')
     if at is not None:
         js += f'    tl.fromTo("#{i}", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.01 }}, {t0});\n'
-        js += f'    tl.fromTo("#{i} img", {{ scale: 1.08 }}, {{ scale: 1, duration: 0.3, ease: "expo.out", immediateRender: false }}, {t0});\n'
+        js += f'    tl.fromTo("#{i} > *", {{ scale: 1.08 }}, {{ scale: 1, duration: 0.3, ease: "expo.out", immediateRender: false }}, {t0});\n'
     return html, js
 
 def VID(i, src, mstart, dur, s=(1.0, 1.04)):
@@ -73,6 +86,9 @@ def VIG():
 def S(sid, k0, k1, parts, fx=(), tin=None, tout=None, css=''):
     """assemble a scene from (html, js) parts; a soft click marks every hard cut"""
     html = '\n'.join(p[0] for p in parts); js = ''.join(p[1] for p in parts)
+    d = T[k1] - T[k0]
+    html = html.replace('__DUR__', '%.2f' % d)
+    html = re.sub(r'data-media-start="([0-9.]+)"(?![^>]*hook-keep)', lambda m: 'data-media-start="%.2f"' % min(float(m.group(1)), max(0.0, 3.95 - d)), html)
     R.add(sid, k0, k1, html, js, css=css, fx=list(fx), ground='dark', cam=False, tin=tin, tout=tout)
 
 # ---------------------------------------------------------------- coded props
@@ -150,7 +166,7 @@ S('r07', 'terzo', 'dicembre2', [PH('g-p', 'pos', s=(1.0, 1.08), origin='30% 70%'
 S('r08', 'dicembre2', 'nessuno2', [PH('h-p', 'shopper', s=(1.0, 1.08)), VIG(),
     SM('h-s', 'a dicembre tutti cercano', 1010, 0.0), BIG('h-t', 'UN REGALO', 1110, '«regalo1» - 0.2', box=RED)],
     fx=[('swoosh', 'dicembre2', 0.0, 0.3), ('hit', 'regalo1', -0.2, 0.3)])
-S('r09', 'nessuno2', 'lei', [PH('i-p', 'shopper', s=(1.6, 1.75), origin='62% 48%'), VIG(),
+S('r09', 'nessuno2', 'lei', [PH('i-p', 'shopper', s=(1.25, 1.32), origin='55% 45%'), VIG(),
     ('<div id="i-q" style="position:absolute;left:720px;top:280px;font:900 280px/1 ' + UB + ';color:#ffd60a;text-shadow:0 10px 40px rgba(0,0,0,0.6);opacity:0">?</div>',
      '    tl.fromTo("#i-q", { opacity: 0, scale: 0.2, rotation: -40 }, { opacity: 1, scale: 1, rotation: 12, duration: 0.3, ease: "back.out(2.4)" }, «prendere» - 0.3);\n'),
     SM('i-s', 'e quasi nessuno sa', 1010, 0.0), BIG('i-t', 'COSA<br>PRENDERE', 1110, '«prendere» - 0.2', box=YEL, col=INK)],

@@ -72,8 +72,8 @@
   </style>
   <div id="root" data-composition-id="r16" data-width="1080" data-height="1920">
     <div id="r16-st" class="st dark" data-layout-allow-overlap>
-<div class="ph" id="p-p" style="opacity:1;transform-origin:50% 50%;"><img src="assets/img/amiche.jpg"></div>
-<div class="ph" id="p-p2" style="opacity:0;transform-origin:72% 40%;"><img src="assets/img/amiche.jpg"></div>
+<div class="ph" id="p-p" style="opacity:1;transform-origin:50% 50%;"><video id="p-p-v" class="clip" src="assets/video/amiche.mp4" data-start="0" data-duration="3.55" data-media-start="0.00" muted playsinline></video></div>
+<div class="ph" id="p-p2" style="opacity:0;transform-origin:72% 40%;"><video id="p-p2-v" class="clip" src="assets/video/amiche.mp4" data-start="0" data-duration="3.55" data-media-start="0.40" muted playsinline></video></div>
 <div class="vig"></div>
 <div class="chip" id="p-c" style="left:80px;top:230px;background:#ffd60a;color:#111;transform:rotate(-4deg);opacity:0">MOTIVO 2</div>
 <div class="sm wsplit" id="p-s" style="top:1010px">chi riceve il buono può essere</div>
@@ -155,7 +155,7 @@
     tl.fromTo("#p-p", { x: 0, y: 0, scale: 1.0 }, { x: -30, y: -20, scale: 1.05, duration: 3.55, ease: "none" }, 0);
     tl.fromTo("#p-p2", { x: 0, y: 0, scale: 1.45 }, { x: -30, y: -20, scale: 1.38, duration: 3.55, ease: "none" }, 0);
     tl.fromTo("#p-p2", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 2.00 - 0.1);
-    tl.fromTo("#p-p2 img", { scale: 1.08 }, { scale: 1, duration: 0.3, ease: "expo.out", immediateRender: false }, 2.00 - 0.1);
+    tl.fromTo("#p-p2 > *", { scale: 1.08 }, { scale: 1, duration: 0.3, ease: "expo.out", immediateRender: false }, 2.00 - 0.1);
     tl.fromTo("#p-c", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.26, ease: "back.out(2.6)" }, 0.00);
     wordsIn(tl, "#p-s", 0.10, 0.06);
     tl.fromTo("#p-t", { opacity: 0, scale: 1.7, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: "power4.in" }, 2.37 - 0.25);

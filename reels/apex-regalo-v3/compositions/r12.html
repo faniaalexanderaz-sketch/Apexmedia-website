@@ -72,8 +72,8 @@
   </style>
   <div id="root" data-composition-id="r12" data-width="1080" data-height="1920">
     <div id="r12-st" class="st dark" data-layout-allow-overlap>
-<div class="ph" id="l-p" style="opacity:1;transform-origin:50% 50%;"><img src="assets/img/buono.jpg"></div>
-<div class="ph" id="l-p2" style="opacity:0;transform-origin:50% 40%;"><img src="assets/img/buste.jpg"></div>
+<div class="ph" id="l-p" style="opacity:1;transform-origin:50% 50%;"><video id="l-p-v" class="clip" src="assets/video/buono.mp4" data-start="0" data-duration="2.21" data-media-start="1.74" muted playsinline></video></div>
+<div class="ph" id="l-p2" style="opacity:0;transform-origin:50% 40%;"><video id="l-p2-v" class="clip" src="assets/video/buste.mp4" data-start="0" data-duration="2.21" data-media-start="1.50" muted playsinline></video></div>
 <div class="vig"></div>
 <div class="sm wsplit" id="l-s" style="top:1010px">in una busta</div>
 <div class="bg" id="l-t" style="top:1110px;font-size:118px;opacity:0"><b style="background:#e9c46a;color:#111;transform:rotate(0deg)">ELEGANTE</b></div>
@@ -155,7 +155,7 @@
     tl.fromTo("#l-p", { x: 0, y: 0, scale: 1.0 }, { x: -30, y: -20, scale: 1.05, duration: 2.21, ease: "none" }, 0);
     tl.fromTo("#l-p2", { x: 0, y: 0, scale: 1.25 }, { x: -30, y: -20, scale: 1.18, duration: 2.21, ease: "none" }, 0);
     tl.fromTo("#l-p2", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 1.39 - 0.15);
-    tl.fromTo("#l-p2 img", { scale: 1.08 }, { scale: 1, duration: 0.3, ease: "expo.out", immediateRender: false }, 1.39 - 0.15);
+    tl.fromTo("#l-p2 > *", { scale: 1.08 }, { scale: 1, duration: 0.3, ease: "expo.out", immediateRender: false }, 1.39 - 0.15);
     wordsIn(tl, "#l-s", 0.00, 0.06);
     tl.fromTo("#l-t", { opacity: 0, scale: 1.7, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: "power4.in" }, 0.15);
     shake(tl, "#l-t", 0.15 + 0.2, 10);
