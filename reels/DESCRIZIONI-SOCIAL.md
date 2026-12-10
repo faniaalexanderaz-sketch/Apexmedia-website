@@ -2928,3 +2928,45 @@ Scrivi MUSICA e ti mando come scegliere la musica giusta per ogni momento.
 Fonte: R. E. Milliman, Journal of Consumer Research, 1986.
 #ristorante #ristorazione #ristoratori #musica #marketing #psicologia #imprenditori #apexmedia
 ```
+
+---
+
+## 94. Due parrucchiere, stessa via: una incassa 2.000 € in più senza sconti (parola REGALO) · 3D MOTION GRAPHICS
+
+Rifacimento del n. 91 come storia a confronto. Hook: due saloni 3D affiancati con "VS" e la domanda "CHI INCASSA DI PIÙ?" già dal primo fotogramma. Giulia fa il classico -20% (su un colore da 50 € ne incassa 40). Sara non tocca i prezzi e mette sul bancone un buono regalo da 50 €. Il conto d'esempio (40 buoni × 50 € = 2.000 €, con scritta ESEMPIO), la cliente nuova portata da un'amica, la differenza pagata dalla cliente (piega + colore 70 €). Finale: a gennaio Giulia aspetta, Sara lavora. Poi le 3 mosse e la domanda "Sei Giulia o Sara?". Oggetti 3D in codice (saloni, busta, buono, monete, calendario, telefono), camera sempre in movimento, un taglio ogni 1-1,5 secondi, un suono su ogni taglio, voce femminile nuova e musica più leggera. 59 s, loop: l'ultima inquadratura torna sui due saloni dell'inizio. File: `apex-regalo-mg/renders/apex-regalo-mg-9x16.mp4`.
+
+**TikTok**
+```text
+Due parrucchiere, stessa via, stesso dicembre. Una incassa 2.000 € in più senza fare sconti. Tu sei Giulia o Sara? Scrivi REGALO e ti mando le frasi per venderlo alla cassa.
+#parrucchiere #marketing #natale #apexmedia
+```
+
+**Instagram**
+```text
+Due parrucchiere. Stessa via. Stesso dicembre. Una incassa 2.000 € in più, senza fare sconti.
+
+Giulia fa il classico: meno 20% su tutto. Su un colore da 50 € ne incassa 40.
+
+Sara non tocca i prezzi. Mette sul bancone un buono regalo da 50 €, in una busta da regalare. A dicembre tutti cercano un regalo e quasi nessuno sa cosa prendere.
+
+Esempio: 40 buoni da 50 € sono 2.000 €, incassati prima di gennaio.
+
+Perché funziona:
+1. I soldi entrano subito.
+2. Chi riceve il buono può essere una cliente nuova, portata da un'amica e non dalla pubblicità.
+3. Il buono vale 50 €, ma piega e colore ne costano 70: la differenza la paga la cliente, volentieri.
+
+Risultato: a gennaio Giulia aspetta, Sara lavora.
+
+Le 3 mosse per fare come Sara:
+1. Un buono bello, da regalare. Non un foglietto.
+2. Alla cassa chiedi: "Vuoi farne uno per Natale?"
+3. Pubblicalo nelle storie con scritto "regalo dell'ultimo minuto".
+
+E tu, sei Giulia o Sara? Scrivilo nei commenti.
+
+Scrivi REGALO e ti mando le frasi per venderlo alla cassa.
+
+Giulia e Sara sono personaggi di esempio. I numeri del video sono un esempio di calcolo, non dati di un salone reale.
+#parrucchiere #parrucchieri #salone #buonoregalo #natale #marketing #imprenditori #apexmedia
+```

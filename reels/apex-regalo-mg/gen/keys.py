@@ -1,0 +1,12 @@
+KEYS = [('stessa', 'stessa'), ('stesso', 'stesso'), ('dicembre', 'dicembre'), ('ma', 'ma'), ('incassa', 'in cassa'), ('duemila', '2000'), ('senza', 'senza'), ('sconti', 'sconti'),
+        ('giulia', 'giulia'), ('classico', 'classico'), ('meno', 'meno'), ('venti', '20'), ('su', 'su'), ('colore', 'colore'), ('cinquanta', '50'), ('incassa2', 'in cassa'), ('quaranta', '40'),
+        ('sara', 'sara'), ('invece', 'invece'), ('tocca', 'tocca'), ('prezzi', 'prezzi'), ('mette', 'mette'), ('bancone', 'bancone'), ('busta', 'busta'),
+        ('dentro', 'dentro'), ('buono', 'buono'), ('regalo', 'regalo'), ('cinquanta2', '50'), ('perche', 'perch'), ('dicembre2', 'dicembre'), ('tutti', 'tutti'), ('cercano', 'cercano'),
+        ('regalo2', 'regalo'), ('quasi', 'quasi'), ('nessuno', 'nessuno'), ('prendere', 'prendere'), ('sara2', 'sara'), ('vende', 'vende'), ('quaranta2', '40'), ('per', 'per'),
+        ('duemila2', '2000'), ('incassati', 'in cassati'), ('adesso', 'adesso'), ('prima', 'prima'), ('gennaio', 'gennaio'), ('chi', 'chi'), ('riceve', 'riceve'), ('cliente', 'cliente'),
+        ('nuova', 'nuova'), ('non', 'non'), ('pubblicita', 'pubblicit'), ('lha', "l'ha"), ('amica', 'amica'), ('se', 'se'), ('vale', 'vale'), ('piega', 'piega'), ('costano', 'costano'),
+        ('settanta', '70'), ('differenza', 'differenza'), ('paga', 'paga'), ('cliente2', 'cliente'), ('volentieri', 'volentieri'), ('risultato', 'risultato'), ('gennaio2', 'gennaio'),
+        ('giulia2', 'giulia'), ('aspetta', 'aspetta'), ('sara3', 'sara'), ('lavora', 'lavora'), ('vuoi', 'vuoi'), ('sara4', 'sara'), ('tre', 'tre'), ('mosse', 'mosse'),
+        ('uno', 'uno'), ('bello', 'bello'), ('foglietto', 'foglietto'), ('due', 'due'), ('cassa', 'cassa'), ('chiedi', 'chiedi'), ('vuoi2', 'vuoi'), ('natale', 'natale'),
+        ('tre2', 'tre'), ('storie', 'storie'), ('regalo3', 'regalo'), ('minuto', 'minuto'), ('tu', 'tu'), ('giulia3', 'giulia'), ('sara5', 'sara'), ('scrivi', 'scrivi'),
+        ('regalo4', 'regalo'), ('commenti', 'commenti'), ('mando', 'mando'), ('frasi', 'frasi'), ('venderlo', 'venderlo')]

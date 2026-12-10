@@ -1,0 +1,1040 @@
+[
+ {
+  "text": "Due",
+  "start": 0,
+  "end": 0.212,
+  "id": "w0"
+ },
+ {
+  "text": "parrucchiere,",
+  "start": 0.212,
+  "end": 1.131,
+  "id": "w1"
+ },
+ {
+  "text": "stessa",
+  "start": 1.131,
+  "end": 1.555,
+  "id": "w2"
+ },
+ {
+  "text": "via,",
+  "start": 1.555,
+  "end": 1.838,
+  "id": "w3"
+ },
+ {
+  "text": "stesso",
+  "start": 1.838,
+  "end": 2.262,
+  "id": "w4"
+ },
+ {
+  "text": "dicembre,",
+  "start": 2.262,
+  "end": 2.898,
+  "id": "w5"
+ },
+ {
+  "text": "ma",
+  "start": 2.898,
+  "end": 3.039,
+  "id": "w6"
+ },
+ {
+  "text": "una",
+  "start": 3.039,
+  "end": 3.252,
+  "id": "w7"
+ },
+ {
+  "text": "in",
+  "start": 3.252,
+  "end": 3.393,
+  "id": "w8"
+ },
+ {
+  "text": "cassa",
+  "start": 3.393,
+  "end": 3.746,
+  "id": "w9"
+ },
+ {
+  "text": "2.000",
+  "start": 3.746,
+  "end": 4.1,
+  "id": "w10"
+ },
+ {
+  "text": "euro",
+  "start": 4.1,
+  "end": 4.382,
+  "id": "w11"
+ },
+ {
+  "text": "in",
+  "start": 4.382,
+  "end": 4.524,
+  "id": "w12"
+ },
+ {
+  "text": "più,",
+  "start": 4.524,
+  "end": 4.807,
+  "id": "w13"
+ },
+ {
+  "text": "senza",
+  "start": 4.807,
+  "end": 5.16,
+  "id": "w14"
+ },
+ {
+  "text": "fare",
+  "start": 5.16,
+  "end": 5.524,
+  "id": "w15"
+ },
+ {
+  "text": "sconti.",
+  "start": 5.524,
+  "end": 6.16,
+  "id": "w16"
+ },
+ {
+  "text": "Giulia",
+  "start": 6.16,
+  "end": 6.728,
+  "id": "w17"
+ },
+ {
+  "text": "fa",
+  "start": 6.728,
+  "end": 6.918,
+  "id": "w18"
+ },
+ {
+  "text": "il",
+  "start": 6.918,
+  "end": 7.107,
+  "id": "w19"
+ },
+ {
+  "text": "classico,",
+  "start": 7.107,
+  "end": 7.96,
+  "id": "w20"
+ },
+ {
+  "text": "meno",
+  "start": 7.96,
+  "end": 8.339,
+  "id": "w21"
+ },
+ {
+  "text": "20%,",
+  "start": 8.339,
+  "end": 8.718,
+  "id": "w22"
+ },
+ {
+  "text": "su",
+  "start": 8.718,
+  "end": 8.907,
+  "id": "w23"
+ },
+ {
+  "text": "un",
+  "start": 8.907,
+  "end": 9.097,
+  "id": "w24"
+ },
+ {
+  "text": "colore",
+  "start": 9.097,
+  "end": 9.665,
+  "id": "w25"
+ },
+ {
+  "text": "da",
+  "start": 9.665,
+  "end": 9.855,
+  "id": "w26"
+ },
+ {
+  "text": "50",
+  "start": 9.855,
+  "end": 10.044,
+  "id": "w27"
+ },
+ {
+  "text": "euro",
+  "start": 10.044,
+  "end": 10.423,
+  "id": "w28"
+ },
+ {
+  "text": "ne",
+  "start": 10.423,
+  "end": 10.613,
+  "id": "w29"
+ },
+ {
+  "text": "in",
+  "start": 10.613,
+  "end": 10.802,
+  "id": "w30"
+ },
+ {
+  "text": "cassa",
+  "start": 10.802,
+  "end": 11.276,
+  "id": "w31"
+ },
+ {
+  "text": "40.",
+  "start": 11.276,
+  "end": 11.56,
+  "id": "w32"
+ },
+ {
+  "text": "Sara",
+  "start": 11.56,
+  "end": 11.85,
+  "id": "w33"
+ },
+ {
+  "text": "invece",
+  "start": 11.85,
+  "end": 12.285,
+  "id": "w34"
+ },
+ {
+  "text": "non",
+  "start": 12.285,
+  "end": 12.502,
+  "id": "w35"
+ },
+ {
+  "text": "tocca",
+  "start": 12.502,
+  "end": 12.864,
+  "id": "w36"
+ },
+ {
+  "text": "i",
+  "start": 12.864,
+  "end": 12.937,
+  "id": "w37"
+ },
+ {
+  "text": "prezzi,",
+  "start": 12.937,
+  "end": 13.444,
+  "id": "w38"
+ },
+ {
+  "text": "mette",
+  "start": 13.444,
+  "end": 13.806,
+  "id": "w39"
+ },
+ {
+  "text": "sul",
+  "start": 13.806,
+  "end": 14.024,
+  "id": "w40"
+ },
+ {
+  "text": "bancone",
+  "start": 14.024,
+  "end": 14.531,
+  "id": "w41"
+ },
+ {
+  "text": "una",
+  "start": 14.531,
+  "end": 14.748,
+  "id": "w42"
+ },
+ {
+  "text": "busta,",
+  "start": 14.748,
+  "end": 15.183,
+  "id": "w43"
+ },
+ {
+  "text": "dentro",
+  "start": 15.183,
+  "end": 15.618,
+  "id": "w44"
+ },
+ {
+  "text": "un",
+  "start": 15.618,
+  "end": 15.763,
+  "id": "w45"
+ },
+ {
+  "text": "buono",
+  "start": 15.763,
+  "end": 16.125,
+  "id": "w46"
+ },
+ {
+  "text": "regalo",
+  "start": 16.125,
+  "end": 16.56,
+  "id": "w47"
+ },
+ {
+  "text": "da",
+  "start": 16.56,
+  "end": 16.701,
+  "id": "w48"
+ },
+ {
+  "text": "50",
+  "start": 16.701,
+  "end": 16.842,
+  "id": "w49"
+ },
+ {
+  "text": "euro,",
+  "start": 16.842,
+  "end": 17.195,
+  "id": "w50"
+ },
+ {
+  "text": "perché",
+  "start": 17.195,
+  "end": 17.618,
+  "id": "w51"
+ },
+ {
+  "text": "a",
+  "start": 17.618,
+  "end": 17.689,
+  "id": "w52"
+ },
+ {
+  "text": "dicembre",
+  "start": 17.689,
+  "end": 18.253,
+  "id": "w53"
+ },
+ {
+  "text": "tutti",
+  "start": 18.253,
+  "end": 18.606,
+  "id": "w54"
+ },
+ {
+  "text": "cercano",
+  "start": 18.606,
+  "end": 19.1,
+  "id": "w55"
+ },
+ {
+  "text": "un",
+  "start": 19.1,
+  "end": 19.241,
+  "id": "w56"
+ },
+ {
+  "text": "regalo",
+  "start": 19.241,
+  "end": 19.664,
+  "id": "w57"
+ },
+ {
+  "text": "e",
+  "start": 19.664,
+  "end": 19.735,
+  "id": "w58"
+ },
+ {
+  "text": "quasi",
+  "start": 19.735,
+  "end": 20.088,
+  "id": "w59"
+ },
+ {
+  "text": "nessuno",
+  "start": 20.088,
+  "end": 20.582,
+  "id": "w60"
+ },
+ {
+  "text": "sa",
+  "start": 20.582,
+  "end": 20.723,
+  "id": "w61"
+ },
+ {
+  "text": "cosa",
+  "start": 20.723,
+  "end": 21.005,
+  "id": "w62"
+ },
+ {
+  "text": "prendere.",
+  "start": 21.005,
+  "end": 21.64,
+  "id": "w63"
+ },
+ {
+  "text": "Sara",
+  "start": 21.64,
+  "end": 21.986,
+  "id": "w64"
+ },
+ {
+  "text": "ne",
+  "start": 21.986,
+  "end": 22.159,
+  "id": "w65"
+ },
+ {
+  "text": "vende",
+  "start": 22.159,
+  "end": 22.592,
+  "id": "w66"
+ },
+ {
+  "text": "40,",
+  "start": 22.592,
+  "end": 22.852,
+  "id": "w67"
+ },
+ {
+  "text": "40",
+  "start": 22.852,
+  "end": 23.025,
+  "id": "w68"
+ },
+ {
+  "text": "per",
+  "start": 23.025,
+  "end": 23.285,
+  "id": "w69"
+ },
+ {
+  "text": "50,",
+  "start": 23.285,
+  "end": 23.545,
+  "id": "w70"
+ },
+ {
+  "text": "2.000",
+  "start": 23.545,
+  "end": 23.978,
+  "id": "w71"
+ },
+ {
+  "text": "euro,",
+  "start": 23.978,
+  "end": 24.41,
+  "id": "w72"
+ },
+ {
+  "text": "in",
+  "start": 24.41,
+  "end": 24.584,
+  "id": "w73"
+ },
+ {
+  "text": "cassati",
+  "start": 24.584,
+  "end": 25.19,
+  "id": "w74"
+ },
+ {
+  "text": "adesso,",
+  "start": 25.19,
+  "end": 25.796,
+  "id": "w75"
+ },
+ {
+  "text": "prima",
+  "start": 25.796,
+  "end": 26.228,
+  "id": "w76"
+ },
+ {
+  "text": "di",
+  "start": 26.228,
+  "end": 26.402,
+  "id": "w77"
+ },
+ {
+  "text": "gennaio,",
+  "start": 26.402,
+  "end": 27.094,
+  "id": "w78"
+ },
+ {
+  "text": "e",
+  "start": 27.094,
+  "end": 27.181,
+  "id": "w79"
+ },
+ {
+  "text": "chi",
+  "start": 27.181,
+  "end": 27.441,
+  "id": "w80"
+ },
+ {
+  "text": "riceve",
+  "start": 27.441,
+  "end": 27.96,
+  "id": "w81"
+ },
+ {
+  "text": "il",
+  "start": 27.96,
+  "end": 28.083,
+  "id": "w82"
+ },
+ {
+  "text": "buono",
+  "start": 28.083,
+  "end": 28.389,
+  "id": "w83"
+ },
+ {
+  "text": "può",
+  "start": 28.389,
+  "end": 28.572,
+  "id": "w84"
+ },
+ {
+  "text": "essere",
+  "start": 28.572,
+  "end": 28.94,
+  "id": "w85"
+ },
+ {
+  "text": "una",
+  "start": 28.94,
+  "end": 29.124,
+  "id": "w86"
+ },
+ {
+  "text": "cliente",
+  "start": 29.124,
+  "end": 29.553,
+  "id": "w87"
+ },
+ {
+  "text": "nuova.",
+  "start": 29.553,
+  "end": 29.92,
+  "id": "w88"
+ },
+ {
+  "text": "Non",
+  "start": 29.92,
+  "end": 30.119,
+  "id": "w89"
+ },
+ {
+  "text": "l'ha",
+  "start": 30.119,
+  "end": 30.383,
+  "id": "w90"
+ },
+ {
+  "text": "portata",
+  "start": 30.383,
+  "end": 30.847,
+  "id": "w91"
+ },
+ {
+  "text": "la",
+  "start": 30.847,
+  "end": 30.979,
+  "id": "w92"
+ },
+ {
+  "text": "pubblicità,",
+  "start": 30.979,
+  "end": 31.707,
+  "id": "w93"
+ },
+ {
+  "text": "l'ha",
+  "start": 31.707,
+  "end": 31.972,
+  "id": "w94"
+ },
+ {
+  "text": "portata",
+  "start": 31.972,
+  "end": 32.435,
+  "id": "w95"
+ },
+ {
+  "text": "una",
+  "start": 32.435,
+  "end": 32.634,
+  "id": "w96"
+ },
+ {
+  "text": "amica,",
+  "start": 32.634,
+  "end": 33.031,
+  "id": "w97"
+ },
+ {
+  "text": "e",
+  "start": 33.031,
+  "end": 33.097,
+  "id": "w98"
+ },
+ {
+  "text": "se",
+  "start": 33.097,
+  "end": 33.23,
+  "id": "w99"
+ },
+ {
+  "text": "il",
+  "start": 33.23,
+  "end": 33.362,
+  "id": "w100"
+ },
+ {
+  "text": "buono",
+  "start": 33.362,
+  "end": 33.693,
+  "id": "w101"
+ },
+ {
+  "text": "vale",
+  "start": 33.693,
+  "end": 33.958,
+  "id": "w102"
+ },
+ {
+  "text": "50,",
+  "start": 33.958,
+  "end": 34.157,
+  "id": "w103"
+ },
+ {
+  "text": "ma",
+  "start": 34.157,
+  "end": 34.289,
+  "id": "w104"
+ },
+ {
+  "text": "piega",
+  "start": 34.289,
+  "end": 34.62,
+  "id": "w105"
+ },
+ {
+  "text": "e",
+  "start": 34.62,
+  "end": 34.691,
+  "id": "w106"
+ },
+ {
+  "text": "colore",
+  "start": 34.691,
+  "end": 35.12,
+  "id": "w107"
+ },
+ {
+  "text": "ne",
+  "start": 35.12,
+  "end": 35.263,
+  "id": "w108"
+ },
+ {
+  "text": "costano",
+  "start": 35.263,
+  "end": 35.763,
+  "id": "w109"
+ },
+ {
+  "text": "70,",
+  "start": 35.763,
+  "end": 35.977,
+  "id": "w110"
+ },
+ {
+  "text": "la",
+  "start": 35.977,
+  "end": 36.12,
+  "id": "w111"
+ },
+ {
+  "text": "differenza",
+  "start": 36.12,
+  "end": 36.834,
+  "id": "w112"
+ },
+ {
+  "text": "la",
+  "start": 36.834,
+  "end": 36.977,
+  "id": "w113"
+ },
+ {
+  "text": "paga",
+  "start": 36.977,
+  "end": 37.263,
+  "id": "w114"
+ },
+ {
+  "text": "alla",
+  "start": 37.263,
+  "end": 37.549,
+  "id": "w115"
+ },
+ {
+  "text": "cliente.",
+  "start": 37.549,
+  "end": 38.12,
+  "id": "w116"
+ },
+ {
+  "text": "Volentieri,",
+  "start": 38.12,
+  "end": 39.033,
+  "id": "w117"
+ },
+ {
+  "text": "risultato,",
+  "start": 39.033,
+  "end": 39.862,
+  "id": "w118"
+ },
+ {
+  "text": "a",
+  "start": 39.862,
+  "end": 39.945,
+  "id": "w119"
+ },
+ {
+  "text": "gennaio",
+  "start": 39.945,
+  "end": 40.526,
+  "id": "w120"
+ },
+ {
+  "text": "Giulia",
+  "start": 40.526,
+  "end": 41.024,
+  "id": "w121"
+ },
+ {
+  "text": "aspetta,",
+  "start": 41.024,
+  "end": 41.687,
+  "id": "w122"
+ },
+ {
+  "text": "Sara",
+  "start": 41.687,
+  "end": 42.019,
+  "id": "w123"
+ },
+ {
+  "text": "lavora.",
+  "start": 42.019,
+  "end": 42.6,
+  "id": "w124"
+ },
+ {
+  "text": "Vuoi",
+  "start": 42.6,
+  "end": 42.854,
+  "id": "w125"
+ },
+ {
+  "text": "fare",
+  "start": 42.854,
+  "end": 43.108,
+  "id": "w126"
+ },
+ {
+  "text": "come",
+  "start": 43.108,
+  "end": 43.362,
+  "id": "w127"
+ },
+ {
+  "text": "Sara?",
+  "start": 43.362,
+  "end": 43.68,
+  "id": "w128"
+ },
+ {
+  "text": "Tre",
+  "start": 43.68,
+  "end": 43.904,
+  "id": "w129"
+ },
+ {
+  "text": "mosse,",
+  "start": 43.904,
+  "end": 44.353,
+  "id": "w130"
+ },
+ {
+  "text": "uno,",
+  "start": 44.353,
+  "end": 44.652,
+  "id": "w131"
+ },
+ {
+  "text": "un",
+  "start": 44.652,
+  "end": 44.801,
+  "id": "w132"
+ },
+ {
+  "text": "buono",
+  "start": 44.801,
+  "end": 45.175,
+  "id": "w133"
+ },
+ {
+  "text": "bello,",
+  "start": 45.175,
+  "end": 45.623,
+  "id": "w134"
+ },
+ {
+  "text": "non",
+  "start": 45.623,
+  "end": 45.847,
+  "id": "w135"
+ },
+ {
+  "text": "un",
+  "start": 45.847,
+  "end": 45.997,
+  "id": "w136"
+ },
+ {
+  "text": "foglietto,",
+  "start": 45.997,
+  "end": 46.744,
+  "id": "w137"
+ },
+ {
+  "text": "due,",
+  "start": 46.744,
+  "end": 47.043,
+  "id": "w138"
+ },
+ {
+  "text": "alla",
+  "start": 47.043,
+  "end": 47.342,
+  "id": "w139"
+ },
+ {
+  "text": "cassa",
+  "start": 47.342,
+  "end": 47.716,
+  "id": "w140"
+ },
+ {
+  "text": "chiedi,",
+  "start": 47.716,
+  "end": 48.239,
+  "id": "w141"
+ },
+ {
+  "text": "vuoi",
+  "start": 48.239,
+  "end": 48.538,
+  "id": "w142"
+ },
+ {
+  "text": "farne",
+  "start": 48.538,
+  "end": 48.912,
+  "id": "w143"
+ },
+ {
+  "text": "uno",
+  "start": 48.912,
+  "end": 49.136,
+  "id": "w144"
+ },
+ {
+  "text": "per",
+  "start": 49.136,
+  "end": 49.36,
+  "id": "w145"
+ },
+ {
+  "text": "Natale?",
+  "start": 49.36,
+  "end": 50.36,
+  "id": "w146"
+ },
+ {
+  "text": "Tre,",
+  "start": 50.36,
+  "end": 50.591,
+  "id": "w147"
+ },
+ {
+  "text": "mettilo",
+  "start": 50.591,
+  "end": 50.997,
+  "id": "w148"
+ },
+ {
+  "text": "nelle",
+  "start": 50.997,
+  "end": 51.286,
+  "id": "w149"
+ },
+ {
+  "text": "storie,",
+  "start": 51.286,
+  "end": 51.691,
+  "id": "w150"
+ },
+ {
+  "text": "regalo",
+  "start": 51.691,
+  "end": 52.038,
+  "id": "w151"
+ },
+ {
+  "text": "dell'ultimo",
+  "start": 52.038,
+  "end": 52.675,
+  "id": "w152"
+ },
+ {
+  "text": "minuto.",
+  "start": 52.675,
+  "end": 53.08,
+  "id": "w153"
+ },
+ {
+  "text": "E",
+  "start": 53.08,
+  "end": 53.158,
+  "id": "w154"
+ },
+ {
+  "text": "tu,",
+  "start": 53.158,
+  "end": 53.391,
+  "id": "w155"
+ },
+ {
+  "text": "sei",
+  "start": 53.391,
+  "end": 53.624,
+  "id": "w156"
+ },
+ {
+  "text": "Giulia",
+  "start": 53.624,
+  "end": 54.089,
+  "id": "w157"
+ },
+ {
+  "text": "o",
+  "start": 54.089,
+  "end": 54.167,
+  "id": "w158"
+ },
+ {
+  "text": "Sara?",
+  "start": 54.167,
+  "end": 54.555,
+  "id": "w159"
+ },
+ {
+  "text": "Scrivi",
+  "start": 54.555,
+  "end": 55.021,
+  "id": "w160"
+ },
+ {
+  "text": "regalo",
+  "start": 55.021,
+  "end": 55.487,
+  "id": "w161"
+ },
+ {
+  "text": "nei",
+  "start": 55.487,
+  "end": 55.72,
+  "id": "w162"
+ },
+ {
+  "text": "commenti",
+  "start": 55.72,
+  "end": 56.341,
+  "id": "w163"
+ },
+ {
+  "text": "e",
+  "start": 56.341,
+  "end": 56.419,
+  "id": "w164"
+ },
+ {
+  "text": "ti",
+  "start": 56.419,
+  "end": 56.574,
+  "id": "w165"
+ },
+ {
+  "text": "mando",
+  "start": 56.574,
+  "end": 56.962,
+  "id": "w166"
+ },
+ {
+  "text": "le",
+  "start": 56.962,
+  "end": 57.118,
+  "id": "w167"
+ },
+ {
+  "text": "frasi",
+  "start": 57.118,
+  "end": 57.506,
+  "id": "w168"
+ },
+ {
+  "text": "per",
+  "start": 57.506,
+  "end": 57.739,
+  "id": "w169"
+ },
+ {
+  "text": "venderlo",
+  "start": 57.739,
+  "end": 58.36,
+  "id": "w170"
+ },
+ {
+  "text": "alla",
+  "start": 58.36,
+  "end": 58.6,
+  "id": "w171"
+ },
+ {
+  "text": "cassa.",
+  "start": 58.6,
+  "end": 58.96,
+  "id": "w172"
+ }
+]

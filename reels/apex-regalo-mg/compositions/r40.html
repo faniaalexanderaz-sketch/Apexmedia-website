@@ -1,0 +1,174 @@
+<template>
+  <style>
+
+    @font-face { font-family: "SF Pro Display"; src: url("assets/fonts/SF-Pro-Display-Regular.otf") format("opentype"), url("assets/fonts/InterDisplay-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; }
+    @font-face { font-family: "SF Pro Display"; src: url("assets/fonts/SF-Pro-Display-Medium.otf") format("opentype"), url("assets/fonts/InterDisplay-Medium.otf") format("opentype"); font-weight: 500; font-style: normal; }
+    @font-face { font-family: "SF Pro Display"; src: url("assets/fonts/SF-Pro-Display-Semibold.otf") format("opentype"), url("assets/fonts/InterDisplay-SemiBold.otf") format("opentype"); font-weight: 600; font-style: normal; }
+    @font-face { font-family: "SF Pro Display"; src: url("assets/fonts/SF-Pro-Display-Bold.otf") format("opentype"), url("assets/fonts/InterDisplay-Bold.otf") format("opentype"); font-weight: 700; font-style: normal; }
+    #root { position: absolute; inset: 0; background: #fff; overflow: hidden; font-family: "SF Pro Display"; color: #1d1d1f; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+    .st { position: absolute; inset: 0; background: #fff; overflow: hidden; perspective: 1700px; }
+    /* moving light behind every graphic scene, and an optional giant outlined word drifting across */
+    .bgfx { position: absolute; inset: -200px; pointer-events: none; }
+    .bgfx i { position: absolute; display: block; width: 1300px; height: 1300px; border-radius: 50%; }
+    .bgfx i:nth-child(1) { left: -300px; top: 100px; background: radial-gradient(closest-side, rgba(0,113,227,0.14), rgba(0,113,227,0)); }
+    .bgfx i:nth-child(2) { left: 500px; top: 1100px; background: radial-gradient(closest-side, rgba(122,15,36,0.13), rgba(122,15,36,0)); }
+    .dark .bgfx i:nth-child(1) { background: radial-gradient(closest-side, rgba(41,151,255,0.30), rgba(41,151,255,0)); }
+    .dark .bgfx i:nth-child(2) { background: radial-gradient(closest-side, rgba(191,36,72,0.30), rgba(191,36,72,0)); }
+    .mq { position: absolute; left: 0; top: 1180px; white-space: nowrap; font: 700 460px/1 "SF Pro Display"; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 4px rgba(0,0,0,0.07); pointer-events: none; }
+    .dark .mq { -webkit-text-stroke: 4px rgba(255,255,255,0.11); }
+    .st.grey { background: #f5f5f7; }
+    .st.dark { background: #000; color: #f5f5f7; }
+    .cam { position: absolute; inset: 0; background: inherit; transform-origin: 50% 46%; }
+    .zone { z-index: 5; position: absolute; left: 70px; right: 70px; top: 360px; text-align: center; }
+    .line { display: block; overflow: hidden; padding: 8px 0 16px; font: 600 84px/1.06 "SF Pro Display"; letter-spacing: -0.022em; }
+    .line > span { display: inline-block; }
+    .t { font: 600 84px/1.06 "SF Pro Display"; letter-spacing: -0.022em; }
+    .tb { font: 700 120px/1.02 "SF Pro Display"; letter-spacing: -0.035em; }
+    .mut { color: #86868b; }
+    .dark .mut { color: #a1a1a6; }
+    .acc { color: #7a0f24; }
+    .blue { color: #0071e3; }
+    .eyebrow { position: absolute; left: 0; right: 0; text-align: center; font: 600 34px/1 "SF Pro Display"; letter-spacing: -0.01em; color: #b64400; opacity: 0; }
+    .grad { background: linear-gradient(100deg, #6e7fb8 0%, #1d2a57 38%, #7b8fd0 62%, #1a2244 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .ch { display: inline-block; white-space: pre; }
+    .w { display: inline-block; white-space: pre; }
+    .hl { position: relative; display: inline-block; }
+    .hl > i { position: absolute; left: -10px; right: -10px; top: 8%; bottom: 4%; background: rgba(255, 214, 10, 0.5); border-radius: 10px; transform-origin: left center; }
+    .hl > span { position: relative; }
+    .vid { position: absolute; inset: 0; overflow: hidden; }
+    .vid video, .vid img { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.42) 30%, rgba(0,0,0,0) 52%, rgba(0,0,0,0.25) 100%); }
+    .card { position: absolute; border-radius: 40px; background: #fff; box-shadow: 0 40px 100px -30px rgba(0,0,0,0.28), 0 0 0 1px rgba(0,0,0,0.04); }
+    .chip { position: absolute; padding: 18px 34px; border-radius: 999px; background: #1d1d1f; color: #fff; font: 600 44px/1 "SF Pro Display"; letter-spacing: -0.015em; white-space: nowrap; opacity: 0; }
+    .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 40; }
+    .cur { position: absolute; width: 60px; height: 60px; opacity: 0; z-index: 30; }
+    /* --- the foldable, built from four flat textures on two hinged halves --- */
+    .duo { position: absolute; width: 1400px; height: 1037px; perspective: 3400px; transform-origin: 50% 50%; }
+    .duo-g { position: absolute; inset: 0; transform-style: preserve-3d; }
+    .duo-h { position: absolute; top: 0; width: 700px; height: 1037px; transform-style: preserve-3d; }
+    .duo-r { left: 700px; }
+    .duo-l { left: 0; transform-origin: 100% 50%; }
+    .duo .f { position: absolute; inset: 0; background-size: 100% 100%; backface-visibility: hidden; }
+    .duo .f.out { transform: rotateY(180deg) translateZ(10px); }
+    .duo-sh { position: absolute; left: 50%; top: 1037px; width: 1400px; height: 90px; margin-left: -700px; background: radial-gradient(closest-side, rgba(0,0,0,0.34), rgba(0,0,0,0)); transform-origin: 50% 50%; }
+
+
+    @font-face { font-family: "Unbounded"; src: url("assets/fonts/unbounded-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+    @font-face { font-family: "Unbounded"; src: url("assets/fonts/unbounded-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+    .vig { position: absolute; inset: 0; pointer-events: none; background:
+      linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.6) 72%, rgba(0,0,0,0.7) 100%); }
+    .sm { position: absolute; left: 40px; right: 40px; text-align: center; font: italic 400 84px/1.0 "Instrument Serif"; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,0.7); }
+    .bg { position: absolute; left: 30px; right: 30px; text-align: center; font: 900 118px/1.02 "Unbounded"; letter-spacing: -0.02em; text-transform: uppercase; color: #fff; text-shadow: 0 8px 40px rgba(0,0,0,0.55); }
+    .bg b { display: inline-block; padding: 6px 30px 14px; border-radius: 22px; font-weight: 900; }
+    .chip { position: absolute; padding: 16px 30px; border-radius: 16px; background: #ffd60a; color: #111; font: 900 42px/1 "Unbounded"; letter-spacing: 0.02em; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+    .glass { position: absolute; border-radius: 44px; background: rgba(255,255,255,0.94); box-shadow: 0 40px 120px -20px rgba(0,0,0,0.6); color: #111; }
+
+    .view { position: absolute; inset: 0; perspective: 1500px; perspective-origin: 50% 35.4%; overflow: hidden; }
+    .world { position: absolute; left: 540px; top: 680px; width: 0; height: 0; transform-style: preserve-3d; }
+    .g3 { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+    .fc { position: absolute; left: 0; top: 0; backface-visibility: hidden; overflow: hidden; }
+    .ex { position: absolute; left: 0; top: 0; white-space: nowrap; backface-visibility: hidden; }
+    .pt { position: absolute; left: 0; top: 0; border-radius: 50%; }
+    .st.w3 { background: radial-gradient(120% 80% at 50% 38%, #3a1d57 0%, #1a0f2b 42%, #08060d 100%); }
+    .st.w3g { background: radial-gradient(120% 80% at 50% 38%, #123d2a 0%, #0c1f17 45%, #050a08 100%); }
+    .st.w3r { background: radial-gradient(120% 80% at 50% 38%, #4a1620 0%, #220b10 45%, #0a0405 100%); }
+
+    #root { background: #08060d !important; }
+
+  </style>
+  <div id="root" data-composition-id="r40" data-width="1080" data-height="1920">
+    <div id="r40-st" class="st dark w3" data-layout-allow-overlap>
+<div class="view" data-layout-allow-overlap><div class="world" id="r40-w"><div class="g3" style="transform:translate3d(-400px,40px,0px) rotateY(0deg) rotateX(0deg) rotateZ(0deg) scale3d(1.0,1.0,1.0)"><div class="g3" id="e3-g"><div class="fc" style="width:620px;height:780px;transform:translate3d(-310.0px,-390.0px,190.0px);background:#f6ecdc;"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#f6ecdc,#e8d9c0)"></div><div style="position:absolute;left:40px;right:40px;top:34px;height:128px;border-radius:20px;background:#17121d;box-shadow:inset 0 0 0 5px #e63946;text-align:center;font:900 82px/128px 'Unbounded';color:#fff;letter-spacing:0.02em">GIULIA</div><div style="position:absolute;left:0;right:0;top:186px;height:96px;background:repeating-linear-gradient(90deg,#e63946 0 54px,#fff7ea 54px 108px);border-radius:0 0 30px 30px;box-shadow:0 18px 0 rgba(0,0,0,0.12)"></div><div style="position:absolute;left:44px;top:322px;width:370px;height:400px;border-radius:14px;background:radial-gradient(90% 80% at 50% 30%,#ffe9b8 0%,#f3b562 55%,#b66a2c 100%);box-shadow:inset 0 0 0 10px #3a2a20;overflow:hidden"><i style="position:absolute;left:24px;right:24px;top:24px;height:120px;border-radius:10px;background:rgba(255,255,255,0.45)"></i><div style="position:absolute;left:30px;bottom:14px"><svg viewBox="0 0 120 160" width="110" height="146"><rect x="26" y="8" width="68" height="70" rx="18" fill="#7a6f80"/><rect x="14" y="70" width="92" height="30" rx="12" fill="#7a6f80"/><rect x="54" y="100" width="12" height="34" fill="#222"/><rect x="24" y="134" width="72" height="12" rx="6" fill="#222"/></svg></div><div style="position:absolute;left:150px;bottom:14px"><svg viewBox="0 0 120 160" width="110" height="146"><rect x="26" y="8" width="68" height="70" rx="18" fill="#7a6f80"/><rect x="14" y="70" width="92" height="30" rx="12" fill="#7a6f80"/><rect x="54" y="100" width="12" height="34" fill="#222"/><rect x="24" y="134" width="72" height="12" rx="6" fill="#222"/></svg></div><div style="position:absolute;left:270px;bottom:14px"><svg viewBox="0 0 120 160" width="110" height="146"><rect x="26" y="8" width="68" height="70" rx="18" fill="#7a6f80"/><rect x="14" y="70" width="92" height="30" rx="12" fill="#7a6f80"/><rect x="54" y="100" width="12" height="34" fill="#222"/><rect x="24" y="134" width="72" height="12" rx="6" fill="#222"/></svg></div></div><div style="position:absolute;right:44px;top:450px;width:150px;height:330px;border-radius:12px 12px 0 0;background:#3a2a20;box-shadow:inset 0 0 0 8px #2a1e17"><i style="position:absolute;left:20px;right:20px;top:24px;height:150px;border-radius:8px;background:#f8cf8a;opacity:0.85"></i><i style="position:absolute;right:22px;top:190px;width:16px;height:40px;border-radius:8px;background:#e9c46a"></i></div></div><div class="fc" style="width:620px;height:780px;transform:translate3d(-310.0px,-390.0px,-190.0px) rotateY(180deg);background:#f6ecdc;"></div><div class="fc" style="width:380px;height:780px;transform:translate3d(120.0px,-390.0px,0px) rotateY(90deg);background:#b9a487"></div><div class="fc" style="width:380px;height:780px;transform:translate3d(-500.0px,-390.0px,0px) rotateY(-90deg);background:#b9a487"></div><div class="fc" style="width:620px;height:380px;transform:translate3d(-310.0px,-580.0px,0px) rotateX(90deg);background:#5b4a5f"></div><div class="fc" style="width:620px;height:380px;transform:translate3d(-310.0px,200.0px,0px) rotateX(-90deg);background:#2a2030"></div></div></div><div class="g3" style="transform:translate3d(400px,40px,0px) rotateY(0deg) rotateX(0deg) rotateZ(0deg) scale3d(1.0,1.0,1.0)"><div class="g3" id="e3-s"><div class="fc" style="width:620px;height:780px;transform:translate3d(-310.0px,-390.0px,190.0px);background:#f6ecdc;"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#f6ecdc,#e8d9c0)"></div><div style="position:absolute;left:40px;right:40px;top:34px;height:128px;border-radius:20px;background:#17121d;box-shadow:inset 0 0 0 5px #30d158;text-align:center;font:900 82px/128px 'Unbounded';color:#fff;letter-spacing:0.02em">SARA</div><div style="position:absolute;left:0;right:0;top:186px;height:96px;background:repeating-linear-gradient(90deg,#30d158 0 54px,#fff7ea 54px 108px);border-radius:0 0 30px 30px;box-shadow:0 18px 0 rgba(0,0,0,0.12)"></div><div style="position:absolute;left:44px;top:322px;width:370px;height:400px;border-radius:14px;background:radial-gradient(90% 80% at 50% 30%,#ffe9b8 0%,#f3b562 55%,#b66a2c 100%);box-shadow:inset 0 0 0 10px #3a2a20;overflow:hidden"><i style="position:absolute;left:24px;right:24px;top:24px;height:120px;border-radius:10px;background:rgba(255,255,255,0.45)"></i><div style="position:absolute;left:30px;bottom:14px"><svg viewBox="0 0 120 160" width="110" height="146"><rect x="26" y="8" width="68" height="70" rx="18" fill="#7a6f80"/><rect x="14" y="70" width="92" height="30" rx="12" fill="#7a6f80"/><rect x="54" y="100" width="12" height="34" fill="#222"/><rect x="24" y="134" width="72" height="12" rx="6" fill="#222"/></svg></div><div style="position:absolute;left:150px;bottom:14px"><svg viewBox="0 0 120 160" width="110" height="146"><rect x="26" y="8" width="68" height="70" rx="18" fill="#7a6f80"/><rect x="14" y="70" width="92" height="30" rx="12" fill="#7a6f80"/><rect x="54" y="100" width="12" height="34" fill="#222"/><rect x="24" y="134" width="72" height="12" rx="6" fill="#222"/></svg></div><div style="position:absolute;left:270px;bottom:14px"><svg viewBox="0 0 120 160" width="110" height="146"><rect x="26" y="8" width="68" height="70" rx="18" fill="#7a6f80"/><rect x="14" y="70" width="92" height="30" rx="12" fill="#7a6f80"/><rect x="54" y="100" width="12" height="34" fill="#222"/><rect x="24" y="134" width="72" height="12" rx="6" fill="#222"/></svg></div></div><div style="position:absolute;right:44px;top:450px;width:150px;height:330px;border-radius:12px 12px 0 0;background:#3a2a20;box-shadow:inset 0 0 0 8px #2a1e17"><i style="position:absolute;left:20px;right:20px;top:24px;height:150px;border-radius:8px;background:#f8cf8a;opacity:0.85"></i><i style="position:absolute;right:22px;top:190px;width:16px;height:40px;border-radius:8px;background:#e9c46a"></i></div></div><div class="fc" style="width:620px;height:780px;transform:translate3d(-310.0px,-390.0px,-190.0px) rotateY(180deg);background:#f6ecdc;"></div><div class="fc" style="width:380px;height:780px;transform:translate3d(120.0px,-390.0px,0px) rotateY(90deg);background:#b9a487"></div><div class="fc" style="width:380px;height:780px;transform:translate3d(-500.0px,-390.0px,0px) rotateY(-90deg);background:#b9a487"></div><div class="fc" style="width:620px;height:380px;transform:translate3d(-310.0px,-580.0px,0px) rotateX(90deg);background:#5b4a5f"></div><div class="fc" style="width:620px;height:380px;transform:translate3d(-310.0px,200.0px,0px) rotateX(-90deg);background:#2a2030"></div></div></div><div class="fc" style="width:5000px;height:5000px;transform:translate3d(-2500.0px,-2070.0px,0px) rotateX(90deg);background-image:linear-gradient(rgba(233,196,106,0.22) 3px, transparent 3px),linear-gradient(90deg,rgba(233,196,106,0.22) 3px, transparent 3px);background-size:200px 200px;-webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 100%);mask-image:radial-gradient(closest-side,#000 30%,transparent 100%);backface-visibility:visible"></div><i class="pt" style="width:12px;height:12px;background:rgba(255,236,180,0.55);transform:translate3d(-1048px,-85px,-1120px)"></i><i class="pt" style="width:12px;height:12px;background:rgba(255,236,180,0.55);transform:translate3d(503px,-1330px,-2547px)"></i><i class="pt" style="width:12px;height:12px;background:rgba(255,236,180,0.55);transform:translate3d(-963px,-891px,1383px)"></i><i class="pt" style="width:8px;height:8px;background:rgba(255,236,180,0.55);transform:translate3d(164px,-71px,-1011px)"></i><i class="pt" style="width:12px;height:12px;background:rgba(255,236,180,0.55);transform:translate3d(-1072px,-1106px,1103px)"></i><i class="pt" style="width:6px;height:6px;background:rgba(255,236,180,0.55);transform:translate3d(965px,246px,-2344px)"></i><i class="pt" style="width:12px;height:12px;background:rgba(255,236,180,0.55);transform:translate3d(-795px,-1419px,862px)"></i><i class="pt" style="width:12px;height:12px;background:rgba(255,236,180,0.55);transform:translate3d(379px,892px,-1050px)"></i><i class="pt" style="width:8px;height:8px;background:rgba(255,236,180,0.55);transform:translate3d(-420px,582px,-822px)"></i><i class="pt" style="width:8px;height:8px;background:rgba(255,236,180,0.55);transform:translate3d(1515px,-1247px,-2056px)"></i><i class="pt" style="width:10px;height:10px;background:rgba(255,236,180,0.55);transform:translate3d(-968px,247px,516px)"></i><i class="pt" style="width:12px;height:12px;background:rgba(255,236,180,0.55);transform:translate3d(-315px,667px,-304px)"></i><i class="pt" style="width:6px;height:6px;background:rgba(255,236,180,0.55);transform:translate3d(337px,851px,128px)"></i><i class="pt" style="width:8px;height:8px;background:rgba(255,236,180,0.55);transform:translate3d(1426px,1077px,85px)"></i><i class="pt" style="width:6px;height:6px;background:rgba(255,236,180,0.55);transform:translate3d(794px,-651px,-433px)"></i><i class="pt" style="width:10px;height:10px;background:rgba(255,236,180,0.55);transform:translate3d(855px,-951px,726px)"></i><i class="pt" style="width:12px;height:12px;background:rgba(255,236,180,0.55);transform:translate3d(-860px,-1335px,816px)"></i><i class="pt" style="width:8px;height:8px;background:rgba(255,236,180,0.55);transform:translate3d(-1646px,582px,-958px)"></i><i class="pt" style="width:6px;height:6px;background:rgba(255,236,180,0.55);transform:translate3d(-1919px,-389px,-939px)"></i><i class="pt" style="width:10px;height:10px;background:rgba(255,236,180,0.55);transform:translate3d(-1823px,98px,-2420px)"></i><i class="pt" style="width:8px;height:8px;background:rgba(255,236,180,0.55);transform:translate3d(203px,897px,-1484px)"></i><i class="pt" style="width:6px;height:6px;background:rgba(255,236,180,0.55);transform:translate3d(1994px,-695px,-2292px)"></i><i class="pt" style="width:10px;height:10px;background:rgba(255,236,180,0.55);transform:translate3d(1796px,1026px,-1434px)"></i><i class="pt" style="width:10px;height:10px;background:rgba(255,236,180,0.55);transform:translate3d(-1375px,-1390px,871px)"></i><i class="pt" style="width:12px;height:12px;background:rgba(255,236,180,0.55);transform:translate3d(-559px,-1140px,847px)"></i><i class="pt" style="width:6px;height:6px;background:rgba(255,236,180,0.55);transform:translate3d(-158px,-148px,-24px)"></i><i class="pt" style="width:12px;height:12px;background:rgba(255,236,180,0.55);transform:translate3d(481px,946px,-572px)"></i><i class="pt" style="width:12px;height:12px;background:rgba(255,236,180,0.55);transform:translate3d(537px,361px,1146px)"></i><i class="pt" style="width:6px;height:6px;background:rgba(255,236,180,0.55);transform:translate3d(1911px,-145px,-406px)"></i><i class="pt" style="width:12px;height:12px;background:rgba(255,236,180,0.55);transform:translate3d(1154px,1067px,-1340px)"></i><i class="pt" style="width:10px;height:10px;background:rgba(255,236,180,0.55);transform:translate3d(463px,144px,-2360px)"></i><i class="pt" style="width:10px;height:10px;background:rgba(255,236,180,0.55);transform:translate3d(-135px,266px,-1190px)"></i><i class="pt" style="width:6px;height:6px;background:rgba(255,236,180,0.55);transform:translate3d(952px,-1442px,-2358px)"></i><i class="pt" style="width:10px;height:10px;background:rgba(255,236,180,0.55);transform:translate3d(1853px,-847px,-775px)"></i><i class="pt" style="width:10px;height:10px;background:rgba(255,236,180,0.55);transform:translate3d(-1290px,-1018px,432px)"></i><i class="pt" style="width:6px;height:6px;background:rgba(255,236,180,0.55);transform:translate3d(-798px,-519px,489px)"></i><i class="pt" style="width:8px;height:8px;background:rgba(255,236,180,0.55);transform:translate3d(1885px,278px,-2074px)"></i><i class="pt" style="width:12px;height:12px;background:rgba(255,236,180,0.55);transform:translate3d(615px,-800px,-1289px)"></i><i class="pt" style="width:10px;height:10px;background:rgba(255,236,180,0.55);transform:translate3d(598px,-1248px,-197px)"></i><i class="pt" style="width:8px;height:8px;background:rgba(255,236,180,0.55);transform:translate3d(700px,-916px,639px)"></i><i class="pt" style="width:12px;height:12px;background:rgba(255,236,180,0.55);transform:translate3d(-1680px,429px,-1728px)"></i><i class="pt" style="width:8px;height:8px;background:rgba(255,236,180,0.55);transform:translate3d(-918px,546px,-2464px)"></i><i class="pt" style="width:10px;height:10px;background:rgba(255,236,180,0.55);transform:translate3d(-739px,674px,-301px)"></i><i class="pt" style="width:10px;height:10px;background:rgba(255,236,180,0.55);transform:translate3d(-640px,653px,-2258px)"></i><i class="pt" style="width:10px;height:10px;background:rgba(255,236,180,0.55);transform:translate3d(358px,-405px,-526px)"></i><i class="pt" style="width:12px;height:12px;background:rgba(255,236,180,0.55);transform:translate3d(-141px,149px,-1438px)"></i><i class="pt" style="width:12px;height:12px;background:rgba(255,236,180,0.55);transform:translate3d(-1858px,-426px,-1802px)"></i><i class="pt" style="width:12px;height:12px;background:rgba(255,236,180,0.55);transform:translate3d(1773px,788px,1348px)"></i><i class="pt" style="width:6px;height:6px;background:rgba(255,236,180,0.55);transform:translate3d(235px,1063px,269px)"></i><i class="pt" style="width:10px;height:10px;background:rgba(255,236,180,0.55);transform:translate3d(982px,675px,52px)"></i><i class="pt" style="width:10px;height:10px;background:rgba(255,236,180,0.55);transform:translate3d(175px,813px,846px)"></i><i class="pt" style="width:8px;height:8px;background:rgba(255,236,180,0.55);transform:translate3d(-1520px,-864px,-2459px)"></i><i class="pt" style="width:6px;height:6px;background:rgba(255,236,180,0.55);transform:translate3d(1586px,839px,-292px)"></i><i class="pt" style="width:8px;height:8px;background:rgba(255,236,180,0.55);transform:translate3d(-76px,-1186px,-587px)"></i><i class="pt" style="width:6px;height:6px;background:rgba(255,236,180,0.55);transform:translate3d(652px,-135px,-945px)"></i><i class="pt" style="width:12px;height:12px;background:rgba(255,236,180,0.55);transform:translate3d(-635px,-844px,847px)"></i><i class="pt" style="width:6px;height:6px;background:rgba(255,236,180,0.55);transform:translate3d(1246px,-1340px,-1717px)"></i><i class="pt" style="width:10px;height:10px;background:rgba(255,236,180,0.55);transform:translate3d(139px,624px,-1915px)"></i><i class="pt" style="width:6px;height:6px;background:rgba(255,236,180,0.55);transform:translate3d(1687px,596px,694px)"></i><i class="pt" style="width:10px;height:10px;background:rgba(255,236,180,0.55);transform:translate3d(-50px,-16px,-999px)"></i></div></div>
+<div id="e3-ov" style="position:absolute;inset:0;background:rgba(0,0,0,0.45)"></div><div id="e3-tm" style="position:absolute;left:0;right:0;top:250px;text-align:center;font:italic 400 90px/1 'Instrument Serif';color:#fff">ti mando</div>
+<div id="e3-dm" style="position:absolute;left:90px;top:420px;width:900px;border-radius:52px;background:#fff;padding:40px 44px;box-shadow:0 40px 100px -30px rgba(0,0,0,0.5)" data-layout-allow-overlap><div style="display:flex;align-items:center;gap:22px"><div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#1d1d1f,#4a4a4e);color:#fff;font:700 34px/80px 'SF Pro Display';text-align:center">A</div><div><div style="font:600 40px/1.1 'SF Pro Display';color:#1d1d1f">apexmedia</div><div style="font:500 30px/1.2 'SF Pro Display';color:#86868b">ti ha inviato un file</div></div></div><div id="e3-doc" style="margin-top:34px;display:flex;align-items:center;gap:30px;padding:30px;border-radius:34px;background:rgba(127,127,127,0.14)"><div style="width:120px;height:150px;border-radius:18px;background:#e63946;position:relative"><i style="position:absolute;left:24px;right:24px;top:40px;height:8px;border-radius:4px;background:rgba(255,255,255,0.8)"></i><i style="position:absolute;left:24px;right:40px;top:64px;height:8px;border-radius:4px;background:rgba(255,255,255,0.6)"></i><i style="position:absolute;left:24px;right:30px;top:88px;height:8px;border-radius:4px;background:rgba(255,255,255,0.6)"></i></div><div><div style="font:700 54px/1.1 'SF Pro Display';letter-spacing:-0.02em;color:#1d1d1f">Le frasi per venderlo</div><div style="font:500 36px/1.3 'SF Pro Display';color:#86868b;margin-top:8px">alla cassa, pronte da usare</div></div></div></div>
+<div class="bg" id="e3-t" style="top:1110px;font-size:118px;opacity:0"><b style="background:#30d158;color:#111;transform:rotate(0deg)">LE FRASI</b></div>
+<div class="sm wsplit" id="e3-s" style="top:1260px">per venderlo alla cassa</div>
+    </div>
+  </div>
+  <script>
+
+    /* split .split into letters and .wsplit into words once, before the timeline is built */
+    document.querySelectorAll(".split:not([data-done])").forEach((el) => { el.setAttribute("data-done", "1"); const txt = el.textContent; el.textContent = ""; for (const c of txt) { const s = document.createElement("span"); s.className = "ch"; s.textContent = c; el.appendChild(s); } });
+    document.querySelectorAll(".wsplit:not([data-done])").forEach((el) => { el.setAttribute("data-done", "1"); const parts = el.textContent.split(" "); el.textContent = ""; parts.forEach((p, k) => { const s = document.createElement("span"); s.className = "w"; s.textContent = p + (k < parts.length - 1 ? " " : ""); el.appendChild(s); }); });
+    const L = (sel) => document.querySelectorAll(sel + " .ch");
+    const W = (sel) => document.querySelectorAll(sel + " .w");
+    const eur = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    const flip = (tl, sel, t, st) => tl.fromTo(L(sel), { opacity: 0, y: 46, rotation: -24, scale: 0.55, transformOrigin: "50% 100%" }, { opacity: 1, y: 0, rotation: 0, scale: 1, duration: 0.32, ease: "back.out(2.4)", stagger: st || 0.022 }, t);
+    const rise = (tl, sel, t) => tl.fromTo(sel, { yPercent: 135 }, { yPercent: 0, duration: 0.42, ease: "expo.out" }, t);
+    const sink = (tl, sel, t) => tl.to(sel, { yPercent: -150, duration: 0.2, ease: "power3.in" }, t);
+    /* words arrive one after another out of a soft blur, with no travel (the premium title entrance) */
+    const wordsIn = (tl, sel, t, st) => tl.fromTo(W(sel), { opacity: 0, filter: "blur(14px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out", stagger: st || 0.07 }, t);
+    const blurIn = (tl, sel, t, d) => tl.fromTo(sel, { opacity: 0, filter: "blur(18px)", scale: 1.06 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: d || 0.3, ease: "power2.out" }, t);
+    const blurOut = (tl, sel, t, d) => tl.to(sel, { opacity: 0, filter: "blur(16px)", duration: d || 0.16, ease: "power2.in" }, t);
+    const typeIn = (tl, sel, t, st) => tl.fromTo(L(sel), { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: st || 0.035 }, t);
+    const pop = (tl, sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(2.4)" }, t);
+    const punch = (tl, sel, t, k) => tl.fromTo(sel, { scale: k || 1.1 }, { scale: 1, duration: 0.34, ease: "expo.out", immediateRender: false }, t);
+    const shake = (tl, sel, t, k) => tl.fromTo(sel, { x: -(k || 18) }, { x: 0, duration: 0.32, ease: "elastic.out(1.3, 0.3)", immediateRender: false }, t);
+    const count = (tl, sel, a, b, t, d, fmt, ease) => { const o = { v: a }; const el = document.querySelector(sel); const f = fmt || eur; const u = () => { el.textContent = f(o.v); }; tl.to(o, { v: b, duration: d, ease: ease || "expo.out", onUpdate: u }, t); };
+    const draw = (tl, sel, t, d) => { document.querySelectorAll(sel).forEach((el) => { const n = el.getTotalLength ? el.getTotalLength() : 1000; el.style.strokeDasharray = n + " " + (n + 60); tl.fromTo(el, { strokeDashoffset: n + 30 }, { strokeDashoffset: 0, duration: d || 0.5, ease: "power2.inOut" }, t); }); };
+    const flash = (tl, sel, t, k) => tl.fromTo(sel, { opacity: k || 0.9 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, t);
+    /* scene transitions: U/D/L/R push, Z zoom, B blur-zoom through, N hard cut */
+    const enter = (tl, sel, k) => k === "N" ? tl
+      : k === "W" ? tl.fromTo(sel, { x: 1080, skewX: -14, filter: "blur(30px)" }, { x: 0, skewX: 0, filter: "blur(0px)", duration: 0.26, ease: "expo.out" }, 0)
+      : k === "I" ? tl.fromTo(sel, { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(120% at 50% 50%)", duration: 0.38, ease: "power3.out" }, 0)
+      : k === "S" ? tl.fromTo(sel, { rotation: -14, scale: 1.5, opacity: 0, filter: "blur(20px)" }, { rotation: 0, scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.36, ease: "expo.out" }, 0)
+      : k === "K" ? tl.fromTo(sel, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.32, ease: "expo.out" }, 0)
+      : k === "B" ? tl.fromTo(sel, { scale: 0.8, opacity: 0, filter: "blur(26px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.34, ease: "expo.out" }, 0)
+      : k === "Z" ? tl.fromTo(sel, { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "expo.out" }, 0)
+      : k === "U" ? tl.fromTo(sel, { y: 1920 }, { y: 0, duration: 0.32, ease: "expo.out" }, 0)
+      : k === "D" ? tl.fromTo(sel, { y: -1920 }, { y: 0, duration: 0.32, ease: "expo.out" }, 0)
+      : k === "R" ? tl.fromTo(sel, { x: -1080 }, { x: 0, duration: 0.28, ease: "expo.out" }, 0)
+      : tl.fromTo(sel, { x: 1080 }, { x: 0, duration: 0.28, ease: "expo.out" }, 0);
+    const exit = (tl, sel, k, t) => k === "N" ? tl
+      : k === "W" ? tl.to(sel, { x: -1080, skewX: 14, filter: "blur(30px)", duration: 0.2, ease: "power3.in" }, t)
+      : k === "I" ? tl.to(sel, { scale: 0.86, opacity: 0.4, duration: 0.2, ease: "power3.in" }, t)
+      : k === "S" ? tl.to(sel, { rotation: 12, scale: 0.6, opacity: 0, filter: "blur(16px)", duration: 0.2, ease: "power3.in" }, t)
+      : k === "K" ? tl.to(sel, { y: -260, opacity: 0, duration: 0.2, ease: "power3.in" }, t)
+      : k === "B" ? tl.to(sel, { scale: 1.35, opacity: 0, filter: "blur(26px)", duration: 0.2, ease: "power3.in" }, t)
+      : k === "Z" ? tl.to(sel, { scale: 1.3, opacity: 0, duration: 0.18, ease: "power3.in" }, t)
+      : k === "U" ? tl.to(sel, { y: -1920, duration: 0.2, ease: "power3.in" }, t)
+      : k === "D" ? tl.to(sel, { y: 1920, duration: 0.2, ease: "power3.in" }, t)
+      : k === "R" ? tl.to(sel, { x: 1080, duration: 0.2, ease: "power3.in" }, t)
+      : tl.to(sel, { x: -1080, duration: 0.2, ease: "power3.in" }, t);
+    /* 3D world camera. The camera orbits a target point (x, y, z) at distance d with angles rx, ry, rz.
+       camPath(tl, "#world", K) takes contiguous keyframes K = [[t, {x,y,z,d,rx,ry,rz}, ease], ...] and tweens between them,
+       so at any time exactly one segment drives the camera (seek-safe). */
+    const camSet = (w, c) => { w.style.transform = "translateZ(" + (-c.d) + "px) rotateZ(" + c.rz + "deg) rotateX(" + c.rx + "deg) rotateY(" + c.ry + "deg) translate3d(" + (-c.x) + "px," + (-c.y) + "px," + (-c.z) + "px)"; };
+    const camPath = (tl, sel, K) => { const w = document.querySelector(sel); const D = { x: 0, y: 0, z: 0, d: 0, rx: 0, ry: 0, rz: 0 };
+      const full = K.map((k) => Object.assign({}, D, k[1])); const eases = K.map((k) => gsap.parseEase(k[2] || "power2.inOut"));
+      const at = (t) => { if (t <= K[0][0]) return full[0]; const n = K.length - 1; if (t >= K[n][0]) return full[n];
+        let i = 0; while (i < n - 1 && t >= K[i + 1][0]) i++; const p = eases[i + 1]((t - K[i][0]) / (K[i + 1][0] - K[i][0])); const c = {};
+        for (const k in D) c[k] = full[i][k] + (full[i + 1][k] - full[i][k]) * p; return c; };
+      const clock = { t: 0 }; camSet(w, at(0));
+      tl.fromTo(clock, { t: K[0][0] }, { t: K[K.length - 1][0], duration: K[K.length - 1][0] - K[0][0], ease: "none", immediateRender: true, onUpdate: () => camSet(w, at(clock.t)) }, K[0][0]); };
+    /* glitch: quick colour split and jitter on a title */
+    const glitch = (tl, sel, t) => { tl.fromTo(sel, { x: -14, textShadow: "6px 0 #ff2d55, -6px 0 #00e5ff" }, { x: 0, textShadow: "0px 0 rgba(0,0,0,0), 0px 0 rgba(0,0,0,0)", duration: 0.28, ease: "steps(6)", immediateRender: false }, t); };
+    /* stamp: drops in big and rotated, lands with a bounce */
+    const stamp = (tl, sel, t, r) => tl.fromTo(sel, { opacity: 0, scale: 2.6, rotation: (r || -10) - 18 }, { opacity: 1, scale: 1, rotation: r || -10, duration: 0.26, ease: "power4.in" }, t);
+    /* the foldable: one angle drives the hinge (0 = open flat, 180 = closed), the shading of the moving half and the re-centring of the whole phone */
+    const duoSet = (id, a) => { const r = a * Math.PI / 180; const c = Math.cos(r);
+      gsap.set(id + "-l", { rotationY: a });
+      gsap.set(id + "-g", { x: -175 * (1 - c) });
+      const li = document.querySelector(id + "-li"), lo = document.querySelector(id + "-lo");
+      if (li) li.style.filter = "brightness(" + (0.55 + 0.45 * Math.max(0, c)).toFixed(3) + ")";
+      if (lo) lo.style.filter = "brightness(" + (0.6 + 0.4 * Math.max(0, -c)).toFixed(3) + ")";
+      const sh = document.querySelector(id + "-sh"); if (sh) sh.style.transform = "scaleX(" + (0.5 + 0.5 * (1 + c) / 2).toFixed(3) + ")"; };
+    const fold = (tl, id, a0, a1, t, d, ease) => { const o = { a: a0 }; tl.to(o, { a: a1, duration: d, ease: ease || "power3.inOut", onUpdate: () => duoSet(id, o.a) }, t); };
+
+    const tl = gsap.timeline({ paused: true });
+    enter(tl, "#r40-st", "N");
+    camPath(tl, "#r40-w", [[0.00, {x: 0, y: 60, z: 0, d: 300, ry: 0, rx: -3, rz: 0}], [2.52, {x: 0, y: 60, z: 0, d: 1000, ry: -24, rx: -9, rz: 0}, "power2.inOut"]]);
+    tl.to("#e3-tm", { opacity: 0, duration: 0.2 }, 2.52 - 0.5);
+    tl.to("#e3-ov", { opacity: 0, duration: 0.3 }, 2.52 - 0.45);
+    tl.fromTo("#e3-dm", { y: -900, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "back.out(1.4)" }, 0.0);
+    tl.fromTo("#e3-doc", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)" }, 0.45);
+    tl.to("#e3-dm", { y: -1400, opacity: 0, duration: 0.3, ease: "power3.in" }, 2.52 - 0.45);
+    tl.fromTo("#e3-t", { opacity: 0, scale: 1.7, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: "power4.in" }, 0.55 - 0.15);
+    shake(tl, "#e3-t", 0.55 - 0.15 + 0.2, 10);
+    wordsIn(tl, "#e3-s", 1.17 - 0.2, 0.06);
+
+    exit(tl, "#r40-st", "N", 2.35);
+    window.__timelines["r40"] = tl;
+  </script>
+</template>
