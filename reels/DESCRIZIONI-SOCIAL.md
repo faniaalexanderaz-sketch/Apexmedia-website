@@ -2825,7 +2825,7 @@ Trattamenti olistici per il benessere, non prestazioni sanitarie.
 
 ## 91. La parrucchiera che a dicembre incassa i soldi di febbraio (parola REGALO) · TRIPLO HOOK
 
-Hook a 3 tempi: contesto (parrucchiera a dicembre, monete che cadono dal primo fotogramma), curiosità (incassa i soldi di febbraio), ribaltamento (zero sconti, eppure 40 trattamenti già venduti). Poi la storia del buono regalo sul bancone, il conto d'esempio (40 buoni × 50 € = 2.000 €, con scritta ESEMPIO), i 3 motivi (soldi subito, clienti nuove portate da un'amica, il cliente spende più del valore del buono) e le 3 mosse (buono bello, alla cassa, nelle storie). Motion graphics flat con movimenti 3D, un taglio ogni 1-2 secondi, un suono su ogni taglio. 60 s, loop: "E pensa che questa parrucchiera..." torna all'inizio. File: `apex-buono-regalo/renders/apex-buono-regalo-9x16.mp4`.
+Hook a 3 tempi: contesto (parrucchiera a dicembre, monete che cadono dal primo fotogramma), curiosità (incassa i soldi di febbraio), ribaltamento (zero sconti, eppure 40 trattamenti già venduti). Poi la storia del buono regalo sul bancone, il conto d'esempio (40 buoni × 50 € = 2.000 €, con scritta ESEMPIO), i 3 motivi (soldi subito, clienti nuove portate da un'amica, il cliente spende più del valore del buono) e le 3 mosse (buono bello, alla cassa, nelle storie). Motion graphics flat con movimenti 3D, un taglio ogni 1-2 secondi, un suono su ogni taglio. 60 s, loop: "E pensa che questa parrucchiera..." torna all'inizio. File: `apex-buono-regalo/renders/apex-buono-regalo-9x16.mp4`. Versione nuova con micro clip realistiche (stesse descrizioni): `apex-regalo-v3/renders/apex-regalo-v3-9x16.mp4`.
 
 **TikTok**
 ```text
