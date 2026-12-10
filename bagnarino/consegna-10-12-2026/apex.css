@@ -1,0 +1,72 @@
+/* Apex Media Design System v1.1 — versione per la stampa
+   Token dal sito Apex (apex-media-site/src/app/globals.css) */
+@font-face { font-family: 'Space Grotesk'; src: url('font/space-grotesk-latin-500-normal.ttf'); font-weight: 500; }
+@font-face { font-family: 'Space Grotesk'; src: url('font/space-grotesk-latin-600-normal.ttf'); font-weight: 600; }
+@font-face { font-family: 'Space Grotesk'; src: url('font/space-grotesk-latin-700-normal.ttf'); font-weight: 700; }
+@font-face { font-family: 'Jakarta'; src: url('font/plus-jakarta-sans-latin-400-normal.ttf'); font-weight: 400; }
+@font-face { font-family: 'Jakarta'; src: url('font/plus-jakarta-sans-latin-400-italic.ttf'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'Jakarta'; src: url('font/plus-jakarta-sans-latin-500-normal.ttf'); font-weight: 500; }
+@font-face { font-family: 'Jakarta'; src: url('font/plus-jakarta-sans-latin-600-normal.ttf'); font-weight: 600; }
+@font-face { font-family: 'Jakarta'; src: url('font/plus-jakarta-sans-latin-700-normal.ttf'); font-weight: 700; }
+
+:root {
+  --ink: #0B0D14;
+  --grigio: #4A4E5A;
+  --tenue: #8A8E99;
+  --linea: #D9DAE0;
+  --fondo: #F4F4F7;
+  --viola: #5B2EFF;
+  --blu: #2F6BFF;
+  --giallo: #FFD84D;
+}
+
+@page {
+  size: A4;
+  margin: 30mm 18mm 20mm 18mm;
+  @top-left { content: element(testata); vertical-align: bottom; padding-bottom: 4mm; }
+  @bottom-left { content: "Apex Media · Alessandria · studio@infoapex.eu"; font: 500 7.5pt 'Jakarta'; color: #8A8E99; }
+  @bottom-right { content: "Pagina " counter(page) " di " counter(pages); font: 500 7.5pt 'Space Grotesk'; color: #8A8E99; }
+}
+
+html { font-family: 'Jakarta', sans-serif; font-size: 11pt; line-height: 1.5; color: var(--ink); }
+body { margin: 0; }
+
+/* testata ripetuta su ogni pagina */
+.testata { position: running(testata); width: 174mm; display: flex; align-items: center; justify-content: space-between; }
+.testata .marchio { display: flex; align-items: center; gap: 3mm; }
+.testata img { width: 11mm; height: 11mm; }
+.testata .nome { font: 700 10pt/1.1 'Space Grotesk'; letter-spacing: .12em; }
+.testata .nome small { display: block; font: 500 6.5pt/1.4 'Space Grotesk'; letter-spacing: .2em; color: var(--tenue); }
+.testata .per { font: 500 8.5pt 'Jakarta'; color: var(--grigio); text-align: right; }
+.testata .per b { color: var(--ink); font-weight: 600; }
+
+/* striscia tricolore: tre tratti netti, niente sfumature */
+.striscia { display: flex; height: 1.6mm; margin: 0 0 7mm; }
+.striscia i { display: block; }
+.striscia i:nth-child(1) { flex: 5; background: var(--viola); }
+.striscia i:nth-child(2) { flex: 3; background: var(--blu); }
+.striscia i:nth-child(3) { flex: 1.4; background: var(--giallo); }
+.striscia.sottile { height: .8mm; margin: 8mm 0 6mm; }
+
+h1, h2, h3, .num { font-family: 'Space Grotesk', sans-serif; }
+h1 { font-size: 25pt; line-height: 1.05; font-weight: 700; letter-spacing: -.02em; margin: 0 0 3mm; }
+.sotto { font-size: 11.5pt; color: var(--grigio); margin: 0 0 6mm; max-width: 150mm; }
+h2 { font-size: 15pt; font-weight: 700; letter-spacing: -.01em; margin: 0 0 3mm; }
+h2 .n { margin-right: 3mm; font-size: 9pt; font-weight: 600; color: var(--viola); letter-spacing: .08em; }
+h3 { font-size: 11.5pt; font-weight: 700; margin: 0 0 1.5mm; }
+p { margin: 0 0 2.5mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+li { margin-bottom: 1.4mm; }
+.evid { background: var(--giallo); padding: 0 .8mm; font-weight: 600; }
+.etichetta { font: 600 7.5pt 'Space Grotesk'; letter-spacing: .14em; text-transform: uppercase; color: var(--tenue); }
+
+.riquadro { border: .35mm solid var(--linea); border-radius: 2.5mm; padding: 5mm 6mm; margin: 0 0 6mm; break-inside: avoid; }
+.riquadro.grigio { background: var(--fondo); border-color: var(--fondo); }
+.riquadro.viola { border: .6mm solid var(--viola); }
+
+.aiuto { break-inside: avoid; border: .6mm solid var(--ink); border-radius: 2.5mm; padding: 5mm 6mm; margin-top: 8mm; }
+.aiuto h3 { font-size: 13pt; margin-bottom: 3mm; }
+.aiuto .contatti { display: flex; gap: 8mm; }
+.aiuto .contatti div { flex: 1; }
+.aiuto .contatti b { display: block; font: 700 11pt 'Space Grotesk'; }
+.aiuto .contatti span { font: 500 12pt 'Space Grotesk'; }
