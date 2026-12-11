@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { SITO } from "@/lib/site";
 import { t } from "@/i18n";
 import { IconaChat, IconaChiudi, IconaWhatsapp } from "../ui/Icone";
@@ -20,7 +21,10 @@ export function Concierge() {
     return () => window.removeEventListener("keydown", esc);
   }, [aperto]);
 
+  // al checkout niente distrazioni: l'unica azione è pagare
+  const checkout = usePathname().startsWith("/checkout");
   const testo = encodeURIComponent("Buongiorno, vorrei parlare con il Concierge di Aurum Noir.");
+  if (checkout) return null;
   return (
     <div className="concierge fixed bottom-4 left-4 z-[45] md:bottom-6 md:left-6">
       {aperto ? (
@@ -46,11 +50,11 @@ export function Concierge() {
         type="button"
         onClick={() => setAperto((a) => !a)}
         aria-expanded={aperto}
-        className="flex h-12 items-center gap-2.5 rounded-full border border-aurum/50 bg-noir/80 pr-5 pl-4 text-[11px] font-medium tracking-[0.18em] text-perla uppercase shadow-lg backdrop-blur-md transition-colors hover:border-perla"
+        aria-label={t.concierge.bottone}
+        className="flex h-12 w-12 items-center justify-center gap-2.5 rounded-full border border-aurum/50 bg-noir/80 md:w-auto md:justify-start md:pr-5 md:pl-4 text-[11px] font-medium tracking-[0.18em] text-perla uppercase shadow-lg backdrop-blur-md transition-colors hover:border-perla"
       >
         <IconaChat className="h-5 w-5 text-aurum" />
-        <span className="hidden sm:inline">{t.concierge.bottone}</span>
-        <span className="sm:hidden">{t.concierge.breve}</span>
+        <span className="hidden md:inline" aria-hidden="true">{t.concierge.bottone}</span>
       </button>
     </div>
   );

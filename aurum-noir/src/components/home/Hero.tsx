@@ -15,7 +15,7 @@ export function Hero() {
           </p>
           <div id="hero-titolo">
             <Lettere
-              className="titolo text-[clamp(3rem,7.4vw,8.25rem)]"
+              className="titolo text-[clamp(2.9rem,5.5vw,6.6rem)]"
               righe={[[{ t: "L'oro nero.", em: true }], [{ t: "E tutto ciò che merita" }], [{ t: "di stargli accanto." }]]}
             />
           </div>

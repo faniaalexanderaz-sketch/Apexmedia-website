@@ -52,6 +52,8 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* sotto la piega: il browser le disegna solo quando ci si avvicina (content-visibility) */}
+      <div className="cv-sezioni">
       <Icone prodotti={icone} />
 
       <section aria-labelledby="categorie-titolo">
@@ -68,6 +70,7 @@ export default async function Home() {
       <Rito />
       <RegaliAziendali />
       <Cercle />
+      </div>
     </>
   );
 }

@@ -31,6 +31,14 @@ in 3D CSS con GSAP (laptop che si apre, telefoni a ventaglio). Sezione "Il metod
 Scartati da Alex: scena WebGL 3D e home "sala di montaggio" con timeline. Prezzi: Start 190,
 Growth 290, Pro 490 (tetto dei piani social; video da 30 o 60 s a scelta, senza costi in più: un tasto nel modulo, `SceltaDurata.tsx`), pacchetto premium YouTube 1.990 (8 video oltre 10 min, `YOUTUBE` in `offerta.ts`), il resto "su richiesta" (`SU_RICHIESTA`).
 
+## AURUM NOIR (`aurum-noir/`)
+
+E-commerce gourmet di lusso (caviale, ibérico, eccellenze) per un cliente: Next.js 16 + Shopify headless.
+Leggi `aurum-noir/README.md` prima di toccarlo. Senza variabili Shopify gira in modalità dimostrativa.
+Vietati: recensioni o numeri di clienti inventati, finta scarsità, prodotti alcolici, loghi dei produttori.
+Dati societari, CITES, prezzi e testi legali sono segnaposto (`src/lib/site.ts`, `data.ts`, `legale.ts`).
+Progetto Vercel da creare con root directory `aurum-noir`.
+
 ## Studio (`/studio`)
 
 L'area riservata del titolare: ufficio 3D degli agenti AI, conti, clienti e

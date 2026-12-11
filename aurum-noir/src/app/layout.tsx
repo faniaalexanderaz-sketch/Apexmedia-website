@@ -54,7 +54,7 @@ export const viewport: Viewport = {
 };
 
 // Prima del primo frame: segna il JS e decide se mostrare l'intro (solo home, solo prima visita, mai con movimento ridotto)
-const SCRIPT_TESTA = `(function(){var d=document.documentElement;d.classList.add('js');try{if(location.pathname==='/'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!localStorage.getItem('an-intro')){d.classList.add('intro-on');localStorage.setItem('an-intro','1')}}catch(e){}})()`;
+const SCRIPT_TESTA = `(function(){var d=document.documentElement;d.classList.add('js');try{if(!localStorage.getItem('an-consenso-v1'))d.classList.add('consenso-chiedi');if(location.pathname==='/'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!localStorage.getItem('an-intro')){d.classList.add('intro-on');localStorage.setItem('an-intro','1')}}catch(e){}})()`;
 
 const UPSELL = ["cucchiaini-madreperla", "coppa-ghiaccio", "jamonero", "coltello-jamon", "burro-tartufo"];
 

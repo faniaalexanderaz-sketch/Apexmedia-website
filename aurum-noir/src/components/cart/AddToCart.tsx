@@ -117,8 +117,12 @@ export function AddToCart({
   }
 
   return (
-    <button type="button" onClick={aggiungi} disabled={!ordinabile} data-magnetico="0.15" className={`cta cta-oro ${className}`} aria-label={nomeAccessibile}>
+    <button type="button" onClick={aggiungi} disabled={!ordinabile} data-magnetico="0.15" className={`cta cta-oro ${className}`}>
       <span aria-live="polite">{fatto ? t.carrello.aggiunto : (etichetta ?? `${t.carrello.aggiungi} · ${euro(variante.prezzo * qta)}`)}</span>
+      <span className="sr-only">
+        {" "}
+        {prodotto.nome}, {variante.label}
+      </span>
     </button>
   );
 }

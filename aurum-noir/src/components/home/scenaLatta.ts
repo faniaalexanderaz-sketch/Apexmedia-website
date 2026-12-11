@@ -67,6 +67,9 @@ function texturaCoperchio(): THREE.CanvasTexture {
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 8;
+  // il tappo del cilindro mappa la texture ruotata: la raddrizziamo perché il monogramma si legga di fronte
+  t.center.set(0.5, 0.5);
+  t.rotation = Math.PI / 2;
   return t;
 }
 
@@ -94,7 +97,7 @@ export function creaScena(canvas: HTMLCanvasElement, opz: { perle?: number; vist
   scena.environment = pmrem.fromScene(new RoomEnvironment(), 0.035).texture;
 
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
-  camera.position.set(0, 3.4, 8.2);
+  camera.position.set(0, 4.1, 10.4);
 
   const chiave = new THREE.DirectionalLight(0xffe2b0, 2.4);
   chiave.position.set(3, 6, 4);
@@ -174,13 +177,14 @@ export function creaScena(canvas: HTMLCanvasElement, opz: { perle?: number; vist
 
   function aggiorna(tempo: number) {
     const e = progresso < 0.5 ? 4 * progresso ** 3 : 1 - (-2 * progresso + 2) ** 3 / 2; // easeInOutCubic
-    coperchio.position.y = 0.34 + e * 1.55;
-    coperchio.position.z = e * 0.55;
-    coperchio.rotation.x = -e * 1.05;
-    coperchio.rotation.y = e * 1.4;
-    camera.position.y = 3.4 - e * 0.5;
-    camera.position.z = 8.2 - e * 0.9;
-    camera.lookAt(0, 0.35 + e * 0.35, 0);
+    // il coperchio sale e si appoggia dietro la latta, inclinato verso chi guarda: si vede il monogramma
+    coperchio.position.y = 0.34 + e * 1.4;
+    coperchio.position.z = -e * 2.05;
+    coperchio.rotation.x = e ** 1.5 * 0.95;
+    coperchio.rotation.y = e * 0.08;
+    camera.position.y = 4.1 - e * 0.7;
+    camera.position.z = 10.4 + e * 0.9;
+    camera.lookAt(0, 0.4 + e * 0.6, 0);
     // il prodotto segue il cursore con inerzia
     if (opz.vista) {
       // inerzia del trascinamento

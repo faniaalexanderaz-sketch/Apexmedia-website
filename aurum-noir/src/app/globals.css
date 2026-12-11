@@ -505,3 +505,24 @@ html[data-barra] .concierge {
     transform: translateX(-50%);
   }
 }
+
+/* Banner cookie: nel markup da subito, visibile solo se manca il consenso o se riaperto */
+.banner-cookie {
+  display: none;
+}
+html.consenso-chiedi .banner-cookie,
+.banner-cookie[data-aperto="true"] {
+  display: block;
+}
+@media (min-width: 1024px) {
+  html.consenso-chiedi .banner-cookie,
+  .banner-cookie[data-aperto="true"] {
+    display: flex;
+  }
+}
+
+/* Sezioni lunghe sotto la piega: rendering rimandato finché non si avvicinano */
+.cv-sezioni > * {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1100px;
+}

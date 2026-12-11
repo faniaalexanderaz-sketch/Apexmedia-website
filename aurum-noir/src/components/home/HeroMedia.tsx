@@ -33,8 +33,17 @@ export function HeroMedia() {
     const registra = new URLSearchParams(location.search).has("registra");
     if (riduciMovimento() && !registra) return;
     const desktop = window.matchMedia("(min-width: 1024px)").matches && puntatoreFine();
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- scelta del media dopo il montaggio (dipende da schermo e GPU)
-    setModo((desktop || registra) && webgl() ? "3d" : "video");
+    const scelta = (desktop || registra) && webgl() ? "3d" : "video";
+    if (scelta === "3d") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- scelta del media dopo il montaggio (dipende da schermo e GPU)
+      setModo(scelta);
+      return;
+    }
+    // il video (0,5 MB) parte solo a pagina caricata: prima la banda serve a testi, font e poster
+    const via = () => setTimeout(() => setModo("video"), 300);
+    if (document.readyState === "complete") via();
+    else window.addEventListener("load", via, { once: true });
+    return () => window.removeEventListener("load", via);
   }, []);
 
   useEffect(() => {
@@ -92,7 +101,8 @@ export function HeroMedia() {
         src="/media/latta-poster.webp"
         alt="Latta di caviale Aurum Noir aperta, perle nere lucide sotto il coperchio d'oro"
         fill
-        priority
+        fetchPriority="high"
+        loading="eager"
         sizes="(min-width:1024px) 55vw, 100vw"
         className={`object-contain transition-opacity duration-700 ${pronto || modo === "video" ? "opacity-0" : "opacity-100"}`}
       />

@@ -17,11 +17,11 @@ export function Footer() {
           <p className="mt-6 text-sm text-fumo">
             Concierge: {SITO.orariConcierge}
             <br />
-            <a className="link-oro" href={`mailto:${SITO.email}`}>
+            <a className="link-oro inline-block py-1.5" href={`mailto:${SITO.email}`}>
               {SITO.email}
             </a>
             <br />
-            <a className="link-oro" href={`tel:${SITO.telefono.replace(/\s/g, "")}`}>
+            <a className="link-oro inline-block py-1.5" href={`tel:${SITO.telefono.replace(/\s/g, "")}`}>
               {SITO.telefono}
             </a>
           </p>

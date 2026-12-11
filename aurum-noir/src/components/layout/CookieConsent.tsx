@@ -30,7 +30,6 @@ export function CookieConsent() {
     const c = leggiConsenso();
     // eslint-disable-next-line react-hooks/set-state-in-effect -- lettura di localStorage al montaggio
     setConsenso(c);
-    if (!c) setTimeout(() => setVisibile(true), 1200);
     const apri = () => {
       const x = leggiConsenso();
       setAnalisi(!!x?.analisi);
@@ -47,6 +46,7 @@ export function CookieConsent() {
     localStorage.setItem(CHIAVE_CONSENSO, JSON.stringify(nuovo));
     setConsenso(nuovo);
     setVisibile(false);
+    document.documentElement.classList.remove("consenso-chiedi");
     window.gtag?.("consent", "update", {
       analytics_storage: c.analisi ? "granted" : "denied",
       ad_storage: c.marketing ? "granted" : "denied",
@@ -73,16 +73,17 @@ gtag('js',new Date());gtag('config','${GA4}',{anonymize_ip:true});`}
         </Script>
       ) : null}
 
-      {visibile ? (
-        <div role="dialog" aria-label="Preferenze cookie" className="fixed inset-x-3 bottom-3 z-[65] mx-auto max-w-[680px] rounded-2xl border border-filetto bg-velluto/95 p-5 shadow-2xl backdrop-blur-md md:bottom-6 md:p-6">
-          <p className="text-[14px] leading-relaxed text-avorio/90">
+      {/* sempre nell'HTML (niente attesa di React): lo mostra la classe consenso-chiedi, messa in <head> */}
+      {!consenso || visibile ? (
+        <div role="dialog" aria-label="Preferenze cookie" data-aperto={visibile} className="banner-cookie fixed inset-x-3 bottom-3 z-[65] mx-auto max-w-[680px] rounded-2xl border border-filetto bg-velluto/95 p-5 shadow-2xl backdrop-blur-md md:bottom-6 md:p-6 lg:inset-x-0 lg:bottom-0 lg:flex lg:max-w-none lg:items-center lg:justify-between lg:gap-10 lg:rounded-none lg:border-x-0 lg:border-b-0 lg:px-10 lg:py-4">
+          <p className="text-[14px] leading-relaxed text-avorio/90 lg:max-w-3xl">
             {t.cookie.testo}{" "}
             <Link href="/legale/cookie" className="text-perla underline underline-offset-2">
               Cookie policy
             </Link>
           </p>
           {dettagli ? (
-            <div className="mt-4 space-y-2 text-[14px]">
+            <div className="mt-4 space-y-2 text-[14px] lg:mt-0 lg:shrink-0">
               <label className="flex items-center gap-3">
                 <input type="checkbox" checked disabled className="h-4 w-4 accent-[#c9a24b]" /> Tecnici (sempre attivi)
               </label>
@@ -94,20 +95,20 @@ gtag('js',new Date());gtag('config','${GA4}',{anonymize_ip:true});`}
               </label>
             </div>
           ) : null}
-          <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" className="cta cta-linea min-h-11 flex-1 px-4" onClick={() => salva({ analisi: false, marketing: false })}>
+          <div className="mt-4 flex flex-wrap gap-2 lg:mt-0 lg:shrink-0 lg:flex-nowrap">
+            <button type="button" className="cta cta-linea min-h-11 flex-1 px-4 lg:flex-none lg:px-6" onClick={() => salva({ analisi: false, marketing: false })}>
               {t.cookie.rifiuta}
             </button>
             {dettagli ? (
-              <button type="button" className="cta cta-linea min-h-11 flex-1 px-4" onClick={() => salva({ analisi, marketing })}>
+              <button type="button" className="cta cta-linea min-h-11 flex-1 px-4 lg:flex-none lg:px-6" onClick={() => salva({ analisi, marketing })}>
                 {t.cookie.salva}
               </button>
             ) : (
-              <button type="button" className="cta cta-linea min-h-11 flex-1 px-4" onClick={() => setDettagli(true)}>
+              <button type="button" className="cta cta-linea min-h-11 flex-1 px-4 lg:flex-none lg:px-6" onClick={() => setDettagli(true)}>
                 {t.cookie.personalizza}
               </button>
             )}
-            <button type="button" className="cta cta-linea min-h-11 flex-1 px-4" onClick={() => salva({ analisi: true, marketing: true })}>
+            <button type="button" className="cta cta-linea min-h-11 flex-1 px-4 lg:flex-none lg:px-6" onClick={() => salva({ analisi: true, marketing: true })}>
               {t.cookie.accetta}
             </button>
           </div>

@@ -112,7 +112,7 @@ export function Galleria({
         <div className={`absolute inset-[7%] transition-opacity duration-500 ${attiva === "render" ? "opacity-100" : "pointer-events-none opacity-0"}`}>
           <div ref={bersaglio} className="relative h-full w-full">
             {immagini[0] ? (
-              <Image src={immagini[0].url} alt={immagini[0].alt} fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-contain" />
+              <Image src={immagini[0].url} alt={immagini[0].alt} fill fetchPriority="high" loading="eager" sizes="(min-width:1024px) 50vw, 100vw" className="object-contain" />
             ) : (
               <ProductRender visual={visual} etichetta={latta ? nome : undefined} className="h-full w-full" titolo={`${nome}: render del prodotto`} />
             )}

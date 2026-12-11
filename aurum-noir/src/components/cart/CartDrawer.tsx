@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useLayoutEffect } from "react";
 import { carrello, contaPezzi, useCarrello, type RigaCarrello } from "@/lib/cart/store";
 import { dividiSpedizioni, ETICHETTA_CONSERVAZIONE, subtotale } from "@/lib/spedizione";
 import { euro } from "@/lib/format";
@@ -36,6 +36,15 @@ export function CartDrawer({ proposte }: { proposte: ProdottoCard[] }) {
   const spedizioni = useMemo(() => dividiSpedizioni(righe), [righe]);
   const costo = spedizioni.reduce((s, x) => s + x.costo, 0);
   const upsell = sceltaUpsell(righe, proposte);
+
+  // all'avvio la classe CSS tiene il pannello fuori schermo (niente lampo prima di React);
+  // poi lo spostamento passa a GSAP, che usa transform: le due cose non vanno sommate
+  useLayoutEffect(() => {
+    const p = pannello.current;
+    if (!p) return;
+    p.style.translate = "none";
+    gsap.set(p, { xPercent: 105 });
+  }, []);
 
   useEffect(() => {
     const p = pannello.current;
