@@ -1,7 +1,7 @@
 # AURUM NOIR — Maison de l'Exceptionnel
 
 Boutique gourmet online: caviale, jamón ibérico de bellota, eccellenze italiane, tartufo, cofanetti.
-Next.js 16 (App Router) + TypeScript + Tailwind 4, Shopify headless, GSAP/Lenis, Three.js solo nel hero e nella scheda del caviale.
+Next.js 16 (App Router) + TypeScript + Tailwind 4, Shopify headless, GSAP (scroll nativo, niente smooth scroll), Three.js solo nella vista 3D dei prodotti senza foto.
 
 Funziona anche **senza Shopify**: usa il catalogo d'esempio in `src/lib/catalog/data.ts` e il checkout
 crea un ordine dimostrativo (nessun addebito). In alto compare "Catalogo dimostrativo" finché Shopify non è collegato.
@@ -31,8 +31,8 @@ npm run shopify:csv  # esporta il catalogo in shopify-prodotti.csv (da importare
 | Testi legali | `src/lib/legale.ts` |
 | Origini ("I Produttori") | `src/lib/origini.ts` |
 | Testi interfaccia IT/EN | `src/i18n/` |
-| Scena 3D del hero | `src/components/home/scenaLatta.ts` |
-| Video hero mobile e poster | `public/media/` (vedi sotto) |
+| Hero fotografico | `src/components/home/Hero.tsx` (`/foto/hero.webp` computer, `/foto/hero-mobile.webp` telefono) |
+| Foto dei prodotti | `public/foto/<slug>.webp`, assegnate in fondo a `src/lib/catalog/data.ts` |
 
 ## DA COMPLETARE prima della messa online
 
@@ -41,7 +41,7 @@ npm run shopify:csv  # esporta il catalogo in shopify-prodotti.csv (da importare
 3. **Origini e produttori** (`data.ts`, `origini.ts`): verificare ogni affermazione con i fornitori reali
    (anni degli storioni, zone, stagionature). Togliere ciò che non è confermato.
 4. **Testi legali** (`src/lib/legale.ts`): base scritta seguendo Codice del Consumo e GDPR, da far rivedere a un legale.
-5. **Foto vere**: finché non ci sono, si vedono render neutri disegnati nel codice (nessun logo di produttori).
+5. **Foto**: generate con Higgsfield (GPT Image) con il marchio AURUM NOIR sulle confezioni, una per prodotto in `public/foto/`. Per sostituirne una basta salvare un file con lo stesso nome (WebP, 4:5). Le foto caricate su Shopify hanno la precedenza. Senza file si torna al render disegnato.
 
 ## Shopify
 
@@ -64,14 +64,13 @@ npm run shopify:csv  # esporta il catalogo in shopify-prodotti.csv (da importare
 Senza `LEAD_WEBHOOK_URL` o `RESEND_API_KEY` i moduli rispondono "ricevuto" ma la richiesta finisce solo nei log di Vercel:
 configurarne almeno uno prima di fare traffico.
 
-## Video del hero (mobile)
+## Velocità
 
-Il loop di 6 s e il poster sono registrati dalla stessa scena 3D del desktop:
-apri `/?registra` (desktop), la pagina espone `window.__fotogramma(t)`; si catturano 180 fotogrammi a 720×720
-con Playwright e si codificano con ffmpeg (`libvpx-vp9 -crf 43` per il WebM, `libx264 -crf 26` per l'MP4).
-Il video parte solo a pagina caricata; prima si vede il poster.
+Tolti l'intro di 2,2 s, la latta 3D dell'hero, il video e lo smooth scroll (Lenis): la home è leggibile e cliccabile subito.
+Il velo dorato tra le pagine dura circa 0,6 s. `NEXT_PUBLIC_SITE_URL` su Vercel vale `https://aurumnoir-maison.vercel.app`
+finché aurumnoir.it non è registrato (serve per le anteprime dei link con la foto `public/og.jpg`).
 
 ## Prestazioni (Lighthouse mobile, build locale)
 
 Schede prodotto, categorie e pagine di servizio: Performance 90–94, Accessibilità 97–100, SEO 100, Best practice 100.
-Home: Performance 86–91 a seconda del run (LCP osservato 0,2 s; il punteggio simulato risente del JavaScript delle animazioni). CLS 0 ovunque.
+Home e categorie con foto: Performance 84 (LCP simulato sul banner cookie della prima visita), scheda prodotto 92. CLS 0 ovunque.

@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter_Tight } from "next/font/google";
 import "./globals.css";
-import "./intro.css";
-import { SITO, catalogoDemo } from "@/lib/site";
+import { SITO, catalogoDemo, OG_IMMAGINE } from "@/lib/site";
 import { getProdotti } from "@/lib/catalog";
 import { toCard } from "@/lib/catalog/card";
 import { locale } from "@/i18n";
@@ -14,7 +13,6 @@ import { CookieConsent } from "@/components/layout/CookieConsent";
 import { PageVeil } from "@/components/motion/PageVeil";
 import { Cursore } from "@/components/motion/Cursore";
 import { Movimento } from "@/components/motion/Movimento";
-import { Intro } from "@/components/motion/Intro";
 
 const display = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -40,7 +38,7 @@ export const metadata: Metadata = {
   },
   description: SITO.descrizione,
   applicationName: SITO.nome,
-  openGraph: { type: "website", locale: "it_IT", siteName: SITO.nomeEsteso },
+  openGraph: { type: "website", locale: "it_IT", siteName: SITO.nomeEsteso, images: OG_IMMAGINE },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },
   formatDetection: { telephone: false },
@@ -53,8 +51,8 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-// Prima del primo frame: segna il JS e decide se mostrare l'intro (solo home, solo prima visita, mai con movimento ridotto)
-const SCRIPT_TESTA = `(function(){var d=document.documentElement;d.classList.add('js');try{if(!localStorage.getItem('an-consenso-v1'))d.classList.add('consenso-chiedi');if(location.pathname==='/'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!localStorage.getItem('an-intro')){d.classList.add('intro-on');localStorage.setItem('an-intro','1')}}catch(e){}})()`;
+// Prima del primo frame: segna il JS e se chiedere il consenso ai cookie (l'intro è stata tolta: la home parte subito)
+const SCRIPT_TESTA = `(function(){var d=document.documentElement;d.classList.add('js');try{if(!localStorage.getItem('an-consenso-v1'))d.classList.add('consenso-chiedi');}catch(e){}})()`;
 
 const UPSELL = ["cucchiaini-madreperla", "coppa-ghiaccio", "jamonero", "coltello-jamon", "burro-tartufo"];
 
@@ -68,7 +66,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-dvh">
         <div id="atmosfera" aria-hidden="true" />
         <div id="grana" aria-hidden="true" />
-        <Intro />
         <a href="#contenuto" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-aurum focus:px-5 focus:py-3 focus:text-noir">
           Vai al contenuto
         </a>

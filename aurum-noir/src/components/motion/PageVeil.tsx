@@ -5,7 +5,7 @@ import { gsap } from "@/lib/gsap";
 import { paginaCambiata, registraVelo } from "./transizione";
 import { Monogramma } from "../brand/Logo";
 
-/** Velo liquido dorato che scende, copre e svela la nuova pagina (≈900 ms, expo.inOut). */
+/** Velo liquido dorato che scende, copre e svela la nuova pagina (≈600 ms in tutto). */
 export function PageVeil() {
   const ref = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
@@ -21,15 +21,15 @@ export function PageVeil() {
           gsap.set(mono, { opacity: 0, scale: 0.92 });
           gsap
             .timeline({ onComplete: () => ok() })
-            .to(el, { yPercent: 0, duration: 0.48, ease: "expo.inOut" })
-            .to(mono, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, "-=0.12");
+            .to(el, { yPercent: 0, duration: 0.3, ease: "power3.inOut" })
+            .to(mono, { opacity: 1, scale: 1, duration: 0.15, ease: "power2.out" }, "-=0.1");
         }),
       svela: () =>
         new Promise((ok) => {
           gsap
             .timeline({ onComplete: () => (gsap.set(el, { visibility: "hidden" }), ok()) })
-            .to(mono, { opacity: 0, duration: 0.15 })
-            .to(el, { yPercent: 112, duration: 0.48, ease: "expo.inOut" }, "<");
+            .to(mono, { opacity: 0, duration: 0.1 })
+            .to(el, { yPercent: 112, duration: 0.34, ease: "power3.inOut" }, "<");
         }),
     });
     return () => registraVelo(null);
@@ -40,7 +40,6 @@ export function PageVeil() {
       primo.current = false;
       return;
     }
-    document.documentElement.classList.remove("intro-on");
     // una frame per lasciare montare la nuova pagina
     requestAnimationFrame(() => paginaCambiata());
   }, [pathname]);

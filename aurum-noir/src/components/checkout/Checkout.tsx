@@ -126,8 +126,8 @@ export function Checkout() {
       <ul className="mt-6 space-y-4">
         {righe.map((r) => (
           <li key={r.key} className="flex items-center gap-4">
-            <div className="relative h-14 w-14 shrink-0 rounded-lg bg-noir">
-              <ProductRender visual={r.visual} className="h-full w-full" />
+            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-noir">
+              <ProductRender visual={r.visual} className="h-full w-full" sizes="56px" />
               <span className="absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-aurum px-1 text-[10px] font-semibold text-noir">{r.qta}</span>
             </div>
             <div className="min-w-0 flex-1">

@@ -1,7 +1,7 @@
 "use client";
 // Carrello lato browser (localStorage). Nessuna libreria: useSyncExternalStore.
 import { useSyncExternalStore } from "react";
-import type { CategoriaId, Conservazione, Visual } from "../catalog/types";
+import type { CategoriaId, Conservazione, ConFoto } from "../catalog/types";
 
 export interface RigaCarrello {
   key: string;
@@ -16,7 +16,7 @@ export interface RigaCarrello {
   qta: number;
   conservazione: Conservazione;
   preavvisoGiorni?: number;
-  visual: Visual;
+  visual: ConFoto;
   tipo?: "accessorio" | "servizio";
 }
 

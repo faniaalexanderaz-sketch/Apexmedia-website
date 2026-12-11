@@ -76,7 +76,7 @@ export const LEGALE: PaginaLegale[] = [
     descrizione: "Quali cookie e memorie locali usa il sito e come gestire il consenso.",
     aggiornata: "2026-12-01",
     blocchi: [
-      { titolo: "Strumenti tecnici (sempre attivi)", testo: ["Servono a far funzionare il sito e non richiedono consenso. Sono salvati nel tuo browser (localStorage) e non vengono inviati a terzi:"], elenco: ["an-carrello-v1: il contenuto del carrello", "an-consenso-v1: le tue scelte sui cookie", "an-filtri-*: i filtri della boutique", "an-intro: per mostrarti l'animazione d'apertura una volta sola"] },
+      { titolo: "Strumenti tecnici (sempre attivi)", testo: ["Servono a far funzionare il sito e non richiedono consenso. Sono salvati nel tuo browser (localStorage) e non vengono inviati a terzi:"], elenco: ["an-carrello-v1: il contenuto del carrello", "an-consenso-v1: le tue scelte sui cookie", "an-filtri-*: i filtri della boutique"] },
       { titolo: "Statistica (con consenso)", testo: ["Google Analytics 4 (Google Ireland Ltd.) misura visite e acquisti in forma aggregata. Cookie _ga e _ga_*, durata fino a 24 mesi. Senza consenso non viene caricato."] },
       { titolo: "Marketing (con consenso)", testo: ["Meta Pixel e Conversions API (Meta Platforms Ireland Ltd.) misurano l'efficacia delle nostre campagne. Cookie _fbp e _fbc, durata fino a 90 giorni. Senza consenso non viene caricato e il server non invia eventi."] },
       { titolo: "Come cambiare idea", testo: ["Puoi modificare le scelte in ogni momento con il pulsante qui sotto o dal link \"Cookie\" in fondo a ogni pagina. Rifiutare non limita l'uso del sito."] },

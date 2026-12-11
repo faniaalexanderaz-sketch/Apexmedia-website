@@ -385,11 +385,8 @@ label.etichetta-campo {
 .lettere .l {
   display: inline-block;
   transform: translateY(105%);
-  animation: lettera 1.1s var(--ease-out-expo) forwards;
-  animation-delay: calc(var(--i) * 28ms + var(--ritardo, 0.15s));
-}
-html.intro-on .lettere {
-  --ritardo: 1.55s;
+  animation: lettera 0.85s var(--ease-out-expo) forwards;
+  animation-delay: calc(var(--i) * 12ms + var(--ritardo, 0.05s));
 }
 @keyframes lettera {
   to {
@@ -398,11 +395,8 @@ html.intro-on .lettere {
 }
 .entra {
   opacity: 0;
-  animation: entra 1s var(--ease-out-expo) forwards;
-  animation-delay: var(--ritardo-entra, 0.9s);
-}
-html.intro-on .entra {
-  --ritardo-entra: 2.2s;
+  animation: entra 0.8s var(--ease-out-expo) forwards;
+  animation-delay: var(--ritardo-entra, 0.35s);
 }
 @keyframes entra {
   from {
@@ -418,14 +412,6 @@ html.intro-on .entra {
 /* elementi che entrano allo scroll: nascosti solo se c'è JS e il movimento è ammesso */
 html.js [data-rivela] {
   opacity: 0;
-}
-
-/* ---------- intro ---------- */
-#intro {
-  display: none;
-}
-html.intro-on #intro {
-  display: block;
 }
 
 /* ---------- cursore ---------- */

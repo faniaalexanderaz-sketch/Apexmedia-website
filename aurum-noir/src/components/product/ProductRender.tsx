@@ -1,7 +1,8 @@
 // Render neutri dei prodotti, disegnati in SVG: latte, tagli, confezioni.
 // Restano finché dal pannello non arrivano le foto. Nessun marchio di produttori.
 import { useId } from "react";
-import type { Visual } from "@/lib/catalog/types";
+import Image from "next/image";
+import type { ConFoto } from "@/lib/catalog/types";
 
 const LATTA: Record<string, [string, string, string]> = {
   argento: ["#eef0f1", "#a7aeb3", "#4f565b"],
@@ -536,13 +537,47 @@ function Servizio({ id }: { id: string }) {
   );
 }
 
+/** Foto del prodotto se c'è, altrimenti il render disegnato. */
 export function ProductRender({
   visual,
   etichetta,
   className,
   titolo,
+  sizes = "(min-width:1024px) 25vw, 50vw",
+  prima = false,
 }: {
-  visual: Visual;
+  visual: ConFoto;
+  etichetta?: string;
+  className?: string;
+  titolo?: string;
+  sizes?: string;
+  /** true per la foto principale della pagina (LCP) */
+  prima?: boolean;
+}) {
+  if (visual.foto) {
+    return (
+      <span className={`relative block overflow-hidden ${className ?? ""}`}>
+        <Image
+          src={visual.foto}
+          alt={titolo ?? ""}
+          fill
+          sizes={sizes}
+          className="object-cover"
+          {...(prima ? { fetchPriority: "high" as const, loading: "eager" as const } : {})}
+        />
+      </span>
+    );
+  }
+  return <RenderDisegnato visual={visual} etichetta={etichetta} className={className} titolo={titolo} />;
+}
+
+function RenderDisegnato({
+  visual,
+  etichetta,
+  className,
+  titolo,
+}: {
+  visual: ConFoto;
   etichetta?: string;
   className?: string;
   titolo?: string;

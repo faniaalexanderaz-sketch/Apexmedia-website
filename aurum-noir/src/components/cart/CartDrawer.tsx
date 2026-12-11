@@ -126,8 +126,8 @@ export function CartDrawer({ proposte }: { proposte: ProdottoCard[] }) {
                   <ul className="space-y-4">
                     {s.righe.map((r) => (
                       <li key={r.key} className="flex gap-4">
-                        <div className="h-[72px] w-[72px] shrink-0 rounded-lg bg-noir">
-                          <ProductRender visual={r.visual} className="h-full w-full" />
+                        <div className="h-[72px] w-[72px] shrink-0 overflow-hidden rounded-lg bg-noir">
+                          <ProductRender visual={r.visual} className="h-full w-full" sizes="72px" />
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex justify-between gap-3">
@@ -162,8 +162,8 @@ export function CartDrawer({ proposte }: { proposte: ProdottoCard[] }) {
                 <section className="mb-4 rounded-xl border border-filetto bg-noir/60 p-4">
                   <p className="etichetta mb-3 text-aurum">{t.carrello.upsell}</p>
                   <div className="flex items-center gap-4">
-                    <div className="h-16 w-16 shrink-0">
-                      <ProductRender visual={upsell.visual} className="h-full w-full" />
+                    <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg">
+                      <ProductRender visual={upsell.visual} className="h-full w-full" sizes="64px" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="font-display text-lg leading-tight">{upsell.nome}</p>

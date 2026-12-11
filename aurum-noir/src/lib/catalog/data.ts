@@ -1179,3 +1179,18 @@ export const PRODOTTI: Prodotto[] = [
     visual: { kind: "box", tone: "misura" },
   },
 ];
+
+// Foto dei prodotti (in /public/foto/<nome>.webp). Le varianti dello stesso
+// prodotto (i quattro jamón, i tre Parmigiani) condividono la stessa foto.
+const FOTO_CONDIVISE: Record<string, string> = {
+  "jamon-cinco-jotas": "jamon-bellota",
+  "jamon-joselito": "jamon-bellota",
+  "jamon-juan-pedro-domecq": "jamon-bellota",
+  "jamon-7-bellotas": "jamon-bellota",
+  "parmigiano-40-mesi": "parmigiano",
+  "parmigiano-60-mesi": "parmigiano",
+  "parmigiano-72-mesi": "parmigiano",
+};
+for (const p of PRODOTTI) {
+  p.visual = { ...p.visual, foto: `/foto/${FOTO_CONDIVISE[p.slug] ?? p.slug}.webp` };
+}

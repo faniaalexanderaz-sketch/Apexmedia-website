@@ -2,7 +2,7 @@
 // Galleria della scheda: render (bersaglio del volo FLIP), latta 3D ruotabile, macro della grana o del taglio, foto dal pannello.
 import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { Visual } from "@/lib/catalog/types";
+import type { ConFoto } from "@/lib/catalog/types";
 import { atterra } from "../motion/transizione";
 import { ProductRender } from "./ProductRender";
 import { Macro } from "./Macro";
@@ -86,15 +86,15 @@ export function Galleria({
 }: {
   slug: string;
   nome: string;
-  visual: Visual;
+  visual: ConFoto;
   immagini?: { url: string; alt: string; width: number; height: number }[];
 }) {
   const bersaglio = useRef<HTMLDivElement>(null);
   const latta = visual.kind === "tin";
   const viste: Vista[] = [
-    { id: "render", nome: immagini.length ? "Foto" : "Prodotto" },
-    ...(latta ? [{ id: "3d", nome: "3D" }] : []),
-    { id: "macro", nome: latta ? "Macro della grana" : ["ham", "paleta", "slices", "boned", "cured", "culatello", "wagyu", "wedge"].includes(visual.kind) ? "Macro del taglio" : "Dettaglio" },
+    { id: "render", nome: immagini.length || visual.foto ? "Foto" : "Prodotto" },
+    ...(latta && !visual.foto ? [{ id: "3d", nome: "3D" }] : []),
+    { id: "macro", nome: visual.foto ? "Da vicino" : latta ? "Macro della grana" : ["ham", "paleta", "slices", "boned", "cured", "culatello", "wagyu", "wedge"].includes(visual.kind) ? "Macro del taglio" : "Dettaglio" },
     ...immagini.slice(1).map((_, i) => ({ id: `foto-${i + 1}`, nome: `Foto ${i + 2}` })),
   ];
   const [attiva, setAttiva] = useState("render");
@@ -107,14 +107,14 @@ export function Galleria({
 
   return (
     <div>
-      <div className="relative aspect-square overflow-hidden rounded-2xl border border-avorio/[0.07] bg-noir">
+      <div className={`relative overflow-hidden rounded-2xl border border-avorio/[0.07] bg-noir ${visual.foto ? "aspect-[4/5]" : "aspect-square"}`}>
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_45%,rgba(201,162,75,0.10),transparent_70%)]" />
-        <div className={`absolute inset-[7%] transition-opacity duration-500 ${attiva === "render" ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+        <div className={`absolute ${visual.foto ? "inset-0" : "inset-[7%]"} transition-opacity duration-500 ${attiva === "render" ? "opacity-100" : "pointer-events-none opacity-0"}`}>
           <div ref={bersaglio} className="relative h-full w-full">
             {immagini[0] ? (
               <Image src={immagini[0].url} alt={immagini[0].alt} fill fetchPriority="high" loading="eager" sizes="(min-width:1024px) 50vw, 100vw" className="object-contain" />
             ) : (
-              <ProductRender visual={visual} etichetta={latta ? nome : undefined} className="h-full w-full" titolo={`${nome}: render del prodotto`} />
+              <ProductRender visual={visual} etichetta={latta ? nome : undefined} className="h-full w-full" titolo={visual.foto ? nome : `${nome}: render del prodotto`} sizes="(min-width:1024px) 50vw, 100vw" prima />
             )}
           </div>
         </div>

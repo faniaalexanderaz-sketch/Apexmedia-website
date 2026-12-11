@@ -2,7 +2,7 @@
 // "I Produttori": scroll orizzontale bloccato (pinned), un pannello per origine.
 // Mobile e movimento ridotto: scorrimento orizzontale nativo con aggancio.
 import { useRef } from "react";
-import type { Visual } from "@/lib/catalog/types";
+import type { ConFoto } from "@/lib/catalog/types";
 import { gsap, ScrollTrigger, riduciMovimento, useGSAP } from "@/lib/gsap";
 import { ProductRender } from "./product/ProductRender";
 
@@ -12,7 +12,7 @@ export interface Origine {
   prodotto: string;
   testo: string;
   dato: string;
-  visual: Visual;
+  visual: ConFoto;
   colore: string;
 }
 
@@ -41,10 +41,12 @@ export function Produttori({ origini }: { origini: Origine[] }) {
         });
         // ogni pannello: il numero e il render scorrono a velocità diverse (parallasse)
         b.querySelectorAll<HTMLElement>("[data-pannello]").forEach((p) => {
+          const r = p.querySelector<HTMLElement>("[data-render]");
+          const foto = r?.hasAttribute("data-foto");
           gsap.fromTo(
-            p.querySelector("[data-render]"),
-            { xPercent: 12, rotate: -4 },
-            { xPercent: -12, rotate: 4, ease: "none", scrollTrigger: { trigger: p, containerAnimation: tween, start: "left right", end: "right left", scrub: true } },
+            r,
+            foto ? { xPercent: 8 } : { xPercent: 12, rotate: -4 },
+            { ...(foto ? { xPercent: -8 } : { xPercent: -12, rotate: 4 }), ease: "none", scrollTrigger: { trigger: p, containerAnimation: tween, start: "left right", end: "right left", scrub: true } },
           );
         });
         return () => ScrollTrigger.refresh();
@@ -66,7 +68,7 @@ export function Produttori({ origini }: { origini: Origine[] }) {
           <article
             key={o.luogo}
             data-pannello
-            className="relative flex w-[86vw] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-3xl border border-avorio/10 p-7 sm:w-[60vw] lg:h-[64vh] lg:w-[46vw] lg:p-12"
+            className="relative isolate flex w-[86vw] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-3xl border border-avorio/10 p-7 sm:w-[60vw] lg:h-[64vh] lg:w-[46vw] lg:p-12"
             style={{ background: `linear-gradient(160deg, ${o.colore}, #0a0a0b 85%)` }}
           >
             <div className="flex items-start justify-between gap-6">
@@ -77,9 +79,19 @@ export function Produttori({ origini }: { origini: Origine[] }) {
               </div>
               <span className="font-display text-[clamp(3rem,6vw,6rem)] leading-none text-avorio/15">{String(i + 1).padStart(2, "0")}</span>
             </div>
-            <div data-render className="pointer-events-none mx-auto my-4 aspect-square w-[55%] max-w-[300px] lg:absolute lg:right-[4%] lg:bottom-[6%] lg:w-[38%]">
-              <ProductRender visual={o.visual} className="h-full w-full" />
-            </div>
+            {o.visual.foto ? (
+              <>
+                <div data-render data-foto className="pointer-events-none absolute inset-y-0 -inset-x-[12%] -z-10">
+                  <ProductRender visual={o.visual} className="h-full w-full" sizes="(min-width:1024px) 46vw, 86vw" />
+                </div>
+                <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(10,10,11,0.86)_0%,rgba(10,10,11,0.25)_45%,rgba(10,10,11,0.92)_100%)]" />
+                <div className="min-h-[34vh] lg:min-h-0" />
+              </>
+            ) : (
+              <div data-render className="pointer-events-none mx-auto my-4 aspect-square w-[55%] max-w-[300px] lg:absolute lg:right-[4%] lg:bottom-[6%] lg:w-[38%]">
+                <ProductRender visual={o.visual} className="h-full w-full" />
+              </div>
+            )}
             <div className="max-w-sm lg:max-w-[55%]">
               <p className="text-[15px] leading-relaxed text-avorio/85">{o.testo}</p>
               <p className="mt-4 font-display text-xl text-perla">{o.dato}</p>

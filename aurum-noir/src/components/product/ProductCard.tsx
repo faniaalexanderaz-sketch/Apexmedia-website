@@ -36,12 +36,12 @@ export function ProductCard({ p, priorita = false, mostraProduttore = true }: { 
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-avorio/[0.07] bg-velluto transition-colors duration-500 hover:border-aurum/35">
-      <div className="relative aspect-square bg-noir" data-cursore="Scopri">
-        <div ref={media} className="absolute inset-[6%] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]">
+      <div className={`relative overflow-hidden bg-noir ${p.visual.foto ? "aspect-[4/5]" : "aspect-square"}`} data-cursore="Scopri">
+        <div ref={media} className={`absolute ${p.visual.foto ? "inset-0" : "inset-[6%]"} transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]`}>
           {p.immagine ? (
             <Image src={p.immagine.url} alt={p.immagine.alt} fill sizes="(min-width:1024px) 25vw, (min-width:640px) 45vw, 90vw" className="object-contain" priority={priorita} />
           ) : (
-            <ProductRender visual={p.visual} etichetta={p.visual.kind === "tin" ? p.nome : undefined} className="h-full w-full" />
+            <ProductRender visual={p.visual} etichetta={p.visual.kind === "tin" ? p.nome : undefined} className="h-full w-full" titolo={p.nome} sizes="(min-width:1024px) 25vw, (min-width:640px) 45vw, 90vw" prima={priorita} />
           )}
         </div>
         <div className="absolute inset-x-4 top-4 flex items-center justify-between">

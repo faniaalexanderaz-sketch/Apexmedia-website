@@ -1,5 +1,6 @@
 // Macro della grana (caviale) o del taglio (salumi, formaggi): segnaposto finché non arrivano le foto macro.
-import type { Visual } from "@/lib/catalog/types";
+import Image from "next/image";
+import type { ConFoto } from "@/lib/catalog/types";
 import { ProductRender } from "./ProductRender";
 
 const PERLE: Record<string, [string, string]> = {
@@ -12,7 +13,15 @@ const PERLE: Record<string, [string, string]> = {
   bronzo: ["#a27c5a", "#2e2218"],
 };
 
-export function Macro({ visual }: { visual: Visual }) {
+export function Macro({ visual }: { visual: ConFoto }) {
+  if (visual.foto) {
+    // "da vicino": la stessa foto ingrandita sul soggetto
+    return (
+      <div className="absolute inset-0 overflow-hidden">
+        <Image src={visual.foto} alt="" fill sizes="100vw" className="scale-[2.1] object-cover object-[50%_62%]" />
+      </div>
+    );
+  }
   if (visual.kind === "tin" || visual.kind === "tris") {
     const [chiaro, scuro] = PERLE[visual.kind === "tin" ? visual.tone : "ambra"];
     const perle = Array.from({ length: 64 }, (_, i) => {

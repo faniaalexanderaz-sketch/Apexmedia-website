@@ -2,6 +2,7 @@
 import type { ProdottoCard } from "@/lib/catalog/card";
 import { varianteIngresso } from "@/lib/catalog/card";
 import type { Categoria, Prodotto } from "@/lib/catalog/types";
+import Image from "next/image";
 import { OCCASIONI } from "@/lib/catalog/data";
 import { alKg, euro } from "@/lib/format";
 import { urlProdotto } from "@/lib/url";
@@ -65,8 +66,8 @@ function MiniProdotto({ p }: { p: ProdottoCard }) {
   const v = varianteIngresso(p);
   return (
     <li className="flex items-center gap-4 border-t border-avorio/10 py-3.5">
-      <div className="h-14 w-14 shrink-0">
-        <ProductRender visual={p.visual} className="h-full w-full" />
+      <div className="h-14 w-14 shrink-0 overflow-hidden rounded-lg">
+        <ProductRender visual={p.visual} className="h-full w-full" sizes="56px" />
       </div>
       <div className="min-w-0 flex-1">
         <Link href={urlProdotto(p)} className="font-display text-xl leading-tight hover:text-perla">
@@ -94,8 +95,8 @@ const CTA_CATEGORIA: Record<string, string> = {
 export function PannelloCategoria({ c, indice, prodotti, protagonista }: { c: Categoria; indice: number; prodotti: ProdottoCard[]; protagonista: Prodotto }) {
   const pari = indice % 2 === 0;
   let visual: React.ReactNode = (
-    <div data-rivela="perla" className="relative aspect-square w-full max-w-[560px]">
-      <ProductRender visual={protagonista.visual} etichetta={protagonista.visual.kind === "tin" ? protagonista.nome : undefined} className="h-full w-full" titolo={protagonista.nome} />
+    <div data-rivela="perla" className={`relative w-full max-w-[560px] ${protagonista.visual.foto ? "aspect-[4/5] overflow-hidden rounded-3xl border border-avorio/10 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)]" : "aspect-square"}`}>
+      <ProductRender visual={protagonista.visual} etichetta={protagonista.visual.kind === "tin" ? protagonista.nome : undefined} className="h-full w-full" titolo={protagonista.nome} sizes="(min-width:1024px) 560px, 90vw" />
     </div>
   );
   if (c.effetto === "contatore") {
@@ -159,6 +160,14 @@ function Onde() {
 }
 
 // ---------------- e. Occasioni ----------------
+const FOTO_OCCASIONE: Record<string, string> = {
+  celebrazione: "/foto/tavola.webp",
+  regalo: "/foto/il-rito.webp",
+  "cena-privata": "/foto/jamon-affettato-coltello.webp",
+  aziendale: "/foto/cofanetto-su-misura.webp",
+  "yacht-eventi": "/foto/servizio-taglio.webp",
+};
+
 export function Occasioni() {
   return (
     <section className="py-24 md:py-36" aria-labelledby="occasioni-titolo">
@@ -166,8 +175,12 @@ export function Occasioni() {
         <Intestazione id="occasioni-titolo" numero="03" etichetta="Per occasione" titolo={<>Scegli il <em>momento</em>.</>} />
         <ul className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-filetto bg-filetto sm:grid-cols-2 lg:grid-cols-5">
           {OCCASIONI.map((o, i) => (
-            <li key={o.id} data-rivela data-ritardo={i * 0.06} className="bg-noir">
-              <Link href={`/boutique?occasione=${o.id}`} className="group flex h-full min-h-[220px] flex-col justify-between p-7 transition-colors duration-500 hover:bg-velluto">
+            <li key={o.id} data-rivela data-ritardo={i * 0.06} className="group/o relative isolate overflow-hidden bg-noir">
+              {FOTO_OCCASIONE[o.id] ? (
+                <Image src={FOTO_OCCASIONE[o.id]} alt="" fill sizes="(min-width:1024px) 20vw, (min-width:640px) 50vw, 100vw" className="-z-10 object-cover opacity-55 transition-[transform,opacity] duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover/o:scale-105 group-hover/o:opacity-75" />
+              ) : null}
+              <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(10,10,11,0.55)_0%,rgba(10,10,11,0.2)_40%,rgba(10,10,11,0.95)_100%)]" />
+              <Link href={`/boutique?occasione=${o.id}`} className="group flex h-full min-h-[300px] flex-col justify-between p-7 lg:min-h-[420px]">
                 <span className="etichetta text-cenere">{String(i + 1).padStart(2, "0")}</span>
                 <span>
                   <span className="block font-display text-[30px] leading-tight transition-colors group-hover:text-perla">{o.nome}</span>
@@ -198,8 +211,8 @@ export function Riserva({ prodotti }: { prodotti: Prodotto[] }) {
         <ul className="mt-14 grid gap-5 md:grid-cols-3">
           {prodotti.map((p, i) => (
             <li key={p.slug} data-rivela data-ritardo={i * 0.1} className="group relative rounded-2xl border border-aurum/25 bg-noir/40 p-6 backdrop-blur-sm">
-              <div className="mx-auto aspect-square w-4/5">
-                <ProductRender visual={p.visual} etichetta={p.visual.kind === "tin" ? p.nome : undefined} className="h-full w-full" />
+              <div className="aspect-[4/5] w-full overflow-hidden rounded-xl">
+                <ProductRender visual={p.visual} etichetta={p.visual.kind === "tin" ? p.nome : undefined} className="h-full w-full transition-transform duration-700 group-hover:scale-[1.04]" titolo={p.nome} sizes="(min-width:768px) 30vw, 90vw" />
               </div>
               <p className="etichetta mt-4 text-aurum">{p.sottotitolo}</p>
               <h3 className="mt-2 font-display text-3xl">
@@ -244,6 +257,9 @@ export function RegaliAziendali() {
     <section id="regali" className="py-24 md:py-36" aria-labelledby="regali-titolo">
       <div className="wrap grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
+          <div data-rivela className="relative mb-10 aspect-[4/3] overflow-hidden rounded-2xl border border-avorio/10">
+            <Image src="/foto/cofanetto-su-misura.webp" alt="Cofanetti regalo AURUM NOIR con nastro dorato" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover object-[50%_40%]" />
+          </div>
           <Intestazione id="regali-titolo" numero="06" etichetta="Regali aziendali" titolo={<>Il regalo che i tuoi clienti <em>ricorderanno</em>.</>} />
           <ul data-rivela className="mt-8 space-y-4 text-[16px] text-avorio/85">
             {[

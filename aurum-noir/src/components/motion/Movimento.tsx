@@ -1,23 +1,19 @@
 "use client";
-// Smooth scroll (Lenis) + ScrollTrigger + effetti globali della pagina:
+// Scroll nativo (più rapido e reattivo di uno smooth scroll) + ScrollTrigger + effetti globali:
 // - [data-atmo="#hex"]: lo sfondo cambia colore mentre la sezione è in vista
 // - [data-rivela] ("su" | "perla" | "filetto"): ingresso allo scroll
 // - [data-split]: titoli rivelati riga per riga con SplitText (maschera)
-// Con prefers-reduced-motion: niente Lenis, solo dissolvenze.
-import Lenis from "lenis";
+// Con prefers-reduced-motion: solo dissolvenze.
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { gsap, ScrollTrigger, SplitText, riduciMovimento } from "@/lib/gsap";
 
-let lenis: Lenis | null = null;
+/** Blocca lo scroll della pagina (menu, carrello aperti). */
 export function scrollFermo(fermo: boolean) {
-  if (!lenis) return;
-  if (fermo) lenis.stop();
-  else lenis.start();
+  document.documentElement.style.overflow = fermo ? "hidden" : "";
 }
 export function scrollA(y: number | HTMLElement) {
-  if (lenis) lenis.scrollTo(y, { duration: 1.2 });
-  else if (typeof y === "number")
+  if (typeof y === "number")
     window.scrollTo({ top: y, behavior: "smooth" });
   else y.scrollIntoView({ behavior: "smooth" });
 }
@@ -28,35 +24,7 @@ export function Movimento() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (riduciMovimento()) return;
-    lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true });
-    lenis.on("scroll", ScrollTrigger.update);
-    const tick = (t: number) => lenis?.raf(t * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-    // ancore interne (#sezione) con Lenis
-    const onClick = (e: MouseEvent) => {
-      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>(
-        'a[href^="#"]',
-      );
-      if (!a || a.getAttribute("href") === "#") return;
-      const dest = document.querySelector<HTMLElement>(a.getAttribute("href")!);
-      if (!dest) return;
-      e.preventDefault();
-      lenis?.scrollTo(dest, { offset: -80, duration: 1.3 });
-    };
-    document.addEventListener("click", onClick);
-    return () => {
-      document.removeEventListener("click", onClick);
-      gsap.ticker.remove(tick);
-      lenis?.destroy();
-      lenis = null;
-    };
-  }, []);
-
-  useEffect(() => {
     const ridotto = riduciMovimento();
-    lenis?.scrollTo(0, { immediate: true, force: true });
     const atmo = document.getElementById("atmosfera");
     let ctx: gsap.Context | undefined;
     // le animazioni di scorrimento si preparano quando il browser è libero: prima si disegna la pagina

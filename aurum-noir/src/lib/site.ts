@@ -38,3 +38,6 @@ export const SPEDIZIONE = {
 } as const;
 
 export const catalogoDemo = !process.env.SHOPIFY_STORE_DOMAIN || !process.env.SHOPIFY_STOREFRONT_TOKEN;
+
+/** Immagine di anteprima dei link (WhatsApp, social): foto dell'hero, 1200×630. */
+export const OG_IMMAGINE = [{ url: "/og.jpg", width: 1200, height: 630, alt: "AURUM NOIR, caviale e eccellenze gourmet" }];

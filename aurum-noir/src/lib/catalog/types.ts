@@ -40,6 +40,9 @@ export type Visual =
   | { kind: "stand" }
   | { kind: "service" };
 
+/** Foto del prodotto (in /public/foto). Se manca si vede il render disegnato. */
+export type ConFoto = Visual & { foto?: string };
+
 export interface Variante {
   id: string;
   /** Etichetta del formato: "50 g", "Busta 100 g", "7,5–8 kg" */
@@ -110,7 +113,7 @@ export interface Prodotto {
   info: InfoObbligatorie;
   completaIlRito?: string[];
   daRegalare?: string[];
-  visual: Visual;
+  visual: ConFoto;
   /** Foto caricate dal pannello (Shopify). Vuoto = render neutro. */
   immagini?: { url: string; alt: string; width: number; height: number }[];
 }

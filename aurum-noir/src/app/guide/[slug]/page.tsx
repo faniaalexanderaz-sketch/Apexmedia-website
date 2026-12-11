@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { GUIDE, getGuida } from "@/lib/guide";
 import { getProdotti } from "@/lib/catalog";
 import { toCard } from "@/lib/catalog/card";
-import { SITO } from "@/lib/site";
+import { SITO, OG_IMMAGINE } from "@/lib/site";
 import { Chiusura, Prosa, Testata } from "@/components/pagina/Pagina";
 import { ProductCard } from "@/components/product/ProductCard";
 import { JsonLd } from "@/components/JsonLd";
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/guide/[slug]">): 
     title: g.titoloSeo,
     description: g.descrizione,
     alternates: { canonical: `/guide/${g.slug}` },
-    openGraph: { type: "article", title: g.titoloSeo, description: g.descrizione },
+    openGraph: { type: "article", title: g.titoloSeo, description: g.descrizione, images: OG_IMMAGINE },
   };
 }
 

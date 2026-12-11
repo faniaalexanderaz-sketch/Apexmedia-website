@@ -1,5 +1,5 @@
 // Versione leggera del prodotto da passare ai componenti client (card, carrello, filtri).
-import type { CategoriaId, Conservazione, Occasione, Prodotto, Variante, Visual } from "./types";
+import type { CategoriaId, Conservazione, Occasione, Prodotto, Variante, ConFoto } from "./types";
 import { statoProdotto, type Stato } from "../stato";
 
 export interface ProdottoCard {
@@ -18,7 +18,7 @@ export interface ProdottoCard {
   modalita?: Prodotto["modalita"];
   preavvisoGiorni?: number;
   prezzoDa?: number;
-  visual: Visual;
+  visual: ConFoto;
   immagine?: { url: string; alt: string; width: number; height: number };
   stato: Stato;
 }

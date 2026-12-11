@@ -30,8 +30,8 @@ export default async function Pagina() {
         <ul className="grid gap-5 sm:grid-cols-2 lg:col-span-7 lg:grid-cols-2">
           {riserva.map((p) => (
             <li key={p.slug} data-rivela className="group relative rounded-2xl border border-aurum/25 bg-noir/40 p-6">
-              <div className="mx-auto aspect-square w-3/4">
-                <ProductRender visual={p.visual} etichetta={p.visual.kind === "tin" ? p.nome : undefined} className="h-full w-full" />
+              <div className="aspect-[4/5] w-full overflow-hidden rounded-xl">
+                <ProductRender visual={p.visual} etichetta={p.visual.kind === "tin" ? p.nome : undefined} className="h-full w-full transition-transform duration-700 group-hover:scale-[1.04]" titolo={p.nome} sizes="(min-width:768px) 30vw, 90vw" />
               </div>
               <p className="etichetta mt-4 text-aurum">{p.sottotitolo}</p>
               <h2 className="mt-2 font-display text-3xl">

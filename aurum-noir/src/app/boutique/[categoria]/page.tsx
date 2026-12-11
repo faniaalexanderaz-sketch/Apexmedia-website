@@ -1,3 +1,4 @@
+import { OG_IMMAGINE } from "@/lib/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CATEGORIE, getCategoria, getProdottiCategoria } from "@/lib/catalog";
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: PageProps<"/boutique/[categor
     title: SEO[c.id].titolo,
     description: c.descrizione,
     alternates: { canonical: `/boutique/${c.id}` },
-    openGraph: { title: `${c.nome} · Aurum Noir`, description: c.descrizione },
+    openGraph: { title: `${c.nome} · Aurum Noir`, description: c.descrizione, images: OG_IMMAGINE },
   };
 }
 

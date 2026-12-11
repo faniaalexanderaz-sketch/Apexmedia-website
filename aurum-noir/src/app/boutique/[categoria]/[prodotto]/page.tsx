@@ -33,7 +33,13 @@ export async function generateMetadata({ params }: PageProps<"/boutique/[categor
     title: titolo,
     description: descrizione,
     alternates: { canonical: urlProdotto(p) },
-    openGraph: { type: "website", title: `${p.nome} · Aurum Noir`, description: descrizione, url: urlProdotto(p) },
+    openGraph: {
+      type: "website",
+      title: `${p.nome} · Aurum Noir`,
+      description: descrizione,
+      url: urlProdotto(p),
+      ...(p.visual.foto ? { images: [{ url: p.visual.foto, width: 896, height: 1120, alt: p.nome }] } : {}),
+    },
   };
 }
 
@@ -105,7 +111,7 @@ export default async function Pagina({ params }: PageProps<"/boutique/[categoria
           "@type": "Product",
           name: p.nome,
           description: p.descrizione,
-          image: [`${url}/opengraph-image`],
+          image: [p.visual.foto ? `${SITO.url}${p.visual.foto}` : `${SITO.url}/og.jpg`],
           sku: p.varianti[0].id,
           category: cat.nome,
           brand: { "@type": "Brand", name: p.produttore ?? SITO.nome },
