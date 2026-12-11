@@ -158,7 +158,66 @@ export const HERO = {
     "Una mini agenzia di marketing che fa solo una cosa: **siti, landing e app che portano clienti**. Design, testi, tecnica e assistenza sotto un'unica regia. __Al costo di un abbonamento al telefono.__",
   cta: "Prenota il tuo sito",
   ctaSecondaria: "Vedi i 3 pacchetti",
+  ctaCalcolatore: "Calcola la tua rata",
+  ctaWhatsApp: "Scrivimi su WhatsApp",
+  /** Pillole sotto i pulsanti: solo cose già vere. */
+  pillole: [`Online in ${GIORNI_CONSEGNA} giorni`, `${ANTICIPO} € per partire`, "Prezzo finale, niente sorprese"],
+  /** Telefono disegnato: il cartellino "a rate" che diventa il sito. */
+  cartellino: { sopra: "a rate", oggi: `${ANTICIPO} € oggi`, poi: `poi ${LANCIO.rata} €/mese` },
 };
+
+/** Scritta che scorre sotto l'hero. */
+export const SCRITTA = [
+  `Sito pronto in ${GIORNI_CONSEGNA} giorni`,
+  "Paghi a rate",
+  "Il sito è tuo",
+  "Hosting e dominio inclusi",
+  "Modifiche incluse",
+  `${ANTICIPO} € per partire`,
+  "Prezzi finali",
+  "Ti rispondo io",
+];
+
+// ---------- CALCOLATORE DELLA RATA ----------
+// livello = indice in PACCHETTI (0 Lancio, 1 Crescita, 2 Fuori Scala): vince il più alto tra tipo ed extra.
+// tipoModulo = come arriva nel modulo di prenotazione (MODULO.tipi).
+
+export const CALCOLATORE = {
+  occhiello: "Calcolatore",
+  titolo: [{ t: "Quanto pago" }, { t: "al mese?", rosso: "al mese?", corsivo: true }] as Riga[],
+  sotto: "Tocca quello che ti serve: la rata si calcola da sola.",
+  domandaTipo: "Cosa ti serve?",
+  domandaExtra: "Ti serve anche...",
+  tipi: [
+    { id: "landing", t: "Landing page", d: "Una pagina che porta contatti", livello: 0, tipoModulo: "landing" },
+    { id: "vetrina", t: "Sito vetrina", d: "Fino a 5 pagine", livello: 0, tipoModulo: "sito" },
+    { id: "prenotazioni", t: "Sito con prenotazioni", d: "Appuntamenti online", livello: 1, tipoModulo: "sito" },
+    { id: "ecommerce", t: "E-commerce", d: "Vendi online", livello: 2, tipoModulo: "sito" },
+    { id: "app", t: "App", d: "Sul telefono dei clienti", livello: 2, tipoModulo: "app" },
+  ],
+  extra: [
+    // daConfermare: Lancio arriva a 5 pagine; che Crescita copra le pagine in più va confermato con Alex
+    { id: "pagine", t: "Più di 5 pagine", livello: 1, daConfermare: true },
+    { id: "blog", t: "Blog o news", livello: 1 },
+    { id: "prenotazioni", t: "Prenotazioni online", livello: 1 },
+    { id: "multilingua", t: "Sito in più lingue", livello: 2 },
+    { id: "catalogo", t: "Catalogo prodotti", livello: 2 },
+  ],
+  oggi: "oggi",
+  poi: "poi",
+  alMese: "€/mese",
+  perMesi: `per ${RATE} mesi`,
+  oppure: "oppure",
+  unaVolta: "una volta",
+  blocca: "Blocca questo prezzo",
+  preventivoWhatsApp: "Mandami il preventivo su WhatsApp",
+  nota: "Prezzo finale: hosting, dominio, modifiche e assistenza dentro.",
+};
+
+/** Messaggio WhatsApp con il riepilogo del calcolatore. */
+export function messaggioPreventivo(scelte: string, p: Pacchetto) {
+  return `Ciao Alex, ho usato il calcolatore di Nolo Studio. Mi serve: ${scelte}. Mi esce il pacchetto ${p.nome}: ${euro(ANTICIPO)} oggi e poi ${euro(p.rata)}/mese per ${RATE} mesi (oppure ${euro(p.subito)} una volta). Mi mandi il preventivo?`;
+}
 
 // ---------- SEZIONI ----------
 
@@ -173,12 +232,82 @@ export const PROBLEMA = {
   ],
 };
 
+export const PROBLEMA_PLUS = {
+  prima: { etichetta: "Il sito che hai adesso", righe: ["Lento", "Sul telefono non si legge", "Nessun pulsante per contattarti"] },
+  dopo: { etichetta: "Un sito Nolo", righe: ["Veloce", "Perfetto sul telefono", "Prenota e WhatsApp sempre a portata"] },
+  trascina: "Trascina",
+  /** Notifiche finte sul telefono: illustrano il problema, non sono dati veri. */
+  notifiche: [
+    { app: "Sito", t: "Il cliente è andato dal concorrente", quando: "adesso" },
+    { app: "Email", t: "Nessuna richiesta questa settimana", quando: "2 min fa" },
+    { app: "Statistiche", t: "Il tuo sito è lento sul telefono", quando: "1 ora fa" },
+    { app: "Telefono", t: "Chiamata persa: «Ho visto il sito, ma...»", quando: "ieri" },
+  ],
+  cta: "Voglio smettere di perdere clienti",
+};
+
 export const PASSI = [
   { t: "Prenoti", d: "Scegli il pacchetto e lasci i tuoi contatti. Ci vuole un minuto." },
   { t: "Ci sentiamo 15 minuti", d: "Una chiamata per capire la tua attività, i tuoi clienti e cosa deve fare il sito." },
   { t: `In ${GIORNI_CONSEGNA} giorni è online`, d: "Design, testi e tecnica li facciamo noi. Tu guardi e dici la tua." },
   { t: "Paghi a rate", d: `${ANTICIPO} € per partire, poi la rata ogni mese. Intanto lo aggiorniamo noi.` },
 ];
+
+/** Come funziona: il sito che si costruisce davanti agli occhi, una fase per passo. */
+export const CANTIERE = {
+  fasi: ["Foglio bianco", "Struttura", "Colori e testi", "Online"],
+  calendario: { titolo: `${GIORNI_CONSEGNA} giorni`, giorno: "Giorno", primo: "Chiamata", ultimo: "Online" },
+  cta: "Il tuo giorno 1 può essere domani",
+};
+
+// ---------- PACCHETTI: extra ----------
+
+export const PACCHETTI_UI = {
+  domanda: "Fammi una domanda",
+  messaggioDomanda: (p: Pacchetto) =>
+    `Ciao Alex, ho una domanda sul pacchetto ${p.nome} (${euro(ANTICIPO)} + ${RATE} × ${euro(p.rata)}, oppure ${euro(p.subito)} subito): `,
+  confronta: "Confronta i pacchetti voce per voce",
+  risparmiSubito: "Pagando subito risparmi",
+};
+
+/** Le 3 obiezioni sotto i prezzi: stesse risposte delle domande frequenti. */
+export const OBIEZIONI: { d: string; r: string; daConfermare?: boolean }[] = [
+  {
+    d: "E se smetto di pagare?",
+    r: "Hai 2 giorni di tolleranza dopo la scadenza. Poi il sito va in pausa finché non paghi: appena paghi torna online, senza perdere niente.",
+  },
+  { d: "Il sito è mio?", r: `Sì. Dopo ${RATE} rate il sito è tuo e ci fai quello che vuoi.` },
+  { d: "Posso cambiare pacchetto?", r: "Sì, in qualsiasi momento: paghi solo la differenza.", daConfermare: true },
+];
+
+/** Garanzia accanto ai pacchetti. NON si vede sul sito finché daConfermare è true (anteprima con ?bozze=1). */
+export const GARANZIA = {
+  daConfermare: true,
+  titolo: "Garanzia: ti piace o non paghi",
+  testo: `Vedi il sito finito prima della prima rata. Se non ti convince, ti restituisco i ${ANTICIPO} € e non paghi niente altro.`,
+};
+
+// ---------- COSA È INCLUSO ----------
+// Tutto preso da Lancio e da SEMPRE_INCLUSI: c'è in ogni pacchetto.
+
+export const INCLUSI = {
+  occhiello: "Cosa è incluso",
+  titolo: [{ t: "Tutto dentro." }, { t: "In ogni", larga: true }, { t: "pacchetto.", rosso: "pacchetto", corsivo: true }] as Riga[],
+  voci: [
+    { icona: "dominio", t: "Dominio", d: "Il tuo indirizzo web" },
+    { icona: "hosting", t: "Hosting", d: "Il sito sta online, ci pensiamo noi" },
+    { icona: "lucchetto", t: "HTTPS sicuro", d: "Il lucchetto nella barra" },
+    { icona: "telefono", t: "Perfetto sul telefono", d: "E su tablet e computer" },
+    { icona: "lente", t: "SEO di base", d: "Per farti trovare su Google" },
+    { icona: "matita", t: "Modifiche incluse", d: "Scrivi su WhatsApp e le facciamo" },
+    { icona: "chat", t: "Assistenza", d: `Per tutti i ${RATE} mesi` },
+    { icona: "fulmine", t: "Sito veloce", d: "Si apre subito" },
+    { icona: "pennello", t: "Design su misura", d: "Niente template" },
+    { icona: "penna", t: "Testi per vendere", d: "Scritti da noi" },
+    { icona: "scudo", t: "Privacy e cookie", d: "A norma" },
+    { icona: "chiave", t: "Il sito è tuo", d: `Dopo ${RATE} rate` },
+  ],
+};
 
 export const CONFRONTO = {
   colonne: ["Agenzia classica", "Freelance", "Fai-da-te", "Nolo Studio"],
@@ -204,6 +333,14 @@ export const CHI = {
   apex: { nome: "Apex Media", url: "https://infoapex.eu" },
   /** Metti qui il percorso della foto (es. "/img/alex.webp") quando c'è. Finché è null si vede il logo. */
   foto: null as string | null,
+  whatsapp: "Parla direttamente con me su WhatsApp",
+};
+
+export const DOMANDE_UI = {
+  cerca: "Cerca: rate, dominio, tempi...",
+  nessuna: "Nessuna domanda con questa parola. Scrivimi: ti rispondo io.",
+  nonTrovi: "Non trovi la risposta?",
+  scrivimi: "Scrivimi su WhatsApp",
 };
 
 /** daConfermare: risposta da verificare con Alex prima di darla per certa. */
@@ -236,15 +373,28 @@ export const FAQ: { d: string; r: string; daConfermare?: boolean }[] = [
 
 export const CHIUSURA = {
   titolo: [
-    { t: "Il tuo sito." },
-    { t: `Da ${LANCIO.rata} €`, rosso: `${LANCIO.rata} €`, larga: true },
-    { t: "al mese.", corsivo: true },
+    { t: "Il tuo sito" },
+    { t: "può essere online", larga: true },
+    { t: `tra ${GIORNI_CONSEGNA} giorni.`, rosso: `${GIORNI_CONSEGNA} giorni`, corsivo: true },
   ] as Riga[],
+  sotto: `Parti con ${ANTICIPO} €, poi da ${LANCIO.rata} € al mese.`,
+  posti: "Posti di questo mese",
+  scade: "I prezzi del mese valgono ancora",
 };
 
 // ---------- MODULO DI PRENOTAZIONE ----------
 
 export const MODULO = {
+  passi: ["Come ti chiami?", "Cosa ti serve?", "Che attività hai?", "Quale pacchetto?"],
+  /** Microtesto rassicurante sotto ogni passo. */
+  rassicura: [
+    "Nessun pagamento adesso. Ti rispondo io, non un bot.",
+    "Se non lo sai, scegli «consigliami»: ne parliamo nella chiamata.",
+    "Due parole bastano. Serve a prepararmi alla chiamata.",
+    "Puoi cambiare idea nella chiamata. Nessun pagamento adesso.",
+  ],
+  riepilogo: "Il tuo sito",
+  daScegliere: "Da scegliere insieme",
   tipi: [
     { id: "sito", t: "Sito" },
     { id: "landing", t: "Landing page" },
@@ -257,15 +407,42 @@ export const MODULO = {
   ],
 };
 
+export const GRAZIE = {
+  prossimi: [
+    { t: "Ti scrivo su WhatsApp", d: "Per fissare la chiamata di 15 minuti quando ti fa comodo." },
+    { t: "Ci sentiamo 15 minuti", d: "Capiamo la tua attività, i tuoi clienti e cosa deve fare il sito." },
+    { t: `In ${GIORNI_CONSEGNA} giorni è online`, d: `Paghi ${ANTICIPO} € per partire, poi la rata ogni mese.` },
+  ],
+  whatsapp: "Scrivimi adesso su WhatsApp",
+};
+
 // ---------- LAVORI ----------
 // Screenshot veri (Playwright) in public/lavori/<id>-desk.webp e <id>-mob.webp
 
-export const LAVORI = [
-  { id: "bagnarino", nome: "Bagnarino Coworking", tipo: "Sito + prenotazioni", url: "https://bagnarinocoworking.it" },
-  { id: "essenza-oriente", nome: "Essenza d'Oriente", tipo: "Sito + prenotazioni", url: "https://essenzadoriente.it" },
-  { id: "fioreria", nome: "Antica Fioreria del Centro", tipo: "Negozio online", url: "https://anticafioreriadelcentro.it" },
-  { id: "evasioni-di-moda", nome: "Evasioni di Moda", tipo: "Sito + catalogo", url: "" },
-  { id: "star-clean", nome: "Star Clean", tipo: "Landing preventivi", url: "" },
-  { id: "arabesque", nome: "Arabesque", tipo: "Negozio online", url: "https://arabesque-busalla.vercel.app" },
-  { id: "bagnarino-prenota", nome: "Bagnarino · Prenota", tipo: "App di prenotazione", url: "https://bagnarinocoworking.it/prenota" },
+// lunga: c'è anche la pagina intera (<id>-desk-lunga.webp e -mob-lunga.webp) che scorre nello schermo.
+
+export const FILTRI_LAVORI = [
+  { id: "tutti", t: "Tutti" },
+  { id: "negozi", t: "Ristoranti e negozi" },
+  { id: "servizi", t: "Servizi" },
+  { id: "prenotazioni", t: "Prenotazioni" },
+] as const;
+
+export type Lavoro = { id: string; nome: string; tipo: string; url: string; categorie: string[]; lunga?: boolean };
+
+export const LAVORI: Lavoro[] = [
+  { id: "bagnarino", nome: "Bagnarino Coworking", tipo: "Sito + prenotazioni", url: "https://bagnarinocoworking.it", categorie: ["servizi", "prenotazioni"], lunga: true },
+  { id: "essenza-oriente", nome: "Essenza d'Oriente", tipo: "Sito + prenotazioni", url: "https://essenzadoriente.it", categorie: ["servizi", "prenotazioni"], lunga: true },
+  { id: "fioreria", nome: "Antica Fioreria del Centro", tipo: "Negozio online", url: "https://anticafioreriadelcentro.it", categorie: ["negozi"], lunga: true },
+  { id: "evasioni-di-moda", nome: "Evasioni di Moda", tipo: "Sito + catalogo", url: "", categorie: ["negozi"] },
+  { id: "star-clean", nome: "Star Clean", tipo: "Landing preventivi", url: "", categorie: ["servizi"] },
+  { id: "arabesque", nome: "Arabesque", tipo: "Negozio online", url: "https://arabesque-busalla.vercel.app", categorie: ["negozi"], lunga: true },
+  { id: "bagnarino-prenota", nome: "Bagnarino · Prenota", tipo: "App di prenotazione", url: "https://bagnarinocoworking.it/prenota", categorie: ["prenotazioni"], lunga: true },
 ];
+
+export const LAVORI_UI = {
+  guarda: "Guarda il sito",
+  neVoglio: "Ne voglio uno così",
+  apri: "Tocca per aprire",
+  chiudi: "Chiudi",
+};

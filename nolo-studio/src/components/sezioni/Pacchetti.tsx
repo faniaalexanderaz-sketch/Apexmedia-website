@@ -2,9 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { BottonePrenota } from "../Prenota";
+import { BottoneWhatsApp } from "../WhatsApp";
+import { Spunta } from "../Spunta";
+import Rullo from "../effetti/Rullo";
+import Bozza from "../Bozza";
 import {
   ANTICIPO,
+  GARANZIA,
+  OBIEZIONI,
   PACCHETTI,
+  PACCHETTI_UI,
   PACCHETTO_CONSIGLIATO,
   RATE,
   SEMPRE_INCLUSI,
@@ -71,7 +78,12 @@ export default function Pacchetti() {
         ))}
       </div>
 
-      <div className="wrap mt-8 text-center md:mt-12">
+      <Rassicura />
+      <div className="wrap">
+        <Confronta />
+      </div>
+
+      <div className="wrap mt-12 text-center md:mt-16">
         <p className="titolo text-[clamp(26px,5.4vw,40px)]">{SEMPRE_INCLUSI.titolo}</p>
         <p className="mt-3 text-[17px] text-cenere">
           <span className="rosso font-bold">{SEMPRE_INCLUSI.testo.split(":")[0]}:</span>
@@ -111,7 +123,7 @@ function Scheda({ p, modo }: { p: Pacchetto; modo: Modo }) {
       onPointerLeave={lascia}
       onPointerCancel={lascia}
       className={`relative flex w-[86vw] max-w-[400px] flex-col rounded-[28px] p-6 transition-transform duration-300 ease-out [transform-style:preserve-3d] md:w-auto md:max-w-none md:p-8 ${
-        furba ? "riquadro-rosso z-10 md:scale-[1.04] md:py-10" : "riquadro"
+        furba ? "riquadro-rosso bordo-gira z-10 md:scale-[1.04] md:py-10" : "riquadro"
       }`}
     >
       {/* luce che segue il dito */}
@@ -132,7 +144,7 @@ function Scheda({ p, modo }: { p: Pacchetto; modo: Modo }) {
         {modo === "rate" ? (
           <>
             <p className="flex items-end gap-2">
-              <span className="titolo largo text-[64px] leading-[0.85] md:text-[72px]">{p.rata}</span>
+              <Rullo valore={p.rata} className="titolo largo text-[64px] leading-[0.85] md:text-[72px]" />
               <span className="pb-1 text-[16px] font-bold leading-tight">
                 €/mese
                 <span className="block text-[13px] font-medium text-cenere">per {RATE} mesi</span>
@@ -148,13 +160,13 @@ function Scheda({ p, modo }: { p: Pacchetto; modo: Modo }) {
         ) : (
           <>
             <p className="flex items-end gap-2">
-              <span className="titolo largo text-[64px] leading-[0.85] md:text-[72px]">{p.subito}</span>
+              <Rullo valore={p.subito} className="titolo largo text-[64px] leading-[0.85] md:text-[72px]" />
               <span className="pb-1 text-[16px] font-bold leading-tight">
                 €<span className="block text-[13px] font-medium text-cenere">una volta sola</span>
               </span>
             </p>
-            <p className="mt-3 text-[15px] text-cenere">
-              Risparmi <span className="rosso font-bold">{euro(risparmio(p))}</span> rispetto alle rate
+            <p key="risparmio" className="mt-3 inline-flex items-center gap-2 self-start rounded-full border border-rosso/60 bg-rosso/15 px-3 py-1.5 text-[14px] font-bold motion-safe:animate-[scoppio_.6s_cubic-bezier(.22,1.6,.36,1)]">
+              {PACCHETTI_UI.risparmiSubito} <span className="rosso">{euro(risparmio(p))}</span>
             </p>
             <p className="mt-1 text-[15px] text-cenere">
               oppure {euro(ANTICIPO)} + {RATE} rate da {euro(p.rata)}
@@ -168,6 +180,12 @@ function Scheda({ p, modo }: { p: Pacchetto; modo: Modo }) {
         pacchetto={p.id}
         testo={`Prenota ${p.nome}`}
         className={`mt-6 w-full ${furba ? "" : "!bg-none !bg-white/[0.06] !shadow-none border border-white/15"}`}
+      />
+      <BottoneWhatsApp
+        origine={`scheda-${p.id}`}
+        testo={PACCHETTI_UI.domanda}
+        messaggio={PACCHETTI_UI.messaggioDomanda(p)}
+        className="mt-2.5 w-full !min-h-12 !border-transparent !bg-transparent !text-[15px] !text-cenere"
       />
 
       <div className="mt-7 flex-1">
@@ -198,10 +216,93 @@ function Scheda({ p, modo }: { p: Pacchetto; modo: Modo }) {
   );
 }
 
-export function Spunta({ className = "" }: { className?: string }) {
+export { Spunta };
+
+/** Tabella "Confronta i pacchetti": si apre con un tocco, una spunta per voce. */
+function Confronta() {
+  // Ogni voce entra dal pacchetto in cui compare la prima volta e resta in quelli sopra
+  const righe = PACCHETTI.flatMap((p, i) => p.voci.map((v) => ({ v, da: i })));
   return (
-    <svg viewBox="0 0 20 20" width="18" height="18" className={`mt-0.5 flex-none text-rosso drop-shadow-[0_0_6px_rgb(226_59_51/0.6)] ${className}`} aria-hidden="true">
-      <path d="m4 10.5 4 4 8-9" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <details className="riquadro group mx-auto mt-10 max-w-[980px] overflow-hidden">
+      <summary className="flex min-h-[64px] items-center justify-between gap-4 px-5 text-[17px] font-bold md:px-8">
+        {PACCHETTI_UI.confronta}
+        <span className="piu grid h-9 w-9 flex-none place-items-center rounded-full border border-rosso/70 text-rosso" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="14" height="14">
+            <path d="M10 3v14M3 10h14" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+          </svg>
+        </span>
+      </summary>
+      <div className="max-h-[70vh] overflow-auto border-t border-white/10">
+        <table className="w-full border-collapse text-left text-[14px] md:text-[15px]">
+          <caption className="sr-only">Cosa c&apos;è in ogni pacchetto</caption>
+          <thead className="sticky top-0 bg-notte-2">
+            <tr>
+              <th className="px-4 py-3 md:px-8" />
+              {PACCHETTI.map((p) => (
+                <th key={p.id} scope="col" className={`w-[18%] px-1 py-3 text-center text-[11px] font-extrabold uppercase tracking-[0.1em] md:text-[13px] ${p.id === PACCHETTO_CONSIGLIATO ? "text-rosso" : "text-cenere"}`}>
+                  {p.nome}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {righe.map((r) => (
+              <tr key={r.v} className="border-t border-white/8">
+                <th scope="row" className="px-4 py-3 font-medium leading-snug md:px-8">
+                  {r.v}
+                </th>
+                {PACCHETTI.map((p, i) => (
+                  <td key={p.id} className="text-center">
+                    {i >= r.da ? <Spunta className="!mt-0 inline-block" /> : <span className="text-white/25" aria-label="No">—</span>}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  );
+}
+
+/** Le 3 obiezioni proprio sotto i prezzi, più la garanzia (solo in anteprima finché non è confermata). */
+function Rassicura() {
+  return (
+    <div className="wrap mt-10 grid gap-3 md:grid-cols-3">
+      {OBIEZIONI.map((o) => (
+        <div key={o.d} className="riquadro p-5" data-sale>
+          <p className="text-[17px] font-bold">{o.d}</p>
+          <p className="mt-2 text-[15px] leading-relaxed text-cenere">{o.r}</p>
+        </div>
+      ))}
+      {GARANZIA.daConfermare ? (
+        <div className="md:col-span-3">
+          <Bozza>
+            <Garanzia />
+          </Bozza>
+        </div>
+      ) : (
+        <div className="md:col-span-3">
+          <Garanzia />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Garanzia() {
+  return (
+    <div className="riquadro-rosso flex items-center gap-5 p-6 md:p-8">
+      <span className="grid h-16 w-16 flex-none place-items-center rounded-full border-2 border-rosso text-rosso shadow-[0_0_24px_rgb(226_59_51/0.6)]" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" />
+          <path d="m8.5 12 2.5 2.5 4.5-5" />
+        </svg>
+      </span>
+      <span>
+        <span className="titolo block text-[clamp(24px,5vw,34px)]">{GARANZIA.titolo}</span>
+        <span className="mt-2 block text-[16px] text-cenere">{GARANZIA.testo}</span>
+      </span>
+    </div>
   );
 }

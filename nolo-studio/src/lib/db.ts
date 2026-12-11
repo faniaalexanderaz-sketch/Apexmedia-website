@@ -31,6 +31,8 @@ create table if not exists nolo_richieste (
   note text,
   creato_il timestamptz not null default now()
 );
+alter table nolo_richieste add column if not exists chiave text;
+alter table nolo_richieste add column if not exists scelte text;
 `;
 
 async function apri(): Promise<Esegui> {
@@ -66,11 +68,42 @@ export type Richiesta = {
   pagina: string | null;
 };
 
-export async function salvaRichiesta(r: Richiesta): Promise<number> {
+export async function salvaRichiesta(r: Richiesta & { scelte?: string | null }): Promise<number> {
   const [riga] = await q<{ id: number }>(
-    `insert into nolo_richieste (tipo, attivita, pacchetto, modo, nome, whatsapp, email, origine, pagina)
-     values ($1,$2,$3,$4,$5,$6,$7,$8,$9) returning id`,
-    [r.tipo, r.attivita, r.pacchetto, r.modo, r.nome, r.whatsapp, r.email, r.origine, r.pagina],
+    `insert into nolo_richieste (tipo, attivita, pacchetto, modo, nome, whatsapp, email, origine, pagina, scelte)
+     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) returning id`,
+    [r.tipo, r.attivita, r.pacchetto, r.modo, r.nome, r.whatsapp, r.email, r.origine, r.pagina, r.scelte ?? null],
   );
   return riga.id;
+}
+
+/** Passo 1 del modulo: solo nome e WhatsApp, così il contatto non si perde. Stato "parziale". */
+export async function salvaParziale(r: {
+  nome: string;
+  whatsapp: string;
+  tipo: string;
+  pacchetto: string;
+  modo: string | null;
+  origine: string | null;
+  pagina: string | null;
+  scelte: string | null;
+  chiave: string;
+}): Promise<number> {
+  const [riga] = await q<{ id: number }>(
+    `insert into nolo_richieste (tipo, attivita, pacchetto, modo, nome, whatsapp, origine, pagina, scelte, chiave, stato)
+     values ($1,'',$2,$3,$4,$5,$6,$7,$8,$9,'parziale') returning id`,
+    [r.tipo, r.pacchetto, r.modo, r.nome, r.whatsapp, r.origine, r.pagina, r.scelte, r.chiave],
+  );
+  return riga.id;
+}
+
+/** Completa la richiesta parziale (se id e chiave combaciano). Restituisce l'id, o null se non c'era. */
+export async function completaRichiesta(id: number, chiave: string, r: Richiesta & { scelte?: string | null }): Promise<number | null> {
+  const righe = await q<{ id: number }>(
+    `update nolo_richieste set tipo=$3, attivita=$4, pacchetto=$5, modo=$6, nome=$7, whatsapp=$8, email=$9,
+       origine=coalesce($10, origine), pagina=coalesce($11, pagina), scelte=coalesce($12, scelte), stato='nuova', chiave=null
+     where id=$1 and chiave=$2 and stato='parziale' returning id`,
+    [id, chiave, r.tipo, r.attivita, r.pacchetto, r.modo, r.nome, r.whatsapp, r.email, r.origine, r.pagina, r.scelte ?? null],
+  );
+  return righe[0]?.id ?? null;
 }

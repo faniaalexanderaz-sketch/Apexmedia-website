@@ -9,9 +9,24 @@ export type Evento =
   | "PassoModulo" // dati.passo = 1..4
   | "Lead" // invio del modulo
   | "ClickWhatsApp"
-  | "CambioPagamento"; // dati.modo = "rate" | "subito"
+  | "CambioPagamento" // dati.modo = "rate" | "subito"
+  | "UsoCalcolatore" // prima scelta nel calcolatore (dati.scelta)
+  | "PacchettoScelto" // dati.pacchetto + dati.origine (scheda, calcolatore, modulo)
+  | "AbbandonoModulo" // modulo chiuso senza invio (dati.passo = dove si è fermato)
+  | "FiltroLavori" // dati.filtro
+  | "RicercaFAQ"; // dati.testo
 
-type Dati = { origine?: string; passo?: number; pacchetto?: string; modo?: string; id?: string; valore?: number };
+type Dati = {
+  origine?: string; // sezione da cui parte il clic
+  passo?: number;
+  pacchetto?: string;
+  modo?: string;
+  id?: string;
+  valore?: number;
+  scelta?: string;
+  filtro?: string;
+  testo?: string;
+};
 
 declare global {
   interface Window {

@@ -3,9 +3,14 @@
 import { HERO } from "@/lib/offerta";
 import { traccia } from "@/lib/traccia";
 
-/** Apre il modulo da qualsiasi punto del sito. pacchetto: già scelto se il pulsante sta in una scheda prezzi. */
-export function apriPrenota(origine: string, pacchetto?: string) {
-  window.dispatchEvent(new CustomEvent("nolo-prenota", { detail: { origine, pacchetto } }));
+export type DettaglioPrenota = { origine: string; pacchetto?: string; tipo?: string; scelte?: string };
+
+/**
+ * Apre il modulo da qualsiasi punto del sito. pacchetto: già scelto se il pulsante sta in una scheda prezzi;
+ * tipo e scelte arrivano dal calcolatore (il modulo parte già compilato).
+ */
+export function apriPrenota(origine: string, pacchetto?: string, extra: { tipo?: string; scelte?: string } = {}) {
+  window.dispatchEvent(new CustomEvent<DettaglioPrenota>("nolo-prenota", { detail: { origine, pacchetto, ...extra } }));
 }
 
 export function Freccia({ className = "" }: { className?: string }) {
@@ -34,8 +39,11 @@ export function BottonePrenota({
       type="button"
       id={id}
       className={`btn btn-rosso ${className}`}
+      data-cursore="Prenota"
+      data-magnete
       onClick={() => {
         traccia("ClickPrenota", { origine, pacchetto });
+        if (pacchetto) traccia("PacchettoScelto", { origine, pacchetto });
         apriPrenota(origine, pacchetto);
       }}
     >

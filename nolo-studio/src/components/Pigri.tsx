@@ -12,3 +12,9 @@ export function ModuloPigro() {
 export function ConsensoPigro() {
   return <Consenso />;
 }
+
+// Effetti premium (scorrimento morbido, cursore, pulsanti magnetici): arrivano dopo, non servono a disegnare
+const Premium = dynamic(() => import("./effetti/Premium"), { ssr: false });
+export function PremiumPigro() {
+  return <Premium />;
+}

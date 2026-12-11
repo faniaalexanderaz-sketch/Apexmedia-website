@@ -7,13 +7,61 @@ export default function Titolo({
   className = "",
   ritardo,
   id,
+  lettere = false,
 }: {
   righe: Riga[];
   as?: "h1" | "h2" | "p";
   className?: string;
   ritardo?: number;
   id?: string;
+  /** Entra lettera per lettera; la parte rossa poi "si accende" (hero). */
+  lettere?: boolean;
 }) {
+  if (lettere) {
+    const intero = righe.map((r) => r.t).join(" ");
+    return (
+      <Tag id={id} className={`titolo ${className}`} data-lettere data-ritardo={ritardo} aria-label={intero}>
+        {righe.map((r, i) => {
+          const cls = `${r.larga ? "largo " : ""}${r.corsivo ? "corsivo " : ""}`;
+          const pezzi: { t: string; rosso: boolean }[] =
+            r.rosso && r.t.includes(r.rosso)
+              ? (() => {
+                  const [a, b] = r.t.split(r.rosso);
+                  return [
+                    { t: a, rosso: false },
+                    { t: r.rosso, rosso: true },
+                    { t: b, rosso: false },
+                  ];
+                })()
+              : [{ t: r.t, rosso: false }];
+          return (
+            <span key={i} className={`block ${cls}`} aria-hidden="true">
+              {pezzi.map((p, j) =>
+                p.t ? (
+                  <span key={j} className={p.rosso ? "accendi" : undefined}>
+                    {/* parole intere che non si spezzano, lettere animate una per una */}
+                    {p.t.split(/(\s+)/).map((parola, k) =>
+                      /^\s+$/.test(parola) ? (
+                        " "
+                      ) : (
+                        <span key={k} className="inline-block whitespace-nowrap">
+                          {[...parola].map((c, n) => (
+                            <span key={n} className="l inline-block">
+                              {c}
+                            </span>
+                          ))}
+                        </span>
+                      ),
+                    )}
+                  </span>
+                ) : null,
+              )}
+            </span>
+          );
+        })}
+      </Tag>
+    );
+  }
   return (
     <Tag id={id} className={`titolo ${className}`} data-righe data-ritardo={ritardo}>
       {righe.map((r, i) => {

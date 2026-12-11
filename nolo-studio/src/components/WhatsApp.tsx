@@ -42,7 +42,7 @@ export function BottoneWhatsApp({
     );
   }
   return (
-    <a href={linkWhatsApp(messaggio)} target="_blank" rel="noopener" onClick={traccia_} className={`btn ${principale ? "btn-rosso" : "btn-scuro"} ${className}`}>
+    <a href={linkWhatsApp(messaggio)} target="_blank" rel="noopener" onClick={traccia_} data-magnete data-cursore="WhatsApp" className={`btn ${principale ? "btn-rosso" : "btn-scuro"} ${className}`}>
       <span className={`icona-tonda ${principale ? "!border-white !text-white !shadow-none" : ""}`}>
         <IconaWhatsApp size={16} />
       </span>

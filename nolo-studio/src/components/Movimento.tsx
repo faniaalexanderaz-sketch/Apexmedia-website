@@ -6,6 +6,7 @@ import { useEffect } from "react";
  * Tutto il movimento del sito, in un posto solo (GSAP):
  * [data-intro]            apertura: lettere di NOLO che salgono, alone che si accende
  * [data-intro-foto]       foto dell'hero che entra con un leggero zoom indietro
+ * [data-lettere]          titolo dell'hero lettera per lettera, poi la parte rossa si accende (.acceso)
  * [data-righe]            titolo con .riga > span: entra riga per riga dal basso, con maschera
  * [data-sale]             blocco che sale e appare
  * [data-conta="27"]       numero che conta fino al valore (data-prima / data-dopo attorno)
@@ -42,7 +43,7 @@ function anima(gsap: G, ScrollTrigger: ST) {
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: reduce)", () => {
-      tutti("[data-righe],[data-sale]").forEach((el) => el.classList.add("dentro"));
+      tutti("[data-righe],[data-sale],[data-lettere]").forEach((el) => el.classList.add("dentro"));
     });
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -62,6 +63,26 @@ function anima(gsap: G, ScrollTrigger: ST) {
       tutti("[data-intro-foto]").forEach((f) =>
         gsap.fromTo(f, { scale: 1.12 }, { scale: 1, duration: 2.2, ease: "power3.out" }),
       );
+
+      // Titolo dell'hero lettera per lettera, poi la parola rossa si accende
+      tutti("[data-lettere]").forEach((el) => {
+        const lettere = el.querySelectorAll(".l");
+        gsap.fromTo(
+          lettere,
+          { opacity: 0, y: "0.5em", rotateX: -70 },
+          {
+            opacity: 1,
+            y: 0,
+            rotateX: 0,
+            duration: 0.7,
+            ease: "back.out(2)",
+            stagger: 0.028,
+            delay: Number(el.dataset.ritardo ?? 0),
+            onStart: () => el.classList.add("dentro"),
+            onComplete: () => el.classList.add("acceso"),
+          },
+        );
+      });
 
       // Titoli riga per riga
       tutti("[data-righe]").forEach((el) => {

@@ -28,7 +28,8 @@ export function mancano(ora = Date.now()) {
   const giorni = Math.floor(ms / 86_400_000);
   const ore = Math.floor((ms % 86_400_000) / 3_600_000);
   const minuti = Math.floor((ms % 3_600_000) / 60_000);
-  return { giorni, ore, minuti };
+  const secondi = Math.floor((ms % 60_000) / 1000);
+  return { giorni, ore, minuti, secondi };
 }
 
 export const testoPosti = () =>
