@@ -19,8 +19,15 @@ export default function Titolo({
 }) {
   if (lettere) {
     const intero = righe.map((r) => r.t).join(" ");
+    let n = 0; // indice della lettera: dà il ritardo all'animazione CSS
     return (
-      <Tag id={id} className={`titolo ${className}`} data-lettere data-ritardo={ritardo} aria-label={intero}>
+      <Tag
+        id={id}
+        className={`titolo ${className}`}
+        data-lettere
+        aria-label={intero}
+        style={{ "--rit": `${ritardo ?? 0}s`, "--fine": `${(ritardo ?? 0) + intero.length * 0.028 + 0.5}s` } as React.CSSProperties}
+      >
         {righe.map((r, i) => {
           const cls = `${r.larga ? "largo " : ""}${r.corsivo ? "corsivo " : ""}`;
           const pezzi: { t: string; rosso: boolean }[] =
@@ -45,8 +52,8 @@ export default function Titolo({
                         " "
                       ) : (
                         <span key={k} className="inline-block whitespace-nowrap">
-                          {[...parola].map((c, n) => (
-                            <span key={n} className="l inline-block">
+                          {[...parola].map((c, k2) => (
+                            <span key={k2} className="l inline-block" style={{ "--i": n++ } as React.CSSProperties}>
                               {c}
                             </span>
                           ))}

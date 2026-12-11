@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { quandoVicino } from "@/lib/vicino";
 import Titolo from "../Titolo";
 import { BottonePrenota } from "../Prenota";
 import { FILTRI_LAVORI, LAVORI, LAVORI_UI, type Lavoro } from "@/lib/offerta";
@@ -30,7 +31,8 @@ export default function Lavori() {
   useEffect(() => {
     let annulla = () => {};
     let fermo = false;
-    (async () => {
+    // GSAP solo quando la sezione si avvicina: la pagina parte più leggera
+    const stacca = sezione.current ? quandoVicino(sezione.current, async () => {
       const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
       if (fermo || !sezione.current || !binario.current) return;
       gsap.registerPlugin(ScrollTrigger);
@@ -57,15 +59,21 @@ export default function Lavori() {
         };
       });
       annulla = () => mm.revert();
-    })();
+    }) : () => {};
     return () => {
       fermo = true;
+      stacca();
       annulla();
     };
   }, []);
 
   // Al cambio filtro la lunghezza cambia: ricalcola il pin
+  const primo = useRef(true);
   useEffect(() => {
+    if (primo.current) {
+      primo.current = false;
+      return;
+    }
     import("gsap/ScrollTrigger").then(({ ScrollTrigger }) => ScrollTrigger.refresh());
   }, [filtro]);
 

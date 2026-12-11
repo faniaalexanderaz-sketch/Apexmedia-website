@@ -39,7 +39,7 @@ export default function Home() {
           </div>
         </section>
         <Problema />
-        <section id="pacchetti" className="sezione overflow-hidden" aria-labelledby="pacchetti-t">
+        <section id="pacchetti" className="sezione pigra overflow-hidden" aria-labelledby="pacchetti-t">
           <div className="bagliore left-1/2 top-[30%] h-[600px] w-[900px] max-w-[140vw] -translate-x-1/2 opacity-40" />
           <div className="wrap relative flex flex-col items-center text-center">
             <p className="etichetta">I 3 pacchetti</p>

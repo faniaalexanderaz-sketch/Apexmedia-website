@@ -30,7 +30,10 @@ export default function Premium() {
     pulizie.push(() => document.removeEventListener("click", vibra, { capture: true }));
 
     let fermo = false;
-    if (!ridotto) {
+    // Lenis parte al primo gesto di scorrimento (rotellina o tastiera; sul telefono lo scorrimento resta quello nativo): chi non scorre non lo scarica
+    const avviaLenis = () => {
+      ["wheel", "keydown"].forEach((ev) => window.removeEventListener(ev, avviaLenis));
+      if (ridotto) return;
       (async () => {
         const [{ default: Lenis }, { default: gsap }, { ScrollTrigger }] = await Promise.all([import("lenis"), import("gsap"), import("gsap/ScrollTrigger")]);
         if (fermo) return;
@@ -52,7 +55,9 @@ export default function Premium() {
           lenis.destroy();
         });
       })();
-    }
+    };
+    ["wheel", "keydown"].forEach((ev) => window.addEventListener(ev, avviaLenis, { passive: true, once: true }));
+    pulizie.push(() => ["wheel", "keydown"].forEach((ev) => window.removeEventListener(ev, avviaLenis)));
 
     if (mouse && !ridotto) {
       const c = cursore.current!;

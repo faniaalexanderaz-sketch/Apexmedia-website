@@ -39,7 +39,7 @@ export default function Confronto() {
   }, []);
 
   return (
-    <section id="confronto" className="sezione" aria-labelledby="confronto-t">
+    <section id="confronto" className="sezione pigra" aria-labelledby="confronto-t">
       <div className="wrap">
         <div className="flex flex-col items-center text-center">
           <p className="etichetta">Confronto</p>

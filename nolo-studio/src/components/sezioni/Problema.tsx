@@ -5,7 +5,7 @@ import { PROBLEMA, PROBLEMA_PLUS } from "@/lib/offerta";
 
 export default function Problema() {
   return (
-    <section className="sezione sezione-calda" aria-labelledby="problema-t">
+    <section className="sezione sezione-calda pigra" aria-labelledby="problema-t">
       <div className="bagliore left-[-30%] top-[20%] h-[420px] w-[420px] opacity-40" />
       <div className="wrap relative grid gap-12 md:grid-cols-[1.3fr_1fr] md:items-end md:gap-20">
         <div>

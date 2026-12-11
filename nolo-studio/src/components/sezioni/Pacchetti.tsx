@@ -222,8 +222,10 @@ export { Spunta };
 function Confronta() {
   // Ogni voce entra dal pacchetto in cui compare la prima volta e resta in quelli sopra
   const righe = PACCHETTI.flatMap((p, i) => p.voci.map((v) => ({ v, da: i })));
+  // La tabella si costruisce solo quando la apri: pagina più leggera all'arrivo
+  const [aperta, setAperta] = useState(false);
   return (
-    <details className="riquadro group mx-auto mt-10 max-w-[980px] overflow-hidden">
+    <details className="riquadro group mx-auto mt-10 max-w-[980px] overflow-hidden" onToggle={(e) => setAperta(e.currentTarget.open)}>
       <summary className="flex min-h-[64px] items-center justify-between gap-4 px-5 text-[17px] font-bold md:px-8">
         {PACCHETTI_UI.confronta}
         <span className="piu grid h-9 w-9 flex-none place-items-center rounded-full border border-rosso/70 text-rosso" aria-hidden="true">
@@ -232,7 +234,8 @@ function Confronta() {
           </svg>
         </span>
       </summary>
-      <div className="max-h-[70vh] overflow-auto border-t border-white/10">
+      {aperta && (
+      <div className="max-h-[70vh] overflow-auto border-t border-white/10" data-lenis-prevent>
         <table className="w-full border-collapse text-left text-[14px] md:text-[15px]">
           <caption className="sr-only">Cosa c&apos;è in ogni pacchetto</caption>
           <thead className="sticky top-0 bg-notte-2">
@@ -261,6 +264,7 @@ function Confronta() {
           </tbody>
         </table>
       </div>
+      )}
     </details>
   );
 }

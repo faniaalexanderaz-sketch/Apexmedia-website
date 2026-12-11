@@ -69,7 +69,7 @@ export function ContoGrande({ className = "" }: { className?: string }) {
 export function PallinoPosti({ className = "" }: { className?: string }) {
   const presi = POSTI_TOTALI - POSTI_LIBERI;
   return (
-    <div className={`flex items-center justify-center gap-2.5 ${className}`} aria-label={testoPosti()}>
+    <div className={`flex items-center justify-center gap-2.5 ${className}`} role="img" aria-label={testoPosti()}>
       {Array.from({ length: POSTI_TOTALI }, (_, i) => (
         <span
           key={i}
@@ -243,6 +243,7 @@ export default function Barre() {
           sotto && !menu ? "translate-y-0" : "translate-y-[120%]"
         }`}
         aria-hidden={!sotto}
+        inert={!sotto}
       >
         <div className="flex items-center gap-3">
           <BottonePrenota origine="barra-bassa" className="flex-1 !min-h-[54px]" />

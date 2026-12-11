@@ -19,7 +19,7 @@ const ICONE: Record<string, React.ReactNode> = {
 
 export default function Inclusi() {
   return (
-    <section id="inclusi" className="sezione sezione-calda" aria-labelledby="inclusi-t">
+    <section id="inclusi" className="sezione sezione-calda pigra" aria-labelledby="inclusi-t">
       <div className="wrap">
         <div className="flex flex-col items-center text-center">
           <p className="etichetta">{INCLUSI.occhiello}</p>

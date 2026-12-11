@@ -66,7 +66,7 @@ export default function Hero() {
         </div>
 
         {/* Il gancio: telefono col cartellino "a rate" + i 3 numeri */}
-        <div className="grid min-w-0 grid-cols-[0.95fr_1fr] items-center gap-5 md:col-start-2 md:row-span-4 md:row-start-1 md:gap-8" data-sale>
+        <div className="grid min-w-0 grid-cols-[0.95fr_1fr] items-center gap-5 md:col-start-2 md:row-span-4 md:row-start-1 md:gap-8" data-hero style={{ "--r": "0.5s" } as React.CSSProperties}>
           <TelefonoRate className="w-full max-w-[250px]" />
           <dl className="flex flex-col divide-y divide-white/10">
             {HERO.numeri.map((n) => (
@@ -82,11 +82,11 @@ export default function Hero() {
           </dl>
         </div>
 
-        <p className="testo text-[18px] leading-relaxed text-cenere md:col-start-1 md:text-[20px]" data-sale>
+        <p className="testo text-[18px] leading-relaxed text-cenere md:col-start-1 md:text-[20px]" data-hero style={{ "--r": "0.7s" } as React.CSSProperties}>
           <ConRosso testo={HERO.sottotitolo} />
         </p>
 
-        <div className="flex flex-col gap-3 md:col-start-1" data-sale>
+        <div className="flex flex-col gap-3 md:col-start-1" data-hero style={{ "--r": "0.85s" } as React.CSSProperties}>
           <BottonePrenota origine="hero" id="cta-hero" className="w-full !min-h-[62px] !text-[18px]" />
           <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
             <a href="#calcolatore" className="btn btn-scuro !min-h-[54px] !px-5 !text-[16px]" data-magnete>
@@ -107,7 +107,7 @@ export default function Hero() {
           </ul>
         </div>
 
-        <p className="testo text-[16px] leading-relaxed text-cenere md:col-start-1" data-sale>
+        <p className="testo text-[16px] leading-relaxed text-cenere md:col-start-1" data-hero style={{ "--r": "1s" } as React.CSSProperties}>
           <ConRosso testo={HERO.paragrafo} />
         </p>
       </div>

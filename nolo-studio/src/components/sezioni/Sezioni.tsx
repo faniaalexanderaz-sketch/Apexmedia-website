@@ -22,7 +22,7 @@ function Intestazione({ occhiello, children, centro = false }: { occhiello: stri
 // ---------- F) Chi c'è dietro ----------
 export function Chi() {
   return (
-    <section id="chi" className="sezione" aria-labelledby="chi-t">
+    <section id="chi" className="sezione pigra" aria-labelledby="chi-t">
       <div className="wrap grid gap-12 md:grid-cols-[0.8fr_1fr] md:items-center md:gap-20">
         <div className="riquadro-rosso relative grid aspect-[4/5] place-items-center overflow-hidden" data-sale>
           {CHI.foto ? (
@@ -71,7 +71,7 @@ export function Chi() {
 // ---------- H) Chiusura ----------
 export function Chiusura() {
   return (
-    <section id="chiusura" className="relative overflow-hidden pb-24 pt-28 md:pb-36 md:pt-40" aria-labelledby="chiusura-t">
+    <section id="chiusura" className="pigra relative overflow-hidden pb-24 pt-28 md:pb-36 md:pt-40" aria-labelledby="chiusura-t">
       <Image
         src="/img/grafico.webp"
         alt=""
@@ -107,7 +107,7 @@ export function Chiusura() {
 // ---------- I) Piè di pagina ----------
 export function PiePagina() {
   return (
-    <footer className="relative border-t border-white/8 pb-28 pt-16 md:pb-12">
+    <footer className="pigra relative border-t border-white/8 pb-28 pt-16 md:pb-12">
       <div className="wrap grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Logo className="w-[180px]" id="argento-piede" />

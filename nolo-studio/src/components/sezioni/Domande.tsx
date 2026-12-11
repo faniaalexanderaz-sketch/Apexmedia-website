@@ -31,7 +31,7 @@ export default function Domande() {
   }, [q]);
 
   return (
-    <section id="domande" className="sezione" aria-labelledby="domande-t">
+    <section id="domande" className="sezione pigra" aria-labelledby="domande-t">
       <div className="wrap grid gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
         <div className="md:sticky md:top-[calc(var(--barra)+40px)] md:self-start">
           <p className="etichetta sinistra">Domande</p>

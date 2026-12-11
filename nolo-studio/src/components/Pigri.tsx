@@ -15,6 +15,7 @@ export function ConsensoPigro() {
 
 // Effetti premium (scorrimento morbido, cursore, pulsanti magnetici): arrivano dopo, non servono a disegnare
 const Premium = dynamic(() => import("./effetti/Premium"), { ssr: false });
+// (il componente è piccolo: Lenis e GSAP li scarica solo al primo gesto)
 export function PremiumPigro() {
   return <Premium />;
 }

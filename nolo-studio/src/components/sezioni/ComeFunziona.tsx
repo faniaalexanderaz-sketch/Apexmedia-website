@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { quandoVicino } from "@/lib/vicino";
 import Titolo from "../Titolo";
 import { BottonePrenota } from "../Prenota";
 import { Calendario, Cantiere } from "../effetti/Cantiere";
@@ -23,7 +24,8 @@ export default function ComeFunziona() {
   useEffect(() => {
     let annulla = () => {};
     let fermo = false;
-    (async () => {
+    // GSAP solo quando la sezione si avvicina: la pagina parte più leggera
+    const stacca = blocco.current ? quandoVicino(blocco.current, async () => {
       const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
       if (fermo || !blocco.current) return;
       gsap.registerPlugin(ScrollTrigger);
@@ -49,9 +51,10 @@ export default function ComeFunziona() {
         setGiorni(7);
       });
       annulla = () => mm.revert();
-    })();
+    }) : () => {};
     return () => {
       fermo = true;
+      stacca();
       annulla();
     };
   }, []);
