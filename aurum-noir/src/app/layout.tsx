@@ -11,7 +11,6 @@ import { CartDrawer } from "@/components/cart/CartDrawer";
 import { Concierge } from "@/components/layout/Concierge";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 import { PageVeil } from "@/components/motion/PageVeil";
-import { Cursore } from "@/components/motion/Cursore";
 import { Movimento } from "@/components/motion/Movimento";
 
 // Quattro caratteri, ognuno con un ruolo:
@@ -64,7 +63,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-dvh">
         <div id="atmosfera" aria-hidden="true" />
-        <div id="grana" aria-hidden="true" />
         <a href="#contenuto" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-aurum focus:px-5 focus:py-3 focus:text-noir">
           Vai al contenuto
         </a>
@@ -77,7 +75,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <Concierge />
         <CookieConsent />
         <PageVeil />
-        <Cursore />
         <Movimento />
       </body>
     </html>

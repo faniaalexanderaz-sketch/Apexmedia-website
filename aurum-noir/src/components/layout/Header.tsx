@@ -47,7 +47,7 @@ export function Header({ demo }: { demo: boolean }) {
 
   return (
     <>
-      <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${solido || menu ? "bg-noir/85 backdrop-blur-md" : ""}`}>
+      <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${solido || menu ? "bg-noir/95" : ""}`}>
         {/* soglia di spedizione gratuita sempre visibile */}
         <div className="border-b border-filetto bg-noir/70 text-center text-[11px] tracking-[0.16em] text-fumo uppercase">
           <p className="wrap flex h-8 items-center justify-center gap-2 overflow-hidden whitespace-nowrap">

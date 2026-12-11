@@ -51,7 +51,7 @@ export function Concierge() {
         onClick={() => setAperto((a) => !a)}
         aria-expanded={aperto}
         aria-label={t.concierge.bottone}
-        className="flex h-12 w-12 items-center justify-center gap-2.5 rounded-full border border-aurum/50 bg-noir/80 md:w-auto md:justify-start md:pr-5 md:pl-4 text-[11px] font-medium tracking-[0.18em] text-perla uppercase shadow-lg backdrop-blur-md transition-colors hover:border-perla"
+        className="flex h-12 w-12 items-center justify-center gap-2.5 rounded-full border border-aurum/50 bg-noir/80 md:w-auto md:justify-start md:pr-5 md:pl-4 text-[11px] font-medium tracking-[0.18em] text-perla uppercase shadow-lg transition-colors hover:border-perla"
       >
         <IconaChat className="h-5 w-5 text-aurum" />
         <span className="hidden md:inline" aria-hidden="true">{t.concierge.bottone}</span>

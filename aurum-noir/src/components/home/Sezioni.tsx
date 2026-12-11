@@ -220,7 +220,7 @@ export function Riserva({ prodotti }: { prodotti: Prodotto[] }) {
         </div>
         <ul className="mt-14 grid gap-5 md:grid-cols-3">
           {prodotti.map((p, i) => (
-            <li key={p.slug} data-rivela="3d" data-ritardo={i * 0.1} className="group relative rounded-2xl border border-aurum/25 bg-noir/40 p-6 backdrop-blur-sm">
+            <li key={p.slug} data-rivela="3d" data-ritardo={i * 0.1} className="group relative rounded-2xl border border-aurum/25 bg-noir/70 p-6">
               <div className="aspect-[4/5] w-full overflow-hidden rounded-xl">
                 <ProductRender visual={p.visual} etichetta={p.visual.kind === "tin" ? p.nome : undefined} className="h-full w-full transition-transform duration-700 group-hover:scale-[1.04]" titolo={p.nome} sizes="(min-width:768px) 30vw, 90vw" />
               </div>
