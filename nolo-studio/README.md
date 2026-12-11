@@ -23,7 +23,8 @@ ha le guide in `node_modules/next/dist/docs/`.
 - `src/components/Movimento.tsx`: tutte le animazioni GSAP (lettere di NOLO, titoli riga per riga,
   numeri che contano). Rispetta "riduci movimento".
 - `src/lib/traccia.ts`: eventi Pixel/Google solo dopo il sì ai cookie (`Consenso.tsx`): ClickPrenota,
-  AperturaModulo, PassoModulo, Lead, ClickWhatsApp, CambioPagamento.
+  AperturaModulo, PassoModulo, Lead, ClickWhatsApp, CambioPagamento, UsoCalcolatore, PacchettoScelto,
+  AbbandonoModulo, FiltroLavori, RicercaFAQ (`origine` = sezione del clic).
 - `src/lib/db.ts`: Postgres, tabella `nolo_richieste` creata da sola. Senza database parte la demo in
   memoria (le richieste si perdono al riavvio).
 - Logo: `src/components/Logo.tsx` (SVG disegnato a mano), favicon `src/app/icon.svg`, anteprima
@@ -32,6 +33,26 @@ ha le guide in `node_modules/next/dist/docs/`.
   veri dei siti fatti, 1200×750 e 390×844, presi con Playwright).
 - Pagine legali (bozze): `src/app/privacy`, `cookie`, `condizioni`. I dati del titolare arrivano dalle
   variabili, mai scritti nel codice (il repo è pubblico).
+
+## Sezioni della home (dicembre 2026)
+
+Ordine: hero, scritta che scorre, calcolatore, problema, pacchetti, come funziona, lavori, cosa è
+incluso, confronto, chi c'è dietro, domande, chiusura. Tutti i testi sono in `offerta.ts`
+(`CALCOLATORE`, `PROBLEMA_PLUS`, `CANTIERE`, `PACCHETTI_UI`, `OBIEZIONI`, `GARANZIA`, `INCLUSI`,
+`DOMANDE_UI`, `GRAZIE`, `SCRITTA`, `FILTRI_LAVORI`).
+
+- Sezioni in `src/components/sezioni/` (`Calcolatore`, `Problema`, `ComeFunziona`, `Lavori`, `Inclusi`,
+  `Confronto`, `Domande`), effetti in `src/components/effetti/` (`TelefonoRate`, `PrimaDopo`,
+  `Cantiere`, `Rullo` per i numeri che scorrono, `Scritta`, `BaglioreSegue`, `Coriandoli`, `Premium`).
+- **Bozze**: ciò che ha `daConfermare: true` (garanzia, extra "più di 5 pagine") non si vede sul sito.
+  Per vederlo in anteprima apri il sito con `?bozze=1`. Quando lo confermi metti `daConfermare: false`.
+- Modulo: passo 1 = nome + WhatsApp, salvato subito con stato `parziale` (email "Contatto a metà");
+  all'invio la stessa riga diventa `nuova`. Colonne in più: `chiave`, `scelte` (riepilogo del calcolatore).
+- Prestazioni: l'hero si anima solo con CSS; GSAP delle sezioni bloccate parte quando ti avvicini
+  (`lib/vicino.ts`), Lenis e il cursore al primo uso della rotellina. Le sezioni sotto hanno `.pigra`
+  (`content-visibility: auto`).
+- Lavori: le pagine intere `public/lavori/<id>-desk-lunga.webp` / `-mob-lunga.webp` sono screenshot
+  Playwright dei siti veri (`lunga: true` in `LAVORI`).
 
 ## Variabili su Vercel
 

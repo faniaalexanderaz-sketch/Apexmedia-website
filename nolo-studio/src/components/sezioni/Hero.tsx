@@ -1,4 +1,5 @@
 import { getImageProps } from "next/image";
+import { preload } from "react-dom";
 import Logo from "../Logo";
 import Titolo, { ConRosso } from "../Titolo";
 import { BottonePrenota, Freccia } from "../Prenota";
@@ -20,6 +21,9 @@ export default function Hero() {
   const {
     props: { srcSet: srcMobile, ...img },
   } = getImageProps({ ...comune, src: "/img/hero-mobile.webp", width: 908, height: 1136, priority: true });
+  // La foto è l'elemento più grande della prima schermata: il browser la chiede subito, solo nella versione giusta
+  preload(img.src, { as: "image", imageSrcSet: srcMobile, imageSizes: "100vw", fetchPriority: "high", media: "(max-width: 767px)" } as Parameters<typeof preload>[1]);
+  preload(srcDesktop!.split(" ")[0], { as: "image", imageSrcSet: srcDesktop, imageSizes: "100vw", fetchPriority: "high", media: "(min-width: 768px)" } as Parameters<typeof preload>[1]);
 
   return (
     <section id="inizio" className="relative overflow-hidden pt-[calc(var(--barra)+28px)] md:pt-[calc(var(--barra)+40px)]">
