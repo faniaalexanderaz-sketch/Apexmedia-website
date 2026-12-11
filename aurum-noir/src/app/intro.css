@@ -1,0 +1,162 @@
+/* Intro: una perla d'oro cade, tocca una superficie liquida, l'onda compone il monogramma,
+   poi la pagina si apre. Totale 2,2 s. Solo alla prima visita (classe intro-on dallo script in <head>). */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  cursor: pointer;
+  animation: intro-via 0s linear 2.2s forwards;
+}
+.intro-tenda {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: #0a0a0b;
+  animation: 0.6s cubic-bezier(0.87, 0, 0.13, 1) 1.6s forwards;
+}
+.intro-alto {
+  top: 0;
+  animation-name: intro-su;
+}
+.intro-basso {
+  bottom: 0;
+  animation-name: intro-giu;
+}
+.intro-scena {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(80vw, 420px);
+  translate: -50% -50%;
+  overflow: visible;
+  animation: intro-svanisci 0.3s ease 1.45s forwards;
+}
+.intro-superficie {
+  opacity: 0;
+  animation: intro-appari 0.4s ease 0.1s forwards, intro-svanisci 0.4s ease 1s forwards;
+}
+.intro-goccia {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translateY(-260px);
+  animation:
+    intro-cadi 0.55s cubic-bezier(0.55, 0, 0.9, 0.4) forwards,
+    intro-tuffo 0.12s ease-in 0.55s forwards;
+}
+.intro-onda {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: intro-onda 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.intro-onda-0 {
+  animation-delay: 0.55s;
+}
+.intro-onda-1 {
+  animation-delay: 0.67s;
+}
+.intro-onda-2 {
+  animation-delay: 0.79s;
+}
+.intro-mono {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  opacity: 0;
+  animation:
+    intro-mono 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.78s forwards,
+    intro-svanisci 0.3s ease 1.5s forwards;
+}
+.intro-mono span {
+  font-family: var(--font-display);
+  letter-spacing: 0.5em;
+  font-size: 13px;
+  color: var(--color-perla);
+  padding-left: 0.5em;
+}
+.intro-salta {
+  position: absolute;
+  right: 20px;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-fumo);
+  padding: 10px 14px;
+}
+html.intro-saltata #intro,
+html.intro-finita #intro {
+  display: none;
+}
+html.intro-saltata .lettere {
+  --ritardo: 0s;
+}
+html.intro-saltata .entra {
+  --ritardo-entra: 0.2s;
+}
+
+@keyframes intro-cadi {
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes intro-tuffo {
+  from {
+    transform: translateY(0) scale(1);
+  }
+  to {
+    transform: translateY(6px) scale(0);
+  }
+}
+@keyframes intro-onda {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.15);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(4.2);
+  }
+}
+@keyframes intro-mono {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes intro-appari {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes intro-svanisci {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes intro-su {
+  to {
+    transform: translateY(-101%);
+  }
+}
+@keyframes intro-giu {
+  to {
+    transform: translateY(101%);
+  }
+}
+@keyframes intro-via {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}

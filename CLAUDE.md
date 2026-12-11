@@ -45,6 +45,15 @@ furba"), Fuori Scala 700 € o 50 € + 12 × 65 €; prezzi finali, mai "+ IVA"
 `nolo_richieste` + email con Resend. Niente numeri, recensioni o clienti inventati; niente volti generati
 finché non c'è la foto di Alex. Le immagini dell'hero le ha mandate Alex (`public/img/`).
 
+## AURUM NOIR (`aurum-noir/`)
+
+E-commerce gourmet di lusso (caviale, ibérico, eccellenze) per un cliente: Next.js 16 + Shopify headless.
+Leggi `aurum-noir/README.md` prima di toccarlo. Senza variabili Shopify gira in modalità dimostrativa.
+Vietati: recensioni o numeri di clienti inventati, finta scarsità, prodotti alcolici, loghi dei produttori.
+Dati societari, CITES, prezzi e testi legali sono segnaposto (`src/lib/site.ts`, `data.ts`, `legale.ts`).
+Progetto Vercel `aurum-noir` (root directory `aurum-noir`), dominio aurumnoir.it aggiunto ma ancora da
+registrare (DNS: A @ 216.198.79.1, CNAME www → 61bd43ed40254e43.vercel-dns-017.com).
+
 ## Studio (`/studio`)
 
 L'area riservata del titolare: ufficio 3D degli agenti AI, conti, clienti e

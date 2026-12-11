@@ -1,0 +1,528 @@
+@import "tailwindcss";
+
+/* AURUM NOIR — design token.
+   Regola 70/20/10: il nero domina, l'avorio porta il testo, l'oro è raro.
+   Contrasti su Nero Storione #0A0A0B: avorio 16.9:1, fumo 8.1:1, oro 8.6:1, perla 13.6:1.
+   L'oro non si usa mai per testi piccoli su fondo chiaro. */
+@theme {
+  --color-noir: #0a0a0b;
+  --color-velluto: #151311;
+  --color-velluto-2: #1d1a17;
+  --color-aurum: #c9a24b;
+  --color-aurum-scuro: #8a6d2c;
+  --color-perla: #e8d3a0;
+  --color-avorio: #f3ebdd;
+  --color-fumo: #b3a993; /* testo secondario su nero: 8.1:1 */
+  --color-cenere: #8d8577; /* solo etichette grandi o decorative: 5.2:1 */
+  --color-filetto: rgb(201 162 75 / 0.28);
+
+  --color-abisso: #0b1724;
+  --color-dehesa: #4e1712;
+  --color-oliva: #26301a;
+  --color-terra: #33251b;
+  --color-profondo: #0a2230;
+  --color-riserva: #2a2010;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-expo: cubic-bezier(0.87, 0, 0.13, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --wrap: min(1320px, 100% - 40px);
+  --header-h: 64px;
+  --oro-metallo: linear-gradient(105deg, #8a6d2c 0%, #c9a24b 22%, #f1dfae 42%, #c9a24b 58%, #7a5e22 80%, #c9a24b 100%);
+}
+@media (min-width: 768px) {
+  :root {
+    --wrap: min(1320px, 100% - 96px);
+    --header-h: 76px;
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--color-noir);
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+body {
+  color: var(--color-avorio);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background: transparent;
+}
+
+/* Sfondo d'atmosfera: cambia colore in modo fluido mentre si scorre (Atmosfera.tsx) */
+#atmosfera {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: var(--color-noir);
+  transition: background-color 1.1s var(--ease-out-expo);
+}
+/* Grana fotografica al 3% */
+#grana {
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--color-aurum);
+  color: var(--color-noir);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--color-perla);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrap {
+  width: var(--wrap);
+  margin-inline: auto;
+}
+
+/* ---------- tipografia ---------- */
+.titolo {
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+}
+.titolo em,
+.titolo i {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--color-perla);
+}
+.etichetta {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.oro-testo {
+  background: var(--oro-metallo);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- filetti oro da 1px ---------- */
+.filetto {
+  height: 1px;
+  background: var(--color-filetto);
+}
+.filetto-v {
+  width: 1px;
+  background: var(--color-filetto);
+}
+
+/* ---------- CTA ---------- */
+.cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 52px;
+  padding: 0 1.75rem;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-radius: 999px;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.4s var(--ease-out-expo),
+    background-color 0.4s var(--ease-out-expo),
+    border-color 0.4s var(--ease-out-expo);
+  -webkit-tap-highlight-color: transparent;
+}
+.cta-oro {
+  color: var(--color-noir);
+  background: var(--oro-metallo);
+  background-size: 220% 100%;
+  background-position: 30% 0;
+  box-shadow:
+    inset 0 1px 0 rgb(255 245 215 / 0.5),
+    0 10px 30px -12px rgb(201 162 75 / 0.55);
+}
+/* riflesso che attraversa la CTA */
+.cta-oro::after,
+.cta-linea::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 250 235 / 0.65) 48%, transparent 66%);
+  transform: translateX(-120%);
+  transition: transform 0.9s var(--ease-out-expo);
+}
+.cta-linea::after {
+  background: linear-gradient(100deg, transparent 30%, rgb(232 211 160 / 0.18) 48%, transparent 66%);
+}
+.cta:hover::after,
+.cta:focus-visible::after {
+  transform: translateX(120%);
+}
+.cta-oro:hover {
+  background-position: 70% 0;
+}
+.cta-linea {
+  color: var(--color-avorio);
+  border: 1px solid rgb(232 211 160 / 0.45);
+}
+.cta-linea:hover {
+  border-color: var(--color-perla);
+  color: var(--color-perla);
+}
+.cta:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.cta-piena {
+  width: 100%;
+}
+
+.link-oro {
+  color: var(--color-perla);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.6s var(--ease-out-expo);
+}
+.link-oro:hover {
+  background-size: 100% 1px;
+}
+
+/* ---------- etichetta di stato ---------- */
+.stato {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-fumo);
+}
+.stato::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: currentColor;
+}
+.stato[data-stato="disponibile"],
+.stato[data-stato="stagione"] {
+  color: #b9c79a;
+}
+.stato[data-stato="ultimi"] {
+  color: var(--color-perla);
+}
+.stato[data-stato="prenotazione"],
+.stato[data-stato="allocazione"] {
+  color: var(--color-aurum);
+}
+
+/* ---------- moduli ---------- */
+.campo {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.85rem 1rem;
+  background: rgb(243 235 221 / 0.04);
+  border: 1px solid rgb(243 235 221 / 0.16);
+  border-radius: 10px;
+  color: var(--color-avorio);
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+.campo::placeholder {
+  color: var(--color-cenere);
+}
+.campo:hover {
+  border-color: rgb(243 235 221 / 0.3);
+}
+.campo:focus {
+  outline: none;
+  border-color: var(--color-perla);
+  background: rgb(243 235 221 / 0.06);
+}
+select.campo {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A24B' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+label.etichetta-campo {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-fumo);
+}
+
+/* ---------- testo lungo (pagine legali, guide) ---------- */
+.prosa {
+  max-width: 68ch;
+  color: rgb(243 235 221 / 0.86);
+}
+.prosa h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.1;
+  color: var(--color-avorio);
+  margin: 3rem 0 1rem;
+}
+.prosa h3 {
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-perla);
+  margin: 2rem 0 0.75rem;
+}
+.prosa p,
+.prosa ul,
+.prosa ol {
+  margin: 0 0 1.1rem;
+}
+.prosa ul {
+  list-style: none;
+  padding: 0;
+}
+.prosa ul li {
+  position: relative;
+  padding-left: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+.prosa ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--color-aurum);
+}
+.prosa ol {
+  padding-left: 1.2rem;
+  list-style: decimal;
+}
+.prosa a {
+  color: var(--color-perla);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prosa strong {
+  color: var(--color-avorio);
+  font-weight: 600;
+}
+.prosa table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 15px;
+}
+.prosa th,
+.prosa td {
+  text-align: left;
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--color-filetto);
+  vertical-align: top;
+}
+.prosa th {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-fumo);
+  font-weight: 500;
+}
+
+/* ---------- titolo hero: lettere in maschera (CSS, nessun ritardo sul LCP) ---------- */
+.lettere .riga {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.lettere .parola {
+  display: inline-block;
+  white-space: nowrap;
+}
+.lettere .l {
+  display: inline-block;
+  transform: translateY(105%);
+  animation: lettera 1.1s var(--ease-out-expo) forwards;
+  animation-delay: calc(var(--i) * 28ms + var(--ritardo, 0.15s));
+}
+html.intro-on .lettere {
+  --ritardo: 1.55s;
+}
+@keyframes lettera {
+  to {
+    transform: none;
+  }
+}
+.entra {
+  opacity: 0;
+  animation: entra 1s var(--ease-out-expo) forwards;
+  animation-delay: var(--ritardo-entra, 0.9s);
+}
+html.intro-on .entra {
+  --ritardo-entra: 2.2s;
+}
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* elementi che entrano allo scroll: nascosti solo se c'è JS e il movimento è ammesso */
+html.js [data-rivela] {
+  opacity: 0;
+}
+
+/* ---------- intro ---------- */
+#intro {
+  display: none;
+}
+html.intro-on #intro {
+  display: block;
+}
+
+/* ---------- cursore ---------- */
+@media (hover: hover) and (pointer: fine) {
+  html.cursore-on,
+  html.cursore-on a,
+  html.cursore-on button {
+    cursor: none;
+  }
+  html.cursore-on input,
+  html.cursore-on textarea,
+  html.cursore-on select {
+    cursor: auto;
+  }
+}
+
+/* scroll orizzontale dei produttori su mobile */
+.scorri-x {
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.scorri-x::-webkit-scrollbar {
+  display: none;
+}
+
+/* barra sotto: lascia spazio alla CTA sticky e alla barra dell'iPhone */
+.pb-sicuro {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ---------- movimento ridotto: tutto diventa dissolvenza ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.2s !important;
+    scroll-behavior: auto !important;
+  }
+  .lettere .l {
+    transform: none;
+    animation: none;
+  }
+  .entra {
+    opacity: 1;
+    animation: none;
+  }
+  #grana {
+    display: none;
+  }
+}
+
+/* spazio sotto la testata fissa (barra soglia 32px + header) */
+.sotto-testata {
+  padding-top: calc(var(--header-h) + 32px + 40px);
+}
+html[data-barra] .concierge {
+  bottom: calc(92px + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+  html[data-barra] .concierge {
+    bottom: 1.5rem;
+  }
+}
+
+@keyframes onda {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Banner cookie: nel markup da subito, visibile solo se manca il consenso o se riaperto */
+.banner-cookie {
+  display: none;
+}
+html.consenso-chiedi .banner-cookie,
+.banner-cookie[data-aperto="true"] {
+  display: block;
+}
+@media (min-width: 1024px) {
+  html.consenso-chiedi .banner-cookie,
+  .banner-cookie[data-aperto="true"] {
+    display: flex;
+  }
+}
+
+/* Sezioni lunghe sotto la piega: rendering rimandato finché non si avvicinano */
+.cv-sezioni > * {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1100px;
+}
