@@ -6,6 +6,7 @@ import type { ConFoto } from "@/lib/catalog/types";
 import { atterra } from "../motion/transizione";
 import { ProductRender } from "./ProductRender";
 import { Macro } from "./Macro";
+import { Tilt3D } from "../motion/Tilt3D";
 import type { ScenaLatta } from "../home/scenaLatta";
 
 const TONI_PERLE: Record<string, number[]> = {
@@ -107,7 +108,8 @@ export function Galleria({
 
   return (
     <div>
-      <div className={`relative overflow-hidden rounded-2xl border border-avorio/[0.07] bg-noir ${visual.foto ? "aspect-[4/5]" : "aspect-square"}`}>
+      <Tilt3D className="rounded-2xl" gradi={5}>
+      <div className={`relative overflow-hidden rounded-2xl bg-noir ${visual.foto ? "cornice-oro aspect-[4/5]" : "aspect-square border border-avorio/[0.07]"}`}>
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_45%,rgba(201,162,75,0.10),transparent_70%)]" />
         <div className={`absolute ${visual.foto ? "inset-0" : "inset-[7%]"} transition-opacity duration-500 ${attiva === "render" ? "opacity-100" : "pointer-events-none opacity-0"}`}>
           <div ref={bersaglio} className="relative h-full w-full">
@@ -122,6 +124,7 @@ export function Galleria({
         {attiva === "macro" ? <Macro visual={visual} /> : null}
         {foto ? <Image src={foto.url} alt={foto.alt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-contain" /> : null}
       </div>
+      </Tilt3D>
       {viste.length > 1 ? (
         <div className="mt-4 flex gap-2 overflow-x-auto" role="tablist" aria-label="Viste del prodotto">
           {viste.map((v) => (

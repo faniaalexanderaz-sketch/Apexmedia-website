@@ -1,6 +1,6 @@
-// Titolo diviso in lettere già sul server: l'animazione a maschera è CSS e parte al primo frame,
+// Titolo diviso in lettere già sul server: ogni lettera si ribalta in 3D (CSS) e parte al primo frame,
 // così il titolo (elemento LCP) non aspetta JavaScript.
-type Segmento = { t: string; em?: boolean };
+type Segmento = { t: string; em?: boolean; incisa?: boolean };
 
 export function Lettere({ righe, className, as: Tag = "h1" }: { righe: Segmento[][]; className?: string; as?: "h1" | "h2" }) {
   let i = 0;
@@ -24,7 +24,7 @@ export function Lettere({ righe, className, as: Tag = "h1" }: { righe: Segmento[
                 </span>
               ),
             );
-            return seg.em ? <em key={j}>{contenuto}</em> : <span key={j}>{contenuto}</span>;
+            return seg.em ? <em key={j}>{contenuto}</em> : <span key={j} className={seg.incisa ? "incisa" : undefined}>{contenuto}</span>;
           })}
         </span>
       ))}

@@ -8,6 +8,7 @@ import { alKg, euro } from "@/lib/format";
 import { urlProdotto } from "@/lib/url";
 import { ETICHETTA_CONSERVAZIONE } from "@/lib/spedizione";
 import { ProductRender } from "./ProductRender";
+import { Tilt3D } from "../motion/Tilt3D";
 import { AddToCart } from "../cart/AddToCart";
 import { voloVersoScheda } from "../motion/transizione";
 import { IconaConservazione } from "../ui/Icone";
@@ -35,6 +36,7 @@ export function ProductCard({ p, priorita = false, mostraProduttore = true }: { 
   }
 
   return (
+    <Tilt3D className="h-full rounded-2xl" gradi={6}>
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-avorio/[0.07] bg-velluto transition-colors duration-500 hover:border-aurum/35">
       <div className={`relative overflow-hidden bg-noir ${p.visual.foto ? "aspect-[4/5]" : "aspect-square"}`} data-cursore="Scopri">
         <div ref={media} className={`absolute ${p.visual.foto ? "inset-0" : "inset-[6%]"} transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]`}>
@@ -54,7 +56,7 @@ export function ProductCard({ p, priorita = false, mostraProduttore = true }: { 
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div>
-          <h3 className="font-display text-[26px] leading-[1.05] font-medium">
+          <h3 className="font-display text-[27px] leading-[1.02] font-semibold tracking-[-0.02em]">
             <a href={href} onClick={apri} className="after:absolute after:inset-0 after:content-['']">
               {p.nome}
             </a>
@@ -82,5 +84,6 @@ export function ProductCard({ p, priorita = false, mostraProduttore = true }: { 
         </div>
       </div>
     </article>
+    </Tilt3D>
   );
 }

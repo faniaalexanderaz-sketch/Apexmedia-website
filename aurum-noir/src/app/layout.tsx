@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter_Tight } from "next/font/google";
+import { Bodoni_Moda, Cinzel, Jost, Pinyon_Script } from "next/font/google";
 import "./globals.css";
 import { SITO, catalogoDemo, OG_IMMAGINE } from "@/lib/site";
 import { getProdotti } from "@/lib/catalog";
@@ -14,21 +14,20 @@ import { PageVeil } from "@/components/motion/PageVeil";
 import { Cursore } from "@/components/motion/Cursore";
 import { Movimento } from "@/components/motion/Movimento";
 
-const display = Cormorant_Garamond({
-  variable: "--font-cormorant",
+// Quattro caratteri, ognuno con un ruolo:
+// Bodoni Moda (titoli, contrasto da rivista di moda), Cinzel (maiuscole incise: etichette, menu, bottoni),
+// Pinyon Script (firma in oro, pochissimo), Jost (testi, pulito e leggibile).
+const display = Bodoni_Moda({
+  variable: "--font-bodoni",
   subsets: ["latin"],
-  weight: ["300", "500"],
   style: ["normal", "italic"],
+  axes: ["opsz"],
   display: "swap",
   preload: true,
 });
-
-const testo = Inter_Tight({
-  variable: "--font-inter-tight",
-  subsets: ["latin"],
-  display: "swap",
-  preload: true,
-});
+const incisa = Cinzel({ variable: "--font-cinzel", subsets: ["latin"], display: "swap", preload: true });
+const firma = Pinyon_Script({ variable: "--font-pinyon", subsets: ["latin"], weight: "400", display: "swap", preload: false });
+const testo = Jost({ variable: "--font-jost", subsets: ["latin"], display: "swap", preload: true });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITO.url),
@@ -59,7 +58,7 @@ const UPSELL = ["cucchiaini-madreperla", "coppa-ghiaccio", "jamonero", "coltello
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const proposte = (await getProdotti(UPSELL)).map((p) => toCard(p));
   return (
-    <html lang={locale} className={`${display.variable} ${testo.variable}`} suppressHydrationWarning>
+    <html lang={locale} className={`${display.variable} ${incisa.variable} ${firma.variable} ${testo.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TESTA }} />
       </head>

@@ -1,3 +1,4 @@
+import { TitoloOro } from "@/components/ui/TitoloOro";
 import { OG_IMMAGINE } from "@/lib/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -53,7 +54,7 @@ export default async function Pagina({ params }: PageProps<"/boutique/[categoria
           <div className="mt-10 grid items-end gap-8 lg:grid-cols-2">
             <div>
               <p className="etichetta text-aurum">{c.claim}</p>
-              <h1 className="titolo mt-4 text-[clamp(3.2rem,8vw,7.5rem)]">{c.nome}</h1>
+              <h1 className="titolo mt-4 text-[clamp(3.2rem,8vw,7.5rem)]"><TitoloOro testo={c.nome} /></h1>
             </div>
             <div className="max-w-lg lg:justify-self-end">
               <p className="text-[17px] text-avorio/85">{c.descrizione}</p>

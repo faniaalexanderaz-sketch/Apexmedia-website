@@ -23,8 +23,10 @@
   --color-profondo: #0a2230;
   --color-riserva: #2a2010;
 
-  --font-display: var(--font-cormorant), "Cormorant Garamond", ui-serif, Georgia, serif;
-  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bodoni), "Bodoni Moda", "Didot", ui-serif, Georgia, serif;
+  --font-incisa: var(--font-cinzel), "Cinzel", "Trajan Pro", ui-serif, serif;
+  --font-firma: var(--font-pinyon), "Pinyon Script", cursive;
+  --font-sans: var(--font-jost), "Jost", "Futura", ui-sans-serif, system-ui, sans-serif;
 
   --ease-expo: cubic-bezier(0.87, 0, 0.13, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -34,6 +36,8 @@
   color-scheme: dark;
   --wrap: min(1320px, 100% - 40px);
   --header-h: 64px;
+  /* oro in lamina: luce in alto, ombra al centro, riflesso in basso (funziona anche lettera per lettera) */
+  --oro-lamina: linear-gradient(180deg, #fff1c9 0%, #e9cf8a 22%, #c9a24b 46%, #8a6d2c 62%, #d9b766 80%, #f6e3a8 100%);
   --oro-metallo: linear-gradient(105deg, #8a6d2c 0%, #c9a24b 22%, #f1dfae 42%, #c9a24b 58%, #7a5e22 80%, #c9a24b 100%);
 }
 @media (min-width: 768px) {
@@ -48,21 +52,11 @@ html {
   background: var(--color-noir);
   scroll-padding-top: calc(var(--header-h) + 16px);
 }
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-.lenis.lenis-stopped {
-  overflow: clip;
-}
 
 body {
   color: var(--color-avorio);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -107,23 +101,81 @@ body {
 /* ---------- tipografia ---------- */
 .titolo {
   font-family: var(--font-display);
-  font-weight: 300;
-  line-height: 0.92;
-  letter-spacing: -0.015em;
+  font-weight: 600;
+  font-optical-sizing: auto;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
 }
+/* la parola in corsivo è in oro a lamina */
 .titolo em,
 .titolo i {
   font-style: italic;
-  font-weight: 300;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  padding-right: 0.06em;
+}
+.titolo em,
+.titolo i,
+.lettere em .l,
+.titolo em .car,
+.oro-lamina {
+  background: var(--oro-lamina);
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 14px rgb(201 162 75 / 0.22));
+}
+.lettere em,
+.titolo em:has(.car) {
+  background: none;
+  filter: none;
+}
+/* riga incisa: maiuscole romane più piccole, larghe, dentro i titoli */
+.incisa {
+  font-family: var(--font-incisa);
+  font-style: normal;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.56em;
+  line-height: 1.15;
+}
+/* firma in corsivo calligrafico, sempre in oro */
+.firma {
+  font-family: var(--font-firma);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1;
   color: var(--color-perla);
 }
 .etichetta {
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
+  font-family: var(--font-incisa);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   line-height: 1.4;
+}
+/* cornice in lamina d'oro attorno alle foto */
+.cornice-oro {
+  isolation: isolate;
+}
+.cornice-oro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(140deg, #f6e3a8, #8a6d2c 30%, rgba(201, 162, 75, 0.15) 55%, #c9a24b 80%, #fff1c9);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 .oro-testo {
   background: var(--oro-metallo);
@@ -150,11 +202,12 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  min-height: 52px;
-  padding: 0 1.75rem;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
+  min-height: 54px;
+  padding: 0 2rem;
+  font-family: var(--font-incisa);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
   border-radius: 999px;
@@ -374,22 +427,34 @@ label.etichetta-campo {
 /* ---------- titolo hero: lettere in maschera (CSS, nessun ritardo sul LCP) ---------- */
 .lettere .riga {
   display: block;
-  overflow: clip;
+  perspective: 900px;
   padding-bottom: 0.08em;
   margin-bottom: -0.08em;
+}
+.lettere .incisa {
+  display: inline-block;
+  margin: 0.35em 0 0.3em;
 }
 .lettere .parola {
   display: inline-block;
   white-space: nowrap;
+  transform-style: preserve-3d;
 }
 .lettere .l {
   display: inline-block;
-  transform: translateY(105%);
-  animation: lettera 0.85s var(--ease-out-expo) forwards;
-  animation-delay: calc(var(--i) * 12ms + var(--ritardo, 0.05s));
+  opacity: 0;
+  transform: translateY(0.35em) rotateX(-92deg);
+  transform-origin: 50% 100% -0.25em;
+  backface-visibility: hidden;
+  animation: lettera 1.15s var(--ease-out-expo) forwards;
+  animation-delay: calc(var(--i) * 22ms + var(--ritardo, 0.05s));
 }
 @keyframes lettera {
+  40% {
+    opacity: 1;
+  }
   to {
+    opacity: 1;
     transform: none;
   }
 }
@@ -462,6 +527,7 @@ details > summary::-webkit-details-marker {
   }
   .lettere .l {
     transform: none;
+    opacity: 1;
     animation: none;
   }
   .entra {
@@ -511,4 +577,10 @@ html.consenso-chiedi .banner-cookie,
 .cv-sezioni > * {
   content-visibility: auto;
   contain-intrinsic-size: auto 1100px;
+}
+
+/* tutte le piccole maiuscole spaziate (menu, link, note) diventano incise come le etichette */
+[class~="uppercase"][class*="tracking-["] {
+  font-family: var(--font-incisa);
+  font-weight: 600;
 }

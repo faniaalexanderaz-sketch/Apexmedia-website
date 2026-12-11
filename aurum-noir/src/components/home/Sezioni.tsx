@@ -8,6 +8,7 @@ import { alKg, euro } from "@/lib/format";
 import { urlProdotto } from "@/lib/url";
 import { ProductCard } from "../product/ProductCard";
 import { ProductRender } from "../product/ProductRender";
+import { Tilt3D } from "../motion/Tilt3D";
 import { AddToCart } from "../cart/AddToCart";
 import { Link } from "../motion/TransitionLink";
 import { IconaFreccia, IconaRegalo } from "../ui/Icone";
@@ -22,11 +23,11 @@ export function Intestazione({ numero, etichetta, titolo, testo, id }: { numero?
   return (
     <div className="max-w-3xl">
       <p className="etichetta flex items-center gap-4 text-aurum">
-        {numero ? <span className="text-cenere">{numero}</span> : null}
+        {numero ? <span className="oro-lamina font-display text-[34px] leading-none font-medium tracking-normal italic normal-case">{numero}</span> : null}
         <span data-rivela="filetto" className="h-px w-10 bg-aurum/60" aria-hidden="true" />
         {etichetta}
       </p>
-      <h2 id={id} data-split className="titolo mt-5 text-[clamp(2.6rem,5.4vw,5rem)]">
+      <h2 id={id} data-split className="titolo mt-5 text-[clamp(3rem,6.4vw,6.4rem)]">
         {titolo}
       </h2>
       {testo ? (
@@ -51,7 +52,7 @@ export function Icone({ prodotti }: { prodotti: ProdottoCard[] }) {
         </div>
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {prodotti.map((p, i) => (
-            <li key={p.slug} data-rivela data-ritardo={(i % 3) * 0.08}>
+            <li key={p.slug} data-rivela="3d" data-ritardo={(i % 3) * 0.1}>
               <ProductCard p={p} />
             </li>
           ))}
@@ -70,7 +71,7 @@ function MiniProdotto({ p }: { p: ProdottoCard }) {
         <ProductRender visual={p.visual} className="h-full w-full" sizes="56px" />
       </div>
       <div className="min-w-0 flex-1">
-        <Link href={urlProdotto(p)} className="font-display text-xl leading-tight hover:text-perla">
+        <Link href={urlProdotto(p)} className="font-display text-[22px] leading-tight font-semibold hover:text-perla">
           {p.nome}
         </Link>
         <p className="truncate text-[13px] text-fumo">
@@ -95,8 +96,17 @@ const CTA_CATEGORIA: Record<string, string> = {
 export function PannelloCategoria({ c, indice, prodotti, protagonista }: { c: Categoria; indice: number; prodotti: ProdottoCard[]; protagonista: Prodotto }) {
   const pari = indice % 2 === 0;
   let visual: React.ReactNode = (
-    <div data-rivela="perla" className={`relative w-full max-w-[560px] ${protagonista.visual.foto ? "aspect-[4/5] overflow-hidden rounded-3xl border border-avorio/10 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)]" : "aspect-square"}`}>
-      <ProductRender visual={protagonista.visual} etichetta={protagonista.visual.kind === "tin" ? protagonista.nome : undefined} className="h-full w-full" titolo={protagonista.nome} sizes="(min-width:1024px) 560px, 90vw" />
+    <div data-profondita className="w-full max-w-[560px]">
+      <div data-rivela="3d" className="relative">
+        <Tilt3D className="rounded-3xl" gradi={8}>
+          <div className={`relative w-full ${protagonista.visual.foto ? "cornice-oro aspect-[4/5] overflow-hidden rounded-3xl shadow-[0_50px_140px_-40px_rgba(0,0,0,0.95)]" : "aspect-square"}`}>
+            <ProductRender visual={protagonista.visual} etichetta={protagonista.visual.kind === "tin" ? protagonista.nome : undefined} className="h-full w-full" titolo={protagonista.nome} sizes="(min-width:1024px) 560px, 90vw" />
+          </div>
+        </Tilt3D>
+        <p className="firma pointer-events-none absolute -bottom-7 left-6 z-10 text-[clamp(2.4rem,4vw,3.4rem)] drop-shadow-[0_4px_18px_rgba(0,0,0,0.9)]" aria-hidden="true">
+          {protagonista.nome.length <= 18 ? protagonista.nome : c.nome}
+        </p>
+      </div>
     </div>
   );
   if (c.effetto === "contatore") {
@@ -115,11 +125,11 @@ export function PannelloCategoria({ c, indice, prodotti, protagonista }: { c: Ca
       <div className={`wrap relative grid items-center gap-14 lg:grid-cols-2 ${pari ? "" : "lg:[&>*:first-child]:order-2"}`}>
         <div className="relative z-10">
           <p className="etichetta text-aurum">
-            <span className="text-cenere">{String(indice + 1).padStart(2, "0")}</span>
+            <span className="oro-lamina font-display text-[34px] leading-none font-medium tracking-normal italic normal-case">{String(indice + 1).padStart(2, "0")}</span>
             <span className="mx-3 inline-block h-px w-8 bg-aurum/60 align-middle" aria-hidden="true" />
             {c.claim}
           </p>
-          <h3 id={`cat-${c.id}`} data-split className="titolo mt-5 text-[clamp(3rem,6.5vw,6.5rem)]">
+          <h3 id={`cat-${c.id}`} data-split className="titolo mt-5 text-[clamp(3.4rem,8vw,8rem)]">
             {c.nome}
           </h3>
           <p data-rivela className="mt-5 max-w-lg text-[17px] text-avorio/80">
@@ -175,7 +185,7 @@ export function Occasioni() {
         <Intestazione id="occasioni-titolo" numero="03" etichetta="Per occasione" titolo={<>Scegli il <em>momento</em>.</>} />
         <ul className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-filetto bg-filetto sm:grid-cols-2 lg:grid-cols-5">
           {OCCASIONI.map((o, i) => (
-            <li key={o.id} data-rivela data-ritardo={i * 0.06} className="group/o relative isolate overflow-hidden bg-noir">
+            <li key={o.id} data-rivela="3d" data-ritardo={i * 0.08} className="group/o relative isolate overflow-hidden bg-noir">
               {FOTO_OCCASIONE[o.id] ? (
                 <Image src={FOTO_OCCASIONE[o.id]} alt="" fill sizes="(min-width:1024px) 20vw, (min-width:640px) 50vw, 100vw" className="-z-10 object-cover opacity-55 transition-[transform,opacity] duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover/o:scale-105 group-hover/o:opacity-75" />
               ) : null}
@@ -183,7 +193,7 @@ export function Occasioni() {
               <Link href={`/boutique?occasione=${o.id}`} className="group flex h-full min-h-[300px] flex-col justify-between p-7 lg:min-h-[420px]">
                 <span className="etichetta text-cenere">{String(i + 1).padStart(2, "0")}</span>
                 <span>
-                  <span className="block font-display text-[30px] leading-tight transition-colors group-hover:text-perla">{o.nome}</span>
+                  <span className="block font-display text-[34px] leading-[1.02] font-semibold tracking-[-0.02em] transition-colors group-hover:text-perla">{o.nome}</span>
                   <span className="mt-2 block text-[14px] text-fumo">{o.testo}</span>
                 </span>
                 <IconaFreccia className="h-5 w-5 text-aurum transition-transform duration-500 group-hover:translate-x-2" />
@@ -210,12 +220,12 @@ export function Riserva({ prodotti }: { prodotti: Prodotto[] }) {
         </div>
         <ul className="mt-14 grid gap-5 md:grid-cols-3">
           {prodotti.map((p, i) => (
-            <li key={p.slug} data-rivela data-ritardo={i * 0.1} className="group relative rounded-2xl border border-aurum/25 bg-noir/40 p-6 backdrop-blur-sm">
+            <li key={p.slug} data-rivela="3d" data-ritardo={i * 0.1} className="group relative rounded-2xl border border-aurum/25 bg-noir/40 p-6 backdrop-blur-sm">
               <div className="aspect-[4/5] w-full overflow-hidden rounded-xl">
                 <ProductRender visual={p.visual} etichetta={p.visual.kind === "tin" ? p.nome : undefined} className="h-full w-full transition-transform duration-700 group-hover:scale-[1.04]" titolo={p.nome} sizes="(min-width:768px) 30vw, 90vw" />
               </div>
               <p className="etichetta mt-4 text-aurum">{p.sottotitolo}</p>
-              <h3 className="mt-2 font-display text-3xl">
+              <h3 className="mt-2 font-display text-[34px] leading-tight font-semibold">
                 <Link href={urlProdotto(p)} className="after:absolute after:inset-0">
                   {p.nome}
                 </Link>
@@ -277,7 +287,7 @@ export function RegaliAziendali() {
         </div>
         <div data-rivela className="rounded-2xl border border-filetto bg-velluto p-6 md:p-10 lg:col-span-7">
           <p className="etichetta text-aurum">Risposta entro 24 ore</p>
-          <p className="mt-2 mb-8 font-display text-3xl">Cinque campi. Al resto pensiamo noi.</p>
+          <p className="mt-2 mb-8 font-display text-[34px] leading-tight font-semibold">Cinque campi. Al resto pensiamo noi.</p>
           <LeadForm tipo="aziendale" />
         </div>
       </div>

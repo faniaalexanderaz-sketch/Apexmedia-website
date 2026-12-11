@@ -1,3 +1,4 @@
+import { TitoloOro } from "@/components/ui/TitoloOro";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCatalogo, getCategoria, getProdotti, getProdotto } from "@/lib/catalog";
@@ -170,7 +171,7 @@ export default async function Pagina({ params }: PageProps<"/boutique/[categoria
             </div>
             <div className="lg:col-span-5">
               <p className="etichetta text-aurum">{cat.nome}</p>
-              <h1 className="titolo mt-3 text-[clamp(2.8rem,5.5vw,5rem)]">{p.nome}</h1>
+              <h1 className="titolo mt-3 text-[clamp(3.2rem,6.2vw,6.2rem)]"><TitoloOro testo={p.nome} /></h1>
               <p className="mt-3 text-[16px] text-avorio/85">{p.sottotitolo}</p>
               <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-y border-filetto py-5 text-[14px]">
                 <div>

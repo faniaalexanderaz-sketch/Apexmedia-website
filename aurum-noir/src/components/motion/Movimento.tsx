@@ -92,6 +92,22 @@ export function Movimento() {
                     scrollTrigger: st,
                   },
                 );
+              } else if (tipo === "3d") {
+                // la carta si alza dal tavolo: ruota in avanti in prospettiva
+                gsap.fromTo(
+                  el,
+                  { opacity: 0, y: 110, rotationX: -38, transformPerspective: 1200, transformOrigin: "50% 0%" },
+                  {
+                    opacity: 1,
+                    y: 0,
+                    rotationX: 0,
+                    duration: 1.5,
+                    ease: "expo.out",
+                    delay: ritardo,
+                    scrollTrigger: st,
+                    clearProps: "transform",
+                  },
+                );
               } else {
                 gsap.fromTo(
                   el,
@@ -108,27 +124,62 @@ export function Movimento() {
               }
             });
 
-            // --- titoli in maschera, riga per riga ---
+            // --- titoli: ogni lettera si ribalta in 3D dal basso ---
             if (!ridotto) {
               gsap.utils.toArray<HTMLElement>("[data-split]").forEach((el) => {
                 SplitText.create(el, {
-                  type: "lines",
-                  mask: "lines",
+                  type: "words,chars",
+                  charsClass: "car",
                   autoSplit: true,
-                  onSplit: (self) =>
-                    gsap.from(self.lines, {
-                      yPercent: 105,
-                      duration: 1.2,
-                      stagger: 0.09,
+                  onSplit: (self) => {
+                    gsap.set(self.words, { perspective: 800 });
+                    return gsap.from(self.chars, {
+                      opacity: 0,
+                      yPercent: 40,
+                      rotationX: -95,
+                      transformOrigin: "50% 100% -20px",
+                      duration: 1.25,
+                      stagger: 0.022,
                       ease: "expo.out",
                       scrollTrigger: {
                         trigger: el,
                         start: "top 88%",
                         once: true,
                       },
-                    }),
+                    });
+                  },
                 });
               });
+
+              // --- profondità: le foto ruotano piano mentre attraversano lo schermo ---
+              gsap.utils.toArray<HTMLElement>("[data-profondita]").forEach((el) => {
+                const forza = Number(el.dataset.profondita || 1);
+                gsap.fromTo(
+                  el,
+                  { rotationY: -9 * forza, rotationX: 7 * forza, transformPerspective: 1400 },
+                  {
+                    rotationY: 9 * forza,
+                    rotationX: -7 * forza,
+                    ease: "none",
+                    scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.6 },
+                  },
+                );
+              });
+
+              // --- hero: la foto si allontana in prospettiva scorrendo ---
+              const hero = document.querySelector<HTMLElement>("[data-hero-foto]");
+              if (hero) {
+                gsap.to(hero, {
+                  rotationX: 14,
+                  scale: 0.86,
+                  yPercent: 12,
+                  opacity: 0.35,
+                  transformPerspective: 1200,
+                  transformOrigin: "50% 100%",
+                  ease: "none",
+                  scrollTrigger: { trigger: hero.closest("section"), start: "top top", end: "bottom top", scrub: 0.5 },
+                });
+              }
             }
           });
           ScrollTrigger.refresh();

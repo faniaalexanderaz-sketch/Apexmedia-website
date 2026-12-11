@@ -64,6 +64,16 @@ npm run shopify:csv  # esporta il catalogo in shopify-prodotti.csv (da importare
 Senza `LEAD_WEBHOOK_URL` o `RESEND_API_KEY` i moduli rispondono "ricevuto" ma la richiesta finisce solo nei log di Vercel:
 configurarne almeno uno prima di fare traffico.
 
+## Stile
+
+- Caratteri: **Bodoni Moda** (titoli, spessi), **Cinzel** (maiuscole incise: menu, etichette, bottoni),
+  **Pinyon Script** (firma in oro, solo accenti), **Jost** (testi). Definiti in `src/app/layout.tsx` e `globals.css`.
+- Oro: la parola in corsivo dei titoli è in lamina d'oro (`--oro-lamina`), cornici dorate sulle foto (`.cornice-oro`).
+- 3D: carte e foto si inclinano col mouse (`components/motion/Tilt3D.tsx`), le carte entrano ruotando
+  (`data-rivela="3d"`), le foto delle categorie ruotano scorrendo (`data-profondita`), le lettere dei titoli si
+  ribaltano (hero in CSS, gli altri con SplitText in `Movimento.tsx`), l'hero si allontana in prospettiva.
+- Cambio pagina: sipario oro + velluto nero con il monogramma (`PageVeil.tsx`), circa 0,8 s.
+
 ## Velocità
 
 Tolti l'intro di 2,2 s, la latta 3D dell'hero, il video e lo smooth scroll (Lenis): la home è leggibile e cliccabile subito.

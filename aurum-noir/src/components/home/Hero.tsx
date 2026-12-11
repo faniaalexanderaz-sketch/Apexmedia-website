@@ -3,6 +3,7 @@ import { SITO } from "@/lib/site";
 import { Link } from "../motion/TransitionLink";
 import { IconaFreccia } from "../ui/Icone";
 import { Lettere } from "./Lettere";
+import { Tilt3D } from "../motion/Tilt3D";
 
 const ALT = "Latta di caviale AURUM NOIR aperta sul ghiaccio, con cucchiaino in madreperla";
 
@@ -31,20 +32,22 @@ function FotoHero() {
 export function Hero() {
   return (
     <section className="relative isolate flex min-h-[100svh] overflow-hidden lg:min-h-[720px]" aria-labelledby="hero-titolo">
-      <div className="absolute inset-0 -z-10 lg:left-[26%]">
-        <FotoHero />
+      <div className="absolute inset-0 -z-10 overflow-hidden lg:left-[26%]" data-hero-foto>
+        <Tilt3D className="absolute inset-y-[-3%] left-0 right-[-3%]" gradi={3.5} riflesso={false} globale>
+          <FotoHero />
+        </Tilt3D>
         {/* leggibilità: scuro in alto e in basso sul telefono, a sinistra sul computer */}
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,11,0.9)_0%,rgba(10,10,11,0.35)_34%,rgba(10,10,11,0.15)_52%,rgba(10,10,11,0.92)_82%,#0A0A0B_100%)] lg:bg-[linear-gradient(90deg,#0A0A0B_0%,rgba(10,10,11,0.75)_14%,rgba(10,10,11,0.1)_42%,transparent_70%),linear-gradient(0deg,#0A0A0B_0%,transparent_22%)]" />
       </div>
-      <div className="wrap relative flex w-full flex-col justify-between pt-[calc(var(--header-h)+28px)] pb-10 lg:justify-center lg:pt-[var(--header-h)] lg:pb-0">
-        <div className="relative z-10 lg:max-w-[46rem]">
-          <p className="etichetta entra mb-5 text-aurum" style={{ "--ritardo-entra": "0.1s" } as React.CSSProperties}>
+      <div className="wrap relative flex w-full flex-col justify-between pt-[calc(var(--header-h)+28px)] pb-10 lg:justify-center lg:pt-[calc(var(--header-h)+40px)] lg:pb-16">
+        <div className="relative z-10 lg:max-w-[60rem]">
+          <p className="firma entra mb-2 text-[clamp(2rem,2.8vw,2.7rem)]" style={{ "--ritardo-entra": "0.1s" } as React.CSSProperties}>
             Maison de l&apos;Exceptionnel
           </p>
           <div id="hero-titolo">
             <Lettere
-              className="titolo text-[clamp(2.6rem,5.5vw,6.6rem)]"
-              righe={[[{ t: "L'oro nero.", em: true }], [{ t: "E tutto ciò che merita" }], [{ t: "di stargli accanto." }]]}
+              className="titolo text-[clamp(3.3rem,6.1vw,7.3rem)] lg:[&_.incisa]:whitespace-nowrap"
+              righe={[[{ t: "L'oro nero.", em: true }], [{ t: "E tutto ciò che merita", incisa: true }], [{ t: "di stargli accanto." }]]}
             />
           </div>
           <p className="entra mt-7 hidden max-w-[34rem] text-lg leading-relaxed text-avorio/85 lg:block">{SITO.sottotitolo}</p>

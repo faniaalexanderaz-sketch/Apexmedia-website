@@ -5,7 +5,11 @@ import { gsap } from "@/lib/gsap";
 import { paginaCambiata, registraVelo } from "./transizione";
 import { Monogramma } from "../brand/Logo";
 
-/** Velo liquido dorato che scende, copre e svela la nuova pagina (≈600 ms in tutto). */
+/**
+ * Cambio pagina in due sipari: una colata d'oro e, subito dietro, un velluto nero con il monogramma
+ * in lamina d'oro che si avvicina in prospettiva. All'uscita i sipari salgono e la pagina nuova
+ * emerge leggermente inclinata. Circa 0,8 s in tutto.
+ */
 export function PageVeil() {
   const ref = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
@@ -13,23 +17,38 @@ export function PageVeil() {
 
   useEffect(() => {
     const el = ref.current!;
+    const oro = el.querySelector("[data-oro]");
+    const nero = el.querySelector("[data-nero]");
     const mono = el.querySelector("[data-mono]");
+    const filo = el.querySelector("[data-filo]");
     registraVelo({
       copri: () =>
         new Promise((ok) => {
-          gsap.set(el, { yPercent: -110, visibility: "visible" });
-          gsap.set(mono, { opacity: 0, scale: 0.92 });
+          gsap.set(el, { visibility: "visible" });
+          gsap.set([oro, nero], { yPercent: 110 });
+          gsap.set(mono, { opacity: 0, scale: 0.7, rotationX: 55, transformPerspective: 900 });
+          gsap.set(filo, { scaleX: 0 });
           gsap
             .timeline({ onComplete: () => ok() })
-            .to(el, { yPercent: 0, duration: 0.3, ease: "power3.inOut" })
-            .to(mono, { opacity: 1, scale: 1, duration: 0.15, ease: "power2.out" }, "-=0.1");
+            .to(oro, { yPercent: 0, duration: 0.34, ease: "power3.inOut" })
+            .to(nero, { yPercent: 0, duration: 0.34, ease: "power3.inOut" }, 0.07)
+            .to(mono, { opacity: 1, scale: 1, rotationX: 0, duration: 0.3, ease: "power3.out" }, 0.22)
+            .to(filo, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 0.24);
         }),
       svela: () =>
         new Promise((ok) => {
+          const main = document.getElementById("contenuto");
           gsap
             .timeline({ onComplete: () => (gsap.set(el, { visibility: "hidden" }), ok()) })
-            .to(mono, { opacity: 0, duration: 0.1 })
-            .to(el, { yPercent: 112, duration: 0.34, ease: "power3.inOut" }, "<");
+            .to(mono, { opacity: 0, scale: 1.15, duration: 0.2, ease: "power2.in" })
+            .to(nero, { yPercent: -110, duration: 0.38, ease: "power3.inOut" }, 0.08)
+            .to(oro, { yPercent: -110, duration: 0.38, ease: "power3.inOut" }, 0.15)
+            .fromTo(
+              main,
+              { rotationX: 6, y: 40, transformPerspective: 1400, transformOrigin: "50% 0%" },
+              { rotationX: 0, y: 0, duration: 0.7, ease: "expo.out", clearProps: "transform" },
+              0.12,
+            );
         }),
     });
     return () => registraVelo(null);
@@ -45,22 +64,16 @@ export function PageVeil() {
   }, [pathname]);
 
   return (
-    <div ref={ref} aria-hidden="true" className="pointer-events-none fixed inset-x-0 -top-[10vh] z-[90] h-[120vh]" style={{ visibility: "hidden" }}>
-      <div className="absolute inset-x-0 top-0 bottom-[110px]" style={{ background: "linear-gradient(180deg,#7a5e22 0%,#c9a24b 45%,#e8d3a0 75%,#c9a24b 100%)" }} />
-      <svg className="absolute inset-x-0 bottom-0 h-[112px] w-full" viewBox="0 0 1440 112" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="velo-colata" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#c9a24b" />
-            <stop offset="1" stopColor="#8a6d2c" />
-          </linearGradient>
-        </defs>
-        <path
-          fill="url(#velo-colata)"
-          d="M0 0h1440v38c-40 0-52 30-74 30s-30-22-64-22-38 52-70 52-36-48-78-48-50 20-92 20-48-34-96-34-40 60-80 60-44-58-92-58-52 24-96 24-44-40-90-40-42 70-78 70-40-66-84-66-56 30-100 30S96 22 64 22 20 40 0 40z"
-        />
-      </svg>
-      <div data-mono className="absolute inset-0 grid place-items-center pb-[110px]">
-        <Monogramma className="h-16 w-auto opacity-90 [filter:brightness(0.08)]" titolo="" />
+    <div ref={ref} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[90] overflow-hidden" style={{ visibility: "hidden" }}>
+      <div data-oro className="absolute inset-0" style={{ background: "linear-gradient(170deg,#7a5e22 0%,#c9a24b 35%,#f1dfae 55%,#c9a24b 72%,#8a6d2c 100%)" }} />
+      <div data-nero className="absolute inset-0 grid place-items-center bg-noir">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_40%_at_50%_50%,rgba(201,162,75,0.16),transparent_70%)]" />
+        <div className="relative flex flex-col items-center gap-5">
+          <div data-mono>
+            <Monogramma className="h-20 w-auto text-perla drop-shadow-[0_6px_30px_rgba(201,162,75,0.45)] md:h-24" titolo="" />
+          </div>
+          <span data-filo className="block h-px w-40 origin-center" style={{ background: "linear-gradient(90deg,transparent,#e8d3a0,transparent)" }} />
+        </div>
       </div>
     </div>
   );
