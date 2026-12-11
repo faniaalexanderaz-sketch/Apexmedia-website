@@ -1,29 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Manrope } from "next/font/google";
+import { Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SITO } from "@/lib/sito";
 import { ANTICIPO, GIORNI_CONSEGNA, PACCHETTI, RATE } from "@/lib/offerta";
 import { ConsensoPigro } from "@/components/Pigri";
 
-// Archivo variabile con l'asse della larghezza (wdth): normale per i titoli, 125 per logo e numeri
-const archivo = Archivo({
+// Archivo ritagliato (src/app/fonts): solo peso 900, larghezza da 100 a 125 (righe "larghe").
+// Fatto con fontTools dal file di Google Fonts: 23 KB invece di 87 (il corsivo 27 invece di 99).
+const archivo = localFont({
   variable: "--font-archivo",
-  subsets: ["latin"],
-  weight: "variable",
-  style: "normal",
-  axes: ["wdth"],
+  src: [{ path: "./fonts/archivo-900.woff2", weight: "900", style: "normal" }],
+  declarations: [{ prop: "font-stretch", value: "100% 125%" }],
   display: "swap",
+  fallback: ["Arial Black", "Arial", "sans-serif"],
 });
 
 // Il corsivo serve a poche parole: si carica a parte, senza precaricarlo (la pagina parte prima)
-const archivoCorsivo = Archivo({
+const archivoCorsivo = localFont({
   variable: "--font-archivo-corsivo",
-  subsets: ["latin"],
-  weight: "variable",
-  style: "italic",
-  axes: ["wdth"],
+  src: [{ path: "./fonts/archivo-900-corsivo.woff2", weight: "900", style: "italic" }],
+  declarations: [{ prop: "font-stretch", value: "100% 125%" }],
   display: "swap",
   preload: false,
+  fallback: ["Arial Black", "Arial", "sans-serif"],
 });
 
 const manrope = Manrope({
