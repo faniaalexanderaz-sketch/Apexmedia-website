@@ -52,8 +52,13 @@ export function CartDrawer({ proposte }: { proposte: ProdottoCard[] }) {
           const f = p.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), input, select");
           if (!f.length) return;
           const primo = f[0], ultimo = f[f.length - 1];
-          if (e.shiftKey && document.activeElement === primo) (e.preventDefault(), ultimo.focus());
-          else if (!e.shiftKey && document.activeElement === ultimo) (e.preventDefault(), primo.focus());
+          if (e.shiftKey && document.activeElement === primo) {
+            e.preventDefault();
+            ultimo.focus();
+          } else if (!e.shiftKey && document.activeElement === ultimo) {
+            e.preventDefault();
+            primo.focus();
+          }
         }
       };
       window.addEventListener("keydown", tasto);

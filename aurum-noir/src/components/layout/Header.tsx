@@ -21,9 +21,12 @@ const VOCI = [
 
 export function Header({ demo }: { demo: boolean }) {
   const { righe, impulso } = useCarrello();
-  const [menu, setMenu] = useState(false);
-  const [solido, setSolido] = useState(false);
+  // il menu resta aperto solo sulla pagina in cui è stato aperto: cambiando rotta si chiude da sé
   const pathname = usePathname();
+  const [menuSu, setMenuSu] = useState<string | null>(null);
+  const menu = menuSu !== null && menuSu === pathname;
+  const setMenu = (v: boolean | ((m: boolean) => boolean)) => setMenuSu((typeof v === "function" ? v(menu) : v) ? pathname : null);
+  const [solido, setSolido] = useState(false);
   const pezzi = contaPezzi(righe);
 
   useEffect(() => {
@@ -34,14 +37,10 @@ export function Header({ demo }: { demo: boolean }) {
   }, []);
 
   useEffect(() => {
-    setMenu(false);
-  }, [pathname]);
-
-  useEffect(() => {
     scrollFermo(menu);
     document.documentElement.style.overflow = menu ? "hidden" : "";
     if (!menu) return;
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false);
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setMenuSu(null);
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
   }, [menu]);

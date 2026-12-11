@@ -1,9 +1,7 @@
 import { ImageResponse } from "next/og";
-import { renderToStaticMarkup } from "react-dom/server";
 import { getCatalogo, getProdotto } from "@/lib/catalog";
 import { varianteIngresso } from "@/lib/catalog/card";
 import { alKg, euro } from "@/lib/format";
-import { ProductRender } from "@/components/product/ProductRender";
 
 export const alt = "Aurum Noir";
 export const size = { width: 1200, height: 630 };
@@ -16,7 +14,6 @@ export async function generateStaticParams() {
 export default async function Immagine({ params }: { params: Promise<{ prodotto: string }> }) {
   const { prodotto } = await params;
   const p = await getProdotto(prodotto);
-  const svg = p ? renderToStaticMarkup(<ProductRender visual={p.visual} etichetta={p.visual.kind === "tin" ? p.nome : undefined} />) : "";
   const v = p ? varianteIngresso(p) : null;
   const prezzo = !p || !v ? "" : p.tipo === "servizio" ? `da ${euro(p.prezzoDa ?? v.prezzo)}` : p.modalita === "concierge" ? "Su allocazione" : `${euro(v.prezzo)} · ${v.label}${alKg(v.prezzo, v.grammi) ? ` · ${alKg(v.prezzo, v.grammi)}` : ""}`;
   return new ImageResponse(
@@ -31,8 +28,14 @@ export default async function Immagine({ params }: { params: Promise<{ prodotto:
           </div>
           <div style={{ fontSize: 20, color: "#B3A993" }}>Catena del freddo 0–4 °C · Consegna refrigerata 24/48 h</div>
         </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`} width={500} height={500} alt="" style={{ marginLeft: 8, marginTop: 1 }} />
+        {/* latta stilizzata: niente render React qui (next/og non accetta react-dom/server) */}
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 480, height: 500 }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 400, height: 400, borderRadius: 400, background: "linear-gradient(145deg, #E8D3A0, #C9A24B 45%, #6b5424)", boxShadow: "0 40px 80px rgba(0,0,0,0.6)" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 330, height: 330, borderRadius: 330, background: "radial-gradient(circle at 35% 30%, #2a2a2e, #0A0A0B 70%)", border: "2px solid rgba(232,211,160,0.5)" }}>
+              <div style={{ fontSize: 26, letterSpacing: 6, color: "#E8D3A0", textAlign: "center", maxWidth: 260, display: "flex" }}>{(p?.categoria ?? "").replace(/-/g, " ").toUpperCase()}</div>
+            </div>
+          </div>
+        </div>
       </div>
     ),
     size,

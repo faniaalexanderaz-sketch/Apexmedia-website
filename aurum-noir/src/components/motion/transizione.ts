@@ -5,7 +5,6 @@ import { gsap, Flip, riduciMovimento } from "@/lib/gsap";
 type Router = { push: (href: string) => void };
 
 let inCorso = false;
-let attesaRivela: ((v?: unknown) => void) | null = null;
 let velo: { copri: () => Promise<void>; svela: () => Promise<void> } | null = null;
 let volo: { slug: string; clone: HTMLElement } | null = null;
 let timerSicurezza: ReturnType<typeof setTimeout> | undefined;
@@ -46,7 +45,6 @@ export async function paginaCambiata() {
     await velo.svela();
     inCorso = false;
   }
-  attesaRivela?.();
 }
 
 /** Card → scheda: il render del prodotto vola nella sua nuova posizione. */
