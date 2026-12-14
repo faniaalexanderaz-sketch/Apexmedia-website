@@ -292,6 +292,29 @@
     disponibilita(giornoBadge, 1).then(function (r) { if (r.reale && r.giorni[iso(giornoBadge)] != null) mostraBadge(r.giorni[iso(giornoBadge)]); });
   }
 
+  /* ---------- testi cambiati dall'app (Il mio sito → Testi del sito) ----------
+     Solo testo: il disegno resta quello della pagina. */
+  if (C.testi) $$('[data-testo]').forEach(function (el) {
+    var t = C.testi[el.getAttribute('data-testo')];
+    if (t && String(t).trim()) el.textContent = String(t).trim();
+  });
+
+  /* ---------- negozio chiuso (Il mio sito → Negozio) ----------
+     Fascia scura in cima e cartellino girato su "Chiuso". */
+  var negozio = $('[data-negozio]');
+  if (negozio && C.negozio && C.negozio.chiuso) {
+    $('[data-negozio-testo]', negozio).textContent = String(C.negozio.messaggio || '').trim();
+    negozio.hidden = false;
+    document.body.classList.add('con-avviso');
+    var cart = $('[data-cartellino]');
+    if (cart) {
+      cart.classList.remove('aperto'); cart.classList.add('chiuso');
+      var st = $('.cartellino-stato span:last-child', cart), qd = $('.cartellino-quando', cart);
+      if (st) st.textContent = 'Oggi chiuso';
+      if (qd) qd.textContent = C.negozio.messaggio ? String(C.negozio.messaggio) : 'Puoi comunque richiedere un posto per i prossimi giorni.';
+    }
+  }
+
   /* ---------- avviso in evidenza (home) ----------
      Lo scrive e lo accende la titolare dall'app di gestione. Solo testo:
      niente HTML, niente link, il disegno resta quello del sito. */
@@ -561,7 +584,7 @@
       '@id': base + '/#coworking',
       name: C.azienda.marchio,
       legalName: C.azienda.ragioneSociale,
-      description: 'Coworking nel centro di Alessandria, ' + C.apertura.testo.toLowerCase() + ': postazioni a giornata, carnet e mensili con wi-fi in fibra e stampante incluse. Da ' + euro(C.listino[0].prezzo) + ' al giorno.',
+      description: 'Coworking nel centro di Alessandria, ' + C.apertura.testo.toLowerCase() + ': postazioni a giornata, carnet e mensili con wi-fi in fibra incluso. Da ' + euro(C.listino[0].prezzo) + ' al giorno.',
       areaServed: { '@type': 'City', name: C.azienda.citta },
       url: base + '/',
       logo: base + '/img/logo-quadrato.png',

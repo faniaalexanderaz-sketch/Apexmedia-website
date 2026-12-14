@@ -113,4 +113,13 @@ commit non tocca questa cartella.
   `click_whatsapp` con `origine: calcolatrici`. Foto: `node scripts/prepara-calcolatrici.mjs`.
 - Prezzi del coworking in `PREZZI_COWORKING` (pagina Chi siamo e banda in home).
 - Tolta la foto del tecnico al lavoro dalla pagina Chi siamo.
-- Da confermare: prezzi delle calcolatrici IVA compresa? Quanti ingressi nel carnet?
+- Confermati dalla titolare: prezzi IVA compresa, carnet da 10 ingressi, postazione fissa al mese.
+- Sfondo della home: calcolatrici e registratori Olivetti fatti con Nano Banana Pro (originali in
+  `assets/sfondo-home/`), trasparenti dietro il testo (`.hero-scena` in `globals.css`).
+- Logo: la B è quella originale di bagnarinocoworking.it, alta due righe (variante 3: BAGNARINO
+  sopra, "s.r.l. · Alessandria" sotto). Si rigenera con `python3 strumenti/logo.py`.
+- **Dati dall'app della titolare** (`src/lib/datiTitolare.ts`): negozio aperto o chiuso (fascia in
+  cima, `FasciaNegozio.tsx`), calcolatrici (prezzo, visibile, esaurita), le due frasi sotto il
+  titolo e i prezzi del coworking arrivano da `bagnarinocoworking.it/api/impostazioni?formato=srl`,
+  aggiornati ogni minuto (ISR). Indirizzo diverso: variabile `COWORKING_URL`. Se non risponde
+  valgono i dati di `site.ts`.

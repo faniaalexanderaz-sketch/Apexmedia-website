@@ -236,7 +236,7 @@ export const CALCOLATRICI: Calcolatrice[] = [
   { id: "logos-912", nome: "Olivetti Logos 912", prezzo: 145, tipo: "Calcolatrice scrivente da tavolo", foto: "/calcolatrici/logos-912.jpg" },
   { id: "logos-914t", nome: "Olivetti Logos 914T", prezzo: 170, tipo: "Calcolatrice scrivente da tavolo", foto: "/calcolatrici/logos-914t.jpg" },
 ];
-/** DA CONFERMARE con la titolare: i prezzi sono IVA compresa? Finché non lo dice, non scriviamo nulla. */
+/** Confermato dalla titolare (dicembre 2026): prezzi IVA compresa. Prezzo, visibilità ed "esaurita" si cambiano dall’app (src/lib/datiTitolare.ts). */
 export const NOTA_PREZZI_CALCOLATRICI = "Prezzi IVA compresa";
 
 export const testoWhatsAppCalcolatrice = (c: Calcolatrice) =>

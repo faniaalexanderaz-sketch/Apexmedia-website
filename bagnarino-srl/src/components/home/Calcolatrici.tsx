@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { CALCOLATRICI, NOTA_PREZZI_CALCOLATRICI, linkWhatsApp, testoWhatsAppCalcolatrice } from "@/config/site";
+import { NOTA_PREZZI_CALCOLATRICI, linkWhatsApp, testoWhatsAppCalcolatrice } from "@/config/site";
+import { datiTitolare } from "@/lib/datiTitolare";
 import { Button } from "@/components/ui/Button";
 import { Messaggio } from "@/components/ui/Icone";
 
@@ -8,7 +9,9 @@ import { Messaggio } from "@/components/ui/Icone";
  * Fascia scura per staccare dal resto, prezzo grande, un solo pulsante per modello:
  * WhatsApp con il messaggio già scritto (modello + prezzo).
  */
-export function Calcolatrici() {
+export async function Calcolatrici() {
+  const { calcolatrici } = await datiTitolare();
+  if (!calcolatrici.length) return null;
   return (
     <section id="calcolatrici" className="calcolatrici" aria-labelledby="titolo-calcolatrici">
       <div className="contenitore py-[clamp(64px,8vw,128px)]">
@@ -25,7 +28,7 @@ export function Calcolatrici() {
         </div>
 
         <ul className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2 md:gap-8">
-          {CALCOLATRICI.map((c, i) => (
+          {calcolatrici.map((c, i) => (
             <li key={c.id} className="calcolatrice">
               <div className="calcolatrice-foto">
                 <Image
@@ -49,6 +52,9 @@ export function Calcolatrici() {
                   </p>
                 </div>
                 {NOTA_PREZZI_CALCOLATRICI && <p className="mt-2 text-[13px] text-[color:var(--testo-2)]">{NOTA_PREZZI_CALCOLATRICI}</p>}
+                {c.esaurita ? (
+                  <p className="calcolatrice-esaurita mt-6">Esaurita</p>
+                ) : null}
                 <Button
                   href={linkWhatsApp(testoWhatsAppCalcolatrice(c))}
                   esterno
@@ -59,7 +65,7 @@ export function Calcolatrici() {
                   datiEvento={{ origine: "calcolatrici", modello: c.id }}
                   aria-label={`Chiedi la ${c.nome} su WhatsApp (si apre in una nuova scheda)`}
                 >
-                  Chiedila su WhatsApp
+                  {c.esaurita ? "Chiedi quando torna" : "Chiedila su WhatsApp"}
                 </Button>
               </div>
             </li>

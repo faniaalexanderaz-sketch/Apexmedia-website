@@ -69,7 +69,10 @@ inventarlo (niente numeri, recensioni o certificazioni). Lì stanno anche `CALCO
 scritti) e `PREZZI_COWORKING` (mezza giornata 10, giornata 20, carnet 180, mese 240, postazione fissa
 280). Grafiche delle calcolatrici: foto vere scontornate con Higgsfield (`assets/calcolatrici-originali/`)
 e composte con `node scripts/prepara-calcolatrici.mjs` (fondo bianco, marchio Olivetti ufficiale in alto).
-Titolo della home voluto da Alex: "Bagnarino s.r.l. Assistenza registratori di cassa." Colori: carta
+Titolo della home voluto da Alex: "Bagnarino s.r.l. Assistenza registratori di cassa." Logo: la B
+originale di bagnarinocoworking.it, alta due righe (variante 3 di `strumenti/logo.py`). Negozio
+aperto/chiuso, calcolatrici, frasi in alto e prezzi coworking li cambia la titolare dall'app del
+coworking (`/gestione` → Il mio sito) e il sito li legge ogni minuto (`src/lib/datiTitolare.ts`). Colori: carta
 #F1EBE0, inchiostro #1B2A3A, ocra #C9973B; titoli Archivo, testi Instrument Sans, dati IBM Plex Mono.
 Marchio Olivetti ufficiale, non ritoccarlo.
 

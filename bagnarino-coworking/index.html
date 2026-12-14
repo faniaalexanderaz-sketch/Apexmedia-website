@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="format-detection" content="telephone=no, address=no, email=no, date=no">
-  <title>Coworking Alessandria centro · Scrivania da €25 al giorno | Bagnarino</title>
-  <meta name="description" content="Coworking in centro ad Alessandria, aperto tutti i giorni su prenotazione. Scrivania, wi-fi in fibra e stampante incluse: €25 al giorno. Richiedi il posto online, paghi in sede.">
+  <title>Coworking Alessandria centro · Scrivania da €20 al giorno | Bagnarino</title>
+  <meta name="description" content="Coworking in centro ad Alessandria, aperto tutti i giorni su prenotazione. Scrivania e wi-fi in fibra inclusi: €20 al giorno, IVA compresa. Richiedi il posto online, paghi in sede.">
   <link rel="canonical" href="/">
   <meta name="theme-color" content="#111922">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="Bagnarino Coworking">
-  <meta property="og:title" content="Coworking in centro ad Alessandria · da €25 al giorno">
-  <meta property="og:description" content="Scrivania, wi-fi in fibra e stampante incluse. Aperto tutti i giorni su prenotazione: richiedi il posto online in 30 secondi, paghi quando arrivi.">
+  <meta property="og:title" content="Coworking in centro ad Alessandria · da €20 al giorno">
+  <meta property="og:description" content="Scrivania e wi-fi in fibra inclusi. Aperto tutti i giorni su prenotazione: richiedi il posto online in 30 secondi, paghi quando arrivi.">
   <meta property="og:url" content="/">
   <meta property="og:image" content="/img/og-bagnarino-coworking.jpg">
   <meta property="og:image:width" content="1200">
@@ -31,15 +31,15 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="apple-touch-icon" href="/img/favicon-180.png">
   <link rel="manifest" href="/site.webmanifest">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bagnarinocoworking.it/#sito","name":"Bagnarino Coworking","alternateName":"Bagnarino","url":"https://bagnarinocoworking.it/","inLanguage":"it-IT"},{"@type":"Organization","@id":"https://bagnarinocoworking.it/#azienda","name":"Bagnarino Coworking","legalName":"Bagnarino S.r.l.","url":"https://bagnarinocoworking.it/","logo":{"@type":"ImageObject","url":"https://bagnarinocoworking.it/img/logo-quadrato.png","width":600,"height":600}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bagnarinocoworking.it/#sito","name":"Bagnarino Coworking","alternateName":"Bagnarino","url":"https://bagnarinocoworking.it/","inLanguage":"it-IT"},{"@type":"Organization","@id":"https://bagnarinocoworking.it/#azienda","name":"Bagnarino Coworking","legalName":"Bagnarino s.r.l.","url":"https://bagnarinocoworking.it/","logo":{"@type":"ImageObject","url":"https://bagnarinocoworking.it/img/logo-quadrato.png","width":600,"height":600}}]}</script>
 
   <link rel="preload" href="/fonts/fraunces-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/img/foto/spazio-verticale-828.webp" media="(max-width: 760px)" fetchpriority="high">
   <link rel="preload" as="image" href="/img/foto/spazio-1344.webp" media="(min-width: 761px)" fetchpriority="high">
-  <link rel="stylesheet" href="/styles.css?v=dafb0145">
+  <link rel="stylesheet" href="/styles.css?v=aeba01d4">
 
-  <script src="/config.js?v=a0a0dd27"></script>
+  <script src="/config.js?v=7c041ba4"></script>
   <script src="/cookie.js?v=47481c84" defer></script>
   <script src="/api/impostazioni" defer></script>
   <script>
@@ -49,7 +49,7 @@
       setTimeout(function () { document.documentElement.classList.remove('anim-attesa'); }, 1500);
     }
   </script>
-  <script src="/main.js?v=25dbc4d4" defer></script>
+  <script src="/main.js?v=af7c7ba8" defer></script>
   <script src="/vendor/gsap/gsap-bundle.min.js" defer></script>
   <script src="/animazioni.js?v=4424861a" defer></script>
 </head>
@@ -89,6 +89,7 @@
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 
 <!-- avviso in evidenza: testo e accensione dall'app di gestione (Sito → Avviso) -->
+<div class="negozio-chiuso" data-negozio role="status" hidden><p><strong>Oggi il negozio è chiuso.</strong> <span data-negozio-testo></span></p></div>
 <div class="avviso-home" data-avviso role="status" hidden><p data-avviso-testo></p></div>
 
 <header class="testata">
@@ -132,8 +133,8 @@
         <span class="sep" aria-hidden="true">·</span>
         <span><span data-cfg="azienda.indirizzo">Corso Lamarmora 46</span>, <span data-cfg="azienda.citta">Alessandria</span></span>
       </p>
-      <h1 class="apertura-titolo" id="titolo-apertura">Coworking in centro ad Alessandria, <em>da <span data-prezzo="giornata">€25</span> al giorno.</em></h1>
-      <p class="apertura-sotto"><span data-cfg="postazioni">8</span> postazioni nel negozio Olivetti di corso Lamarmora, attivo dal <span data-cfg="azienda.dal">1983</span>. Wi-fi in fibra e stampante incluse. Su prenotazione, tutti i giorni: richiedi il posto online, paghi in sede.</p>
+      <h1 class="apertura-titolo" id="titolo-apertura"><span data-testo="hero_titolo">Coworking in centro ad Alessandria,</span> <em>da <span data-prezzo="giornata">€20</span> al giorno.</em></h1>
+      <p class="apertura-sotto" data-testo="hero_sotto"><span data-cfg="postazioni">8</span> postazioni nel negozio Olivetti di corso Lamarmora, attivo dal <span data-cfg="azienda.dal">1983</span>. Wi-fi in fibra incluso. Su prenotazione, tutti i giorni: richiedi il posto online, paghi in sede.</p>
       <div class="apertura-cta">
         <a class="tasto" href="/prenota" data-pos="hero">
           <span class="tasto-faccia">Richiedi il tuo posto<span class="tasto-freccia" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span></span>
@@ -157,8 +158,8 @@
   <!-- nastro: le cose essenziali, che scorrono come un'insegna -->
   <div class="nastro" aria-hidden="true">
     <div class="nastro-binario">
-      <p class="nastro-traccia"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg>Wi-fi in fibra</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-printer"/></svg>Stampante Olivetti</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-banconota"/></svg>Paghi quando arrivi</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-calendar-x"/></svg>Disdici gratis</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-fattura"/></svg>Fattura a P. IVA</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-map-pin"/></svg>Dal 1983 in corso Lamarmora</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"></p>
-      <p class="nastro-traccia"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg>Wi-fi in fibra</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-printer"/></svg>Stampante Olivetti</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-banconota"/></svg>Paghi quando arrivi</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-calendar-x"/></svg>Disdici gratis</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-fattura"/></svg>Fattura a P. IVA</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-map-pin"/></svg>Dal 1983 in corso Lamarmora</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"></p>
+      <p class="nastro-traccia"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg>Wi-fi in fibra</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-banconota"/></svg>Paghi quando arrivi</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-calendar-x"/></svg>Disdici gratis</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-fattura"/></svg>Fattura a P. IVA</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-map-pin"/></svg>Dal 1983 in corso Lamarmora</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"></p>
+      <p class="nastro-traccia"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg>Wi-fi in fibra</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-banconota"/></svg>Paghi quando arrivi</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-calendar-x"/></svg>Disdici gratis</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-fattura"/></svg>Fattura a P. IVA</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-map-pin"/></svg>Dal 1983 in corso Lamarmora</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"></p>
     </div>
   </div>
   </div>
@@ -318,7 +319,7 @@
   <section class="sezione negozio" id="negozio" aria-labelledby="negozio-titolo">
     <div class="contenitore neg">
       <figure class="neg-foto">
-        <img src="/img/foto/esterno-960.webp" srcset="/img/foto/esterno-560.webp 560w, /img/foto/esterno-960.webp 960w" sizes="(min-width: 900px) 620px, 100vw" width="960" height="960" loading="lazy" decoding="async" alt="L’ingresso del negozio Bagnarino in corso Lamarmora 46: la porta con l’insegna Bagnarino S.r.l. e i vasi rossi">
+        <img src="/img/foto/esterno-960.webp" srcset="/img/foto/esterno-560.webp 560w, /img/foto/esterno-960.webp 960w" sizes="(min-width: 900px) 620px, 100vw" width="960" height="960" loading="lazy" decoding="async" alt="L’ingresso del negozio Bagnarino in corso Lamarmora 46: la porta con l’insegna Bagnarino s.r.l. e i vasi rossi">
         <svg class="neg-segno" viewBox="0 0 480 480" aria-hidden="true" data-segno>
           <path d="M214 132 C176 128 138 150 126 196" pathLength="1" class="neg-freccia"/>
           <path d="M116 184 L126 198 L139 186" pathLength="1" class="neg-punta"/>
@@ -328,8 +329,8 @@
 
       <div class="neg-testo">
         <p class="occhiello"><span>02</span>Il negozio</p>
-        <h2 id="negozio-titolo" class="titolo-sezione neg-titolo">Coworking nel negozio Olivetti <em>di corso Lamarmora.</em></h2>
-        <p class="neg-lead">Bagnarino vende e assiste macchine per l’ufficio dal <span data-cfg="azienda.dal">1983</span>. Oggi il negozio ospita anche <span data-cfg="postazioni">8</span> postazioni di coworking, prenotabili a giornata, a carnet o al mese.</p>
+        <h2 id="negozio-titolo" class="titolo-sezione neg-titolo"><span data-testo="negozio_titolo">Coworking nel negozio Olivetti</span> <em>di corso Lamarmora.</em></h2>
+        <p class="neg-lead" data-testo="negozio_testo">Bagnarino vende e assiste macchine per l’ufficio dal <span data-cfg="azienda.dal">1983</span>. Oggi il negozio ospita anche <span data-cfg="postazioni">8</span> postazioni di coworking, prenotabili a giornata, a carnet o al mese.</p>
 
         <div class="neg-info">
           <div class="cartellino aperto" data-cartellino>
@@ -362,14 +363,14 @@
     <div class="contenitore olivetti-griglia">
       <p class="olivetti-targa"><span class="targa-olivetti"><img src="/img/olivetti.png" alt="Olivetti" width="366" height="130" loading="lazy"></span><span>Concessionario ufficiale</span></p>
       <div class="olivetti-testo">
-        <h2 id="olivetti-titolo" class="olivetti-titolo">Vendita e assistenza per l’ufficio, in sede.</h2>
-        <p>Stampanti, registratori di cassa e consumabili, con assistenza tecnica in negozio.</p>
+        <h2 id="olivetti-titolo" class="olivetti-titolo" data-testo="olivetti_titolo">Vendita e assistenza per l’ufficio, in sede.</h2>
+        <p data-testo="olivetti_testo">Registratori di cassa, calcolatrici Olivetti e consumabili, con assistenza in negozio.</p>
       </div>
       <ul class="olivetti-voci">
-        <li><svg class="ico" aria-hidden="true"><use href="#i-printer"/></svg><span>Stampanti e multifunzione</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg><span>Calcolatrici Olivetti</span></li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-banconota"/></svg><span>Registratori di cassa</span></li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-chiave"/></svg><span>Assistenza e riparazioni</span></li>
-        <li><svg class="ico" aria-hidden="true"><use href="#i-fattura"/></svg><span>Carta, toner e accessori</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-fattura"/></svg><span>Carta, rotoli e accessori</span></li>
       </ul>
     </div>
   </aside>
@@ -380,16 +381,16 @@
       <div class="testa-sezione">
         <p class="occhiello"><span>03</span>Listino</p>
         <h2 id="prezzi-titolo" class="titolo-sezione">Postazioni a giornata, <em>a carnet o mensili.</em></h2>
-        <p class="intro-sezione">Ogni formula include postazione, wi-fi in fibra, stampe e scansioni. Il pagamento avviene in sede.</p>
+        <p class="intro-sezione" data-testo="prezzi_intro">Ogni formula include postazione, wi-fi in fibra, stampe e scansioni. Prezzi IVA compresa, il pagamento avviene in sede.</p>
       </div>
 
       <!-- le colonne si generano da config.js (listino); questo è il contenuto
            di partenza per chi non esegue JavaScript -->
       <div class="prezzi" data-listino>
-        <article class="prezzo prezzo-giornata"><div class="prezzo-testa"><h3 class="prezzo-nome">Giornata</h3></div><p class="prezzo-cifra"><span class="prezzo-valuta">€</span><span class="prezzo-valore">25</span><span class="prezzo-unita">al giorno</span></p><a class="btn btn-largo btn-prezzo" href="/prenota?pacchetto=giornata">Richiedi il tuo posto</a></article>
-        <article class="prezzo prezzo-carnet"><div class="prezzo-testa"><h3 class="prezzo-nome">Carnet 10 ingressi</h3></div><p class="prezzo-cifra"><span class="prezzo-valuta">€</span><span class="prezzo-valore">200</span><span class="prezzo-unita">10 giornate</span></p><a class="btn btn-largo btn-prezzo" href="/prenota?pacchetto=carnet">Richiedi il tuo posto</a></article>
-        <article class="prezzo prezzo-mese_flessibile prezzo-evidenza"><div class="prezzo-testa"><h3 class="prezzo-nome">Mese flessibile</h3></div><p class="prezzo-cifra"><span class="prezzo-valuta">€</span><span class="prezzo-valore">270</span><span class="prezzo-unita">al mese</span></p><a class="btn btn-largo btn-pieno btn-prezzo-top" href="/prenota?pacchetto=mese_flessibile">Richiedi il tuo posto</a></article>
-        <article class="prezzo prezzo-mese_fisso"><div class="prezzo-testa"><h3 class="prezzo-nome">Mese, postazione fissa</h3></div><p class="prezzo-cifra"><span class="prezzo-valuta">€</span><span class="prezzo-valore">320</span><span class="prezzo-unita">al mese</span></p><a class="btn btn-largo btn-prezzo" href="/prenota?pacchetto=mese_fisso">Richiedi il tuo posto</a></article>
+        <article class="prezzo prezzo-giornata"><div class="prezzo-testa"><h3 class="prezzo-nome">Giornata</h3></div><p class="prezzo-cifra"><span class="prezzo-valuta">€</span><span class="prezzo-valore">20</span><span class="prezzo-unita">al giorno</span></p><a class="btn btn-largo btn-prezzo" href="/prenota?pacchetto=giornata">Richiedi il tuo posto</a></article>
+        <article class="prezzo prezzo-carnet"><div class="prezzo-testa"><h3 class="prezzo-nome">Carnet 10 ingressi</h3></div><p class="prezzo-cifra"><span class="prezzo-valuta">€</span><span class="prezzo-valore">180</span><span class="prezzo-unita">10 giornate</span></p><a class="btn btn-largo btn-prezzo" href="/prenota?pacchetto=carnet">Richiedi il tuo posto</a></article>
+        <article class="prezzo prezzo-mese_flessibile prezzo-evidenza"><div class="prezzo-testa"><h3 class="prezzo-nome">Mese flessibile</h3></div><p class="prezzo-cifra"><span class="prezzo-valuta">€</span><span class="prezzo-valore">240</span><span class="prezzo-unita">al mese</span></p><a class="btn btn-largo btn-pieno btn-prezzo-top" href="/prenota?pacchetto=mese_flessibile">Richiedi il tuo posto</a></article>
+        <article class="prezzo prezzo-mese_fisso"><div class="prezzo-testa"><h3 class="prezzo-nome">Mese, postazione fissa</h3></div><p class="prezzo-cifra"><span class="prezzo-valuta">€</span><span class="prezzo-valore">280</span><span class="prezzo-unita">al mese</span></p><a class="btn btn-largo btn-prezzo" href="/prenota?pacchetto=mese_fisso">Richiedi il tuo posto</a></article>
       </div>
 
       <ul class="prezzi-garanzie">
@@ -410,7 +411,7 @@
       <div class="come-testa">
         <p class="occhiello occhiello-chiaro"><span>04</span>Come funziona</p>
         <h2 id="come-titolo" class="titolo-sezione come-titolo">Aperto tutti i giorni, <em>su prenotazione.</em></h2>
-        <p class="come-testo">Il Bagnarino non è un open space dove si entra e si esce. È uno spazio curato, dove ogni persona viene accolta di persona. Per questo lavoriamo solo su prenotazione: scegli giorno e orario, ti confermiamo la disponibilità in breve tempo e trovi tutto pronto al tuo arrivo.</p>
+        <p class="come-testo" data-testo="come_testo">Il Bagnarino non è un open space dove si entra e si esce. È uno spazio curato, dove ogni persona viene accolta di persona. Per questo lavoriamo solo su prenotazione: scegli giorno e orario, ti confermiamo la disponibilità in breve tempo e trovi tutto pronto al tuo arrivo.</p>
       </div>
       <ol class="come-passi">
         <li><h3>Scegli</h3><p>Giorno e fascia oraria, anche sabato e domenica.</p></li>
@@ -433,7 +434,7 @@
       </div>
       <div class="galleria-spazio" data-galleria aria-label="Foto dello spazio">
         <figure class="foto-cornice" data-foto-rivela data-foto-id="base-1">
-          <div class="foto-maschera"><img src="/img/foto/sala-stampa-720.webp" srcset="/img/foto/sala-stampa-720.webp 720w, /img/foto/sala-stampa-1280.webp 1280w" sizes="(min-width: 900px) 56vw, 100vw" width="1280" height="960" loading="lazy" decoding="async" alt="Le postazioni vicino alla finestra e l’angolo stampa con le multifunzione Olivetti"></div>
+          <div class="foto-maschera"><img src="/img/foto/sala-stampa-720.webp" srcset="/img/foto/sala-stampa-720.webp 720w, /img/foto/sala-stampa-1280.webp 1280w" sizes="(min-width: 900px) 56vw, 100vw" width="1280" height="960" loading="lazy" decoding="async" alt="Le postazioni vicino alla finestra, nella sala del coworking"></div>
           <figcaption><span>Le postazioni e l’angolo stampa</span><span>Foto dello spazio</span></figcaption>
         </figure>
         <figure class="foto-cornice" data-foto-rivela data-foto-id="base-2">
@@ -444,13 +445,13 @@
       <div class="servizi">
         <div class="servizi-testa">
           <h3 class="servizi-titolo">Servizi inclusi, <em>senza supplementi.</em></h3>
-          <p>Tutto quello che ti serve per lavorare è già nel prezzo, da <span data-prezzo="giornata">€25</span> al giorno.</p>
+          <p>Tutto quello che ti serve per lavorare è già nel prezzo, da <span data-prezzo="giornata">€20</span> al giorno.</p>
         </div>
         <ul class="servizi-griglia">
           <li class="servizio servizio-wifi" data-moto="onde"><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg></span><strong>Wi-fi in fibra</strong><span>Veloce e stabile, anche per le videochiamate</span></li>
           <li class="servizio servizio-verde" data-moto="salta"><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-scrivania"/></svg></span><strong>Scrivania tutta tua</strong><span>Divisa dalle altre da pannelli trasparenti</span></li>
           <li class="servizio servizio-petrolio" data-moto="spina"><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-presa"/></svg></span><strong>Presa elettrica</strong><span>Una a ogni postazione</span></li>
-          <li class="servizio servizio-sabbia" data-moto="scuoti"><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-printer"/></svg></span><strong>Stampe e scansioni</strong><span>Sulla multifunzione Olivetti</span></li>
+          <li class="servizio servizio-sabbia" data-moto="scuoti"><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-fattura"/></svg></span><strong>Stampe e scansioni</strong><span>Quando ti servono</span></li>
           <li class="servizio servizio-rosso" data-moto="gira"><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-chiave"/></svg></span><strong>Tecnico in negozio</strong><span>Se qualcosa non va, è a due passi</span></li>
           <li class="servizio servizio-caffe" data-moto="salta" data-cfg-attivo="servizi.caffe" hidden><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-caffe"/></svg></span><strong>Caffè</strong><span>Per la pausa, senza uscire</span></li>
           <li class="servizio servizio-petrolio" data-moto="gira" data-cfg-attivo="servizi.climatizzazione" hidden><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-termometro"/></svg></span><strong>Clima</strong><span>Fresco d’estate, caldo d’inverno</span></li>
@@ -495,7 +496,7 @@
             <li><div><strong>−10% in negozio</strong><span>Su carta, cartucce e accessori, per tutto il mese.</span></div></li>
             <li><div><strong>Rinnovi, risparmi</strong><span>Dal quarto mese di fila, €20 in meno al mese.</span></div></li>
           </ul>
-          <a class="bc-link" href="/prenota?pacchetto=mese_flessibile" data-pos="vantaggi-mese">Scegli il mese flessibile, <span data-prezzo="mese_flessibile">€270</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a class="bc-link" href="/prenota?pacchetto=mese_flessibile" data-pos="vantaggi-mese">Scegli il mese flessibile, <span data-prezzo="mese_flessibile">€240</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         </details>
         <div class="bc-azioni">
           <a class="tasto" href="/prenota?pacchetto=giornata" data-pos="fidelity"><span class="tasto-faccia">Richiedi il tuo posto<span class="tasto-freccia" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span></span></a>
@@ -543,25 +544,25 @@
           <h3 class="pc-card-titolo">Freelance e professionisti</h3>
           <p class="pc-card-testo">Postazione riservata, cassettiera personale, fattura intestata.</p>
           <a class="pc-cta" href="/prenota?pacchetto=mese_fisso" data-pos="perchi-freelance">
-            <span class="pc-prezzo"><span data-prezzo="mese_fisso">€320</span><small>al mese</small></span>
+            <span class="pc-prezzo"><span data-prezzo="mese_fisso">€280</span><small>al mese</small></span>
             <span class="pc-cta-testo">Richiedi il tuo posto<span class="pc-freccia" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span></span>
           </a>
         </li>
         <li class="profilo pc-card pc-burro" data-indice="02">
           <div class="pc-card-testa"><span class="pc-num">02</span><span class="pc-tipo">Mese flessibile</span></div>
           <h3 class="pc-card-titolo">Smart working</h3>
-          <p class="pc-card-testo">Una sede di lavoro stabile in centro, con wi-fi in fibra. Circa €13 al giorno.</p>
+          <p class="pc-card-testo">Una sede di lavoro stabile in centro, con wi-fi in fibra. Circa €11 al giorno.</p>
           <a class="pc-cta" href="/prenota?pacchetto=mese_flessibile" data-pos="perchi-remoto">
-            <span class="pc-prezzo"><span data-prezzo="mese_flessibile">€270</span><small>al mese</small></span>
+            <span class="pc-prezzo"><span data-prezzo="mese_flessibile">€240</span><small>al mese</small></span>
             <span class="pc-cta-testo">Richiedi il tuo posto<span class="pc-freccia" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span></span>
           </a>
         </li>
         <li class="profilo pc-card pc-salvia" data-indice="03">
           <div class="pc-card-testa"><span class="pc-num">03</span><span class="pc-tipo">Carnet 10 ingressi</span></div>
           <h3 class="pc-card-titolo">Studenti e praticanti</h3>
-          <p class="pc-card-testo">Un ambiente silenzioso per la sessione o l’esame di Stato. Con il carnet, €20 al giorno.</p>
+          <p class="pc-card-testo">Un ambiente silenzioso per la sessione o l’esame di Stato. Con il carnet, €18 al giorno.</p>
           <a class="pc-cta" href="/prenota?pacchetto=carnet" data-pos="perchi-studenti">
-            <span class="pc-prezzo"><span data-prezzo="carnet">€200</span><small>10 giornate</small></span>
+            <span class="pc-prezzo"><span data-prezzo="carnet">€180</span><small>10 giornate</small></span>
             <span class="pc-cta-testo">Richiedi il tuo posto<span class="pc-freccia" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span></span>
           </a>
         </li>
@@ -666,7 +667,7 @@
         </details>
         <details>
           <summary>Cosa devo portare?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-          <div class="faq-risposta"><p>Solo il computer. Scrivania, sedia, presa, wi-fi e stampante sono pronti.</p></div>
+          <div class="faq-risposta"><p>Solo il computer. Scrivania, sedia, presa e wi-fi sono pronti.</p></div>
         </details>
       </div>
     </div>
@@ -677,7 +678,7 @@
     <div class="contenitore finale-interno">
       <p class="apertura-sopra"><span class="posti"><span class="punto-vivo" aria-hidden="true"></span><span data-posti-oggi>Oggi: 4 posti liberi</span></span></p>
       <h2 id="finale-titolo">Inizia con una giornata,<br><em>senza impegno.</em></h2>
-      <p>La prima giornata costa <span data-prezzo="giornata">€25</span>: si paga in sede e la disdetta è gratuita.</p>
+      <p>La prima giornata costa <span data-prezzo="giornata">€20</span>: si paga in sede e la disdetta è gratuita.</p>
       <p class="offerta" data-cfg-attivo="offertaPrimaVolta.attiva" hidden><span data-cfg="offertaPrimaVolta.testo"></span></p>
       <div class="apertura-cta">
         <a class="btn btn-pieno btn-grande" href="/prenota?pacchetto=giornata" data-pos="finale">Richiedi il tuo posto
@@ -720,7 +721,7 @@
     </div>
   </div>
   <div class="contenitore piede-legale">
-    <p><span data-cfg="azienda.ragioneSociale">Bagnarino S.r.l.</span> · <span data-cfg="azienda.indirizzo">Corso Lamarmora 46</span>, <span data-cfg="azienda.cap">15121</span> <span data-cfg="azienda.citta">Alessandria</span> (<span data-cfg="azienda.provincia">AL</span>) · P. IVA <span data-cfg="azienda.piva">01588170066</span> · © <span data-anno>2026</span></p>
+    <p><span data-cfg="azienda.ragioneSociale">Bagnarino s.r.l.</span> · <span data-cfg="azienda.indirizzo">Corso Lamarmora 46</span>, <span data-cfg="azienda.cap">15121</span> <span data-cfg="azienda.citta">Alessandria</span> (<span data-cfg="azienda.provincia">AL</span>) · P. IVA <span data-cfg="azienda.piva">01588170066</span> · © <span data-anno>2026</span></p>
     <p>La foto di apertura è un’immagine illustrativa; l’ingresso e la sala sono dello spazio vero (la sala è stata ritoccata per mostrare le scrivanie). Il servizio fotografico definitivo arriverà a breve.</p>
   </div>
 </footer>

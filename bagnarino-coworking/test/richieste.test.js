@@ -48,18 +48,18 @@ const ctx = { adesso: ADESSO };
 /* cattura le email al posto di spedirle */
 function posta() { const lista = []; E.impostaTrasporto(m => { lista.push(m); }); return lista; }
 
-test('fasce: mattina e pomeriggio costano 12 euro, la giornata intera 25', async () => {
+test('fasce: mattina e pomeriggio costano 10 euro, la giornata intera 20', async () => {
   await nuovoDb();
   const m = await P.prenota(cliente({ fascia: 'mattina' }), ctx);
   const p = await P.prenota(cliente({ fascia: 'pomeriggio' }), ctx);
   const g = await P.prenota(cliente({ fascia: 'giornata' }), ctx);
   const senza = await P.prenota(cliente(), ctx);
-  assert.deepEqual([m.prezzo, p.prezzo, g.prezzo, senza.prezzo], [1200, 1200, 2500, 2500]);
+  assert.deepEqual([m.prezzo, p.prezzo, g.prezzo, senza.prezzo], [1000, 1000, 2000, 2000]);
   assert.deepEqual([m.nomeFascia, p.nomeFascia, g.nomeFascia, senza.fascia], ['Mattina', 'Pomeriggio', 'Giornata intera', 'giornata']);
   /* carnet e mensili valgono sempre per la giornata intera */
   const k = await P.prenota(cliente({ pacchetto: 'carnet', fascia: 'mattina', data: '2026-11-05' }), ctx);
   assert.equal(k.fascia, 'giornata');
-  assert.equal(k.prezzo, 20000);
+  assert.equal(k.prezzo, 18000);
 });
 
 test('fasce: la stessa scrivania può servire una persona la mattina e un’altra il pomeriggio', async () => {
@@ -352,7 +352,7 @@ test('passaggio dal database precedente: le prenotazioni esistenti restano valid
     INSERT INTO postazioni (nome) SELECT 'Postazione ' || g FROM generate_series(1, 8) g;
     INSERT INTO clienti (nome, cognome, email, telefono) VALUES ('Anna', 'Vecchia', 'anna@esempio.it', '3470000001');
     INSERT INTO prenotazioni (codice, cliente_id, pacchetto, data_inizio, data_fine, postazione_id, prezzo_centesimi, accettata)
-      VALUES ('BGN-AAAA', 1, 'giornata', '2026-11-04', '2026-11-04', 1, 2500, false);
+      VALUES ('BGN-AAAA', 1, 'giornata', '2026-11-04', '2026-11-04', 1, 2000, false);
     INSERT INTO occupazioni (postazione_id, data, prenotazione_id) VALUES (1, '2026-11-04', 1);
     INSERT INTO chiusure (data, motivo) VALUES ('2026-11-05', 'Ferie');
     INSERT INTO impostazioni (chiave, valore) VALUES ('config', '{"orari":{"apertura":"9:00","chiusura":"18:00","testoBreve":"Lun–Ven 9:00–18:00"},"postazioni":8}');

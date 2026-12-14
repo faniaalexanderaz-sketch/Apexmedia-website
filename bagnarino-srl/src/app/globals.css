@@ -1404,3 +1404,15 @@ html.gsap main .foto {
 @media (prefers-reduced-motion: reduce) {
   .calcolatrice-foto img { transition: none; }
 }
+
+/* calcolatrice esaurita: la titolare la segna dall'app */
+.calcolatrice-esaurita {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}

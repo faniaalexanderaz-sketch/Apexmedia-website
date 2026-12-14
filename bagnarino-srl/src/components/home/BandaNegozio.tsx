@@ -1,9 +1,11 @@
-import { PREZZI_COWORKING, SITO } from "@/config/site";
+import { SITO } from "@/config/site";
+import { datiTitolare } from "@/lib/datiTitolare";
 import { Button } from "@/components/ui/Button";
 import { Foto } from "@/components/ui/Foto";
 
 /** 4.6 — rimando al negozio e al coworking, con la foto vera dell'ingresso */
-export function BandaNegozio() {
+export async function BandaNegozio() {
+  const { prezziCoworking } = await datiTitolare();
   return (
     <section className="border-t border-[var(--linea)]" aria-labelledby="titolo-negozio">
       <div className="contenitore griglia items-center gap-y-10 py-16 md:py-24">
@@ -22,7 +24,7 @@ export function BandaNegozio() {
             {SITO.nomeBreve} è anche un negozio e uno spazio di coworking in centro.
           </h2>
           <p className="mt-5 text-[17px] text-[color:var(--testo-2)]">
-            Coworking da {PREZZI_COWORKING[0].prezzo} € la mezza giornata, {PREZZI_COWORKING[1].prezzo} € la giornata, IVA compresa.
+            Coworking da {prezziCoworking[0].prezzo} € la mezza giornata, {prezziCoworking[1].prezzo} € la giornata, IVA compresa.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button href="/bagnarino" variante="secondary" freccia>

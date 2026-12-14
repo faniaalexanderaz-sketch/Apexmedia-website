@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { NEGOZIO, NOTA_PREZZI_COWORKING, PREZZI_COWORKING, SITO } from "@/config/site";
+import { NEGOZIO, NOTA_PREZZI_COWORKING, SITO } from "@/config/site";
+import { datiTitolare } from "@/lib/datiTitolare";
 import { CtaBand } from "@/components/CtaBand";
 import { MappaAlClic } from "@/components/bagnarino/MappaAlClic";
 import { MarchioOlivetti } from "@/components/brand/MarchioOlivetti";
@@ -19,7 +20,8 @@ export const metadata: Metadata = {
 
 const via = SITO.indirizzo.via.charAt(0).toLowerCase() + SITO.indirizzo.via.slice(1);
 
-export default function ChiSiamo() {
+export default async function ChiSiamo() {
+  const { prezziCoworking } = await datiTitolare();
   return (
     <>
       {/* 5.1 — Apertura */}
@@ -114,7 +116,7 @@ export default function ChiSiamo() {
                   Postazioni e sala su prenotazione, aperto tutti i giorni con conferma diretta.
                 </p>
                 <dl className="mt-7 max-w-[24em] border-t border-[var(--linea)]">
-                  {PREZZI_COWORKING.map((p) => (
+                  {prezziCoworking.map((p) => (
                     <div key={p.voce} className="flex items-baseline justify-between gap-4 border-b border-[var(--linea)] py-3">
                       <dt>{p.voce}</dt>
                       <dd className="mono numeri font-medium">

@@ -5,6 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { SITO } from "@/config/site";
 import { Testata } from "@/components/layout/Testata";
+import { FasciaNegozio } from "@/components/layout/FasciaNegozio";
 import { PiedePagina } from "@/components/layout/PiedePagina";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { Rivela } from "@/components/layout/Rivela";
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Vai al contenuto
         </a>
+        <FasciaNegozio />
         <Testata />
         <main id="contenuto" tabIndex={-1} className="outline-none">
           {children}

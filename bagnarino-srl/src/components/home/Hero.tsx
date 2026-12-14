@@ -4,9 +4,11 @@ import { Button } from "@/components/ui/Button";
 import { MarchioOlivetti } from "@/components/brand/MarchioOlivetti";
 import { BottoneRichiamami } from "@/components/ui/BottoneRichiamami";
 import { PhoneLink } from "@/components/ui/PhoneLink";
+import { datiTitolare } from "@/lib/datiTitolare";
 
-export function Hero() {
+export async function Hero() {
   const voci = garanzie();
+  const { testi } = await datiTitolare();
   return (
     <section className="hero pt-8 md:pt-12" aria-labelledby="titolo-hero">
       {/* Sfondo: calcolatrici e registratori Olivetti (Nano Banana Pro), chiaro e semitrasparente */}
@@ -30,11 +32,8 @@ export function Hero() {
 
             <div className="entra-subito ritardo">
               {/* La promessa: resta subito sotto il titolo, prima del pulsante */}
-              <p className="hero-gancio mt-7 md:mt-9">Cassa ferma? Ti richiamiamo noi.</p>
-              <p className="testo-grande misura mt-4">
-                Vendita, assistenza e manutenzione di registratori di cassa telematici Olivetti. Un riferimento in città, con
-                una persona che risponde.
-              </p>
+              <p className="hero-gancio mt-7 md:mt-9">{testi.gancio}</p>
+              <p className="testo-grande misura mt-4">{testi.descrizione}</p>
               <div className="mt-8 flex flex-col gap-x-7 gap-y-4 sm:flex-row sm:items-center">
                 {/* Telefono: si chiama con un tocco. Computer: si lascia il numero. */}
                 <Button

@@ -40,13 +40,19 @@ Anche le feste (Natale, Pasquetta…) sono aperte finché non le chiudi tu: nel 
 **Prenotazioni** → tocca il nome → **Chiama** oppure **Scrivi su WhatsApp**. Il numero è già inserito.
 Dalla stessa pagina puoi annullare una prenotazione confermata: la persona riceve le scuse e il link per riprenotare.
 
-## Cambiare qualcosa sul sito
-In omino → **Il mio sito** puoi cambiare tre cose. Si vedono sul sito entro un minuto.
-- **Avviso in prima pagina**: una frase in cima al sito. Con l'interruttore la mostri o la nascondi.
+## Cambiare qualcosa sui tuoi siti
+In "Oggi", in basso, tocca la tessera **Il mio sito** (oppure omino → **Il mio sito**). Da lì cambi i due siti, quello del coworking e quello di Bagnarino s.r.l. Quello che salvi si vede entro un minuto.
+
+- **Negozio aperto o chiuso**: il riquadro grande in alto. Tocca **Chiuso**, scrivi se vuoi una frase (per esempio "Riapriamo lunedì alle 9") e **Salva**: in cima ai due siti compare "Oggi il negozio è chiuso". Per riaprire: tocca **Aperto** e **Salva**. Finché è chiuso lo vedi anche in cima a "Oggi". Per non ricevere prenotazioni del coworking in quei giorni, chiudili anche nel **Calendario**.
+- **Prezzi**: mezza giornata, giornata, carnet, mese, postazione fissa. Valgono sui due siti e per le prossime richieste.
+- **Testi del sito**: i titoli e le frasi principali del sito del coworking. Cambi le parole e salvi; con **Rimetti il testo di prima** torni al testo originale.
+- **Avviso in prima pagina**: una frase in cima al sito del coworking. Con l'interruttore la mostri o la nascondi.
 - **Foto dello spazio**: aggiungi una foto dal telefono, cambia l'ordine con Su e Giù, togline una.
 - **Telefono e WhatsApp**: i numeri dei pulsanti "Chiama" e "WhatsApp".
+- **Calcolatrici in vendita** (sito s.r.l.): il prezzo, se si vede sul sito, e **Esaurita** (resta sul sito con scritto "Esaurita").
+- **Frasi in alto** (sito s.r.l.): la frase e la descrizione sotto il titolo della prima pagina.
 
-Tutto il resto del sito (colori, testi, prezzi) non si può cambiare da qui: se serve, scrivi ad Apex Media.
+Colori, disegno e pagine nuove non si cambiano da qui: per quelli scrivi ad Apex Media.
 
 ## Ogni giorno, senza fare niente
 - Ogni sera ti arriva l'email **"Domani al coworking"** con chi arriva.
