@@ -6,7 +6,7 @@ export function elencoProdotti(prodotti: Prodotto[]) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Prodotti Olivetti da Bagnarino S.r.l., Alessandria",
+    name: "Prodotti Olivetti da Bagnarino s.r.l., Alessandria",
     numberOfItems: prodotti.length,
     itemListElement: prodotti.map((p, i) => ({
       "@type": "ListItem",

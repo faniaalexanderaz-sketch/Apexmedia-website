@@ -129,7 +129,7 @@ function componiEmail(r: Richiesta, id: number | null, salvata: boolean) {
   const oggetto = `Richiamare ${r.nome} (${etichettaTipo(r.tipo).toLowerCase()}) · ${numero}`;
   const html = `<!doctype html><html lang="it"><body style="margin:0;background:#F1EBE0;font-family:Arial,Helvetica,sans-serif;color:#1B2A3A">
 <div style="max-width:560px;margin:0 auto;padding:32px 24px">
-<p style="font-size:13px;letter-spacing:2px;text-transform:uppercase;margin:0 0 20px;color:#5C6068">Bagnarino S.r.l. · richiesta dal sito${id ? ` n. ${id}` : ""}</p>
+<p style="font-size:13px;letter-spacing:2px;text-transform:uppercase;margin:0 0 20px;color:#5C6068">Bagnarino s.r.l. · richiesta dal sito${id ? ` n. ${id}` : ""}</p>
 <h1 style="font-size:26px;line-height:1.15;margin:0 0 6px">${esc(r.nome)} chiede di essere richiamato</h1>
 <p style="font-size:30px;font-weight:700;margin:14px 0 22px"><a href="tel:${esc(tel)}" style="color:#1B2A3A;text-decoration:none">${esc(numero)}</a></p>
 <table style="width:100%;border-collapse:collapse;font-size:16px;border-top:1px solid #cfc6b6">${righe

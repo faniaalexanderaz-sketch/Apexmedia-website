@@ -10,7 +10,7 @@ export default function NonTrovata() {
       <p className="sopratitolo">Errore 404</p>
       <h1 className="titolo-pagina mt-6 max-w-[11em]">Questa pagina non c’è.</h1>
       <p className="testo-grande misura mt-8">
-        Può darsi che l’indirizzo sia cambiato o che ci sia un errore di battitura. Se cercavi l’assistenza per la cassa o la stampante,
+        Può darsi che l’indirizzo sia cambiato o che ci sia un errore di battitura. Se cercavi l’assistenza per la cassa,
         sei a un passo.
       </p>
       <div className="mt-10 flex flex-col gap-x-7 gap-y-4 sm:flex-row sm:items-center">

@@ -14,7 +14,7 @@ import { Promemoria } from "@/features/promemoria/Promemoria";
 
 export const metadata: Metadata = isPlus
   ? {
-      title: { absolute: "Multifunzione, stampanti e registratori di cassa Olivetti ad Alessandria | Bagnarino S.r.l." },
+      title: { absolute: "Multifunzione, stampanti e registratori di cassa Olivetti ad Alessandria | Bagnarino s.r.l." },
       description:
         "Multifunzione in bianco e nero e a colori, stampanti e registratori di cassa Olivetti ad Alessandria. Ti aiutiamo a scegliere il modello, lo installiamo e ti seguiamo con l’assistenza.",
       alternates: { canonical: "/prodotti" },

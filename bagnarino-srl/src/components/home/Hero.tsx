@@ -32,7 +32,7 @@ export function Hero() {
               {/* La promessa: resta subito sotto il titolo, prima del pulsante */}
               <p className="hero-gancio mt-7 md:mt-9">Cassa ferma? Ti richiamiamo noi.</p>
               <p className="testo-grande misura mt-4">
-                Vendita, assistenza e manutenzione di registratori di cassa telematici e stampanti Olivetti. Un riferimento in città, con
+                Vendita, assistenza e manutenzione di registratori di cassa telematici Olivetti. Un riferimento in città, con
                 una persona che risponde.
               </p>
               <div className="mt-8 flex flex-col gap-x-7 gap-y-4 sm:flex-row sm:items-center">

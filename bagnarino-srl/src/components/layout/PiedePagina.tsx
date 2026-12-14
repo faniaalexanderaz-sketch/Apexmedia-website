@@ -15,7 +15,7 @@ export function PiedePagina() {
           <div className="col-span-12 lg:col-span-5">
             <Logo tono="scuro" className="h-[22px] w-auto md:h-[26px]" />
             <p className="mt-8 max-w-[26em] text-[color:var(--testo-2)]">
-              Vendita e assistenza di registratori di cassa e stampanti ad {SITO.citta}. In {indirizzo.via.charAt(0).toLowerCase() + indirizzo.via.slice(1)} dal {SITO.dal}.
+              Vendita e assistenza di registratori di cassa e calcolatrici Olivetti ad {SITO.citta}. In {indirizzo.via.charAt(0).toLowerCase() + indirizzo.via.slice(1)} dal {SITO.dal}.
             </p>
             <p className="mt-8 flex flex-wrap items-center gap-4 text-[15px] text-[color:var(--testo-2)]">
               <MarchioOlivetti altezza={22} />

@@ -1,5 +1,5 @@
 /**
- * BAGNARINO S.r.l. — unica fonte di verità per i dati del sito.
+ * BAGNARINO s.r.l. — unica fonte di verità per i dati del sito.
  *
  * Ogni componente legge da qui: non scrivere mai a mano nomi, numeri o indirizzi
  * nelle pagine. Un dato che manca è un oggetto `{ daCompilare: "..." }`: il sito
@@ -17,7 +17,7 @@
 /*   "base" = solo Assistenza e Chi siamo                               */
 /* ------------------------------------------------------------------ */
 // ("as" serve a TypeScript: senza, con "base" segnalerebbe il confronto qui sotto come inutile)
-export const PIANO = "plus" as "base" | "plus";
+export const PIANO = "base" as "base" | "plus";
 export const isPlus = PIANO === "plus";
 
 /**
@@ -64,10 +64,10 @@ const indirizzoInRiga = `${INDIRIZZO.via}, ${INDIRIZZO.cap} ${INDIRIZZO.citta}`;
 
 export const SITO = {
   /** NOME_ATTIVITA: nome del sito e del logo nuovo */
-  nome: "Bagnarino S.r.l.",
+  nome: "Bagnarino s.r.l.",
   /** NOME_BREVE: nei testi discorsivi */
   nomeBreve: "Bagnarino",
-  ragioneSociale: "Bagnarino S.r.l.",
+  ragioneSociale: "Bagnarino s.r.l.",
   referente: "Marcella Bagnarino",
   referenteNome: "Marcella",
   citta: "Alessandria",
@@ -85,7 +85,7 @@ export const SITO = {
   telefonoNegozio: { visibile: "0131 444845", e164: "+390131444845" },
   /** WHATSAPP: numero per wa.me (senza +) */
   whatsapp: "393472249457",
-  whatsappTesto: "Buongiorno, ho un problema con il registratore di cassa / la stampante. Mi potete aiutare?",
+  whatsappTesto: "Buongiorno, ho un problema con il registratore di cassa. Mi potete aiutare?",
 
   email: "info@bagnarino.it",
   /** DOMINIO_NUOVO: si imposta con NEXT_PUBLIC_SITO_URL su Vercel */
@@ -113,9 +113,9 @@ export const SITO = {
   rispondiamoInGiornata: false,
 
   /** GOOGLE_MAPS_URL: indicazioni stradali verso l'indirizzo (link standard di Google Maps) */
-  googleMapsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`Bagnarino S.r.l., ${indirizzoInRiga}`)}`,
+  googleMapsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`Bagnarino s.r.l., ${indirizzoInRiga}`)}`,
   /** Mappa incorporata, caricata solo dopo il clic */
-  googleMapsEmbed: `https://www.google.com/maps?q=${encodeURIComponent(`Bagnarino S.r.l., ${indirizzoInRiga}`)}&output=embed`,
+  googleMapsEmbed: `https://www.google.com/maps?q=${encodeURIComponent(`Bagnarino s.r.l., ${indirizzoInRiga}`)}&output=embed`,
 
   /** Profili social da mettere nel JSON-LD (sameAs). Nessuno fornito per ora. */
   social: [] as string[],
@@ -160,7 +160,7 @@ export const SERVIZI: Servizio[] = [
     id: "stampanti",
     titolo: "Stampanti e multifunzione",
     testo: "Vendita e assistenza per le stampanti del negozio e dell’ufficio.",
-    confermato: true,
+    confermato: false, // tolto su richiesta della titolare (dicembre 2026)
   },
   {
     id: "consumabili",
@@ -226,11 +226,37 @@ export const NEGOZIO = {
   ) as Testo,
 };
 
+/* ------------------------ Calcolatrici in vendita ------------------------ */
+/* Prezzi dati dalla titolare (dicembre 2026). Foto: le sue calcolatrici, scontornate
+   (scripts/prepara-calcolatrici.mjs). Si chiede tutto su WhatsApp: non è un e-commerce. */
+
+export type Calcolatrice = { id: string; nome: string; prezzo: number; tipo: string; foto: string };
+
+export const CALCOLATRICI: Calcolatrice[] = [
+  { id: "logos-912", nome: "Olivetti Logos 912", prezzo: 145, tipo: "Calcolatrice scrivente da tavolo", foto: "/calcolatrici/logos-912.jpg" },
+  { id: "logos-914t", nome: "Olivetti Logos 914T", prezzo: 170, tipo: "Calcolatrice scrivente da tavolo", foto: "/calcolatrici/logos-914t.jpg" },
+];
+/** DA CONFERMARE con la titolare: i prezzi sono IVA compresa? Finché non lo dice, non scriviamo nulla. */
+export const NOTA_PREZZI_CALCOLATRICI = "";
+
+export const testoWhatsAppCalcolatrice = (c: Calcolatrice) =>
+  `Buongiorno, vorrei informazioni sulla calcolatrice ${c.nome} (${c.prezzo} €). È disponibile?`;
+
+/* ------------------------------ Coworking ------------------------------ */
+/* Prezzi dati dalla titolare (dicembre 2026). */
+export const PREZZI_COWORKING = [
+  { voce: "Mezza giornata", prezzo: 10 },
+  { voce: "Giornata", prezzo: 20 },
+  { voce: "Carnet", prezzo: 180 }, // DA CONFERMARE: quanti ingressi?
+  { voce: "Mese", prezzo: 240 },
+  { voce: "Postazione fissa", prezzo: 280 },
+] as const;
+
 /* ------------------------------ Form ------------------------------ */
 
 export const TIPI_RICHIESTA = [
   { id: "registratore", etichetta: "Registratore di cassa" },
-  { id: "stampante", etichetta: "Stampante" },
+  { id: "calcolatrice", etichetta: "Calcolatrice" },
   { id: "altro", etichetta: "Altro" },
 ] as const;
 
@@ -245,6 +271,7 @@ export const FASCE_ORARIE = [
 /** Voci del menu: "Prodotti" c'è solo nel piano Plus */
 export const vociMenu = () => [
   { href: "/", etichetta: "Assistenza" },
+  { href: "/#calcolatrici", etichetta: "Calcolatrici" },
   ...(isPlus ? [{ href: "/prodotti", etichetta: "Prodotti" }] : []),
   { href: "/bagnarino", etichetta: "Chi siamo" },
 ];

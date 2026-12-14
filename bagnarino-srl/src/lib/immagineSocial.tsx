@@ -8,7 +8,7 @@ export const MISURE = { width: 1200, height: 630 };
 
 /** Immagine 1200×630 per WhatsApp, Facebook, LinkedIn e X: logo, titolo, città e numero */
 export async function immagineSocial({
-  sopra = "ALESSANDRIA · REGISTRATORI DI CASSA E STAMPANTI",
+  sopra = "ALESSANDRIA · REGISTRATORI DI CASSA OLIVETTI",
   righe = ["Assistenza", "registratori", "di cassa."],
   corpo = 112,
 }: { sopra?: string; righe?: string[]; corpo?: number } = {}) {

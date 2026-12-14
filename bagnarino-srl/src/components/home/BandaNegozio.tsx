@@ -1,4 +1,4 @@
-import { SITO } from "@/config/site";
+import { PREZZI_COWORKING, SITO } from "@/config/site";
 import { Button } from "@/components/ui/Button";
 import { Foto } from "@/components/ui/Foto";
 
@@ -10,7 +10,7 @@ export function BandaNegozio() {
         <div className="col-span-12 md:col-span-5 lg:col-span-4">
           <Foto
             foto="ingresso"
-            alt="L’ingresso di Bagnarino S.r.l. in corso Lamarmora 46 ad Alessandria, con le insegne Olivetti"
+            alt="L’ingresso di Bagnarino s.r.l. in corso Lamarmora 46 ad Alessandria, con le insegne Olivetti"
             sizes="(min-width: 1024px) 30vw, (min-width: 768px) 40vw, 100vw"
             didascalia={`L’ingresso, ${SITO.indirizzo.via.charAt(0).toLowerCase() + SITO.indirizzo.via.slice(1)}`}
             proporzione="5 / 4"
@@ -21,7 +21,10 @@ export function BandaNegozio() {
           <h2 id="titolo-negozio" className="titolo-sezione !text-[clamp(1.9rem,1.2rem+2.6vw,3.5rem)]" data-rivela="">
             {SITO.nomeBreve} è anche un negozio e uno spazio di coworking in centro.
           </h2>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <p className="mt-5 text-[17px] text-[color:var(--testo-2)]">
+            Coworking da {PREZZI_COWORKING[0].prezzo} € la mezza giornata, {PREZZI_COWORKING[1].prezzo} € la giornata.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button href="/bagnarino" variante="secondary" freccia>
               Scopri chi siamo
             </Button>

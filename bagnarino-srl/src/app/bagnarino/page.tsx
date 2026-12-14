@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { NEGOZIO, SITO } from "@/config/site";
+import { NEGOZIO, PREZZI_COWORKING, SITO } from "@/config/site";
 import { CtaBand } from "@/components/CtaBand";
 import { MappaAlClic } from "@/components/bagnarino/MappaAlClic";
 import { MarchioOlivetti } from "@/components/brand/MarchioOlivetti";
@@ -11,9 +11,9 @@ import { PhoneLink } from "@/components/ui/PhoneLink";
 import { Valore } from "@/components/ui/Segnaposto";
 
 export const metadata: Metadata = {
-  title: { absolute: "Bagnarino S.r.l. — Registratori di cassa, stampanti e coworking ad Alessandria" },
+  title: { absolute: "Bagnarino s.r.l. — Registratori di cassa e coworking ad Alessandria" },
   description:
-    "Bagnarino è in corso Lamarmora 46 ad Alessandria: registratori di cassa, stampanti e consumabili, assistenza e uno spazio di coworking su prenotazione.",
+    "Bagnarino è in corso Lamarmora 46 ad Alessandria: registratori di cassa, calcolatrici e consumabili, assistenza e uno spazio di coworking su prenotazione.",
   alternates: { canonical: "/bagnarino" },
 };
 
@@ -28,10 +28,10 @@ export default function ChiSiamo() {
           <div className="col-span-12 lg:col-span-7">
             <p className="sopratitolo entra-subito">Chi siamo · {SITO.citta}, dal {SITO.dal}</p>
             <h1 id="titolo-pagina" className="titolo-pagina entra-subito mt-6 !text-[clamp(2.3rem,1.35rem+4.1vw,5.25rem)] md:mt-8">
-              <span className="block">{SITO.nome}</span> Registratori di cassa e stampanti ad {SITO.citta}, dal {SITO.dal}.
+              <span className="block">{SITO.nome}</span> Registratori di cassa ad {SITO.citta}, dal {SITO.dal}.
             </h1>
             <p className="testo-grande misura entra-subito ritardo mt-8 md:mt-10">
-              {SITO.nomeBreve} è gestito da {SITO.referenteNome}. Qui trovi registratori di cassa, stampanti e consumabili, l’assistenza
+              {SITO.nomeBreve} è gestito da {SITO.referenteNome}. Qui trovi registratori di cassa, calcolatrici e consumabili, l’assistenza
               per farli funzionare e uno spazio dove lavorare in tranquillità.
             </p>
           </div>
@@ -59,18 +59,14 @@ export default function ChiSiamo() {
             {/* Assistenza */}
             <article className="griglia items-center gap-y-8 border-t border-[var(--linea)] py-12 md:py-16">
               <div className="col-span-12 md:col-span-6">
-                <Foto
-                  foto="mani"
-                  alt="Mani al lavoro su un registratore di cassa aperto, in negozio"
-                  sizes="(min-width: 768px) 48vw, 100vw"
-                />
+                <Foto foto="hero" alt="Un registratore di cassa telematico su un banco in legno" sizes="(min-width: 768px) 48vw, 100vw" proporzione="3 / 2" />
               </div>
               <div className="col-span-12 md:col-span-5 md:col-start-8">
                 <div className="flex items-center gap-4">
                   <h3 className="titolo-sezione !text-[clamp(1.75rem,1.2rem+2vw,2.75rem)]">Assistenza Olivetti</h3>
                 </div>
                 <p className="misura mt-5 text-[color:var(--testo-2)]">
-                  Registratori di cassa telematici e stampanti: scegliamo insieme il modello, lo installiamo e lo rimettiamo in funzione
+                  Registratori di cassa telematici: scegliamo insieme il modello, lo installiamo e lo rimettiamo in funzione
                   quando si ferma.
                 </p>
                 <p className="mt-6 flex items-center gap-3 text-[15px] text-[color:var(--testo-2)]">
@@ -117,6 +113,14 @@ export default function ChiSiamo() {
                 <p className="misura mt-5 text-[color:var(--testo-2)]">
                   Postazioni e sala su prenotazione, aperto tutti i giorni con conferma diretta.
                 </p>
+                <dl className="mt-7 max-w-[24em] border-t border-[var(--linea)]">
+                  {PREZZI_COWORKING.map((p) => (
+                    <div key={p.voce} className="flex items-baseline justify-between gap-4 border-b border-[var(--linea)] py-3">
+                      <dt>{p.voce}</dt>
+                      <dd className="mono numeri font-medium">{p.prezzo} €</dd>
+                    </div>
+                  ))}
+                </dl>
                 <div className="mt-8">
                   <Button href={SITO.sitoCoworkingConUtm} esterno variante="secondary" freccia evento="click_coworking" datiEvento={{ origine: "chi-siamo" }}>
                     Prenota su bagnarino.it

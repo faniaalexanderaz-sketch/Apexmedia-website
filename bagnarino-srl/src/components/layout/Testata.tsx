@@ -12,7 +12,7 @@ export function Testata() {
     <header id="testata" className="testata" data-compatta="false">
       <div className="testata-barra">
         <div className="contenitore flex items-center justify-between gap-4 lg:gap-6">
-          <Link href="/" className="testata-logo -my-4 flex items-center py-4" aria-label="Bagnarino S.r.l., vai all’assistenza">
+          <Link href="/" className="testata-logo -my-4 flex items-center py-4" aria-label="Bagnarino s.r.l., vai all’assistenza">
             <Logo className="h-[15px] w-auto sm:h-[18px] lg:h-[21px]" decorativo />
           </Link>
 

@@ -1,12 +1,12 @@
 import { LOGO_MONO, LOGO_V1, LOGO_V2, LOGO_V3, type DatiLogo } from "./logo-data";
 
 /**
- * Logo Bagnarino S.r.l. — tracciati generati da strumenti/logo.py dai contorni
+ * Logo Bagnarino s.r.l. — tracciati generati da strumenti/logo.py dai contorni
  * veri di Archivo (800, larghezza 125) e IBM Plex Mono 500. Niente font da caricare:
  * è nitido a qualunque misura e uguale ovunque.
  *
- * Variante 1 (in uso): simbolo + BAGNARINO + S.r.l. sulla linea di base.
- * Variante 2: solo logotipo con il filetto ocra e "Alessandria ... S.r.l." sotto.
+ * Variante 1 (in uso): simbolo + BAGNARINO + s.r.l. sulla linea di base.
+ * Variante 2: solo logotipo con il filetto ocra e "Alessandria ... s.r.l." sotto.
  * Variante 3: "insegna", simbolo alto due righe.
  */
 
@@ -25,7 +25,7 @@ export function Logo({
   variante = "v1",
   tono = "chiaro",
   className,
-  titolo = "Bagnarino S.r.l.",
+  titolo = "Bagnarino s.r.l.",
   decorativo = false,
 }: {
   variante?: VarianteLogo;

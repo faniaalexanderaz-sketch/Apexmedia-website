@@ -42,7 +42,7 @@ const plex = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITO.url),
   title: {
-    default: "Assistenza registratori di cassa e stampanti Olivetti ad Alessandria | Bagnarino",
+    default: "Assistenza registratori di cassa Olivetti ad Alessandria | Bagnarino",
     template: "%s | Bagnarino",
   },
   applicationName: SITO.nome,

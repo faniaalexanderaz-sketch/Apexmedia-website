@@ -29,7 +29,7 @@ export function MappaAlClic() {
     <div>
       <Foto
         foto="ingresso"
-        alt="L’ingresso di Bagnarino S.r.l. in corso Lamarmora 46: due vetrine con le insegne Olivetti e i vasi rossi"
+        alt="L’ingresso di Bagnarino s.r.l. in corso Lamarmora 46: due vetrine con le insegne Olivetti e i vasi rossi"
         sizes="(min-width: 1024px) 45vw, 100vw"
         proporzione="4 / 3"
         didascalia="Ci riconosci dalle insegne Olivetti e dai vasi rossi."

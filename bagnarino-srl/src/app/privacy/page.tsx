@@ -4,7 +4,7 @@ import { Segnaposto } from "@/components/ui/Segnaposto";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "Informativa sul trattamento dei dati lasciati nel modulo Richiamami del sito di Bagnarino S.r.l., Alessandria.",
+  description: "Informativa sul trattamento dei dati lasciati nel modulo Richiamami del sito di Bagnarino s.r.l., Alessandria.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -35,7 +35,7 @@ export default function Privacy() {
         <ul>
           <li>Il nome e il numero di telefono che scrivi nel modulo.</li>
           <li>Se li indichi: il nome della tua attività, quando preferisci essere richiamato e la descrizione del problema.</li>
-          <li>Il tipo di richiesta (registratore di cassa, stampante o altro).</li>
+          <li>Il tipo di richiesta (registratore di cassa, calcolatrice o altro).</li>
           <li>La pagina da cui hai inviato il modulo e, se sei arrivato da una pubblicità, il nome della campagna.</li>
           {isPlus && <li>Se chiedi informazioni su un prodotto: il modello che ti interessa.</li>}
           {isPlus && (

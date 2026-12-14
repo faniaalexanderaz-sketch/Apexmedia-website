@@ -1,8 +1,8 @@
 """
-Logo Bagnarino S.r.l. — generato in codice, nessun file di grafica.
+Logo Bagnarino s.r.l. — generato in codice, nessun file di grafica.
 
 Prende i contorni veri delle lettere (Archivo 800 larghezza 125 per BAGNARINO,
-IBM Plex Mono 500 per "S.r.l.") e li trasforma in tracciati SVG, con la
+IBM Plex Mono 500 per "s.r.l.") e li trasforma in tracciati SVG, con la
 spaziatura regolata a mano coppia per coppia (TRACK). Il simbolo è la "B" a tre
 fasce dell'identità Bagnarino (blu, ocra, blu) ridisegnata più semplice.
 
@@ -90,7 +90,7 @@ def simbolo(x, y, h):
 
 
 def variante_1():
-    """Marchio + logotipo su una riga. S.r.l. in mono sulla linea di base."""
+    """Marchio + logotipo su una riga. s.r.l. in mono sulla linea di base."""
     h = CAP  # il simbolo è alto quanto le maiuscole
     parti, w_s = simbolo(0, 0, h)
     gap = 0.36 * h
@@ -98,12 +98,12 @@ def variante_1():
     x_word = w_s + gap - sx
     d, w_word, sx = contorni(ARCHIVO, "BAGNARINO", TRACK_BASE, TRACK, x0=x_word, y_base=CAP)
     parti.append((d, "ink"))
-    # S.r.l.: corpo al 34% della parola, sulla stessa linea di base
+    # s.r.l.: corpo al 34% della parola, sulla stessa linea di base
     sc = 0.42
     gap2 = 0.15 * h
-    d2, w2, sx2 = contorni(PLEX, "S.r.l.", 0, {}, x0=0, scala=sc, y_base=CAP)
+    d2, w2, sx2 = contorni(PLEX, "s.r.l.", 0, {}, x0=0, scala=sc, y_base=CAP)
     x2 = x_word + sx + w_word + gap2 - sx2
-    d2, w2, sx2 = contorni(PLEX, "S.r.l.", 0, {}, x0=x2, scala=sc, y_base=CAP)
+    d2, w2, sx2 = contorni(PLEX, "s.r.l.", 0, {}, x0=x2, scala=sc, y_base=CAP)
     parti.append((d2, "muted"))
     larg = x2 + sx2 + w2
     return {"viewBox": f"0 0 {larg:.0f} {CAP}", "w": round(larg), "h": CAP, "parts": parti}
@@ -111,7 +111,7 @@ def variante_1():
 
 def variante_2():
     """Solo logotipo, con il filetto ocra (la fascia centrale della B) sotto,
-    e S.r.l. a destra sotto il filetto."""
+    e s.r.l. a destra sotto il filetto."""
     d, w_word, sx = contorni(ARCHIVO, "BAGNARINO", TRACK_BASE, TRACK, x0=0, y_base=CAP)
     d, w_word, sx = contorni(ARCHIVO, "BAGNARINO", TRACK_BASE, TRACK, x0=-sx, y_base=CAP)
     parti = [(d, "ink")]
@@ -119,10 +119,10 @@ def variante_2():
     fh = 0.085 * CAP
     parti.append((f"M0 {fy:.2f}H{w_word:.2f}V{fy + fh:.2f}H0Z", "accent"))
     sc = 0.30
-    d2, w2, sx2 = contorni(PLEX, "S.r.l.", 0, {}, x0=0, scala=sc, y_base=0)
+    d2, w2, sx2 = contorni(PLEX, "s.r.l.", 0, {}, x0=0, scala=sc, y_base=0)
     base2 = fy + fh + 0.12 * CAP + 0.698 * 1000 * sc
     x2 = w_word - w2 - sx2
-    d2, w2, sx2 = contorni(PLEX, "S.r.l.", 0, {}, x0=x2, scala=sc, y_base=base2)
+    d2, w2, sx2 = contorni(PLEX, "s.r.l.", 0, {}, x0=x2, scala=sc, y_base=base2)
     parti.append((d2, "muted"))
     d3, w3, sx3 = contorni(PLEX, "ALESSANDRIA", 60, {}, x0=0, scala=sc, y_base=0)
     d3, w3, sx3 = contorni(PLEX, "ALESSANDRIA", 60, {}, x0=-sx3, scala=sc, y_base=base2)
@@ -177,7 +177,7 @@ COLORI = {
 }
 
 
-def svg(v, schema, titolo="Bagnarino S.r.l.", sfondo=None, pad=0):
+def svg(v, schema, titolo="Bagnarino s.r.l.", sfondo=None, pad=0):
     w, h = v["w"], v["h"]
     vb = v["viewBox"]
     if pad:
@@ -211,8 +211,8 @@ if __name__ == "__main__":
     open(f"{out}/bagnarino-srl-orizzontale.svg", "w").write(svg(scelta, "chiaro"))
     open(f"{out}/bagnarino-srl-orizzontale-negativo.svg", "w").write(svg(scelta, "scuro"))
     open(f"{out}/bagnarino-srl-bianco.svg", "w").write(svg(scelta, "bianco"))
-    open(f"{out}/bagnarino-srl-monogramma.svg", "w").write(svg(V["mono"], "chiaro", "Bagnarino S.r.l."))
-    open(f"{out}/bagnarino-srl-monogramma-bianco.svg", "w").write(svg(V["mono"], "bianco", "Bagnarino S.r.l."))
+    open(f"{out}/bagnarino-srl-monogramma.svg", "w").write(svg(V["mono"], "chiaro", "Bagnarino s.r.l."))
+    open(f"{out}/bagnarino-srl-monogramma-bianco.svg", "w").write(svg(V["mono"], "bianco", "Bagnarino s.r.l."))
     open(f"{out}/bagnarino-srl-icona.svg", "w").write(icona(64, raggio=0))
     open(os.path.join(RADICE, "src/app/icon.svg"), "w").write(icona(64, raggio=12))
     for k in ("v2", "v3"):

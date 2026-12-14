@@ -1,6 +1,6 @@
-# Bagnarino S.r.l.
+# Bagnarino s.r.l.
 
-Sito di Bagnarino S.r.l. (registratori di cassa e stampanti Olivetti, corso Lamarmora 46, Alessandria).
+Sito di Bagnarino s.r.l. (registratori di cassa e stampanti Olivetti, corso Lamarmora 46, Alessandria).
 Un solo obiettivo: far chiamare o far lasciare il numero dal modulo "Richiamami".
 
 Next.js 16 (App Router) + TypeScript + Tailwind 4, pensato per Vercel.
@@ -102,3 +102,15 @@ piano Pro di Vercel; le visite si vedono anche con quello gratuito.
 
 Progetto Vercel con **Root Directory `bagnarino-srl`**. Il file `vercel.json` salta il deploy quando un
 commit non tocca questa cartella.
+
+## Modifiche di dicembre 2026 (dopo l'incontro con la titolare)
+
+- Piano **base** (sito da 200 €): solo Assistenza e Chi siamo. `/prodotti` e promemoria spenti.
+- "s.r.l." con la s piccola ovunque, logo compreso (`python3 strumenti/logo.py`).
+- Stampanti tolte da testi, servizi e modulo (al loro posto, nel modulo: "Calcolatrice").
+- Nuova sezione **Calcolatrici Olivetti** in home (`#calcolatrici`, voce nel menu): dati in
+  `CALCOLATRICI` di `site.ts`, pulsante WhatsApp con il messaggio già scritto, evento
+  `click_whatsapp` con `origine: calcolatrici`. Foto: `node scripts/prepara-calcolatrici.mjs`.
+- Prezzi del coworking in `PREZZI_COWORKING` (pagina Chi siamo e banda in home).
+- Tolta la foto del tecnico al lavoro dalla pagina Chi siamo.
+- Da confermare: prezzi delle calcolatrici IVA compresa? Quanti ingressi nel carnet?

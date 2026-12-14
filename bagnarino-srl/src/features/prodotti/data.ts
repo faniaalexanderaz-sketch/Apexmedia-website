@@ -227,9 +227,9 @@ export const etichettaProdotto = (p: Prodotto) => {
 
 /** Porta al modulo "Richiamami" con il tipo già scelto e il modello già scritto */
 export const linkInformazioni = (p: Prodotto) => {
-  const tipo = p.categoria === "cassa" ? "registratore" : "stampante";
+  const tipo = p.categoria === "cassa" ? "registratore" : "altro";
   return `/?tipo=${tipo}&modello=${encodeURIComponent(p.nome)}#richiamami`;
 };
 
 /** Consulenza generica dalla pagina Prodotti */
-export const LINK_CONSULENZA = "/?tipo=stampante&consulenza=1#richiamami";
+export const LINK_CONSULENZA = "/?tipo=altro&consulenza=1#richiamami";
