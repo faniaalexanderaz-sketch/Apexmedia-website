@@ -54,6 +54,13 @@ Dati societari, CITES, prezzi e testi legali sono segnaposto (`src/lib/site.ts`,
 Progetto Vercel `aurum-noir` (root directory `aurum-noir`), dominio aurumnoir.it aggiunto ma ancora da
 registrare (DNS: A @ 216.198.79.1, CNAME www → 61bd43ed40254e43.vercel-dns-017.com).
 
+## Forno Zingarelli (`forno-zingarelli/`)
+
+Demo per il portfolio: pizzeria napoletana inventata ad Alessandria (Next.js 16 + GSAP, nessun
+database, prenotazione e asporto finti in stato locale). Leggi `forno-zingarelli/README.md` prima di
+toccarlo. Contenuti, prezzi e orari SOLO in `src/lib/dati.ts`. Progetto Vercel previsto
+`forno-zingarelli` (root directory `forno-zingarelli`). Disclaimer "Attività non reale" obbligatorio.
+
 ## Studio (`/studio`)
 
 L'area riservata del titolare: ufficio 3D degli agenti AI, conti, clienti e
