@@ -22,7 +22,7 @@ obviously weak options, not to pick the winner.
 Una sola app per Marcella (non tecnica, usa il telefono) collegata ai due siti: coworking e Bagnarino s.r.l.
 HTML+JS senza build, funzioni Vercel in `api/` (massimo 12: ora 11), Postgres Neon. Cinque schede:
 Oggi · Prenotazioni · Richieste · Siti · Altro. File: `app-gestione.js` (base), `app-nuova.js` (schede, richieste,
-Altro), `app-siti.js` (editor dei siti), `app-ingresso.js` (passkey e link via email); nel browser solo ES5
+Altro), `app-siti.js` (editor dei siti), `app-prova.js` (la prova guidata animata della prima apertura: tutto finto, nessuna chiamata al server), `app-ingresso.js` (passkey e link via email); nel browser solo ES5
 (niente frecce, const/let, `gap` nei flex). Motore: `api/_contenuti.js` (bozza → Pubblica → versioni → cestino),
 `_richieste.js`, `_backup.js`, `_messaggi.js`. Regole: italiano semplice (mai slug, deploy, upload, cache), testo
 mai sotto 15px, pulsanti da 56px con icona e parola, conferme a parole intere, il sito cambia solo con "Pubblica".

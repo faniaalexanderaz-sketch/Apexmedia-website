@@ -30,7 +30,7 @@ function testa(titolo) {
     '<meta name="apple-mobile-web-app-title" content="Bagnarino">\n' +
     '<meta name="apple-mobile-web-app-status-bar-style" content="default">\n' +
     '<link rel="preload" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n' +
-    '<link rel="stylesheet" href="/app-gestione.css?v=76795f1a">\n' +
+    '<link rel="stylesheet" href="/app-gestione.css?v=b8e8f8a8">\n' +
     '</head>\n';
 }
 
@@ -88,7 +88,7 @@ function app(o) {
     /* una sola domanda prima di chiudere, annullare o togliere qualcosa */
     '<dialog class="g-domanda" data-domanda aria-labelledby="g-domanda-titolo"><h2 id="g-domanda-titolo" data-domanda-titolo></h2><p data-domanda-testo></p>' +
     '<div class="g-pulsanti"><button class="g-btn g-btn-primario" type="button" data-domanda-si></button><button class="g-btn g-btn-grigio" type="button" data-domanda-no>No, torna indietro</button></div></dialog>\n' +
-    '<script src="/app-nuova.js?v=12a2d35d" defer></script>\n<script src="/app-siti.js?v=42cee4e2" defer></script>\n<script src="/app-gestione.js?v=8e22ee27" defer></script>\n' +
+    '<script src="/app-nuova.js?v=ca69f35c" defer></script>\n<script src="/app-siti.js?v=42cee4e2" defer></script>\n<script src="/app-prova.js?v=4c8c0639" defer></script>\n<script src="/app-gestione.js?v=8e22ee27" defer></script>\n' +
     '</body>\n</html>\n';
 }
 

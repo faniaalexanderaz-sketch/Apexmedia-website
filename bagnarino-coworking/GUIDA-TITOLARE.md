@@ -40,6 +40,10 @@ Anche le feste (Natale, Pasquetta…) sono aperte finché non le chiudi tu: nel 
 **Prenotazioni** → tocca il nome → **Chiama** oppure **Scrivi su WhatsApp**. Il numero è già inserito.
 Dalla stessa pagina puoi annullare una prenotazione confermata: la persona riceve le scuse e il link per riprenotare.
 
+## La prima volta: la prova guidata
+
+Appena entri, l'app ti fa fare un giro di due minuti: accetti una prenotazione finta, richiami un cliente finto e cambi un sito finto. Non parte nessuna email e il sito non cambia. Per rifarla: **Altro → Come si usa**.
+
 ## Le cinque schede in basso
 
 - **Oggi**: quello che aspetta una tua risposta e chi arriva oggi.

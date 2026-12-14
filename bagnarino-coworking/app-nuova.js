@@ -369,7 +369,7 @@
           leva('testo-grande', 'Testo più grande', grande, 'Acceso: scritte più grandi in tutta l’app', 'Spento') +
           '<ul class="g-lista" style="margin-top:12px">' +
           A.voce('cestino', 'Cestino', d.cestino ? (d.cestino === 1 ? 'Una cosa eliminata' : d.cestino + ' cose eliminate') + ', si recuperano per 30 giorni' : 'Vuoto') +
-          A.voce('guida', 'Come si usa', 'L’app spiegata in sei schermate') + '</ul>' +
+          A.voce('guida', 'Come si usa', 'Prova l’app per finta, in due minuti') + '</ul>' +
           '<div class="g-pulsanti"><a class="g-btn g-btn-verde" target="_blank" rel="noopener" href="https://wa.me/' + e(d.assistenza || '') + '?text=' + encodeURIComponent('Ciao, sono ' + (d.nome || 'Marcella') + ' di Bagnarino. Mi serve una mano con l’app: ') + '">' + A.ico('messaggio') + 'Scrivi ad Apex Media</a></div>' +
           '<p class="g-nota">Si apre WhatsApp con il messaggio già iniziato.</p>';
         if (d.ruolo === 'apex') html += '<h2 class="g-sezione">Solo Apex Media</h2><ul class="g-lista">' + A.voce('registro', 'Registro delle attività', 'Chi ha cambiato cosa') + A.voce('copie', 'Copie di sicurezza', 'Una ogni notte, le ultime 30') + '</ul>';
