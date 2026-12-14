@@ -1,6 +1,6 @@
 "use client";
 
-import { SITO, linkTel, linkWhatsApp } from "@/config/site";
+import { useSito } from "@/components/Sito";
 import { traccia } from "@/lib/traccia";
 import { suona } from "@/components/ui/useSound";
 import { Cornetta, Messaggio, Richiamo } from "@/components/ui/Icone";
@@ -12,11 +12,12 @@ import { useAncoraModulo } from "@/components/ui/BottoneRichiamami";
  */
 export function MobileActionBar() {
   const ancora = useAncoraModulo();
+  const { t, telefono, linkTel, linkWhatsApp } = useSito();
   return (
-    <nav className="barra-mobile" aria-label="Contatta Bagnarino">
-      <a href={linkTel()} onClick={() => traccia("click_tel", { origine: "barra-mobile", modo: "chiamata" })} aria-label={`Chiama il ${SITO.telefono.visibile}`}>
+    <nav id="barra-mobile" className="barra-mobile" aria-label="Contatta Bagnarino">
+      <a href={linkTel()} onClick={() => traccia("click_tel", { origine: "barra-mobile", modo: "chiamata" })} aria-label={`Chiama il ${telefono.visibile}`}>
         <Cornetta />
-        Chiama
+        {t("tutte.barra.chiama")}
       </a>
       <a
         href={linkWhatsApp()}
@@ -26,11 +27,11 @@ export function MobileActionBar() {
         aria-label="Scrivici su WhatsApp"
       >
         <Messaggio />
-        WhatsApp
+        {t("tutte.barra.whatsapp")}
       </a>
       <a href={ancora} className="principale" onClick={() => suona("tick")}>
         <Richiamo />
-        Richiamami
+        {t("tutte.barra.richiamami")}
       </a>
     </nav>
   );

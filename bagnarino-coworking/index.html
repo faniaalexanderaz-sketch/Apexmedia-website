@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="format-detection" content="telephone=no, address=no, email=no, date=no">
-  <title>Coworking Alessandria centro · Scrivania da €20 al giorno | Bagnarino</title>
-  <meta name="description" content="Coworking in centro ad Alessandria, aperto tutti i giorni su prenotazione. Scrivania e wi-fi in fibra inclusi: €20 al giorno, IVA compresa. Richiedi il posto online, paghi in sede.">
+  <title data-t="home.google.titolo">Coworking Alessandria centro · Scrivania da €20 al giorno | Bagnarino</title>
+  <meta name="description" data-t="home.google.descrizione" data-t-attr="content" content="Coworking in centro ad Alessandria, aperto tutti i giorni su prenotazione. Scrivania e wi-fi in fibra inclusi: €20 al giorno, IVA compresa. Richiedi il posto online, paghi in sede.">
   <link rel="canonical" href="/">
   <meta name="theme-color" content="#111922">
 
@@ -49,7 +49,7 @@
       setTimeout(function () { document.documentElement.classList.remove('anim-attesa'); }, 1500);
     }
   </script>
-  <script src="/main.js?v=af7c7ba8" defer></script>
+  <script src="/main.js?v=c44b88fa" defer></script>
   <script src="/vendor/gsap/gsap-bundle.min.js" defer></script>
   <script src="/animazioni.js?v=4424861a" defer></script>
 </head>
@@ -86,10 +86,10 @@
 <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
 </svg>
 
-<a class="salta" href="#contenuto">Vai al contenuto</a>
+<a class="salta" href="#contenuto" data-t="tutte.menu.salta">Vai al contenuto</a>
 
 <!-- avviso in evidenza: testo e accensione dall'app di gestione (Sito → Avviso) -->
-<div class="negozio-chiuso" data-negozio role="status" hidden><p><strong>Oggi il negozio è chiuso.</strong> <span data-negozio-testo></span></p></div>
+<div class="negozio-chiuso" data-negozio data-sez="avvisi" role="status" hidden><p><strong data-t="home.avvisi.negozio_chiuso">Oggi il negozio è chiuso.</strong> <span data-negozio-testo></span></p></div>
 <div class="avviso-home" data-avviso role="status" hidden><p data-avviso-testo></p></div>
 
 <header class="testata">
@@ -99,18 +99,18 @@
       <img class="logo-scuro" src="/img/logo.svg" alt="" width="144" height="40">
     </a>
     <nav class="testata-menu" aria-label="Sezioni">
-      <a href="/#posti">Posti liberi</a>
-      <a href="/#prezzi">Prezzi</a>
-      <a href="/#spazio">Lo spazio</a>
-      <a href="/#card">Bagnarino Card</a>
-      <a href="/#dove">Dove siamo</a>
-      <a href="/prenotazione">La mia prenotazione</a>
+      <a href="/#posti" data-t="tutte.menu.posti">Posti liberi</a>
+      <a href="/#prezzi" data-t="tutte.menu.prezzi">Prezzi</a>
+      <a href="/#spazio" data-t="tutte.menu.spazio">Lo spazio</a>
+      <a href="/#card" data-t="tutte.menu.card">Bagnarino Card</a>
+      <a href="/#dove" data-t="tutte.menu.dove">Dove siamo</a>
+      <a href="/prenotazione" data-t="tutte.menu.prenotazione">La mia prenotazione</a>
     </nav>
     <div class="testata-azioni">
       <a class="btn-icona btn-icona-wa" data-wa="prenota" data-pos="testata" href="https://wa.me/393472249457" aria-label="Scrivici su WhatsApp">
         <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>
       </a>
-      <a class="btn btn-pieno btn-piccolo solo-desktop" href="/prenota" data-pos="testata">Richiedi il tuo posto</a>
+      <a class="btn btn-pieno btn-piccolo solo-desktop" href="/prenota" data-pos="testata" data-t="tutte.pulsanti.richiedi">Richiedi il tuo posto</a>
       <button class="btn-icona btn-menu" type="button" data-menu-apri aria-label="Apri il menu" aria-controls="menu" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
@@ -119,8 +119,8 @@
 <main id="contenuto">
 
   <!-- ============ APERTURA: la foto dietro la scritta, come la vuole la titolare ============ -->
-  <section class="apertura" aria-labelledby="titolo-apertura">
-    <picture class="apertura-foto">
+  <section class="apertura" aria-labelledby="titolo-apertura" id="apertura" data-sez="apertura">
+    <picture class="apertura-foto" data-foto="home.apertura.foto">
       <source media="(max-width: 760px)" srcset="/img/foto/spazio-verticale-480.webp 480w, /img/foto/spazio-verticale-828.webp 828w" sizes="100vw">
       <img src="/img/foto/spazio-1344.webp" srcset="/img/foto/spazio-768.webp 768w, /img/foto/spazio-1344.webp 1344w" sizes="100vw"
            width="1344" height="752" fetchpriority="high" decoding="async"
@@ -133,20 +133,20 @@
         <span class="sep" aria-hidden="true">·</span>
         <span><span data-cfg="azienda.indirizzo">Corso Lamarmora 46</span>, <span data-cfg="azienda.citta">Alessandria</span></span>
       </p>
-      <h1 class="apertura-titolo" id="titolo-apertura"><span data-testo="hero_titolo">Coworking in centro ad Alessandria,</span> <em>da <span data-prezzo="giornata">€20</span> al giorno.</em></h1>
-      <p class="apertura-sotto" data-testo="hero_sotto"><span data-cfg="postazioni">8</span> postazioni nel negozio Olivetti di corso Lamarmora, attivo dal <span data-cfg="azienda.dal">1983</span>. Wi-fi in fibra incluso. Su prenotazione, tutti i giorni: richiedi il posto online, paghi in sede.</p>
+      <h1 class="apertura-titolo" id="titolo-apertura" data-t="home.apertura.titolo"><span data-testo="hero_titolo">Coworking in centro ad Alessandria,</span> <em>da <span data-prezzo="giornata">€20</span> al giorno.</em></h1>
+      <p class="apertura-sotto" data-testo="hero_sotto" data-t="home.apertura.sotto"><span data-cfg="postazioni">8</span> postazioni nel negozio Olivetti di corso Lamarmora, attivo dal <span data-cfg="azienda.dal">1983</span>. Wi-fi in fibra incluso. Su prenotazione, tutti i giorni: richiedi il posto online, paghi in sede.</p>
       <div class="apertura-cta">
         <a class="tasto" href="/prenota" data-pos="hero">
-          <span class="tasto-faccia">Richiedi il tuo posto<span class="tasto-freccia" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span></span>
+          <span class="tasto-faccia" data-t="tutte.pulsanti.richiedi">Richiedi il tuo posto<span class="tasto-freccia" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span></span>
         </a>
-        <a class="cta-wa" data-wa="prenota" data-pos="hero" href="https://wa.me/393472249457">
+        <a class="cta-wa" data-wa="prenota" data-pos="hero" href="https://wa.me/393472249457" data-t="tutte.pulsanti.whatsapp_scrivici">
           <span class="cta-wa-ico" aria-hidden="true"><svg class="ico"><use href="#i-whatsapp"/></svg></span>Scrivici su WhatsApp</a>
       </div>
       <dl class="apertura-fatti">
-        <div><dt>In centro dal</dt><dd data-cfg="azienda.dal">1983</dd></div>
-        <div class="fatto-olivetti"><dt>Concessionario ufficiale</dt><dd><span class="targa-olivetti"><img src="/img/olivetti.png" alt="Olivetti" width="366" height="130"></span></dd></div>
-        <div><dt>Scrivanie</dt><dd data-cfg="postazioni">8</dd></div>
-        <div class="fatto-quando"><dt>Apertura</dt><dd class="apertura-quando" data-cfg="apertura.breve">Su prenotazione, tutti i giorni</dd></div>
+        <div><dt data-t="home.apertura.fatto_dal">In centro dal</dt><dd data-cfg="azienda.dal">1983</dd></div>
+        <div class="fatto-olivetti"><dt data-t="tutte.marchio.concessionario">Concessionario ufficiale</dt><dd><span class="targa-olivetti"><img src="/img/olivetti.png" alt="Olivetti" width="366" height="130"></span></dd></div>
+        <div><dt data-t="home.apertura.fatto_scrivanie">Scrivanie</dt><dd data-cfg="postazioni">8</dd></div>
+        <div class="fatto-quando"><dt data-t="home.apertura.fatto_apertura">Apertura</dt><dd class="apertura-quando" data-cfg="apertura.breve">Su prenotazione, tutti i giorni</dd></div>
       </dl>
       <div class="bollo" aria-hidden="true">
         <svg viewBox="0 0 100 100"><defs><path id="cerchio" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0"/></defs><text><textPath href="#cerchio">Bagnarino · Alessandria · 1983 · </textPath></text></svg>
@@ -156,27 +156,27 @@
   </section>
 
   <!-- nastro: le cose essenziali, che scorrono come un'insegna -->
-  <div class="nastro" aria-hidden="true">
+  <div class="nastro" aria-hidden="true" id="nastro" data-sez="nastro">
     <div class="nastro-binario">
-      <p class="nastro-traccia"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg>Wi-fi in fibra</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-banconota"/></svg>Paghi quando arrivi</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-calendar-x"/></svg>Disdici gratis</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-fattura"/></svg>Fattura a P. IVA</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-map-pin"/></svg>Dal 1983 in corso Lamarmora</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"></p>
-      <p class="nastro-traccia"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg>Wi-fi in fibra</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-banconota"/></svg>Paghi quando arrivi</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-calendar-x"/></svg>Disdici gratis</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-fattura"/></svg>Fattura a P. IVA</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce"><svg class="ico" aria-hidden="true"><use href="#i-map-pin"/></svg>Dal 1983 in corso Lamarmora</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"></p>
+      <p class="nastro-traccia"><span class="nastro-voce" data-t="home.nastro.voce1"><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg>Wi-fi in fibra</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce" data-t="home.nastro.voce2"><svg class="ico" aria-hidden="true"><use href="#i-banconota"/></svg>Paghi quando arrivi</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce" data-t="home.nastro.voce3"><svg class="ico" aria-hidden="true"><use href="#i-calendar-x"/></svg>Disdici gratis</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce" data-t="home.nastro.voce4"><svg class="ico" aria-hidden="true"><use href="#i-fattura"/></svg>Fattura a P. IVA</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce" data-t="home.nastro.voce5"><svg class="ico" aria-hidden="true"><use href="#i-map-pin"/></svg>Dal 1983 in corso Lamarmora</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"></p>
+      <p class="nastro-traccia" data-t-copia><span class="nastro-voce" data-t="home.nastro.voce1"><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg>Wi-fi in fibra</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce" data-t="home.nastro.voce2"><svg class="ico" aria-hidden="true"><use href="#i-banconota"/></svg>Paghi quando arrivi</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce" data-t="home.nastro.voce3"><svg class="ico" aria-hidden="true"><use href="#i-calendar-x"/></svg>Disdici gratis</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce" data-t="home.nastro.voce4"><svg class="ico" aria-hidden="true"><use href="#i-fattura"/></svg>Fattura a P. IVA</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"><span class="nastro-voce" data-t="home.nastro.voce5"><svg class="ico" aria-hidden="true"><use href="#i-map-pin"/></svg>Dal 1983 in corso Lamarmora</span><img class="nastro-marchio" src="/img/logo-mark.svg" alt="" width="22" height="23"></p>
     </div>
   </div>
   </div>
 
   <!-- ============ 01 · PRENOTA: la macchina da scrivere del negozio batte la prenotazione.
        Il calendario completo è nella pagina /prenota ============ -->
-  <section class="disp-sezione banda-blu pz" id="posti" aria-labelledby="disp-titolo">
+  <section class="disp-sezione banda-blu pz" id="posti" aria-labelledby="disp-titolo" data-sez="posti">
     <div class="contenitore pz-griglia">
       <div class="pz-testo">
-        <p class="occhiello occhiello-chiaro"><span>01</span>Prenota</p>
-        <h2 id="disp-titolo" class="disp-titolo pz-titolo">Prenoti oggi,<br><em>lavori domani.</em></h2>
-        <p class="pz-sotto">Scegli giorno e fascia dal calendario e lascia nome e telefono. Ti confermiamo la disponibilità in breve tempo; il pagamento avviene in sede, all’arrivo.</p>
+        <p class="occhiello occhiello-chiaro" data-t="home.posti.occhiello"><span data-fisso>01</span>Prenota</p>
+        <h2 id="disp-titolo" class="disp-titolo pz-titolo" data-t="home.posti.titolo">Prenoti oggi,<br><em>lavori domani.</em></h2>
+        <p class="pz-sotto" data-t="home.posti.testo">Scegli giorno e fascia dal calendario e lascia nome e telefono. Ti confermiamo la disponibilità in breve tempo; il pagamento avviene in sede, all’arrivo.</p>
         <p class="pz-posti"><span class="punto-vivo" aria-hidden="true"></span><span data-posti-oggi>Posti liberi ogni giorno</span></p>
         <a class="tasto" href="/prenota?pacchetto=giornata" data-pos="disponibilita">
-          <span class="tasto-faccia">Richiedi il tuo posto<span class="tasto-freccia" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span></span>
+          <span class="tasto-faccia" data-t="tutte.pulsanti.richiedi">Richiedi il tuo posto<span class="tasto-freccia" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span></span>
         </a>
-        <p class="pz-nota">Disdetta gratis <span data-cfg="disdetta.testo">entro le 20:00 del giorno prima</span>. <a href="/prenota" data-pos="disponibilita-formule">Carnet e mensile</a></p>
+        <p class="pz-nota" data-t="home.posti.nota">Disdetta gratis <span data-cfg="disdetta.testo">entro le 20:00 del giorno prima</span>. <a href="/prenota" data-pos="disponibilita-formule">Carnet e mensile</a></p>
       </div>
 
       <!-- la scena: lampada, pianta, tazza e la macchina da scrivere che compila il foglio -->
@@ -316,21 +316,21 @@
   </section>
 
   <!-- ============ 02 · IL NEGOZIO: la porta giusta e il cartello "aperto su prenotazione" ============ -->
-  <section class="sezione negozio" id="negozio" aria-labelledby="negozio-titolo">
+  <section class="sezione negozio" id="negozio" aria-labelledby="negozio-titolo" data-sez="negozio">
     <div class="contenitore neg">
       <figure class="neg-foto">
-        <img src="/img/foto/esterno-960.webp" srcset="/img/foto/esterno-560.webp 560w, /img/foto/esterno-960.webp 960w" sizes="(min-width: 900px) 620px, 100vw" width="960" height="960" loading="lazy" decoding="async" alt="L’ingresso del negozio Bagnarino in corso Lamarmora 46: la porta con l’insegna Bagnarino s.r.l. e i vasi rossi">
+        <img data-foto="home.negozio.foto" src="/img/foto/esterno-960.webp" srcset="/img/foto/esterno-560.webp 560w, /img/foto/esterno-960.webp 960w" sizes="(min-width: 900px) 620px, 100vw" width="960" height="960" loading="lazy" decoding="async" alt="L’ingresso del negozio Bagnarino in corso Lamarmora 46: la porta con l’insegna Bagnarino s.r.l. e i vasi rossi">
         <svg class="neg-segno" viewBox="0 0 480 480" aria-hidden="true" data-segno>
           <path d="M214 132 C176 128 138 150 126 196" pathLength="1" class="neg-freccia"/>
           <path d="M116 184 L126 198 L139 186" pathLength="1" class="neg-punta"/>
         </svg>
-        <figcaption class="neg-etichetta">Si entra da qui</figcaption>
+        <figcaption class="neg-etichetta" data-t="home.negozio.freccia">Si entra da qui</figcaption>
       </figure>
 
       <div class="neg-testo">
-        <p class="occhiello"><span>02</span>Il negozio</p>
-        <h2 id="negozio-titolo" class="titolo-sezione neg-titolo"><span data-testo="negozio_titolo">Coworking nel negozio Olivetti</span> <em>di corso Lamarmora.</em></h2>
-        <p class="neg-lead" data-testo="negozio_testo">Bagnarino vende e assiste macchine per l’ufficio dal <span data-cfg="azienda.dal">1983</span>. Oggi il negozio ospita anche <span data-cfg="postazioni">8</span> postazioni di coworking, prenotabili a giornata, a carnet o al mese.</p>
+        <p class="occhiello" data-t="home.negozio.occhiello"><span data-fisso>02</span>Il negozio</p>
+        <h2 id="negozio-titolo" class="titolo-sezione neg-titolo" data-t="home.negozio.titolo"><span data-testo="negozio_titolo">Coworking nel negozio Olivetti</span> <em>di corso Lamarmora.</em></h2>
+        <p class="neg-lead" data-testo="negozio_testo" data-t="home.negozio.testo">Bagnarino vende e assiste macchine per l’ufficio dal <span data-cfg="azienda.dal">1983</span>. Oggi il negozio ospita anche <span data-cfg="postazioni">8</span> postazioni di coworking, prenotabili a giornata, a carnet o al mese.</p>
 
         <div class="neg-info">
           <div class="cartellino aperto" data-cartellino>
@@ -339,18 +339,18 @@
               <circle cx="60" cy="6" r="4.5"/>
             </svg>
             <div class="cartellino-carta">
-              <p class="cartellino-stato"><span class="cartellino-luce" aria-hidden="true"></span><span>Aperto tutti i giorni</span></p>
-              <p class="cartellino-quando">Su prenotazione, sabato e domenica compresi.</p>
-              <a class="cartellino-link" href="/prenota" data-pos="cartellino">Richiedi il tuo posto<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+              <p class="cartellino-stato"><span class="cartellino-luce" aria-hidden="true"></span><span data-t="home.negozio.cartello_titolo">Aperto tutti i giorni</span></p>
+              <p class="cartellino-quando" data-t="home.negozio.cartello_testo">Su prenotazione, sabato e domenica compresi.</p>
+              <a class="cartellino-link" href="/prenota" data-pos="cartellino" data-t="tutte.pulsanti.richiedi">Richiedi il tuo posto<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
             </div>
           </div>
 
           <div class="neg-contatti">
             <p class="neg-indirizzo"><span data-cfg="azienda.indirizzo">Corso Lamarmora 46</span><br><span data-cfg="azienda.citta">Alessandria</span></p>
-            <p class="neg-tel">Informazioni: <a data-tel data-tel-testo data-pos="negozio" href="tel:+393472249457">347 224 9457</a></p>
+            <p class="neg-tel" data-t="home.negozio.telefono">Informazioni: <a data-tel data-tel-testo data-pos="negozio" href="tel:+393472249457">347 224 9457</a></p>
             <div class="neg-azioni">
-              <a class="btn btn-pieno" data-indicazioni data-pos="negozio" href="https://www.google.com/maps/dir/?api=1&amp;destination=Corso+Lamarmora+46+Alessandria"><svg class="ico" aria-hidden="true"><use href="#i-navigation"/></svg><span>Apri in Google Maps</span></a>
-              <a class="btn btn-wa" data-wa="visita" data-pos="negozio" href="https://wa.me/393472249457"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Scrivi su WhatsApp</span></a>
+              <a class="btn btn-pieno" data-indicazioni data-pos="negozio" href="https://www.google.com/maps/dir/?api=1&amp;destination=Corso+Lamarmora+46+Alessandria"><svg class="ico" aria-hidden="true"><use href="#i-navigation"/></svg><span data-t="home.negozio.mappa">Apri in Google Maps</span></a>
+              <a class="btn btn-wa" data-wa="visita" data-pos="negozio" href="https://wa.me/393472249457"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-t="home.negozio.whatsapp">Scrivi su WhatsApp</span></a>
             </div>
           </div>
         </div>
@@ -359,78 +359,78 @@
   </section>
 
   <!-- ============ OLIVETTI: una fascia breve, il negozio resta un negozio ============ -->
-  <aside class="olivetti" id="olivetti" aria-labelledby="olivetti-titolo">
+  <aside class="olivetti" id="olivetti" aria-labelledby="olivetti-titolo" data-sez="olivetti">
     <div class="contenitore olivetti-griglia">
-      <p class="olivetti-targa"><span class="targa-olivetti"><img src="/img/olivetti.png" alt="Olivetti" width="366" height="130" loading="lazy"></span><span>Concessionario ufficiale</span></p>
+      <p class="olivetti-targa"><span class="targa-olivetti"><img src="/img/olivetti.png" alt="Olivetti" width="366" height="130" loading="lazy"></span><span data-t="tutte.marchio.concessionario">Concessionario ufficiale</span></p>
       <div class="olivetti-testo">
-        <h2 id="olivetti-titolo" class="olivetti-titolo" data-testo="olivetti_titolo">Vendita e assistenza per l’ufficio, in sede.</h2>
-        <p data-testo="olivetti_testo">Registratori di cassa, calcolatrici Olivetti e consumabili, con assistenza in negozio.</p>
+        <h2 id="olivetti-titolo" class="olivetti-titolo" data-testo="olivetti_titolo" data-t="home.olivetti.titolo">Vendita e assistenza per l’ufficio, in sede.</h2>
+        <p data-testo="olivetti_testo" data-t="home.olivetti.testo">Registratori di cassa, calcolatrici Olivetti e consumabili, con assistenza in negozio.</p>
       </div>
       <ul class="olivetti-voci">
-        <li><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg><span>Calcolatrici Olivetti</span></li>
-        <li><svg class="ico" aria-hidden="true"><use href="#i-banconota"/></svg><span>Registratori di cassa</span></li>
-        <li><svg class="ico" aria-hidden="true"><use href="#i-chiave"/></svg><span>Assistenza e riparazioni</span></li>
-        <li><svg class="ico" aria-hidden="true"><use href="#i-fattura"/></svg><span>Carta, rotoli e accessori</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg><span data-t="home.olivetti.voce1">Calcolatrici Olivetti</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-banconota"/></svg><span data-t="home.olivetti.voce2">Registratori di cassa</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-chiave"/></svg><span data-t="home.olivetti.voce3">Assistenza e riparazioni</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-fattura"/></svg><span data-t="home.olivetti.voce4">Carta, rotoli e accessori</span></li>
       </ul>
     </div>
   </aside>
 
     <!-- ============ 04 · PREZZI ============ -->
-  <section class="sezione prezzi-sezione" id="prezzi" aria-labelledby="prezzi-titolo">
+  <section class="sezione prezzi-sezione" id="prezzi" aria-labelledby="prezzi-titolo" data-sez="prezzi">
     <div class="contenitore">
       <div class="testa-sezione">
-        <p class="occhiello"><span>03</span>Listino</p>
-        <h2 id="prezzi-titolo" class="titolo-sezione">Postazioni a giornata, <em>a carnet o mensili.</em></h2>
-        <p class="intro-sezione" data-testo="prezzi_intro">Ogni formula include postazione, wi-fi in fibra, stampe e scansioni. Prezzi IVA compresa, il pagamento avviene in sede.</p>
+        <p class="occhiello" data-t="home.prezzi.occhiello"><span data-fisso>03</span>Listino</p>
+        <h2 id="prezzi-titolo" class="titolo-sezione" data-t="home.prezzi.titolo">Postazioni a giornata, <em>a carnet o mensili.</em></h2>
+        <p class="intro-sezione" data-testo="prezzi_intro" data-t="home.prezzi.intro">Ogni formula include postazione, wi-fi in fibra, stampe e scansioni. Prezzi IVA compresa, il pagamento avviene in sede.</p>
       </div>
 
       <!-- le colonne si generano da config.js (listino); questo è il contenuto
            di partenza per chi non esegue JavaScript -->
       <div class="prezzi" data-listino>
-        <article class="prezzo prezzo-giornata"><div class="prezzo-testa"><h3 class="prezzo-nome">Giornata</h3></div><p class="prezzo-cifra"><span class="prezzo-valuta">€</span><span class="prezzo-valore">20</span><span class="prezzo-unita">al giorno</span></p><a class="btn btn-largo btn-prezzo" href="/prenota?pacchetto=giornata">Richiedi il tuo posto</a></article>
-        <article class="prezzo prezzo-carnet"><div class="prezzo-testa"><h3 class="prezzo-nome">Carnet 10 ingressi</h3></div><p class="prezzo-cifra"><span class="prezzo-valuta">€</span><span class="prezzo-valore">180</span><span class="prezzo-unita">10 giornate</span></p><a class="btn btn-largo btn-prezzo" href="/prenota?pacchetto=carnet">Richiedi il tuo posto</a></article>
-        <article class="prezzo prezzo-mese_flessibile prezzo-evidenza"><div class="prezzo-testa"><h3 class="prezzo-nome">Mese flessibile</h3></div><p class="prezzo-cifra"><span class="prezzo-valuta">€</span><span class="prezzo-valore">240</span><span class="prezzo-unita">al mese</span></p><a class="btn btn-largo btn-pieno btn-prezzo-top" href="/prenota?pacchetto=mese_flessibile">Richiedi il tuo posto</a></article>
-        <article class="prezzo prezzo-mese_fisso"><div class="prezzo-testa"><h3 class="prezzo-nome">Mese, postazione fissa</h3></div><p class="prezzo-cifra"><span class="prezzo-valuta">€</span><span class="prezzo-valore">280</span><span class="prezzo-unita">al mese</span></p><a class="btn btn-largo btn-prezzo" href="/prenota?pacchetto=mese_fisso">Richiedi il tuo posto</a></article>
+        <article class="prezzo prezzo-giornata"><div class="prezzo-testa"><h3 class="prezzo-nome">Giornata</h3></div><p class="prezzo-cifra"><span class="prezzo-valuta">€</span><span class="prezzo-valore">20</span><span class="prezzo-unita">al giorno</span></p><a class="btn btn-largo btn-prezzo" href="/prenota?pacchetto=giornata" data-t="tutte.pulsanti.richiedi">Richiedi il tuo posto</a></article>
+        <article class="prezzo prezzo-carnet"><div class="prezzo-testa"><h3 class="prezzo-nome">Carnet 10 ingressi</h3></div><p class="prezzo-cifra"><span class="prezzo-valuta">€</span><span class="prezzo-valore">180</span><span class="prezzo-unita">10 giornate</span></p><a class="btn btn-largo btn-prezzo" href="/prenota?pacchetto=carnet" data-t="tutte.pulsanti.richiedi">Richiedi il tuo posto</a></article>
+        <article class="prezzo prezzo-mese_flessibile prezzo-evidenza"><div class="prezzo-testa"><h3 class="prezzo-nome">Mese flessibile</h3></div><p class="prezzo-cifra"><span class="prezzo-valuta">€</span><span class="prezzo-valore">240</span><span class="prezzo-unita">al mese</span></p><a class="btn btn-largo btn-pieno btn-prezzo-top" href="/prenota?pacchetto=mese_flessibile" data-t="tutte.pulsanti.richiedi">Richiedi il tuo posto</a></article>
+        <article class="prezzo prezzo-mese_fisso"><div class="prezzo-testa"><h3 class="prezzo-nome">Mese, postazione fissa</h3></div><p class="prezzo-cifra"><span class="prezzo-valuta">€</span><span class="prezzo-valore">280</span><span class="prezzo-unita">al mese</span></p><a class="btn btn-largo btn-prezzo" href="/prenota?pacchetto=mese_fisso" data-t="tutte.pulsanti.richiedi">Richiedi il tuo posto</a></article>
       </div>
 
       <ul class="prezzi-garanzie">
-        <li><span class="garanzia-icona"><svg class="ico" aria-hidden="true"><use href="#i-banconota"/></svg></span><strong>Paghi in sede</strong><span>Contanti o carta, il primo giorno</span></li>
-        <li><span class="garanzia-icona"><svg class="ico" aria-hidden="true"><use href="#i-calendar-x"/></svg></span><strong>Disdici gratis</strong><span>Fino alle <span data-cfg="disdetta.ora">20:00</span> del giorno prima</span></li>
-        <li><span class="garanzia-icona"><svg class="ico" aria-hidden="true"><use href="#i-fattura"/></svg></span><strong>Fattura</strong><span>A partita IVA o codice fiscale</span></li>
-        <li><a href="#card"><span class="garanzia-icona"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg></span><strong>Card gratis</strong><span>Un premio ogni pochi timbri</span></a></li>
+        <li><span class="garanzia-icona"><svg class="ico" aria-hidden="true"><use href="#i-banconota"/></svg></span><strong data-t="home.prezzi.garanzia1_titolo">Paghi in sede</strong><span data-t="home.prezzi.garanzia1_testo">Contanti o carta, il primo giorno</span></li>
+        <li><span class="garanzia-icona"><svg class="ico" aria-hidden="true"><use href="#i-calendar-x"/></svg></span><strong data-t="home.prezzi.garanzia2_titolo">Disdici gratis</strong><span data-t="home.prezzi.garanzia2_testo">Fino alle <span data-cfg="disdetta.ora">20:00</span> del giorno prima</span></li>
+        <li><span class="garanzia-icona"><svg class="ico" aria-hidden="true"><use href="#i-fattura"/></svg></span><strong data-t="home.prezzi.garanzia3_titolo">Fattura</strong><span data-t="home.prezzi.garanzia3_testo">A partita IVA o codice fiscale</span></li>
+        <li><a href="#card"><span class="garanzia-icona"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg></span><strong data-t="home.prezzi.garanzia4_titolo">Card gratis</strong><span data-t="home.prezzi.garanzia4_testo">Un premio ogni pochi timbri</span></a></li>
       </ul>
-      <p class="sala-nota" data-cfg-attivo="sala.attiva" hidden>
+      <p class="sala-nota" data-cfg-attivo="sala.attiva" data-t="home.prezzi.sala" hidden>
         Vi serve una sala per una riunione? <a data-wa="generico" data-pos="prezzi-sala" href="https://wa.me/393472249457">Chiedici la disponibilità della sala riunioni</a>.
       </p>
     </div>
   </section>
 
   <!-- ============ 04 · COME FUNZIONA: al posto degli orari. Solo su prenotazione, tutti i giorni ============ -->
-  <section class="sezione come-sezione banda-blu" id="come-funziona" aria-labelledby="come-titolo">
+  <section class="sezione come-sezione banda-blu" id="come-funziona" aria-labelledby="come-titolo" data-sez="come">
     <div class="contenitore">
       <div class="come-testa">
-        <p class="occhiello occhiello-chiaro"><span>04</span>Come funziona</p>
-        <h2 id="come-titolo" class="titolo-sezione come-titolo">Aperto tutti i giorni, <em>su prenotazione.</em></h2>
-        <p class="come-testo" data-testo="come_testo">Il Bagnarino non è un open space dove si entra e si esce. È uno spazio curato, dove ogni persona viene accolta di persona. Per questo lavoriamo solo su prenotazione: scegli giorno e orario, ti confermiamo la disponibilità in breve tempo e trovi tutto pronto al tuo arrivo.</p>
+        <p class="occhiello occhiello-chiaro" data-t="home.come.occhiello"><span data-fisso>04</span>Come funziona</p>
+        <h2 id="come-titolo" class="titolo-sezione come-titolo" data-t="home.come.titolo">Aperto tutti i giorni, <em>su prenotazione.</em></h2>
+        <p class="come-testo" data-testo="come_testo" data-t="home.come.testo">Il Bagnarino non è un open space dove si entra e si esce. È uno spazio curato, dove ogni persona viene accolta di persona. Per questo lavoriamo solo su prenotazione: scegli giorno e orario, ti confermiamo la disponibilità in breve tempo e trovi tutto pronto al tuo arrivo.</p>
       </div>
-      <ol class="come-passi">
-        <li><h3>Scegli</h3><p>Giorno e fascia oraria, anche sabato e domenica.</p></li>
-        <li><h3>Ricevi la conferma</h3><p>Ti rispondiamo in breve tempo con la conferma o un orario alternativo.</p></li>
-        <li><h3>Arriva e lavora</h3><p>Il tuo posto è pronto, senza attese e senza sorprese.</p></li>
+      <ol class="come-passi" data-elenco="passi">
+        <li data-voce="scegli"><h3 data-e="titolo">Scegli</h3><p data-e="testo">Giorno e fascia oraria, anche sabato e domenica.</p></li>
+        <li data-voce="conferma"><h3 data-e="titolo">Ricevi la conferma</h3><p data-e="testo">Ti rispondiamo in breve tempo con la conferma o un orario alternativo.</p></li>
+        <li data-voce="arriva"><h3 data-e="titolo">Arriva e lavora</h3><p data-e="testo">Il tuo posto è pronto, senza attese e senza sorprese.</p></li>
       </ol>
       <div class="come-fondo">
-        <a class="tasto" href="/prenota" data-pos="come-funziona"><span class="tasto-faccia">Richiedi il tuo posto<span class="tasto-freccia" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span></span></a>
-        <p class="come-nota">Preferisci organizzarti con anticipo? Prenota qualche giorno prima: hai la certezza del tuo posto.</p>
+        <a class="tasto" href="/prenota" data-pos="come-funziona"><span class="tasto-faccia" data-t="tutte.pulsanti.richiedi">Richiedi il tuo posto<span class="tasto-freccia" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span></span></a>
+        <p class="come-nota" data-t="home.come.nota">Preferisci organizzarti con anticipo? Prenota qualche giorno prima: hai la certezza del tuo posto.</p>
       </div>
     </div>
   </section>
 
   <!-- ============ 06 · LO SPAZIO: le foto e i servizi inclusi ============ -->
-  <section class="sezione spazio-sezione" id="spazio" aria-labelledby="spazio-titolo">
+  <section class="sezione spazio-sezione" id="spazio" aria-labelledby="spazio-titolo" data-sez="spazio">
     <div class="contenitore">
       <div class="testa-sezione">
-        <p class="occhiello"><span>05</span>Lo spazio</p>
-        <h2 id="spazio-titolo" class="titolo-sezione"><span data-cfg="postazioni">8</span> postazioni di lavoro <em>nel centro di Alessandria.</em></h2>
+        <p class="occhiello" data-t="home.spazio.occhiello"><span data-fisso>05</span>Lo spazio</p>
+        <h2 id="spazio-titolo" class="titolo-sezione" data-t="home.spazio.titolo"><span data-cfg="postazioni">8</span> postazioni di lavoro <em>nel centro di Alessandria.</em></h2>
       </div>
       <div class="galleria-spazio" data-galleria aria-label="Foto dello spazio">
         <figure class="foto-cornice" data-foto-rivela data-foto-id="base-1">
@@ -444,44 +444,44 @@
       </div>
       <div class="servizi">
         <div class="servizi-testa">
-          <h3 class="servizi-titolo">Servizi inclusi, <em>senza supplementi.</em></h3>
-          <p>Tutto quello che ti serve per lavorare è già nel prezzo, da <span data-prezzo="giornata">€20</span> al giorno.</p>
+          <h3 class="servizi-titolo" data-t="home.spazio.servizi_titolo">Servizi inclusi, <em>senza supplementi.</em></h3>
+          <p data-t="home.spazio.servizi_testo">Tutto quello che ti serve per lavorare è già nel prezzo, da <span data-prezzo="giornata">€20</span> al giorno.</p>
         </div>
-        <ul class="servizi-griglia">
-          <li class="servizio servizio-wifi" data-moto="onde"><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg></span><strong>Wi-fi in fibra</strong><span>Veloce e stabile, anche per le videochiamate</span></li>
-          <li class="servizio servizio-verde" data-moto="salta"><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-scrivania"/></svg></span><strong>Scrivania tutta tua</strong><span>Divisa dalle altre da pannelli trasparenti</span></li>
-          <li class="servizio servizio-petrolio" data-moto="spina"><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-presa"/></svg></span><strong>Presa elettrica</strong><span>Una a ogni postazione</span></li>
-          <li class="servizio servizio-sabbia" data-moto="scuoti"><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-fattura"/></svg></span><strong>Stampe e scansioni</strong><span>Quando ti servono</span></li>
-          <li class="servizio servizio-rosso" data-moto="gira"><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-chiave"/></svg></span><strong>Tecnico in negozio</strong><span>Se qualcosa non va, è a due passi</span></li>
-          <li class="servizio servizio-caffe" data-moto="salta" data-cfg-attivo="servizi.caffe" hidden><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-caffe"/></svg></span><strong>Caffè</strong><span>Per la pausa, senza uscire</span></li>
-          <li class="servizio servizio-petrolio" data-moto="gira" data-cfg-attivo="servizi.climatizzazione" hidden><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-termometro"/></svg></span><strong>Clima</strong><span>Fresco d’estate, caldo d’inverno</span></li>
-          <li class="servizio servizio-fissa servizio-inchiostro" data-moto="cassetto"><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-cassetti"/></svg></span><strong>Cassettiera</strong><span>Con la postazione fissa le tue cose restano lì</span></li>
+        <ul class="servizi-griglia" data-elenco="servizi" data-elenco-icona="i-check">
+          <li class="servizio servizio-wifi" data-moto="onde" data-voce="wifi"><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg></span><strong data-e="titolo">Wi-fi in fibra</strong><span data-e="testo">Veloce e stabile, anche per le videochiamate</span></li>
+          <li class="servizio servizio-verde" data-moto="salta" data-voce="scrivania"><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-scrivania"/></svg></span><strong data-e="titolo">Scrivania tutta tua</strong><span data-e="testo">Divisa dalle altre da pannelli trasparenti</span></li>
+          <li class="servizio servizio-petrolio" data-moto="spina" data-voce="presa"><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-presa"/></svg></span><strong data-e="titolo">Presa elettrica</strong><span data-e="testo">Una a ogni postazione</span></li>
+          <li class="servizio servizio-sabbia" data-moto="scuoti" data-voce="stampe"><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-fattura"/></svg></span><strong data-e="titolo">Stampe e scansioni</strong><span data-e="testo">Quando ti servono</span></li>
+          <li class="servizio servizio-rosso" data-moto="gira" data-voce="tecnico"><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-chiave"/></svg></span><strong data-e="titolo">Tecnico in negozio</strong><span data-e="testo">Se qualcosa non va, è a due passi</span></li>
+          <li class="servizio servizio-caffe" data-moto="salta" data-voce="caffe" data-cfg-attivo="servizi.caffe" hidden><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-caffe"/></svg></span><strong data-e="titolo">Caffè</strong><span data-e="testo">Per la pausa, senza uscire</span></li>
+          <li class="servizio servizio-petrolio" data-moto="gira" data-voce="clima" data-cfg-attivo="servizi.climatizzazione" hidden><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-termometro"/></svg></span><strong data-e="titolo">Clima</strong><span data-e="testo">Fresco d’estate, caldo d’inverno</span></li>
+          <li class="servizio servizio-fissa servizio-inchiostro" data-moto="cassetto" data-voce="cassettiera"><span class="servizio-icona"><svg class="ico" aria-hidden="true"><use href="#i-cassetti"/></svg></span><strong data-e="titolo">Cassettiera</strong><span data-e="testo">Con la postazione fissa le tue cose restano lì</span></li>
         </ul>
         <div class="servizi-senza">
-          <p class="servizi-senza-titolo">Nessun costo aggiuntivo:</p>
+          <p class="servizi-senza-titolo" data-t="home.spazio.senza_titolo">Nessun costo aggiuntivo:</p>
           <ul>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span>Nessuna quota d’iscrizione</span></li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span>Nessun pagamento online: paghi quando arrivi</span></li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span>Nessun contratto: disdici gratis <span data-cfg="disdetta.testo">entro le 20:00 del giorno prima</span></span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-t="home.spazio.senza1">Nessuna quota d’iscrizione</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-t="home.spazio.senza2">Nessun pagamento online: paghi quando arrivi</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-t="home.spazio.senza3">Nessun contratto: disdici gratis <span data-cfg="disdetta.testo">entro le 20:00 del giorno prima</span></span></li>
           </ul>
-          <p class="servizi-porta">È sufficiente il proprio computer.</p>
+          <p class="servizi-porta" data-t="home.spazio.porta">È sufficiente il proprio computer.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ============ 07 · BAGNARINO CARD: la tessera protagonista, i premi in una lista compatta ============ -->
-  <section class="sezione card-sezione bc" id="card" aria-labelledby="card-titolo">
+  <section class="sezione card-sezione bc" id="card" aria-labelledby="card-titolo" data-sez="card">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="bc-b" viewBox="0 0 380 402"><path d="M40 0H267A103 103 0 0 1 343.5 172H0V40A40 40 0 0 1 40 0Z"/><path d="M0 192H317C331 195 340 202 345 210H0Z"/><path d="M0 230H360A103 103 0 0 1 278 402H40A40 40 0 0 1 0 362Z"/></symbol></defs></svg>
     <div class="contenitore bc-griglia">
       <div class="bc-testa">
-        <p class="occhiello occhiello-chiaro"><span>06</span>Fedeltà</p>
+        <p class="occhiello occhiello-chiaro" data-t="home.card.occhiello"><span data-fisso>06</span>Fedeltà</p>
         <h2 id="card-titolo" class="bc-titolo"><span class="bc-riga"><span data-cfg="fidelity.nome">Bagnarino Card</span></span></h2>
-        <p class="bc-promessa"><span class="bc-riga"><em>Ogni dieci giornate, l’undicesima in regalo.</em></span></p>
+        <p class="bc-promessa"><span class="bc-riga"><em data-t="home.card.promessa">Ogni dieci giornate, l’undicesima in regalo.</em></span></p>
       </div>
 
       <div class="bc-dettagli">
-        <p class="bc-come">Un timbro per ogni giornata e quattro premi lungo il percorso, fino alla giornata in omaggio. La card è gratuita e non richiede alcuna app.</p>
+        <p class="bc-come" data-t="home.card.testo">Un timbro per ogni giornata e quattro premi lungo il percorso, fino alla giornata in omaggio. La card è gratuita e non richiede alcuna app.</p>
         <ol class="bc-premi" data-premi>
           <li><span class="bc-premio-n">3</span><div><strong>25 stampe a colori gratis</strong><span>Per i tuoi lavori, da usare quando vuoi.</span></div></li>
           <li><span class="bc-premio-n">5</span><div><strong>Porta un amico</strong><span>Venite insieme: la sua prima giornata è gratis.</span></div></li>
@@ -489,18 +489,18 @@
           <li class="bc-premio-top"><span class="bc-premio-n">10</span><div><strong>Giornata in regalo</strong><span>L’undicesima giornata la offriamo noi.</span></div></li>
         </ol>
         <details class="bc-mese" data-vantaggi-mese>
-          <summary><span class="bc-mese-occhiello">Hai l’abbonamento mensile?</span><span data-vm-titolo>Con il mese, i premi li hai subito</span><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <summary><span class="bc-mese-occhiello" data-t="home.card.mese_domanda">Hai l’abbonamento mensile?</span><span data-vm-titolo>Con il mese, i premi li hai subito</span><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
           <ul data-vm-voci>
             <li><div><strong>100 stampe a colori</strong><span>Ogni mese, per i tuoi lavori.</span></div></li>
             <li><div><strong>Un amico gratis</strong><span>Ogni mese porti chi vuoi per una giornata.</span></div></li>
             <li><div><strong>−10% in negozio</strong><span>Su carta, cartucce e accessori, per tutto il mese.</span></div></li>
             <li><div><strong>Rinnovi, risparmi</strong><span>Dal quarto mese di fila, €20 in meno al mese.</span></div></li>
           </ul>
-          <a class="bc-link" href="/prenota?pacchetto=mese_flessibile" data-pos="vantaggi-mese">Scegli il mese flessibile, <span data-prezzo="mese_flessibile">€240</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a class="bc-link" href="/prenota?pacchetto=mese_flessibile" data-pos="vantaggi-mese" data-t="home.card.mese_link">Scegli il mese flessibile, <span data-prezzo="mese_flessibile">€240</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         </details>
         <div class="bc-azioni">
-          <a class="tasto" href="/prenota?pacchetto=giornata" data-pos="fidelity"><span class="tasto-faccia">Richiedi il tuo posto<span class="tasto-freccia" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span></span></a>
-          <a class="bc-link" href="/card">Hai già la card? Guarda i tuoi timbri<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a class="tasto" href="/prenota?pacchetto=giornata" data-pos="fidelity"><span class="tasto-faccia" data-t="tutte.pulsanti.richiedi">Richiedi il tuo posto<span class="tasto-freccia" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span></span></a>
+          <a class="bc-link" href="/card" data-t="home.card.link_timbri">Hai già la card? Guarda i tuoi timbri<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         </div>
       </div>
 
@@ -509,13 +509,13 @@
           <span class="bc-luce" aria-hidden="true"></span>
           <div class="bc-card-testa">
             <img class="bc-logo" src="/img/logo-mark.svg" alt="" width="34" height="36">
-            <div class="bc-card-nome"><span>Bagnarino Card</span><small>Coworking · Corso Lamarmora 46</small></div>
+            <div class="bc-card-nome"><span data-t="home.card.esempio_nome">Bagnarino Card</span><small data-t="home.card.esempio_sotto">Coworking · Corso Lamarmora 46</small></div>
             <span class="bc-card-num">N° 0042</span>
           </div>
           <ol class="bc-timbri" data-bc-timbri><li class="bc-timbro bc-pieno" data-n="1"><span class="bc-timbro-n">1</span><svg class="bc-inchiostro" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="38" class="bc-inchiostro-interno"/><use href="#bc-b" x="30" y="30" width="40" height="40"/></svg></li><li class="bc-timbro bc-pieno" data-n="2"><span class="bc-timbro-n">2</span><svg class="bc-inchiostro" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="38" class="bc-inchiostro-interno"/><use href="#bc-b" x="30" y="30" width="40" height="40"/></svg></li><li class="bc-timbro bc-pieno bc-traguardo" data-n="3"><span class="bc-timbro-n">3</span><svg class="bc-inchiostro" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="38" class="bc-inchiostro-interno"/><use href="#bc-b" x="30" y="30" width="40" height="40"/></svg></li><li class="bc-timbro bc-pieno" data-n="4"><span class="bc-timbro-n">4</span><svg class="bc-inchiostro" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="38" class="bc-inchiostro-interno"/><use href="#bc-b" x="30" y="30" width="40" height="40"/></svg></li><li class="bc-timbro bc-pieno bc-traguardo" data-n="5"><span class="bc-timbro-n">5</span><svg class="bc-inchiostro" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="38" class="bc-inchiostro-interno"/><use href="#bc-b" x="30" y="30" width="40" height="40"/></svg></li><li class="bc-timbro bc-pieno" data-n="6"><span class="bc-timbro-n">6</span><svg class="bc-inchiostro" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="38" class="bc-inchiostro-interno"/><use href="#bc-b" x="30" y="30" width="40" height="40"/></svg></li><li class="bc-timbro bc-pieno bc-traguardo" data-n="7"><span class="bc-timbro-n">7</span><svg class="bc-inchiostro" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="38" class="bc-inchiostro-interno"/><use href="#bc-b" x="30" y="30" width="40" height="40"/></svg></li><li class="bc-timbro" data-n="8"><span class="bc-timbro-n">8</span><svg class="bc-inchiostro" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="38" class="bc-inchiostro-interno"/><use href="#bc-b" x="30" y="30" width="40" height="40"/></svg></li><li class="bc-timbro" data-n="9"><span class="bc-timbro-n">9</span><svg class="bc-inchiostro" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="38" class="bc-inchiostro-interno"/><use href="#bc-b" x="30" y="30" width="40" height="40"/></svg></li><li class="bc-timbro bc-traguardo" data-n="10"><span class="bc-timbro-n">10</span><svg class="bc-inchiostro" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="38" class="bc-inchiostro-interno"/><use href="#bc-b" x="30" y="30" width="40" height="40"/></svg></li></ol>
           <div class="bc-card-piede">
             <span class="bc-card-conta"><strong>7</strong> timbri su 10</span>
-            <span class="bc-card-regalo"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg>11ª giornata in regalo</span>
+            <span class="bc-card-regalo" data-t="home.card.esempio_regalo"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg>11ª giornata in regalo</span>
           </div>
         </div>
         <span class="bc-ombra" aria-hidden="true"></span>
@@ -525,54 +525,54 @@
 
   <!-- ============ 08 · PER CHI È ============ -->
   <!-- ============ 08 · PER CHI È: una colonna editoriale e quattro schede pastello ============ -->
-  <section class="sezione perchi-sezione banda-blu pc" id="per-chi" aria-labelledby="perchi-titolo">
+  <section class="sezione perchi-sezione banda-blu pc" id="per-chi" aria-labelledby="perchi-titolo" data-sez="perchi">
     <div class="contenitore pc-griglia">
       <div class="pc-testa">
-        <p class="occhiello occhiello-chiaro"><span>07</span>Per chi è</p>
-        <h2 id="perchi-titolo" class="pc-titolo"><span class="pc-riga">Freelance,</span><span class="pc-riga">smart worker,</span><span class="pc-riga"><em>studenti.</em></span></h2>
-        <p class="pc-testo">Una postazione professionale nel centro di Alessandria, senza i costi di un ufficio. Formule a giornata, a carnet o mensili.</p>
-        <ol class="pc-indice" aria-hidden="true">
-          <li data-indice="01"><span>01</span>Freelance e professionisti</li>
-          <li data-indice="02"><span>02</span>Smart working</li>
-          <li data-indice="03"><span>03</span>Studenti e praticanti</li>
-          <li data-indice="04"><span>04</span>Piccoli team</li>
+        <p class="occhiello occhiello-chiaro" data-t="home.perchi.occhiello"><span data-fisso>07</span>Per chi è</p>
+        <h2 id="perchi-titolo" class="pc-titolo"><span class="pc-riga" data-t="home.perchi.titolo1">Freelance,</span><span class="pc-riga" data-t="home.perchi.titolo2">smart worker,</span><span class="pc-riga"><em data-t="home.perchi.titolo3">studenti.</em></span></h2>
+        <p class="pc-testo" data-t="home.perchi.testo">Una postazione professionale nel centro di Alessandria, senza i costi di un ufficio. Formule a giornata, a carnet o mensili.</p>
+        <ol class="pc-indice" aria-hidden="true" data-t-copia>
+          <li data-indice="01" data-t="home.perchi.scheda1_titolo"><span data-fisso>01</span>Freelance e professionisti</li>
+          <li data-indice="02" data-t="home.perchi.scheda2_titolo"><span data-fisso>02</span>Smart working</li>
+          <li data-indice="03" data-t="home.perchi.scheda3_titolo"><span data-fisso>03</span>Studenti e praticanti</li>
+          <li data-indice="04" data-t="home.perchi.scheda4_titolo"><span data-fisso>04</span>Piccoli team</li>
         </ol>
       </div>
       <ul class="profili pc-schede">
         <li class="profilo pc-card pc-avorio" data-indice="01">
-          <div class="pc-card-testa"><span class="pc-num">01</span><span class="pc-tipo">Postazione fissa</span></div>
-          <h3 class="pc-card-titolo">Freelance e professionisti</h3>
-          <p class="pc-card-testo">Postazione riservata, cassettiera personale, fattura intestata.</p>
+          <div class="pc-card-testa"><span class="pc-num">01</span><span class="pc-tipo" data-t="home.perchi.scheda1_tipo">Postazione fissa</span></div>
+          <h3 class="pc-card-titolo" data-t="home.perchi.scheda1_titolo">Freelance e professionisti</h3>
+          <p class="pc-card-testo" data-t="home.perchi.scheda1_testo">Postazione riservata, cassettiera personale, fattura intestata.</p>
           <a class="pc-cta" href="/prenota?pacchetto=mese_fisso" data-pos="perchi-freelance">
-            <span class="pc-prezzo"><span data-prezzo="mese_fisso">€280</span><small>al mese</small></span>
-            <span class="pc-cta-testo">Richiedi il tuo posto<span class="pc-freccia" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span></span>
+            <span class="pc-prezzo"><span data-prezzo="mese_fisso">€280</span><small data-t="home.perchi.scheda1_unita">al mese</small></span>
+            <span class="pc-cta-testo" data-t="tutte.pulsanti.richiedi">Richiedi il tuo posto<span class="pc-freccia" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span></span>
           </a>
         </li>
         <li class="profilo pc-card pc-burro" data-indice="02">
-          <div class="pc-card-testa"><span class="pc-num">02</span><span class="pc-tipo">Mese flessibile</span></div>
-          <h3 class="pc-card-titolo">Smart working</h3>
-          <p class="pc-card-testo">Una sede di lavoro stabile in centro, con wi-fi in fibra. Circa €11 al giorno.</p>
+          <div class="pc-card-testa"><span class="pc-num">02</span><span class="pc-tipo" data-t="home.perchi.scheda2_tipo">Mese flessibile</span></div>
+          <h3 class="pc-card-titolo" data-t="home.perchi.scheda2_titolo">Smart working</h3>
+          <p class="pc-card-testo" data-t="home.perchi.scheda2_testo">Una sede di lavoro stabile in centro, con wi-fi in fibra. Circa €11 al giorno.</p>
           <a class="pc-cta" href="/prenota?pacchetto=mese_flessibile" data-pos="perchi-remoto">
-            <span class="pc-prezzo"><span data-prezzo="mese_flessibile">€240</span><small>al mese</small></span>
-            <span class="pc-cta-testo">Richiedi il tuo posto<span class="pc-freccia" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span></span>
+            <span class="pc-prezzo"><span data-prezzo="mese_flessibile">€240</span><small data-t="home.perchi.scheda2_unita">al mese</small></span>
+            <span class="pc-cta-testo" data-t="tutte.pulsanti.richiedi">Richiedi il tuo posto<span class="pc-freccia" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span></span>
           </a>
         </li>
         <li class="profilo pc-card pc-salvia" data-indice="03">
-          <div class="pc-card-testa"><span class="pc-num">03</span><span class="pc-tipo">Carnet 10 ingressi</span></div>
-          <h3 class="pc-card-titolo">Studenti e praticanti</h3>
-          <p class="pc-card-testo">Un ambiente silenzioso per la sessione o l’esame di Stato. Con il carnet, €18 al giorno.</p>
+          <div class="pc-card-testa"><span class="pc-num">03</span><span class="pc-tipo" data-t="home.perchi.scheda3_tipo">Carnet 10 ingressi</span></div>
+          <h3 class="pc-card-titolo" data-t="home.perchi.scheda3_titolo">Studenti e praticanti</h3>
+          <p class="pc-card-testo" data-t="home.perchi.scheda3_testo">Un ambiente silenzioso per la sessione o l’esame di Stato. Con il carnet, €18 al giorno.</p>
           <a class="pc-cta" href="/prenota?pacchetto=carnet" data-pos="perchi-studenti">
-            <span class="pc-prezzo"><span data-prezzo="carnet">€180</span><small>10 giornate</small></span>
-            <span class="pc-cta-testo">Richiedi il tuo posto<span class="pc-freccia" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span></span>
+            <span class="pc-prezzo"><span data-prezzo="carnet">€180</span><small data-t="home.perchi.scheda3_unita">10 giornate</small></span>
+            <span class="pc-cta-testo" data-t="tutte.pulsanti.richiedi">Richiedi il tuo posto<span class="pc-freccia" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span></span>
           </a>
         </li>
         <li class="profilo pc-card pc-polvere" data-indice="04">
-          <div class="pc-card-testa"><span class="pc-num">04</span><span class="pc-tipo">Su misura</span></div>
-          <h3 class="pc-card-titolo">Piccoli team</h3>
-          <p class="pc-card-testo">Postazioni adiacenti per lavorare insieme, senza contratto di locazione.</p>
+          <div class="pc-card-testa"><span class="pc-num">04</span><span class="pc-tipo" data-t="home.perchi.scheda4_tipo">Su misura</span></div>
+          <h3 class="pc-card-titolo" data-t="home.perchi.scheda4_titolo">Piccoli team</h3>
+          <p class="pc-card-testo" data-t="home.perchi.scheda4_testo">Postazioni adiacenti per lavorare insieme, senza contratto di locazione.</p>
           <a class="pc-cta" data-wa="generico" data-pos="perchi-team" href="https://wa.me/393472249457">
-            <span class="pc-prezzo pc-prezzo-testo">Da 2 a 4 posti</span>
-            <span class="pc-cta-testo">Scrivici su WhatsApp<span class="pc-freccia" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span></span>
+            <span class="pc-prezzo pc-prezzo-testo" data-t="home.perchi.scheda4_prezzo">Da 2 a 4 posti</span>
+            <span class="pc-cta-testo" data-t="tutte.pulsanti.whatsapp_scrivici">Scrivici su WhatsApp<span class="pc-freccia" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span></span>
           </a>
         </li>
       </ul>
@@ -580,37 +580,37 @@
   </section>
 
   <!-- ============ 09 · DOVE SIAMO ============ -->
-  <section class="sezione dove-sezione" id="dove" aria-labelledby="dove-titolo">
+  <section class="sezione dove-sezione" id="dove" aria-labelledby="dove-titolo" data-sez="dove">
     <div class="contenitore dove">
       <div class="dove-scheda">
-        <p class="occhiello"><span>08</span>Dove siamo</p>
-        <h2 id="dove-titolo" class="titolo-sezione">In centro ad Alessandria, <em>corso Lamarmora 46.</em></h2>
-        <p class="dove-vicino">Nel centro di Alessandria, raggiungibile a piedi, in bicicletta e in auto.</p>
+        <p class="occhiello" data-t="home.dove.occhiello"><span data-fisso>08</span>Dove siamo</p>
+        <h2 id="dove-titolo" class="titolo-sezione" data-t="home.dove.titolo">In centro ad Alessandria, <em>corso Lamarmora 46.</em></h2>
+        <p class="dove-vicino" data-t="home.dove.testo">Nel centro di Alessandria, raggiungibile a piedi, in bicicletta e in auto.</p>
         <address class="dove-indirizzo">
           <strong><span data-cfg="azienda.indirizzo">Corso Lamarmora 46</span></strong><br>
           <span data-cfg="azienda.cap">15121</span> <span data-cfg="azienda.citta">Alessandria</span> (<span data-cfg="azienda.provincia">AL</span>)
         </address>
         <p class="dove-apertura"><svg class="ico" aria-hidden="true"><use href="#i-calendar-plus"/></svg><span data-cfg="apertura.testo">Aperto tutti i giorni su prenotazione</span></p>
         <div class="dove-cta">
-          <a class="btn btn-ocra dove-richiedi" href="/prenota" data-pos="dove">Richiedi il tuo posto
+          <a class="btn btn-ocra dove-richiedi" href="/prenota" data-pos="dove" data-t="tutte.pulsanti.richiedi">Richiedi il tuo posto
             <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-          <a class="btn btn-pieno" data-indicazioni data-pos="dove" href="https://www.google.com/maps/dir/?api=1&amp;destination=Corso+Lamarmora+46+Alessandria">
+          <a class="btn btn-pieno" data-indicazioni data-pos="dove" href="https://www.google.com/maps/dir/?api=1&amp;destination=Corso+Lamarmora+46+Alessandria" data-t="tutte.pulsanti.indicazioni">
             <svg class="ico" aria-hidden="true"><use href="#i-navigation"/></svg>Indicazioni</a>
-          <a class="btn btn-filo" data-tel data-pos="dove" href="tel:+393472249457">
+          <a class="btn btn-filo" data-tel data-pos="dove" href="tel:+393472249457" data-t="tutte.pulsanti.chiama">
             <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Chiama</a>
-          <a class="btn btn-wa" data-wa="visita" data-pos="dove" href="https://wa.me/393472249457">
+          <a class="btn btn-wa" data-wa="visita" data-pos="dove" href="https://wa.me/393472249457" data-t="tutte.pulsanti.whatsapp">
             <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
           <button class="btn btn-filo" type="button" data-copia-indirizzo>
-            <svg class="ico" aria-hidden="true"><use href="#i-map-pin"/></svg><span>Copia indirizzo</span></button>
+            <svg class="ico" aria-hidden="true"><use href="#i-map-pin"/></svg><span data-t="home.dove.copia">Copia indirizzo</span></button>
         </div>
-        <p class="dove-visita">Per visitare lo spazio prima di prenotare, <a data-wa="visita" data-pos="dove-visita" href="https://wa.me/393472249457">scrivici su WhatsApp</a>.</p>
+        <p class="dove-visita" data-t="home.dove.visita">Per visitare lo spazio prima di prenotare, <a data-wa="visita" data-pos="dove-visita" href="https://wa.me/393472249457">scrivici su WhatsApp</a>.</p>
       </div>
       <div class="mappa" data-mappa-scena>
-        <span class="mappa-qui" aria-hidden="true"><svg class="ico"><use href="#i-map-pin"/></svg>Siamo qui</span>
+        <span class="mappa-qui" aria-hidden="true" data-t="home.dove.mappa_qui"><svg class="ico"><use href="#i-map-pin"/></svg>Siamo qui</span>
         <button class="mappa-anteprima" type="button" data-mappa aria-label="Carica la mappa di Google">
-          <span class="mappa-carica"><svg class="ico" aria-hidden="true"><use href="#i-map-pin"/></svg>Mostra la mappa</span>
+          <span class="mappa-carica" data-t="home.dove.mappa_mostra"><svg class="ico" aria-hidden="true"><use href="#i-map-pin"/></svg>Mostra la mappa</span>
         </button>
-        <p class="mappa-nota">La mappa di Google si carica con i cookie accettati. <a href="/cookie">Dettagli</a></p>
+        <p class="mappa-nota" data-t="home.dove.mappa_nota">La mappa di Google si carica con i cookie accettati. <a href="/cookie">Dettagli</a></p>
       </div>
     </div>
   </section>
@@ -625,65 +625,65 @@
   </section>
 
   <!-- ============ 10 · DOMANDE ============ -->
-  <section class="sezione faq-sezione banda-blu" id="faq" aria-labelledby="faq-titolo">
+  <section class="sezione faq-sezione banda-blu" id="faq" aria-labelledby="faq-titolo" data-sez="faq">
     <div class="contenitore faq-griglia">
       <div class="testa-sezione">
-        <p class="occhiello occhiello-chiaro"><span>09</span>Domande frequenti</p>
-        <h2 id="faq-titolo" class="titolo-sezione">Prima di <em>prenotare.</em></h2>
-        <p class="faq-altro">Per altre domande, <a data-wa="generico" data-pos="faq" href="https://wa.me/393472249457">scrivici su WhatsApp</a>: rispondiamo in giornata.</p>
+        <p class="occhiello occhiello-chiaro" data-t="home.faq.occhiello"><span data-fisso>09</span>Domande frequenti</p>
+        <h2 id="faq-titolo" class="titolo-sezione" data-t="home.faq.titolo">Prima di <em>prenotare.</em></h2>
+        <p class="faq-altro" data-t="home.faq.altro">Per altre domande, <a data-wa="generico" data-pos="faq" href="https://wa.me/393472249457">scrivici su WhatsApp</a>: rispondiamo in giornata.</p>
       </div>
-      <div class="faq">
-        <details>
-          <summary>Serve un’iscrizione o una quota da socio?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-          <div class="faq-risposta"><p>No. Niente iscrizione e niente quota annuale: richiedi il posto e vieni. La Bagnarino Card per i timbri è gratis e te la diamo alla prima giornata.</p></div>
+      <div class="faq" data-elenco="faq">
+        <details data-voce="iscrizione">
+          <summary data-e="domanda">Serve un’iscrizione o una quota da socio?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="faq-risposta"><p data-e="risposta">No. Niente iscrizione e niente quota annuale: richiedi il posto e vieni. La Bagnarino Card per i timbri è gratis e te la diamo alla prima giornata.</p></div>
         </details>
-        <details>
-          <summary>Siete aperti anche sabato e domenica?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-          <div class="faq-risposta"><p>Sì. Siamo aperti tutti i giorni, sabato e domenica compresi, su prenotazione: scegli giorno e fascia (mattina, pomeriggio o giornata intera) e ti confermiamo la disponibilità in breve tempo.</p></div>
+        <details data-voce="weekend">
+          <summary data-e="domanda">Siete aperti anche sabato e domenica?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="faq-risposta"><p data-e="risposta">Sì. Siamo aperti tutti i giorni, sabato e domenica compresi, su prenotazione: scegli giorno e fascia (mattina, pomeriggio o giornata intera) e ti confermiamo la disponibilità in breve tempo.</p></div>
         </details>
-        <details>
-          <summary>Posso disdire una prenotazione?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-          <div class="faq-risposta"><p>Sì, gratis <span data-cfg="disdetta.testo">entro le 20:00 del giorno prima</span>, dal link nell’email di conferma o con un messaggio su WhatsApp. Non hai pagato nulla in anticipo, quindi non c’è niente da rimborsare.</p></div>
+        <details data-voce="disdetta">
+          <summary data-e="domanda">Posso disdire una prenotazione?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="faq-risposta"><p data-e="risposta">Sì, gratis <span data-cfg="disdetta.testo">entro le 20:00 del giorno prima</span>, dal link nell’email di conferma o con un messaggio su WhatsApp. Non hai pagato nulla in anticipo, quindi non c’è niente da rimborsare.</p></div>
         </details>
-        <details>
-          <summary>Come si paga?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-          <div class="faq-risposta"><p>In sede, il primo giorno, in contanti o con carta. Per carnet e mensili paghi all’inizio del periodo.</p></div>
+        <details data-voce="pagamento">
+          <summary data-e="domanda">Come si paga?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="faq-risposta"><p data-e="risposta">In sede, il primo giorno, in contanti o con carta. Per carnet e mensili paghi all’inizio del periodo.</p></div>
         </details>
-        <details>
-          <summary>Fate fattura per la partita IVA?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-          <div class="faq-risposta"><p>Sì. Quando prenoti inserisci la partita IVA o il codice fiscale e ricevi la fattura intestata.</p></div>
+        <details data-voce="fattura">
+          <summary data-e="domanda">Fate fattura per la partita IVA?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="faq-risposta"><p data-e="risposta">Sì. Quando prenoti inserisci la partita IVA o il codice fiscale e ricevi la fattura intestata.</p></div>
         </details>
-        <details>
-          <summary>Posso stampare e fare scansioni?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-          <div class="faq-risposta"><p>Sì: stampe, scansioni e fotocopie sono incluse nel prezzo.</p></div>
+        <details data-voce="stampe">
+          <summary data-e="domanda">Posso stampare e fare scansioni?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="faq-risposta"><p data-e="risposta">Sì: stampe, scansioni e fotocopie sono incluse nel prezzo.</p></div>
         </details>
-        <details>
-          <summary>Si può venire senza prenotare?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-          <div class="faq-risposta"><p>Lavoriamo solo su prenotazione: così ogni persona viene accolta di persona e trova la postazione pronta. Scegli giorno e fascia online, ci vogliono 30 secondi, e ti confermiamo la disponibilità in breve tempo.</p></div>
+        <details data-voce="senza-prenotare">
+          <summary data-e="domanda">Si può venire senza prenotare?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="faq-risposta"><p data-e="risposta">Lavoriamo solo su prenotazione: così ogni persona viene accolta di persona e trova la postazione pronta. Scegli giorno e fascia online, ci vogliono 30 secondi, e ti confermiamo la disponibilità in breve tempo.</p></div>
         </details>
-        <details>
-          <summary>C’è parcheggio?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-          <div class="faq-risposta"><p>Parcheggi su strada a pagamento intorno a corso Lamarmora. A piedi, in bici o in autobus sei a pochi passi.</p></div>
+        <details data-voce="parcheggio">
+          <summary data-e="domanda">C’è parcheggio?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="faq-risposta"><p data-e="risposta">Parcheggi su strada a pagamento intorno a corso Lamarmora. A piedi, in bici o in autobus sei a pochi passi.</p></div>
         </details>
-        <details>
-          <summary>Cosa devo portare?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-          <div class="faq-risposta"><p>Solo il computer. Scrivania, sedia, presa e wi-fi sono pronti.</p></div>
+        <details data-voce="portare">
+          <summary data-e="domanda">Cosa devo portare?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="faq-risposta"><p data-e="risposta">Solo il computer. Scrivania, sedia, presa e wi-fi sono pronti.</p></div>
         </details>
       </div>
     </div>
   </section>
 
   <!-- ============ CHIUSURA ============ -->
-  <section class="finale" aria-labelledby="finale-titolo">
+  <section class="finale" aria-labelledby="finale-titolo" id="finale" data-sez="finale">
     <div class="contenitore finale-interno">
       <p class="apertura-sopra"><span class="posti"><span class="punto-vivo" aria-hidden="true"></span><span data-posti-oggi>Oggi: 4 posti liberi</span></span></p>
-      <h2 id="finale-titolo">Inizia con una giornata,<br><em>senza impegno.</em></h2>
-      <p>La prima giornata costa <span data-prezzo="giornata">€20</span>: si paga in sede e la disdetta è gratuita.</p>
+      <h2 id="finale-titolo" data-t="home.finale.titolo">Inizia con una giornata,<br><em>senza impegno.</em></h2>
+      <p data-t="home.finale.testo">La prima giornata costa <span data-prezzo="giornata">€20</span>: si paga in sede e la disdetta è gratuita.</p>
       <p class="offerta" data-cfg-attivo="offertaPrimaVolta.attiva" hidden><span data-cfg="offertaPrimaVolta.testo"></span></p>
       <div class="apertura-cta">
-        <a class="btn btn-pieno btn-grande" href="/prenota?pacchetto=giornata" data-pos="finale">Richiedi il tuo posto
+        <a class="btn btn-pieno btn-grande" href="/prenota?pacchetto=giornata" data-pos="finale" data-t="tutte.pulsanti.richiedi">Richiedi il tuo posto
           <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-        <a class="btn btn-filo btn-grande" data-wa="prenota" data-pos="finale" href="https://wa.me/393472249457">
+        <a class="btn btn-filo btn-grande" data-wa="prenota" data-pos="finale" href="https://wa.me/393472249457" data-t="tutte.pulsanti.whatsapp">
           <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
       </div>
     </div>
@@ -694,67 +694,67 @@
   <div class="contenitore piede-griglia">
     <div class="piede-marchio">
       <img src="/img/logo-chiaro.svg" alt="Bagnarino Coworking" width="160" height="45">
-      <p>Scrivanie in affitto nel negozio Bagnarino di corso Lamarmora: macchine per l’ufficio e concessionaria Olivetti ad Alessandria dal <span data-cfg="azienda.dal">1983</span>.</p>
-      <p class="piede-olivetti"><span class="targa-olivetti"><img src="/img/olivetti.png" alt="Olivetti" width="366" height="130"></span><span>Concessionario ufficiale</span></p>
+      <p data-t="tutte.piede.descrizione">Scrivanie in affitto nel negozio Bagnarino di corso Lamarmora: macchine per l’ufficio e concessionaria Olivetti ad Alessandria dal <span data-cfg="azienda.dal">1983</span>.</p>
+      <p class="piede-olivetti"><span class="targa-olivetti"><img src="/img/olivetti.png" alt="Olivetti" width="366" height="130"></span><span data-t="tutte.marchio.concessionario">Concessionario ufficiale</span></p>
     </div>
     <div>
-      <h2 class="piede-titolo">Contatti</h2>
+      <h2 class="piede-titolo" data-t="tutte.piede.contatti">Contatti</h2>
       <ul class="piede-lista">
         <li><a data-indicazioni href="https://www.google.com/maps/dir/?api=1&amp;destination=Corso+Lamarmora+46+Alessandria"><span data-cfg="azienda.indirizzo">Corso Lamarmora 46</span>, <span data-cfg="azienda.cap">15121</span> <span data-cfg="azienda.citta">Alessandria</span></a></li>
-        <li>Cellulare e WhatsApp: <a data-tel data-tel-testo data-pos="piede" href="tel:+393472249457">347 224 9457</a></li>
-        <li>Negozio: <a data-tel="fisso" data-tel-testo data-pos="piede-fisso" href="tel:+390131444845">0131 444845</a></li>
+        <li data-t="tutte.piede.cellulare">Cellulare e WhatsApp: <a data-tel data-tel-testo data-pos="piede" href="tel:+393472249457">347 224 9457</a></li>
+        <li data-t="tutte.piede.negozio">Negozio: <a data-tel="fisso" data-tel-testo data-pos="piede-fisso" href="tel:+390131444845">0131 444845</a></li>
         <li><a data-mail href="mailto:info@bagnarino.it">info@bagnarino.it</a></li>
       </ul>
     </div>
     <div>
-      <h2 class="piede-titolo">Apertura</h2>
-      <p class="piede-apertura"><span data-cfg="apertura.testo">Aperto tutti i giorni su prenotazione</span><a class="btn btn-ocra btn-piccolo" href="/prenota" data-pos="piede">Richiedi il tuo posto</a></p>
-      <h2 class="piede-titolo">Pagine</h2>
+      <h2 class="piede-titolo" data-t="tutte.piede.apertura">Apertura</h2>
+      <p class="piede-apertura"><span data-cfg="apertura.testo">Aperto tutti i giorni su prenotazione</span><a class="btn btn-ocra btn-piccolo" href="/prenota" data-pos="piede" data-t="tutte.pulsanti.richiedi">Richiedi il tuo posto</a></p>
+      <h2 class="piede-titolo" data-t="tutte.piede.pagine">Pagine</h2>
       <ul class="piede-lista">
-        <li><a href="/#prezzi">Prezzi</a></li>
-        <li><a href="/prenota">Richiedi il tuo posto</a></li>
-        <li><a href="/prenotazione">La mia prenotazione</a></li>
-        <li><a href="/privacy">Privacy</a></li>
-        <li><a href="/cookie">Cookie</a></li>
-        <li><a href="/gestione" rel="nofollow">Area riservata</a></li>
+        <li><a href="/#prezzi" data-t="tutte.menu.prezzi">Prezzi</a></li>
+        <li><a href="/prenota" data-t="tutte.pulsanti.richiedi">Richiedi il tuo posto</a></li>
+        <li><a href="/prenotazione" data-t="tutte.menu.prenotazione">La mia prenotazione</a></li>
+        <li><a href="/privacy" data-t="tutte.piede.privacy">Privacy</a></li>
+        <li><a href="/cookie" data-t="tutte.piede.cookie">Cookie</a></li>
+        <li><a href="/gestione" rel="nofollow" data-t="tutte.piede.area">Area riservata</a></li>
       </ul>
     </div>
   </div>
   <div class="contenitore piede-legale">
     <p><span data-cfg="azienda.ragioneSociale">Bagnarino s.r.l.</span> · <span data-cfg="azienda.indirizzo">Corso Lamarmora 46</span>, <span data-cfg="azienda.cap">15121</span> <span data-cfg="azienda.citta">Alessandria</span> (<span data-cfg="azienda.provincia">AL</span>) · P. IVA <span data-cfg="azienda.piva">01588170066</span> · © <span data-anno>2026</span></p>
-    <p>La foto di apertura è un’immagine illustrativa; l’ingresso e la sala sono dello spazio vero (la sala è stata ritoccata per mostrare le scrivanie). Il servizio fotografico definitivo arriverà a breve.</p>
+    <p data-t="tutte.piede.nota_foto">La foto di apertura è un’immagine illustrativa; l’ingresso e la sala sono dello spazio vero (la sala è stata ritoccata per mostrare le scrivanie). Il servizio fotografico definitivo arriverà a breve.</p>
   </div>
 </footer>
 
 <nav class="tab-app" aria-label="Navigazione principale">
-  <a class="tab" href="/" data-tab="home"><svg class="ico" aria-hidden="true"><use href="#i-house"/></svg><span>Home</span></a>
-  <a class="tab" href="/#prezzi" data-tab="prezzi"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg><span>Prezzi</span></a>
-  <a class="tab tab-prenota" href="/prenota" data-tab="prenota" data-pos="tab"><span class="tab-cerchio"><svg class="ico" aria-hidden="true"><use href="#i-calendar-plus"/></svg></span><span>Richiedi</span></a>
-  <a class="tab" href="/prenotazione" data-tab="prenotazione" aria-label="Le mie prenotazioni"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg><span>Le mie</span></a>
-  <button class="tab" type="button" data-menu-apri="contatti"><svg class="ico" aria-hidden="true"><use href="#i-message-circle"/></svg><span>Contatti</span></button>
+  <a class="tab" href="/" data-tab="home"><svg class="ico" aria-hidden="true"><use href="#i-house"/></svg><span data-t="tutte.barra.home">Home</span></a>
+  <a class="tab" href="/#prezzi" data-tab="prezzi"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg><span data-t="tutte.barra.prezzi">Prezzi</span></a>
+  <a class="tab tab-prenota" href="/prenota" data-tab="prenota" data-pos="tab"><span class="tab-cerchio"><svg class="ico" aria-hidden="true"><use href="#i-calendar-plus"/></svg></span><span data-t="tutte.barra.richiedi">Richiedi</span></a>
+  <a class="tab" href="/prenotazione" data-tab="prenotazione" aria-label="Le mie prenotazioni"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg><span data-t="tutte.barra.mie">Le mie</span></a>
+  <button class="tab" type="button" data-menu-apri="contatti"><svg class="ico" aria-hidden="true"><use href="#i-message-circle"/></svg><span data-t="tutte.barra.contatti">Contatti</span></button>
 </nav>
 <dialog class="menu-app" id="menu" aria-label="Menu">
   <div class="menu-testa">
     <img src="/img/logo.svg" alt="Bagnarino Coworking" width="132" height="37">
     <button class="btn-icona" type="button" data-menu-chiudi aria-label="Chiudi il menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
-  <a class="btn btn-pieno btn-largo menu-cta" href="/prenota" data-pos="menu">Richiedi il tuo posto</a>
+  <a class="btn btn-pieno btn-largo menu-cta" href="/prenota" data-pos="menu" data-t="tutte.pulsanti.richiedi">Richiedi il tuo posto</a>
   <nav class="menu-voci" aria-label="Pagine">
-    <a href="/">Home</a>
-    <a href="/#posti">Posti liberi</a>
-    <a href="/#prezzi">Prezzi</a>
-    <a href="/#spazio">Lo spazio</a>
-    <a href="/#card">Bagnarino Card</a>
-    <a href="/#dove">Dove siamo</a>
-    <a href="/#faq">Domande frequenti</a>
-    <a href="/prenotazione">La mia prenotazione</a>
+    <a href="/" data-t="tutte.menu.home">Home</a>
+    <a href="/#posti" data-t="tutte.menu.posti">Posti liberi</a>
+    <a href="/#prezzi" data-t="tutte.menu.prezzi">Prezzi</a>
+    <a href="/#spazio" data-t="tutte.menu.spazio">Lo spazio</a>
+    <a href="/#card" data-t="tutte.menu.card">Bagnarino Card</a>
+    <a href="/#dove" data-t="tutte.menu.dove">Dove siamo</a>
+    <a href="/#faq" data-t="tutte.menu.faq">Domande frequenti</a>
+    <a href="/prenotazione" data-t="tutte.menu.prenotazione">La mia prenotazione</a>
   </nav>
   <div class="menu-contatti" data-menu-sezione="contatti">
-    <p class="menu-etichetta">Contatti</p>
+    <p class="menu-etichetta" data-t="tutte.menu.contatti">Contatti</p>
     <div class="menu-azioni">
-      <a class="btn btn-wa" data-wa="generico" data-pos="menu" href="https://wa.me/393472249457"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
-      <a class="btn btn-filo" data-tel data-pos="menu" href="tel:+393472249457"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Chiama</a>
-      <a class="btn btn-filo" data-indicazioni href="https://www.google.com/maps/dir/?api=1&amp;destination=Corso+Lamarmora+46+Alessandria"><svg class="ico" aria-hidden="true"><use href="#i-navigation"/></svg>Indicazioni</a>
+      <a class="btn btn-wa" data-wa="generico" data-pos="menu" href="https://wa.me/393472249457" data-t="tutte.pulsanti.whatsapp"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+      <a class="btn btn-filo" data-tel data-pos="menu" href="tel:+393472249457" data-t="tutte.pulsanti.chiama"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Chiama</a>
+      <a class="btn btn-filo" data-indicazioni href="https://www.google.com/maps/dir/?api=1&amp;destination=Corso+Lamarmora+46+Alessandria" data-t="tutte.pulsanti.indicazioni"><svg class="ico" aria-hidden="true"><use href="#i-navigation"/></svg>Indicazioni</a>
     </div>
     <p class="menu-apertura"><svg class="ico" aria-hidden="true"><use href="#i-calendar-plus"/></svg><span data-cfg="apertura.testo">Aperto tutti i giorni su prenotazione</span></p>
   </div>

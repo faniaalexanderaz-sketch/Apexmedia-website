@@ -21,6 +21,8 @@ export const MESSAGGI_PROMEMORIA = {
   generico: "Non siamo riusciti a salvare il promemoria. Riprova tra un momento.",
   troppe: BASE.troppe,
 } as const;
+/** Sul sito valgono le frasi scelte dalla titolare (modello dei contenuti); queste sono il ripiego */
+export type MessaggiPromemoria = Record<keyof typeof MESSAGGI_PROMEMORIA, string>;
 
 export type CampiPromemoria = { nome: string; telefono: string; attivita: string; ultima_verifica: string; privacy: boolean };
 export type ErroriPromemoria = Partial<Record<"nome" | "telefono" | "attivita" | "ultima_verifica" | "privacy", string>>;
@@ -55,24 +57,24 @@ export function dataInChiaro(v: string): string {
   return d ? new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(d) : v;
 }
 
-export function erroreData(v: string): string | undefined {
-  if (!v) return MESSAGGI_PROMEMORIA.dataVuota;
+export function erroreData(v: string, m: MessaggiPromemoria = MESSAGGI_PROMEMORIA): string | undefined {
+  if (!v) return m.dataVuota;
   const d = leggiData(v);
-  if (!d) return MESSAGGI_PROMEMORIA.dataVuota;
+  if (!d) return m.dataVuota;
   const adesso = leggiData(oggi())!;
-  if (d > adesso) return MESSAGGI_PROMEMORIA.dataFutura;
-  if (d.getUTCFullYear() < adesso.getUTCFullYear() - ANNI_INDIETRO) return MESSAGGI_PROMEMORIA.dataVecchia;
+  if (d > adesso) return m.dataFutura;
+  if (d.getUTCFullYear() < adesso.getUTCFullYear() - ANNI_INDIETRO) return m.dataVecchia;
   return undefined;
 }
 
-export function controllaPromemoria(c: CampiPromemoria): ErroriPromemoria {
+export function controllaPromemoria(c: CampiPromemoria, m: MessaggiPromemoria = MESSAGGI_PROMEMORIA): ErroriPromemoria {
   const e: ErroriPromemoria = {};
-  if (c.nome.trim().length < 2) e.nome = MESSAGGI_PROMEMORIA.nome;
-  if (!c.telefono.trim()) e.telefono = MESSAGGI_PROMEMORIA.telefonoVuoto;
-  else if (!telefonoValido(c.telefono)) e.telefono = MESSAGGI_PROMEMORIA.telefono;
-  if (c.attivita.trim().length < 2) e.attivita = MESSAGGI_PROMEMORIA.attivita;
-  const d = erroreData(c.ultima_verifica);
+  if (c.nome.trim().length < 2) e.nome = m.nome;
+  if (!c.telefono.trim()) e.telefono = m.telefonoVuoto;
+  else if (!telefonoValido(c.telefono)) e.telefono = m.telefono;
+  if (c.attivita.trim().length < 2) e.attivita = m.attivita;
+  const d = erroreData(c.ultima_verifica, m);
   if (d) e.ultima_verifica = d;
-  if (!c.privacy) e.privacy = MESSAGGI_PROMEMORIA.privacy;
+  if (!c.privacy) e.privacy = m.privacy;
   return e;
 }

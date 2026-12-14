@@ -154,6 +154,43 @@ Lancia `python3 strumenti/versiona.py`: aggiunge `?v=<impronta>` a CSS e JS nell
 - Codice ed email arrivati dal link nell'email vengono tolti dall'indirizzo, così non finiscono nelle statistiche.
 - Installabile come app: `site.webmanifest` (clienti).
 
+## Area riservata: una sola app per i due siti
+
+L'app `/gestione` governa il coworking **e** il sito Bagnarino s.r.l. Cinque schede in basso (colonna a
+sinistra sul computer): **Oggi · Prenotazioni · Richieste · Siti · Altro**.
+
+| Cosa | Dove |
+|---|---|
+| Guscio, schede, pallini, foglio dal basso, "?" di aiuto, Testo più grande, Richieste, Verifiche, Altro | `app-nuova.js` |
+| Siti: card dei due siti, editor di testi e foto con anteprima, prezzi, elenchi, versioni | `app-siti.js` |
+| Ingresso con passkey o link via email | `app-ingresso.js`, `api/_accesso.js` |
+| Contenuti: bozza → Pubblica → versione → ripristino, cestino 30 giorni, dati comuni, registro | `api/_contenuti.js` |
+| Richieste e promemoria del sito s.r.l. (arrivano da `POST /api/srl`) | `api/_richieste.js`, `api/srl.js` |
+| Copie di sicurezza cifrate, una per notte (ultime 30) | `api/_backup.js`, `strumenti/leggi-backup.js` |
+| Frasi delle email automatiche | `api/_messaggi.js` |
+
+**Come arriva una modifica sui siti.** Ogni sito descrive i suoi campi in un *modello* (pagine → sezioni →
+campi, elenchi, prezzi): per il coworking è `api/_modello-coworking.json`, generato da `node strumenti/modello.js`
+leggendo gli attributi `data-t` / `data-foto` delle pagine; per il sito s.r.l. è `GET {SITO_SRL_URL}/api/modello`.
+L'app salva i valori nella tabella `contenuti` (`bozza` e `pubblicato`). Il sito legge solo `pubblicato`
+(`/api/impostazioni`, e `?formato=contenuti&sito=srl` per il sito s.r.l.); con `?anteprima=<permesso firmato>`
+si vedono le bozze. Alla pubblicazione l'app chiama `POST {SITO_SRL_URL}/api/revalidate` e il sito s.r.l. si
+aggiorna in meno di un secondo. I prezzi pieni del coworking restano nel listino del motore delle prenotazioni:
+l'app li scrive lì, le offerte si sovrappongono fino alla data di fine.
+
+**Database.** Solo aggiunte (schema 9): `contenuti`, `contenuti_versioni`, `cestino`, `registro`,
+`srl_richieste`, `srl_promemoria`, `backup`, `passkey`, `sfide`, più `utenti.preferenze` e
+`prenotazioni.storia`. Nessuna tabella esistente viene cambiata o svuotata. Per tornare indietro basta
+ripubblicare la versione precedente del codice: le tabelle nuove restano inutilizzate.
+
+**Variabili nuove** (vedi anche "Variabili d'ambiente"): `SITO_COWORKING_URL`, `SITO_SRL_URL`,
+`REVALIDATE_SECRET` (uguale sui due progetti, almeno 16 caratteri), `EMAIL_NOTIFICHE` (dove arrivano tutti gli
+avvisi; l'indirizzo scritto nell'app in "Dati dell'attività" ha la precedenza), `BLOB_READ_WRITE_TOKEN`
+(foto e copie su Vercel Blob; senza, restano nel database), `ASSISTENZA_WHATSAPP` (facoltativa).
+
+**Prove.** `npm test` (61 prove: motore, contenuti, richieste, copie). In locale: `npm run locale`, poi
+l'app su `/gestione` e la posta finta su `/__posta`.
+
 ## App di gestione della titolare (`/gestione`)
 
 Pensata per una persona poco pratica di tecnologia: testo da 18px in su, pulsanti alti almeno 56px,

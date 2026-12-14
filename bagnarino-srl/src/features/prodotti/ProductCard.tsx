@@ -4,7 +4,10 @@ import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Segnaposto } from "@/components/ui/Segnaposto";
 import { apriChiudi } from "@/components/ui/fisarmonica";
-import { etichettaProdotto, linkInformazioni, type Prodotto } from "./data";
+import { Prezzo } from "@/components/ui/Prezzo";
+import { fotoEsterna } from "@/components/ui/Foto";
+import { linkInformazioni } from "./data";
+import type { ProdottoSito } from "./daContenuti";
 import "./prodotti.css";
 
 /**
@@ -12,6 +15,8 @@ import "./prodotti.css";
  * scheda tecnica a fisarmonica e pulsante che porta al modulo con il modello già scritto.
  * `bozze` accende il bollino "da confermare" (solo in locale e nelle anteprime).
  */
+export type TestiCard = { scheda: string; pulsante: string; suRichiesta: string };
+
 export function ProductCard({
   prodotto: p,
   bozze = false,
@@ -19,8 +24,11 @@ export function ProductCard({
   entra = false,
   sizes = "(min-width: 1100px) 31vw, (min-width: 700px) 47vw, 100vw",
   livello = 3,
+  testi,
 }: {
-  prodotto: Prodotto;
+  prodotto: ProdottoSito;
+  /** Le scritte della card, scelte dalla titolare */
+  testi: TestiCard;
   bozze?: boolean;
   /** Posizione nella griglia: ritarda di poco l'entrata */
   indice?: number;
@@ -36,10 +44,10 @@ export function ProductCard({
     <article className={`prodotto ${entra ? "entra" : ""}`} style={{ "--i": indice } as React.CSSProperties}>
       <div className="prodotto-foto">
         {bozze && p.daVerificare && <span className="prodotto-bollino">Da confermare</span>}
-        <Image src={p.foto} alt={p.segnaposto ? "" : `Olivetti ${p.nome}`} fill sizes={sizes} />
+        <Image src={p.foto} alt={p.segnaposto ? "" : p.alt} fill sizes={sizes} unoptimized={fotoEsterna(p.foto)} />
       </div>
 
-      <p className="prodotto-categoria">{etichettaProdotto(p)}</p>
+      <p className="prodotto-categoria">{p.etichetta}</p>
       <H className="prodotto-nome">{nomeScritto}</H>
 
       {p.segnaposto ? (
@@ -57,14 +65,14 @@ export function ProductCard({
                 ))}
               </ul>
             )}
-            {p.prezzo && <p className="prodotto-prezzo">{p.prezzo}</p>}
+            {p.prezzoSito && <Prezzo p={p.prezzoSito} className="prodotto-prezzo" suRichiesta={testi.suRichiesta} />}
           </div>
 
           <div className="prodotto-riga-scheda">
             {p.schedaTecnica.length > 0 && (
               <details className="prodotto-scheda">
                 <summary onClick={(e) => apriChiudi(e, ".prodotto-scheda-corpo")}>
-                  Scheda tecnica
+                  {testi.scheda}
                   <span className="segno" aria-hidden="true" />
                 </summary>
                 <div className="prodotto-scheda-corpo">
@@ -80,7 +88,7 @@ export function ProductCard({
 
           <div className="prodotto-azione">
             <Button href={linkInformazioni(p)} variante="secondary" piena freccia aria-label={`Chiedi informazioni su ${p.nome}`}>
-              Chiedi informazioni
+              {testi.pulsante}
             </Button>
           </div>
         </>

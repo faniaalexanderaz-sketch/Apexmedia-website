@@ -1,5 +1,5 @@
 import "server-only";
-import { SITO } from "@/config/site";
+import { contenuti } from "@/lib/contenuti";
 
 /**
  * Email di avviso con Resend (resend.com). Su Vercel: RESEND_API_KEY e EMAIL_MITTENTE
@@ -7,14 +7,22 @@ import { SITO } from "@/config/site";
  * verificato si usa il mittente di prova di Resend, che consegna solo all'indirizzo
  * dell'account Resend.
  * Senza chiave l'email non parte: la richiesta resta salvata nel database.
+ *
+ * È il RIPIEGO: di norma le richieste si consegnano all'app di gestione (src/lib/consegna.ts)
+ * ed è il coworking a mandare l'email. Destinatario: EMAIL_NOTIFICHE, poi il vecchio
+ * EMAIL_DESTINATARIO, poi l'email del negozio. Ogni oggetto inizia con [Bagnarino S.r.l.].
+ * `rispondiA`: l'email del cliente, quando c'è, così "Rispondi" scrive a lui.
  */
-export async function inviaEmail(oggetto: string, html: string, testo: string): Promise<boolean> {
+export const PREFISSO_OGGETTO = "[Bagnarino S.r.l.]";
+
+export async function inviaEmail(oggettoSemplice: string, html: string, testo: string, rispondiA?: string | null): Promise<boolean> {
   const chiave = process.env.RESEND_API_KEY;
-  const a = process.env.EMAIL_DESTINATARIO || SITO.email;
+  const oggetto = `${PREFISSO_OGGETTO} ${oggettoSemplice}`;
   if (!chiave) {
     console.info(`[email non inviata: manca RESEND_API_KEY] ${oggetto}`);
     return false;
   }
+  const a = process.env.EMAIL_NOTIFICHE || process.env.EMAIL_DESTINATARIO || (await contenuti()).comune.email;
   try {
     const r = await fetch(process.env.RESEND_API_URL || "https://api.resend.com/emails", {
       method: "POST",
@@ -25,6 +33,7 @@ export async function inviaEmail(oggetto: string, html: string, testo: string): 
         subject: oggetto,
         html,
         text: testo,
+        ...(rispondiA ? { reply_to: rispondiA } : {}),
       }),
       signal: AbortSignal.timeout(8000),
     });

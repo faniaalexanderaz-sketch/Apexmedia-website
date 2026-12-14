@@ -2,16 +2,24 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { LOGO_V3 } from "@/components/brand/logo-data";
-import { SITO } from "@/config/site";
+import { contenuti } from "@/lib/contenuti";
 
 export const MISURE = { width: 1200, height: 630 };
+
+/** L'immagine di app/opengraph-image.tsx, per le pagine che scrivono un loro `openGraph` (che altrimenti la perderebbero) */
+export const IMMAGINE_CONDIVISIONE = [
+  { url: "/opengraph-image", ...MISURE, type: "image/png", alt: "Bagnarino s.r.l. — Assistenza registratori di cassa Olivetti ad Alessandria" },
+];
 
 /** Immagine 1200×630 per WhatsApp, Facebook, LinkedIn e X: logo, titolo, città e numero */
 export async function immagineSocial({
   sopra = "ALESSANDRIA · REGISTRATORI DI CASSA OLIVETTI",
-  righe = ["Assistenza", "registratori", "di cassa."],
+  righe,
   corpo = 112,
 }: { sopra?: string; righe?: string[]; corpo?: number } = {}) {
+  // Titolo, dicitura Olivetti e numero sono quelli scelti dalla titolare
+  const c = await contenuti();
+  const titolo = righe ?? c.righe("home.apertura.titolo");
   const cartella = join(process.cwd(), "src/assets/og");
   const [archivo, plex, instrument] = await Promise.all([
     readFile(join(cartella, "archivo-800-125.ttf")),
@@ -34,14 +42,14 @@ export async function immagineSocial({
             {sopra}
           </div>
           <div style={{ display: "flex", flexDirection: "column", fontFamily: "Archivo", fontSize: corpo, lineHeight: 0.94, letterSpacing: -2.5, marginTop: 26 }}>
-            {righe.map((r) => (
-              <span key={r}>{r}</span>
+            {titolo.map((r, i) => (
+              <span key={i}>{r}</span>
             ))}
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", borderTop: "1.5px solid rgba(27,42,58,0.25)", paddingTop: 22, fontFamily: "Instrument", fontSize: 27 }}>
-          <span>{SITO.rapportoOlivetti}</span>
-          <span style={{ fontFamily: "Plex", fontSize: 29 }}>{SITO.telefono.visibile}</span>
+          <span>{c.t("tutte.olivetti.dicitura")}</span>
+          <span style={{ fontFamily: "Plex", fontSize: 29 }}>{c.telefono.visibile}</span>
         </div>
       </div>
     ),

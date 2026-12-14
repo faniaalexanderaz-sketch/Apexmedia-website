@@ -149,7 +149,8 @@
     messaggio: '<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>',
     prima: '<path d="m15 18-6-6 6-6"/>', dopo: '<path d="m9 18 6-6-6-6"/>',
     su: '<path d="m18 15-6-6-6 6"/>', giu: '<path d="m6 9 6 6 6-6"/>',
-    piu: '<path d="M12 5v14"/><path d="M5 12h14"/>'
+    piu: '<path d="M12 5v14"/><path d="M5 12h14"/>',
+    si: '<path d="M20 6 9 17l-5-5"/>', no: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
   };
   function ico(n) { return '<svg class="g-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICO[n] + '</svg>'; }
 
@@ -237,8 +238,8 @@
   }
   function pulsantiRisposta(p) {
     return '<div class="g-due" data-risposte>' +
-      '<button class="g-btn g-btn-verde" type="button" data-rispondi="conferma" data-id="' + p.id + '" data-chi="' + e(p.nome) + '">Conferma</button>' +
-      '<button class="g-btn g-btn-grigio" type="button" data-rispondi="non_disponibile" data-id="' + p.id + '" data-chi="' + e(p.nome) + '">Non disponibile</button></div>';
+      '<button class="g-btn g-btn-verde" type="button" data-rispondi="conferma" data-id="' + p.id + '" data-chi="' + e(p.nome) + '">' + ico('si') + 'Accetta</button>' +
+      '<button class="g-btn g-btn-grigio" type="button" data-rifiuta="' + p.id + '" data-chi="' + e(p.nome) + '">' + ico('no') + 'Rifiuta</button></div>';
   }
   function etichettaStato(p) {
     if (p.stato === 'in_attesa') return '<span class="g-etichetta g-etichetta-attesa">Da confermare</span>';
@@ -259,11 +260,11 @@
     var id = +bottone.getAttribute('data-id'), esito = bottone.getAttribute('data-rispondi'), chi = bottone.getAttribute('data-chi');
     var zona = bottone.closest('[data-risposte]');
     var prima = zona.innerHTML;
-    zona.innerHTML = '<p class="g-inviata">' + (esito === 'conferma' ? 'Hai scelto: Conferma.' : 'Hai scelto: Non disponibile.') + '</p>';
+    zona.innerHTML = '<p class="g-inviata">' + (esito === 'conferma' ? 'Hai scelto: Accetta.' : 'Hai scelto: Rifiuta.') + '</p>';
     zona.className = '';
-    conAnnulla(esito === 'conferma' ? 'Confermo ' + chi + '.' : 'Rispondo “Non disponibile” a ' + chi + '.',
+    conAnnulla(esito === 'conferma' ? 'Accetto ' + chi + '.' : 'Rifiuto ' + chi + '.',
       function (chiusura) {
-        chiama('rispondi', { id: id, esito: esito }, { resta: chiusura }).then(function () {
+        chiama('rispondi', { id: id, esito: esito, motivo: bottone.getAttribute('data-motivo') || '' }, { resta: chiusura }).then(function () {
           mostraFatto(esito === 'conferma' ? chi + ' riceve l’email di conferma.' : chi + ' riceve il link per scegliere un altro momento.');
           ridisegna();
         }, function (x) {
@@ -605,6 +606,7 @@
         }
       }
       vista.innerHTML = html;
+      if (NUOVA.dopoPrenotazione) NUOVA.dopoPrenotazione(p);
     });
   } };
 
@@ -1718,8 +1720,10 @@
     $$('.g-barra a').forEach(function (a) {
       if (a.getAttribute('data-voce') === s.voce) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
+    if (NUOVA && NUOVA.prima) NUOVA.prima(r, s);
     return s.disegna(r.parametro).then(function () {
       if (mio !== giro) return;
+      if (NUOVA && NUOVA.dopo) NUOVA.dopo(r, s);
     }, function (x) {
       if (mio !== giro || x.message === 'accesso') return;
       vista.innerHTML = '<p class="g-errore" role="alert">' + e(x.message) + '</p><div class="g-pulsanti"><button class="g-btn g-btn-primario" type="button" data-vai="' + e(r.chiave) + '">Riprova</button></div>';
@@ -1746,9 +1750,24 @@
     if (nascostaDa && Date.now() - nascostaDa > 20000 && !s.interna && !inSospeso && !domanda.open) ridisegna();
   });
 
+  /* le schermate nuove (app-nuova.js, app-siti.js) si agganciano qui, prima del primo disegno */
+  var NUOVA = window.BGN_NUOVA = {
+    $: $, $$: $$, e: e, chiama: chiama, leggi: leggi, SCHERMATE: SCHERMATE, vista: vista, mostraFatto: mostraFatto, mostraErrore: mostraErrore,
+    chiedi: chiedi, conAnnulla: conAnnulla, vai: vai, ridisegna: ridisegna, imposta: imposta, ico: ico, ICO: ICO, rispondi: rispondi,
+    giornoLungo: giornoLungo, giornoBreve: giornoBreve, iso: iso, daIso: daIso, euro: euro, voce: voce, schedaRichiesta: schedaRichiesta,
+    vocePrenotazione: vocePrenotazione, etichettaStato: etichettaStato, contatti: contatti, riquadroNotifiche: riquadroNotifiche,
+    statoNotifiche: statoNotifiche, ascoltaNotifiche: ascoltaNotifiche, riquadroNegozio: riquadroNegozio, riduciFoto: riduciFoto,
+    caricaImmagine: caricaImmagine, orientamento: orientamento, NOME: NOME, RUOLO: RUOLO, inApp: inApp, iPhone: iPhone, rotta: rotta,
+    inSospeso: function () { return !!inSospeso; }
+  };
+  (window.BGN_ESTENSIONI || []).forEach(function (f) { f(NUOVA); });
+
   /* arrivo da una notifica o dal pulsante di un'email: /gestione?richiesta=12 */
   var richiesta = new URLSearchParams(location.search).get('richiesta');
   if (richiesta && /^\d+$/.test(richiesta)) history.replaceState(null, '', '/gestione#prenotazione/' + richiesta);
+  var daSrl = new URLSearchParams(location.search).get('srl');
+  if (daSrl && /^\d+$/.test(daSrl)) history.replaceState(null, '', '/gestione#richiesta/' + daSrl);
+  if (new URLSearchParams(location.search).get('verifiche')) history.replaceState(null, '', '/gestione#verifiche');
   storia.push(rotta().chiave);
   ridisegna();
   rinfrescaNotifiche();

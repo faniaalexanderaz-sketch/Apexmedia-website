@@ -12,12 +12,11 @@ export const ID_FASCE = FASCE_ORARIE.map((f) => f.id) as [FasciaOraria, ...Fasci
 
 export const LIMITI = { nome: 80, attivita: 120, messaggio: 600, modello: 120 } as const;
 
-/** Testi che il modulo scrive da solo quando si arriva dalla pagina Prodotti */
-export const PRECOMPILATO = {
-  modello: (m: string) => `Vorrei informazioni su: ${m}`,
-  consulenza: "Vorrei una consulenza per scegliere il modello giusto.",
-} as const;
-
+/**
+ * Messaggi di base: sul sito valgono quelli scelti dalla titolare (src/content/modello.ts,
+ * sezione "avvisi di errore"), che arrivano qui come `MessaggiModulo`. Questi restano
+ * il ripiego e servono alle email.
+ */
 export const MESSAGGI = {
   tipo: "Scegli di cosa hai bisogno.",
   nome: "Scrivi il tuo nome.",
@@ -27,6 +26,7 @@ export const MESSAGGI = {
   generico: "Non siamo riusciti a inviare la richiesta. Riprova tra un momento.",
   troppe: "Hai già inviato più richieste in pochi minuti. Se è urgente, chiamaci.",
 } as const;
+export type MessaggiModulo = Record<keyof typeof MESSAGGI, string>;
 
 /** Toglie spazi, punti, trattini e il prefisso italiano: "+39 347 123 4567" → "3471234567" */
 export function normalizzaTelefono(v: string): string {
@@ -67,13 +67,13 @@ export type CampiModulo = {
 
 export type ErroriModulo = Partial<Record<"tipo" | "nome" | "telefono" | "privacy", string>>;
 
-export function controlla(c: CampiModulo): ErroriModulo {
+export function controlla(c: CampiModulo, m: MessaggiModulo = MESSAGGI): ErroriModulo {
   const e: ErroriModulo = {};
-  if (!ID_TIPI.includes(c.tipo as TipoRichiesta)) e.tipo = MESSAGGI.tipo;
-  if (c.nome.trim().length < 2) e.nome = MESSAGGI.nome;
-  if (!c.telefono.trim()) e.telefono = MESSAGGI.telefonoVuoto;
-  else if (!telefonoValido(c.telefono)) e.telefono = MESSAGGI.telefono;
-  if (!c.privacy) e.privacy = MESSAGGI.privacy;
+  if (!ID_TIPI.includes(c.tipo as TipoRichiesta)) e.tipo = m.tipo;
+  if (c.nome.trim().length < 2) e.nome = m.nome;
+  if (!c.telefono.trim()) e.telefono = m.telefonoVuoto;
+  else if (!telefonoValido(c.telefono)) e.telefono = m.telefono;
+  if (!c.privacy) e.privacy = m.privacy;
   return e;
 }
 

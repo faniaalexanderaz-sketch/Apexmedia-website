@@ -17,6 +17,20 @@ it.
 `hookscore.py` is tuned on English: for Italian hooks use it only to discard
 obviously weak options, not to pick the winner.
 
+## Area riservata Bagnarino (`bagnarino-coworking/`, app `/gestione`)
+
+Una sola app per Marcella (non tecnica, usa il telefono) collegata ai due siti: coworking e Bagnarino s.r.l.
+HTML+JS senza build, funzioni Vercel in `api/` (massimo 12: ora 11), Postgres Neon. Cinque schede:
+Oggi · Prenotazioni · Richieste · Siti · Altro. File: `app-gestione.js` (base), `app-nuova.js` (schede, richieste,
+Altro), `app-siti.js` (editor dei siti), `app-ingresso.js` (passkey e link via email); nel browser solo ES5
+(niente frecce, const/let, `gap` nei flex). Motore: `api/_contenuti.js` (bozza → Pubblica → versioni → cestino),
+`_richieste.js`, `_backup.js`, `_messaggi.js`. Regole: italiano semplice (mai slug, deploy, upload, cache), testo
+mai sotto 15px, pulsanti da 56px con icona e parola, conferme a parole intere, il sito cambia solo con "Pubblica".
+Indirizzi dei due siti solo nelle variabili `SITO_COWORKING_URL` e `SITO_SRL_URL`; `REVALIDATE_SECRET` uguale
+sui due progetti. Database: solo tabelle e colonne in aggiunta. Prima di pubblicare: `npm test` e
+`python3 strumenti/versiona.py`; se cambiano i testi delle pagine pubbliche, `node strumenti/modello.js`.
+Leggi `bagnarino-coworking/README.md`, sezione "Area riservata".
+
 ## YBD Studio (`ybd-studio/`)
 
 Brand separato di Alex: video animati in abbonamento ("Your Brand, Dynamic"). Sito Next.js nella
@@ -70,9 +84,11 @@ scritti) e `PREZZI_COWORKING` (mezza giornata 10, giornata 20, carnet 180, mese 
 280). Grafiche delle calcolatrici: foto vere scontornate con Higgsfield (`assets/calcolatrici-originali/`)
 e composte con `node scripts/prepara-calcolatrici.mjs` (fondo bianco, marchio Olivetti ufficiale in alto).
 Titolo della home voluto da Alex: "Bagnarino s.r.l. Assistenza registratori di cassa." Logo: la B
-originale di bagnarinocoworking.it, alta due righe (variante 3 di `strumenti/logo.py`). Negozio
-aperto/chiuso, calcolatrici, frasi in alto e prezzi coworking li cambia la titolare dall'app del
-coworking (`/gestione` → Il mio sito) e il sito li legge ogni minuto (`src/lib/datiTitolare.ts`). Colori: carta
+originale di bagnarinocoworking.it, alta due righe (variante 3 di `strumenti/logo.py`). Testi, foto, prezzi (anche in
+offerta), elenchi (servizi, FAQ, calcolatrici) e dati comuni li cambia la titolare dall'app del coworking
+(`/gestione` → Siti): il sito legge tutto da `src/lib/contenuti.ts` (modello dei campi in `src/content/modello.ts`,
+esposto su `/api/modello`), si aggiorna subito con `POST /api/revalidate` e consegna le richieste al coworking
+(`src/lib/consegna.ts` → `/api/srl`). Un testo nuovo va aggiunto al modello, mai scritto fisso nella pagina. Colori: carta
 #F1EBE0, inchiostro #1B2A3A, ocra #C9973B; titoli Archivo, testi Instrument Sans, dati IBM Plex Mono (computer).
 Sul telefono (sotto 768 px) tutto in stile Apple: San Francisco di sistema sull'iPhone, Inter (`fonts/inter-variabile.woff2`)
 altrove, titoli 800 stretti; blocco "TELEFONO" in fondo a `globals.css`. Le FAQ senza risposta (`daCompilare`) non vanno online.

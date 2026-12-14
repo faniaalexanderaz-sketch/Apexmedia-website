@@ -40,19 +40,43 @@ Anche le feste (Natale, Pasquetta…) sono aperte finché non le chiudi tu: nel 
 **Prenotazioni** → tocca il nome → **Chiama** oppure **Scrivi su WhatsApp**. Il numero è già inserito.
 Dalla stessa pagina puoi annullare una prenotazione confermata: la persona riceve le scuse e il link per riprenotare.
 
+## Le cinque schede in basso
+
+- **Oggi**: quello che aspetta una tua risposta e chi arriva oggi.
+- **Prenotazioni**: tutte le prenotazioni, in elenco o sul calendario.
+- **Richieste**: chi ha lasciato il numero sul sito Bagnarino s.r.l. per essere richiamato.
+- **Siti**: per cambiare prezzi, testi e foto dei due siti.
+- **Altro**: numeri, clienti, incassi, i tuoi dati, l'aiuto.
+
+In alto a destra c'è sempre il **?**: ti spiega la schermata dove sei.
+
 ## Cambiare qualcosa sui tuoi siti
-In "Oggi", in basso, tocca la tessera **Il mio sito** (oppure omino → **Il mio sito**). Da lì cambi i due siti, quello del coworking e quello di Bagnarino s.r.l. Quello che salvi si vede entro un minuto.
 
-- **Negozio aperto o chiuso**: il riquadro grande in alto. Tocca **Chiuso**, scrivi se vuoi una frase (per esempio "Riapriamo lunedì alle 9") e **Salva**: in cima ai due siti compare "Oggi il negozio è chiuso". Per riaprire: tocca **Aperto** e **Salva**. Finché è chiuso lo vedi anche in cima a "Oggi". Per non ricevere prenotazioni del coworking in quei giorni, chiudili anche nel **Calendario**.
-- **Prezzi**: mezza giornata, giornata, carnet, mese, postazione fissa. Valgono sui due siti e per le prossime richieste.
-- **Testi del sito**: i titoli e le frasi principali del sito del coworking. Cambi le parole e salvi; con **Rimetti il testo di prima** torni al testo originale.
-- **Avviso in prima pagina**: una frase in cima al sito del coworking. Con l'interruttore la mostri o la nascondi.
-- **Foto dello spazio**: aggiungi una foto dal telefono, cambia l'ordine con Su e Giù, togline una.
-- **Telefono e WhatsApp**: i numeri dei pulsanti "Chiama" e "WhatsApp".
-- **Calcolatrici in vendita** (sito s.r.l.): il prezzo, se si vede sul sito, e **Esaurita** (resta sul sito con scritto "Esaurita").
-- **Frasi in alto** (sito s.r.l.): la frase e la descrizione sotto il titolo della prima pagina.
+1. Tocca **Siti** e scegli il sito: **Coworking** oppure **Bagnarino s.r.l.**
+2. Scegli la parte da cambiare (Prezzi, una pagina, le Domande frequenti…).
+3. Scrivi. Si salva da solo, ma **sul sito non cambia ancora niente**.
+4. Con **Guarda come viene** vedi la pagina con le tue modifiche.
+5. Tocca **Pubblica**: leggi il riepilogo e conferma con **Sì, pubblica sul sito**.
 
-Colori, disegno e pagine nuove non si cambiano da qui: per quelli scrivi ad Apex Media.
+Hai sbagliato? In **Siti → Versioni precedenti** tocchi **Ripristina questa versione** e torna com'era.
+Quello che elimini resta 30 giorni in **Altro → Cestino**.
+
+Telefono, email, indirizzo e orari stanno in **Altro → Dati dell'attività**: li scrivi una volta e cambiano
+su tutti e due i siti.
+
+## Rifiutare o proporre un altro momento
+
+Su una prenotazione puoi toccare **Rifiuta** e scegliere il motivo (già occupato, chiuso quel giorno, altro),
+oppure **Proponi un altro momento**: il cliente riceve un'email e accetta con un tocco.
+
+## Entrare senza password
+
+In **Altro → Il mio account** tocca **Collega questo dispositivo**: dalla volta dopo entri con il viso,
+l'impronta o il codice del telefono. In alternativa, dalla pagina di ingresso ti fai mandare un link via email.
+
+## Scritte più grandi
+
+In **Altro** accendi **Testo più grande**.
 
 ## Ogni giorno, senza fare niente
 - Ogni sera ti arriva l'email **"Domani al coworking"** con chi arriva.

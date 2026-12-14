@@ -1,0 +1,3661 @@
+{
+  "sito": "coworking",
+  "pagine": [
+    {
+      "id": "home",
+      "nome": "Pagina principale",
+      "percorso": "/",
+      "sezioni": [
+        {
+          "id": "google",
+          "nome": "Come appare su Google",
+          "spiegazione": "Il titolo e la descrizione che si leggono nei risultati di Google",
+          "ancora": "",
+          "campi": [
+            {
+              "chiave": "home.google.titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo della pagina su Google",
+              "aiuto": "È la riga blu che si legge nei risultati di Google. Meglio breve, con città e prezzo",
+              "max": 70,
+              "base": "Coworking Alessandria centro · Scrivania da €20 al giorno | Bagnarino",
+              "semplice": true
+            },
+            {
+              "chiave": "home.google.descrizione",
+              "tipo": "testo-lungo",
+              "etichetta": "Descrizione su Google",
+              "aiuto": "Le due righe grigie sotto il titolo nei risultati di Google",
+              "max": 180,
+              "base": "Coworking in centro ad Alessandria, aperto tutti i giorni su prenotazione. Scrivania e wi-fi in fibra inclusi: €20 al giorno, IVA compresa. Richiedi il posto online, paghi in sede.",
+              "semplice": true
+            }
+          ]
+        },
+        {
+          "id": "avvisi",
+          "nome": "Avviso di negozio chiuso",
+          "spiegazione": "La fascia scura che compare in cima quando segni il negozio come chiuso",
+          "ancora": "",
+          "campi": [
+            {
+              "chiave": "home.avvisi.negozio_chiuso",
+              "tipo": "testo",
+              "etichetta": "Scritta \"negozio chiuso\"",
+              "aiuto": "Compare in cima al sito nei giorni in cui segni il negozio come chiuso",
+              "max": 30,
+              "base": "Oggi il negozio è chiuso."
+            }
+          ]
+        },
+        {
+          "id": "apertura",
+          "nome": "Apertura",
+          "spiegazione": "La prima cosa che si vede aprendo il sito: la foto grande con il titolo",
+          "ancora": "apertura",
+          "campi": [
+            {
+              "chiave": "home.apertura.foto",
+              "tipo": "foto",
+              "etichetta": "Foto grande in alto",
+              "aiuto": "La foto dietro il titolo. Sul telefono viene tagliata in verticale: tieni la cosa importante al centro",
+              "formato": "16:9",
+              "base": {
+                "url": "/img/foto/spazio-1344.webp",
+                "alt": "Scrivanie in legno divise da pannelli trasparenti in un negozio luminoso trasformato in coworking"
+              }
+            },
+            {
+              "chiave": "home.apertura.titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo grande in alto",
+              "aiuto": "Questo è il titolo grande che si vede appena si apre il sito. La parte tra asterischi esce in corsivo color ocra",
+              "max": 90,
+              "base": "Coworking in centro ad Alessandria, *da {prezzo giornata} al giorno.*"
+            },
+            {
+              "chiave": "home.apertura.sotto",
+              "tipo": "testo-lungo",
+              "etichetta": "Frase sotto il titolo",
+              "aiuto": "Due o tre righe che spiegano che cos'è il coworking",
+              "max": 250,
+              "base": "{postazioni} postazioni nel negozio Olivetti di corso Lamarmora, attivo dal {anno di apertura}. Wi-fi in fibra incluso. Su prenotazione, tutti i giorni: richiedi il posto online, paghi in sede."
+            },
+            {
+              "chiave": "home.apertura.fatto_dal",
+              "tipo": "testo",
+              "etichetta": "Scritta sopra l'anno",
+              "aiuto": "Sta sopra \"1983\", nella riga dei quattro dati in basso",
+              "max": 20,
+              "base": "In centro dal"
+            },
+            {
+              "chiave": "home.apertura.fatto_scrivanie",
+              "tipo": "testo",
+              "etichetta": "Scritta sopra il numero di scrivanie",
+              "aiuto": "Sta sopra il numero delle scrivanie",
+              "max": 20,
+              "base": "Scrivanie"
+            },
+            {
+              "chiave": "home.apertura.fatto_apertura",
+              "tipo": "testo",
+              "etichetta": "Scritta sopra l'apertura",
+              "aiuto": "Sta sopra \"Su prenotazione, tutti i giorni\"",
+              "max": 20,
+              "base": "Apertura"
+            },
+            {
+              "chiave": "home.apertura.posti_completo",
+              "tipo": "testo",
+              "etichetta": "Posti liberi: tutto pieno",
+              "aiuto": "La scritta con il pallino verde quando non c'è più posto. Lascia {quando}: lì compare \"Oggi\" o \"Domani\"",
+              "max": 20,
+              "base": "{quando}: completo",
+              "semplice": true
+            },
+            {
+              "chiave": "home.apertura.posti_uno",
+              "tipo": "testo",
+              "etichetta": "Posti liberi: un solo posto",
+              "aiuto": "Quando resta un posto. Lascia {quando} e {numero}",
+              "max": 40,
+              "base": "{quando}: {numero} posto libero",
+              "semplice": true
+            },
+            {
+              "chiave": "home.apertura.posti_tanti",
+              "tipo": "testo",
+              "etichetta": "Posti liberi: più posti",
+              "aiuto": "Quando ci sono più posti. Lascia {quando} e {numero}",
+              "max": 40,
+              "base": "{quando}: {numero} posti liberi",
+              "semplice": true
+            }
+          ]
+        },
+        {
+          "id": "nastro",
+          "nome": "Scritte che scorrono",
+          "spiegazione": "La striscia sotto la foto con le cose essenziali che scorrono",
+          "ancora": "nastro",
+          "campi": [
+            {
+              "chiave": "home.nastro.voce1",
+              "tipo": "testo",
+              "etichetta": "Prima scritta che scorre",
+              "aiuto": "Poche parole: la striscia scorre veloce",
+              "max": 20,
+              "base": "Wi-fi in fibra"
+            },
+            {
+              "chiave": "home.nastro.voce2",
+              "tipo": "testo",
+              "etichetta": "Seconda scritta che scorre",
+              "aiuto": "Poche parole: la striscia scorre veloce",
+              "max": 20,
+              "base": "Paghi quando arrivi"
+            },
+            {
+              "chiave": "home.nastro.voce3",
+              "tipo": "testo",
+              "etichetta": "Terza scritta che scorre",
+              "aiuto": "Poche parole: la striscia scorre veloce",
+              "max": 20,
+              "base": "Disdici gratis"
+            },
+            {
+              "chiave": "home.nastro.voce4",
+              "tipo": "testo",
+              "etichetta": "Quarta scritta che scorre",
+              "aiuto": "Poche parole: la striscia scorre veloce",
+              "max": 20,
+              "base": "Fattura a P. IVA"
+            },
+            {
+              "chiave": "home.nastro.voce5",
+              "tipo": "testo",
+              "etichetta": "Quinta scritta che scorre",
+              "aiuto": "Poche parole: la striscia scorre veloce",
+              "max": 40,
+              "base": "Dal 1983 in corso Lamarmora"
+            }
+          ]
+        },
+        {
+          "id": "posti",
+          "nome": "Prenota",
+          "spiegazione": "La parte blu con la macchina per scrivere",
+          "ancora": "posti",
+          "campi": [
+            {
+              "chiave": "home.posti.occhiello",
+              "tipo": "testo",
+              "etichetta": "Scritta piccola sopra il titolo",
+              "aiuto": "La parola accanto al numero 01",
+              "max": 20,
+              "base": "Prenota"
+            },
+            {
+              "chiave": "home.posti.titolo",
+              "tipo": "testo-lungo",
+              "etichetta": "Titolo",
+              "aiuto": "Va su due righe: vai a capo dove vuoi spezzarlo. La parte tra asterischi esce in corsivo",
+              "max": 40,
+              "base": "Prenoti oggi,\n*lavori domani.*"
+            },
+            {
+              "chiave": "home.posti.testo",
+              "tipo": "testo-lungo",
+              "etichetta": "Frase sotto il titolo",
+              "aiuto": "Spiega in due righe come si prenota",
+              "max": 200,
+              "base": "Scegli giorno e fascia dal calendario e lascia nome e telefono. Ti confermiamo la disponibilità in breve tempo; il pagamento avviene in sede, all’arrivo."
+            },
+            {
+              "chiave": "home.posti.nota",
+              "tipo": "testo",
+              "etichetta": "Riga piccola sotto il pulsante",
+              "aiuto": "Ricorda la disdetta gratuita. Le parole tra parentesi quadre sono quelle che si toccano per andare avanti: lascia le parentesi.",
+              "max": 60,
+              "base": "Disdetta gratis {disdetta}. [Carnet e mensile]"
+            }
+          ]
+        },
+        {
+          "id": "negozio",
+          "nome": "Il negozio",
+          "spiegazione": "La foto dell'ingresso e il cartello \"Aperto\"",
+          "ancora": "negozio",
+          "campi": [
+            {
+              "chiave": "home.negozio.foto",
+              "tipo": "foto",
+              "etichetta": "Foto dell'ingresso",
+              "aiuto": "La foto quadrata del negozio visto da fuori",
+              "formato": "1:1",
+              "base": {
+                "url": "/img/foto/esterno-960.webp",
+                "alt": "L’ingresso del negozio Bagnarino in corso Lamarmora 46: la porta con l’insegna Bagnarino s.r.l. e i vasi rossi"
+              }
+            },
+            {
+              "chiave": "home.negozio.freccia",
+              "tipo": "testo",
+              "etichetta": "Scritta accanto alla freccia",
+              "aiuto": "La scritta a mano sulla foto che indica la porta",
+              "max": 20,
+              "base": "Si entra da qui"
+            },
+            {
+              "chiave": "home.negozio.occhiello",
+              "tipo": "testo",
+              "etichetta": "Scritta piccola sopra il titolo",
+              "aiuto": "La parola accanto al numero 02",
+              "max": 20,
+              "base": "Il negozio"
+            },
+            {
+              "chiave": "home.negozio.titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo",
+              "aiuto": "La parte tra asterischi esce in corsivo",
+              "max": 90,
+              "base": "Coworking nel negozio Olivetti *di corso Lamarmora.*"
+            },
+            {
+              "chiave": "home.negozio.testo",
+              "tipo": "testo-lungo",
+              "etichetta": "Frase sotto il titolo",
+              "aiuto": "Racconta il negozio in due righe",
+              "max": 240,
+              "base": "Bagnarino vende e assiste macchine per l’ufficio dal {anno di apertura}. Oggi il negozio ospita anche {postazioni} postazioni di coworking, prenotabili a giornata, a carnet o al mese."
+            },
+            {
+              "chiave": "home.negozio.cartello_titolo",
+              "tipo": "testo",
+              "etichetta": "Cartello: scritta grande",
+              "aiuto": "La prima riga del cartello appeso, quando il negozio è aperto",
+              "max": 30,
+              "base": "Aperto tutti i giorni"
+            },
+            {
+              "chiave": "home.negozio.cartello_testo",
+              "tipo": "testo",
+              "etichetta": "Cartello: scritta piccola",
+              "aiuto": "La seconda riga del cartello appeso",
+              "max": 60,
+              "base": "Su prenotazione, sabato e domenica compresi."
+            },
+            {
+              "chiave": "home.negozio.telefono",
+              "tipo": "testo",
+              "etichetta": "Riga del telefono",
+              "aiuto": "Lascia {telefono}: lì compare il tuo numero, che si cambia in \"Telefono e WhatsApp\"",
+              "max": 30,
+              "base": "Informazioni: {telefono}"
+            },
+            {
+              "chiave": "home.negozio.mappa",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante della mappa",
+              "aiuto": "Il pulsante che apre Google Maps",
+              "max": 20,
+              "base": "Apri in Google Maps"
+            },
+            {
+              "chiave": "home.negozio.whatsapp",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante di WhatsApp",
+              "aiuto": "Il pulsante verde accanto a quello della mappa",
+              "max": 20,
+              "base": "Scrivi su WhatsApp"
+            },
+            {
+              "chiave": "home.negozio.cartello_chiuso",
+              "tipo": "testo",
+              "etichetta": "Cartello quando è chiuso: scritta grande",
+              "aiuto": "Prende il posto della scritta grande nei giorni in cui segni il negozio come chiuso",
+              "max": 20,
+              "base": "Oggi chiuso",
+              "semplice": true
+            },
+            {
+              "chiave": "home.negozio.cartello_chiuso_testo",
+              "tipo": "testo",
+              "etichetta": "Cartello quando è chiuso: scritta piccola",
+              "aiuto": "Si vede solo se non hai scritto un tuo messaggio di chiusura",
+              "max": 70,
+              "base": "Puoi comunque richiedere un posto per i prossimi giorni.",
+              "semplice": true
+            }
+          ]
+        },
+        {
+          "id": "olivetti",
+          "nome": "Olivetti",
+          "spiegazione": "La fascia che ricorda vendita e assistenza in negozio",
+          "ancora": "olivetti",
+          "campi": [
+            {
+              "chiave": "home.olivetti.titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo",
+              "aiuto": "Una riga sulla vendita e l'assistenza",
+              "max": 60,
+              "base": "Vendita e assistenza per l’ufficio, in sede."
+            },
+            {
+              "chiave": "home.olivetti.testo",
+              "tipo": "testo",
+              "etichetta": "Frase sotto il titolo",
+              "aiuto": "Che cosa si trova in negozio",
+              "max": 110,
+              "base": "Registratori di cassa, calcolatrici Olivetti e consumabili, con assistenza in negozio."
+            },
+            {
+              "chiave": "home.olivetti.voce1",
+              "tipo": "testo",
+              "etichetta": "Prima voce",
+              "aiuto": "Una delle quattro voci con l'icona",
+              "max": 30,
+              "base": "Calcolatrici Olivetti"
+            },
+            {
+              "chiave": "home.olivetti.voce2",
+              "tipo": "testo",
+              "etichetta": "Seconda voce",
+              "aiuto": "Una delle quattro voci con l'icona",
+              "max": 30,
+              "base": "Registratori di cassa"
+            },
+            {
+              "chiave": "home.olivetti.voce3",
+              "tipo": "testo",
+              "etichetta": "Terza voce",
+              "aiuto": "Una delle quattro voci con l'icona",
+              "max": 30,
+              "base": "Assistenza e riparazioni"
+            },
+            {
+              "chiave": "home.olivetti.voce4",
+              "tipo": "testo",
+              "etichetta": "Quarta voce",
+              "aiuto": "Una delle quattro voci con l'icona",
+              "max": 30,
+              "base": "Carta, rotoli e accessori"
+            }
+          ]
+        },
+        {
+          "id": "prezzi",
+          "nome": "Prezzi",
+          "spiegazione": "Le quattro formule con quello che comprendono. I prezzi si cambiano nella parte \"Prezzi\" dell'app",
+          "ancora": "prezzi",
+          "campi": [
+            {
+              "chiave": "home.prezzi.occhiello",
+              "tipo": "testo",
+              "etichetta": "Scritta piccola sopra il titolo",
+              "aiuto": "La parola accanto al numero 03",
+              "max": 20,
+              "base": "Listino"
+            },
+            {
+              "chiave": "home.prezzi.titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo",
+              "aiuto": "La parte tra asterischi esce in corsivo",
+              "max": 70,
+              "base": "Postazioni a giornata, *a carnet o mensili.*"
+            },
+            {
+              "chiave": "home.prezzi.intro",
+              "tipo": "testo-lungo",
+              "etichetta": "Frase sotto il titolo",
+              "aiuto": "Dice che cosa è compreso in ogni formula",
+              "max": 150,
+              "base": "Ogni formula include postazione, wi-fi in fibra, stampe e scansioni. Prezzi IVA compresa, il pagamento avviene in sede."
+            },
+            {
+              "chiave": "home.prezzi.garanzia1_titolo",
+              "tipo": "testo",
+              "etichetta": "Prima rassicurazione: titolo",
+              "aiuto": "Sotto i prezzi ci sono quattro rassicurazioni con un'icona",
+              "max": 20,
+              "base": "Paghi in sede"
+            },
+            {
+              "chiave": "home.prezzi.garanzia1_testo",
+              "tipo": "testo",
+              "etichetta": "Prima rassicurazione: frase",
+              "aiuto": "La riga piccola sotto il titolo",
+              "max": 40,
+              "base": "Contanti o carta, il primo giorno"
+            },
+            {
+              "chiave": "home.prezzi.garanzia2_titolo",
+              "tipo": "testo",
+              "etichetta": "Seconda rassicurazione: titolo",
+              "aiuto": "Sotto i prezzi ci sono quattro rassicurazioni con un'icona",
+              "max": 20,
+              "base": "Disdici gratis"
+            },
+            {
+              "chiave": "home.prezzi.garanzia2_testo",
+              "tipo": "testo",
+              "etichetta": "Seconda rassicurazione: frase",
+              "aiuto": "Lascia {ora disdetta}: lì compare l'ora entro cui si può disdire",
+              "max": 50,
+              "base": "Fino alle {ora disdetta} del giorno prima"
+            },
+            {
+              "chiave": "home.prezzi.garanzia3_titolo",
+              "tipo": "testo",
+              "etichetta": "Terza rassicurazione: titolo",
+              "aiuto": "Sotto i prezzi ci sono quattro rassicurazioni con un'icona",
+              "max": 20,
+              "base": "Fattura"
+            },
+            {
+              "chiave": "home.prezzi.garanzia3_testo",
+              "tipo": "testo",
+              "etichetta": "Terza rassicurazione: frase",
+              "aiuto": "La riga piccola sotto il titolo",
+              "max": 40,
+              "base": "A partita IVA o codice fiscale"
+            },
+            {
+              "chiave": "home.prezzi.garanzia4_titolo",
+              "tipo": "testo",
+              "etichetta": "Quarta rassicurazione: titolo",
+              "aiuto": "Questa porta alla Bagnarino Card",
+              "max": 20,
+              "base": "Card gratis"
+            },
+            {
+              "chiave": "home.prezzi.garanzia4_testo",
+              "tipo": "testo",
+              "etichetta": "Quarta rassicurazione: frase",
+              "aiuto": "La riga piccola sotto il titolo",
+              "max": 40,
+              "base": "Un premio ogni pochi timbri"
+            },
+            {
+              "chiave": "home.prezzi.sala",
+              "tipo": "testo",
+              "etichetta": "Riga della sala riunioni",
+              "aiuto": "Oggi è nascosta: si vedrà quando la sala riunioni sarà attiva. Le parole tra parentesi quadre sono quelle che si toccano per andare avanti: lascia le parentesi.",
+              "max": 110,
+              "base": "Vi serve una sala per una riunione? [Chiedici la disponibilità della sala riunioni]."
+            },
+            {
+              "chiave": "home.prezzi.giornata_nome",
+              "tipo": "testo",
+              "etichetta": "Giornata: nome",
+              "aiuto": "Il nome della formula, come si legge sul sito e nella pagina per prenotare",
+              "max": 20,
+              "base": "Giornata",
+              "semplice": true,
+              "config": [
+                "listino.#giornata.nome"
+              ]
+            },
+            {
+              "chiave": "home.prezzi.giornata_perchi",
+              "tipo": "testo",
+              "etichetta": "Giornata: per chi è",
+              "aiuto": "La riga sotto il nome",
+              "max": 40,
+              "base": "Per una prova o un uso occasionale",
+              "semplice": true,
+              "config": [
+                "listino.#giornata.perChi"
+              ]
+            },
+            {
+              "chiave": "home.prezzi.giornata_include1",
+              "tipo": "testo",
+              "etichetta": "Giornata: prima cosa compresa",
+              "aiuto": "Una delle tre righe con la spunta",
+              "max": 40,
+              "base": "Scrivania pronta al tuo arrivo",
+              "semplice": true,
+              "config": [
+                "listino.#giornata.include.0"
+              ]
+            },
+            {
+              "chiave": "home.prezzi.giornata_include2",
+              "tipo": "testo",
+              "etichetta": "Giornata: seconda cosa compresa",
+              "aiuto": "Una delle tre righe con la spunta",
+              "max": 20,
+              "base": "Wi-fi in fibra",
+              "semplice": true,
+              "config": [
+                "listino.#giornata.include.1"
+              ]
+            },
+            {
+              "chiave": "home.prezzi.giornata_include3",
+              "tipo": "testo",
+              "etichetta": "Giornata: terza cosa compresa",
+              "aiuto": "Una delle tre righe con la spunta",
+              "max": 20,
+              "base": "Stampe e scansioni",
+              "semplice": true,
+              "config": [
+                "listino.#giornata.include.2"
+              ]
+            },
+            {
+              "chiave": "home.prezzi.carnet_nome",
+              "tipo": "testo",
+              "etichetta": "Carnet: nome",
+              "aiuto": "Il nome della formula, come si legge sul sito e nella pagina per prenotare",
+              "max": 20,
+              "base": "Carnet 10 ingressi",
+              "semplice": true,
+              "config": [
+                "listino.#carnet.nome"
+              ]
+            },
+            {
+              "chiave": "home.prezzi.carnet_perchi",
+              "tipo": "testo",
+              "etichetta": "Carnet: per chi è",
+              "aiuto": "La riga sotto il nome",
+              "max": 50,
+              "base": "Per chi viene una o due volte a settimana",
+              "semplice": true,
+              "config": [
+                "listino.#carnet.perChi"
+              ]
+            },
+            {
+              "chiave": "home.prezzi.carnet_include1",
+              "tipo": "testo",
+              "etichetta": "Carnet: prima cosa compresa",
+              "aiuto": "Una delle tre righe con la spunta",
+              "max": 40,
+              "base": "10 giornate da usare quando vuoi",
+              "semplice": true,
+              "config": [
+                "listino.#carnet.include.0"
+              ]
+            },
+            {
+              "chiave": "home.prezzi.carnet_include2",
+              "tipo": "testo",
+              "etichetta": "Carnet: seconda cosa compresa",
+              "aiuto": "Una delle tre righe con la spunta",
+              "max": 40,
+              "base": "Valido 3 mesi dal primo ingresso",
+              "semplice": true,
+              "config": [
+                "listino.#carnet.include.1"
+              ]
+            },
+            {
+              "chiave": "home.prezzi.carnet_include3",
+              "tipo": "testo",
+              "etichetta": "Carnet: terza cosa compresa",
+              "aiuto": "Una delle tre righe con la spunta",
+              "max": 40,
+              "base": "Tutto quello della giornata",
+              "semplice": true,
+              "config": [
+                "listino.#carnet.include.2"
+              ]
+            },
+            {
+              "chiave": "home.prezzi.mese_nome",
+              "tipo": "testo",
+              "etichetta": "Mese flessibile: nome",
+              "aiuto": "Il nome della formula, come si legge sul sito e nella pagina per prenotare",
+              "max": 20,
+              "base": "Mese flessibile",
+              "semplice": true,
+              "config": [
+                "listino.#mese_flessibile.nome"
+              ]
+            },
+            {
+              "chiave": "home.prezzi.mese_etichetta",
+              "tipo": "testo",
+              "etichetta": "Mese flessibile: bollino",
+              "aiuto": "La scritta in evidenza sulla formula consigliata",
+              "max": 20,
+              "base": "La più conveniente",
+              "semplice": true,
+              "config": [
+                "listino.#mese_flessibile.etichetta"
+              ]
+            },
+            {
+              "chiave": "home.prezzi.mese_perchi",
+              "tipo": "testo",
+              "etichetta": "Mese flessibile: per chi è",
+              "aiuto": "La riga sotto il nome",
+              "max": 50,
+              "base": "Per chi lavora in sede quasi ogni giorno",
+              "semplice": true,
+              "config": [
+                "listino.#mese_flessibile.perChi"
+              ]
+            },
+            {
+              "chiave": "home.prezzi.mese_include1",
+              "tipo": "testo",
+              "etichetta": "Mese flessibile: prima cosa compresa",
+              "aiuto": "Una delle tre righe con la spunta",
+              "max": 40,
+              "base": "Tutti i giorni, su prenotazione",
+              "semplice": true,
+              "config": [
+                "listino.#mese_flessibile.include.0"
+              ]
+            },
+            {
+              "chiave": "home.prezzi.mese_include2",
+              "tipo": "testo",
+              "etichetta": "Mese flessibile: seconda cosa compresa",
+              "aiuto": "Una delle tre righe con la spunta",
+              "max": 40,
+              "base": "Una scrivania libera a scelta",
+              "semplice": true,
+              "config": [
+                "listino.#mese_flessibile.include.1"
+              ]
+            },
+            {
+              "chiave": "home.prezzi.mese_include3",
+              "tipo": "testo",
+              "etichetta": "Mese flessibile: terza cosa compresa",
+              "aiuto": "Una delle tre righe con la spunta",
+              "max": 40,
+              "base": "Stampe, scansioni e wi-fi inclusi",
+              "semplice": true,
+              "config": [
+                "listino.#mese_flessibile.include.2"
+              ]
+            },
+            {
+              "chiave": "home.prezzi.fisso_nome",
+              "tipo": "testo",
+              "etichetta": "Postazione fissa: nome",
+              "aiuto": "Il nome della formula, come si legge sul sito e nella pagina per prenotare",
+              "max": 30,
+              "base": "Mese, postazione fissa",
+              "semplice": true,
+              "config": [
+                "listino.#mese_fisso.nome"
+              ]
+            },
+            {
+              "chiave": "home.prezzi.fisso_perchi",
+              "tipo": "testo",
+              "etichetta": "Postazione fissa: per chi è",
+              "aiuto": "La riga sotto il nome",
+              "max": 50,
+              "base": "Per chi vuole una postazione riservata",
+              "semplice": true,
+              "config": [
+                "listino.#mese_fisso.perChi"
+              ]
+            },
+            {
+              "chiave": "home.prezzi.fisso_include1",
+              "tipo": "testo",
+              "etichetta": "Postazione fissa: prima cosa compresa",
+              "aiuto": "Una delle tre righe con la spunta",
+              "max": 30,
+              "base": "Sempre la stessa scrivania",
+              "semplice": true,
+              "config": [
+                "listino.#mese_fisso.include.0"
+              ]
+            },
+            {
+              "chiave": "home.prezzi.fisso_include2",
+              "tipo": "testo",
+              "etichetta": "Postazione fissa: seconda cosa compresa",
+              "aiuto": "Una delle tre righe con la spunta",
+              "max": 30,
+              "base": "Cassettiera personale",
+              "semplice": true,
+              "config": [
+                "listino.#mese_fisso.include.1"
+              ]
+            },
+            {
+              "chiave": "home.prezzi.fisso_include3",
+              "tipo": "testo",
+              "etichetta": "Postazione fissa: terza cosa compresa",
+              "aiuto": "Una delle tre righe con la spunta",
+              "max": 40,
+              "base": "Lasci le tue cose dove sono",
+              "semplice": true,
+              "config": [
+                "listino.#mese_fisso.include.2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "come",
+          "nome": "Come funziona",
+          "spiegazione": "La spiegazione che si lavora solo su prenotazione",
+          "ancora": "come-funziona",
+          "campi": [
+            {
+              "chiave": "home.come.occhiello",
+              "tipo": "testo",
+              "etichetta": "Scritta piccola sopra il titolo",
+              "aiuto": "La parola accanto al numero 04",
+              "max": 20,
+              "base": "Come funziona"
+            },
+            {
+              "chiave": "home.come.titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo",
+              "aiuto": "La parte tra asterischi esce in corsivo",
+              "max": 60,
+              "base": "Aperto tutti i giorni, *su prenotazione.*"
+            },
+            {
+              "chiave": "home.come.testo",
+              "tipo": "testo-lungo",
+              "etichetta": "Frase sotto il titolo",
+              "aiuto": "Spiega perché si lavora solo su prenotazione",
+              "max": 350,
+              "base": "Il Bagnarino non è un open space dove si entra e si esce. È uno spazio curato, dove ogni persona viene accolta di persona. Per questo lavoriamo solo su prenotazione: scegli giorno e orario, ti confermiamo la disponibilità in breve tempo e trovi tutto pronto al tuo arrivo."
+            },
+            {
+              "chiave": "home.come.nota",
+              "tipo": "testo-lungo",
+              "etichetta": "Riga accanto al pulsante",
+              "aiuto": "Un consiglio per chi vuole organizzarsi prima",
+              "max": 130,
+              "base": "Preferisci organizzarti con anticipo? Prenota qualche giorno prima: hai la certezza del tuo posto."
+            }
+          ]
+        },
+        {
+          "id": "spazio",
+          "nome": "Lo spazio",
+          "spiegazione": "Le foto della sala e i servizi compresi",
+          "ancora": "spazio",
+          "campi": [
+            {
+              "chiave": "home.spazio.occhiello",
+              "tipo": "testo",
+              "etichetta": "Scritta piccola sopra il titolo",
+              "aiuto": "La parola accanto al numero 05",
+              "max": 20,
+              "base": "Lo spazio"
+            },
+            {
+              "chiave": "home.spazio.titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo",
+              "aiuto": "Lascia {postazioni}: lì compare il numero delle scrivanie. La parte tra asterischi esce in corsivo",
+              "max": 80,
+              "base": "{postazioni} postazioni di lavoro *nel centro di Alessandria.*"
+            },
+            {
+              "chiave": "home.spazio.servizi_titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo dei servizi",
+              "aiuto": "Sta sopra i riquadri colorati dei servizi",
+              "max": 50,
+              "base": "Servizi inclusi, *senza supplementi.*"
+            },
+            {
+              "chiave": "home.spazio.servizi_testo",
+              "tipo": "testo",
+              "etichetta": "Frase sotto il titolo dei servizi",
+              "aiuto": "Lascia {prezzo giornata}: lì compare il prezzo della giornata",
+              "max": 110,
+              "base": "Tutto quello che ti serve per lavorare è già nel prezzo, da {prezzo giornata} al giorno."
+            },
+            {
+              "chiave": "home.spazio.senza_titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo \"nessun costo in più\"",
+              "aiuto": "Sta sopra le tre righe con la crocetta",
+              "max": 30,
+              "base": "Nessun costo aggiuntivo:"
+            },
+            {
+              "chiave": "home.spazio.senza1",
+              "tipo": "testo",
+              "etichetta": "Prima riga con la crocetta",
+              "aiuto": "Una cosa che il cliente non deve pagare",
+              "max": 30,
+              "base": "Nessuna quota d’iscrizione"
+            },
+            {
+              "chiave": "home.spazio.senza2",
+              "tipo": "testo",
+              "etichetta": "Seconda riga con la crocetta",
+              "aiuto": "Una cosa che il cliente non deve pagare",
+              "max": 60,
+              "base": "Nessun pagamento online: paghi quando arrivi"
+            },
+            {
+              "chiave": "home.spazio.senza3",
+              "tipo": "testo",
+              "etichetta": "Terza riga con la crocetta",
+              "aiuto": "Lascia {disdetta}: lì compare la regola della disdetta",
+              "max": 60,
+              "base": "Nessun contratto: disdici gratis {disdetta}"
+            },
+            {
+              "chiave": "home.spazio.porta",
+              "tipo": "testo",
+              "etichetta": "Ultima riga",
+              "aiuto": "Che cosa deve portare il cliente",
+              "max": 40,
+              "base": "È sufficiente il proprio computer."
+            }
+          ]
+        },
+        {
+          "id": "card",
+          "nome": "Bagnarino Card",
+          "spiegazione": "La tessera con i timbri e i premi",
+          "ancora": "card",
+          "campi": [
+            {
+              "chiave": "home.card.occhiello",
+              "tipo": "testo",
+              "etichetta": "Scritta piccola sopra il titolo",
+              "aiuto": "La parola accanto al numero 06",
+              "max": 20,
+              "base": "Fedeltà"
+            },
+            {
+              "chiave": "home.card.promessa",
+              "tipo": "testo",
+              "etichetta": "Frase in corsivo sotto il nome",
+              "aiuto": "La promessa della card in una riga",
+              "max": 60,
+              "base": "Ogni dieci giornate, l’undicesima in regalo."
+            },
+            {
+              "chiave": "home.card.testo",
+              "tipo": "testo-lungo",
+              "etichetta": "Spiegazione",
+              "aiuto": "Come funzionano timbri e premi",
+              "max": 180,
+              "base": "Un timbro per ogni giornata e quattro premi lungo il percorso, fino alla giornata in omaggio. La card è gratuita e non richiede alcuna app."
+            },
+            {
+              "chiave": "home.card.mese_domanda",
+              "tipo": "testo",
+              "etichetta": "Abbonati al mese: domanda",
+              "aiuto": "La riga piccola del riquadro che si apre",
+              "max": 30,
+              "base": "Hai l’abbonamento mensile?"
+            },
+            {
+              "chiave": "home.card.mese_link",
+              "tipo": "testo",
+              "etichetta": "Abbonati al mese: scritta per scegliere il mese",
+              "aiuto": "Lascia {prezzo mese}: lì compare il prezzo del mese flessibile",
+              "max": 50,
+              "base": "Scegli il mese flessibile, {prezzo mese}"
+            },
+            {
+              "chiave": "home.card.link_timbri",
+              "tipo": "testo",
+              "etichetta": "Scritta per chi ha già la card",
+              "aiuto": "Porta alla pagina dove si vedono i timbri",
+              "max": 50,
+              "base": "Hai già la card? Guarda i tuoi timbri"
+            },
+            {
+              "chiave": "home.card.esempio_nome",
+              "tipo": "testo",
+              "etichetta": "Tessera disegnata: nome",
+              "aiuto": "Il nome scritto sulla tessera di esempio",
+              "max": 20,
+              "base": "Bagnarino Card"
+            },
+            {
+              "chiave": "home.card.esempio_sotto",
+              "tipo": "testo",
+              "etichetta": "Tessera disegnata: riga piccola",
+              "aiuto": "La riga sotto il nome, sulla tessera di esempio",
+              "max": 40,
+              "base": "Coworking · Corso Lamarmora 46"
+            },
+            {
+              "chiave": "home.card.esempio_regalo",
+              "tipo": "testo",
+              "etichetta": "Tessera disegnata: scritta del regalo",
+              "aiuto": "In basso a destra sulla tessera di esempio",
+              "max": 30,
+              "base": "11ª giornata in regalo"
+            },
+            {
+              "chiave": "home.card.nome",
+              "tipo": "testo",
+              "etichetta": "Nome della card",
+              "aiuto": "Il nome della tessera, usato come titolo e nella pagina della card",
+              "max": 30,
+              "base": "Bagnarino Card",
+              "semplice": true,
+              "config": [
+                "fidelity.nome"
+              ]
+            },
+            {
+              "chiave": "home.card.premio1_titolo",
+              "tipo": "testo",
+              "etichetta": "Primo premio: nome",
+              "aiuto": "Il premio del terzo timbro",
+              "max": 30,
+              "base": "25 stampe a colori gratis",
+              "semplice": true,
+              "config": [
+                "fidelity.premi.0.titolo"
+              ]
+            },
+            {
+              "chiave": "home.card.premio1_testo",
+              "tipo": "testo",
+              "etichetta": "Primo premio: frase",
+              "aiuto": "Una riga che lo spiega",
+              "max": 50,
+              "base": "Per i tuoi lavori, da usare quando vuoi.",
+              "semplice": true,
+              "config": [
+                "fidelity.premi.0.testo"
+              ]
+            },
+            {
+              "chiave": "home.card.premio2_titolo",
+              "tipo": "testo",
+              "etichetta": "Secondo premio: nome",
+              "aiuto": "Il premio del quinto timbro",
+              "max": 20,
+              "base": "Porta un amico",
+              "semplice": true,
+              "config": [
+                "fidelity.premi.1.titolo"
+              ]
+            },
+            {
+              "chiave": "home.card.premio2_testo",
+              "tipo": "testo",
+              "etichetta": "Secondo premio: frase",
+              "aiuto": "Una riga che lo spiega",
+              "max": 60,
+              "base": "Venite insieme: la sua prima giornata è gratis.",
+              "semplice": true,
+              "config": [
+                "fidelity.premi.1.testo"
+              ]
+            },
+            {
+              "chiave": "home.card.premio3_titolo",
+              "tipo": "testo",
+              "etichetta": "Terzo premio: nome",
+              "aiuto": "Il premio del settimo timbro",
+              "max": 30,
+              "base": "Sconto 10% in negozio",
+              "semplice": true,
+              "config": [
+                "fidelity.premi.2.titolo"
+              ]
+            },
+            {
+              "chiave": "home.card.premio3_testo",
+              "tipo": "testo",
+              "etichetta": "Terzo premio: frase",
+              "aiuto": "Una riga che lo spiega",
+              "max": 60,
+              "base": "Su carta, cartucce e accessori per l’ufficio.",
+              "semplice": true,
+              "config": [
+                "fidelity.premi.2.testo"
+              ]
+            },
+            {
+              "chiave": "home.card.premio4_titolo",
+              "tipo": "testo",
+              "etichetta": "Quarto premio: nome",
+              "aiuto": "Il premio del decimo timbro",
+              "max": 20,
+              "base": "Giornata in regalo",
+              "semplice": true,
+              "config": [
+                "fidelity.premi.3.titolo"
+              ]
+            },
+            {
+              "chiave": "home.card.premio4_testo",
+              "tipo": "testo",
+              "etichetta": "Quarto premio: frase",
+              "aiuto": "Una riga che lo spiega",
+              "max": 50,
+              "base": "L’undicesima giornata la offriamo noi.",
+              "semplice": true,
+              "config": [
+                "fidelity.premi.3.testo"
+              ]
+            },
+            {
+              "chiave": "home.card.mese_titolo",
+              "tipo": "testo",
+              "etichetta": "Abbonati al mese: titolo",
+              "aiuto": "La riga grande del riquadro che si apre",
+              "max": 40,
+              "base": "Con il mese, i premi li hai subito",
+              "semplice": true,
+              "config": [
+                "vantaggiMese.titolo"
+              ]
+            },
+            {
+              "chiave": "home.card.mese_breve",
+              "tipo": "testo",
+              "etichetta": "Abbonati al mese: riga nei prezzi",
+              "aiuto": "Si legge dentro le due formule mensili, nella parte dei prezzi",
+              "max": 80,
+              "base": "Ogni mese: stampe a colori, un amico gratis, −10% in negozio",
+              "semplice": true,
+              "config": [
+                "vantaggiMese.breve"
+              ]
+            },
+            {
+              "chiave": "home.card.mese1_titolo",
+              "tipo": "testo",
+              "etichetta": "Abbonati al mese: primo vantaggio",
+              "aiuto": "Il nome del vantaggio",
+              "max": 20,
+              "base": "100 stampe a colori",
+              "semplice": true,
+              "config": [
+                "vantaggiMese.voci.0.titolo"
+              ]
+            },
+            {
+              "chiave": "home.card.mese1_testo",
+              "tipo": "testo",
+              "etichetta": "Abbonati al mese: primo vantaggio, frase",
+              "aiuto": "Una riga che lo spiega",
+              "max": 40,
+              "base": "Ogni mese, per i tuoi lavori.",
+              "semplice": true,
+              "config": [
+                "vantaggiMese.voci.0.testo"
+              ]
+            },
+            {
+              "chiave": "home.card.mese2_titolo",
+              "tipo": "testo",
+              "etichetta": "Abbonati al mese: secondo vantaggio",
+              "aiuto": "Il nome del vantaggio",
+              "max": 20,
+              "base": "Un amico gratis",
+              "semplice": true,
+              "config": [
+                "vantaggiMese.voci.1.titolo"
+              ]
+            },
+            {
+              "chiave": "home.card.mese2_testo",
+              "tipo": "testo",
+              "etichetta": "Abbonati al mese: secondo vantaggio, frase",
+              "aiuto": "Una riga che lo spiega",
+              "max": 50,
+              "base": "Ogni mese porti chi vuoi per una giornata.",
+              "semplice": true,
+              "config": [
+                "vantaggiMese.voci.1.testo"
+              ]
+            },
+            {
+              "chiave": "home.card.mese3_titolo",
+              "tipo": "testo",
+              "etichetta": "Abbonati al mese: terzo vantaggio",
+              "aiuto": "Il nome del vantaggio",
+              "max": 20,
+              "base": "−10% in negozio",
+              "semplice": true,
+              "config": [
+                "vantaggiMese.voci.2.titolo"
+              ]
+            },
+            {
+              "chiave": "home.card.mese3_testo",
+              "tipo": "testo",
+              "etichetta": "Abbonati al mese: terzo vantaggio, frase",
+              "aiuto": "Una riga che lo spiega",
+              "max": 70,
+              "base": "Su carta, cartucce e accessori, per tutto il mese.",
+              "semplice": true,
+              "config": [
+                "vantaggiMese.voci.2.testo"
+              ]
+            },
+            {
+              "chiave": "home.card.mese4_titolo",
+              "tipo": "testo",
+              "etichetta": "Abbonati al mese: quarto vantaggio",
+              "aiuto": "Il nome del vantaggio",
+              "max": 20,
+              "base": "Rinnovi, risparmi",
+              "semplice": true,
+              "config": [
+                "vantaggiMese.voci.3.titolo"
+              ]
+            },
+            {
+              "chiave": "home.card.mese4_testo",
+              "tipo": "testo",
+              "etichetta": "Abbonati al mese: quarto vantaggio, frase",
+              "aiuto": "Una riga che lo spiega",
+              "max": 60,
+              "base": "Dal quarto mese di fila, €20 in meno al mese.",
+              "semplice": true,
+              "config": [
+                "vantaggiMese.voci.3.testo"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "perchi",
+          "nome": "Per chi è",
+          "spiegazione": "Le quattro schede: professionisti, lavoro da remoto, studenti, piccoli gruppi",
+          "ancora": "per-chi",
+          "campi": [
+            {
+              "chiave": "home.perchi.occhiello",
+              "tipo": "testo",
+              "etichetta": "Scritta piccola sopra il titolo",
+              "aiuto": "La parola accanto al numero 07",
+              "max": 20,
+              "base": "Per chi è"
+            },
+            {
+              "chiave": "home.perchi.titolo1",
+              "tipo": "testo",
+              "etichetta": "Titolo: prima riga",
+              "aiuto": "Il titolo è fatto di tre righe corte, una parola o due ciascuna",
+              "max": 20,
+              "base": "Freelance,"
+            },
+            {
+              "chiave": "home.perchi.titolo2",
+              "tipo": "testo",
+              "etichetta": "Titolo: seconda riga",
+              "aiuto": "Una parola o due",
+              "max": 20,
+              "base": "smart worker,"
+            },
+            {
+              "chiave": "home.perchi.titolo3",
+              "tipo": "testo",
+              "etichetta": "Titolo: terza riga",
+              "aiuto": "Esce in corsivo color ocra",
+              "max": 20,
+              "base": "studenti."
+            },
+            {
+              "chiave": "home.perchi.testo",
+              "tipo": "testo-lungo",
+              "etichetta": "Frase sotto il titolo",
+              "aiuto": "Due righe per dire a chi serve il coworking",
+              "max": 160,
+              "base": "Una postazione professionale nel centro di Alessandria, senza i costi di un ufficio. Formule a giornata, a carnet o mensili."
+            },
+            {
+              "chiave": "home.perchi.scheda1_titolo",
+              "tipo": "testo",
+              "etichetta": "Prima scheda: titolo",
+              "aiuto": "Il tipo di persona a cui parla la scheda",
+              "max": 30,
+              "base": "Freelance e professionisti"
+            },
+            {
+              "chiave": "home.perchi.scheda2_titolo",
+              "tipo": "testo",
+              "etichetta": "Seconda scheda: titolo",
+              "aiuto": "Il tipo di persona a cui parla la scheda",
+              "max": 20,
+              "base": "Smart working"
+            },
+            {
+              "chiave": "home.perchi.scheda3_titolo",
+              "tipo": "testo",
+              "etichetta": "Terza scheda: titolo",
+              "aiuto": "Il tipo di persona a cui parla la scheda",
+              "max": 30,
+              "base": "Studenti e praticanti"
+            },
+            {
+              "chiave": "home.perchi.scheda4_titolo",
+              "tipo": "testo",
+              "etichetta": "Quarta scheda: titolo",
+              "aiuto": "Il tipo di persona a cui parla la scheda",
+              "max": 20,
+              "base": "Piccoli team"
+            },
+            {
+              "chiave": "home.perchi.scheda1_tipo",
+              "tipo": "testo",
+              "etichetta": "Prima scheda: formula",
+              "aiuto": "La scritta piccola in alto nella scheda",
+              "max": 20,
+              "base": "Postazione fissa"
+            },
+            {
+              "chiave": "home.perchi.scheda1_testo",
+              "tipo": "testo",
+              "etichetta": "Prima scheda: frase",
+              "aiuto": "Perché questa formula fa per lei",
+              "max": 80,
+              "base": "Postazione riservata, cassettiera personale, fattura intestata."
+            },
+            {
+              "chiave": "home.perchi.scheda1_unita",
+              "tipo": "testo",
+              "etichetta": "Prima scheda: scritta accanto al prezzo",
+              "aiuto": "Per esempio \"al mese\"",
+              "max": 20,
+              "base": "al mese"
+            },
+            {
+              "chiave": "home.perchi.scheda2_tipo",
+              "tipo": "testo",
+              "etichetta": "Seconda scheda: formula",
+              "aiuto": "La scritta piccola in alto nella scheda",
+              "max": 20,
+              "base": "Mese flessibile"
+            },
+            {
+              "chiave": "home.perchi.scheda2_testo",
+              "tipo": "testo",
+              "etichetta": "Seconda scheda: frase",
+              "aiuto": "Perché questa formula fa per lei. Se cambi i prezzi, controlla la cifra scritta qui",
+              "max": 100,
+              "base": "Una sede di lavoro stabile in centro, con wi-fi in fibra. Circa €11 al giorno."
+            },
+            {
+              "chiave": "home.perchi.scheda2_unita",
+              "tipo": "testo",
+              "etichetta": "Seconda scheda: scritta accanto al prezzo",
+              "aiuto": "Per esempio \"al mese\"",
+              "max": 20,
+              "base": "al mese"
+            },
+            {
+              "chiave": "home.perchi.scheda3_tipo",
+              "tipo": "testo",
+              "etichetta": "Terza scheda: formula",
+              "aiuto": "La scritta piccola in alto nella scheda",
+              "max": 20,
+              "base": "Carnet 10 ingressi"
+            },
+            {
+              "chiave": "home.perchi.scheda3_testo",
+              "tipo": "testo",
+              "etichetta": "Terza scheda: frase",
+              "aiuto": "Perché questa formula fa per lei. Se cambi i prezzi, controlla la cifra scritta qui",
+              "max": 110,
+              "base": "Un ambiente silenzioso per la sessione o l’esame di Stato. Con il carnet, €18 al giorno."
+            },
+            {
+              "chiave": "home.perchi.scheda3_unita",
+              "tipo": "testo",
+              "etichetta": "Terza scheda: scritta accanto al prezzo",
+              "aiuto": "Per esempio \"10 giornate\"",
+              "max": 20,
+              "base": "10 giornate"
+            },
+            {
+              "chiave": "home.perchi.scheda4_tipo",
+              "tipo": "testo",
+              "etichetta": "Quarta scheda: formula",
+              "aiuto": "La scritta piccola in alto nella scheda",
+              "max": 20,
+              "base": "Su misura"
+            },
+            {
+              "chiave": "home.perchi.scheda4_testo",
+              "tipo": "testo",
+              "etichetta": "Quarta scheda: frase",
+              "aiuto": "Perché questa formula fa per loro",
+              "max": 90,
+              "base": "Postazioni adiacenti per lavorare insieme, senza contratto di locazione."
+            },
+            {
+              "chiave": "home.perchi.scheda4_prezzo",
+              "tipo": "testo",
+              "etichetta": "Quarta scheda: scritta al posto del prezzo",
+              "aiuto": "Questa scheda non ha un prezzo: porta su WhatsApp",
+              "max": 20,
+              "base": "Da 2 a 4 posti"
+            }
+          ]
+        },
+        {
+          "id": "dove",
+          "nome": "Dove siamo",
+          "spiegazione": "Indirizzo, pulsanti per arrivare e mappa",
+          "ancora": "dove",
+          "campi": [
+            {
+              "chiave": "home.dove.occhiello",
+              "tipo": "testo",
+              "etichetta": "Scritta piccola sopra il titolo",
+              "aiuto": "La parola accanto al numero 08",
+              "max": 20,
+              "base": "Dove siamo"
+            },
+            {
+              "chiave": "home.dove.titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo",
+              "aiuto": "La parte tra asterischi esce in corsivo",
+              "max": 70,
+              "base": "In centro ad Alessandria, *corso Lamarmora 46.*"
+            },
+            {
+              "chiave": "home.dove.testo",
+              "tipo": "testo",
+              "etichetta": "Frase sotto il titolo",
+              "aiuto": "Come si arriva",
+              "max": 100,
+              "base": "Nel centro di Alessandria, raggiungibile a piedi, in bicicletta e in auto."
+            },
+            {
+              "chiave": "home.dove.copia",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante che copia l'indirizzo",
+              "aiuto": "Toccandolo il cliente copia l'indirizzo",
+              "max": 20,
+              "base": "Copia indirizzo"
+            },
+            {
+              "chiave": "home.dove.visita",
+              "tipo": "testo",
+              "etichetta": "Riga per chi vuole visitare lo spazio",
+              "aiuto": "Invita a scrivere prima di prenotare. Le parole tra parentesi quadre sono quelle che si toccano per andare avanti: lascia le parentesi.",
+              "max": 90,
+              "base": "Per visitare lo spazio prima di prenotare, [scrivici su WhatsApp]."
+            },
+            {
+              "chiave": "home.dove.mappa_qui",
+              "tipo": "testo",
+              "etichetta": "Scritta sulla mappa",
+              "aiuto": "L'etichetta con la puntina sopra la mappa",
+              "max": 20,
+              "base": "Siamo qui"
+            },
+            {
+              "chiave": "home.dove.mappa_mostra",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante della mappa",
+              "aiuto": "Si tocca per caricare la mappa di Google",
+              "max": 20,
+              "base": "Mostra la mappa"
+            },
+            {
+              "chiave": "home.dove.mappa_nota",
+              "tipo": "testo",
+              "etichetta": "Riga piccola sotto la mappa",
+              "aiuto": "Spiega perché la mappa non si vede subito. Le parole tra parentesi quadre sono quelle che si toccano per andare avanti: lascia le parentesi.",
+              "max": 80,
+              "base": "La mappa di Google si carica con i cookie accettati. [Dettagli]"
+            },
+            {
+              "chiave": "home.dove.copiato",
+              "tipo": "testo",
+              "etichetta": "Scritta dopo aver copiato",
+              "aiuto": "Compare per un attimo sul pulsante dopo il tocco",
+              "max": 20,
+              "base": "Copiato",
+              "semplice": true
+            }
+          ]
+        },
+        {
+          "id": "faq",
+          "nome": "Domande frequenti",
+          "spiegazione": "Il titolo sopra le domande. Le domande stanno in \"Elenchi\"",
+          "ancora": "faq",
+          "campi": [
+            {
+              "chiave": "home.faq.occhiello",
+              "tipo": "testo",
+              "etichetta": "Scritta piccola sopra il titolo",
+              "aiuto": "La parola accanto al numero 09",
+              "max": 20,
+              "base": "Domande frequenti"
+            },
+            {
+              "chiave": "home.faq.titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo",
+              "aiuto": "La parte tra asterischi esce in corsivo",
+              "max": 40,
+              "base": "Prima di *prenotare.*"
+            },
+            {
+              "chiave": "home.faq.altro",
+              "tipo": "testo",
+              "etichetta": "Riga sotto il titolo",
+              "aiuto": "Per chi ha un'altra domanda. Le parole tra parentesi quadre sono quelle che si toccano per andare avanti: lascia le parentesi.",
+              "max": 90,
+              "base": "Per altre domande, [scrivici su WhatsApp]: rispondiamo in giornata."
+            }
+          ]
+        },
+        {
+          "id": "finale",
+          "nome": "Invito finale",
+          "spiegazione": "L'ultima parte prima del fondo pagina",
+          "ancora": "finale",
+          "campi": [
+            {
+              "chiave": "home.finale.titolo",
+              "tipo": "testo-lungo",
+              "etichetta": "Titolo",
+              "aiuto": "Va su due righe: vai a capo dove vuoi spezzarlo. La parte tra asterischi esce in corsivo",
+              "max": 50,
+              "base": "Inizia con una giornata,\n*senza impegno.*"
+            },
+            {
+              "chiave": "home.finale.testo",
+              "tipo": "testo",
+              "etichetta": "Frase sotto il titolo",
+              "aiuto": "Lascia {prezzo giornata}: lì compare il prezzo della giornata",
+              "max": 110,
+              "base": "La prima giornata costa {prezzo giornata}: si paga in sede e la disdetta è gratuita."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prenota",
+      "nome": "Pagina per prenotare",
+      "percorso": "/prenota",
+      "sezioni": [
+        {
+          "id": "google",
+          "nome": "Come appare su Google",
+          "spiegazione": "Il titolo e la descrizione che si leggono nei risultati di Google",
+          "ancora": "",
+          "campi": [
+            {
+              "chiave": "prenota.google.titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo della pagina su Google",
+              "aiuto": "È la riga blu che si legge nei risultati di Google",
+              "max": 80,
+              "base": "Richiedi il tuo posto al coworking di Alessandria · da €20 al giorno | Bagnarino",
+              "semplice": true
+            },
+            {
+              "chiave": "prenota.google.descrizione",
+              "tipo": "testo-lungo",
+              "etichetta": "Descrizione su Google",
+              "aiuto": "Le due righe grigie sotto il titolo. Se cambi i prezzi, correggi le cifre scritte qui",
+              "max": 190,
+              "base": "Aperto tutti i giorni su prenotazione: scegli giorno e fascia, ti confermiamo in breve tempo. Mezza giornata €10, giornata €20, mese €240, IVA compresa. Paghi in sede, disdetta gratuita.",
+              "semplice": true
+            }
+          ]
+        },
+        {
+          "id": "inizio",
+          "nome": "In alto",
+          "spiegazione": "Il titolo della pagina e le quattro rassicurazioni",
+          "ancora": "",
+          "campi": [
+            {
+              "chiave": "prenota.inizio.aiuto",
+              "tipo": "testo",
+              "etichetta": "Scritta per chiedere aiuto",
+              "aiuto": "In alto a destra, porta su WhatsApp",
+              "max": 20,
+              "base": "Serve aiuto?"
+            },
+            {
+              "chiave": "prenota.inizio.sopra",
+              "tipo": "testo",
+              "etichetta": "Scritta piccola sopra il titolo",
+              "aiuto": "Una riga sopra il titolo grande",
+              "max": 50,
+              "base": "Aperto tutti i giorni, su prenotazione"
+            },
+            {
+              "chiave": "prenota.inizio.titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo grande in alto",
+              "aiuto": "La parte tra asterischi esce in corsivo",
+              "max": 40,
+              "base": "Richiedi il tuo *posto.*"
+            },
+            {
+              "chiave": "prenota.inizio.punto1",
+              "tipo": "testo",
+              "etichetta": "Prima rassicurazione",
+              "aiuto": "Una delle quattro righe con la spunta",
+              "max": 40,
+              "base": "Conferma in breve tempo, via email"
+            },
+            {
+              "chiave": "prenota.inizio.punto2",
+              "tipo": "testo",
+              "etichetta": "Seconda rassicurazione",
+              "aiuto": "Una delle quattro righe con la spunta",
+              "max": 30,
+              "base": "Nessun pagamento online"
+            },
+            {
+              "chiave": "prenota.inizio.punto3",
+              "tipo": "testo",
+              "etichetta": "Terza rassicurazione",
+              "aiuto": "Una delle quattro righe con la spunta",
+              "max": 40,
+              "base": "Paghi in sede il primo giorno"
+            },
+            {
+              "chiave": "prenota.inizio.punto4",
+              "tipo": "testo",
+              "etichetta": "Quarta rassicurazione",
+              "aiuto": "Lascia {disdetta}: lì compare la regola della disdetta",
+              "max": 30,
+              "base": "Disdici gratis {disdetta}"
+            },
+            {
+              "chiave": "prenota.inizio.passo1",
+              "tipo": "testo",
+              "etichetta": "Nome del primo passo",
+              "aiuto": "Nella riga dei tre passi, sotto il titolo",
+              "max": 20,
+              "base": "1. Formula"
+            },
+            {
+              "chiave": "prenota.inizio.passo2",
+              "tipo": "testo",
+              "etichetta": "Nome del secondo passo",
+              "aiuto": "Nella riga dei tre passi, sotto il titolo",
+              "max": 20,
+              "base": "2. Giorno e fascia"
+            },
+            {
+              "chiave": "prenota.inizio.passo3",
+              "tipo": "testo",
+              "etichetta": "Nome del terzo passo",
+              "aiuto": "Nella riga dei tre passi, sotto il titolo",
+              "max": 20,
+              "base": "3. I tuoi dati"
+            }
+          ]
+        },
+        {
+          "id": "prova",
+          "nome": "Versione di prova",
+          "spiegazione": "Si vede solo se le richieste online sono spente e si passa da WhatsApp",
+          "ancora": "",
+          "campi": [
+            {
+              "chiave": "prenota.prova.avviso",
+              "tipo": "testo-lungo",
+              "etichetta": "Avviso in alto",
+              "aiuto": "La parte tra due asterischi esce in neretto",
+              "max": 160,
+              "base": "**Versione di prova.** La richiesta online non viene ancora salvata: alla fine potrai inviarla con un tocco su WhatsApp."
+            },
+            {
+              "chiave": "prenota.prova.ultimo_passo",
+              "tipo": "testo-lungo",
+              "etichetta": "Riquadro \"ultimo passo\"",
+              "aiuto": "La parte tra due asterischi esce in neretto",
+              "max": 230,
+              "base": "**Ultimo passo: invia la richiesta su WhatsApp.** Il sito è in versione di prova e non salva ancora le richieste. Con il messaggio già pronto, Marcella ti risponde con la conferma."
+            },
+            {
+              "chiave": "prenota.prova.invia",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante di WhatsApp",
+              "aiuto": "Il pulsante che manda la richiesta su WhatsApp",
+              "max": 20,
+              "base": "Invia su WhatsApp"
+            },
+            {
+              "chiave": "prenota.prova.titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo dopo l'invio",
+              "aiuto": "Lascia {nome}: lì compare il nome del cliente",
+              "max": 30,
+              "base": "Richiesta pronta, {nome}.",
+              "semplice": true
+            },
+            {
+              "chiave": "prenota.prova.testo",
+              "tipo": "testo",
+              "etichetta": "Frase dopo l'invio",
+              "aiuto": "Invita a mandare il messaggio su WhatsApp",
+              "max": 80,
+              "base": "Manca solo l’invio: un tocco e il messaggio parte già compilato.",
+              "semplice": true
+            }
+          ]
+        },
+        {
+          "id": "passo1",
+          "nome": "Passo 1: la formula",
+          "spiegazione": "Dove il cliente sceglie giornata, carnet o mese",
+          "ancora": "formula",
+          "campi": [
+            {
+              "chiave": "prenota.passo1.titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo del passo",
+              "aiuto": "Accanto al numero 1",
+              "max": 20,
+              "base": "Scegli la formula"
+            },
+            {
+              "chiave": "prenota.passo1.cambia",
+              "tipo": "testo",
+              "etichetta": "Scritta per cambiare formula",
+              "aiuto": "Compare dopo aver scelto la formula",
+              "max": 20,
+              "base": "Cambia"
+            }
+          ]
+        },
+        {
+          "id": "passo2",
+          "nome": "Passo 2: giorno e fascia",
+          "spiegazione": "Il calendario con i posti liberi",
+          "ancora": "giorno",
+          "campi": [
+            {
+              "chiave": "prenota.passo2.titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo del passo",
+              "aiuto": "Accanto al numero 2, prima di aver scelto la formula",
+              "max": 20,
+              "base": "Scegli il giorno"
+            },
+            {
+              "chiave": "prenota.passo2.legenda_liberi",
+              "tipo": "testo",
+              "etichetta": "Spiegazione dei colori: posti liberi",
+              "aiuto": "Sopra il calendario",
+              "max": 20,
+              "base": "Posti liberi"
+            },
+            {
+              "chiave": "prenota.passo2.legenda_ultimi",
+              "tipo": "testo",
+              "etichetta": "Spiegazione dei colori: ultimi posti",
+              "aiuto": "Sopra il calendario",
+              "max": 20,
+              "base": "Ultimi posti"
+            },
+            {
+              "chiave": "prenota.passo2.legenda_completo",
+              "tipo": "testo",
+              "etichetta": "Spiegazione dei colori: completo",
+              "aiuto": "Sopra il calendario e sui giorni pieni",
+              "max": 20,
+              "base": "Completo"
+            },
+            {
+              "chiave": "prenota.passo2.legenda_chiuso",
+              "tipo": "testo",
+              "etichetta": "Spiegazione dei colori: non disponibile",
+              "aiuto": "Sopra il calendario e sui giorni chiusi",
+              "max": 20,
+              "base": "Non disponibile"
+            },
+            {
+              "chiave": "prenota.passo2.nota",
+              "tipo": "testo",
+              "etichetta": "Riga sotto la spiegazione dei colori",
+              "aiuto": "Spiega i pallini dentro ogni giorno",
+              "max": 60,
+              "base": "Ogni pallino è una scrivania: pieno = libera."
+            },
+            {
+              "chiave": "prenota.passo2.errore_giorno",
+              "tipo": "testo",
+              "etichetta": "Messaggio se manca il giorno",
+              "aiuto": "Compare se il cliente prova ad andare avanti senza scegliere il giorno",
+              "max": 40,
+              "base": "Scegli un giorno per continuare."
+            },
+            {
+              "chiave": "prenota.passo2.cambia",
+              "tipo": "testo",
+              "etichetta": "Scritta per cambiare giorno",
+              "aiuto": "Compare dopo aver scelto il giorno",
+              "max": 20,
+              "base": "Cambia giorno"
+            },
+            {
+              "chiave": "prenota.passo2.fascia_titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo sopra le fasce",
+              "aiuto": "Sopra mattina, pomeriggio e giornata intera",
+              "max": 20,
+              "base": "Scegli la fascia"
+            },
+            {
+              "chiave": "prenota.passo2.errore_fascia",
+              "tipo": "testo",
+              "etichetta": "Messaggio se manca la fascia",
+              "aiuto": "Compare se il cliente prova ad andare avanti senza scegliere la fascia",
+              "max": 40,
+              "base": "Scegli la fascia per continuare."
+            },
+            {
+              "chiave": "prenota.passo2.titolo_fascia",
+              "tipo": "testo",
+              "etichetta": "Titolo del passo per la giornata",
+              "aiuto": "Quando il cliente ha scelto la giornata",
+              "max": 30,
+              "base": "Scegli giorno e fascia",
+              "semplice": true
+            },
+            {
+              "chiave": "prenota.passo2.stato_ultimo",
+              "tipo": "testo",
+              "etichetta": "Sul giorno: un solo posto",
+              "aiuto": "La scritta dentro il giorno quando resta un posto",
+              "max": 20,
+              "base": "Ultimo posto",
+              "semplice": true
+            },
+            {
+              "chiave": "prenota.passo2.stato_ultimi",
+              "tipo": "testo",
+              "etichetta": "Sul giorno: pochi posti",
+              "aiuto": "Lascia {numero}: lì compare quanti posti restano",
+              "max": 20,
+              "base": "Ultimi {numero}",
+              "semplice": true
+            },
+            {
+              "chiave": "prenota.passo2.stato_liberi",
+              "tipo": "testo",
+              "etichetta": "Sul giorno: posti liberi",
+              "aiuto": "Lascia {numero}: lì compare quanti posti ci sono",
+              "max": 20,
+              "base": "{numero} liberi",
+              "semplice": true
+            },
+            {
+              "chiave": "prenota.passo2.info_giornata",
+              "tipo": "testo",
+              "etichetta": "Riga dopo la scelta: giornata",
+              "aiuto": "Lascia {giorno}: lì compare il giorno scelto",
+              "max": 70,
+              "base": "{giorno}. Ti confermiamo la disponibilità in breve tempo.",
+              "semplice": true
+            },
+            {
+              "chiave": "prenota.passo2.info_carnet",
+              "tipo": "testo",
+              "etichetta": "Riga dopo la scelta: carnet",
+              "aiuto": "Lascia {giorno}, {numero} e {scadenza}: si riempiono da soli",
+              "max": 120,
+              "base": "Primo ingresso {giorno}. Gli altri {numero} li richiedi quando vuoi, entro il {scadenza}.",
+              "semplice": true
+            },
+            {
+              "chiave": "prenota.passo2.info_mese",
+              "tipo": "testo",
+              "etichetta": "Riga dopo la scelta: mese",
+              "aiuto": "Lascia {inizio} e {fine}: lì compaiono le due date",
+              "max": 70,
+              "base": "Dal {inizio} al {fine}, tutti i giorni su prenotazione.",
+              "semplice": true
+            },
+            {
+              "chiave": "prenota.passo2.titolo_carnet",
+              "tipo": "testo",
+              "etichetta": "Titolo del passo per il carnet",
+              "aiuto": "Quando il cliente ha scelto il carnet",
+              "max": 50,
+              "base": "Scegli il giorno del primo ingresso",
+              "semplice": true,
+              "config": [
+                "listino.#carnet.etichettaData"
+              ]
+            },
+            {
+              "chiave": "prenota.passo2.titolo_mese",
+              "tipo": "testo",
+              "etichetta": "Titolo del passo per il mese",
+              "aiuto": "Quando il cliente ha scelto una formula mensile",
+              "max": 30,
+              "base": "Da che giorno inizi?",
+              "semplice": true,
+              "config": [
+                "listino.#mese_flessibile.etichettaData",
+                "listino.#mese_fisso.etichettaData"
+              ]
+            },
+            {
+              "chiave": "prenota.passo2.fascia_mattina",
+              "tipo": "testo",
+              "etichetta": "Nome della fascia del mattino",
+              "aiuto": "Come si chiama sul sito",
+              "max": 20,
+              "base": "Mattina",
+              "semplice": true,
+              "config": [
+                "fasce.#mattina.nome"
+              ]
+            },
+            {
+              "chiave": "prenota.passo2.fascia_pomeriggio",
+              "tipo": "testo",
+              "etichetta": "Nome della fascia del pomeriggio",
+              "aiuto": "Come si chiama sul sito",
+              "max": 20,
+              "base": "Pomeriggio",
+              "semplice": true,
+              "config": [
+                "fasce.#pomeriggio.nome"
+              ]
+            },
+            {
+              "chiave": "prenota.passo2.fascia_giornata",
+              "tipo": "testo",
+              "etichetta": "Nome della giornata intera",
+              "aiuto": "Come si chiama sul sito",
+              "max": 20,
+              "base": "Giornata intera",
+              "semplice": true,
+              "config": [
+                "fasce.#giornata.nome"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "passo3",
+          "nome": "Passo 3: i dati",
+          "spiegazione": "Nome, email, telefono e consensi",
+          "ancora": "dati",
+          "campi": [
+            {
+              "chiave": "prenota.passo3.titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo del passo",
+              "aiuto": "Accanto al numero 3",
+              "max": 20,
+              "base": "I tuoi dati"
+            },
+            {
+              "chiave": "prenota.passo3.nome",
+              "tipo": "testo",
+              "etichetta": "Scritta sopra la casella del nome",
+              "aiuto": "Dice al cliente che cosa scrivere",
+              "max": 20,
+              "base": "Nome"
+            },
+            {
+              "chiave": "prenota.passo3.nome_errore",
+              "tipo": "testo",
+              "etichetta": "Messaggio se manca il nome",
+              "aiuto": "Compare in rosso sotto la casella",
+              "max": 20,
+              "base": "Scrivi il tuo nome."
+            },
+            {
+              "chiave": "prenota.passo3.cognome",
+              "tipo": "testo",
+              "etichetta": "Scritta sopra la casella del cognome",
+              "aiuto": "Dice al cliente che cosa scrivere",
+              "max": 20,
+              "base": "Cognome"
+            },
+            {
+              "chiave": "prenota.passo3.cognome_errore",
+              "tipo": "testo",
+              "etichetta": "Messaggio se manca il cognome",
+              "aiuto": "Compare in rosso sotto la casella",
+              "max": 30,
+              "base": "Scrivi il tuo cognome."
+            },
+            {
+              "chiave": "prenota.passo3.email",
+              "tipo": "testo",
+              "etichetta": "Scritta sopra la casella dell'email",
+              "aiuto": "Dice al cliente che cosa scrivere",
+              "max": 20,
+              "base": "Email"
+            },
+            {
+              "chiave": "prenota.passo3.email_aiuto",
+              "tipo": "testo",
+              "etichetta": "Riga di aiuto sotto l'email",
+              "aiuto": "Spiega a che cosa serve l'email",
+              "max": 40,
+              "base": "Ti mandiamo qui la conferma."
+            },
+            {
+              "chiave": "prenota.passo3.email_errore",
+              "tipo": "testo",
+              "etichetta": "Messaggio se l'email è sbagliata",
+              "aiuto": "Compare in rosso sotto la casella",
+              "max": 70,
+              "base": "Controlla l’email: deve essere tipo nome@esempio.it."
+            },
+            {
+              "chiave": "prenota.passo3.telefono",
+              "tipo": "testo",
+              "etichetta": "Scritta sopra la casella del telefono",
+              "aiuto": "Dice al cliente che cosa scrivere",
+              "max": 20,
+              "base": "Telefono"
+            },
+            {
+              "chiave": "prenota.passo3.telefono_esempio",
+              "tipo": "testo",
+              "etichetta": "Scritta grigia dentro la casella del telefono",
+              "aiuto": "Un numero di esempio che sparisce appena si scrive",
+              "max": 20,
+              "base": "347 123 4567",
+              "semplice": true
+            },
+            {
+              "chiave": "prenota.passo3.telefono_aiuto",
+              "tipo": "testo",
+              "etichetta": "Riga di aiuto sotto il telefono",
+              "aiuto": "Spiega a che cosa serve il numero",
+              "max": 80,
+              "base": "Ci serve per chiamarti o scriverti su WhatsApp, se occorre."
+            },
+            {
+              "chiave": "prenota.passo3.telefono_errore",
+              "tipo": "testo",
+              "etichetta": "Messaggio se il telefono è sbagliato",
+              "aiuto": "Compare in rosso sotto la casella",
+              "max": 80,
+              "base": "Inserisci un numero di cellulare valido, ad esempio 347 123 4567."
+            },
+            {
+              "chiave": "prenota.passo3.fattura",
+              "tipo": "testo",
+              "etichetta": "Riga che apre la parte della fattura",
+              "aiuto": "Si tocca per far comparire la casella della partita IVA",
+              "max": 20,
+              "base": "Mi serve la fattura"
+            },
+            {
+              "chiave": "prenota.passo3.piva",
+              "tipo": "testo",
+              "etichetta": "Scritta sopra la casella della partita IVA",
+              "aiuto": "Dice al cliente che cosa scrivere",
+              "max": 40,
+              "base": "Partita IVA o codice fiscale"
+            },
+            {
+              "chiave": "prenota.passo3.facoltativo",
+              "tipo": "testo",
+              "etichetta": "Scritta \"facoltativo\"",
+              "aiuto": "Sta accanto alle caselle che si possono lasciare vuote",
+              "max": 20,
+              "base": "(facoltativo)"
+            },
+            {
+              "chiave": "prenota.passo3.piva_errore",
+              "tipo": "testo",
+              "etichetta": "Messaggio se la partita IVA è sbagliata",
+              "aiuto": "Compare in rosso sotto la casella",
+              "max": 100,
+              "base": "Controlla il dato: la partita IVA ha 11 cifre, il codice fiscale 16 caratteri."
+            },
+            {
+              "chiave": "prenota.passo3.nota_apri",
+              "tipo": "testo",
+              "etichetta": "Riga che apre la nota",
+              "aiuto": "Si tocca per far comparire la casella della nota",
+              "max": 20,
+              "base": "Aggiungi una nota"
+            },
+            {
+              "chiave": "prenota.passo3.nota",
+              "tipo": "testo",
+              "etichetta": "Scritta sopra la casella della nota",
+              "aiuto": "Dice al cliente che cosa scrivere",
+              "max": 20,
+              "base": "Nota per noi"
+            },
+            {
+              "chiave": "prenota.passo3.nota_esempio",
+              "tipo": "testo",
+              "etichetta": "Scritta grigia dentro la casella della nota",
+              "aiuto": "Un esempio che sparisce appena si scrive",
+              "max": 80,
+              "base": "Es. arrivo verso le 11, mi serve una postazione vicina alla presa",
+              "semplice": true
+            },
+            {
+              "chiave": "prenota.passo3.privacy",
+              "tipo": "testo-lungo",
+              "etichetta": "Consenso al trattamento dei dati",
+              "aiuto": "La frase accanto alla casella da spuntare. Le parole tra parentesi quadre sono quelle che si toccano per andare avanti: lascia le parentesi.",
+              "max": 120,
+              "base": "Ho letto l’[informativa privacy] e accetto il trattamento dei dati per gestire la richiesta."
+            },
+            {
+              "chiave": "prenota.passo3.privacy_errore",
+              "tipo": "testo",
+              "etichetta": "Messaggio se manca il consenso",
+              "aiuto": "Compare in rosso se la casella non è spuntata",
+              "max": 90,
+              "base": "Per inviare la richiesta serve il tuo consenso al trattamento dei dati."
+            },
+            {
+              "chiave": "prenota.passo3.marketing",
+              "tipo": "testo",
+              "etichetta": "Consenso a ricevere offerte",
+              "aiuto": "La frase accanto alla seconda casella da spuntare",
+              "max": 100,
+              "base": "Voglio ricevere offerte e novità del coworking (al massimo una email al mese)."
+            },
+            {
+              "chiave": "prenota.passo3.facoltativo_breve",
+              "tipo": "testo",
+              "etichetta": "Scritta \"Facoltativo.\" dopo le offerte",
+              "aiuto": "In fondo alla frase sulle offerte",
+              "max": 20,
+              "base": "Facoltativo."
+            }
+          ]
+        },
+        {
+          "id": "invio",
+          "nome": "Invio della richiesta",
+          "spiegazione": "Il pulsante finale e i messaggi se qualcosa non va",
+          "ancora": "",
+          "campi": [
+            {
+              "chiave": "prenota.invio.nota",
+              "tipo": "testo",
+              "etichetta": "Riga sotto il pulsante",
+              "aiuto": "Ricorda che non si paga adesso",
+              "max": 110,
+              "base": "Ti confermiamo la disponibilità a breve via email. Nessun pagamento ora: paghi in sede."
+            },
+            {
+              "chiave": "prenota.invio.attesa",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante mentre invia",
+              "aiuto": "Si vede per un attimo dopo il tocco",
+              "max": 20,
+              "base": "Invio in corso…",
+              "semplice": true
+            },
+            {
+              "chiave": "prenota.invio.errore_whatsapp",
+              "tipo": "testo",
+              "etichetta": "Parole che portano su WhatsApp nei messaggi",
+              "aiuto": "Prendono il posto di {whatsapp} nei tre messaggi qui sopra",
+              "max": 30,
+              "base": "scrivici su WhatsApp",
+              "semplice": true
+            },
+            {
+              "chiave": "prenota.invio.errore_data",
+              "tipo": "testo-lungo",
+              "etichetta": "Messaggio se quel momento non è disponibile",
+              "aiuto": "Lascia {whatsapp}: lì compaiono le parole che portano su WhatsApp",
+              "max": 120,
+              "base": "In quel momento lo spazio non è disponibile. Scegline un altro qui sopra oppure {whatsapp}.",
+              "semplice": true
+            },
+            {
+              "chiave": "prenota.invio.errore_posto",
+              "tipo": "testo",
+              "etichetta": "Messaggio se il posto è appena stato preso",
+              "aiuto": "Lascia {whatsapp}: lì compaiono le parole che portano su WhatsApp",
+              "max": 110,
+              "base": "Quel momento si è appena riempito. Scegline un altro qui sopra oppure {whatsapp}.",
+              "semplice": true
+            },
+            {
+              "chiave": "prenota.invio.errore",
+              "tipo": "testo-lungo",
+              "etichetta": "Messaggio se l'invio non riesce",
+              "aiuto": "Lascia {whatsapp}: lì compaiono le parole che portano su WhatsApp",
+              "max": 150,
+              "base": "Non siamo riusciti a registrare la richiesta. Riprova tra un momento oppure {whatsapp}: ti rispondiamo in giornata.",
+              "semplice": true
+            }
+          ]
+        },
+        {
+          "id": "riepilogo",
+          "nome": "Riepilogo",
+          "spiegazione": "Il riquadro che ripete che cosa si sta chiedendo",
+          "ancora": "riepilogo",
+          "campi": [
+            {
+              "chiave": "prenota.riepilogo.titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo del riepilogo",
+              "aiuto": "In cima al riquadro",
+              "max": 20,
+              "base": "Il tuo riepilogo"
+            },
+            {
+              "chiave": "prenota.riepilogo.formula",
+              "tipo": "testo",
+              "etichetta": "Voce \"Formula\"",
+              "aiuto": "Nel riepilogo e nella schermata finale",
+              "max": 20,
+              "base": "Formula"
+            },
+            {
+              "chiave": "prenota.riepilogo.giorno",
+              "tipo": "testo",
+              "etichetta": "Voce \"Giorno\"",
+              "aiuto": "Nel riepilogo e nella schermata finale",
+              "max": 20,
+              "base": "Giorno"
+            },
+            {
+              "chiave": "prenota.riepilogo.da_scegliere",
+              "tipo": "testo",
+              "etichetta": "Scritta quando manca la scelta",
+              "aiuto": "Si legge finché il cliente non ha scelto giorno o fascia",
+              "max": 20,
+              "base": "da scegliere"
+            },
+            {
+              "chiave": "prenota.riepilogo.fascia",
+              "tipo": "testo",
+              "etichetta": "Voce \"Fascia\"",
+              "aiuto": "Nel riepilogo e nella schermata finale",
+              "max": 20,
+              "base": "Fascia"
+            },
+            {
+              "chiave": "prenota.riepilogo.totale",
+              "tipo": "testo",
+              "etichetta": "Voce \"Totale\"",
+              "aiuto": "Accanto al prezzo",
+              "max": 20,
+              "base": "Totale"
+            },
+            {
+              "chiave": "prenota.riepilogo.paga",
+              "tipo": "testo",
+              "etichetta": "Riga sul pagamento",
+              "aiuto": "Ricorda come e quando si paga",
+              "max": 70,
+              "base": "Pagamento in sede il primo giorno, contanti o carta."
+            },
+            {
+              "chiave": "prenota.riepilogo.aiuto",
+              "tipo": "testo",
+              "etichetta": "Riga per chi preferisce scrivere",
+              "aiuto": "In fondo al riepilogo. Le parole tra parentesi quadre sono quelle che si toccano per andare avanti: lascia le parentesi.",
+              "max": 60,
+              "base": "Preferisci scriverci? [Richiedi su WhatsApp]"
+            },
+            {
+              "chiave": "prenota.riepilogo.primo_ingresso",
+              "tipo": "testo",
+              "etichetta": "Voce del giorno per il carnet",
+              "aiuto": "Al posto di \"Giorno\" quando si sceglie il carnet",
+              "max": 20,
+              "base": "Primo ingresso",
+              "semplice": true
+            },
+            {
+              "chiave": "prenota.riepilogo.periodo",
+              "tipo": "testo",
+              "etichetta": "Voce del giorno per il mese",
+              "aiuto": "Al posto di \"Giorno\" quando si sceglie un mese",
+              "max": 20,
+              "base": "Periodo",
+              "semplice": true
+            }
+          ]
+        },
+        {
+          "id": "ricevuta",
+          "nome": "Richiesta ricevuta",
+          "spiegazione": "Quello che il cliente legge dopo aver inviato la richiesta",
+          "ancora": "",
+          "campi": [
+            {
+              "chiave": "prenota.ricevuta.titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo",
+              "aiuto": "La prima cosa che il cliente legge dopo l'invio",
+              "max": 20,
+              "base": "Richiesta ricevuta."
+            },
+            {
+              "chiave": "prenota.ricevuta.testo",
+              "tipo": "testo-lungo",
+              "etichetta": "Frase sotto il titolo",
+              "aiuto": "Spiega che il posto è suo solo dopo la tua conferma",
+              "max": 120,
+              "base": "Ti confermiamo la disponibilità a breve via email. Il posto sarà tuo appena ricevi la conferma."
+            },
+            {
+              "chiave": "prenota.ricevuta.codice",
+              "tipo": "testo",
+              "etichetta": "Scritta sopra il codice",
+              "aiuto": "Sopra il codice della richiesta",
+              "max": 20,
+              "base": "Codice richiesta"
+            },
+            {
+              "chiave": "prenota.ricevuta.da_pagare",
+              "tipo": "testo",
+              "etichetta": "Voce \"Da pagare in sede\"",
+              "aiuto": "Accanto al prezzo",
+              "max": 20,
+              "base": "Da pagare in sede"
+            },
+            {
+              "chiave": "prenota.ricevuta.dove",
+              "tipo": "testo",
+              "etichetta": "Voce \"Dove\"",
+              "aiuto": "Accanto all'indirizzo",
+              "max": 20,
+              "base": "Dove"
+            },
+            {
+              "chiave": "prenota.ricevuta.domanda",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante di WhatsApp",
+              "aiuto": "Per chi ha una domanda sulla richiesta",
+              "max": 40,
+              "base": "Ho una domanda sulla mia richiesta"
+            },
+            {
+              "chiave": "prenota.ricevuta.vedi",
+              "tipo": "testo",
+              "etichetta": "Scritta per vedere la richiesta",
+              "aiuto": "Porta alla pagina \"La mia prenotazione\"",
+              "max": 30,
+              "base": "Vedi o ritira la richiesta"
+            },
+            {
+              "chiave": "prenota.ricevuta.torna",
+              "tipo": "testo",
+              "etichetta": "Scritta per tornare al sito",
+              "aiuto": "Porta alla pagina principale",
+              "max": 20,
+              "base": "Torna al sito"
+            },
+            {
+              "chiave": "prenota.ricevuta.gia_pagato",
+              "tipo": "testo",
+              "etichetta": "Scritta quando non c'è niente da pagare",
+              "aiuto": "Per giornate in regalo o già pagate con il carnet",
+              "max": 20,
+              "base": "Niente: già pagato",
+              "semplice": true
+            },
+            {
+              "chiave": "prenota.ricevuta.omaggio",
+              "tipo": "testo",
+              "etichetta": "Frase se usa la giornata in regalo",
+              "aiuto": "Compare solo a chi usa il regalo della card",
+              "max": 70,
+              "base": "Questa giornata è in omaggio con la tua Bagnarino Card.",
+              "semplice": true
+            },
+            {
+              "chiave": "prenota.ricevuta.carnet",
+              "tipo": "testo",
+              "etichetta": "Frase se usa il carnet",
+              "aiuto": "Lascia {numero}: lì compare quanti ingressi restano",
+              "max": 80,
+              "base": "Con la conferma ti resteranno {numero} ingressi nel carnet.",
+              "semplice": true
+            }
+          ]
+        },
+        {
+          "id": "barra",
+          "nome": "Barra in basso sul telefono",
+          "spiegazione": "La barra con il prezzo e il pulsante per andare avanti",
+          "ancora": "",
+          "campi": [
+            {
+              "chiave": "prenota.barra.formula",
+              "tipo": "testo",
+              "etichetta": "Scritta piccola all'inizio",
+              "aiuto": "Prima che il cliente scelga la formula",
+              "max": 20,
+              "base": "Scegli la formula"
+            },
+            {
+              "chiave": "prenota.barra.inizia",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante: inizio",
+              "aiuto": "Prima di scegliere la formula",
+              "max": 20,
+              "base": "Inizia"
+            },
+            {
+              "chiave": "prenota.barra.da",
+              "tipo": "testo",
+              "etichetta": "Prezzo di partenza",
+              "aiuto": "Lascia {prezzo}: lì compare il prezzo più basso",
+              "max": 20,
+              "base": "da {prezzo}",
+              "semplice": true
+            },
+            {
+              "chiave": "prenota.barra.giorno",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante: manca il giorno",
+              "aiuto": "Dopo aver scelto la formula",
+              "max": 20,
+              "base": "Scegli il giorno",
+              "semplice": true
+            },
+            {
+              "chiave": "prenota.barra.fascia",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante: manca la fascia",
+              "aiuto": "Dopo aver scelto il giorno",
+              "max": 20,
+              "base": "Scegli la fascia",
+              "semplice": true
+            },
+            {
+              "chiave": "prenota.barra.richiedi",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante: invio",
+              "aiuto": "Quando è tutto pronto. Deve essere corta",
+              "max": 20,
+              "base": "Richiedi",
+              "semplice": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prenotazione",
+      "nome": "La mia prenotazione",
+      "percorso": "/prenotazione",
+      "sezioni": [
+        {
+          "id": "google",
+          "nome": "Come appare su Google",
+          "spiegazione": "Il titolo della pagina nella scheda del telefono o del computer",
+          "ancora": "",
+          "campi": [
+            {
+              "chiave": "prenotazione.google.titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo della pagina",
+              "aiuto": "Si legge nella scheda del telefono o del computer",
+              "max": 60,
+              "base": "La mia prenotazione | Bagnarino Coworking",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.google.descrizione",
+              "tipo": "testo",
+              "etichetta": "Descrizione della pagina",
+              "aiuto": "Una riga che dice a che cosa serve la pagina",
+              "max": 160,
+              "base": "Controlla o annulla la tua prenotazione al Bagnarino Coworking di Alessandria.",
+              "semplice": true
+            }
+          ]
+        },
+        {
+          "id": "cerca",
+          "nome": "Cerca la prenotazione",
+          "spiegazione": "Dove il cliente scrive codice ed email",
+          "ancora": "",
+          "campi": [
+            {
+              "chiave": "prenotazione.cerca.titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo grande in alto",
+              "aiuto": "Il titolo della pagina",
+              "max": 20,
+              "base": "La mia prenotazione"
+            },
+            {
+              "chiave": "prenotazione.cerca.intro",
+              "tipo": "testo-lungo",
+              "etichetta": "Frase sotto il titolo",
+              "aiuto": "Spiega dove trovare il codice",
+              "max": 120,
+              "base": "Inserisci il codice che trovi nell’email che ti abbiamo mandato (es. BGN-4K7Q) e la tua email."
+            },
+            {
+              "chiave": "prenotazione.cerca.codice",
+              "tipo": "testo",
+              "etichetta": "Scritta sopra la casella del codice",
+              "aiuto": "Dice al cliente che cosa scrivere",
+              "max": 20,
+              "base": "Codice prenotazione"
+            },
+            {
+              "chiave": "prenotazione.cerca.email",
+              "tipo": "testo",
+              "etichetta": "Scritta sopra la casella dell'email",
+              "aiuto": "Dice al cliente che cosa scrivere",
+              "max": 20,
+              "base": "Email"
+            },
+            {
+              "chiave": "prenotazione.cerca.mostra",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante",
+              "aiuto": "Il pulsante che cerca la prenotazione",
+              "max": 30,
+              "base": "Mostra la prenotazione"
+            },
+            {
+              "chiave": "prenotazione.cerca.aiuto",
+              "tipo": "testo",
+              "etichetta": "Riga per chi non trova il codice",
+              "aiuto": "Sotto il riquadro. Le parole tra parentesi quadre sono quelle che si toccano per andare avanti: lascia le parentesi.",
+              "max": 60,
+              "base": "Non trovi il codice? [Scrivici su WhatsApp]."
+            },
+            {
+              "chiave": "prenotazione.cerca.errore_non_attiva",
+              "tipo": "testo",
+              "etichetta": "Messaggio se le prenotazioni online sono spente",
+              "aiuto": "Si vede solo in versione di prova",
+              "max": 100,
+              "base": "La gestione online delle prenotazioni non è ancora attiva: scrivici su WhatsApp.",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.cerca.errore_non_trovata",
+              "tipo": "testo",
+              "etichetta": "Messaggio se la prenotazione non si trova",
+              "aiuto": "Compare in rosso",
+              "max": 70,
+              "base": "Prenotazione non trovata: controlla codice ed email.",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.cerca.errore_codice",
+              "tipo": "testo",
+              "etichetta": "Messaggio se il codice è scritto male",
+              "aiuto": "Compare in rosso",
+              "max": 50,
+              "base": "Il codice ha questa forma: BGN-4K7Q.",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.cerca.errore_email",
+              "tipo": "testo",
+              "etichetta": "Messaggio se l'email è scritta male",
+              "aiuto": "Compare in rosso",
+              "max": 20,
+              "base": "Controlla l’email.",
+              "semplice": true
+            }
+          ]
+        },
+        {
+          "id": "scheda",
+          "nome": "La prenotazione trovata",
+          "spiegazione": "Lo stato della prenotazione e i pulsanti per annullarla",
+          "ancora": "",
+          "campi": [
+            {
+              "chiave": "prenotazione.scheda.stato_confermata",
+              "tipo": "testo",
+              "etichetta": "Stato: confermata",
+              "aiuto": "La scritta piccola in alto dopo la tua conferma",
+              "max": 20,
+              "base": "Confermata"
+            },
+            {
+              "chiave": "prenotazione.scheda.codice",
+              "tipo": "testo",
+              "etichetta": "Voce \"Codice\"",
+              "aiuto": "Accanto al codice",
+              "max": 20,
+              "base": "Codice"
+            },
+            {
+              "chiave": "prenotazione.scheda.formula",
+              "tipo": "testo",
+              "etichetta": "Voce \"Formula\"",
+              "aiuto": "Accanto alla formula scelta",
+              "max": 20,
+              "base": "Formula"
+            },
+            {
+              "chiave": "prenotazione.scheda.giorno",
+              "tipo": "testo",
+              "etichetta": "Voce \"Giorno\"",
+              "aiuto": "Accanto al giorno",
+              "max": 20,
+              "base": "Giorno"
+            },
+            {
+              "chiave": "prenotazione.scheda.fascia",
+              "tipo": "testo",
+              "etichetta": "Voce \"Fascia\"",
+              "aiuto": "Accanto a mattina, pomeriggio o giornata intera",
+              "max": 20,
+              "base": "Fascia"
+            },
+            {
+              "chiave": "prenotazione.scheda.da_pagare",
+              "tipo": "testo",
+              "etichetta": "Voce \"Da pagare in sede\"",
+              "aiuto": "Accanto al prezzo",
+              "max": 20,
+              "base": "Da pagare in sede"
+            },
+            {
+              "chiave": "prenotazione.scheda.annulla",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante per annullare",
+              "aiuto": "Quando la prenotazione è confermata",
+              "max": 30,
+              "base": "Annulla la prenotazione"
+            },
+            {
+              "chiave": "prenotazione.scheda.conferma",
+              "tipo": "testo",
+              "etichetta": "Domanda prima di annullare",
+              "aiuto": "La parte tra due asterischi esce in neretto",
+              "max": 80,
+              "base": "**Sicuro di voler annullare?** Il posto tornerà libero per altri."
+            },
+            {
+              "chiave": "prenotazione.scheda.conferma_si",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante \"sì\"",
+              "aiuto": "Conferma l'annullamento",
+              "max": 20,
+              "base": "Sì, annulla"
+            },
+            {
+              "chiave": "prenotazione.scheda.conferma_no",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante \"no\"",
+              "aiuto": "Lascia tutto com'è",
+              "max": 20,
+              "base": "No, tengo il posto"
+            },
+            {
+              "chiave": "prenotazione.scheda.card",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante della card",
+              "aiuto": "Porta alla Bagnarino Card",
+              "max": 30,
+              "base": "La mia Bagnarino Card"
+            },
+            {
+              "chiave": "prenotazione.scheda.arrivare",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante per arrivare",
+              "aiuto": "Apre Google Maps",
+              "max": 20,
+              "base": "Come arrivare"
+            },
+            {
+              "chiave": "prenotazione.scheda.stato_attesa",
+              "tipo": "testo",
+              "etichetta": "Stato: in attesa",
+              "aiuto": "La scritta piccola in alto quando devi ancora rispondere",
+              "max": 30,
+              "base": "In attesa di conferma",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.scheda.stato_annullata",
+              "tipo": "testo",
+              "etichetta": "Stato: annullata",
+              "aiuto": "La scritta piccola in alto se è stata annullata",
+              "max": 20,
+              "base": "Annullata",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.scheda.stato_usata",
+              "tipo": "testo",
+              "etichetta": "Stato: usata",
+              "aiuto": "Quando il cliente è venuto",
+              "max": 20,
+              "base": "Usata",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.scheda.stato_assente",
+              "tipo": "testo",
+              "etichetta": "Stato: non presentato",
+              "aiuto": "Quando il cliente non è venuto",
+              "max": 20,
+              "base": "Non presentato",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.scheda.stato_non_disponibile",
+              "tipo": "testo",
+              "etichetta": "Stato: non disponibile",
+              "aiuto": "Quando hai risposto che non c'era posto",
+              "max": 20,
+              "base": "Non disponibile",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.scheda.titolo_non_disponibile",
+              "tipo": "testo",
+              "etichetta": "Titolo: non disponibile",
+              "aiuto": "Quello che legge chi non ha trovato posto",
+              "max": 60,
+              "base": "In quella fascia lo spazio non è disponibile.",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.scheda.titolo_annullata",
+              "tipo": "testo",
+              "etichetta": "Titolo: prenotazione annullata",
+              "aiuto": "Quello che legge chi ha annullato",
+              "max": 40,
+              "base": "Questa prenotazione è annullata.",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.scheda.titolo_attesa",
+              "tipo": "testo",
+              "etichetta": "Titolo: richiesta in attesa",
+              "aiuto": "Lascia {nome}: lì compare il nome del cliente",
+              "max": 60,
+              "base": "Ciao {nome}, abbiamo ricevuto la tua richiesta.",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.scheda.titolo_confermata",
+              "tipo": "testo",
+              "etichetta": "Titolo: prenotazione confermata",
+              "aiuto": "Lascia {nome}: lì compare il nome del cliente",
+              "max": 50,
+              "base": "Ciao {nome}, ecco la tua prenotazione.",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.scheda.attesa",
+              "tipo": "testo-lungo",
+              "etichetta": "Frase mentre è in attesa",
+              "aiuto": "Spiega che il posto è suo solo dopo la conferma",
+              "max": 120,
+              "base": "Ti confermiamo la disponibilità a breve via email. Il posto sarà tuo appena ricevi la conferma.",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.scheda.periodo",
+              "tipo": "testo",
+              "etichetta": "Voce del giorno per il mese",
+              "aiuto": "Al posto di \"Giorno\" per chi ha un mese",
+              "max": 20,
+              "base": "Periodo",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.scheda.primo_ingresso",
+              "tipo": "testo",
+              "etichetta": "Voce del giorno per il carnet",
+              "aiuto": "Al posto di \"Giorno\" per chi ha il carnet",
+              "max": 20,
+              "base": "Primo ingresso",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.scheda.gia_pagato",
+              "tipo": "testo",
+              "etichetta": "Scritta quando non c'è niente da pagare",
+              "aiuto": "Per giornate in regalo o del carnet",
+              "max": 20,
+              "base": "Niente: già pagato",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.scheda.pagato",
+              "tipo": "testo",
+              "etichetta": "Scritta quando ha già pagato",
+              "aiuto": "Lascia {prezzo}: lì compare la cifra",
+              "max": 20,
+              "base": "{prezzo} (pagato)",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.scheda.ritira_nota",
+              "tipo": "testo",
+              "etichetta": "Riga sopra il pulsante: richiesta in attesa",
+              "aiuto": "Dice che la richiesta si può ritirare",
+              "max": 90,
+              "base": "Hai cambiato programma? Puoi ritirare la richiesta in qualsiasi momento.",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.scheda.annulla_nota",
+              "tipo": "testo",
+              "etichetta": "Riga sopra il pulsante: prenotazione confermata",
+              "aiuto": "Lascia {ora} e {giorno}: si riempiono da soli",
+              "max": 70,
+              "base": "Puoi annullare gratis fino alle {ora} di {giorno}.",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.scheda.ritira",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante per ritirare",
+              "aiuto": "Quando la richiesta è ancora in attesa",
+              "max": 20,
+              "base": "Ritira la richiesta",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.scheda.tardi",
+              "tipo": "testo-lungo",
+              "etichetta": "Riga quando è troppo tardi per annullare",
+              "aiuto": "Invita a scrivere su WhatsApp",
+              "max": 140,
+              "base": "Il termine per annullare online è passato. Se hai un imprevisto scrivici su WhatsApp: troviamo una soluzione.",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.scheda.annullo",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante mentre annulla",
+              "aiuto": "Si vede per un attimo",
+              "max": 20,
+              "base": "Annullo…",
+              "semplice": true
+            },
+            {
+              "chiave": "prenotazione.scheda.errore_annulla",
+              "tipo": "testo",
+              "etichetta": "Messaggio se non riesce ad annullare",
+              "aiuto": "Compare in rosso",
+              "max": 70,
+              "base": "Non è stato possibile annullare. Scrivici su WhatsApp.",
+              "semplice": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card",
+      "nome": "Bagnarino Card",
+      "percorso": "/card",
+      "sezioni": [
+        {
+          "id": "google",
+          "nome": "Come appare su Google",
+          "spiegazione": "Il titolo della pagina nella scheda del telefono o del computer",
+          "ancora": "",
+          "campi": [
+            {
+              "chiave": "card.google.titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo della pagina",
+              "aiuto": "Si legge nella scheda del telefono o del computer",
+              "max": 60,
+              "base": "La mia Bagnarino Card | Bagnarino Coworking",
+              "semplice": true
+            },
+            {
+              "chiave": "card.google.descrizione",
+              "tipo": "testo",
+              "etichetta": "Descrizione della pagina",
+              "aiuto": "Una riga che dice a che cosa serve la pagina",
+              "max": 160,
+              "base": "Guarda i timbri della tua Bagnarino Card: ogni 10 giornate, l’undicesima è in regalo.",
+              "semplice": true
+            }
+          ]
+        },
+        {
+          "id": "cerca",
+          "nome": "Cerca la card",
+          "spiegazione": "Dove il cliente scrive email e codice",
+          "ancora": "",
+          "campi": [
+            {
+              "chiave": "card.cerca.titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo grande in alto",
+              "aiuto": "Il titolo della pagina",
+              "max": 30,
+              "base": "La mia Bagnarino Card"
+            },
+            {
+              "chiave": "card.cerca.aiuto",
+              "tipo": "testo-lungo",
+              "etichetta": "Spiegazione sopra le caselle",
+              "aiuto": "Dice che cosa serve per vedere i timbri",
+              "max": 150,
+              "base": "Per vedere i tuoi timbri inserisci la tua email e il codice di una tua prenotazione (lo trovi nell’email di conferma)."
+            },
+            {
+              "chiave": "card.cerca.email",
+              "tipo": "testo",
+              "etichetta": "Scritta sopra la casella dell'email",
+              "aiuto": "Dice al cliente che cosa scrivere",
+              "max": 20,
+              "base": "Email"
+            },
+            {
+              "chiave": "card.cerca.codice",
+              "tipo": "testo",
+              "etichetta": "Scritta sopra la casella del codice",
+              "aiuto": "Dice al cliente che cosa scrivere",
+              "max": 30,
+              "base": "Codice di una prenotazione"
+            },
+            {
+              "chiave": "card.cerca.mostra",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante",
+              "aiuto": "Il pulsante che mostra la card",
+              "max": 20,
+              "base": "Mostra la mia card"
+            },
+            {
+              "chiave": "card.cerca.errore_email",
+              "tipo": "testo",
+              "etichetta": "Messaggio se l'email è scritta male",
+              "aiuto": "Compare in rosso",
+              "max": 20,
+              "base": "Controlla l’email.",
+              "semplice": true
+            },
+            {
+              "chiave": "card.cerca.errore_codice",
+              "tipo": "testo",
+              "etichetta": "Messaggio se il codice è scritto male",
+              "aiuto": "Compare in rosso",
+              "max": 50,
+              "base": "Il codice ha questa forma: BGN-4K7Q.",
+              "semplice": true
+            },
+            {
+              "chiave": "card.cerca.errore_non_attiva",
+              "tipo": "testo-lungo",
+              "etichetta": "Messaggio se la card online è spenta",
+              "aiuto": "Si vede solo in versione di prova",
+              "max": 120,
+              "base": "La card digitale si attiva con le prenotazioni online: per ora i timbri li segniamo noi in sede.",
+              "semplice": true
+            },
+            {
+              "chiave": "card.cerca.errore_non_trovata",
+              "tipo": "testo",
+              "etichetta": "Messaggio se la card non si trova",
+              "aiuto": "Compare in rosso",
+              "max": 70,
+              "base": "Non troviamo la tua card: controlla email e codice.",
+              "semplice": true
+            },
+            {
+              "chiave": "card.cerca.intro",
+              "tipo": "testo",
+              "etichetta": "Frase sotto il titolo",
+              "aiuto": "La promessa della card in una riga",
+              "max": 60,
+              "base": "Ogni 10 giornate, l’undicesima è in regalo.",
+              "semplice": true,
+              "config": [
+                "fidelity.titolo"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "scheda",
+          "nome": "La card trovata",
+          "spiegazione": "La tessera con i timbri del cliente",
+          "ancora": "",
+          "campi": [
+            {
+              "chiave": "card.scheda.premi",
+              "tipo": "testo",
+              "etichetta": "Titolo sopra i premi",
+              "aiuto": "Sopra la scala dei premi",
+              "max": 30,
+              "base": "I premi della tua card"
+            },
+            {
+              "chiave": "card.scheda.nome",
+              "tipo": "testo",
+              "etichetta": "Nome sulla tessera",
+              "aiuto": "Lascia {nome}: lì compare il nome del cliente",
+              "max": 20,
+              "base": "Card di {nome}",
+              "semplice": true
+            },
+            {
+              "chiave": "card.scheda.regalo",
+              "tipo": "testo",
+              "etichetta": "Scritta del regalo sulla tessera",
+              "aiuto": "Lascia {numero}: lì compare quale giornata è in regalo",
+              "max": 40,
+              "base": "{numero}ª giornata in regalo",
+              "semplice": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "errore",
+      "nome": "Pagina non trovata",
+      "percorso": "/404",
+      "sezioni": [
+        {
+          "id": "google",
+          "nome": "Come appare su Google",
+          "spiegazione": "Il titolo della pagina nella scheda del telefono o del computer",
+          "ancora": "",
+          "campi": [
+            {
+              "chiave": "errore.google.titolo",
+              "tipo": "testo",
+              "etichetta": "Titolo della pagina",
+              "aiuto": "Si legge nella scheda del telefono o del computer",
+              "max": 60,
+              "base": "Pagina non trovata | Bagnarino Coworking",
+              "semplice": true
+            },
+            {
+              "chiave": "errore.google.descrizione",
+              "tipo": "testo-lungo",
+              "etichetta": "Descrizione della pagina",
+              "aiuto": "Una riga per chi arriva su un indirizzo sbagliato",
+              "max": 180,
+              "base": "La pagina che cerchi non esiste. Richiedi una postazione al coworking Bagnarino di Alessandria, aperto tutti i giorni su prenotazione.",
+              "semplice": true
+            }
+          ]
+        },
+        {
+          "id": "pagina",
+          "nome": "Pagina non trovata",
+          "spiegazione": "Quello che si legge quando un indirizzo è sbagliato",
+          "ancora": "contenuto",
+          "campi": [
+            {
+              "chiave": "errore.pagina.sopra",
+              "tipo": "testo",
+              "etichetta": "Scritta piccola sopra il titolo",
+              "aiuto": "Una riga sopra il titolo grande",
+              "max": 20,
+              "base": "Errore 404"
+            },
+            {
+              "chiave": "errore.pagina.titolo",
+              "tipo": "testo-lungo",
+              "etichetta": "Titolo grande",
+              "aiuto": "Va su due righe: vai a capo dove vuoi spezzarlo",
+              "max": 60,
+              "base": "Questa pagina non c’è.\nLa tua scrivania sì."
+            },
+            {
+              "chiave": "errore.pagina.testo",
+              "tipo": "testo-lungo",
+              "etichetta": "Frase sotto il titolo",
+              "aiuto": "Spiega che cosa è successo e che cosa fare",
+              "max": 140,
+              "base": "Forse il link è vecchio o c’è un errore di battitura. Da qui puoi richiedere il tuo posto o tornare all’inizio."
+            },
+            {
+              "chiave": "errore.pagina.torna",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante per tornare",
+              "aiuto": "Porta alla pagina principale",
+              "max": 20,
+              "base": "Torna all’inizio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tutte",
+      "nome": "In tutte le pagine",
+      "percorso": "/",
+      "sezioni": [
+        {
+          "id": "menu",
+          "nome": "Menu",
+          "spiegazione": "Le voci del menu in alto e del menu che si apre sul telefono",
+          "ancora": "",
+          "campi": [
+            {
+              "chiave": "tutte.menu.salta",
+              "tipo": "testo",
+              "etichetta": "Scritta per saltare il menu",
+              "aiuto": "La vede solo chi usa la tastiera al posto delle dita",
+              "max": 20,
+              "base": "Vai al contenuto"
+            },
+            {
+              "chiave": "tutte.menu.posti",
+              "tipo": "testo",
+              "etichetta": "Voce del menu: posti liberi",
+              "aiuto": "Una parola o due",
+              "max": 20,
+              "base": "Posti liberi"
+            },
+            {
+              "chiave": "tutte.menu.prezzi",
+              "tipo": "testo",
+              "etichetta": "Voce del menu: prezzi",
+              "aiuto": "Una parola o due",
+              "max": 20,
+              "base": "Prezzi"
+            },
+            {
+              "chiave": "tutte.menu.spazio",
+              "tipo": "testo",
+              "etichetta": "Voce del menu: lo spazio",
+              "aiuto": "Una parola o due",
+              "max": 20,
+              "base": "Lo spazio"
+            },
+            {
+              "chiave": "tutte.menu.card",
+              "tipo": "testo",
+              "etichetta": "Voce del menu: la card",
+              "aiuto": "Una parola o due",
+              "max": 20,
+              "base": "Bagnarino Card"
+            },
+            {
+              "chiave": "tutte.menu.dove",
+              "tipo": "testo",
+              "etichetta": "Voce del menu: dove siamo",
+              "aiuto": "Una parola o due",
+              "max": 20,
+              "base": "Dove siamo"
+            },
+            {
+              "chiave": "tutte.menu.prenotazione",
+              "tipo": "testo",
+              "etichetta": "Voce del menu: la mia prenotazione",
+              "aiuto": "Porta alla pagina dove il cliente ritrova la sua prenotazione",
+              "max": 20,
+              "base": "La mia prenotazione"
+            },
+            {
+              "chiave": "tutte.menu.home",
+              "tipo": "testo",
+              "etichetta": "Voce del menu: inizio",
+              "aiuto": "Nel menu che si apre sul telefono",
+              "max": 20,
+              "base": "Home"
+            },
+            {
+              "chiave": "tutte.menu.faq",
+              "tipo": "testo",
+              "etichetta": "Voce del menu: domande",
+              "aiuto": "Nel menu che si apre sul telefono",
+              "max": 20,
+              "base": "Domande frequenti"
+            },
+            {
+              "chiave": "tutte.menu.contatti",
+              "tipo": "testo",
+              "etichetta": "Titolo dei contatti nel menu",
+              "aiuto": "Sopra i pulsanti WhatsApp, Chiama e Indicazioni",
+              "max": 20,
+              "base": "Contatti"
+            }
+          ]
+        },
+        {
+          "id": "barra",
+          "nome": "Barra in basso sul telefono",
+          "spiegazione": "Le cinque scritte sotto le icone",
+          "ancora": "",
+          "campi": [
+            {
+              "chiave": "tutte.barra.home",
+              "tipo": "testo",
+              "etichetta": "Prima scritta",
+              "aiuto": "Sotto la casetta. Una parola sola",
+              "max": 20,
+              "base": "Home"
+            },
+            {
+              "chiave": "tutte.barra.prezzi",
+              "tipo": "testo",
+              "etichetta": "Seconda scritta",
+              "aiuto": "Sotto l'etichetta del prezzo. Una parola sola",
+              "max": 20,
+              "base": "Prezzi"
+            },
+            {
+              "chiave": "tutte.barra.richiedi",
+              "tipo": "testo",
+              "etichetta": "Scritta al centro",
+              "aiuto": "Sotto il cerchio color ocra. Una parola sola",
+              "max": 20,
+              "base": "Richiedi"
+            },
+            {
+              "chiave": "tutte.barra.mie",
+              "tipo": "testo",
+              "etichetta": "Quarta scritta",
+              "aiuto": "Sotto il biglietto. Una o due parole corte",
+              "max": 20,
+              "base": "Le mie"
+            },
+            {
+              "chiave": "tutte.barra.contatti",
+              "tipo": "testo",
+              "etichetta": "Quinta scritta",
+              "aiuto": "Sotto il fumetto. Una parola sola",
+              "max": 20,
+              "base": "Contatti"
+            }
+          ]
+        },
+        {
+          "id": "pulsanti",
+          "nome": "Pulsanti",
+          "spiegazione": "Le scritte dei pulsanti che si ripetono in tutto il sito",
+          "ancora": "",
+          "campi": [
+            {
+              "chiave": "tutte.pulsanti.richiedi",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante per richiedere il posto",
+              "aiuto": "È il pulsante più importante: si ripete in tutto il sito",
+              "max": 30,
+              "base": "Richiedi il tuo posto"
+            },
+            {
+              "chiave": "tutte.pulsanti.whatsapp_scrivici",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante di WhatsApp, lunga",
+              "aiuto": "Dove c'è spazio per una frase",
+              "max": 30,
+              "base": "Scrivici su WhatsApp"
+            },
+            {
+              "chiave": "tutte.pulsanti.indicazioni",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante per arrivare",
+              "aiuto": "Apre Google Maps. Una parola sola",
+              "max": 20,
+              "base": "Indicazioni"
+            },
+            {
+              "chiave": "tutte.pulsanti.chiama",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante per telefonare",
+              "aiuto": "Una parola sola",
+              "max": 20,
+              "base": "Chiama"
+            },
+            {
+              "chiave": "tutte.pulsanti.whatsapp",
+              "tipo": "testo",
+              "etichetta": "Scritta sul pulsante di WhatsApp, corta",
+              "aiuto": "Dove c'è poco spazio",
+              "max": 20,
+              "base": "WhatsApp"
+            }
+          ]
+        },
+        {
+          "id": "marchio",
+          "nome": "Olivetti",
+          "spiegazione": "La scritta accanto al marchio Olivetti",
+          "ancora": "",
+          "campi": [
+            {
+              "chiave": "tutte.marchio.concessionario",
+              "tipo": "testo",
+              "etichetta": "Scritta accanto al marchio Olivetti",
+              "aiuto": "Si legge in alto, nella fascia Olivetti e in fondo alla pagina",
+              "max": 30,
+              "base": "Concessionario ufficiale"
+            }
+          ]
+        },
+        {
+          "id": "piede",
+          "nome": "In fondo alla pagina",
+          "spiegazione": "La parte scura in fondo a ogni pagina",
+          "ancora": "",
+          "campi": [
+            {
+              "chiave": "tutte.piede.descrizione",
+              "tipo": "testo-lungo",
+              "etichetta": "Presentazione in fondo",
+              "aiuto": "Due righe sotto il logo. Lascia {anno di apertura}",
+              "max": 200,
+              "base": "Scrivanie in affitto nel negozio Bagnarino di corso Lamarmora: macchine per l’ufficio e concessionaria Olivetti ad Alessandria dal {anno di apertura}."
+            },
+            {
+              "chiave": "tutte.piede.contatti",
+              "tipo": "testo",
+              "etichetta": "Titolo dei contatti",
+              "aiuto": "Sopra indirizzo e telefoni",
+              "max": 20,
+              "base": "Contatti"
+            },
+            {
+              "chiave": "tutte.piede.cellulare",
+              "tipo": "testo",
+              "etichetta": "Riga del cellulare",
+              "aiuto": "Lascia {telefono}: lì compare il tuo numero",
+              "max": 40,
+              "base": "Cellulare e WhatsApp: {telefono}"
+            },
+            {
+              "chiave": "tutte.piede.negozio",
+              "tipo": "testo",
+              "etichetta": "Riga del telefono del negozio",
+              "aiuto": "Lascia {telefono negozio}: lì compare il numero fisso",
+              "max": 40,
+              "base": "Negozio: {telefono negozio}"
+            },
+            {
+              "chiave": "tutte.piede.apertura",
+              "tipo": "testo",
+              "etichetta": "Titolo dell'apertura",
+              "aiuto": "Sopra la riga che dice quando siete aperti",
+              "max": 20,
+              "base": "Apertura"
+            },
+            {
+              "chiave": "tutte.piede.pagine",
+              "tipo": "testo",
+              "etichetta": "Titolo dell'elenco delle pagine",
+              "aiuto": "Sopra l'elenco delle pagine del sito",
+              "max": 20,
+              "base": "Pagine"
+            },
+            {
+              "chiave": "tutte.piede.privacy",
+              "tipo": "testo",
+              "etichetta": "Voce: privacy",
+              "aiuto": "Porta alla pagina della privacy",
+              "max": 20,
+              "base": "Privacy"
+            },
+            {
+              "chiave": "tutte.piede.cookie",
+              "tipo": "testo",
+              "etichetta": "Voce: cookie",
+              "aiuto": "Porta alla pagina dei cookie",
+              "max": 20,
+              "base": "Cookie"
+            },
+            {
+              "chiave": "tutte.piede.area",
+              "tipo": "testo",
+              "etichetta": "Voce: area riservata",
+              "aiuto": "Porta all'app di gestione",
+              "max": 20,
+              "base": "Area riservata"
+            },
+            {
+              "chiave": "tutte.piede.nota_foto",
+              "tipo": "testo-lungo",
+              "etichetta": "Nota sulle foto",
+              "aiuto": "L'ultima riga in fondo: dice quali foto sono vere",
+              "max": 260,
+              "base": "La foto di apertura è un’immagine illustrativa; l’ingresso e la sala sono dello spazio vero (la sala è stata ritoccata per mostrare le scrivanie). Il servizio fotografico definitivo arriverà a breve."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "elenchi": [
+    {
+      "id": "passi",
+      "nome": "Come funziona: i tre passi",
+      "spiegazione": "I passi numerati nella parte \"Come funziona\". Ci stanno al massimo tre passi",
+      "voce": "passo",
+      "max": 3,
+      "pagina": "home",
+      "ancora": "come-funziona",
+      "campi": [
+        {
+          "chiave": "titolo",
+          "tipo": "testo",
+          "etichetta": "Titolo del passo",
+          "max": 30,
+          "obbligatorio": true
+        },
+        {
+          "chiave": "testo",
+          "tipo": "testo",
+          "etichetta": "Frase sotto il titolo",
+          "max": 110,
+          "obbligatorio": true
+        }
+      ],
+      "base": [
+        {
+          "id": "scegli",
+          "visibile": true,
+          "titolo": "Scegli",
+          "testo": "Giorno e fascia oraria, anche sabato e domenica."
+        },
+        {
+          "id": "conferma",
+          "visibile": true,
+          "titolo": "Ricevi la conferma",
+          "testo": "Ti rispondiamo in breve tempo con la conferma o un orario alternativo."
+        },
+        {
+          "id": "arriva",
+          "visibile": true,
+          "titolo": "Arriva e lavora",
+          "testo": "Il tuo posto è pronto, senza attese e senza sorprese."
+        }
+      ]
+    },
+    {
+      "id": "servizi",
+      "nome": "Servizi compresi",
+      "spiegazione": "I riquadri colorati dei servizi nella parte \"Lo spazio\". Un servizio nuovo prende l'icona con la spunta",
+      "voce": "servizio",
+      "max": 9,
+      "pagina": "home",
+      "ancora": "spazio",
+      "campi": [
+        {
+          "chiave": "titolo",
+          "tipo": "testo",
+          "etichetta": "Nome del servizio",
+          "max": 30,
+          "obbligatorio": true
+        },
+        {
+          "chiave": "testo",
+          "tipo": "testo",
+          "etichetta": "Frase sotto il nome",
+          "max": 70,
+          "obbligatorio": true
+        }
+      ],
+      "base": [
+        {
+          "id": "wifi",
+          "visibile": true,
+          "titolo": "Wi-fi in fibra",
+          "testo": "Veloce e stabile, anche per le videochiamate"
+        },
+        {
+          "id": "scrivania",
+          "visibile": true,
+          "titolo": "Scrivania tutta tua",
+          "testo": "Divisa dalle altre da pannelli trasparenti"
+        },
+        {
+          "id": "presa",
+          "visibile": true,
+          "titolo": "Presa elettrica",
+          "testo": "Una a ogni postazione"
+        },
+        {
+          "id": "stampe",
+          "visibile": true,
+          "titolo": "Stampe e scansioni",
+          "testo": "Quando ti servono"
+        },
+        {
+          "id": "tecnico",
+          "visibile": true,
+          "titolo": "Tecnico in negozio",
+          "testo": "Se qualcosa non va, è a due passi"
+        },
+        {
+          "id": "caffe",
+          "visibile": false,
+          "titolo": "Caffè",
+          "testo": "Per la pausa, senza uscire"
+        },
+        {
+          "id": "clima",
+          "visibile": false,
+          "titolo": "Clima",
+          "testo": "Fresco d’estate, caldo d’inverno"
+        },
+        {
+          "id": "cassettiera",
+          "visibile": true,
+          "titolo": "Cassettiera",
+          "testo": "Con la postazione fissa le tue cose restano lì"
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "nome": "Domande frequenti",
+      "spiegazione": "Le domande con la risposta che si apre, in fondo alla pagina principale. Le stesse vanno anche a Google",
+      "voce": "domanda",
+      "max": 12,
+      "pagina": "home",
+      "ancora": "faq",
+      "campi": [
+        {
+          "chiave": "domanda",
+          "tipo": "testo",
+          "etichetta": "Domanda",
+          "max": 120,
+          "obbligatorio": true
+        },
+        {
+          "chiave": "risposta",
+          "tipo": "testo-lungo",
+          "etichetta": "Risposta",
+          "max": 500,
+          "obbligatorio": true
+        }
+      ],
+      "base": [
+        {
+          "id": "iscrizione",
+          "visibile": true,
+          "domanda": "Serve un’iscrizione o una quota da socio?",
+          "risposta": "No. Niente iscrizione e niente quota annuale: richiedi il posto e vieni. La Bagnarino Card per i timbri è gratis e te la diamo alla prima giornata."
+        },
+        {
+          "id": "weekend",
+          "visibile": true,
+          "domanda": "Siete aperti anche sabato e domenica?",
+          "risposta": "Sì. Siamo aperti tutti i giorni, sabato e domenica compresi, su prenotazione: scegli giorno e fascia (mattina, pomeriggio o giornata intera) e ti confermiamo la disponibilità in breve tempo."
+        },
+        {
+          "id": "disdetta",
+          "visibile": true,
+          "domanda": "Posso disdire una prenotazione?",
+          "risposta": "Sì, gratis {disdetta}, dal link nell’email di conferma o con un messaggio su WhatsApp. Non hai pagato nulla in anticipo, quindi non c’è niente da rimborsare."
+        },
+        {
+          "id": "pagamento",
+          "visibile": true,
+          "domanda": "Come si paga?",
+          "risposta": "In sede, il primo giorno, in contanti o con carta. Per carnet e mensili paghi all’inizio del periodo."
+        },
+        {
+          "id": "fattura",
+          "visibile": true,
+          "domanda": "Fate fattura per la partita IVA?",
+          "risposta": "Sì. Quando prenoti inserisci la partita IVA o il codice fiscale e ricevi la fattura intestata."
+        },
+        {
+          "id": "stampe",
+          "visibile": true,
+          "domanda": "Posso stampare e fare scansioni?",
+          "risposta": "Sì: stampe, scansioni e fotocopie sono incluse nel prezzo."
+        },
+        {
+          "id": "senza-prenotare",
+          "visibile": true,
+          "domanda": "Si può venire senza prenotare?",
+          "risposta": "Lavoriamo solo su prenotazione: così ogni persona viene accolta di persona e trova la postazione pronta. Scegli giorno e fascia online, ci vogliono 30 secondi, e ti confermiamo la disponibilità in breve tempo."
+        },
+        {
+          "id": "parcheggio",
+          "visibile": true,
+          "domanda": "C’è parcheggio?",
+          "risposta": "Parcheggi su strada a pagamento intorno a corso Lamarmora. A piedi, in bici o in autobus sei a pochi passi."
+        },
+        {
+          "id": "portare",
+          "visibile": true,
+          "domanda": "Cosa devo portare?",
+          "risposta": "Solo il computer. Scrivania, sedia, presa e wi-fi sono pronti."
+        }
+      ]
+    }
+  ],
+  "prezzi": [],
+  "segnaposto": [
+    {
+      "nome": "postazioni",
+      "scrivi": "{postazioni}",
+      "spiegazione": "Il numero delle scrivanie",
+      "esempio": "8"
+    },
+    {
+      "nome": "anno di apertura",
+      "scrivi": "{anno di apertura}",
+      "spiegazione": "L'anno in cui è nato il negozio",
+      "esempio": "1983"
+    },
+    {
+      "nome": "indirizzo",
+      "scrivi": "{indirizzo}",
+      "spiegazione": "Via e numero",
+      "esempio": "Corso Lamarmora 46"
+    },
+    {
+      "nome": "cap",
+      "scrivi": "{cap}",
+      "spiegazione": "Il codice postale",
+      "esempio": "15121"
+    },
+    {
+      "nome": "citta",
+      "scrivi": "{citta}",
+      "spiegazione": "La città",
+      "esempio": "Alessandria"
+    },
+    {
+      "nome": "provincia",
+      "scrivi": "{provincia}",
+      "spiegazione": "La sigla della provincia",
+      "esempio": "AL"
+    },
+    {
+      "nome": "apertura",
+      "scrivi": "{apertura}",
+      "spiegazione": "Quando siete aperti, frase intera",
+      "esempio": "Aperto tutti i giorni su prenotazione"
+    },
+    {
+      "nome": "apertura breve",
+      "scrivi": "{apertura breve}",
+      "spiegazione": "Quando siete aperti, frase corta",
+      "esempio": "Su prenotazione, tutti i giorni"
+    },
+    {
+      "nome": "disdetta",
+      "scrivi": "{disdetta}",
+      "spiegazione": "Entro quando si può disdire",
+      "esempio": "entro le 20:00 del giorno prima"
+    },
+    {
+      "nome": "ora disdetta",
+      "scrivi": "{ora disdetta}",
+      "spiegazione": "L'ora entro cui si può disdire",
+      "esempio": "20:00"
+    },
+    {
+      "nome": "nome card",
+      "scrivi": "{nome card}",
+      "spiegazione": "Il nome della tessera",
+      "esempio": "Bagnarino Card"
+    },
+    {
+      "nome": "prezzo giornata",
+      "scrivi": "{prezzo giornata}",
+      "spiegazione": "Il prezzo della giornata",
+      "esempio": "€20"
+    },
+    {
+      "nome": "prezzo carnet",
+      "scrivi": "{prezzo carnet}",
+      "spiegazione": "Il prezzo del carnet",
+      "esempio": "€180"
+    },
+    {
+      "nome": "prezzo mese",
+      "scrivi": "{prezzo mese}",
+      "spiegazione": "Il prezzo del mese flessibile",
+      "esempio": "€240"
+    },
+    {
+      "nome": "prezzo mese fisso",
+      "scrivi": "{prezzo mese fisso}",
+      "spiegazione": "Il prezzo del mese con postazione fissa",
+      "esempio": "€280"
+    },
+    {
+      "nome": "anno",
+      "scrivi": "{anno}",
+      "spiegazione": "L'anno in corso",
+      "esempio": "2026"
+    },
+    {
+      "nome": "telefono",
+      "scrivi": "{telefono}",
+      "spiegazione": "Il cellulare, che si può toccare per chiamare",
+      "esempio": "347 224 9457"
+    },
+    {
+      "nome": "telefono negozio",
+      "scrivi": "{telefono negozio}",
+      "spiegazione": "Il telefono fisso del negozio, che si può toccare per chiamare",
+      "esempio": "0131 444845"
+    },
+    {
+      "nome": "email",
+      "scrivi": "{email}",
+      "spiegazione": "L'indirizzo email, che si può toccare per scrivere",
+      "esempio": "info@bagnarino.it"
+    }
+  ]
+}

@@ -2,10 +2,12 @@
 
 import { useSound } from "@/components/ui/useSound";
 import { Altoparlante } from "@/components/ui/Icone";
+import { useSito } from "@/components/Sito";
 
 /** Interruttore discreto nel piè di pagina: la scelta resta salvata sul dispositivo */
 export function InterruttoreSuoni() {
   const { attivi, setAttivi } = useSound();
+  const { t } = useSito();
   return (
     <button
       type="button"
@@ -18,7 +20,7 @@ export function InterruttoreSuoni() {
         <Altoparlante acceso={attivi} className="h-[18px] w-[18px]" />
       </span>
       <span>
-        Suoni: <span className="mono text-[13px] uppercase tracking-[0.1em] text-[color:var(--testo)]">{attivi ? "sì" : "no"}</span>
+        {t("tutte.pie.suoni")} <span className="mono text-[13px] uppercase tracking-[0.1em] text-[color:var(--testo)]">{attivi ? t("tutte.pie.suoni-si") : t("tutte.pie.suoni-no")}</span>
       </span>
     </button>
   );

@@ -3,11 +3,19 @@ import { Logo } from "@/components/brand/Logo";
 import { BottoneRichiamami } from "@/components/ui/BottoneRichiamami";
 import { PhoneLink } from "@/components/ui/PhoneLink";
 import { CompattaTestata } from "./CompattaTestata";
-import { isPlus, vociMenu } from "@/config/site";
+import type { Contenuti } from "@/lib/contenuti";
 import { MenuMobile, NavLink, NavMobile } from "./NavLink";
 
-export function Testata() {
-  const voci = vociMenu();
+/** Voci del menu: "Calcolatrici" c'è se ce n'è almeno una in vendita, "Prodotti" solo nel piano Plus */
+export const vociMenu = (c: Contenuti) => [
+  { href: "/", etichetta: c.t("tutte.menu.assistenza") },
+  ...(c.elenco("calcolatrici").length ? [{ href: "/#calcolatrici", etichetta: c.t("tutte.menu.calcolatrici") }] : []),
+  ...(c.isPlus ? [{ href: "/prodotti", etichetta: c.t("tutte.menu.prodotti") }] : []),
+  { href: "/bagnarino", etichetta: c.t("tutte.menu.chi-siamo") },
+];
+
+export function Testata({ c }: { c: Contenuti }) {
+  const voci = vociMenu(c);
   return (
     <header id="testata" className="testata" data-compatta="false">
       <div className="testata-barra">
@@ -26,10 +34,10 @@ export function Testata() {
 
           <div className="flex items-center gap-3 md:gap-2 lg:gap-5">
             <div className="md:order-last lg:hidden">
-              {isPlus ? <MenuMobile voci={voci} /> : <NavMobile />}
+              {c.isPlus ? <MenuMobile voci={voci} /> : <NavMobile />}
             </div>
             <div className="hidden items-center gap-2 md:flex">
-              <span className="sopratitolo !text-[11.5px] before:!hidden max-xl:!hidden">Chiama</span>
+              <span className="sopratitolo !text-[11.5px] before:!hidden max-xl:!hidden">{c.t("tutte.menu.chiama")}</span>
               <PhoneLink origine="testata" icona className="px-1 py-2.5 text-[17px] font-medium" />
             </div>
             <div className="hidden md:block">

@@ -30,7 +30,7 @@ function testa(titolo) {
     '<meta name="apple-mobile-web-app-title" content="Bagnarino">\n' +
     '<meta name="apple-mobile-web-app-status-bar-style" content="default">\n' +
     '<link rel="preload" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n' +
-    '<link rel="stylesheet" href="/app-gestione.css?v=30aef2da">\n' +
+    '<link rel="stylesheet" href="/app-gestione.css?v=ddd6a097">\n' +
     '</head>\n';
 }
 
@@ -42,6 +42,9 @@ const ICONE = {
   calendario: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
   elenco: '<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>',
   sito: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/>',
+  richieste: '<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>',
+  altro: '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
+  aiuto: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
   grafico: '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>'
 };
 function icona(nome) {
@@ -62,15 +65,22 @@ function app(o) {
     '  <button class="g-indietro" type="button" data-indietro hidden>' + icona('indietro') + '<span>Indietro</span></button>\n' +
     '  <span class="g-testa-marchio" data-marchio>' + MARCHIO + '</span>\n' +
     '  <h1 class="g-testa-titolo" data-titolo>Oggi</h1>\n' +
-    '  <a class="g-profilo" href="#profilo" aria-label="Altro: clienti, incassi, sito, impostazioni">' + icona('profilo') + '</a>\n' +
+    '  <button class="g-profilo" type="button" data-aiuto aria-label="Aiuto: cosa posso fare in questa schermata">' + icona('aiuto') + '</button>\n' +
     '</header>\n' +
     '<main class="g-vista" id="vista" tabindex="-1" aria-live="polite"><p class="g-attesa">Un attimo…</p></main>\n' +
-    '<nav class="g-barra" aria-label="Sezioni">\n' +
-    '  <a href="#oggi" data-voce="oggi">' + icona('oggi') + '<span>Oggi</span></a>\n' +
-    '  <a href="#calendario" data-voce="calendario">' + icona('calendario') + '<span>Calendario</span></a>\n' +
-    '  <a href="#prenotazioni" data-voce="prenotazioni">' + icona('elenco') + '<span>Prenotazioni</span></a>\n' +
-    '  <a href="#come-va" data-voce="come-va">' + icona('grafico') + '<span>Come va</span></a>\n' +
+    '<nav class="g-barra g-barra-5" aria-label="Sezioni">\n' +
+    '  <span class="g-barra-nome">' + MARCHIO + '<b>Bagnarino</b></span>\n' +
+    '  <a href="#oggi" data-voce="oggi">' + icona('oggi') + '<span>Oggi</span><i class="g-pallino" data-pallino="oggi" hidden></i></a>\n' +
+    '  <a href="#prenotazioni" data-voce="prenotazioni">' + icona('calendario') + '<span>Prenotazioni</span><i class="g-pallino" data-pallino="prenotazioni" hidden></i></a>\n' +
+    '  <a href="#richieste" data-voce="richieste">' + icona('richieste') + '<span>Richieste</span><i class="g-pallino" data-pallino="richieste" hidden></i></a>\n' +
+    '  <a href="#siti" data-voce="siti">' + icona('sito') + '<span>Siti</span></a>\n' +
+    '  <a href="#profilo" data-voce="altro">' + icona('altro') + '<span>Altro</span></a>\n' +
     '</nav>\n' +
+    /* foglio che sale dal basso: scelte, riepiloghi, aiuto */
+    '<div class="g-foglio" data-foglio hidden><div class="g-foglio-fondo" data-foglio-chiudi></div><div class="g-foglio-corpo" role="dialog" aria-modal="true" aria-labelledby="g-foglio-titolo" tabindex="-1">' +
+    '<h2 id="g-foglio-titolo" data-foglio-titolo></h2><div data-foglio-dentro></div></div></div>\n' +
+    /* "Salvato" piccolo, per i campi che si salvano da soli */
+    '<p class="g-salvato" data-salvato role="status" hidden>Salvato</p>\n' +
     /* "Fatto" grande dopo ogni salvataggio */
     '<div class="g-fatto" data-fatto role="status" hidden><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><strong data-fatto-titolo>Fatto</strong><span data-fatto-testo></span></div></div>\n' +
     /* "Annulla" per qualche secondo dopo le azioni importanti */
@@ -78,7 +88,7 @@ function app(o) {
     /* una sola domanda prima di chiudere, annullare o togliere qualcosa */
     '<dialog class="g-domanda" data-domanda aria-labelledby="g-domanda-titolo"><h2 id="g-domanda-titolo" data-domanda-titolo></h2><p data-domanda-testo></p>' +
     '<div class="g-pulsanti"><button class="g-btn g-btn-primario" type="button" data-domanda-si></button><button class="g-btn g-btn-grigio" type="button" data-domanda-no>No, torna indietro</button></div></dialog>\n' +
-    '<script src="/app-gestione.js?v=5848d15b" defer></script>\n' +
+    '<script src="/app-nuova.js?v=12a2d35d" defer></script>\n<script src="/app-siti.js?v=42cee4e2" defer></script>\n<script src="/app-gestione.js?v=8e22ee27" defer></script>\n' +
     '</body>\n</html>\n';
 }
 
@@ -88,7 +98,20 @@ function accedi() {
     '<body class="g-fuori">\n' + fascia('Bagnarino') +
     '<main class="g-vista g-stretta">\n' +
     '<h2 class="g-titolo">Entra nell’app</h2>\n' +
-    '<p class="g-testo">Scrivi email e password una volta sola: questo telefono resta dentro.</p>\n' +
+    '<div data-passkey-zona hidden>\n' +
+    '  <p class="g-testo">Tocca il pulsante: il telefono ti riconosce con il viso, l’impronta o il codice di sblocco.</p>\n' +
+    '  <button class="g-btn g-btn-primario" type="button" data-passkey-entra>Entra con il viso o l’impronta</button>\n' +
+    '  <p class="g-errore" data-passkey-errore role="alert" hidden></p>\n' +
+    '</div>\n' +
+    '<h3 class="g-sezione">Entra con un link via email</h3>\n' +
+    '<p class="g-testo">Scrivi la tua email: ti mando un pulsante per entrare, senza password.</p>\n' +
+    '<form class="g-modulo" data-link novalidate>\n' +
+    '  <label class="g-campo"><span>Email</span><input type="email" name="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required></label>\n' +
+    '  <p class="g-errore" data-errore role="alert" hidden></p>\n' +
+    '  <button class="g-btn g-btn-chiaro" type="submit">Mandami il link per entrare</button>\n' +
+    '</form>\n' +
+    '<p class="g-stato" data-link-fatto hidden>Fatto. Se l’email è giusta, tra un minuto trovi il messaggio con il pulsante per entrare. Vale 20 minuti.</p>\n' +
+    '<details class="g-apri"><summary>Entra con la password</summary>\n' +
     '<form class="g-modulo" data-accedi novalidate>\n' +
     '  <label class="g-campo"><span>Email</span><input type="email" name="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required></label>\n' +
     '  <label class="g-campo"><span>Password</span><input type="password" name="password" autocomplete="current-password" autocapitalize="none" required></label>\n' +
@@ -96,9 +119,22 @@ function accedi() {
     '  <p class="g-errore" data-errore role="alert" hidden></p>\n' +
     '  <button class="g-btn g-btn-primario" type="submit">Entra</button>\n' +
     '</form>\n' +
-    '<p class="g-sotto"><a class="g-link" href="/gestione/password">Password dimenticata?</a></p>\n' +
+    '<p class="g-sotto"><a class="g-link" href="/gestione/password">Password dimenticata?</a></p>\n</details>\n' +
     '</main>\n' +
-    '<script src="/app-gestione.js?v=5848d15b" defer></script>\n</body>\n</html>\n';
+    '<script src="/app-ingresso.js?v=5eeefa90" defer></script>\n<script src="/app-gestione.js?v=8e22ee27" defer></script>\n</body>\n</html>\n';
+}
+
+/* ---------- arrivo dal link via email: si entra con un tocco ---------- */
+function entra(t) {
+  return testa('Entra · Bagnarino') +
+    '<body class="g-fuori">\n' + fascia('Bagnarino') +
+    '<main class="g-vista g-stretta" data-entra data-token="' + h(t) + '">\n' +
+    '<h2 class="g-titolo">Entra nell’app</h2>\n' +
+    '<p class="g-testo">Tocca il pulsante per entrare: questo telefono resta dentro.</p>\n' +
+    '<p class="g-errore" data-errore role="alert" hidden></p>\n' +
+    '<button class="g-btn g-btn-primario" type="button" data-entra-ora>Entra</button>\n' +
+    '<p class="g-sotto"><a class="g-link" href="/gestione/accedi">Chiedi un link nuovo</a></p>\n' +
+    '</main>\n<script src="/app-ingresso.js?v=5eeefa90" defer></script>\n</body>\n</html>\n';
 }
 
 /* ---------- password dimenticata / nuova password ---------- */
@@ -129,7 +165,7 @@ function password(tokenLink, valido) {
       '</form>\n';
   }
   return testa('Password · Bagnarino') + '<body class="g-fuori">\n' + fascia('Bagnarino') +
-    '<main class="g-vista g-stretta">\n' + corpo + '</main>\n<script src="/app-gestione.js?v=5848d15b" defer></script>\n</body>\n</html>\n';
+    '<main class="g-vista g-stretta">\n' + corpo + '</main>\n<script src="/app-gestione.js?v=8e22ee27" defer></script>\n</body>\n</html>\n';
 }
 
 /* ---------- arrivo dai pulsanti dell'email ---------- */
@@ -140,7 +176,7 @@ function risposta(t) {
     '<p class="g-testo" data-risposta-testo>Sto registrando la tua risposta.</p>\n' +
     '<a class="g-btn g-btn-primario" href="/gestione" data-risposta-app hidden>Apri l’app</a>\n' +
     '<noscript><p class="g-testo">Apri l’app per rispondere alla richiesta.</p><a class="g-btn g-btn-primario" href="/gestione">Apri l’app</a></noscript>\n' +
-    '</main>\n<script src="/app-gestione.js?v=5848d15b" defer></script>\n</body>\n</html>\n';
+    '</main>\n<script src="/app-gestione.js?v=8e22ee27" defer></script>\n</body>\n</html>\n';
 }
 
 function messaggio(titolo, testo) {
@@ -286,7 +322,7 @@ function installa() {
     '<h2 class="g-sezione">Per entrare</h2>\n' +
     '<p class="g-testo">Email: quella del coworking. Password: quella che usavi per entrare nella vecchia area riservata. Se non la ricordi, nella pagina di accesso tocca “Password dimenticata?”: te ne arriva una nuova da scegliere, per email.</p>\n' +
     '<a class="g-btn g-btn-primario" href="/gestione">Apri l’app</a>\n' +
-    '</main>\n<script src="/app-gestione.js?v=5848d15b" defer></script>\n</body>\n</html>\n';
+    '</main>\n<script src="/app-gestione.js?v=8e22ee27" defer></script>\n</body>\n</html>\n';
 }
 
-module.exports = { app, accedi, password, risposta, messaggio, installa };
+module.exports = { entra, app, accedi, password, risposta, messaggio, installa };

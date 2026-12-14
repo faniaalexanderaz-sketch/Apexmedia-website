@@ -1,4 +1,4 @@
-import { SITO, linkWhatsApp } from "@/config/site";
+import type { Contenuti } from "@/lib/contenuti";
 import { CallbackForm } from "@/components/form/CallbackForm";
 import { LinkTracciato } from "@/components/ui/LinkTracciato";
 import { PhoneLink } from "@/components/ui/PhoneLink";
@@ -8,17 +8,17 @@ import { Messaggio } from "@/components/ui/Icone";
  * La banda "Richiamami": fondo scuro, modulo e contatti diretti.
  * È la stessa sulla home (4.4) e in chiusura della pagina /bagnarino (5.4).
  */
-export function CtaBand({ pagina }: { pagina: string }) {
+export function CtaBand({ pagina, c }: { pagina: string; c: Contenuti }) {
   return (
     <section id="richiamami" className="scuro sezione bg-notte" aria-labelledby="titolo-richiamami">
       <div className="contenitore griglia gap-y-12">
         <div className="col-span-12 lg:col-span-5">
-          <p className="sopratitolo mb-5 md:mb-6">Richiamami</p>
+          <p className="sopratitolo mb-5 md:mb-6">{c.t("tutte.richiamami.sopra")}</p>
           <h2 id="titolo-richiamami" className="titolo-sezione" data-rivela="">
-            Lasciaci il numero, ti richiamiamo noi.
+            {c.t("tutte.richiamami.titolo")}
           </h2>
           <p className="testo-grande mt-6 max-w-[24em] text-[color:var(--testo-2)]">
-            Nessun impegno. Ti chiamiamo, capiamo il problema e ti diciamo come lo risolviamo e quanto costa.
+            {c.t("tutte.richiamami.testo")}
           </p>
         </div>
 
@@ -29,7 +29,7 @@ export function CtaBand({ pagina }: { pagina: string }) {
         {/* Accanto al modulo su computer, sotto sul telefono */}
         <aside className="col-span-12 self-end border-t border-[var(--linea)] pt-8 lg:col-span-5" aria-labelledby="titolo-subito">
           <h3 id="titolo-subito" className="mono text-[12.5px] font-medium uppercase tracking-[0.1em] text-[color:var(--testo-2)]">
-            Preferisci parlare subito?
+            {c.t("tutte.richiamami.subito")}
           </h3>
           <p className="mt-4">
             <PhoneLink
@@ -39,17 +39,17 @@ export function CtaBand({ pagina }: { pagina: string }) {
           </p>
           <p className="mt-6">
             <LinkTracciato
-              href={linkWhatsApp()}
+              href={c.linkWhatsApp()}
               evento="click_whatsapp"
               origine="modulo"
               className="link inline-flex items-center gap-3 text-[17px] font-medium"
               ariaLabel="Scrivici su WhatsApp (si apre in una nuova scheda)"
             >
               <Messaggio className="h-5 w-5" />
-              Scrivici su WhatsApp
+              {c.t("tutte.richiamami.whatsapp")}
             </LinkTracciato>
           </p>
-          <p className="mono mt-6 text-[13px] uppercase tracking-[0.08em] text-[color:var(--testo-2)]">{SITO.apertura}</p>
+          <p className="mono mt-6 text-[13px] uppercase tracking-[0.08em] text-[color:var(--testo-2)]">{c.comune.apertura}</p>
         </aside>
       </div>
     </section>

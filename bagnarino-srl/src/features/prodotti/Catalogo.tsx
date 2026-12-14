@@ -2,8 +2,9 @@
 
 import { useSyncExternalStore } from "react";
 import { suona } from "@/components/ui/useSound";
-import { ProductCard } from "./ProductCard";
-import type { Categoria, Prodotto } from "./data";
+import { ProductCard, type TestiCard } from "./ProductCard";
+import type { Categoria } from "./data";
+import type { ProdottoSito } from "./daContenuti";
 
 /* Il filtro vive nell'indirizzo (?categoria=colori), così si può mandare il link.
    Lo leggiamo dal browser senza ricaricare la pagina; sul server vale "tutti". */
@@ -30,15 +31,17 @@ export function Catalogo({
   prodotti,
   categorie,
   bozze,
+  testi,
 }: {
-  prodotti: Prodotto[];
+  prodotti: ProdottoSito[];
+  testi: TestiCard & { tutti: string };
   categorie: { id: Categoria; filtro: string }[];
   bozze: boolean;
 }) {
   const daIndirizzo = useSyncExternalStore(iscriviti, leggi, () => "");
   const attiva = categorie.some((c) => c.id === daIndirizzo) ? (daIndirizzo as Categoria) : "";
   const visibili = attiva ? prodotti.filter((p) => p.categoria === attiva) : prodotti;
-  const filtri = [{ id: "", filtro: "Tutti", n: prodotti.length }, ...categorie.map((c) => ({ ...c, n: prodotti.filter((p) => p.categoria === c.id).length }))];
+  const filtri = [{ id: "", filtro: testi.tutti, n: prodotti.length }, ...categorie.map((c) => ({ ...c, n: prodotti.filter((p) => p.categoria === c.id).length }))];
 
   return (
     <>
@@ -74,7 +77,7 @@ export function Catalogo({
         {/* la chiave cambia con il filtro: le card rientrano con una breve dissolvenza */}
         <div key={attiva || "tutti"} className="prodotti-griglia">
           {visibili.map((p, i) => (
-            <ProductCard key={p.slug} prodotto={p} bozze={bozze} indice={i} entra livello={2} />
+            <ProductCard key={p.slug} prodotto={p} bozze={bozze} indice={i} entra livello={2} testi={testi} />
           ))}
         </div>
       </div>

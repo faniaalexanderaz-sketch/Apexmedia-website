@@ -173,46 +173,391 @@
   };
 
   /* =============================================================
+     Contenuti cambiati dall'app (Il mio sito)
+     Arrivano in window.BGN_CONTENUTI dallo script /api/impostazioni,
+     prima di questo file: { testi, foto, elenchi, comune }, solo i
+     valori cambiati. Senza BGN_CONTENUTI la pagina non viene toccata.
+
+     Nelle pagine:
+     - data-t="pagina.sezione.nome"  testo che si può cambiare
+       (con data-t-attr="content" il testo sta in quell'attributo);
+     - data-foto="chiave"            foto che si può cambiare;
+     - data-elenco / data-voce / data-e   gruppi di voci (domande, servizi);
+     - data-fisso                    pezzo che resta com'è (numero, icona).
+     Chi scrive usa solo testo: {postazioni} e simili per i dati,
+     *così* per il corsivo, **così** per il neretto, [così] per le parole
+     che portano al collegamento già previsto, a capo per andare a capo.
+     Niente HTML: i pezzi si costruiscono uno per uno, mai con innerHTML.
+     Il modello per l'app lo genera strumenti/modello.js leggendo le
+     pagine e le due tabelle qui sotto.
+     ============================================================= */
+  var CONT = window.BGN_CONTENUTI || {};
+
+  /* i segnaposto ammessi: nome → che cosa diventa */
+  /* modello:segnaposto-inizio */
+  var SEGNAPOSTO = {
+    'postazioni': ['cfg', 'postazioni'],
+    'anno di apertura': ['cfg', 'azienda.dal'],
+    'indirizzo': ['cfg', 'azienda.indirizzo'],
+    'cap': ['cfg', 'azienda.cap'],
+    'citta': ['cfg', 'azienda.citta'],
+    'provincia': ['cfg', 'azienda.provincia'],
+    'apertura': ['cfg', 'apertura.testo'],
+    'apertura breve': ['cfg', 'apertura.breve'],
+    'disdetta': ['cfg', 'disdetta.testo'],
+    'ora disdetta': ['cfg', 'disdetta.ora'],
+    'nome card': ['cfg', 'fidelity.nome'],
+    'prezzo giornata': ['prezzo', 'giornata'],
+    'prezzo carnet': ['prezzo', 'carnet'],
+    'prezzo mese': ['prezzo', 'mese_flessibile'],
+    'prezzo mese fisso': ['prezzo', 'mese_fisso'],
+    'anno': ['anno', ''],
+    'telefono': ['tel', ''],
+    'telefono negozio': ['tel', 'fisso'],
+    'email': ['mail', '']
+  };
+  /* modello:segnaposto-fine */
+
+  /* testi che stanno in config.js (listino, fasce, card): chiave → dove.
+     "#giornata" = la voce con quell'id. Il sito li disegna da config.js,
+     quindi qui il nuovo testo viene scritto lì prima di disegnare. */
+  /* modello:config-inizio */
+  var TESTI_CONFIG = [
+    ['home.prezzi.giornata_nome', 'listino.#giornata.nome'],
+    ['home.prezzi.giornata_perchi', 'listino.#giornata.perChi'],
+    ['home.prezzi.giornata_include1', 'listino.#giornata.include.0'],
+    ['home.prezzi.giornata_include2', 'listino.#giornata.include.1'],
+    ['home.prezzi.giornata_include3', 'listino.#giornata.include.2'],
+    ['home.prezzi.carnet_nome', 'listino.#carnet.nome'],
+    ['home.prezzi.carnet_perchi', 'listino.#carnet.perChi'],
+    ['home.prezzi.carnet_include1', 'listino.#carnet.include.0'],
+    ['home.prezzi.carnet_include2', 'listino.#carnet.include.1'],
+    ['home.prezzi.carnet_include3', 'listino.#carnet.include.2'],
+    ['home.prezzi.mese_nome', 'listino.#mese_flessibile.nome'],
+    ['home.prezzi.mese_etichetta', 'listino.#mese_flessibile.etichetta'],
+    ['home.prezzi.mese_perchi', 'listino.#mese_flessibile.perChi'],
+    ['home.prezzi.mese_include1', 'listino.#mese_flessibile.include.0'],
+    ['home.prezzi.mese_include2', 'listino.#mese_flessibile.include.1'],
+    ['home.prezzi.mese_include3', 'listino.#mese_flessibile.include.2'],
+    ['home.prezzi.fisso_nome', 'listino.#mese_fisso.nome'],
+    ['home.prezzi.fisso_perchi', 'listino.#mese_fisso.perChi'],
+    ['home.prezzi.fisso_include1', 'listino.#mese_fisso.include.0'],
+    ['home.prezzi.fisso_include2', 'listino.#mese_fisso.include.1'],
+    ['home.prezzi.fisso_include3', 'listino.#mese_fisso.include.2'],
+    ['tutte.pulsanti.richiedi', 'listino.#giornata.cta'],
+    ['tutte.pulsanti.richiedi', 'listino.#carnet.cta'],
+    ['tutte.pulsanti.richiedi', 'listino.#mese_flessibile.cta'],
+    ['tutte.pulsanti.richiedi', 'listino.#mese_fisso.cta'],
+    ['home.card.nome', 'fidelity.nome'],
+    ['home.card.premio1_titolo', 'fidelity.premi.0.titolo'],
+    ['home.card.premio1_testo', 'fidelity.premi.0.testo'],
+    ['home.card.premio2_titolo', 'fidelity.premi.1.titolo'],
+    ['home.card.premio2_testo', 'fidelity.premi.1.testo'],
+    ['home.card.premio3_titolo', 'fidelity.premi.2.titolo'],
+    ['home.card.premio3_testo', 'fidelity.premi.2.testo'],
+    ['home.card.premio4_titolo', 'fidelity.premi.3.titolo'],
+    ['home.card.premio4_testo', 'fidelity.premi.3.testo'],
+    ['home.card.mese_titolo', 'vantaggiMese.titolo'],
+    ['home.card.mese_breve', 'vantaggiMese.breve'],
+    ['home.card.mese1_titolo', 'vantaggiMese.voci.0.titolo'],
+    ['home.card.mese1_testo', 'vantaggiMese.voci.0.testo'],
+    ['home.card.mese2_titolo', 'vantaggiMese.voci.1.titolo'],
+    ['home.card.mese2_testo', 'vantaggiMese.voci.1.testo'],
+    ['home.card.mese3_titolo', 'vantaggiMese.voci.2.titolo'],
+    ['home.card.mese3_testo', 'vantaggiMese.voci.2.testo'],
+    ['home.card.mese4_titolo', 'vantaggiMese.voci.3.titolo'],
+    ['home.card.mese4_testo', 'vantaggiMese.voci.3.testo'],
+    ['prenota.passo2.titolo_carnet', 'listino.#carnet.etichettaData'],
+    ['prenota.passo2.titolo_mese', 'listino.#mese_flessibile.etichettaData'],
+    ['prenota.passo2.titolo_mese', 'listino.#mese_fisso.etichettaData'],
+    ['prenota.passo2.fascia_mattina', 'fasce.#mattina.nome'],
+    ['prenota.passo2.fascia_pomeriggio', 'fasce.#pomeriggio.nome'],
+    ['prenota.passo2.fascia_giornata', 'fasce.#giornata.nome'],
+    ['card.cerca.intro', 'fidelity.titolo']
+  ];
+  /* modello:config-fine */
+
+  function testoNuovo(chiave) {
+    var t = CONT.testi ? CONT.testi[chiave] : null;
+    return t == null ? '' : String(t).replace(/\r/g, '').trim();
+  }
+  function nomeSegnaposto(n) {
+    return String(n).toLowerCase().replace(/[àá]/g, 'a').replace(/[èé]/g, 'e').replace(/[ìí]/g, 'i').replace(/[òó]/g, 'o').replace(/[ùú]/g, 'u').replace(/\s+/g, ' ').trim();
+  }
+  /* il valore di un segnaposto, in parole */
+  function valoreSegnaposto(d) {
+    var p;
+    if (d[0] === 'cfg') return leggi(d[1]);
+    if (d[0] === 'prezzo') { p = pacchetto(d[1]); return p ? euro(p.prezzo) : ''; }
+    if (d[0] === 'anno') return new Date().getFullYear();
+    if (d[0] === 'tel') return d[1] === 'fisso' ? C.azienda.telefonoFissoVisibile : C.contatti.cellulareVisibile;
+    return C.azienda.email;
+  }
+  /* testo senza disegno (titolo per Google, scritte dentro le caselle, testi
+     scritti da JavaScript): i segnaposto diventano parole, niente < > e asterischi */
+  function semplice(t, valori) {
+    return String(t).replace(/[<>*]/g, '').replace(/\s+/g, ' ').replace(/\{([^{}]+)\}/g, function (tutto, nome) {
+      if (valori && valori[nome] != null) return valori[nome];
+      var d = SEGNAPOSTO[nomeSegnaposto(nome)], v = d ? valoreSegnaposto(d) : null;
+      return v == null ? tutto : v;
+    });
+  }
+  /* per gli altri script: BGN_T('prenota.barra.inizia', 'Inizia') dà il testo
+     cambiato dall'app oppure quello di partenza; {nome} e simili si riempiono
+     con i valori passati */
+  window.BGN_T = function (chiave, base, valori) { return semplice(testoNuovo(chiave) || base, valori); };
+  var BGN_T = window.BGN_T;
+
+  /* un pezzo che non fa parte del testo: icona, numero, luce, casella */
+  function tipoSegnaposto(n) {
+    if (n.nodeType !== 1) return '';
+    if (n.hasAttribute('data-cfg')) return 'cfg|' + n.getAttribute('data-cfg');
+    if (n.hasAttribute('data-prezzo')) return 'prezzo|' + n.getAttribute('data-prezzo');
+    if (n.hasAttribute('data-anno')) return 'anno|';
+    if (n.hasAttribute('data-tel-testo')) return 'tel|' + (n.getAttribute('data-tel') || '');
+    if (n.hasAttribute('data-mail')) return 'mail|';
+    return '';
+  }
+  function pezzoFisso(n) {
+    if (n.nodeType !== 1 || tipoSegnaposto(n)) return false;
+    var tag = n.tagName.toLowerCase();
+    return tag === 'svg' || tag === 'img' || tag === 'input' || n.getAttribute('aria-hidden') === 'true' ||
+      n.hasAttribute('data-fisso') || n.hasAttribute('data-t') || (tag !== 'br' && !n.firstChild);
+  }
+  function soloSpazi(n) { return n.nodeType === 8 || (n.nodeType === 3 && !n.nodeValue.trim()); }
+  /* davanti e dietro restano i pezzi fissi; in mezzo c'è il testo */
+  function parti(el) {
+    var figli = [].slice.call(el.childNodes), a = 0, b = figli.length, i;
+    for (i = 0; i < figli.length; i++) { if (pezzoFisso(figli[i])) a = i + 1; else if (!soloSpazi(figli[i])) break; }
+    for (i = figli.length - 1; i >= a; i--) { if (pezzoFisso(figli[i])) b = i; else if (!soloSpazi(figli[i])) break; }
+    var mezzo = figli.slice(a, b), modelli = {}, link = [];
+    mezzo.forEach(function (n) {
+      if (n.nodeType !== 1) return;
+      [n].concat($$('*', n)).forEach(function (x) {
+        var tipo = tipoSegnaposto(x);
+        if (tipo) (modelli[tipo] = modelli[tipo] || []).push(x);
+        else if (x.tagName.toLowerCase() === 'a') link.push(x);
+      });
+    });
+    return {
+      prima: figli.slice(0, a), mezzo: mezzo, dopo: figli.slice(b), modelli: modelli, link: link,
+      spazioPrima: !!mezzo.length && mezzo[0].nodeType === 3 && /^\s/.test(mezzo[0].nodeValue),
+      spazioDopo: !!mezzo.length && mezzo[mezzo.length - 1].nodeType === 3 && /\s$/.test(mezzo[mezzo.length - 1].nodeValue)
+    };
+  }
+  function nuovoSegnaposto(nome, cx) {
+    var d = SEGNAPOSTO[nomeSegnaposto(nome)];
+    if (!d) return null;
+    var tipo = d[0] + '|' + d[1], pronti = cx.p.modelli[tipo], n = cx.usati[tipo] || 0, el;
+    cx.usati[tipo] = n + 1;
+    /* se nel testo di partenza c'era già, si riprende quello (con i suoi attributi) */
+    if (pronti && pronti.length) return pronti[Math.min(n, pronti.length - 1)].cloneNode(true);
+    el = document.createElement(d[0] === 'tel' || d[0] === 'mail' ? 'a' : 'span');
+    if (d[0] === 'cfg') el.setAttribute('data-cfg', d[1]);
+    else if (d[0] === 'prezzo') el.setAttribute('data-prezzo', d[1]);
+    else if (d[0] === 'anno') el.setAttribute('data-anno', '');
+    else if (d[0] === 'tel') { el.setAttribute('data-tel', d[1]); el.setAttribute('data-tel-testo', ''); }
+    else el.setAttribute('data-mail', '');
+    return el;
+  }
+  /* il piccolo interprete: testo → pezzi della pagina */
+  var SEGNI = /\*\*([^*]+)\*\*|\*([^*]+)\*|\[([^\[\]]+)\]|\{([^{}]+)\}|\n/g;
+  function componi(t, padre, cx) {
+    var re = new RegExp(SEGNI.source, 'g'), m, da = 0, el;
+    var scrivi = function (s) { if (s) padre.appendChild(document.createTextNode(s)); };
+    while ((m = re.exec(t))) {
+      scrivi(t.slice(da, m.index)); da = re.lastIndex;
+      if (m[1] != null || m[2] != null) {
+        el = document.createElement(m[1] != null ? 'strong' : 'em');
+        componi(m[1] != null ? m[1] : m[2], el, cx); padre.appendChild(el);
+      } else if (m[3] != null) {
+        el = cx.p.link[cx.link];
+        if (el) { cx.link++; el = el.cloneNode(false); componi(m[3], el, cx); padre.appendChild(el); }
+        else componi(m[3], padre, cx);
+      } else if (m[4] != null) {
+        el = nuovoSegnaposto(m[4], cx);
+        if (el) padre.appendChild(el); else scrivi(m[0]);
+      } else padre.appendChild(document.createElement('br'));
+    }
+    scrivi(t.slice(da));
+  }
+  /* mette in mezzo i pezzi nuovi (o rimette quelli di partenza) */
+  function cambiaMezzo(el, p, nodi) {
+    [].slice.call(el.childNodes).forEach(function (n) { if (p.prima.indexOf(n) === -1 && p.dopo.indexOf(n) === -1) el.removeChild(n); });
+    var dopo = p.dopo[0] && p.dopo[0].parentNode === el ? p.dopo[0] : null;
+    nodi.forEach(function (n) { el.insertBefore(n, dopo); });
+  }
+  function scriviTesto(el, testo) {
+    var p = el.__parti || (el.__parti = parti(el));
+    var cx = { p: p, usati: {}, link: 0 }, scatola = document.createDocumentFragment();
+    if (p.spazioPrima) scatola.appendChild(document.createTextNode(' '));
+    componi(String(testo).replace(/\s*\n\s*/g, '\n').trim(), scatola, cx);
+    if (p.spazioDopo) scatola.appendChild(document.createTextNode(' '));
+    cambiaMezzo(el, p, [].slice.call(scatola.childNodes));
+    el.__cambiato = true;
+  }
+  function applicaTesto(el) {
+    var t = testoNuovo(el.getAttribute('data-t')), attr = el.getAttribute('data-t-attr');
+    if (attr) {
+      if (el.__attr == null) { if (!t) return; el.__attr = el.getAttribute(attr) || ''; }
+      el.setAttribute(attr, t ? semplice(t) : el.__attr);
+    } else if (el.tagName.toLowerCase() === 'title') {
+      if (el.__attr == null) { if (!t) return; el.__attr = document.title; }
+      document.title = t ? semplice(t) : el.__attr;
+    } else if (t) scriviTesto(el, t);
+    else if (el.__cambiato) { cambiaMezzo(el, el.__parti, el.__parti.mezzo); el.__cambiato = false; }
+  }
+
+  /* foto: una sola immagine per tutte le misure dello schermo */
+  function applicaFoto(el) {
+    var f = CONT.foto ? CONT.foto[el.getAttribute('data-foto')] : null;
+    var img = el.tagName.toLowerCase() === 'img' ? el : $('img', el), fonti = $$('source', el);
+    var url = f && f.url ? String(f.url).trim() : '';
+    if (!img || (url && !/^(https?:\/\/|\/)[^\s"'<>]+$/.test(url))) return;
+    if (!el.__foto) {
+      if (!url) return;
+      el.__foto = { src: img.getAttribute('src'), srcset: img.getAttribute('srcset'), sizes: img.getAttribute('sizes'), alt: img.getAttribute('alt'),
+        fonti: fonti.map(function (s) { return s.getAttribute('srcset'); }) };
+    }
+    var v = el.__foto;
+    var metti = function (nodo, nome, valore) { if (valore == null) nodo.removeAttribute(nome); else nodo.setAttribute(nome, valore); };
+    fonti.forEach(function (s, i) { metti(s, 'srcset', url || v.fonti[i]); });
+    metti(img, 'srcset', url ? null : v.srcset);
+    metti(img, 'sizes', url ? null : v.sizes);
+    metti(img, 'src', url || v.src);
+    metti(img, 'alt', url && f.alt != null && String(f.alt).trim() ? String(f.alt).trim() : v.alt);
+  }
+
+  /* elenchi (domande, passi, servizi): si ridisegnano con lo stesso markup
+     delle voci di partenza; una voce nuova prende la forma della prima */
+  function applicaElenco(box) {
+    var voci = CONT.elenchi ? CONT.elenchi[box.getAttribute('data-elenco')] : null;
+    if (!box.__voci) {
+      if (!Array.isArray(voci)) return;
+      box.__voci = $$('[data-voce]', box);
+      if (!box.__voci.length) { box.__voci = null; return; }
+      box.__figli = [].slice.call(box.childNodes);
+    }
+    while (box.firstChild) box.removeChild(box.firstChild);
+    if (!Array.isArray(voci)) { box.__figli.forEach(function (n) { box.appendChild(n); }); return; }
+    voci.forEach(function (v) {
+      if (!v || v.visibile === false) return;
+      var modello = box.__voci.filter(function (x) { return x.getAttribute('data-voce') === String(v.id); })[0];
+      var nuova = (modello || box.__voci[0]).cloneNode(true), icona = box.getAttribute('data-elenco-icona'), uso = $('use', nuova);
+      nuova.setAttribute('data-voce', v.id == null ? '' : v.id);
+      nuova.removeAttribute('hidden'); nuova.removeAttribute('data-cfg-attivo'); nuova.removeAttribute('open');
+      if (!modello && icona && uso) uso.setAttribute('href', '#' + icona);
+      $$('[data-e]', nuova).forEach(function (el) {
+        var t = v[el.getAttribute('data-e')];
+        scriviTesto(el, t == null ? '' : t);
+      });
+      box.appendChild(nuova);
+    });
+  }
+
+  /* telefono, email, indirizzo, apertura e social uguali sui due siti */
+  var datiDiPartenza = null;
+  var aperturaDiPagina = (function () {
+    var el = document.querySelector('[data-cfg="apertura.testo"]');
+    return el ? el.textContent.trim() : null;
+  })();
+  function applicaComune() {
+    var k = CONT.comune;
+    if (!datiDiPartenza) {
+      if (!k) return;
+      datiDiPartenza = JSON.stringify({ azienda: C.azienda, contatti: C.contatti, apertura: C.apertura, social: C.social || null });
+    }
+    var d = JSON.parse(datiDiPartenza);
+    C.azienda = d.azienda; C.contatti = d.contatti; C.apertura = d.apertura; C.social = d.social;
+    if (!k) return;
+    var metti = function (dove, campo, v) { if (v != null && String(v).trim()) dove[campo] = String(v).replace(/[<>]/g, '').trim(); };
+    metti(C.contatti, 'cellulareVisibile', k.telefono);
+    metti(C.contatti, 'cellulare', k.telefonoE164);
+    metti(C.contatti, 'whatsapp', k.whatsapp == null ? null : String(k.whatsapp).replace(/\D/g, ''));
+    metti(C.azienda, 'telefonoFissoVisibile', k.telefonoFisso);
+    metti(C.azienda, 'telefonoFisso', k.telefonoFissoE164);
+    ['email', 'indirizzo', 'cap', 'citta', 'provincia'].forEach(function (c) { metti(C.azienda, c, k[c]); });
+    metti(C.apertura, 'testo', k.apertura);
+    /* la frase corta in alto cambia solo se l'apertura non è più quella scritta nella pagina */
+    if (aperturaDiPagina == null || String(k.apertura || '').trim() !== aperturaDiPagina) metti(C.apertura, 'breve', k.apertura);
+    if (k.social) C.social = { instagram: String(k.social.instagram || '').trim(), facebook: String(k.social.facebook || '').trim() };
+  }
+
+  /* i testi di config.js: il valore di partenza resta da parte */
+  function applicaConfig() {
+    TESTI_CONFIG.forEach(function (r) {
+      var passi = r[1].split('.'), o = C, ultimo = passi.pop();
+      passi.forEach(function (k) {
+        if (o == null) return;
+        o = k.charAt(0) === '#' ? (o.filter(function (x) { return x && x.id === k.slice(1); })[0]) : o[k];
+      });
+      if (o == null || typeof o !== 'object') return;
+      var t = testoNuovo(r[0]);
+      if (r.length < 3) { if (!t) return; r[2] = o[ultimo]; }
+      o[ultimo] = t ? semplice(t) : r[2];
+    });
+  }
+
+  function applicaContenuti() {
+    applicaComune();
+    applicaConfig();
+    $$('[data-elenco]').forEach(applicaElenco);
+    $$('[data-t]').forEach(applicaTesto);
+    $$('[data-foto]').forEach(applicaFoto);
+  }
+  applicaContenuti();
+
+  /* =============================================================
      Riempimento della pagina
      ============================================================= */
   function sitoUrl() { return (C.sitoUrl || location.origin).replace(/\/$/, ''); }
 
-  /* testi semplici: <span data-cfg="azienda.indirizzo"> */
-  $$('[data-cfg]').forEach(function (el) {
-    var v = leggi(el.getAttribute('data-cfg'));
-    if (v != null && v !== '') el.textContent = v;
-  });
-  /* prezzi: <span data-prezzo="giornata"> */
-  $$('[data-prezzo]').forEach(function (el) {
-    var p = pacchetto(el.getAttribute('data-prezzo'));
-    if (p) el.textContent = euro(p.prezzo);
-  });
-  /* blocchi legati a un dato non confermato */
-  $$('[data-cfg-attivo]').forEach(function (el) {
-    if (!leggi(el.getAttribute('data-cfg-attivo'))) el.hidden = true; else el.hidden = false;
-  });
-  $$('[data-anno]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
-  $$('[data-anni]').forEach(function (el) { el.textContent = new Date().getFullYear() - C.azienda.dal; });
+  var indirizzoCompleto;
+  function riempi() {
+    /* testi semplici: <span data-cfg="azienda.indirizzo"> */
+    $$('[data-cfg]').forEach(function (el) {
+      var v = leggi(el.getAttribute('data-cfg'));
+      if (v != null && v !== '') el.textContent = v;
+    });
+    /* prezzi: <span data-prezzo="giornata"> */
+    $$('[data-prezzo]').forEach(function (el) {
+      var p = pacchetto(el.getAttribute('data-prezzo'));
+      if (p) el.textContent = euro(p.prezzo);
+    });
+    /* blocchi legati a un dato non confermato */
+    $$('[data-cfg-attivo]').forEach(function (el) {
+      if (!leggi(el.getAttribute('data-cfg-attivo'))) el.hidden = true; else el.hidden = false;
+    });
+    $$('[data-anno]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+    $$('[data-anni]').forEach(function (el) { el.textContent = new Date().getFullYear() - C.azienda.dal; });
 
-  /* telefoni, email, WhatsApp, mappe */
-  $$('[data-tel]').forEach(function (el) {
-    var fisso = el.getAttribute('data-tel') === 'fisso';
-    el.href = 'tel:' + (fisso ? C.azienda.telefonoFisso : C.contatti.cellulare);
-    if (el.hasAttribute('data-tel-testo')) el.textContent = fisso ? C.azienda.telefonoFissoVisibile : C.contatti.cellulareVisibile;
-  });
-  $$('[data-mail]').forEach(function (el) { el.href = 'mailto:' + C.azienda.email; if (!el.children.length) el.textContent = C.azienda.email; });
-  $$('[data-wa]').forEach(function (el) {
-    var chiave = el.getAttribute('data-wa') || 'generico';
-    var valori = {};
-    if (chiave === 'pacchetto') { var p = pacchetto(el.getAttribute('data-wa-pacchetto')); valori.pacchetto = p ? p.nome.toLowerCase() : ''; }
-    el.href = linkWa(chiave, valori);
-    el.target = '_blank'; el.rel = 'noopener';
-  });
-  var indirizzoCompleto = C.azienda.indirizzo + ', ' + C.azienda.cap + ' ' + C.azienda.citta + ' ' + C.azienda.provincia;
-  $$('[data-indicazioni]').forEach(function (el) {
-    el.href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('Bagnarino, ' + indirizzoCompleto);
-    el.target = '_blank'; el.rel = 'noopener';
-  });
+    /* telefoni, email, WhatsApp, mappe */
+    $$('[data-tel]').forEach(function (el) {
+      var fisso = el.getAttribute('data-tel') === 'fisso';
+      el.href = 'tel:' + (fisso ? C.azienda.telefonoFisso : C.contatti.cellulare);
+      if (el.hasAttribute('data-tel-testo')) el.textContent = fisso ? C.azienda.telefonoFissoVisibile : C.contatti.cellulareVisibile;
+    });
+    $$('[data-mail]').forEach(function (el) { el.href = 'mailto:' + C.azienda.email; if (!el.children.length) el.textContent = C.azienda.email; });
+    $$('[data-wa]').forEach(function (el) {
+      var chiave = el.getAttribute('data-wa') || 'generico';
+      var valori = {};
+      if (chiave === 'pacchetto') { var p = pacchetto(el.getAttribute('data-wa-pacchetto')); valori.pacchetto = p ? p.nome.toLowerCase() : ''; }
+      el.href = linkWa(chiave, valori);
+      el.target = '_blank'; el.rel = 'noopener';
+    });
+    indirizzoCompleto = C.azienda.indirizzo + ', ' + C.azienda.cap + ' ' + C.azienda.citta + ' ' + C.azienda.provincia;
+    $$('[data-indicazioni]').forEach(function (el) {
+      el.href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('Bagnarino, ' + indirizzoCompleto);
+      el.target = '_blank'; el.rel = 'noopener';
+    });
+    /* collegamenti ai social: compaiono solo se l'indirizzo c'è */
+    $$('[data-social]').forEach(function (el) {
+      var u = C.social && C.social[el.getAttribute('data-social')];
+      el.hidden = !(u && /^https:\/\//.test(u));
+      if (!el.hidden) { el.href = u; el.target = '_blank'; el.rel = 'noopener'; }
+    });
+  }
+  riempi();
 
   /* ogni contatto diretto è un contatto commerciale */
   document.addEventListener('click', function (e) {
@@ -234,21 +579,22 @@
     }).join('');
   }
   window.BGN.premiScala = premiScala;
-  var scalaHome = $('[data-premi]');
-  if (scalaHome && C.fidelity && C.fidelity.premi) scalaHome.innerHTML = scalaHome.classList.contains('bc-premi')
-    ? C.fidelity.premi.map(function (z, i) { return '<li' + (i === C.fidelity.premi.length - 1 ? ' class="bc-premio-top"' : '') + '><span class="bc-premio-n">' + z.timbri + '</span><div><strong>' + z.titolo + '</strong><span>' + z.testo + '</span></div></li>'; }).join('')
-    : premiScala();
-  var mese = $('[data-vantaggi-mese]');
-  if (mese && C.vantaggiMese) {
-    $('[data-vm-titolo]', mese).textContent = C.vantaggiMese.titolo;
-    $('[data-vm-voci]', mese).innerHTML = C.vantaggiMese.voci.map(function (v) {
-      return '<li><div><strong>' + v.titolo + '</strong><span>' + v.testo + '</span></div></li>';
-    }).join('');
+  var scalaHome = $('[data-premi]'), mese = $('[data-vantaggi-mese]'), listino = $('[data-listino]');
+  function disegnaCard() {
+    if (scalaHome && C.fidelity && C.fidelity.premi) scalaHome.innerHTML = scalaHome.classList.contains('bc-premi')
+      ? C.fidelity.premi.map(function (z, i) { return '<li' + (i === C.fidelity.premi.length - 1 ? ' class="bc-premio-top"' : '') + '><span class="bc-premio-n">' + z.timbri + '</span><div><strong>' + z.titolo + '</strong><span>' + z.testo + '</span></div></li>'; }).join('')
+      : premiScala();
+    if (mese && C.vantaggiMese) {
+      $('[data-vm-titolo]', mese).textContent = C.vantaggiMese.titolo;
+      $('[data-vm-voci]', mese).innerHTML = C.vantaggiMese.voci.map(function (v) {
+        return '<li><div><strong>' + v.titolo + '</strong><span>' + v.testo + '</span></div></li>';
+      }).join('');
+    }
   }
+  disegnaCard();
 
   /* ---------- listino (home): card generate da config.js ---------- */
-  var listino = $('[data-listino]');
-  if (listino) {
+  function disegnaListino() {
     listino.innerHTML = C.listino.map(function (p) {
       var cifra = euro(p.prezzo).replace('€', '');
       return '<article class="prezzo prezzo-' + p.id + (p.evidenza ? ' prezzo-evidenza' : '') + '" data-card-prezzo>' +
@@ -265,6 +611,9 @@
         '<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>' +
         '</article>';
     }).join('');
+  }
+  if (listino) {
+    disegnaListino();
     if ('IntersectionObserver' in window) {
       var visto = false;
       new IntersectionObserver(function (voci, oss) {
@@ -281,8 +630,9 @@
     var giornoBadge = primoGiornoUtile();
     var mostraBadge = function (liberi) {
       var quando = relativa(giornoBadge);
-      var testo = liberi === 0 ? quando + ': completo' :
-        quando + ': ' + liberi + (liberi === 1 ? ' posto libero' : ' posti liberi');
+      var testo = liberi === 0 ? BGN_T('home.apertura.posti_completo', '{quando}: completo', { quando: quando })
+        : liberi === 1 ? BGN_T('home.apertura.posti_uno', '{quando}: {numero} posto libero', { quando: quando, numero: liberi })
+        : BGN_T('home.apertura.posti_tanti', '{quando}: {numero} posti liberi', { quando: quando, numero: liberi });
       badge.forEach(function (el) {
         el.textContent = testo;
         el.closest('.badge') && el.closest('.badge').classList.toggle('badge-pieno', liberi === 0);
@@ -293,11 +643,16 @@
   }
 
   /* ---------- testi cambiati dall'app (Il mio sito → Testi del sito) ----------
-     Solo testo: il disegno resta quello della pagina. */
-  if (C.testi) $$('[data-testo]').forEach(function (el) {
-    var t = C.testi[el.getAttribute('data-testo')];
-    if (t && String(t).trim()) el.textContent = String(t).trim();
-  });
+     Solo testo: il disegno resta quello della pagina. Sono gli otto testi
+     di prima (data-testo): valgono finché lo stesso punto non ha un testo
+     nuovo (data-t), che vince. */
+  function testiDiPrima() {
+    if (C.testi) $$('[data-testo]').forEach(function (el) {
+      var t = C.testi[el.getAttribute('data-testo')];
+      if (t && String(t).trim() && !el.__cambiato) el.textContent = String(t).trim();
+    });
+  }
+  testiDiPrima();
 
   /* ---------- negozio chiuso (Il mio sito → Negozio) ----------
      Fascia scura in cima e cartellino girato su "Chiuso". */
@@ -310,8 +665,8 @@
     if (cart) {
       cart.classList.remove('aperto'); cart.classList.add('chiuso');
       var st = $('.cartellino-stato span:last-child', cart), qd = $('.cartellino-quando', cart);
-      if (st) st.textContent = 'Oggi chiuso';
-      if (qd) qd.textContent = C.negozio.messaggio ? String(C.negozio.messaggio) : 'Puoi comunque richiedere un posto per i prossimi giorni.';
+      if (st) st.textContent = BGN_T('home.negozio.cartello_chiuso', 'Oggi chiuso');
+      if (qd) qd.textContent = C.negozio.messaggio ? String(C.negozio.messaggio) : BGN_T('home.negozio.cartello_chiuso_testo', 'Puoi comunque richiedere un posto per i prossimi giorni.');
     }
   }
 
@@ -492,18 +847,24 @@
   $$('[data-copia-indirizzo]').forEach(function (b) {
     var testo = $('span', b), orig = testo ? testo.textContent : '';
     b.addEventListener('click', function () {
-      var fatto = function () { b.classList.add('copiato'); if (testo) testo.textContent = 'Copiato'; setTimeout(function () { b.classList.remove('copiato'); if (testo) testo.textContent = orig; }, 1800); };
+      var fatto = function () { b.classList.add('copiato'); if (testo) testo.textContent = BGN_T('home.dove.copiato', 'Copiato'); setTimeout(function () { b.classList.remove('copiato'); if (testo) testo.textContent = orig; }, 1800); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(indirizzoCompleto).then(fatto, fatto); else fatto();
     });
   });
 
   /* ---------- FAQ: una risposta aperta alla volta ---------- */
-  var faq = $$('.faq details');
-  faq.forEach(function (d) {
-    d.addEventListener('toggle', function () {
-      if (d.open) faq.forEach(function (x) { if (x !== d) x.open = false; });
+  var faq = [];
+  function legaFaq() {
+    faq = $$('.faq details');
+    faq.forEach(function (d) {
+      if (d.__legata) return;
+      d.__legata = true;
+      d.addEventListener('toggle', function () {
+        if (d.open) faq.forEach(function (x) { if (x !== d) x.open = false; });
+      });
     });
-  });
+  }
+  legaFaq();
 
   /* ---------- testata: ombra quando si scorre ---------- */
   var testata = $('.testata');
@@ -576,8 +937,10 @@
     s.type = 'application/ld+json';
     s.textContent = JSON.stringify(oggetto);
     document.head.appendChild(s);
+    return s;
   }
   if (document.body.hasAttribute('data-schema-attivita')) {
+    var social = C.social ? [C.social.instagram, C.social.facebook].filter(function (u) { return /^https:\/\//.test(u || ''); }) : [];
     jsonLd({
       '@context': 'https://schema.org',
       '@type': ['LocalBusiness', 'CoworkingSpace'],
@@ -591,6 +954,7 @@
       image: base + '/img/og-bagnarino-coworking.jpg',
       telephone: C.contatti.cellulare,
       email: C.azienda.email,
+      sameAs: social.length ? social : undefined,
       vatID: 'IT' + C.azienda.piva,
       foundingDate: String(C.azienda.dal),
       priceRange: euro(C.listino[0].prezzo) + ' - ' + euro(Math.max.apply(null, C.listino.map(function (p) { return p.prezzo; }))),
@@ -608,8 +972,10 @@
       })
     });
   }
-  if (faq.length) {
-    jsonLd({
+  /* le domande per Google sono quelle che si vedono nella pagina */
+  var schemaFaq = null;
+  function datiFaq() {
+    return {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
       mainEntity: faq.map(function (d) {
@@ -619,6 +985,35 @@
           acceptedAnswer: { '@type': 'Answer', text: $('.faq-risposta', d).textContent.trim().replace(/\s+/g, ' ') }
         };
       })
-    });
+    };
   }
+  if (faq.length) schemaFaq = jsonLd(datiFaq());
+
+  /* ---------- anteprima dall'app: i contenuti si possono riapplicare ----------
+     BGN.contenuti({ testi, foto, elenchi, comune }) rimette la pagina com'era
+     e applica i nuovi valori (oggetto vuoto = pagina di partenza). L'app può
+     anche mandarli alla pagina aperta in un riquadro, con
+     postMessage({ tipo: 'bgn-contenuti', contenuti: {…} }) dallo stesso sito. */
+  window.BGN.contenuti = function (nuovi) {
+    CONT = window.BGN_CONTENUTI = nuovi || {};
+    applicaContenuti();
+    riempi();
+    disegnaCard();
+    if (listino) disegnaListino();
+    testiDiPrima();
+    legaFaq();
+    if (schemaFaq) schemaFaq.textContent = JSON.stringify(datiFaq());
+    else if (faq.length) schemaFaq = jsonLd(datiFaq());
+  };
+  /* aperta dall'app con ?anteprima=…: si vedono le modifiche non ancora pubblicate (solo con il permesso firmato dall'app) */
+  var permesso = /[?&]anteprima=([^&#]+)/.exec(location.search);
+  if (permesso && window.fetch) {
+    fetch('/api/impostazioni?formato=contenuti&sito=coworking&anteprima=' + permesso[1]).then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.testi) window.BGN.contenuti({ testi: d.testi, foto: d.foto, elenchi: d.elenchi, comune: d.comune, prezzi: d.prezzi, offerte: (window.BGN_CONTENUTI || {}).offerte });
+    }).catch(function () { /* resta la pagina pubblicata */ });
+  }
+  window.addEventListener('message', function (e) {
+    if (e.origin !== location.origin || !e.data || e.data.tipo !== 'bgn-contenuti') return;
+    window.BGN.contenuti(e.data.contenuti);
+  });
 })();

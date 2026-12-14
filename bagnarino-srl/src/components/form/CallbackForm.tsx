@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useCallback, useEffect, useId, useRef, useState } from "react";
-import { FASCE_ORARIE, SITO, TIPI_RICHIESTA } from "@/config/site";
-import { ID_TIPI, LIMITI, MESSAGGI, PRECOMPILATO, controlla, etichettaFascia, etichettaTipo, formattaTelefono, type CampiModulo, type ErroriModulo } from "@/lib/richiesta";
+import { Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { FASCE_ORARIE, TIPI_RICHIESTA } from "@/config/site";
+import { ID_TIPI, LIMITI, controlla, formattaTelefono, type CampiModulo, type ErroriModulo, type FasciaOraria, type MessaggiModulo, type TipoRichiesta } from "@/lib/richiesta";
+import { useSito } from "@/components/Sito";
 import { traccia } from "@/lib/traccia";
 import { Button } from "@/components/ui/Button";
 import { Avviso } from "@/components/ui/Icone";
@@ -63,6 +64,22 @@ export function CallbackForm({ pagina }: { pagina: string }) {
   const uid = useId();
   const id = (n: string) => `${uid}-${n}`;
   const { play } = useSound();
+  const { t, telefono, ragioneSociale, via, citta } = useSito();
+  // Le frasi del modulo le decide la titolare: arrivano dai contenuti comuni
+  const messaggi = useMemo<MessaggiModulo>(
+    () => ({
+      tipo: t("tutte.errori.tipo"),
+      nome: t("tutte.errori.nome"),
+      telefonoVuoto: t("tutte.errori.telefono-vuoto"),
+      telefono: t("tutte.errori.telefono"),
+      privacy: t("tutte.errori.privacy"),
+      generico: t("tutte.errori.generico"),
+      troppe: t("tutte.errori.troppe"),
+    }),
+    [t],
+  );
+  const scrittoModello = t("tutte.modulo.scritto-modello");
+  const scrittoConsulenza = t("tutte.modulo.scritto-consulenza");
   const [campi, setCampi] = useState<CampiModulo>(VUOTO);
   const [errori, setErrori] = useState<ErroriModulo>({});
   const [stato, setStato] = useState<"fermo" | "invio" | "fatto">("fermo");
@@ -74,18 +91,21 @@ export function CallbackForm({ pagina }: { pagina: string }) {
   const utm = useRef({ utm_source: "", utm_campaign: "" });
   const [modello, setModello] = useState("");
 
-  const daIndirizzo = useCallback((p: DaIndirizzo) => {
-    setModello(p.modello);
-    setCampi((c) => {
-      const scrittoDaNoi = !c.messaggio.trim() || c.messaggio === PRECOMPILATO.consulenza || c.messaggio.startsWith(PRECOMPILATO.modello(""));
-      const testo = p.modello ? PRECOMPILATO.modello(p.modello) : p.consulenza ? PRECOMPILATO.consulenza : c.messaggio;
-      return {
-        ...c,
-        tipo: (ID_TIPI as readonly string[]).includes(p.tipo) ? p.tipo : c.tipo,
-        messaggio: scrittoDaNoi ? testo : c.messaggio, // quello che ha scritto la persona non si tocca
-      };
-    });
-  }, []);
+  const daIndirizzo = useCallback(
+    (p: DaIndirizzo) => {
+      setModello(p.modello);
+      setCampi((c) => {
+        const scrittoDaNoi = !c.messaggio.trim() || c.messaggio === scrittoConsulenza || c.messaggio.startsWith(`${scrittoModello} `);
+        const testo = p.modello ? `${scrittoModello} ${p.modello}` : p.consulenza ? scrittoConsulenza : c.messaggio;
+        return {
+          ...c,
+          tipo: (ID_TIPI as readonly string[]).includes(p.tipo) ? p.tipo : c.tipo,
+          messaggio: scrittoDaNoi ? testo : c.messaggio, // quello che ha scritto la persona non si tocca
+        };
+      });
+    },
+    [scrittoModello, scrittoConsulenza],
+  );
 
   useEffect(() => {
     utm.current = leggiUtm();
@@ -103,7 +123,7 @@ export function CallbackForm({ pagina }: { pagina: string }) {
   /** Controllo quando si esce dal campo: l'errore compare solo dopo aver finito di scrivere */
   const alBlur = (k: "nome" | "telefono") => {
     if (!campi[k].trim()) return; // vuoto: lo diciamo all'invio, non mentre compila
-    const e = controlla(campi);
+    const e = controlla(campi, messaggi);
     setErrori((prec) => ({ ...prec, [k]: e[k] }));
   };
 
@@ -111,7 +131,7 @@ export function CallbackForm({ pagina }: { pagina: string }) {
     ev.preventDefault();
     if (stato === "invio") return;
     setErroreInvio(null);
-    const e = controlla(campi);
+    const e = controlla(campi, messaggi);
     setErrori(e);
     const primo = (["tipo", "nome", "telefono", "privacy"] as const).find((k) => e[k]);
     if (primo) {
@@ -135,9 +155,9 @@ export function CallbackForm({ pagina }: { pagina: string }) {
         return;
       }
       if (dati.errori && Object.keys(dati.errori).length) setErrori(dati.errori);
-      setErroreInvio(dati.messaggio ?? MESSAGGI.generico);
+      setErroreInvio(dati.messaggio ?? messaggi.generico);
     } catch {
-      setErroreInvio("Sembra che manchi la connessione. Controlla e riprova.");
+      setErroreInvio(t("tutte.errori.connessione"));
     }
     setStato("fermo");
   }
@@ -147,16 +167,16 @@ export function CallbackForm({ pagina }: { pagina: string }) {
     return (
       <div className="dissolvenza" role="status">
         <h3 ref={conferma} tabIndex={-1} className="titolo-voce !text-[clamp(1.5rem,1.2rem+1vw,2rem)] outline-none">
-          Ricevuto, {nome}. Ti richiamiamo al più presto al numero che ci hai lasciato.
+          {t("tutte.conferma.titolo", { nome })}
         </h3>
 
         {/* La conferma è uno scontrino: esce dalla cassa con il segno di spunta che si disegna */}
         <div className="scontrino mt-8" aria-label="Riepilogo della richiesta">
           <div className="flex items-start justify-between gap-4">
             <p className="font-medium uppercase tracking-[0.08em]">
-              {SITO.ragioneSociale}
+              {ragioneSociale}
               <span className="block font-normal normal-case tracking-normal text-grigio">
-                {SITO.indirizzo.via}, {SITO.citta}
+                {via}, {citta}
               </span>
             </p>
             <svg className="spunta h-12 w-12 flex-none text-inchiostro" viewBox="0 0 52 52" aria-hidden="true">
@@ -166,36 +186,36 @@ export function CallbackForm({ pagina }: { pagina: string }) {
           </div>
           <hr />
           <p className="flex flex-wrap justify-between gap-x-4 uppercase tracking-[0.06em]">
-            <span className="whitespace-nowrap">Richiesta di richiamo</span>
+            <span className="whitespace-nowrap">{t("tutte.conferma.riga")}</span>
             <span className="numeri whitespace-nowrap normal-case tracking-normal">{quando}</span>
           </p>
           <hr />
           <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1">
-            <dt className="text-grigio">Per</dt>
-            <dd className="text-right">{etichettaTipo(campi.tipo)}</dd>
+            <dt className="text-grigio">{t("tutte.conferma.per")}</dt>
+            <dd className="text-right">{(ID_TIPI as readonly string[]).includes(campi.tipo) ? t(`tutte.modulo.tipo-${campi.tipo as TipoRichiesta}`) : campi.tipo}</dd>
             {modello && (
               <>
-                <dt className="text-grigio">Modello</dt>
+                <dt className="text-grigio">{t("tutte.conferma.modello")}</dt>
                 <dd className="text-right break-words">{modello}</dd>
               </>
             )}
-            <dt className="text-grigio">Nome</dt>
+            <dt className="text-grigio">{t("tutte.modulo.nome")}</dt>
             <dd className="text-right break-words">{nome}</dd>
-            <dt className="text-grigio">Telefono</dt>
+            <dt className="text-grigio">{t("tutte.modulo.telefono")}</dt>
             <dd className="numeri text-right">{formattaTelefono(campi.telefono)}</dd>
             {campi.fascia_oraria && (
               <>
-                <dt className="text-grigio">Quando</dt>
-                <dd className="text-right">{etichettaFascia(campi.fascia_oraria)}</dd>
+                <dt className="text-grigio">{t("tutte.conferma.quando")}</dt>
+                <dd className="text-right">{t(`tutte.modulo.fascia-${campi.fascia_oraria as FasciaOraria}`)}</dd>
               </>
             )}
           </dl>
           <hr />
-          <p className="text-center uppercase tracking-[0.08em]">Nessun impegno</p>
+          <p className="text-center uppercase tracking-[0.08em]">{t("tutte.conferma.chiusura")}</p>
         </div>
 
         <p className="mt-8 text-[color:var(--testo-2)]">
-          È urgente? Chiama il <PhoneLink origine="conferma" className="link !inline-flex font-medium text-[color:var(--testo)]" />
+          {t("tutte.conferma.urgente")} <PhoneLink origine="conferma" className="link !inline-flex font-medium text-[color:var(--testo)]" />
         </p>
       </div>
     );
@@ -208,24 +228,24 @@ export function CallbackForm({ pagina }: { pagina: string }) {
       </Suspense>
       {/* 1 — di cosa hai bisogno: tre tasti grandi, non una tendina */}
       <fieldset aria-describedby={errori.tipo ? id("tipo-errore") : undefined}>
-        <legend className="etichetta-campo">Di cosa hai bisogno?</legend>
+        <legend className="etichetta-campo">{t("tutte.modulo.bisogno")}</legend>
         <div className="tasti" data-invalido={errori.tipo ? "true" : undefined}>
-          {TIPI_RICHIESTA.map((t, i) => (
-            <label key={t.id} className="tasto">
+          {TIPI_RICHIESTA.map((tipo, i) => (
+            <label key={tipo.id} className="tasto">
               <input
                 type="radio"
                 name="tipo"
-                value={t.id}
+                value={tipo.id}
                 required
-                checked={campi.tipo === t.id}
+                checked={campi.tipo === tipo.id}
                 data-campo={i === 0 ? "tipo" : undefined}
                 onChange={() => {
-                  imposta("tipo", t.id);
+                  imposta("tipo", tipo.id);
                   play("tick");
                 }}
               />
               <span className="tasto-cappello">
-                {t.etichetta}
+                {t(`tutte.modulo.tipo-${tipo.id}`)}
                 <span className="tasto-spia" aria-hidden="true" />
               </span>
             </label>
@@ -238,7 +258,7 @@ export function CallbackForm({ pagina }: { pagina: string }) {
         {/* 2 — nome */}
         <div>
           <label htmlFor={id("nome")} className="etichetta-campo">
-            Nome
+            {t("tutte.modulo.nome")}
           </label>
           <input
             id={id("nome")}
@@ -262,7 +282,7 @@ export function CallbackForm({ pagina }: { pagina: string }) {
         {/* 3 — telefono */}
         <div>
           <label htmlFor={id("telefono")} className="etichetta-campo">
-            Telefono
+            {t("tutte.modulo.telefono")}
           </label>
           <input
             id={id("telefono")}
@@ -274,7 +294,7 @@ export function CallbackForm({ pagina }: { pagina: string }) {
             autoComplete="tel"
             maxLength={30}
             required
-            placeholder="347 123 4567"
+            placeholder={t("tutte.modulo.telefono-esempio")}
             value={campi.telefono}
             onChange={(e) => imposta("telefono", e.target.value)}
             onBlur={() => alBlur("telefono")}
@@ -288,7 +308,7 @@ export function CallbackForm({ pagina }: { pagina: string }) {
       {/* 4 — nome dell'attività */}
       <div>
         <label htmlFor={id("attivita")} className="etichetta-campo">
-          Nome dell’attività <span className="facoltativo">(facoltativo)</span>
+          {t("tutte.modulo.attivita")} <span className="facoltativo">{t("tutte.modulo.facoltativo")}</span>
         </label>
         <input
           id={id("attivita")}
@@ -305,7 +325,7 @@ export function CallbackForm({ pagina }: { pagina: string }) {
       {/* 5 — quando richiamare */}
       <fieldset>
         <legend className="etichetta-campo">
-          Quando preferisci essere richiamato? <span className="facoltativo">(facoltativo)</span>
+          {t("tutte.modulo.quando")} <span className="facoltativo">{t("tutte.modulo.facoltativo")}</span>
         </legend>
         <div className="chips">
           {FASCE_ORARIE.map((f) => (
@@ -324,7 +344,7 @@ export function CallbackForm({ pagina }: { pagina: string }) {
                   if (campi.fascia_oraria === f.id) imposta("fascia_oraria", "");
                 }}
               />
-              <span>{f.etichetta}</span>
+              <span>{t(`tutte.modulo.fascia-${f.id}`)}</span>
             </label>
           ))}
         </div>
@@ -333,7 +353,7 @@ export function CallbackForm({ pagina }: { pagina: string }) {
       {/* 6 — due parole sul problema */}
       <div>
         <label htmlFor={id("messaggio")} className="etichetta-campo">
-          Due parole sul problema <span className="facoltativo">(facoltativo)</span>
+          {t("tutte.modulo.messaggio")} <span className="facoltativo">{t("tutte.modulo.facoltativo")}</span>
         </label>
         <textarea
           id={id("messaggio")}
@@ -368,11 +388,11 @@ export function CallbackForm({ pagina }: { pagina: string }) {
             aria-describedby={errori.privacy ? id("privacy-errore") : undefined}
           />
           <span>
-            Ho letto l’
+            {t("tutte.modulo.privacy-prima")}
             <Link href="/privacy" className="link text-[color:var(--testo)]">
-              informativa sulla privacy
+              {t("tutte.modulo.privacy-link")}
             </Link>{" "}
-            e acconsento a essere richiamato.
+            {t("tutte.modulo.privacy-dopo")}
           </span>
         </label>
         <Errore id={id("privacy-errore")} testo={errori.privacy} />
@@ -382,9 +402,9 @@ export function CallbackForm({ pagina }: { pagina: string }) {
         <div role="alert" className="errore-campo !mt-0 rounded-[5px] p-4 text-[16px] shadow-[inset_0_0_0_1.5px_var(--errore)]">
           <Avviso />
           <span>
-            {erroreInvio} Oppure chiamaci al{" "}
-            <a href={`tel:${SITO.telefono.e164}`} className="font-medium underline underline-offset-2">
-              {SITO.telefono.visibile}
+            {erroreInvio} {t("tutte.errori.chiamaci")}{" "}
+            <a href={`tel:${telefono.e164}`} className="font-medium underline underline-offset-2">
+              {telefono.visibile}
             </a>
             .
           </span>
@@ -392,7 +412,7 @@ export function CallbackForm({ pagina }: { pagina: string }) {
       )}
 
       <Button type="submit" variante="primary" freccia caricamento={stato === "invio"} className="max-sm:w-full sm:min-w-[220px]">
-        Richiamami
+        {t("tutte.modulo.invia")}
       </Button>
     </form>
   );

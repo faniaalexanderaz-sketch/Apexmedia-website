@@ -1,14 +1,15 @@
-import { serviziAttivi } from "@/config/site";
+import type { Contenuti } from "@/lib/contenuti";
 import { MarchioOlivetti } from "@/components/brand/MarchioOlivetti";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-export function Servizi() {
-  const servizi = serviziAttivi();
+export function Servizi({ c }: { c: Contenuti }) {
+  const servizi = c.elenco("servizi");
+  if (!servizi.length) return null;
   return (
-    <section className="sezione" aria-labelledby="titolo-servizi">
+    <section id="servizi" className="sezione" aria-labelledby="titolo-servizi">
       <div className="contenitore">
         <div className="griglia gap-y-10">
-          <SectionHeading id="titolo-servizi" sopra="Servizi" titolo="Tutto per il registratore di cassa, in un posto solo." className="col-span-12 lg:col-span-4" />
+          <SectionHeading id="titolo-servizi" sopra={c.t("home.servizi.sopra")} titolo={c.t("home.servizi.titolo")} className="col-span-12 lg:col-span-4" />
 
           {/* Lista editoriale a due colonne: numero in mono, titolo, una frase */}
           <ol className="col-span-12 grid gap-x-[var(--colonna-gap)] sm:grid-cols-2 lg:col-span-7 lg:col-start-6">

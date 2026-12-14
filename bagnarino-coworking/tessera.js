@@ -9,6 +9,9 @@
   var C = B.cfg, $ = B.$;
   var form = $('[data-cerca]'), scheda = $('[data-scheda]'), errore = $('[data-errore]');
 
+  /* BGN_T(chiave, testo di partenza): i testi che la titolare può cambiare dall'app */
+  var BGN_T = window.BGN_T;
+
   function mostraErrore(t) { errore.textContent = t; errore.classList.add('visibile'); }
 
   function disegna(c) {
@@ -18,9 +21,9 @@
     var soglie = premi.map(function (z) { return z.timbri; });
     for (var i = 0; i < tot; i++) html += '<li class="timbro' + (i < c.timbri ? ' pieno' : '') + (soglie.indexOf(i + 1) !== -1 ? ' premio' : '') + '" aria-hidden="true"></li>';
     $('[data-timbri]').innerHTML = html;
-    $('[data-c-nome]').textContent = 'Card di ' + c.nome;
+    $('[data-c-nome]').textContent = BGN_T('card.scheda.nome', 'Card di {nome}', { nome: c.nome });
     $('[data-c-conta]').textContent = c.timbri + (c.timbri === 1 ? ' timbro' : ' timbri') + ' su ' + tot;
-    $('[data-c-premio]').textContent = (tot + 1) + 'ª giornata in regalo';
+    $('[data-c-premio]').textContent = BGN_T('card.scheda.regalo', '{numero}ª giornata in regalo', { numero: tot + 1 });
     var mancano = tot - c.timbri;
     $('[data-c-omaggi]').innerHTML = c.omaggi > 0
       ? '<strong>Hai ' + (c.omaggi === 1 ? 'una giornata' : c.omaggi + ' giornate') + ' in regalo!</strong> Quando prenoti con la tua email e il tuo cellulare te la proponiamo noi.'
@@ -44,14 +47,14 @@
     e.preventDefault();
     errore.classList.remove('visibile');
     var codice = form.codice.value.trim().toUpperCase(), email = form.email.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { mostraErrore('Controlla l’email.'); form.email.focus(); return; }
-    if (!/^BGN-[A-Z0-9]{4}$/.test(codice)) { mostraErrore('Il codice ha questa forma: BGN-4K7Q.'); form.codice.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { mostraErrore(BGN_T('card.cerca.errore_email', 'Controlla l’email.')); form.email.focus(); return; }
+    if (!/^BGN-[A-Z0-9]{4}$/.test(codice)) { mostraErrore(BGN_T('card.cerca.errore_codice', 'Il codice ha questa forma: BGN-4K7Q.')); form.codice.focus(); return; }
     B.chiamaApi(C.api.card, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, codice: codice }) })
       .then(disegna)
       .catch(function (err) {
         scheda.hidden = true;
-        if (err.message === 'api-assente' || err.stato === 501) mostraErrore('La card digitale si attiva con le prenotazioni online: per ora i timbri li segniamo noi in sede.');
-        else mostraErrore((err.dati && err.dati.messaggio) || 'Non troviamo la tua card: controlla email e codice.');
+        if (err.message === 'api-assente' || err.stato === 501) mostraErrore(BGN_T('card.cerca.errore_non_attiva', 'La card digitale si attiva con le prenotazioni online: per ora i timbri li segniamo noi in sede.'));
+        else mostraErrore((err.dati && err.dati.messaggio) || BGN_T('card.cerca.errore_non_trovata', 'Non troviamo la tua card: controlla email e codice.'));
       });
   });
   var q = new URLSearchParams(location.search), salvata = null;

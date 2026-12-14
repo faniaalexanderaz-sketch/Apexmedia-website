@@ -20,6 +20,8 @@
   var B = window.BGN;
   if (!B || !document.querySelector('[data-modulo]')) return;
   var C = B.cfg, $ = B.$, $$ = B.$$;
+  /* BGN_T(chiave, testo di partenza): i testi che la titolare può cambiare dall'app */
+  var BGN_T = window.BGN_T;
 
   var stato = { pacchetto: null, data: null, fascia: null, liberi: {}, fasce: {}, reale: false, sceltoGiornoUnaVolta: false };
   var modulo = $('[data-modulo]');
@@ -37,9 +39,9 @@
   function conFascia(p) { return !!p && p.id === 'giornata'; }
   function nomeFascia(id) { var f = B.fascia(id); return f ? f.nome : ''; }
   function etichettaGiorno(p) {
-    if (!p) return 'Giorno';
-    if (p.id === 'carnet') return 'Primo ingresso';
-    return p.tipoData === 'inizio' ? 'Periodo' : 'Giorno';
+    if (!p) return BGN_T('prenota.riepilogo.giorno', 'Giorno');
+    if (p.id === 'carnet') return BGN_T('prenota.riepilogo.primo_ingresso', 'Primo ingresso');
+    return p.tipoData === 'inizio' ? BGN_T('prenota.riepilogo.periodo', 'Periodo') : BGN_T('prenota.riepilogo.giorno', 'Giorno');
   }
 
   /* =============================================================
@@ -67,7 +69,7 @@
     stato.fascia = conFascia(p) ? (stato.fasciaScelta || null) : 'giornata';
     var r = $('input[value="' + id + '"]', opzioni);
     if (r) r.checked = true;
-    $('[data-etichetta-data]').textContent = conFascia(p) ? 'Scegli giorno e fascia' : p.etichettaData;
+    $('[data-etichetta-data]').textContent = conFascia(p) ? BGN_T('prenota.passo2.titolo_fascia', 'Scegli giorno e fascia') : p.etichettaData;
     /* il passo 1 si chiude in una riga: meno scroll, focus sul giorno */
     opzioni.hidden = true;
     $('[data-sintesi="1"]').hidden = false;
@@ -130,12 +132,12 @@
     var s = B.iso(d), liberi = liberiGiorno(s);
     /* chiuso dalla titolare o non più richiedibile per oggi: sempre la stessa etichetta */
     if (!B.aperto(d) || giornoNonDisponibile(s) || (s === B.iso(oggi()) && !B.oggiPrenotabile())) {
-      return { attivo: false, classe: 'stato-chiuso', testo: 'Non disponibile', aria: 'non disponibile' };
+      return { attivo: false, classe: 'stato-chiuso', testo: BGN_T('prenota.passo2.legenda_chiuso', 'Non disponibile'), aria: 'non disponibile' };
     }
     if (liberi == null) return { attivo: true, classe: 'stato-chiuso', testo: '…', aria: 'disponibilità in caricamento' };
-    if (liberi <= 0) return { attivo: false, classe: 'stato-pieno', testo: 'Completo', aria: 'completo' };
-    if (liberi <= 2) return { attivo: true, classe: 'stato-pochi', testo: liberi === 1 ? 'Ultimo posto' : 'Ultimi ' + liberi, aria: liberi === 1 ? 'un solo posto libero' : liberi + ' posti liberi, ultimi' };
-    return { attivo: true, classe: 'stato-ok', testo: liberi + ' liberi', aria: liberi + ' posti liberi' };
+    if (liberi <= 0) return { attivo: false, classe: 'stato-pieno', testo: BGN_T('prenota.passo2.legenda_completo', 'Completo'), aria: 'completo' };
+    if (liberi <= 2) return { attivo: true, classe: 'stato-pochi', testo: liberi === 1 ? BGN_T('prenota.passo2.stato_ultimo', 'Ultimo posto') : BGN_T('prenota.passo2.stato_ultimi', 'Ultimi {numero}', { numero: liberi }), aria: liberi === 1 ? 'un solo posto libero' : liberi + ' posti liberi, ultimi' };
+    return { attivo: true, classe: 'stato-ok', testo: BGN_T('prenota.passo2.stato_liberi', '{numero} liberi', { numero: liberi }), aria: liberi + ' posti liberi' };
   }
 
   var NOMI_GIORNI = ['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom'];
@@ -181,7 +183,7 @@
     boxFasce.innerHTML = (C.fasce || []).map(function (f) {
       var st = statoFascia(stato.data, f.id), scelta = stato.fascia === f.id;
       var ok = !st.nd && st.liberi !== 0;
-      var nota = st.nd ? 'Non disponibile' : st.liberi === 0 ? 'Completo' : B.euro(B.prezzoFascia(f.id));
+      var nota = st.nd ? BGN_T('prenota.passo2.legenda_chiuso', 'Non disponibile') : st.liberi === 0 ? BGN_T('prenota.passo2.legenda_completo', 'Completo') : B.euro(B.prezzoFascia(f.id));
       return '<button type="button" class="fascia' + (scelta ? ' scelta' : '') + (ok ? '' : ' fascia-no') + '" data-fascia="' + f.id + '"' +
         (ok ? '' : ' disabled') + ' role="radio" aria-checked="' + scelta + '">' +
         '<span class="fascia-nome">' + f.nome + '</span><span class="fascia-nota">' + nota + '</span></button>';
@@ -260,13 +262,16 @@
     if (!s) { info.innerHTML = ''; return; }
     var d = B.daIso(s), testo;
     if (!p || p.id === 'giornata') {
-      testo = '<strong>' + maiuscola(B.data(d, 'lungo')) + (stato.fascia ? ', ' + nomeFascia(stato.fascia).toLowerCase() : '') + '</strong>. Ti confermiamo la disponibilità in breve tempo.';
+      testo = BGN_T('prenota.passo2.info_giornata', '{giorno}. Ti confermiamo la disponibilità in breve tempo.',
+        { giorno: '<strong>' + maiuscola(B.data(d, 'lungo')) + (stato.fascia ? ', ' + nomeFascia(stato.fascia).toLowerCase() : '') + '</strong>' });
     } else if (p.id === 'carnet') {
       var resto = C.carnet.ingressi - 1;
-      testo = 'Primo ingresso <strong>' + B.data(d, 'lungo') + '</strong>. Gli altri ' + resto +
-        ' li richiedi quando vuoi, entro il ' + aggiungiMesi(d, C.carnet.validitaMesi).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) + '.';
+      testo = BGN_T('prenota.passo2.info_carnet', 'Primo ingresso {giorno}. Gli altri {numero} li richiedi quando vuoi, entro il {scadenza}.',
+        { giorno: '<strong>' + B.data(d, 'lungo') + '</strong>', numero: resto,
+          scadenza: aggiungiMesi(d, C.carnet.validitaMesi).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) });
     } else {
-      testo = 'Dal <strong>' + B.data(d, 'lungo') + '</strong> al <strong>' + B.data(fineMese(s), 'lungo') + '</strong>, tutti i giorni su prenotazione.';
+      testo = BGN_T('prenota.passo2.info_mese', 'Dal {inizio} al {fine}, tutti i giorni su prenotazione.',
+        { inizio: '<strong>' + B.data(d, 'lungo') + '</strong>', fine: '<strong>' + B.data(fineMese(s), 'lungo') + '</strong>' });
     }
     info.innerHTML = testo;
   }
@@ -293,9 +298,9 @@
     $('[data-r-etichetta-giorno]').textContent = etichettaGiorno(p);
     $('[data-r-giorno]').textContent = s ? (p && p.tipoData === 'inizio' && p.id !== 'carnet'
       ? B.data(B.daIso(s), 'breve') + ' → ' + B.data(fineMese(s), 'breve')
-      : maiuscola(B.data(B.daIso(s), 'lungo'))) : 'da scegliere';
+      : maiuscola(B.data(B.daIso(s), 'lungo'))) : BGN_T('prenota.riepilogo.da_scegliere', 'da scegliere');
     $('[data-r-fascia-riga]').hidden = !serveFascia;
-    $('[data-r-fascia]').textContent = stato.fascia && serveFascia ? nomeFascia(stato.fascia) : 'da scegliere';
+    $('[data-r-fascia]').textContent = stato.fascia && serveFascia ? nomeFascia(stato.fascia) : BGN_T('prenota.riepilogo.da_scegliere', 'da scegliere');
     $('[data-r-totale]').textContent = p ? B.euro(prezzo) : '—';
 
     var passo = !p ? 1 : (!s || !stato.fascia) ? 2 : 3;
@@ -306,10 +311,10 @@
       if (n === passo) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
     });
 
-    $('[data-b-totale]').textContent = p ? B.euro(prezzo) : 'da ' + B.euro(Math.min(C.prezzoMezzaGiornata, Math.min.apply(null, C.listino.map(function (x) { return x.prezzo; }))));
-    $('[data-b-testo]').textContent = !p ? 'Scegli la formula' : p.nome + (s ? ' · ' + B.data(B.daIso(s), 'breve') : '') +
+    $('[data-b-totale]').textContent = p ? B.euro(prezzo) : BGN_T('prenota.barra.da', 'da {prezzo}', { prezzo: B.euro(Math.min(C.prezzoMezzaGiornata, Math.min.apply(null, C.listino.map(function (x) { return x.prezzo; })))) });
+    $('[data-b-testo]').textContent = !p ? BGN_T('prenota.barra.formula', 'Scegli la formula') : p.nome + (s ? ' · ' + B.data(B.daIso(s), 'breve') : '') +
       (s && serveFascia && stato.fascia ? ' · ' + nomeFascia(stato.fascia).toLowerCase() : '');
-    $('[data-b-avanti]').textContent = !p ? 'Inizia' : !s ? 'Scegli il giorno' : !stato.fascia ? 'Scegli la fascia' : 'Richiedi';
+    $('[data-b-avanti]').textContent = !p ? BGN_T('prenota.barra.inizia', 'Inizia') : !s ? BGN_T('prenota.barra.giorno', 'Scegli il giorno') : !stato.fascia ? BGN_T('prenota.barra.fascia', 'Scegli la fascia') : BGN_T('prenota.barra.richiedi', 'Richiedi');
   }
   $('[data-b-avanti]').addEventListener('click', function () {
     if (!stato.pacchetto) return vaiA(1);
@@ -432,7 +437,7 @@
   function invia() {
     var bottone = $('[data-invia]'), testoBottone = bottone.innerHTML;
     bottone.disabled = true;
-    bottone.textContent = 'Invio in corso…';
+    bottone.textContent = BGN_T('prenota.invio.attesa', 'Invio in corso…');
     var dati = datiModulo();
 
     var richiesta = stato.reale
@@ -444,18 +449,19 @@
     }).catch(function (err) {
       bottone.disabled = false;
       bottone.innerHTML = testoBottone;
-      var wa = '<a href="' + B.linkWa('giorno', { giorno: dataLunga(dati.data) }) + '" target="_blank" rel="noopener">scrivici su WhatsApp</a>';
+      var wa = '<a href="' + B.linkWa('giorno', { giorno: dataLunga(dati.data) }) + '" target="_blank" rel="noopener">' + BGN_T('prenota.invio.errore_whatsapp', 'scrivici su WhatsApp') + '</a>';
       var codice = err && err.dati && err.dati.errore;
       if (err && (err.stato === 409 && codice === 'POSTO_ESAURITO' || codice === 'DATA')) {
         /* il posto è stato preso nel frattempo, o quel momento non è più disponibile: si ricaricano i posti */
-        mostraErrore((codice === 'DATA' ? 'In quel momento lo spazio non è disponibile.' : 'Quel momento si è appena riempito.') +
-          ' Scegline un altro qui sopra oppure ' + wa + '.');
+        mostraErrore(codice === 'DATA'
+          ? BGN_T('prenota.invio.errore_data', 'In quel momento lo spazio non è disponibile. Scegline un altro qui sopra oppure {whatsapp}.', { whatsapp: wa })
+          : BGN_T('prenota.invio.errore_posto', 'Quel momento si è appena riempito. Scegline un altro qui sopra oppure {whatsapp}.', { whatsapp: wa }));
         stato.data = null; stato.fascia = conFascia(stato.pacchetto) ? null : 'giornata'; stato.fasciaScelta = null;
         apriCalendario(); disegnaFasce(); aggiorna();
         caricaDisponibilita().then(function () { vaiA(2); });
       } else {
         mostraErrore((err && err.dati && err.dati.messaggio) ||
-          'Non siamo riusciti a registrare la richiesta. Riprova tra un momento oppure ' + wa + ': ti rispondiamo in giornata.');
+          BGN_T('prenota.invio.errore', 'Non siamo riusciti a registrare la richiesta. Riprova tra un momento oppure {whatsapp}: ti rispondiamo in giornata.', { whatsapp: wa }));
       }
     });
   }
@@ -480,11 +486,11 @@
     $('[data-s-fascia-riga]').hidden = !conFascia(p);
     $('[data-s-fascia]').textContent = nomeFascia(dati.fascia);
     var prezzoFinale = r.prezzo != null ? r.prezzo / 100 : prezzoAttuale();
-    $('[data-s-totale]').textContent = prezzoFinale === 0 ? 'Niente: già pagato' : B.euro(prezzoFinale);
+    $('[data-s-totale]').textContent = prezzoFinale === 0 ? BGN_T('prenota.ricevuta.gia_pagato', 'Niente: già pagato') : B.euro(prezzoFinale);
 
     if (demo) {
-      $('[data-successo-titolo]').textContent = 'Richiesta pronta, ' + dati.nome + '.';
-      $('[data-successo-sotto]').textContent = 'Manca solo l’invio: un tocco e il messaggio parte già compilato.';
+      $('[data-successo-titolo]').textContent = BGN_T('prenota.prova.titolo', 'Richiesta pronta, {nome}.', { nome: dati.nome });
+      $('[data-successo-sotto]').textContent = BGN_T('prenota.prova.testo', 'Manca solo l’invio: un tocco e il messaggio parte già compilato.');
       $('[data-successo-demo]').hidden = false;
       var riepilogo = [
         'Codice: ' + r.codice,
@@ -503,8 +509,8 @@
       /* il testo della schermata è già nella pagina: qui si aggiunge solo
          ciò che dipende dalla richiesta */
       var extra = '';
-      if (r.omaggio) extra = 'Questa giornata è in omaggio con la tua Bagnarino Card.';
-      else if (r.carnet && p.id === 'giornata') extra = 'Con la conferma ti resteranno ' + r.carnet.residui + ' ingressi nel carnet.';
+      if (r.omaggio) extra = BGN_T('prenota.ricevuta.omaggio', 'Questa giornata è in omaggio con la tua Bagnarino Card.');
+      else if (r.carnet && p.id === 'giornata') extra = BGN_T('prenota.ricevuta.carnet', 'Con la conferma ti resteranno {numero} ingressi nel carnet.', { numero: r.carnet.residui });
       var nota = $('[data-successo-extra]');
       nota.textContent = extra; nota.hidden = !extra;
       var g = $('[data-gestisci]');

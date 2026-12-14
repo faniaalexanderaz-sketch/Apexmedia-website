@@ -1,32 +1,38 @@
 import type { Metadata } from "next";
-import { SITO, isPlus } from "@/config/site";
+import { SITO } from "@/config/site";
+import { contenuti } from "@/lib/contenuti";
 import { Segnaposto } from "@/components/ui/Segnaposto";
 
-export const metadata: Metadata = {
-  title: "Privacy",
-  description: "Informativa sul trattamento dei dati lasciati nel modulo Richiamami del sito di Bagnarino s.r.l., Alessandria.",
-  alternates: { canonical: "/privacy" },
-};
+/* Titolo e introduzione li può cambiare la titolare; il testo legale resta qui nel codice. */
+
+export async function metadatiPrivacy(anteprima?: string): Promise<Metadata> {
+  const c = await contenuti(anteprima);
+  return {
+    title: c.t("privacy.google.titolo"),
+    description: c.t("privacy.google.descrizione"),
+    alternates: { canonical: "/privacy" },
+  };
+}
 
 const H2 = ({ children }: { children: React.ReactNode }) => <h2 className="titolo-voce mt-12 mb-4">{children}</h2>;
 
-export default function Privacy() {
+export async function PaginaPrivacy({ anteprima }: { anteprima?: string }) {
+  const c = await contenuti(anteprima);
+  const { isPlus, comune } = c;
   return (
-    <article className="contenitore pt-10 pb-24 md:pt-16 md:pb-32">
-      <p className="sopratitolo">Informativa</p>
-      <h1 className="titolo-pagina mt-6 !text-[clamp(2.4rem,1.5rem+4vw,4.5rem)]">Privacy</h1>
+    <article id="privacy" className="contenitore pt-10 pb-24 md:pt-16 md:pb-32">
+      <p className="sopratitolo">{c.t("privacy.testo.sopra")}</p>
+      <h1 className="titolo-pagina mt-6 !text-[clamp(2.4rem,1.5rem+4vw,4.5rem)]">{c.t("privacy.testo.titolo")}</h1>
 
       <div className="mt-10 max-w-[38em] [&_a]:font-medium [&_li]:mt-2 [&_p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-5">
-        <p className="testo-grande">
-          Questa pagina spiega che cosa succede ai dati che lasci nel modulo «Richiamami». In breve: li usiamo solo per richiamarti.
-        </p>
+        <p className="testo-grande">{c.t("privacy.testo.introduzione")}</p>
 
         <H2>Chi tratta i dati</H2>
         <p>
-          Il titolare del trattamento è {SITO.ragioneSociale}, {SITO.indirizzoInRiga} ({SITO.indirizzo.provincia}), P. IVA {SITO.piva}. Per
+          Il titolare del trattamento è {SITO.ragioneSociale}, {c.indirizzoInRiga} ({comune.provincia}), P. IVA {SITO.piva}. Per
           qualsiasi domanda sui tuoi dati scrivi a{" "}
-          <a href={`mailto:${SITO.email}`} className="link">
-            {SITO.email}
+          <a href={`mailto:${comune.email}`} className="link">
+            {comune.email}
           </a>
           .
         </p>
@@ -56,8 +62,8 @@ export default function Privacy() {
           <p>
             I dati del promemoria li usiamo solo per contattarti prima che scada la verifica del tuo registratore, come ci hai chiesto. Puoi
             farti togliere dall’elenco in qualsiasi momento scrivendo a{" "}
-            <a href={`mailto:${SITO.email}`} className="link">
-              {SITO.email}
+            <a href={`mailto:${comune.email}`} className="link">
+              {comune.email}
             </a>
             .
           </p>
@@ -92,8 +98,8 @@ export default function Privacy() {
         <p>
           Puoi chiederci in qualsiasi momento di sapere quali dati abbiamo su di te, di correggerli, di cancellarli o di limitarne l’uso, e
           puoi opporti al trattamento. Basta scrivere a{" "}
-          <a href={`mailto:${SITO.email}`} className="link">
-            {SITO.email}
+          <a href={`mailto:${comune.email}`} className="link">
+            {comune.email}
           </a>
           . Se ritieni che i tuoi dati siano trattati in modo scorretto puoi presentare un reclamo al Garante per la protezione dei dati
           personali (

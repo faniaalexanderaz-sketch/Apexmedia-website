@@ -31,7 +31,7 @@ const token = require('./_token');
 
 const SITI = {
   coworking: { nome: 'Coworking', colore: '#5E7A5F', descrizione: 'Il sito per prenotare una postazione' },
-  srl: { nome: 'Bagnarino S.r.l.', colore: '#1B2A3A', descrizione: 'Assistenza e prodotti Olivetti' }
+  srl: { nome: 'Bagnarino s.r.l.', colore: '#1B2A3A', descrizione: 'Assistenza e prodotti Olivetti' }
 };
 const GIORNI_CESTINO = 30;
 

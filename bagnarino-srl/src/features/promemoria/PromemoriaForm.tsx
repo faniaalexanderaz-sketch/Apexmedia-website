@@ -6,7 +6,26 @@ import { traccia } from "@/lib/traccia";
 import { Button } from "@/components/ui/Button";
 import { Avviso } from "@/components/ui/Icone";
 import { useSound } from "@/components/ui/useSound";
-import { LIMITI_PROMEMORIA, MESSAGGI_PROMEMORIA as M, controllaPromemoria, dataInChiaro, leggiData, oggi, type CampiPromemoria, type ErroriPromemoria } from "./regole";
+import { LIMITI_PROMEMORIA, controllaPromemoria, dataInChiaro, leggiData, oggi, type CampiPromemoria, type ErroriPromemoria, type MessaggiPromemoria } from "./regole";
+
+export type TestiPromemoria = {
+  nome: string;
+  telefono: string;
+  telefonoEsempio: string;
+  attivita: string;
+  data: string;
+  dataAiuto: string;
+  privacyPrima: string;
+  privacyLink: string;
+  privacyDopo: string;
+  pulsante: string;
+  conferma: string;
+  prossima: string;
+  passata: string;
+  passataDopo: string;
+  connessione: string;
+  messaggi: MessaggiPromemoria;
+};
 
 const VUOTO: CampiPromemoria = { nome: "", telefono: "", attivita: "", ultima_verifica: "", privacy: false };
 const ORDINE = ["nome", "telefono", "attivita", "ultima_verifica", "privacy"] as const;
@@ -22,7 +41,8 @@ function Errore({ id, testo }: { id: string; testo?: string }) {
 }
 
 /** "Avvisami prima della scadenza": quattro campi e il consenso. */
-export function PromemoriaForm({ pagina }: { pagina: string }) {
+export function PromemoriaForm({ pagina, testi }: { pagina: string; testi: TestiPromemoria }) {
+  const M = testi.messaggi;
   const uid = useId();
   const id = (n: string) => `${uid}-${n}`;
   const { play } = useSound();
@@ -51,7 +71,7 @@ export function PromemoriaForm({ pagina }: { pagina: string }) {
   };
   const alBlur = (k: "nome" | "telefono" | "attivita" | "ultima_verifica") => {
     if (!campi[k].trim()) return;
-    const e = controllaPromemoria(campi);
+    const e = controllaPromemoria(campi, M);
     setErrori((prec) => ({ ...prec, [k]: e[k] }));
   };
 
@@ -59,7 +79,7 @@ export function PromemoriaForm({ pagina }: { pagina: string }) {
     ev.preventDefault();
     if (stato === "invio") return;
     setErroreInvio(null);
-    const e = controllaPromemoria(campi);
+    const e = controllaPromemoria(campi, M);
     setErrori(e);
     const primo = ORDINE.find((k) => e[k]);
     if (primo) {
@@ -84,7 +104,7 @@ export function PromemoriaForm({ pagina }: { pagina: string }) {
       if (dati.errori && Object.keys(dati.errori).length) setErrori(dati.errori);
       setErroreInvio(dati.messaggio ?? M.generico);
     } catch {
-      setErroreInvio("Sembra che manchi la connessione. Controlla e riprova.");
+      setErroreInvio(testi.connessione);
     }
     setStato("fermo");
   }
@@ -99,13 +119,13 @@ export function PromemoriaForm({ pagina }: { pagina: string }) {
         </svg>
         <div>
           <h3 ref={conferma} tabIndex={-1} className="titolo-voce !text-[clamp(1.5rem,1.2rem+1vw,2rem)] outline-none">
-            Fatto. Ti contatteremo prima della prossima scadenza.
+            {testi.conferma}
           </h3>
           {scadenza && (
             <p className="mono mt-4 text-[15px] text-[color:var(--testo-2)]">
-              {passata ? "Dalla data che ci hai dato, la verifica andava fatta entro il " : "Prossima verifica entro il "}
+              {passata ? testi.passata : testi.prossima}{" "}
               <span className="text-[color:var(--testo)]">{dataInChiaro(scadenza)}</span>
-              {passata ? ": ti contattiamo noi." : "."}
+              {passata ? `: ${testi.passataDopo}` : "."}
             </p>
           )}
         </div>
@@ -118,7 +138,7 @@ export function PromemoriaForm({ pagina }: { pagina: string }) {
       <div className="grid gap-x-5 gap-y-7 sm:grid-cols-2">
         <div>
           <label htmlFor={id("nome")} className="etichetta-campo">
-            Nome
+            {testi.nome}
           </label>
           <input
             id={id("nome")}
@@ -140,7 +160,7 @@ export function PromemoriaForm({ pagina }: { pagina: string }) {
         </div>
         <div>
           <label htmlFor={id("telefono")} className="etichetta-campo">
-            Telefono
+            {testi.telefono}
           </label>
           <input
             id={id("telefono")}
@@ -152,7 +172,7 @@ export function PromemoriaForm({ pagina }: { pagina: string }) {
             autoComplete="tel"
             maxLength={30}
             required
-            placeholder="347 123 4567"
+            placeholder={testi.telefonoEsempio}
             value={campi.telefono}
             onChange={(e) => imposta("telefono", e.target.value)}
             onBlur={() => alBlur("telefono")}
@@ -163,7 +183,7 @@ export function PromemoriaForm({ pagina }: { pagina: string }) {
         </div>
         <div>
           <label htmlFor={id("attivita")} className="etichetta-campo">
-            Nome dell’attività
+            {testi.attivita}
           </label>
           <input
             id={id("attivita")}
@@ -184,7 +204,7 @@ export function PromemoriaForm({ pagina }: { pagina: string }) {
         </div>
         <div>
           <label htmlFor={id("data")} className="etichetta-campo">
-            Data dell’ultima verifica
+            {testi.data}
           </label>
           <input
             id={id("data")}
@@ -204,7 +224,7 @@ export function PromemoriaForm({ pagina }: { pagina: string }) {
             <Errore id={id("data-errore")} testo={errori.ultima_verifica} />
           ) : (
             <p id={id("data-aiuto")} className="mt-2 text-[14.5px] text-[color:var(--testo-2)]">
-              La trovi sul libretto del registratore.
+              {testi.dataAiuto}
             </p>
           )}
         </div>
@@ -230,11 +250,11 @@ export function PromemoriaForm({ pagina }: { pagina: string }) {
             aria-describedby={errori.privacy ? id("privacy-errore") : undefined}
           />
           <span>
-            Ho letto l’
+            {testi.privacyPrima}
             <Link href="/privacy" className="link text-[color:var(--testo)]">
-              informativa sulla privacy
+              {testi.privacyLink}
             </Link>{" "}
-            e acconsento a essere avvisato.
+            {testi.privacyDopo}
           </span>
         </label>
         <Errore id={id("privacy-errore")} testo={errori.privacy} />
@@ -242,7 +262,7 @@ export function PromemoriaForm({ pagina }: { pagina: string }) {
 
       <div>
         <Button type="submit" variante="primary" freccia caricamento={stato === "invio"} className="max-sm:w-full" conSuono={false}>
-          Avvisami prima della scadenza
+          {testi.pulsante}
         </Button>
         {erroreInvio && (
           <p className="errore-campo mt-4" role="alert">

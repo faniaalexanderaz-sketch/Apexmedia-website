@@ -1,8 +1,10 @@
 /**
  * BAGNARINO s.r.l. — unica fonte di verità per i dati del sito.
  *
- * Ogni componente legge da qui: non scrivere mai a mano nomi, numeri o indirizzi
- * nelle pagine. Un dato che manca è un oggetto `{ daCompilare: "..." }`: il sito
+ * Qui stanno i valori di BASE (quelli che il sito mostra se la titolare non ha cambiato
+ * niente dall'app) e i dati tecnici (partita IVA, coordinate, indirizzo del sito). Le
+ * pagine NON leggono da qui: leggono da `contenuti()` (src/lib/contenuti.ts), che parte
+ * da questi valori e da src/content/modello.ts e ci mette sopra le modifiche dell'app. Un dato che manca è un oggetto `{ daCompilare: "..." }`: il sito
  * lo mostra come un riquadro tratteggiato ben visibile (componente <Segnaposto>),
  * così non va online per sbaglio e nessuno lo scambia per un dato vero.
  *
@@ -45,7 +47,7 @@ export const isDaCompilare = (v: unknown): v is DaCompilare =>
 
 /** Indirizzo pubblico del sito. Su Vercel, senza dominio, usa l'indirizzo di produzione. */
 function urlSito(): string {
-  const esplicito = process.env.NEXT_PUBLIC_SITO_URL;
+  const esplicito = process.env.NEXT_PUBLIC_SITO_URL || process.env.SITO_SRL_URL;
   if (esplicito) return esplicito.replace(/\/$/, "");
   const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
   if (vercel) return `https://${vercel}`;
@@ -91,10 +93,6 @@ export const SITO = {
   /** DOMINIO_NUOVO: si imposta con NEXT_PUBLIC_SITO_URL su Vercel */
   url: urlSito(),
   dominioDeciso: Boolean(process.env.NEXT_PUBLIC_SITO_URL),
-
-  sitoCoworking: "https://bagnarinocoworking.it",
-  /** Link verso il coworking con le UTM richieste dal brief */
-  sitoCoworkingConUtm: "https://bagnarinocoworking.it/?utm_source=sito_assistenza&utm_medium=referral",
 
   /** APERTURA. DA CONFERMARE con la cliente (vale anche per l'assistenza?). */
   apertura: "Su appuntamento, tutti i giorni",
@@ -176,8 +174,6 @@ export const SERVIZI: Servizio[] = [
   },
 ];
 
-export const serviziAttivi = () => SERVIZI.filter((s) => s.confermato);
-
 /* ---------------------------- Come funziona ---------------------------- */
 
 export const PASSI = [
@@ -247,11 +243,8 @@ export const CALCOLATRICI: Calcolatrice[] = [
   { id: "logos-912", nome: "Olivetti Logos 912", prezzo: 145, tipo: "Calcolatrice scrivente da tavolo", foto: "/calcolatrici/logos-912.jpg" },
   { id: "logos-914t", nome: "Olivetti Logos 914T", prezzo: 170, tipo: "Calcolatrice scrivente da tavolo", foto: "/calcolatrici/logos-914t.jpg" },
 ];
-/** Confermato dalla titolare (dicembre 2026): prezzi IVA compresa. Prezzo, visibilità ed "esaurita" si cambiano dall’app (src/lib/datiTitolare.ts). */
+/** Confermato dalla titolare (dicembre 2026): prezzi IVA compresa. Prezzo, visibilità ed "esaurita" si cambiano dall’app (src/lib/contenuti.ts). */
 export const NOTA_PREZZI_CALCOLATRICI = "Prezzi IVA compresa";
-
-export const testoWhatsAppCalcolatrice = (c: Calcolatrice) =>
-  `Buongiorno, vorrei informazioni sulla calcolatrice ${c.nome} (${c.prezzo} €). È disponibile?`;
 
 /* ------------------------------ Coworking ------------------------------ */
 /* Prezzi dati dalla titolare (dicembre 2026), IVA compresa. */
@@ -278,26 +271,3 @@ export const FASCE_ORARIE = [
   { id: "pomeriggio", etichetta: "Pomeriggio" },
   { id: "quando-volete", etichetta: "Quando volete" },
 ] as const;
-
-/* ------------------------------ Menu ------------------------------ */
-
-/** Voci del menu: "Prodotti" c'è solo nel piano Plus */
-export const vociMenu = () => [
-  { href: "/", etichetta: "Assistenza" },
-  { href: "/#calcolatrici", etichetta: "Calcolatrici" },
-  ...(isPlus ? [{ href: "/prodotti", etichetta: "Prodotti" }] : []),
-  { href: "/bagnarino", etichetta: "Chi siamo" },
-];
-
-/* ------------------------------ Utilità ------------------------------ */
-
-export const linkTel = (n: { e164: string } = SITO.telefono) => `tel:${n.e164}`;
-export const linkWhatsApp = (testo: string = SITO.whatsappTesto) =>
-  `https://wa.me/${SITO.whatsapp}?text=${encodeURIComponent(testo)}`;
-
-/** Garanzie sotto l'hero: l'ultima voce dipende da cosa ha confermato la cliente */
-export const garanzie = () => [
-  SITO.rapportoOlivetti,
-  "Negozio in corso Lamarmora 46",
-  SITO.rispondiamoInGiornata ? "Rispondiamo in giornata" : SITO.apertura,
-];

@@ -1,8 +1,9 @@
-import { FAQ, SITO, isDaCompilare } from "@/config/site";
+import { SITO } from "@/config/site";
+import type { Contenuti } from "@/lib/contenuti";
 
-/** LocalBusiness: tutti i valori arrivano da site.ts */
-export function localBusiness() {
-  const { indirizzo } = SITO;
+/** LocalBusiness: dati tecnici da site.ts, contatti e indirizzo da quelli aggiornati dalla titolare */
+export function localBusiness(c: Contenuti) {
+  const { comune } = c;
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -15,39 +16,38 @@ export function localBusiness() {
     url: SITO.url,
     logo: `${SITO.url}/brand/bagnarino-srl/bagnarino-srl-orizzontale.png`,
     image: `${SITO.url}/opengraph-image`,
-    telephone: SITO.telefono.e164,
-    email: SITO.email,
+    telephone: c.telefono.e164,
+    email: comune.email,
     vatID: `IT${SITO.piva}`,
     foundingDate: String(SITO.dal),
     address: {
       "@type": "PostalAddress",
-      streetAddress: indirizzo.via,
-      postalCode: indirizzo.cap,
-      addressLocality: indirizzo.citta,
-      addressRegion: indirizzo.provincia,
+      streetAddress: comune.indirizzo,
+      postalCode: comune.cap,
+      addressLocality: comune.citta,
+      addressRegion: comune.provincia,
       addressCountry: "IT",
     },
-    geo: { "@type": "GeoCoordinates", latitude: indirizzo.geo.lat, longitude: indirizzo.geo.lng },
-    hasMap: SITO.googleMapsUrl,
+    geo: { "@type": "GeoCoordinates", latitude: SITO.indirizzo.geo.lat, longitude: SITO.indirizzo.geo.lng },
+    hasMap: c.mappe.url,
     areaServed: SITO.areaServita.map((n) => ({ "@type": "AdministrativeArea", name: n })),
     contactPoint: [
-      { "@type": "ContactPoint", telephone: SITO.telefono.e164, contactType: "customer support", areaServed: "IT", availableLanguage: "it" },
-      { "@type": "ContactPoint", telephone: SITO.telefonoNegozio.e164, contactType: "sales", areaServed: "IT", availableLanguage: "it" },
+      { "@type": "ContactPoint", telephone: c.telefono.e164, contactType: "customer support", areaServed: "IT", availableLanguage: "it" },
+      { "@type": "ContactPoint", telephone: c.telefonoNegozio.e164, contactType: "sales", areaServed: "IT", availableLanguage: "it" },
     ],
-    sameAs: [SITO.sitoCoworking, ...SITO.social],
+    sameAs: [c.urlCoworking, ...c.social],
   };
 }
 
-/** FAQPage: entrano solo le domande con una risposta vera (i segnaposto restano fuori) */
-export function faqPage() {
-  const vere = FAQ.filter((f) => !isDaCompilare(f.risposta));
+/** FAQPage: le domande visibili sul sito (quelle senza risposta restano fuori) */
+export function faqPage(domande: { domanda: string; risposta: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: vere.map((f) => ({
+    mainEntity: domande.map((f) => ({
       "@type": "Question",
       name: f.domanda,
-      acceptedAnswer: { "@type": "Answer", text: f.risposta as string },
+      acceptedAnswer: { "@type": "Answer", text: f.risposta },
     })),
   };
 }

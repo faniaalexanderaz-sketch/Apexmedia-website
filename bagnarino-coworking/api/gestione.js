@@ -97,6 +97,7 @@ async function rispostaDaLink(req, t) {
 async function servePagina(req, res, nome) {
   if (nome === 'installa') { html(res, 200, pagine.installa()); return; }
   if (!disponibile()) { html(res, 503, pagine.messaggio('L’app non è ancora collegata', 'Il database non è ancora collegato. Scrivi ad Apex Media.')); return; }
+  if (nome === 'entra') { html(res, 200, pagine.entra(String(req.query.t || ''))); return; }
   if (nome === 'risposta') { html(res, 200, pagine.risposta(String(req.query.t || ''))); return; }
   if (nome === 'password') {
     const t = String(req.query.t || '');
@@ -111,7 +112,7 @@ async function servePagina(req, res, nome) {
   }
   /* l'app, e qualunque altro indirizzo sotto /gestione */
   if (!utente) {
-    const richiesta = /^\d+$/.test(String(req.query.richiesta || '')) ? '?richiesta=' + req.query.richiesta : '';
+    const richiesta = /^\d+$/.test(String(req.query.richiesta || '')) ? '?richiesta=' + req.query.richiesta : /^\d+$/.test(String(req.query.srl || '')) ? '?srl=' + req.query.srl : req.query.verifiche ? '?verifiche=1' : '';
     vai(res, '/gestione/accedi' + richiesta);
     return;
   }
@@ -213,6 +214,7 @@ module.exports = async (req, res) => {
           notifiche: Object.assign({ prenotazioni: true, richieste: true, verifiche: true }, scelte && scelte.pubblicato),
           passkey: await A.elencoPasskey(utente.id), emailAvvisi: require('./_email').emailTitolare(),
           cestino: (await q('SELECT COUNT(*)::int AS n FROM cestino WHERE scade_il >= now()'))[0].n,
+          assistenza: String(process.env.ASSISTENZA_WHATSAPP || '393515940685').replace(/\D/g, ''),
           backup: utente.ruolo === 'apex' ? await Bk.elenco() : null
         }); return;
       }

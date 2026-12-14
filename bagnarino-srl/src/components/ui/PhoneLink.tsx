@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { SITO, linkTel } from "@/config/site";
+import { useSito } from "@/components/Sito";
 import { traccia } from "@/lib/traccia";
 import { Cornetta } from "./Icone";
 
@@ -12,7 +12,7 @@ import { Cornetta } from "./Icone";
  *   Se la copia non riesce, il link apre comunque l'app del telefono.
  */
 export function PhoneLink({
-  numero = SITO.telefono,
+  numero: numeroScelto,
   className,
   icona = false,
   origine,
@@ -25,6 +25,8 @@ export function PhoneLink({
   origine: string;
   etichetta?: boolean;
 }) {
+  const { t, telefono, linkTel } = useSito();
+  const numero = numeroScelto ?? telefono;
   const [conMouse, setConMouse] = useState(false);
   const [copiato, setCopiato] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -58,7 +60,7 @@ export function PhoneLink({
     }
   };
 
-  const testoEtichetta = copiato ? "Copiato" : conMouse ? "Copia" : "Tocca per chiamare";
+  const testoEtichetta = copiato ? t("tutte.telefono.copiato") : conMouse ? t("tutte.telefono.copia") : t("tutte.telefono.tocca");
 
   return (
     <a

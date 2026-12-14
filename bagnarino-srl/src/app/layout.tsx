@@ -4,14 +4,9 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { SITO } from "@/config/site";
-import { Testata } from "@/components/layout/Testata";
-import { FasciaNegozio } from "@/components/layout/FasciaNegozio";
-import { PiedePagina } from "@/components/layout/PiedePagina";
-import { MobileActionBar } from "@/components/layout/MobileActionBar";
-import { Rivela } from "@/components/layout/Rivela";
-import { Animazioni } from "@/components/layout/Animazioni";
-import { JsonLd } from "@/components/JsonLd";
-import { localBusiness } from "@/lib/datiStrutturati";
+
+/* Qui solo il contenitore (font, statistiche): testata, piè di pagina e contenuti li mette
+   <Guscio> in (sito)/layout.tsx e, per le bozze, in anteprima/[token]/layout.tsx. */
 
 /* Tre font, tre ruoli (file ritagliati in src/app/fonts, vedi LEGGIMI.md) */
 const archivo = localFont({
@@ -72,7 +67,7 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="it" className={`${archivo.variable} ${instrument.variable} ${inter.variable} ${plex.variable}`} suppressHydrationWarning>
       <head>
@@ -81,22 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               "(function(){var c=document.documentElement.classList;c.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){c.add('gsap');setTimeout(function(){if(!c.contains('gsap-pronto'))c.remove('gsap')},3500)}})()" }} />
       </head>
       <body className="min-h-dvh">
-        <a
-          href="#contenuto"
-          className="sr-only z-[100] rounded-[4px] bg-notte px-5 py-3 font-medium text-carta focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-        >
-          Vai al contenuto
-        </a>
-        <FasciaNegozio />
-        <Testata />
-        <main id="contenuto" tabIndex={-1} className="outline-none">
-          {children}
-        </main>
-        <PiedePagina />
-        <MobileActionBar />
-        <Rivela />
-        <Animazioni />
-        <JsonLd dati={localBusiness()} />
+        {children}
         {/*
           Statistiche senza cookie: Vercel Analytics e Speed Insights non richiedono il banner.
           SE IN FUTURO si aggiungono Pixel Meta o Google Ads, qui serve il banner dei cookie

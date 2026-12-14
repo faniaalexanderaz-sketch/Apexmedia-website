@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { suona } from "@/components/ui/useSound";
+import { useSito } from "@/components/Sito";
 
 export function NavLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
   const attuale = usePathname() === href;
@@ -17,9 +18,10 @@ export function NavLink({ href, children, className }: { href: string; children:
 /** Sul telefono la testata ha spazio per un solo link: quello dell'altra pagina */
 export function NavMobile() {
   const suChiSiamo = usePathname() === "/bagnarino";
+  const { t } = useSito();
   return (
     <Link href={suChiSiamo ? "/" : "/bagnarino"} className="nav-link text-[15px]">
-      {suChiSiamo ? "Assistenza" : "Chi siamo"}
+      {suChiSiamo ? t("tutte.menu.assistenza") : t("tutte.menu.chi-siamo")}
     </Link>
   );
 }
@@ -31,6 +33,7 @@ export function NavMobile() {
  */
 export function MenuMobile({ voci }: { voci: { href: string; etichetta: string }[] }) {
   const pagina = usePathname();
+  const { t } = useSito();
   const [aperto, setAperto] = useState(false);
   const id = useId();
   const guscio = useRef<HTMLDivElement>(null);
@@ -61,7 +64,7 @@ export function MenuMobile({ voci }: { voci: { href: string; etichetta: string }
           setAperto((a) => !a);
         }}
       >
-        Menu
+        {t("tutte.menu.apri")}
         <span className="righe" aria-hidden="true" />
       </button>
       {aperto && (

@@ -13,14 +13,14 @@
    Scritto in JavaScript "vecchio stile" (niente frecce, niente
    const): deve girare anche sui Chrome di qualche anno fa.
    ============================================================= */
-var VERSIONE = 'bgn-gestione-6';
+var VERSIONE = 'bgn-gestione-7';
 /* caratteri e icone: cambiano di rado, si mettono da parte all'installazione */
 var FERMI = [
   '/fonts/hanken-grotesk-latin-wght-normal.woff2', '/fonts/fraunces-latin-standard-normal.woff2',
   '/img/app/icona-192.png', '/img/app/icona-180.png', '/img/app/distintivo-96.png'
 ];
 /* stili e script dell'app: si tengono con la loro versione */
-var CON_VERSIONE = ['/app-gestione.css', '/app-gestione.js'];
+var CON_VERSIONE = ['/app-gestione.css', '/app-gestione.js', '/app-nuova.js', '/app-siti.js', '/app-ingresso.js'];
 var SENZA_RETE = '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
   '<title>Bagnarino</title></head><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FAF6EE;color:#111922;' +
   'font:20px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;text-align:center;padding:24px;box-sizing:border-box">' +

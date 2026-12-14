@@ -3,15 +3,20 @@ import { z } from "zod";
 import { SENZA_DATABASE, richiestaRecente, salvaRichiesta, type Richiesta } from "@/lib/db";
 import { esc, inviaEmail } from "@/lib/email";
 import { ipDi, troppeRichieste } from "@/lib/limiti";
-import { ID_FASCE, ID_TIPI, LIMITI, MESSAGGI, etichettaFascia, etichettaTipo, formattaTelefono, normalizzaTelefono, telefonoValido } from "@/lib/richiesta";
+import { consegnaAlCoworking } from "@/lib/consegna";
+import { contenuti } from "@/lib/contenuti";
+import { ID_FASCE, ID_TIPI, LIMITI, etichettaFascia, etichettaTipo, formattaTelefono, normalizzaTelefono, telefonoValido, type MessaggiModulo } from "@/lib/richiesta";
 
 /**
  * POST /api/richiamami — riceve il modulo "Richiamami".
  * 1. campo esca (i bot lo riempiono, le persone non lo vedono)
  * 2. limite semplice per indirizzo IP
  * 3. controllo dei dati sul server con zod
- * 4. salvataggio su Postgres (tabella `richieste`)
- * 5. email di avviso con Resend
+ * 4. consegna all'app di gestione (POST {SITO_COWORKING_URL}/api/srl?azione=richiesta):
+ *    se riesce è il coworking a salvare e a mandare l'email, e qui abbiamo finito
+ * Ripiego, se la consegna non è configurata o non riesce:
+ * 5. salvataggio su Postgres (tabella `richieste`)
+ * 6. email di avviso con Resend
  * Se il database non risponde l'email parte lo stesso, e viceversa: il contatto si
  * perde solo se falliscono tutti e due, e in quel caso la persona lo viene a sapere.
  */
@@ -24,7 +29,9 @@ const facoltativo = (max: number) =>
     .optional()
     .transform((v) => v || null);
 
-const Schema = z.object({
+/** Gli avvisi sono quelli scelti dalla titolare (sezione "avvisi di errore" del modello) */
+const schema = (MESSAGGI: MessaggiModulo) =>
+  z.object({
   tipo: z.enum(ID_TIPI, { error: MESSAGGI.tipo }),
   nome: z.string({ error: MESSAGGI.nome }).trim().min(2, MESSAGGI.nome).max(LIMITI.nome, MESSAGGI.nome),
   telefono: z
@@ -45,9 +52,19 @@ const Schema = z.object({
   utm_source: facoltativo(120),
   utm_campaign: facoltativo(120),
   modello: facoltativo(LIMITI.modello),
-});
+  });
 
 export async function POST(req: Request) {
+  const c = await contenuti();
+  const MESSAGGI: MessaggiModulo = {
+    tipo: c.t("tutte.errori.tipo"),
+    nome: c.t("tutte.errori.nome"),
+    telefonoVuoto: c.t("tutte.errori.telefono-vuoto"),
+    telefono: c.t("tutte.errori.telefono"),
+    privacy: c.t("tutte.errori.privacy"),
+    generico: c.t("tutte.errori.generico"),
+    troppe: c.t("tutte.errori.troppe"),
+  };
   let corpo: Record<string, unknown>;
   try {
     corpo = await req.json();
@@ -63,14 +80,14 @@ export async function POST(req: Request) {
   if (troppeRichieste(ipDi(req))) return Response.json({ ok: false, messaggio: MESSAGGI.troppe }, { status: 429 });
 
   // 3. Controllo dei dati
-  const esito = Schema.safeParse(corpo);
+  const esito = schema(MESSAGGI).safeParse(corpo);
   if (!esito.success) {
     const errori: Record<string, string> = {};
     for (const p of esito.error.issues) {
       const campo = String(p.path[0] ?? "");
       if (campo && !errori[campo]) errori[campo] = p.message;
     }
-    return Response.json({ ok: false, errori, messaggio: "Controlla i campi segnati." }, { status: 422 });
+    return Response.json({ ok: false, errori, messaggio: c.t("tutte.errori.controlla") }, { status: 422 });
   }
   const d = esito.data;
   const richiesta: Richiesta = {
@@ -86,7 +103,11 @@ export async function POST(req: Request) {
     modello: d.modello,
   };
 
-  // 4. Salvataggio
+  // 4. Consegna all'app di gestione: se riesce, email e salvataggio li fa il coworking
+  const consegnata = await consegnaAlCoworking("richiesta", richiesta);
+  if (consegnata) return Response.json({ ok: true, id: consegnata.id });
+
+  // 5. Ripiego: salvataggio qui
   let id: number | null = null;
   let salvata = false;
   try {
@@ -99,7 +120,7 @@ export async function POST(req: Request) {
     console.error("Salvataggio richiesta:", e);
   }
 
-  // 5. Email di avviso
+  // 6. Ripiego: email di avviso da qui
   const { oggetto, html, testo } = componiEmail(richiesta, id, salvata);
   if (id !== null) {
     // la persona non aspetta l'email: parte dopo la risposta
@@ -126,7 +147,9 @@ function componiEmail(r: Richiesta, id: number | null, salvata: boolean) {
     ["Pagina", r.pagina_origine ?? "-"],
     ["Campagna", [r.utm_source, r.utm_campaign].filter(Boolean).join(" / ") || "-"],
   ];
-  const oggetto = `Richiamare ${r.nome} (${etichettaTipo(r.tipo).toLowerCase()}) · ${numero}`;
+  // "Da richiamare · Bar Centrale, registratore di cassa" oppure "Informazioni su d-Color MF3000 · Studio Bianchi"
+  const chi = r.attivita ?? r.nome;
+  const oggetto = r.modello ? `Informazioni su ${r.modello} · ${chi}` : `Da richiamare · ${chi}, ${etichettaTipo(r.tipo).toLowerCase()}`;
   const html = `<!doctype html><html lang="it"><body style="margin:0;background:#F1EBE0;font-family:Arial,Helvetica,sans-serif;color:#1B2A3A">
 <div style="max-width:560px;margin:0 auto;padding:32px 24px">
 <p style="font-size:13px;letter-spacing:2px;text-transform:uppercase;margin:0 0 20px;color:#5C6068">Bagnarino s.r.l. · richiesta dal sito${id ? ` n. ${id}` : ""}</p>

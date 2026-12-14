@@ -7,7 +7,11 @@
  * nelle anteprime la card mostra il bollino "da confermare", sul sito pubblico no.
  *
  * Una card con `segnaposto` è un modello ancora da compilare: si vede solo in locale e
- * nelle anteprime. Il prezzo compare solo se c'è il campo `prezzo`.
+ * nelle anteprime.
+ *
+ * Questi sono i valori di BASE: la titolare può cambiare testi, foto, ordine e prezzi
+ * dall'app (elenchi `prodotti-bn`, `prodotti-colori`, `prodotti-cassa` e prezzi
+ * `prod-<slug>` in src/content/modello.ts). Il sito li legge con daContenuti.ts.
  * Le foto stanno in public/prodotti/<slug>.webp (vedi scripts/prepara-foto.mjs).
  */
 
@@ -25,7 +29,6 @@ export type Prodotto = {
   /** /prodotti/<slug>.webp */
   foto: string;
   inEvidenza?: boolean;
-  prezzo?: string;
   /** true finché la cliente non conferma che lo vende ancora */
   daVerificare?: boolean;
   /** Modello ancora da compilare: il testo dice che cosa manca */
@@ -208,25 +211,8 @@ export const PRODOTTI: Prodotto[] = [
   },
 ];
 
-/** Sul sito pubblico i segnaposto non compaiono; in locale e nelle anteprime sì */
-export const prodottiVisibili = (bozze: boolean) => PRODOTTI.filter((p) => bozze || !p.segnaposto);
-
-/** Una categoria senza prodotti visibili non ha nemmeno il suo filtro */
-export const categorieVisibili = (bozze: boolean) => {
-  const visibili = prodottiVisibili(bozze);
-  return CATEGORIE.filter((c) => visibili.some((p) => p.categoria === c.id));
-};
-
-export const prodottiInEvidenza = () => PRODOTTI.filter((p) => p.inEvidenza && !p.segnaposto).slice(0, 3);
-
-/** MULTIFUNZIONE A COLORI · A3 */
-export const etichettaProdotto = (p: Prodotto) => {
-  const c = CATEGORIE.find((x) => x.id === p.categoria)!.etichetta;
-  return p.formato ? `${c} · ${p.formato}` : c;
-};
-
 /** Porta al modulo "Richiamami" con il tipo già scelto e il modello già scritto */
-export const linkInformazioni = (p: Prodotto) => {
+export const linkInformazioni = (p: Pick<Prodotto, "categoria" | "nome">) => {
   const tipo = p.categoria === "cassa" ? "registratore" : "altro";
   return `/?tipo=${tipo}&modello=${encodeURIComponent(p.nome)}#richiamami`;
 };

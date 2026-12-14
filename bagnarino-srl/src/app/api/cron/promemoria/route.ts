@@ -1,4 +1,6 @@
-import { GIORNI_PREAVVISO, SITO, isPlus } from "@/config/site";
+import { GIORNI_PREAVVISO, SITO } from "@/config/site";
+import { CONSEGNA_CONFIGURATA } from "@/lib/consegna";
+import { contenuti } from "@/lib/contenuti";
 import { esc, inviaEmail } from "@/lib/email";
 import { formattaTelefono } from "@/lib/richiesta";
 import { promemoriaInScadenza, segnaAvvisati } from "@/features/promemoria/db";
@@ -13,13 +15,18 @@ import { dataInChiaro, oggi } from "@/features/promemoria/regole";
  */
 export const dynamic = "force-dynamic";
 
+/** "20 gennaio" da "2027-01-20" */
+const giornoMese = (data: string) => dataInChiaro(data).replace(/\s+\d{4}$/, "");
+
 export async function GET(req: Request) {
   const segreto = process.env.CRON_SECRET;
   if (!segreto || req.headers.get("authorization") !== `Bearer ${segreto}`) {
     return Response.json({ ok: false, messaggio: "Non autorizzato" }, { status: 401 });
   }
   // Piano Base: il cron resta configurato ma non fa nulla
-  if (!isPlus) return Response.json({ ok: true, inviati: 0, nota: "piano base: promemoria spenti" });
+  // I promemoria consegnati all'app di gestione li segue il coworking: qui non c'è niente da fare
+  if (CONSEGNA_CONFIGURATA) return Response.json({ ok: true, inviati: 0, nota: "promemoria gestiti dal coworking" });
+  if (!(await contenuti()).isPlus) return Response.json({ ok: true, inviati: 0, nota: "piano base: promemoria spenti" });
 
   let righe;
   try {
@@ -42,7 +49,8 @@ export async function GET(req: Request) {
       testo: `Da richiamare: ${r.nome}, ${r.attivita}, ${formattaTelefono(r.telefono)} — ${stato} ${dataInChiaro(r.prossima_scadenza)}`,
     };
   });
-  const oggetto = voci.length === 1 ? `Verifica in scadenza: ${voci[0].attivita}` : `Verifiche in scadenza: ${voci.length} da richiamare`;
+  // "Verifica in scadenza il 20 gennaio · Tabacchi Rossi"
+  const oggetto = voci.length === 1 ? `Verifica in scadenza il ${giornoMese(voci[0].prossima_scadenza)} · ${voci[0].attivita}` : `Verifiche in scadenza · ${voci.length} da richiamare`;
   const html = `<!doctype html><html lang="it"><body style="margin:0;background:#F1EBE0;font-family:Arial,Helvetica,sans-serif;color:#1B2A3A"><div style="max-width:600px;margin:0 auto;padding:32px 24px">
 <p style="font-size:13px;letter-spacing:2px;text-transform:uppercase;margin:0 0 20px;color:#5C6068">${esc(SITO.nome)} · promemoria verifiche</p>
 <h1 style="font-size:24px;line-height:1.2;margin:0 0 18px">${voci.length === 1 ? "Una verifica in scadenza" : `${voci.length} verifiche in scadenza`}</h1>
