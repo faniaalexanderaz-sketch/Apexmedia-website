@@ -20,9 +20,10 @@ html, body { margin: 0; background: #fff; }
 body { font-family: 'Inter', system-ui, sans-serif; color: var(--testo); font-size: 12.2px; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .pagina { width: 794px; height: 1123px; padding: 40px 57px 26px; display: flex; flex-direction: column; overflow: hidden; page-break-after: always; position: relative; }
 .pagina:last-child { page-break-after: auto; }
+.pagina > * { flex-shrink: 0; }
 b, strong { font-weight: 600; color: var(--ink); }
 
-.testa { display: flex; align-items: center; gap: 22px; margin-bottom: 22px; }
+.testa { display: flex; align-items: center; gap: 22px; margin-bottom: 18px; }
 .testa img { width: 78px; height: 78px; border-radius: 50%; }
 .marchio b { display: block; font-family: 'Space Grotesk'; font-weight: 700; font-size: 17px; letter-spacing: .32em; color: var(--ink); }
 .marchio span { display: block; margin-top: 4px; font-size: 8.5px; letter-spacing: .3em; color: var(--grigio); text-transform: uppercase; }
@@ -42,7 +43,7 @@ b, strong { font-weight: 600; color: var(--ink); }
 .bianco { background: #fff; border: .7px solid #e6e1f6; box-shadow: 0 2.5px 0 #e2dcf7, 0 6px 14px rgba(107,85,200,.04); }
 .etichetta { font-size: 8.5px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--viola); margin-bottom: 9px; }
 
-.oggetto { display: flex; gap: 30px; align-items: flex-end; margin-bottom: 22px; }
+.oggetto { display: flex; gap: 30px; align-items: flex-end; margin-bottom: 18px; padding: 16px 24px; }
 .oggetto .sx { flex: 1; }
 .oggetto h2 { margin: 0 0 8px; font-family: 'Inter'; font-weight: 500; font-size: 20px; color: var(--ink); }
 .oggetto p { margin: 0; }
@@ -60,34 +61,38 @@ b, strong { font-weight: 600; color: var(--ink); }
 .browser .barra i { width: 7px; height: 7px; border-radius: 50%; background: #d9d6e2; }
 .browser .barra span { margin-left: 12px; padding: 2px 12px; border-radius: 99px; background: #fff; border: .7px solid #e6e3ef; font-size: 8.5px; color: var(--grigio); }
 .browser img { display: block; width: 100%; }
-.didascalia { margin: 8px 2px 0; font-size: 10.4px; color: var(--grigio); }
+.didascalia { margin: 7px 2px 0; font-size: 10.4px; line-height: 1.42; color: var(--grigio); }
 .didascalia b { color: var(--ink); }
 
-.telefono { width: 100%; border-radius: 22px; padding: 6px; background: #17161f; box-shadow: 0 10px 22px rgba(23,22,31,.14); }
-.telefono img { display: block; width: 100%; border-radius: 17px; }
-.telefono-tit { margin-top: 9px; font-size: 10.4px; text-align: center; color: var(--grigio); }
-.telefono-tit b { display: block; color: var(--ink); font-size: 11px; }
-
 /* novità */
-.novita { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
-.novita .riq { padding: 15px 18px 14px; }
+.novita { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px; }
+.novita .riq { padding: 11px 16px 10px; }
 .novita h3 { margin: 0 0 5px; display: flex; align-items: baseline; gap: 9px; font-family: 'Inter'; font-weight: 600; font-size: 13.4px; color: var(--ink); }
 .novita h3 em { font-style: normal; font-family: 'Space Grotesk'; font-weight: 700; font-size: 10px; color: var(--viola); letter-spacing: .08em; }
 .novita p { margin: 0; font-size: 11px; line-height: 1.5; }
 
-/* pagina 2 */
-.coppia { display: grid; grid-template-columns: 392px 1fr; gap: 20px; align-items: start; margin-bottom: 12px; }
-.prezzi-cw { padding: 16px 18px 12px; }
-.prezzi-cw img { display: block; width: 100%; }
-.app { display: grid; grid-template-columns: 1fr 126px 126px 126px; gap: 16px; align-items: start; margin-bottom: 20px; }
-.app .spiega h3 { margin: 0 0 8px; font-family: 'Inter'; font-weight: 600; font-size: 15px; line-height: 1.3; color: var(--ink); }
-.app .spiega p { margin: 0 0 9px; font-size: 11px; }
-ul.punti { list-style: none; margin: 0; padding: 0; }
-ul.punti li { position: relative; margin-bottom: 6px; padding-left: 13px; font-size: 11px; line-height: 1.42; }
-ul.punti li::before { content: ''; position: absolute; left: 0; top: 6px; width: 4.5px; height: 4.5px; border-radius: 50%; background: var(--viola); }
-.dafare { padding: 15px 22px; margin-bottom: 18px; }
-.dafare .righe { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-.dafare p { margin: 0; font-size: 11px; }
+/* pagina 2: la home pezzo per pezzo */
+.intro { margin: 0 0 14px; font-size: 11.6px; max-width: 560px; }
+.giro { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; margin-bottom: 18px; }
+.tappa .browser { border-radius: 10px; }
+.tappa .browser img { aspect-ratio: 1280 / 735; object-fit: cover; object-position: center top; }
+.tappa .browser img.basso { object-position: center bottom; }
+.tappa h3 { margin: 10px 0 2px; display: flex; align-items: baseline; gap: 8px; font-family: 'Inter'; font-weight: 600; font-size: 12.6px; color: var(--ink); }
+.tappa h3 em { font-style: normal; font-family: 'Space Grotesk'; font-weight: 700; font-size: 10px; color: var(--viola); letter-spacing: .08em; }
+.tappa p { margin: 0; font-size: 10.6px; line-height: 1.45; color: var(--grigio); }
+.azioni { display: flex; align-items: center; gap: 22px; padding: 14px 22px; }
+.azioni .etichetta { margin: 0; white-space: nowrap; }
+.azioni p { margin: 0; font-size: 11.2px; }
+
+/* pagina 3 */
+.telefoni { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 20px; }
+.telefono { width: 100%; border-radius: 22px; padding: 6px; background: #17161f; box-shadow: 0 10px 22px rgba(23,22,31,.14); }
+.telefono img { display: block; width: 100%; border-radius: 17px; }
+.telefono-tit { margin-top: 9px; font-size: 10.2px; line-height: 1.4; text-align: center; color: var(--grigio); }
+.telefono-tit b { display: block; color: var(--ink); font-size: 11.2px; }
+.dafare { padding: 15px 22px 16px; margin-bottom: 18px; }
+.dafare .righe { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px; }
+.dafare p { margin: 0; font-size: 10.8px; line-height: 1.48; }
 
 .piede { display: flex; justify-content: space-between; margin-top: auto; padding-top: 10px; border-top: .8px solid #e4e2ea; font-size: 8.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--chiaro); }
 </style>
@@ -109,7 +114,7 @@ ul.punti li::before { content: ''; position: absolute; left: 0; top: 6px; width:
     <div class="sx">
       <div class="etichetta">Riepilogo</div>
       <h2>Il sito di Bagnarino s.r.l. è online</h2>
-      <p>Un sito pensato per far chiamare il negozio: chi ha la cassa ferma trova subito il numero o lascia il suo per essere richiamato. Da questo mese ci sono anche le calcolatrici Olivetti in vendita e i prezzi aggiornati del coworking.</p>
+      <p>Un sito fatto per far chiamare il negozio: chi ha la cassa ferma trova subito il numero, scrive su WhatsApp o lascia il suo per essere richiamato. Qui lo vedi pezzo per pezzo.</p>
     </div>
     <div class="indirizzo">
       <div class="etichetta">Lo trovi qui</div>
@@ -120,31 +125,31 @@ ul.punti li::before { content: ''; position: absolute; left: 0; top: 6px; width:
 
   <div class="browser">
     <div class="barra"><i></i><i></i><i></i><span>bagnarino-srl.vercel.app</span></div>
-    <img src="riepilogo-sito/home-desk.jpg" alt="La prima pagina del sito di Bagnarino s.r.l. vista da computer">
+    <img src="riepilogo-sito/d-hero.jpg" alt="La prima pagina del sito di Bagnarino s.r.l. vista da computer">
   </div>
-  <p class="didascalia"><b>La prima pagina.</b> Il titolo dice subito cosa fate, i tasti «Chiama» e «Richiamami» sono sempre in vista. Dietro, uno sfondo leggero con calcolatrici e registratori Olivetti.</p>
+  <p class="didascalia"><b>L'apertura.</b> In alto la targa Olivetti «Concessionario ufficiale», poi il titolo che dice cosa fate e il tasto «Richiamami». Dietro, uno sfondo leggero con calcolatrici e registratori Olivetti.</p>
 
-  <div class="sezione" style="margin-top: 20px;">Cosa abbiamo aggiunto</div>
+  <div class="sezione" style="margin-top: 9px; margin-bottom: 10px;">Cosa c'è di nuovo</div>
   <div class="novita">
     <div class="riq crema">
       <h3><em>01</em>Calcolatrici Olivetti in vendita</h3>
-      <p>Logos 912 a <b>145 €</b> e Logos 914T a <b>170 €</b>, con foto vere. Il tasto apre WhatsApp con il modello e il prezzo già scritti.</p>
+      <p>Logos 912 a <b>145 €</b> e Logos 914T a <b>170 €</b>, con foto vere. Il tasto apre WhatsApp con modello e prezzo già scritti.</p>
     </div>
     <div class="riq crema">
       <h3><em>02</em>Prezzi del coworking aggiornati</h3>
-      <p>Mezza giornata 10 €, giornata 20 €, carnet da 10 ingressi 180 €, mese 240 €, postazione fissa 280 € al mese. Tutti IVA compresa.</p>
+      <p>Mezza giornata 10 €, giornata 20 €, carnet da 10 ingressi 180 €, mese 240 €, postazione fissa 280 € al mese. IVA compresa.</p>
     </div>
     <div class="riq bianco">
-      <h3><em>03</em>Il logo con la B originale</h3>
-      <p>La stessa B di Bagnarino Coworking, così i due siti si riconoscono come una sola famiglia.</p>
+      <h3><em>03</em>Logo con la B originale e targa Olivetti</h3>
+      <p>La stessa B di Bagnarino Coworking, e il marchio Olivetti ufficiale in cima alla prima pagina.</p>
     </div>
     <div class="riq bianco">
-      <h3><em>04</em>Via le stampanti</h3>
-      <p>Le stampanti non compaiono più, né su questo sito né su bagnarinocoworking.it.</p>
+      <h3><em>04</em>Testi riscritti, stampanti tolte</h3>
+      <p>Frasi più chiare, con le parole che la gente cerca su Google. Le stampanti non compaiono più su nessuno dei due siti.</p>
     </div>
   </div>
 
-  <div class="piede"><span>Apex Media · Alessandria</span><span>Il nuovo sito · Bagnarino s.r.l. · 1 / 2</span></div>
+  <div class="piede"><span>Apex Media · Alessandria</span><span>Il nuovo sito · Bagnarino s.r.l. · 1 / 3</span></div>
 </section>
 
 <!-- PAGINA 2 -->
@@ -155,57 +160,102 @@ ul.punti li::before { content: ''; position: absolute; left: 0; top: 6px; width:
     <div class="titolo"><h1>Il nuovo sito</h1></div>
   </div>
 
-  <div class="sezione">Le calcolatrici e i prezzi</div>
-  <div class="coppia">
-    <div>
-      <div class="browser">
-        <img src="riepilogo-sito/calc-sez.jpg" alt="La sezione delle calcolatrici Olivetti con i prezzi">
-      </div>
-      <p class="didascalia"><b>Calcolatrici.</b> Se una finisce, sul sito compare «Esaurita» e il tasto diventa «Chiedi quando torna».</p>
+  <div class="sezione">La prima pagina, dall'alto in basso</div>
+  <p class="intro">Chi arriva sul sito scorre queste sei parti, in quest'ordine. Ognuna risponde a una domanda del cliente e lo porta a contattare il negozio.</p>
+  <div class="giro">
+    <div class="tappa">
+      <div class="browser"><img src="riepilogo-sito/v-servizi.jpg" alt="La sezione dei servizi"></div>
+      <h3><em>1</em>Cosa fate</h3>
+      <p>Registratori di cassa telematici, assistenza e riparazione, rotoli e consumabili: tre voci, una frase ciascuna.</p>
     </div>
-    <div>
-      <div class="riq bianco prezzi-cw">
-        <img src="riepilogo-sito/cowork-prezzi.jpg" alt="I prezzi del coworking nella pagina Bagnarino">
-      </div>
-      <p class="didascalia"><b>Coworking.</b> I prezzi arrivano dal sito del coworking: li cambi in un posto e si aggiornano su tutti e due.</p>
+    <div class="tappa">
+      <div class="browser"><img class="basso" src="riepilogo-sito/v-calc.jpg" alt="Le calcolatrici Olivetti con i prezzi"></div>
+      <h3><em>2</em>Le calcolatrici</h3>
+      <p>Foto, prezzo grande e un tasto solo: «Chiedila su WhatsApp». Se una finisce compare «Esaurita».</p>
+    </div>
+    <div class="tappa">
+      <div class="browser"><img src="riepilogo-sito/v-come.jpg" alt="I tre passaggi"></div>
+      <h3><em>3</em>Come funziona</h3>
+      <p>Tre passaggi: chiami o lasci il numero, capite il problema, la cassa riparte. Tempi e costo detti prima.</p>
+    </div>
+    <div class="tappa">
+      <div class="browser"><img src="riepilogo-sito/v-modulo.jpg" alt="Il modulo Richiamami"></div>
+      <h3><em>4</em>Il modulo «Richiamami»</h3>
+      <p>Nome e telefono bastano. La richiesta arriva per email al negozio. Di fianco, il numero grande per chi vuole parlare subito.</p>
+    </div>
+    <div class="tappa">
+      <div class="browser"><img src="riepilogo-sito/v-faq.jpg" alt="Le domande frequenti"></div>
+      <h3><em>5</em>Le domande</h3>
+      <p>Costo dell’intervento, calcolatrici, dove siete, verifica periodica. Solo risposte già confermate.</p>
+    </div>
+    <div class="tappa">
+      <div class="browser"><img src="riepilogo-sito/v-negozio.jpg" alt="Il rimando al negozio e al coworking"></div>
+      <h3><em>6</em>Negozio e coworking</h3>
+      <p>La foto dell’ingresso e il rimando al coworking, con i prezzi di partenza e il tasto per prenotare.</p>
     </div>
   </div>
 
-  <div class="sezione">Lo cambi tu, dal telefono</div>
-  <div class="app">
-    <div class="spiega">
-      <h3>Nell'app del coworking c'è «Il mio sito»</h3>
-      <p>Tasti grandi, una cosa per schermata. Quello che salvi si vede sui siti entro un minuto.</p>
-      <ul class="punti">
-        <li>Negozio aperto o chiuso, con una frase per i clienti</li>
-        <li>Prezzi del coworking</li>
-        <li>Prezzi delle calcolatrici, «Esaurita» o nascosta</li>
-        <li>Titoli e frasi dei due siti</li>
-      </ul>
+  <div class="riq crema azioni">
+    <div class="etichetta">Sempre in vista</div>
+    <p>Su ogni schermo il cliente ha a portata di dito le tre azioni che contano: <b>Chiama</b>, <b>WhatsApp</b> e <b>Richiamami</b>.</p>
+  </div>
+
+  <div class="piede"><span>Apex Media · Alessandria</span><span>Il nuovo sito · Bagnarino s.r.l. · 2 / 3</span></div>
+</section>
+
+<!-- PAGINA 3 -->
+<section class="pagina">
+  <div class="testa piccola">
+    <img src="stile/apex-logo.png" alt="Apex Media">
+    <div class="marchio"><b>APEX MEDIA</b><span>Performance agency</span></div>
+    <div class="titolo"><h1>Il nuovo sito</h1></div>
+  </div>
+
+  <div class="sezione">Sul telefono</div>
+  <div class="telefoni">
+    <div>
+      <div class="telefono"><img src="riepilogo-sito/m-hero.jpg" alt="La prima pagina sul telefono"></div>
+      <div class="telefono-tit"><b>L’apertura</b>Tre tasti fissi in basso</div>
     </div>
     <div>
-      <div class="telefono"><img src="riepilogo-sito/home-mob.jpg" alt="Il sito visto dal telefono"></div>
-      <div class="telefono-tit"><b>Il sito sul telefono</b>Tre tasti in basso</div>
+      <div class="telefono"><img src="riepilogo-sito/m-calc.jpg" alt="Una calcolatrice sul telefono"></div>
+      <div class="telefono-tit"><b>Le calcolatrici</b>Prezzo e WhatsApp</div>
     </div>
     <div>
-      <div class="telefono"><img src="riepilogo-sito/app-sito.jpg" alt="La schermata Il mio sito nell'app"></div>
-      <div class="telefono-tit"><b>Il mio sito</b>Tutto da un tocco</div>
+      <div class="telefono"><img src="riepilogo-sito/m-modulo.jpg" alt="Il modulo Richiamami sul telefono"></div>
+      <div class="telefono-tit"><b>Richiamami</b>Scelte grandi, pochi campi</div>
     </div>
     <div>
-      <div class="telefono"><img src="riepilogo-sito/app-negozio.jpg" alt="La schermata per aprire o chiudere il negozio"></div>
-      <div class="telefono-tit"><b>Negozio</b>Aperto o chiuso</div>
+      <div class="telefono"><img src="riepilogo-sito/m-cowork.jpg" alt="I prezzi del coworking sul telefono"></div>
+      <div class="telefono-tit"><b>Coworking</b>Prezzi e prenotazione</div>
+    </div>
+  </div>
+
+  <div class="sezione">La pagina «Chi siamo»</div>
+  <div class="giro">
+    <div class="tappa">
+      <div class="browser"><img src="riepilogo-sito/v-chisiamo.jpg" alt="L’apertura della pagina Chi siamo"></div>
+      <h3><em>A</em>Chi siete, dal 1983</h3>
+      <p>Il negozio, Marcella e le tre cose che fate: assistenza Olivetti, negozio e coworking.</p>
+    </div>
+    <div class="tappa">
+      <div class="browser"><img src="riepilogo-sito/v-dove.jpg" alt="La sezione Dove siamo"></div>
+      <h3><em>B</em>Dove siete</h3>
+      <p>Indirizzo grande, telefoni, tasto «Indicazioni» e la mappa di Google.</p>
     </div>
   </div>
 
   <div class="riq lav dafare">
     <div class="etichetta">Da fare insieme</div>
     <div class="righe">
-      <p><b>Postazione fissa a 280 €.</b> Su bagnarinocoworking.it oggi risulta 290 €: dall'app, Il mio sito → Prezzi → Postazione fissa, si corregge in un minuto.</p>
-      <p><b>Foto del coworking.</b> Nella pagina del coworking c'è ancora lo spazio vuoto per una foto delle postazioni: appena c'è, la mettiamo.</p>
+      <p><b>Postazione fissa a 280 €.</b> Su bagnarinocoworking.it oggi risulta 290 €: si corregge dall'area riservata, in un minuto.</p>
+      <p><b>Due foto.</b> Marcella al banco e una postazione del coworking: nelle pagine c'è già lo spazio pronto.</p>
+      <p><b>La dicitura Olivetti.</b> Sul sito c'è «Concessionario ufficiale»: va confermato che è quella giusta.</p>
+      <p><b>Tre risposte.</b> Quali marche seguite, se venite voi dal cliente, fin dove arrivate in provincia: appena le abbiamo, tornano tra le domande.</p>
     </div>
   </div>
 
-  <div class="piede"><span>Apex Media · Alessandria</span><span>Il nuovo sito · Bagnarino s.r.l. · 2 / 2</span></div>
+  <div class="piede"><span>Apex Media · Alessandria</span><span>Il nuovo sito · Bagnarino s.r.l. · 3 / 3</span></div>
 </section>
 
 </body>

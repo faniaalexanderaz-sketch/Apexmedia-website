@@ -35,7 +35,7 @@ export default async function ChiSiamo() {
           <div className="col-span-12 lg:col-span-7">
             <p className="sopratitolo entra-subito">Chi siamo · {SITO.citta}, dal {SITO.dal}</p>
             <h1 id="titolo-pagina" className="titolo-pagina entra-subito mt-6 !text-[clamp(2.3rem,1.35rem+4.1vw,5.25rem)] md:mt-8">
-              <span className="block">{SITO.nome}</span> Registratori di cassa ad {SITO.citta}, dal {SITO.dal}.
+              <span className="block">{SITO.nome}</span> {`Registratori di cassa ad ${SITO.citta},\u00a0dal\u00a0${SITO.dal}.`}
             </h1>
             <p className="testo-grande misura entra-subito ritardo mt-8 md:mt-10">
               {SITO.nomeBreve} è gestito da {SITO.referenteNome}. Qui trovi registratori di cassa Olivetti, calcolatrici e consumabili,
