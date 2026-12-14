@@ -13,9 +13,14 @@ import { AlcuniModelli } from "@/features/prodotti/AlcuniModelli";
 import { PromemoriaCompatto } from "@/features/promemoria/Promemoria";
 
 export const metadata: Metadata = {
-  title: { absolute: "Assistenza registratori di cassa Olivetti ad Alessandria | Bagnarino s.r.l." },
+  title: { absolute: "Registratori di cassa ad Alessandria: assistenza Olivetti | Bagnarino s.r.l." },
   description:
-    "Cassa ferma? Lasciaci il numero: ti richiamiamo noi. Vendita e assistenza di registratori telematici e calcolatrici Olivetti ad Alessandria.",
+    "Assistenza, vendita e riparazione di registratori di cassa telematici Olivetti ad Alessandria, in corso Lamarmora 46 dal 1983. Chiama o ti richiamiamo noi.",
+  openGraph: {
+    title: "Registratori di cassa ad Alessandria: assistenza Olivetti | Bagnarino s.r.l.",
+    description: "Cassa ferma? Ti risponde il negozio, non un call center. Corso Lamarmora 46, Alessandria.",
+    url: "/",
+  },
   alternates: { canonical: "/" },
 };
 

@@ -21,10 +21,10 @@ export async function BandaNegozio() {
         <div className="col-span-12 md:col-span-7 md:col-start-7 lg:col-span-7 lg:col-start-6">
           <p className="sopratitolo mb-5">Negozio e coworking</p>
           <h2 id="titolo-negozio" className="titolo-sezione !text-[clamp(1.9rem,1.2rem+2.6vw,3.5rem)]" data-rivela="">
-            {SITO.nomeBreve} è anche un negozio e uno spazio di coworking in centro.
+            Nello stesso indirizzo c’è anche il coworking.
           </h2>
           <p className="mt-5 text-[17px] text-[color:var(--testo-2)]">
-            Coworking da {prezziCoworking[0].prezzo} € la mezza giornata, {prezziCoworking[1].prezzo} € la giornata, IVA compresa.
+            Postazioni da {prezziCoworking[0].prezzo} € la mezza giornata e {prezziCoworking[1].prezzo} € la giornata, IVA compresa. Si prenota online.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button href="/bagnarino" variante="secondary" freccia>

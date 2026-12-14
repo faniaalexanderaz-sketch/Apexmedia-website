@@ -8,7 +8,7 @@ export function Servizi() {
     <section className="sezione" aria-labelledby="titolo-servizi">
       <div className="contenitore">
         <div className="griglia gap-y-10">
-          <SectionHeading id="titolo-servizi" sopra="Servizi" titolo="Di cosa ci occupiamo" className="col-span-12 lg:col-span-4" />
+          <SectionHeading id="titolo-servizi" sopra="Servizi" titolo="Tutto per il registratore di cassa, in un posto solo." className="col-span-12 lg:col-span-4" />
 
           {/* Lista editoriale a due colonne: numero in mono, titolo, una frase */}
           <ol className="col-span-12 grid gap-x-[var(--colonna-gap)] sm:grid-cols-2 lg:col-span-7 lg:col-start-6">

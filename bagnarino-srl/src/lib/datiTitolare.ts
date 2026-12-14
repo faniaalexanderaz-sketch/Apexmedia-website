@@ -30,9 +30,9 @@ export type DatiTitolare = {
 };
 
 const TESTI_BASE = {
-  gancio: "Cassa ferma? Ti richiamiamo noi.",
+  gancio: "Cassa ferma? Ti risponde il negozio, non un call center.",
   descrizione:
-    "Vendita, assistenza e manutenzione di registratori di cassa telematici Olivetti. Un riferimento in città, con una persona che risponde.",
+    "Vendita, installazione e riparazione di registratori di cassa telematici Olivetti ad Alessandria. In negozio anche calcolatrici, rotoli di carta e consumabili.",
 };
 
 const numero = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? v : null);

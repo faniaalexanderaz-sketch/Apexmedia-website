@@ -1452,3 +1452,65 @@ html.gsap main .foto {
   .hero-partner { gap: 10px; padding-right: 12px; }
   .hero-partner-testo { padding-left: 10px; font-size: 11.5px; letter-spacing: 0.04em; }
 }
+
+/* ------------------------------------------------------------------ */
+/* TELEFONO: carattere stile Apple. Sull'iPhone è San Francisco vero    */
+/* (-apple-system), sugli altri Inter. Titoli molto spessi e stretti,   */
+/* testo regolare e pulito: il contrasto spesso/fine fa il carattere.  */
+/* ------------------------------------------------------------------ */
+@media (max-width: 767px) {
+  :root {
+    --font-telefono: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+    --font-display: var(--font-telefono);
+    --font-sans: var(--font-telefono);
+    --font-mono: var(--font-telefono);
+  }
+  body {
+    letter-spacing: -0.006em;
+    -webkit-font-smoothing: antialiased;
+  }
+  .titolo-hero {
+    font-weight: 800;
+    font-stretch: 100%;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+  .hero-marca {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+  .hero-gancio {
+    font-weight: 700;
+    font-stretch: 100%;
+    letter-spacing: -0.03em;
+  }
+  .titolo-pagina,
+  .titolo-sezione {
+    font-weight: 800;
+    font-stretch: 100%;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .titolo-voce {
+    font-weight: 700;
+    font-stretch: 100%;
+    letter-spacing: -0.022em;
+  }
+  .testo-grande {
+    font-weight: 400;
+    letter-spacing: -0.012em;
+  }
+  /* Etichette in maiuscolo: più leggere e spaziate, come le didascalie Apple */
+  .sopratitolo,
+  .hero-partner-testo {
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+  .mono,
+  .numeri {
+    font-variant-numeric: tabular-nums;
+  }
+  [class*="font-stretch"] {
+    font-stretch: 100% !important;
+  }
+}

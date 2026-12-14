@@ -29,6 +29,18 @@ const instrument = localFont({
   fallback: ["Helvetica Neue", "Arial", "sans-serif"],
 });
 
+/* Sul telefono: San Francisco dell'iPhone (carattere di sistema, non si scarica) e,
+   sugli altri telefoni, Inter, il carattere libero più vicino. Non si precarica:
+   lo scarica solo chi ne ha bisogno. */
+const inter = localFont({
+  variable: "--font-inter",
+  src: [{ path: "./fonts/inter-variabile.woff2", weight: "100 900", style: "normal" }],
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  fallback: ["Helvetica Neue", "Arial", "sans-serif"],
+});
+
 const plex = localFont({
   variable: "--font-plex",
   src: [
@@ -62,7 +74,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="it" className={`${archivo.variable} ${instrument.variable} ${plex.variable}`} suppressHydrationWarning>
+    <html lang="it" className={`${archivo.variable} ${instrument.variable} ${inter.variable} ${plex.variable}`} suppressHydrationWarning>
       <head>
         {/* Con JavaScript i titoli possono entrare animati; senza, restano semplicemente visibili */}
         <script dangerouslySetInnerHTML={{ __html:

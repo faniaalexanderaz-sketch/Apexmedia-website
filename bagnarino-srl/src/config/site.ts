@@ -140,14 +140,14 @@ export const SERVIZI: Servizio[] = [
   {
     id: "registratori",
     titolo: "Registratori di cassa telematici",
-    testo: "Scelta del modello giusto per la tua attività, installazione e attivazione.",
+    testo: "Ti aiutiamo a scegliere il modello Olivetti adatto alla tua attività, poi lo installiamo e lo attiviamo.",
     confermato: true,
     olivetti: true,
   },
   {
     id: "assistenza",
-    titolo: "Assistenza e riparazioni",
-    testo: "Quando la cassa si blocca o dà errore, ti diciamo subito cosa fare e se serve un intervento.",
+    titolo: "Assistenza e riparazione",
+    testo: "La cassa si blocca, dà errore o non stampa? Ci dici cosa vedi sul display e capiamo subito se si risolve al telefono o serve un intervento.",
     confermato: true,
   },
   {
@@ -164,8 +164,8 @@ export const SERVIZI: Servizio[] = [
   },
   {
     id: "consumabili",
-    titolo: "Carta, rotoli e consumabili",
-    testo: "Li trovi in negozio, senza ordinare online e aspettare.",
+    titolo: "Rotoli di carta e consumabili",
+    testo: "Li trovi in negozio in corso Lamarmora: passi, li prendi e riparti, senza ordinare online e aspettare il corriere.",
     confermato: true,
   },
   {
@@ -181,9 +181,9 @@ export const serviziAttivi = () => SERVIZI.filter((s) => s.confermato);
 /* ---------------------------- Come funziona ---------------------------- */
 
 export const PASSI = [
-  { titolo: "Ci lasci il numero", testo: "Due campi, trenta secondi." },
-  { titolo: "Ti richiamiamo", testo: "Ci spieghi il problema e capiamo insieme se si risolve al telefono." },
-  { titolo: "Lo sistemiamo", testo: "In negozio o da te, con tempi chiari prima di iniziare." },
+  { titolo: "Chiami o lasci il numero", testo: "Dal telefono basta un tocco. Dal computer scrivi nome e numero: trenta secondi." },
+  { titolo: "Capiamo il problema", testo: "Ci racconti cosa fa la cassa e vediamo insieme se si risolve già al telefono." },
+  { titolo: "La rimettiamo in funzione", testo: "Prima di iniziare ti diciamo tempi e costo. Nessuna sorpresa a fine lavoro." },
 ] as const;
 
 /* ------------------------------- FAQ ------------------------------- */
@@ -205,6 +205,16 @@ export const FAQ: Domanda[] = [
       "Dipende dal problema: te lo diciamo al telefono prima di fare qualsiasi cosa, così non ci sono sorprese.",
   },
   {
+    domanda: "Vendete anche calcolatrici Olivetti?",
+    risposta:
+      "Sì: in negozio ci sono le calcolatrici scriventi Olivetti Logos 912 e Logos 914T. Trovi i prezzi in questa pagina; scrivici su WhatsApp e ti diciamo se sono disponibili.",
+  },
+  {
+    domanda: "Dove si trova il negozio?",
+    risposta:
+      "In corso Lamarmora 46 ad Alessandria, dal 1983. Si riceve su appuntamento tutti i giorni: chiama prima di passare, così ti aspettiamo.",
+  },
+  {
     domanda: "Ogni quanto va fatta la verificazione periodica?",
     // Verificato: Provvedimento Agenzia delle Entrate n. 182017 del 28/10/2016, punto 1.7
     // ("periodicità biennale") e chiarimenti AdE di aprile 2019 (prima verifica all'attivazione).
@@ -221,9 +231,10 @@ export const FAQ: Domanda[] = [
 
 export const NEGOZIO = {
   /** Cosa si trova in negozio: elenco da compilare con la cliente */
-  cosaSiTrova: daCompilare(
-    "Elenco da chiedere a Marcella: cosa si trova in negozio (marche, macchine per l’ufficio, accessori, carta…)",
-  ) as Testo,
+  /* Solo cose già confermate: registratori Olivetti, calcolatrici, rotoli e consumabili.
+     Da allargare quando Marcella manda l'elenco completo (marche, accessori…). */
+  cosaSiTrova:
+    "Registratori di cassa telematici Olivetti, calcolatrici scriventi, rotoli di carta e consumabili per la cassa. Passi, chiedi e lo trovi al banco." as Testo,
 };
 
 /* ------------------------ Calcolatrici in vendita ------------------------ */
@@ -287,6 +298,6 @@ export const linkWhatsApp = (testo: string = SITO.whatsappTesto) =>
 /** Garanzie sotto l'hero: l'ultima voce dipende da cosa ha confermato la cliente */
 export const garanzie = () => [
   SITO.rapportoOlivetti,
-  "Ad Alessandria, non un call center",
+  "Negozio in corso Lamarmora 46",
   SITO.rispondiamoInGiornata ? "Rispondiamo in giornata" : SITO.apertura,
 ];

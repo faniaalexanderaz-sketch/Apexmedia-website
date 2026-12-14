@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { NOTA_PREZZI_CALCOLATRICI, linkWhatsApp, testoWhatsAppCalcolatrice } from "@/config/site";
+import { NOTA_PREZZI_CALCOLATRICI, SITO, linkWhatsApp, testoWhatsAppCalcolatrice } from "@/config/site";
+import { JsonLd } from "@/components/JsonLd";
 import { datiTitolare } from "@/lib/datiTitolare";
 import { Button } from "@/components/ui/Button";
 import { Messaggio } from "@/components/ui/Icone";
@@ -23,7 +24,7 @@ export async function Calcolatrici() {
             </h2>
           </div>
           <p className="col-span-12 max-w-[30em] text-[17px] lg:col-span-4 lg:col-start-9 calcolatrici-testo">
-            Scrivici su WhatsApp il modello che ti interessa: ti confermiamo la disponibilità e la tieni da parte in negozio.
+            Scegli il modello e scrivici su WhatsApp: ti confermiamo se c’è e te la teniamo da parte in corso Lamarmora.
           </p>
         </div>
 
@@ -72,6 +73,28 @@ export async function Calcolatrici() {
           ))}
         </ul>
       </div>
+      {/* Google: prezzo e disponibilità di ogni calcolatrice (gli stessi valori che cambia la titolare) */}
+      {calcolatrici.map((c) => (
+        <JsonLd
+          key={c.id}
+          dati={{
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: c.nome,
+            description: `${c.tipo} ${c.nome}, in vendita da ${SITO.nome} ad ${SITO.citta}.`,
+            image: `${SITO.url}${c.foto}`,
+            brand: { "@type": "Brand", name: "Olivetti" },
+            offers: {
+              "@type": "Offer",
+              price: c.prezzo,
+              priceCurrency: "EUR",
+              availability: c.esaurita ? "https://schema.org/OutOfStock" : "https://schema.org/InStoreOnly",
+              url: `${SITO.url}/#calcolatrici`,
+              seller: { "@id": `${SITO.url}/#azienda` },
+            },
+          }}
+        />
+      ))}
     </section>
   );
 }

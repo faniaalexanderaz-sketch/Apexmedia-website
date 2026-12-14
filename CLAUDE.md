@@ -73,7 +73,9 @@ Titolo della home voluto da Alex: "Bagnarino s.r.l. Assistenza registratori di c
 originale di bagnarinocoworking.it, alta due righe (variante 3 di `strumenti/logo.py`). Negozio
 aperto/chiuso, calcolatrici, frasi in alto e prezzi coworking li cambia la titolare dall'app del
 coworking (`/gestione` → Il mio sito) e il sito li legge ogni minuto (`src/lib/datiTitolare.ts`). Colori: carta
-#F1EBE0, inchiostro #1B2A3A, ocra #C9973B; titoli Archivo, testi Instrument Sans, dati IBM Plex Mono.
+#F1EBE0, inchiostro #1B2A3A, ocra #C9973B; titoli Archivo, testi Instrument Sans, dati IBM Plex Mono (computer).
+Sul telefono (sotto 768 px) tutto in stile Apple: San Francisco di sistema sull'iPhone, Inter (`fonts/inter-variabile.woff2`)
+altrove, titoli 800 stretti; blocco "TELEFONO" in fondo a `globals.css`. Le FAQ senza risposta (`daCompilare`) non vanno online.
 Marchio Olivetti ufficiale, non ritoccarlo. In cima alla home c'è la targa "Olivetti · Concessionario ufficiale"
 (`hero-partner` in `home/Hero.tsx`, testo da `SITO.rapportoOlivetti`, dicitura ancora da confermare con la titolare).
 

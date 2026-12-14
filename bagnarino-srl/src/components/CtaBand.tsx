@@ -18,7 +18,7 @@ export function CtaBand({ pagina }: { pagina: string }) {
             Lasciaci il numero, ti richiamiamo noi.
           </h2>
           <p className="testo-grande mt-6 max-w-[24em] text-[color:var(--testo-2)]">
-            Nessun impegno. Ti chiamiamo per capire il problema e dirti come lo risolviamo.
+            Nessun impegno. Ti chiamiamo, capiamo il problema e ti diciamo come lo risolviamo e quanto costa.
           </p>
         </div>
 

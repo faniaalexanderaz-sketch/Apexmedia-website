@@ -12,9 +12,14 @@ import { PhoneLink } from "@/components/ui/PhoneLink";
 import { Valore } from "@/components/ui/Segnaposto";
 
 export const metadata: Metadata = {
-  title: { absolute: "Bagnarino s.r.l. — Registratori di cassa e coworking ad Alessandria" },
+  title: { absolute: "Chi siamo: negozio Olivetti e coworking in corso Lamarmora | Bagnarino s.r.l." },
   description:
-    "Bagnarino è in corso Lamarmora 46 ad Alessandria: registratori di cassa, calcolatrici e consumabili, assistenza e uno spazio di coworking su prenotazione.",
+    "Dal 1983 in corso Lamarmora 46 ad Alessandria: registratori di cassa Olivetti, calcolatrici, rotoli e consumabili, assistenza e coworking su prenotazione.",
+  openGraph: {
+    title: "Chi siamo | Bagnarino s.r.l., Alessandria",
+    description: "Registratori di cassa Olivetti, assistenza e coworking in corso Lamarmora 46, dal 1983.",
+    url: "/bagnarino",
+  },
   alternates: { canonical: "/bagnarino" },
 };
 
@@ -33,8 +38,8 @@ export default async function ChiSiamo() {
               <span className="block">{SITO.nome}</span> Registratori di cassa ad {SITO.citta}, dal {SITO.dal}.
             </h1>
             <p className="testo-grande misura entra-subito ritardo mt-8 md:mt-10">
-              {SITO.nomeBreve} è gestito da {SITO.referenteNome}. Qui trovi registratori di cassa, calcolatrici e consumabili, l’assistenza
-              per farli funzionare e uno spazio dove lavorare in tranquillità.
+              {SITO.nomeBreve} è gestito da {SITO.referenteNome}. Qui trovi registratori di cassa Olivetti, calcolatrici e consumabili,
+              l’assistenza per farli funzionare e uno spazio dove lavorare in tranquillità.
             </p>
           </div>
           <div className="col-span-12 sm:col-span-8 lg:col-span-4 lg:col-start-9">
@@ -54,7 +59,7 @@ export default async function ChiSiamo() {
         <div className="contenitore">
           <p className="sopratitolo mb-5 md:mb-6">Cosa facciamo</p>
           <h2 id="titolo-cose" className="titolo-sezione" data-rivela="">
-            Tre cose, sotto lo stesso tetto.
+            Tre cose, allo stesso indirizzo.
           </h2>
 
           <div className="mt-14 md:mt-20">
@@ -68,8 +73,8 @@ export default async function ChiSiamo() {
                   <h3 className="titolo-sezione !text-[clamp(1.75rem,1.2rem+2vw,2.75rem)]">Assistenza Olivetti</h3>
                 </div>
                 <p className="misura mt-5 text-[color:var(--testo-2)]">
-                  Registratori di cassa telematici: scegliamo insieme il modello, lo installiamo e lo rimettiamo in funzione
-                  quando si ferma.
+                  Registratori di cassa telematici: scegliamo insieme il modello, lo installiamo, lo attiviamo e lo
+                  rimettiamo in funzione quando si ferma.
                 </p>
                 <p className="mt-6 flex items-center gap-3 text-[15px] text-[color:var(--testo-2)]">
                   <MarchioOlivetti altezza={20} />

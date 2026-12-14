@@ -10,7 +10,8 @@ export function localBusiness() {
     name: SITO.nome,
     legalName: SITO.ragioneSociale,
     description:
-      "Vendita, assistenza e manutenzione di registratori di cassa telematici e calcolatrici Olivetti ad Alessandria.",
+      "Vendita, installazione, assistenza e riparazione di registratori di cassa telematici Olivetti ad Alessandria; calcolatrici scriventi, rotoli di carta e consumabili.",
+    knowsAbout: ["Registratori di cassa telematici", "Assistenza registratori di cassa", "Olivetti", "Calcolatrici scriventi"],
     url: SITO.url,
     logo: `${SITO.url}/brand/bagnarino-srl/bagnarino-srl-orizzontale.png`,
     image: `${SITO.url}/opengraph-image`,

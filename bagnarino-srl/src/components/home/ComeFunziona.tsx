@@ -5,7 +5,7 @@ export function ComeFunziona() {
   return (
     <section className="sezione border-t border-[var(--linea)]" aria-labelledby="titolo-come">
       <div className="contenitore">
-        <SectionHeading id="titolo-come" sopra="Come funziona" titolo="Tre passaggi, senza giri." />
+        <SectionHeading id="titolo-come" sopra="Come funziona" titolo="Dalla chiamata alla cassa che riparte." />
 
         <ol className="mt-12 grid gap-x-[var(--colonna-gap)] md:mt-16 md:grid-cols-3">
           {PASSI.map((p, i) => (
