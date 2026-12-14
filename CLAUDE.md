@@ -74,7 +74,8 @@ originale di bagnarinocoworking.it, alta due righe (variante 3 di `strumenti/log
 aperto/chiuso, calcolatrici, frasi in alto e prezzi coworking li cambia la titolare dall'app del
 coworking (`/gestione` → Il mio sito) e il sito li legge ogni minuto (`src/lib/datiTitolare.ts`). Colori: carta
 #F1EBE0, inchiostro #1B2A3A, ocra #C9973B; titoli Archivo, testi Instrument Sans, dati IBM Plex Mono.
-Marchio Olivetti ufficiale, non ritoccarlo.
+Marchio Olivetti ufficiale, non ritoccarlo. In cima alla home c'è la targa "Olivetti · Concessionario ufficiale"
+(`hero-partner` in `home/Hero.tsx`, testo da `SITO.rapportoOlivetti`, dicitura ancora da confermare con la titolare).
 
 ## Studio (`/studio`)
 

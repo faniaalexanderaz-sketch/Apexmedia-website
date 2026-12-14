@@ -20,7 +20,15 @@ export async function Hero() {
         {/* Testo a sinistra; le macchine Olivetti si vedono nello sfondo */}
         <div className="hero-sfondo griglia items-start gap-y-12">
           <div className="relative col-span-12 lg:col-span-7 xl:col-span-8">
-            <p className="sopratitolo entra-subito">
+            {/* Targa da concessionario: il marchio Olivetti ufficiale si vede subito */}
+            <p className="hero-partner entra-subito" aria-label={SITO.rapportoOlivetti}>
+              <MarchioOlivetti altezza={28} className="hero-partner-marchio" />
+              <span className="hero-partner-testo" aria-hidden="true">
+                {SITO.rapportoOlivetti.replace(/\s*Olivetti$/i, "")}
+              </span>
+            </p>
+
+            <p className="sopratitolo entra-subito mt-7 md:mt-8">
               {SITO.citta} · dal {SITO.dal}
             </p>
 
@@ -68,7 +76,6 @@ export async function Hero() {
                 i > 0 ? "border-t border-[var(--linea)] md:border-l md:border-t-0" : ""
               }`}
             >
-              {i === 0 && <MarchioOlivetti altezza={22} />}
               <span>{v}</span>
             </li>
           ))}

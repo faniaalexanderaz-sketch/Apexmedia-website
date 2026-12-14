@@ -1416,3 +1416,39 @@ html.gsap main .foto {
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+
+/* Targa "Concessionario ufficiale Olivetti" in cima alla home */
+.hero-partner {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 18px 6px 6px;
+  background: #fff;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(27, 42, 58, 0.06), 0 8px 22px -14px rgba(27, 42, 58, 0.35);
+}
+.hero-partner-marchio.targa-olivetti {
+  padding: 6px 10px;
+}
+.hero-partner-testo {
+  padding-left: 14px;
+  border-left: 1px solid var(--linea);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 12.5px;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-inchiostro);
+}
+@media (min-width: 768px) {
+  .hero-partner-testo { font-size: 13.5px; letter-spacing: 0.12em; }
+}
+@media (max-width: 379px) {
+  .hero-partner { gap: 10px; padding-right: 12px; }
+  .hero-partner-testo { padding-left: 10px; font-size: 11.5px; letter-spacing: 0.04em; }
+}
