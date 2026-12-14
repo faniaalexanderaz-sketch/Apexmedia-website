@@ -109,7 +109,7 @@ body {
 /* La barra in basso sul telefono non deve coprire il piè di pagina */
 @media (max-width: 767.98px) {
   body {
-    padding-bottom: calc(var(--barra-mobile) + env(safe-area-inset-bottom));
+    padding-bottom: calc(var(--barra-mobile) + 28px + env(safe-area-inset-bottom));
   }
 }
 
@@ -681,58 +681,71 @@ body {
 
 /* ------------------------------------------------------------------ */
 
+/* Barra del telefono: tre bolle sospese in vetro blu notte, staccate dal bordo */
 .barra-mobile {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
   z-index: 50;
   display: grid;
-  grid-template-columns: 1fr 1fr 1.25fr;
-  padding-bottom: env(safe-area-inset-bottom);
-  background: var(--color-notte);
-  box-shadow: 0 -1px 0 rgb(241 235 224 / 0.12);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.3fr);
+  gap: 6px;
+  pointer-events: none;
 }
 .barra-mobile a {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   min-height: var(--barra-mobile);
-  color: var(--color-carta);
+  padding: 0 6px;
+  border-radius: 999px;
+  pointer-events: auto;
+  color: #f6f1e7;
   font-weight: 500;
-  font-size: 16px;
+  font-size: 15px;
+  white-space: nowrap;
+  background: linear-gradient(180deg, rgb(36 58 86 / 0.82), rgb(16 28 44 / 0.9));
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 0 -8px 16px rgb(0 0 0 / 0.18),
+    0 10px 28px rgb(17 25 34 / 0.32),
+    0 2px 6px rgb(17 25 34 / 0.2);
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transition:
-    background-color 120ms ease-out,
-    transform 80ms ease-out;
+    transform 140ms var(--ease-olivetti),
+    filter 140ms ease-out;
 }
-.barra-mobile a + a {
-  box-shadow: inset 1px 0 0 rgb(241 235 224 / 0.14);
+/* riflesso del vetro in alto */
+.barra-mobile a::before {
+  content: "";
+  position: absolute;
+  inset: 1px 14% auto;
+  height: 45%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.1), transparent);
+  pointer-events: none;
 }
 .barra-mobile a:active {
-  background: rgb(241 235 224 / 0.08);
-}
-.barra-mobile a.principale {
-  background: var(--color-ocra);
-  color: var(--color-notte);
-  box-shadow: none;
-}
-.barra-mobile a.principale:active {
-  background: #b5852f;
+  transform: scale(0.95);
+  filter: brightness(1.15);
 }
 .barra-mobile a:focus-visible {
   outline: 2px solid var(--color-ocra);
-  outline-offset: -4px;
+  outline-offset: 3px;
 }
-.barra-mobile a.principale:focus-visible {
-  outline-color: var(--color-notte);
+.barra-mobile a.principale svg {
+  color: var(--color-ocra);
 }
 .barra-mobile svg {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   flex: none;
 }
 @media (min-width: 768px) {
@@ -1254,4 +1267,18 @@ html.js [data-rivela="visto"] {
   .spunta path {
     stroke-dashoffset: 0;
   }
+}
+
+/* GSAP: finché le animazioni non partono, titoli e foto restano nascosti (mai più di 3,5 s) */
+html.gsap main h1,
+html.gsap main [data-rivela],
+html.gsap main .entra-subito {
+  opacity: 0;
+  animation: none;
+}
+html.gsap main .foto {
+  clip-path: inset(100% 0 0 0);
+}
+.parola {
+  display: inline-block;
 }

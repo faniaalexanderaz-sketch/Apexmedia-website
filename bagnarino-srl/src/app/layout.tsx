@@ -8,6 +8,7 @@ import { Testata } from "@/components/layout/Testata";
 import { PiedePagina } from "@/components/layout/PiedePagina";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { Rivela } from "@/components/layout/Rivela";
+import { Animazioni } from "@/components/layout/Animazioni";
 import { JsonLd } from "@/components/JsonLd";
 import { localBusiness } from "@/lib/datiStrutturati";
 
@@ -63,7 +64,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="it" className={`${archivo.variable} ${instrument.variable} ${plex.variable}`} suppressHydrationWarning>
       <head>
         {/* Con JavaScript i titoli possono entrare animati; senza, restano semplicemente visibili */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html:
+              "(function(){var c=document.documentElement.classList;c.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){c.add('gsap');setTimeout(function(){if(!c.contains('gsap-pronto'))c.remove('gsap')},3500)}})()" }} />
       </head>
       <body className="min-h-dvh">
         <a
@@ -79,6 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <PiedePagina />
         <MobileActionBar />
         <Rivela />
+        <Animazioni />
         <JsonLd dati={localBusiness()} />
         {/*
           Statistiche senza cookie: Vercel Analytics e Speed Insights non richiedono il banner.
