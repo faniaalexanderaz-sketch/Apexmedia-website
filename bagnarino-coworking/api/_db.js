@@ -214,12 +214,123 @@ const SCHEMA = [
      larghezza INTEGER NOT NULL DEFAULT 0,
      altezza INTEGER NOT NULL DEFAULT 0,
      creato_il TIMESTAMPTZ NOT NULL DEFAULT now()
-   )`
+   )`,
+  /* ============ area riservata unica per i due siti (schema 9) ============
+     Tutto in aggiunta: nessuna tabella o colonna esistente cambia.
+     Per tornare indietro: DROP delle tabelle elencate in SCHEMA_9. */
+  /* contenuti dei due siti: sito = 'coworking' | 'srl' | 'comune'.
+     pubblicato = quello che si vede sul sito; bozza = modifiche non ancora pubblicate */
+  `CREATE TABLE IF NOT EXISTS contenuti (
+     sito TEXT NOT NULL CHECK (sito IN ('coworking','srl','comune')),
+     chiave TEXT NOT NULL,
+     pubblicato JSONB,
+     bozza JSONB,
+     aggiornato_il TIMESTAMPTZ NOT NULL DEFAULT now(),
+     pubblicato_il TIMESTAMPTZ,
+     PRIMARY KEY (sito, chiave)
+   )`,
+  /* cronologia: com'era il contenuto prima di ogni pubblicazione */
+  `CREATE TABLE IF NOT EXISTS contenuti_versioni (
+     id SERIAL PRIMARY KEY,
+     sito TEXT NOT NULL,
+     chiave TEXT NOT NULL,
+     valore JSONB,
+     riepilogo TEXT NOT NULL DEFAULT '',
+     autore TEXT NOT NULL DEFAULT '',
+     creato_il TIMESTAMPTZ NOT NULL DEFAULT now()
+   )`,
+  `CREATE INDEX IF NOT EXISTS contenuti_versioni_idx ON contenuti_versioni (sito, creato_il DESC)`,
+  /* cestino: quello che viene eliminato si recupera per 30 giorni */
+  `CREATE TABLE IF NOT EXISTS cestino (
+     id SERIAL PRIMARY KEY,
+     sito TEXT NOT NULL,
+     tipo TEXT NOT NULL,
+     etichetta TEXT NOT NULL DEFAULT '',
+     dati JSONB NOT NULL,
+     eliminato_il TIMESTAMPTZ NOT NULL DEFAULT now(),
+     scade_il TIMESTAMPTZ NOT NULL DEFAULT now() + interval '30 days'
+   )`,
+  /* registro attività: chi ha cambiato cosa e quando (lo vede solo Apex Media) */
+  `CREATE TABLE IF NOT EXISTS registro (
+     id SERIAL PRIMARY KEY,
+     utente_id INTEGER,
+     chi TEXT NOT NULL DEFAULT '',
+     ruolo TEXT NOT NULL DEFAULT '',
+     azione TEXT NOT NULL,
+     dettagli TEXT NOT NULL DEFAULT '',
+     creato_il TIMESTAMPTZ NOT NULL DEFAULT now()
+   )`,
+  `CREATE INDEX IF NOT EXISTS registro_idx ON registro (creato_il DESC)`,
+  /* richieste dal sito Bagnarino s.r.l.: "Richiamami" e "Chiedi informazioni".
+     stato: 'nuova' → 'richiamato' → 'chiusa' */
+  `CREATE TABLE IF NOT EXISTS srl_richieste (
+     id SERIAL PRIMARY KEY,
+     creato_il TIMESTAMPTZ NOT NULL DEFAULT now(),
+     nome TEXT NOT NULL,
+     attivita TEXT,
+     telefono TEXT NOT NULL,
+     tipo TEXT NOT NULL DEFAULT 'altro',
+     fascia_oraria TEXT,
+     messaggio TEXT,
+     pagina_origine TEXT,
+     utm_source TEXT,
+     utm_campaign TEXT,
+     modello TEXT,
+     stato TEXT NOT NULL DEFAULT 'nuova' CHECK (stato IN ('nuova','richiamato','chiusa')),
+     note TEXT NOT NULL DEFAULT '',
+     aggiornato_il TIMESTAMPTZ NOT NULL DEFAULT now()
+   )`,
+  `CREATE INDEX IF NOT EXISTS srl_richieste_idx ON srl_richieste (stato, creato_il DESC)`,
+  /* promemoria della verificazione periodica dei registratori di cassa */
+  `CREATE TABLE IF NOT EXISTS srl_promemoria (
+     id SERIAL PRIMARY KEY,
+     creato_il TIMESTAMPTZ NOT NULL DEFAULT now(),
+     nome TEXT NOT NULL,
+     attivita TEXT,
+     telefono TEXT NOT NULL,
+     email TEXT,
+     modello TEXT,
+     ultima_verifica DATE,
+     scadenza DATE NOT NULL,
+     avvisato BOOLEAN NOT NULL DEFAULT false,
+     richiamato_il TIMESTAMPTZ,
+     note TEXT NOT NULL DEFAULT ''
+   )`,
+  `CREATE INDEX IF NOT EXISTS srl_promemoria_idx ON srl_promemoria (scadenza)`,
+  /* copie di sicurezza: dove sono (Vercel Blob) e quando; senza Blob la copia sta qui */
+  `CREATE TABLE IF NOT EXISTS backup (
+     id SERIAL PRIMARY KEY,
+     creato_il TIMESTAMPTZ NOT NULL DEFAULT now(),
+     motivo TEXT NOT NULL DEFAULT 'giornaliero',
+     url TEXT,
+     dati TEXT,
+     byte INTEGER NOT NULL DEFAULT 0
+   )`,
+  /* accesso senza password: passkey (Face ID, impronta) e link via email */
+  `CREATE TABLE IF NOT EXISTS passkey (
+     id TEXT PRIMARY KEY,
+     utente_id INTEGER NOT NULL REFERENCES utenti(id) ON DELETE CASCADE,
+     chiave_pubblica TEXT NOT NULL,
+     contatore BIGINT NOT NULL DEFAULT 0,
+     nome TEXT NOT NULL DEFAULT '',
+     creato_il TIMESTAMPTZ NOT NULL DEFAULT now(),
+     ultimo_uso TIMESTAMPTZ
+   )`,
+  `CREATE TABLE IF NOT EXISTS sfide (
+     id TEXT PRIMARY KEY,
+     sfida TEXT NOT NULL,
+     utente_id INTEGER,
+     scade_il TIMESTAMPTZ NOT NULL
+   )`,
+  /* preferenze di chi usa l'app (notifiche, testo più grande, guida vista) */
+  `ALTER TABLE utenti ADD COLUMN IF NOT EXISTS preferenze JSONB NOT NULL DEFAULT '{}'::jsonb`,
+  /* cronologia della singola prenotazione (richiesta, accettata, email inviata) */
+  `ALTER TABLE prenotazioni ADD COLUMN IF NOT EXISTS storia JSONB NOT NULL DEFAULT '[]'::jsonb`
 ];
 
 /* Cambia quando cambia lo schema: finché il numero salvato nel database
    è questo, all'avvio basta una sola lettura invece di tutti i comandi. */
-const VERSIONE_SCHEMA = 8;
+const VERSIONE_SCHEMA = 9;
 
 /* Passaggi per i database creati prima della prenotazione su richiesta.
    Ognuno controlla da solo se è già stato fatto e avviene in una

@@ -157,7 +157,7 @@ async function leggibile(page, nome, larghezza) {
   verifica('email al cliente: "Abbiamo ricevuto la tua richiesta, ti confermiamo a breve", con il riepilogo', !!ricevuta && ricevuta.html.includes('Abbiamo ricevuto la tua richiesta, ti confermiamo a breve') && ricevuta.html.includes(codice1) && ricevuta.html.includes('Mattina'), ricevuta && ricevuta.oggetto);
   verifica('email al cliente: se risponde, scrive a info@bagnarino.it (reply-to)', ricevuta && ricevuta.rispondiA === 'info@bagnarino.it');
   const avviso = p.find(m => m.a === 'info@bagnarino.it');
-  verifica('email a info@bagnarino.it: "Nuova richiesta: Giulia Rossi, ' + dataLunga(g1) + ', mattina"', !!avviso && avviso.oggetto === 'Nuova richiesta: Giulia Rossi, ' + dataLunga(g1) + ', mattina', avviso && avviso.oggetto);
+  verifica('email a info@bagnarino.it: "[Coworking] Nuova prenotazione · Giulia Rossi, ' + dataLunga(g1) + ', mattina"', !!avviso && avviso.oggetto === '[Coworking] Nuova prenotazione · Giulia Rossi, ' + dataLunga(g1) + ', mattina', avviso && avviso.oggetto);
   const link = avviso ? [...avviso.html.matchAll(/href="([^"]*\/gestione\/risposta\?t=[^"]+)"/g)].map(x => x[1].replace(/&amp;/g, '&')) : [];
   verifica('email a info@bagnarino.it: due pulsanti, Conferma e Non disponibile', link.length === 2 && />Conferma</.test(avviso.html) && />Non disponibile</.test(avviso.html));
   fs.writeFileSync(path.join(OUT, 'email-titolare.html'), avviso ? avviso.html : '');

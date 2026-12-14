@@ -200,10 +200,15 @@ async function prenotazione(id, cfg, adesso) {
   r.quante = (await q("SELECT COUNT(*)::int AS n FROM prenotazioni WHERE cliente_id = $1 AND stato <> 'annullata'", [p.cliente_id]))[0].n;
   /* il resto della scheda: pagamento, posto, da dove arriva, Bagnarino Card */
   const x = (await q(
-    `SELECT p.metodo_pagamento, to_char(p.pagato_il AT TIME ZONE 'Europe/Rome', 'YYYY-MM-DD') AS pagato_il, p.origine, p.manuale, s.nome AS posto,
+    `SELECT p.metodo_pagamento, to_char(p.pagato_il AT TIME ZONE 'Europe/Rome', 'YYYY-MM-DD') AS pagato_il, p.origine, p.manuale, p.storia, p.risposta_il, s.nome AS posto,
             COALESCE(f.timbri, 0) AS timbri, COALESCE(f.omaggi_disponibili, 0) AS omaggi
      FROM prenotazioni p LEFT JOIN postazioni s ON s.id = p.postazione_id LEFT JOIN fidelity f ON f.cliente_id = p.cliente_id WHERE p.id = $1`, [p.id]))[0] || {};
   const origine = typeof x.origine === 'string' ? JSON.parse(x.origine) : x.origine;
+  /* cronologia: quando è arrivata, cosa è successo dopo */
+  const passi = [{ quando: p.creato_il, cosa: x.manuale ? 'Aggiunta da te' : 'Richiesta arrivata dal sito', chi: '' }];
+  (Array.isArray(x.storia) ? x.storia : []).forEach(s => passi.push({ quando: s.quando, cosa: s.cosa, chi: s.chi || '' }));
+  if (passi.length === 1 && x.risposta_il) passi.push({ quando: new Date(x.risposta_il).toISOString(), cosa: p.stato === 'annullata' ? 'Rifiutata' : 'Accettata', chi: '' });
+  r.storia = passi;
   return Object.assign(r, {
     metodo: x.metodo_pagamento || '', pagataIl: x.pagato_il || null, posto: x.posto || '',
     arrivaDa: x.manuale ? 'Aggiunta da te' : classificaFonte(origine), timbri: x.timbri || 0, omaggi: x.omaggi || 0, fattura: p.piva_cf || '',
@@ -331,17 +336,46 @@ async function aggiungiFoto(b) {
 }
 async function togliFoto(id) {
   id = String(id || '');
-  let trovata = false;
+  let trovata = false, tolta = null;
   await salvaModifiche(m => {
     const g = galleriaAttuale(m);
     if (g.length <= 1) throw P.errore('DATI', 'Sul sito deve restare almeno una foto.');
     const resto = g.filter(f => f.id !== id);
     trovata = resto.length !== g.length;
+    tolta = g.find(f => f.id === id) || null;
     m.galleria = resto;
   });
   if (!trovata) throw P.errore('NON_TROVATA', 'Foto non trovata.');
-  await q('DELETE FROM foto WHERE id = $1', [id]);
+  /* non si cancella subito: resta nel cestino per 30 giorni */
+  await require('./_contenuti').nelCestino('coworking', 'foto', 'Foto della galleria' + (tolta && tolta.alt ? ': ' + tolta.alt : ''), { galleria: tolta });
   return { id };
+}
+/* dal cestino: la foto torna in fondo alla galleria */
+async function recuperaFoto(dati) {
+  const f = dati && dati.galleria;
+  if (!f || !f.id) return;
+  await salvaModifiche(m => {
+    const g = galleriaAttuale(m);
+    if (!g.some(x => x.id === f.id)) g.push(f);
+    m.galleria = g;
+  });
+}
+/* una foto per un campo del sito (già ritagliata e ridotta dal telefono):
+   su Vercel Blob se è collegato, altrimenti nel database */
+async function caricaFoto(b) {
+  const tipo = controllaFoto(b && b.grande, 1800000);
+  if (!tipo) throw P.errore('DATI', 'Non sono riuscita a leggere la foto. Riprova con un’altra.');
+  const l = Math.max(1, Math.min(4000, parseInt(b.larghezza, 10) || 1280)), a = Math.max(1, Math.min(4000, parseInt(b.altezza, 10) || 960));
+  const id = crypto.randomBytes(8).toString('hex');
+  if ((process.env.BLOB_READ_WRITE_TOKEN || '').trim()) {
+    const { put } = require('@vercel/blob');
+    const est = tipo === 'image/webp' ? 'webp' : 'jpg';
+    const esito = await put('foto/' + id + '.' + est, Buffer.from(b.grande, 'base64'), { access: 'public', contentType: tipo, addRandomSuffix: false, cacheControlMaxAge: 31536000 });
+    return { id, url: esito.url, larghezza: l, altezza: a };
+  }
+  const piccola = controllaFoto(b.piccola, 500000) === tipo ? b.piccola : b.grande;
+  await q('INSERT INTO foto (id, grande, piccola, tipo, larghezza, altezza) VALUES ($1, $2, $3, $4, $5, $6)', [id, b.grande, piccola, tipo, l, a]);
+  return { id, url: '/api/foto?id=' + id + '&t=g', larghezza: l, altezza: a };
 }
 /* rimette una foto appena tolta (pulsante "Annulla") non serve: la foto
    viene tolta davvero solo quando scade il tempo per annullare, nell'app */
@@ -387,6 +421,6 @@ async function comeVa(adesso) {
 module.exports = {
   salvaNegozio, salvaTesti, salvaCalcolatrici, TESTI,
   oggi, calendario, giorno, chiusureInProgramma, chiudi, mandaScuse, prenotazioni, prenotazione,
-  sito, salvaAvviso, salvaContatti, aggiungiFoto, togliFoto, ordinaFoto, leggiFoto, comeVa, riga, MAX_FOTO,
+  sito, salvaAvviso, salvaContatti, aggiungiFoto, togliFoto, ordinaFoto, leggiFoto, recuperaFoto, caricaFoto, comeVa, riga, MAX_FOTO,
   internazionale, emailVera
 };

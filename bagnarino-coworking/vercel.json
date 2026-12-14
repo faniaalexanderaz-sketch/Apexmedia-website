@@ -36,6 +36,10 @@
     {
       "source": "/gestione/:pagina",
       "destination": "/api/gestione?pagina=:pagina"
+    },
+    {
+      "source": "/api/accetta",
+      "destination": "/api/cliente?azione=accetta"
     }
   ],
   "redirects": [
@@ -174,6 +178,10 @@
     {
       "path": "/api/cron?compito=report",
       "schedule": "0 7 1 * *"
+    },
+    {
+      "path": "/api/cron?compito=notte",
+      "schedule": "20 2 * * *"
     },
     {
       "path": "/api/cron?compito=attese",

@@ -259,7 +259,9 @@ test('Il mio sito: solo contenuti (avviso, telefono, foto), mai prezzi o disegno
   await assert.rejects(G.ordinaFoto([f.id, 'base-2']), e => e.codice === 'DATI');
   await G.togliFoto('base-2');
   await G.togliFoto(f.id);
-  assert.equal((await pg.query('SELECT COUNT(*)::int AS n FROM foto')).rows[0].n, 0);
+  /* la foto tolta non sparisce subito: resta nel cestino per 30 giorni */
+  assert.equal((await pg.query('SELECT COUNT(*)::int AS n FROM foto')).rows[0].n, 1);
+  assert.equal((await pg.query("SELECT COUNT(*)::int AS n FROM cestino WHERE tipo = 'foto'")).rows[0].n, 2);
   await assert.rejects(G.togliFoto('base-1'), e => /almeno una foto/.test(e.message));
   cfg = await impostazioni();
   assert.deepEqual(cfg.galleria.map(x => x.id), ['base-1']);

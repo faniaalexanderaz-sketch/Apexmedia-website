@@ -226,8 +226,9 @@ test('email alla titolare: va a NOTIFICATION_EMAIL, con due pulsanti che funzion
   const p = await P.prenota(cliente({ data: '2026-11-10', fascia: 'mattina', nome: 'Giulia', cognome: 'Rossi' }), ctx);
   await avvisi.richiesta(p, cfg, SITO);
   const m = inviate.find(x => x.to === 'info@bagnarino.it');
-  assert.equal(m.subject, 'Nuova richiesta: Giulia Rossi, martedì 10 novembre, mattina');
-  assert.equal(m.rispondiA, undefined);
+  assert.equal(m.subject, '[Coworking] Nuova prenotazione · Giulia Rossi, martedì 10 novembre, mattina');
+  /* "Rispondi" dalla posta scrive direttamente al cliente */
+  assert.match(String(m.rispondiA), /@/);
   const link = [...m.html.matchAll(/href="(https:\/\/esempio\.it\/gestione\/risposta\?t=[^"]+)"/g)].map(x => x[1]);
   assert.equal(link.length, 2);
   assert.match(m.html, />Conferma</);
@@ -263,7 +264,7 @@ test('promemoria dopo due ore: una volta sola, mai di notte, mai per richieste g
   assert.deepEqual(await avvisi.solleciti(cfg, SITO, mezzogiorno), { sollecitate: 1 });
   assert.equal(inviate.length, 1);
   assert.equal(inviate[0].to, 'info@bagnarino.it');
-  assert.match(inviate[0].subject, /^Aspetta la tua risposta: /);
+  assert.match(inviate[0].subject, /^\[Coworking\] Aspetta la tua risposta · /);
   assert.match(inviate[0].html, />Conferma</);
   /* la seconda chiamata non manda niente */
   assert.deepEqual(await avvisi.solleciti(cfg, SITO, mezzogiorno), { sollecitate: 0 });

@@ -46,7 +46,7 @@ async function richiesta(p, cfg, sito) {
     avvisaTitolare({
       oggetto: titolare.oggetto, html: titolare.html,
       testo: 'Nuova richiesta: ' + p.nome + ' ' + p.cognome + ', ' + T.quando(p) + ', tel ' + p.telefono,
-      push: pushRichiesta(p, 'Nuova richiesta')
+      push: pushRichiesta(p, 'Nuova richiesta'), tipo: 'prenotazioni', rispondiA: emailVera(p.email) ? p.email : undefined
     })
   ]);
   return { email, avviso };
@@ -96,7 +96,7 @@ async function solleciti(cfg, sito, adesso) {
     await avvisaTitolare({
       oggetto: m.oggetto, html: m.html,
       testo: 'Aspetta la tua risposta: ' + p.nome + ' ' + p.cognome + ', ' + T.quando(p),
-      push: pushRichiesta(p, 'Una richiesta aspetta la tua risposta')
+      push: pushRichiesta(p, 'Una richiesta aspetta la tua risposta'), tipo: 'prenotazioni', rispondiA: emailVera(p.email) ? p.email : undefined
     });
     sollecitate++;
   }

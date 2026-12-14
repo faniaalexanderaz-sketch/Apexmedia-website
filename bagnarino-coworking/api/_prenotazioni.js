@@ -525,7 +525,27 @@ async function eliminaCliente(id) {
   });
 }
 
+/* cronologia della prenotazione: richiesta, accettata, email inviata… */
+async function storia(id, cosa, chi) {
+  try {
+    await q("UPDATE prenotazioni SET storia = storia || $2::jsonb WHERE id = $1", [id, JSON.stringify([{ quando: new Date().toISOString(), cosa: String(cosa).slice(0, 200), chi: chi || '' }])]);
+  } catch (e) { /* la cronologia non deve mai fermare un'azione */ }
+}
+
+/* Il cliente accetta l'orario proposto dalla titolare: la richiesta di
+   prima si chiude e nasce una prenotazione già confermata nel nuovo momento. */
+async function accettaProposta(id, data, fascia) {
+  const p = await leggi(id);
+  if (p.stato !== 'in_attesa') throw errore('GIA_FATTO', 'Questa richiesta ha già avuto una risposta.', { stato: p.stato });
+  await annullaPrenotazione(p, 'non_disponibile', ['in_attesa']);
+  await storia(p.id, 'Il cliente ha accettato il nuovo momento', '');
+  const nuova = await prenota({ pacchetto: p.pacchetto, fascia, data, nome: p.nome, cognome: p.cognome, email: p.email, telefono: p.telefono, piva_cf: p.piva_cf || '', note: p.note || '' }, { manuale: true });
+  await storia(nuova.id, 'Nata dalla proposta accettata dal cliente (prima: ' + p.codice + ')', '');
+  return nuova;
+}
+
 module.exports = {
+  storia, accettaProposta,
   eliminaCliente,
   disponibilita, prenota, stato, rispondi, annulla, annullaDaAdmin, vantaggi, card, segnaPresenza, trova, leggi, completa, CAMPI,
   valida, errore, euro, stessoTelefono, impronta

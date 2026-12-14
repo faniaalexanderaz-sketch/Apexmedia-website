@@ -135,11 +135,24 @@ function richiestaRicevuta(p, cfg, sito) {
 }
 
 /* la titolare ha confermato: adesso il posto è del cliente */
+/* ---------- frasi che la titolare può cambiare (Altro → Messaggi automatici) ---------- */
+const BASE_MESSAGGI = {
+  conferma: 'Prenotazione confermata, ti aspettiamo {quando}.',
+  rifiuto: 'Purtroppo in quella fascia lo spazio non è disponibile. Scegli un altro momento, ti confermiamo subito:',
+  rifiutoOccupato: 'In quel momento tutte le postazioni sono già occupate.',
+  rifiutoChiuso: 'Quel giorno il coworking è chiuso.',
+  proposta: 'In quel momento lo spazio non è disponibile, ma possiamo accoglierti {proposta}. Se ti va bene, conferma con il pulsante qui sotto.'
+};
+function frase(cfg, chiave, valori) {
+  const t = (cfg && cfg.messaggiEmail && cfg.messaggiEmail[chiave]) || BASE_MESSAGGI[chiave];
+  return t.replace(/\{(nome|quando|proposta)\}/g, (tutto, k) => (valori && valori[k] != null ? valori[k] : ''));
+}
+
 function prenotazioneConfermata(p, cfg, sito) {
   const gestisci = gestisciLink(p, sito);
-  const frase = 'Prenotazione confermata, ti aspettiamo ' + quando(p) + '.';
+  const frase1 = frase(cfg, 'conferma', { nome: p.nome, quando: quando(p) });
   const corpo = titoloH('Prenotazione confermata') +
-    paragrafo(frase) +
+    paragrafo(h(frase1), true) +
     codiceBox(p.codice) +
     riepilogo(p, cfg) + notaVantaggi(p) +
     paragrafo('<b style="color:' + TESTO + '">Come arrivare.</b> Siamo in ' + h(cfg.azienda.indirizzo) + ', nel centro di ' + h(cfg.azienda.citta) +
@@ -151,7 +164,7 @@ function prenotazioneConfermata(p, cfg, sito) {
   return {
     oggetto: 'Prenotazione confermata ' + p.codice + ' – ' + quando(p),
     html: layout({ foto: true, titolo: 'Prenotazione confermata', anteprima: 'Ti aspettiamo ' + quando(p) + '. Codice ' + p.codice, corpo, sito, cfg }),
-    testo: frase + '\nCodice ' + p.codice + '\n' + p.nomePacchetto + '\nDa pagare in sede: ' + p.prezzoTesto + '\n' +
+    testo: frase1 + '\nCodice ' + p.codice + '\n' + p.nomePacchetto + '\nDa pagare in sede: ' + p.prezzoTesto + '\n' +
       cfg.azienda.indirizzo + ', ' + cfg.azienda.cap + ' ' + cfg.azienda.citta + '\nCome arrivare: ' + mappa(cfg) + '\nGestisci: ' + gestisci
   };
 }
@@ -160,7 +173,7 @@ function prenotazioneConfermata(p, cfg, sito) {
 function nonDisponibile(p, cfg, sito) {
   const cal = linkCalendario(p, sito);
   const corpo = titoloH('Scegliamo un altro momento, ' + p.nome) +
-    paragrafo('Purtroppo in quella fascia lo spazio non è disponibile. Scegli un altro momento, ti confermiamo subito:') +
+    paragrafo(h((p.motivoRifiuto === 'occupato' ? frase(cfg, 'rifiutoOccupato') + ' ' : p.motivoRifiuto === 'chiuso' ? frase(cfg, 'rifiutoChiuso') + ' ' : '') + frase(cfg, 'rifiuto', { nome: p.nome, quando: quando(p) })), true) +
     bottone(cal, 'Scegli un altro momento') + linkScritto(cal) +
     righe([['La tua richiesta', quando(p)], ['Codice', p.codice]]) + '<div style="height:18px"></div>' +
     paragrafo('Non hai pagato nulla. Se preferisci sentirci, <a href="' + h(waLink(cfg, 'Ciao, vorrei trovare un altro momento per la mia richiesta ' + p.codice + '.')) + '" style="color:' + INK + ';font-weight:600">scrivici su WhatsApp</a>.', true);
@@ -168,6 +181,23 @@ function nonDisponibile(p, cfg, sito) {
     oggetto: 'La tua richiesta per ' + dataLunga(p.data_inizio) + ': scegli un altro momento',
     html: layout({ titolo: 'Scegli un altro momento', anteprima: 'Scegli un altro momento, ti confermiamo subito', corpo, sito, cfg }),
     testo: 'Purtroppo in quella fascia lo spazio non è disponibile. Scegli un altro momento, ti confermiamo subito: ' + cal
+  };
+}
+
+/* la titolare propone un altro giorno o un'altra fascia: un pulsante per accettare in un clic */
+function propostaOrario(p, cfg, sito, proposta, link) {
+  const nuovo = quando({ pacchetto: p.pacchetto, fascia: proposta.fascia, data_inizio: proposta.data, data_fine: proposta.data });
+  const testo = frase(cfg, 'proposta', { nome: p.nome, quando: quando(p), proposta: nuovo });
+  const cal = linkCalendario(p, sito);
+  const corpo = titoloH('Ti proponiamo un altro momento, ' + p.nome) +
+    paragrafo(h(testo), true) +
+    righe([['Avevi chiesto', quando(p)], ['Ti proponiamo', nuovo], ['Codice', p.codice]]) + '<div style="height:18px"></div>' +
+    bottone(link, 'Sì, va bene ' + nuovo) + linkScritto(link) +
+    paragrafo('Preferisci un altro momento? <a href="' + h(cal) + '" style="color:' + INK + ';font-weight:600">Scegli tu dal calendario</a>. Non hai pagato nulla.', true);
+  return {
+    oggetto: 'Ti proponiamo un altro momento: ' + nuovo,
+    html: layout({ titolo: 'Un altro momento', anteprima: 'Possiamo accoglierti ' + nuovo, corpo, sito, cfg }),
+    testo: testo + ' Per accettare: ' + link
   };
 }
 
@@ -266,7 +296,7 @@ function sPulsantiRisposta(link, sito, p) {
 function titolareNuova(p, cfg, sito, link) {
   const corpo = sTitolo('Nuova richiesta') + sRiepilogoRichiesta(p) + sPulsantiRisposta(link, sito, p);
   return {
-    oggetto: 'Nuova richiesta: ' + p.nome + ' ' + p.cognome + ', ' + quando(p),
+    oggetto: '[Coworking] Nuova prenotazione · ' + p.nome + ' ' + p.cognome + ', ' + quando(p),
     html: layoutSemplice({ titolo: 'Nuova richiesta', anteprima: p.nome + ' ' + p.cognome + ', ' + quando(p), corpo })
   };
 }
@@ -274,7 +304,7 @@ function titolareNuova(p, cfg, sito, link) {
 function titolareSollecito(p, cfg, sito, link) {
   const corpo = sTitolo('Una richiesta aspetta la tua risposta') + sRiepilogoRichiesta(p) + sPulsantiRisposta(link, sito, p);
   return {
-    oggetto: 'Aspetta la tua risposta: ' + p.nome + ' ' + p.cognome + ', ' + quando(p),
+    oggetto: '[Coworking] Aspetta la tua risposta · ' + p.nome + ' ' + p.cognome + ', ' + quando(p),
     html: layoutSemplice({ titolo: 'Richiesta in attesa', anteprima: p.nome + ' ' + p.cognome + ', ' + quando(p), corpo })
   };
 }
@@ -283,7 +313,7 @@ function titolareAnnullata(p, cfg, sito) {
     sRighe([['Chi', p.nome + ' ' + p.cognome], ['Quando', quando(p)], ['Cosa', p.nomePacchetto]]) +
     sTesto('Il posto è di nuovo libero sul sito. Non devi fare niente.');
   return {
-    oggetto: 'Annullata dal cliente: ' + p.nome + ' ' + p.cognome + ', ' + quando(p),
+    oggetto: '[Coworking] Annullata dal cliente · ' + p.nome + ' ' + p.cognome + ', ' + quando(p),
     html: layoutSemplice({ titolo: 'Annullata dal cliente', anteprima: p.nome + ' ' + p.cognome + ', ' + quando(p), corpo })
   };
 }
@@ -296,11 +326,18 @@ function riepilogoSerale(lista, data, cfg, sito) {
       : sTesto('Per domani non ci sono prenotazioni.')) +
     sBottone(sito + '/gestione', 'Apri l’app', true);
   return {
-    oggetto: 'Domani al coworking: ' + lista.length + (lista.length === 1 ? ' persona' : ' persone'),
+    oggetto: '[Coworking] Domani · ' + lista.length + (lista.length === 1 ? ' persona' : ' persone'),
     html: layoutSemplice({ titolo: 'Riepilogo di domani', anteprima: lista.length + (lista.length === 1 ? ' persona' : ' persone') + ' domani', corpo })
   };
 }
 /* recupero della password dell'app di gestione */
+function linkAccesso(link, minuti) {
+  const corpo = sTitolo('Entra nell’app') +
+    sTesto('Tocca il pulsante qui sotto per entrare nell’app del Bagnarino, senza password.') +
+    sBottone(link, 'Entra nell’app', true) +
+    sTesto('Il pulsante vale per ' + minuti + ' minuti e una volta sola. Se non l’hai chiesto tu, non fare niente.');
+  return { oggetto: 'Bagnarino: il pulsante per entrare nell’app', html: layoutSemplice({ titolo: 'Entra nell’app', anteprima: 'Vale per ' + minuti + ' minuti', corpo }) };
+}
 function recuperoPassword(link) {
   const corpo = sTitolo('Scegli una nuova password') +
     sTesto('Tocca il pulsante qui sotto e scrivi la nuova password per l’app del Bagnarino.') +
@@ -367,5 +404,6 @@ module.exports = {
   grazieVisita, ciManchi, carnetInScadenza, rinnovoMese, layout, layoutSemplice,
   richiestaRicevuta, prenotazioneConfermata, nonDisponibile, annullataConScuse, promemoria, annullataCliente,
   titolareNuova, titolareSollecito, titolareAnnullata, riepilogoSerale, recuperoPassword,
-  dataLunga, periodo, quando, fasciaTesto, linkCalendario, bottone, righe, titoloH, paragrafo, h
+  dataLunga, periodo, quando, fasciaTesto, linkCalendario, bottone, righe, titoloH, paragrafo, h,
+  sTitolo, sTesto, sRighe, sBottone, linkAccesso, propostaOrario, BASE_MESSAGGI, frase
 };

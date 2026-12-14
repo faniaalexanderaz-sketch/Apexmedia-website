@@ -36,6 +36,10 @@ const avvisi = require('./_avvisi');
 const push = require('./_push');
 const token = require('./_token');
 const pagine = require('./_gestione-pagine');
+const Con = require('./_contenuti');
+const R = require('./_richieste');
+const Bk = require('./_backup');
+const M = require('./_messaggi');
 const { corpo, ip, json, errore, sitoUrl } = require('./_http');
 
 function html(res, stato, testo) {
@@ -59,6 +63,8 @@ async function limite(req, cosa, massimo) {
   if (r[0].n >= massimo) throw P.errore('TROPPI', 'Troppi tentativi. Riprova tra un’ora.');
   await q('INSERT INTO tentativi (impronta) VALUES ($1)', [imp]);
 }
+
+function ambito(testo) { try { return testo ? JSON.parse(String(testo)) : null; } catch (e) { return null; } }
 
 /* ---------- risposta dal link dell'email (senza accesso) ---------- */
 const PAROLE = {
@@ -140,6 +146,11 @@ module.exports = async (req, res) => {
       json(res, 200, { ok: true }); return;
     }
     if (scrive && azione === 'risposta') { json(res, 200, await rispostaDaLink(req, b.t)); return; }
+    /* accesso senza password: passkey (Face ID, impronta) oppure link via email */
+    if (scrive && azione === 'passkey-sfida') { await limite(req, 'gest', 30); json(res, 200, await A.passkeySfida(req)); return; }
+    if (scrive && azione === 'passkey-entra') { await limite(req, 'gest', 30); json(res, 200, await A.passkeyEntra(req, res, b)); return; }
+    if (scrive && azione === 'link-chiedi') { await limite(req, 'recu', 5); await A.chiediLink(b.email, sitoUrl(req)); json(res, 200, { ok: true }); return; }
+    if (scrive && azione === 'link-entra') { await limite(req, 'recu', 10); await A.entraConLink(req, res, b.token); json(res, 200, { ok: true }); return; }
 
     /* ---- da qui in poi serve la sessione ---- */
     const utente = await A.sessione(req, res);
@@ -148,7 +159,7 @@ module.exports = async (req, res) => {
 
     const cfg = await impostazioni(), sito = sitoUrl(req);
     if (!scrive) {
-      if (azione === 'oggi') { json(res, 200, Object.assign(await G.oggi(cfg), { nome: utente.nome, ruolo: utente.ruolo, numeri: await C.numeriAdesso(), negozio: { chiuso: !!(cfg.negozio && cfg.negozio.chiuso), messaggio: (cfg.negozio && cfg.negozio.messaggio) || '' } })); return; }
+      if (azione === 'oggi') { json(res, 200, Object.assign(await G.oggi(cfg), { richiesteSrl: await R.nuove(6), verifiche: (await R.verifiche()).verifiche.filter(x => !x.richiamato && x.giorni <= 30).slice(0, 6), srlUrl: Con.urlSito('srl'), nome: utente.nome, ruolo: utente.ruolo, numeri: await C.numeriAdesso(), negozio: { chiuso: !!(cfg.negozio && cfg.negozio.chiuso), messaggio: (cfg.negozio && cfg.negozio.messaggio) || '' } })); return; }
       if (azione === 'chiusure') { json(res, 200, await G.chiusureInProgramma()); return; }
       if (azione === 'calendario') { json(res, 200, await G.calendario(req.query.mese, cfg)); return; }
       if (azione === 'giorno') { json(res, 200, await G.giorno(req.query.data, cfg)); return; }
@@ -176,8 +187,78 @@ module.exports = async (req, res) => {
         res.end(C.csv(await C.righeIncassi(da, a, cfg)));
         return;
       }
+      /* ---- Siti, Richieste, Altro ---- */
+      if (azione === 'siti') {
+        const due = [];
+        for (const s of ['coworking', 'srl']) { const st = await Con.stato(s, cfg); due.push({ sito: s, nome: st.nome, colore: st.colore, descrizione: st.descrizione, url: st.url, bozze: st.bozze, ultimaModifica: st.ultimaModifica }); }
+        json(res, 200, { siti: due }); return;
+      }
+      if (azione === 'sito-stato') { json(res, 200, await Con.stato(String(req.query.sito), cfg)); return; }
+      if (azione === 'sito-riepilogo') { json(res, 200, await Con.riepilogo(String(req.query.sito), ambito(req.query.ambito), cfg)); return; }
+      if (azione === 'versioni') { json(res, 200, await Con.versioni(String(req.query.sito || 'coworking'))); return; }
+      if (azione === 'cestino') { json(res, 200, await Con.cestino()); return; }
+      if (azione === 'comune') { json(res, 200, { dati: await Con.comune(cfg), campi: Con.CAMPI_COMUNE }); return; }
+      if (azione === 'richieste') { json(res, 200, await R.elenco(req.query.filtro)); return; }
+      if (azione === 'richiesta-srl') { json(res, 200, await R.leggi(req.query.id)); return; }
+      if (azione === 'verifiche') { json(res, 200, await R.verifiche()); return; }
+      if (azione === 'conta') {
+        const inAttesa = (await q("SELECT COUNT(*)::int AS n FROM prenotazioni WHERE stato = 'in_attesa' AND data_fine >= $1", [cal.oraRoma().data]))[0].n;
+        const nuove = await R.contaNuove();
+        json(res, 200, { prenotazioni: inAttesa, richieste: nuove, oggi: inAttesa + nuove }); return;
+      }
+      if (azione === 'altro') {
+        const scelte = (await q("SELECT pubblicato FROM contenuti WHERE sito = 'comune' AND chiave = 'notifiche'"))[0];
+        json(res, 200, {
+          nome: utente.nome, email: utente.email, ruolo: utente.ruolo, preferenze: utente.preferenze || {},
+          notifiche: Object.assign({ prenotazioni: true, richieste: true, verifiche: true }, scelte && scelte.pubblicato),
+          passkey: await A.elencoPasskey(utente.id), emailAvvisi: require('./_email').emailTitolare(),
+          cestino: (await q('SELECT COUNT(*)::int AS n FROM cestino WHERE scade_il >= now()'))[0].n,
+          backup: utente.ruolo === 'apex' ? await Bk.elenco() : null
+        }); return;
+      }
+      if (azione === 'messaggi') { json(res, 200, M.elenco(cfg)); return; }
+      if (azione === 'registro') {
+        if (utente.ruolo !== 'apex') { json(res, 403, { errore: 'SOLO_APEX', messaggio: 'Il registro lo vede solo Apex Media.' }); return; }
+        json(res, 200, await Con.registro(150)); return;
+      }
       json(res, 404, { errore: 'AZIONE', messaggio: 'Azione sconosciuta' }); return;
     }
+
+    /* ---- Siti: bozze, pubblicazione, versioni, cestino ---- */
+    if (azione === 'sito-bozza') { json(res, 200, await Con.salvaBozza(String(b.sito), b, cfg, utente)); return; }
+    if (azione === 'sito-annulla') { json(res, 200, await Con.annullaBozza(String(b.sito), b.ambito || null)); return; }
+    if (azione === 'sito-pubblica') { json(res, 200, await Con.pubblica(String(b.sito), b.ambito || null, cfg, utente)); return; }
+    if (azione === 'sito-ripristina') { json(res, 200, await Con.ripristina(b.id, cfg, utente)); return; }
+    if (azione === 'cestino-recupera') { json(res, 200, await Con.recupera(b.id, cfg, utente, G.recuperaFoto)); return; }
+    if (azione === 'comune-salva') { json(res, 200, await Con.salvaComune(b, cfg, utente)); return; }
+    if (azione === 'foto-carica') { json(res, 200, await G.caricaFoto(b)); return; }
+    if (azione === 'piano-srl') {
+      if (utente.ruolo !== 'apex') { json(res, 403, { errore: 'SOLO_APEX', messaggio: 'Il piano del sito lo cambia Apex Media.' }); return; }
+      json(res, 200, await Con.salvaPiano(b.piano, utente)); return;
+    }
+    /* ---- Richieste dal sito s.r.l. ---- */
+    if (azione === 'richiesta-stato') { const x = await R.cambiaStato(b.id, b.stato); await Con.registra(utente, 'richiesta-' + b.stato, x.chi); json(res, 200, x); return; }
+    if (azione === 'richiesta-nota') { json(res, 200, await R.salvaNota(b.id, b.nota)); return; }
+    if (azione === 'verifica-richiamata') { json(res, 200, await R.verificaRichiamata(b.id, b.fatto)); return; }
+    /* ---- Altro ---- */
+    if (azione === 'preferenze') { json(res, 200, await A.salvaPreferenze(utente.id, b)); return; }
+    if (azione === 'notifiche-scelte') {
+      const scelte = { prenotazioni: b.prenotazioni !== false, richieste: b.richieste !== false, verifiche: b.verifiche !== false };
+      await q(`INSERT INTO contenuti (sito, chiave, pubblicato) VALUES ('comune', 'notifiche', $1)
+               ON CONFLICT (sito, chiave) DO UPDATE SET pubblicato = EXCLUDED.pubblicato, aggiornato_il = now()`, [JSON.stringify(scelte)]);
+      json(res, 200, scelte); return;
+    }
+    if (azione === 'messaggi-salva') { const x = await M.salva(b, cfg, q); await Con.registra(utente, 'messaggi-automatici', Object.keys(b.messaggi || {}).join(', ')); json(res, 200, x); return; }
+    if (azione === 'messaggio-prova') { json(res, 200, await M.prova(String(b.quale), cfg, sito, utente.email, b.messaggi ? b : null)); return; }
+    if (azione === 'messaggio-anteprima') { json(res, 200, M.anteprima(String(b.quale), cfg, sito, b.messaggi ? b : null)); return; }
+    if (azione === 'esci-ovunque') { await A.esciOvunque(req, res, utente.id); await Con.registra(utente, 'esci-ovunque', ''); json(res, 200, { ok: true }); return; }
+    if (azione === 'backup-ora') {
+      if (utente.ruolo !== 'apex') { json(res, 403, { errore: 'SOLO_APEX', messaggio: 'Le copie le gestisce Apex Media.' }); return; }
+      json(res, 200, await Bk.creaBackup('a mano')); return;
+    }
+    if (azione === 'passkey-opzioni') { json(res, 200, await A.passkeyOpzioni(req, utente)); return; }
+    if (azione === 'passkey-registra') { const x = await A.passkeyRegistra(req, utente, b); await Con.registra(utente, 'passkey-aggiunta', x.nome); json(res, 200, x); return; }
+    if (azione === 'passkey-togli') { json(res, 200, await A.passkeyTogli(utente.id, b.id)); return; }
 
     /* i numeri di social, Google e pubblicità li aggiorna solo Apex Media */
     if (azione === 'numeri-mese') {
@@ -200,8 +281,27 @@ module.exports = async (req, res) => {
     /* richieste: Conferma / Non disponibile */
     if (azione === 'rispondi') {
       const p = await P.rispondi(parseInt(b.id, 10), b.esito);
-      await avvisi.esito(p, cfg, sito);
-      json(res, 200, { id: p.id, stato: p.stato }); return;
+      /* rifiuto con un motivo pronto: "Già occupato", "Chiuso quel giorno", "Altro" */
+      if (b.esito === 'non_disponibile' && (b.motivo === 'occupato' || b.motivo === 'chiuso')) p.motivoRifiuto = b.motivo;
+      const e = await avvisi.esito(p, cfg, sito);
+      await P.storia(p.id, b.esito === 'conferma' ? 'Accettata' : 'Rifiutata' + (p.motivoRifiuto === 'occupato' ? ' · già occupato' : p.motivoRifiuto === 'chiuso' ? ' · chiuso quel giorno' : ''), utente.nome);
+      if (e && e.inviata) await P.storia(p.id, 'Email inviata a ' + p.nome, '');
+      await Con.registra(utente, b.esito === 'conferma' ? 'prenotazione-accettata' : 'prenotazione-rifiutata', p.nome + ' ' + p.cognome + ', ' + T.quando(p));
+      json(res, 200, { id: p.id, stato: p.stato, email: !!(e && e.inviata) }); return;
+    }
+    /* "Proponi un altro orario": il cliente riceve un'email con un pulsante per accettare in un clic */
+    if (azione === 'proponi') {
+      const p = await P.leggi(parseInt(b.id, 10));
+      if (p.stato !== 'in_attesa') throw P.errore('GIA_FATTO', 'Questa richiesta ha già una risposta.');
+      if (!G.emailVera(p.email)) throw P.errore('DATI', 'Questa persona non ha lasciato l’email: chiamala o scrivile su WhatsApp.');
+      const fascia = p.pacchetto === 'giornata' && ['mattina', 'pomeriggio', 'giornata'].indexOf(b.fascia) !== -1 ? b.fascia : 'giornata';
+      if (!cal.isoValida(b.data) || b.data < cal.oraRoma().data || !cal.fasciaAperta(b.data, fascia, cfg)) throw P.errore('DATA', 'In quel momento il coworking è chiuso: scegli un altro giorno.');
+      const link = sito + '/api/cliente?azione=accetta&t=' + encodeURIComponent(token.firma({ a: 'proposta', id: p.id, d: b.data, f: fascia }, 7 * 86400));
+      const m = T.propostaOrario(P.completa(p, cfg), cfg, sito, { data: b.data, fascia }, link);
+      const e = await require('./_email').inviaEmail({ to: p.email, subject: m.oggetto, html: m.html, testo: m.testo });
+      const nuovo = T.quando({ pacchetto: p.pacchetto, fascia, data_inizio: b.data, data_fine: b.data });
+      await P.storia(p.id, 'Proposto un altro momento: ' + nuovo + (e.inviata ? ' · email inviata' : ''), utente.nome);
+      json(res, 200, { id: p.id, proposta: nuovo, email: !!e.inviata }); return;
     }
     /* annullare una prenotazione confermata: al cliente le scuse con il link */
     if (azione === 'annulla') {

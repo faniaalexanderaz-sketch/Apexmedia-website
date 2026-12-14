@@ -82,6 +82,30 @@ module.exports = async (req, res) => {
       json(res, 200, Object.assign({ compito }, await inviaReportMensile(cfg, sito)));
       return;
     }
+    /* ogni notte: copia di sicurezza, verifiche dei registratori in scadenza,
+       pulizia del cestino (dopo 30 giorni) e avviso ai siti se è finita un'offerta */
+    if (compito === 'notte') {
+      const esito = { compito };
+      try { esito.backup = await require('./_backup').creaBackup('giornaliero'); }
+      catch (e) {
+        esito.backup = { ok: false };
+        await avvisaTitolare({ oggetto: '[Bagnarino] La copia di sicurezza di stanotte non è riuscita', html: T.layoutSemplice({ titolo: 'Copia di sicurezza', anteprima: 'Non è riuscita', corpo: T.sTitolo('La copia di sicurezza non è riuscita') + T.sTesto('Non devi fare niente: Apex Media è già stata avvisata e controlla.') }), testo: 'Copia di sicurezza non riuscita' });
+        const apex = require('./_accesso').emailApex();
+        if (apex) await inviaEmail({ to: apex, subject: '[Bagnarino] Backup fallito', html: '<p>Backup notturno fallito: ' + T.h(e.message) + '</p>' });
+      }
+      const C = require('./_contenuti');
+      esito.verifiche = await require('./_richieste').avvisaScadenze(C.urlSito('coworking') || sito);
+      /* foto nel cestino da più di 30 giorni: via davvero */
+      const scadute = await q("DELETE FROM cestino WHERE scade_il < now() RETURNING tipo, dati");
+      for (const x of scadute) {
+        const id = x.tipo === 'foto' && x.dati && x.dati.galleria && x.dati.galleria.id;
+        if (id) await q('DELETE FROM foto WHERE id = $1', [id]);
+      }
+      esito.cestino = scadute.length;
+      esito.siti = await C.avvisaSiti(['srl']);
+      json(res, 200, esito);
+      return;
+    }
     json(res, 400, { errore: 'COMPITO', messaggio: 'compito sconosciuto' });
   } catch (err) { errore(res, err); }
 };

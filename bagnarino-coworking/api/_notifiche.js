@@ -41,10 +41,15 @@ async function whatsapp(testo) {
 }
 
 /* push: { titolo, corpo, url, tag } (facoltativo) */
-async function avvisaTitolare({ oggetto, html, testo, push }) {
+/* Le notifiche sull'app si possono spegnere per tipo (Altro → Notifiche:
+   prenotazioni, richieste, verifiche); l'email parte sempre. */
+let pushSpente = {};
+function impostaPushSpente(o) { pushSpente = o || {}; }
+async function avvisaTitolare({ oggetto, html, testo, push, rispondiA, tipo }) {
   const destinatario = emailTitolare();
+  if (tipo && pushSpente[tipo]) push = null;
   const esiti = await Promise.allSettled([
-    destinatario ? inviaEmail({ to: destinatario, subject: oggetto, html, testo }) : Promise.resolve({ inviata: false }),
+    destinatario ? inviaEmail({ to: destinatario, subject: oggetto, html, testo, rispondiA }) : Promise.resolve({ inviata: false }),
     telegram(testo || oggetto),
     whatsapp(testo || oggetto),
     push ? inviaPush(push) : Promise.resolve({ telefoni: 0, inviate: 0 })
@@ -52,4 +57,4 @@ async function avvisaTitolare({ oggetto, html, testo, push }) {
   const v = esiti.map(e => e.status === 'fulfilled' ? e.value : null);
   return { email: v[0], telegram: v[1], whatsapp: v[2], push: v[3] };
 }
-module.exports = { avvisaTitolare, telegram, whatsapp };
+module.exports = { avvisaTitolare, telegram, whatsapp, impostaPushSpente };

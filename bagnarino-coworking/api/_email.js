@@ -44,7 +44,11 @@ function corpoSendgrid({ to, subject, html, testo, allegati, rispondiA }, mitten
 }
 
 /* l'indirizzo della titolare: si legge solo da qui */
-function emailTitolare() { return pulisci(process.env.NOTIFICATION_EMAIL).toLowerCase(); }
+/* Un solo indirizzo per gli avvisi dei due siti: quello salvato dall'app
+   (Altro → Dati dell'attività), poi EMAIL_NOTIFICHE, poi NOTIFICATION_EMAIL. */
+let notificheDaApp = '';
+function impostaNotifiche(indirizzo) { notificheDaApp = pulisci(indirizzo).toLowerCase(); }
+function emailTitolare() { return notificheDaApp || pulisci(process.env.EMAIL_NOTIFICHE || process.env.NOTIFICATION_EMAIL).toLowerCase(); }
 
 /* per le prove: invece di spedire, consegna l'email a una funzione */
 let trasporto = null;
@@ -83,4 +87,4 @@ async function inviaEmail(email) {
     return { inviata: false };
   }
 }
-module.exports = { inviaEmail, emailTitolare, impostaTrasporto };
+module.exports = { inviaEmail, emailTitolare, impostaTrasporto, impostaNotifiche };
