@@ -2933,7 +2933,7 @@ Fonte: R. E. Milliman, Journal of Consumer Research, 1986.
 
 ## 94. Due parrucchiere, stessa via: una incassa 2.000 € in più senza sconti (parola REGALO) · 3D MOTION GRAPHICS
 
-Rifacimento del n. 91 come storia a confronto. Hook: due saloni 3D affiancati con "VS" e la domanda "CHI INCASSA DI PIÙ?" già dal primo fotogramma. Giulia fa il classico -20% (su un colore da 50 € ne incassa 40). Sara non tocca i prezzi e mette sul bancone un buono regalo da 50 €. Il conto d'esempio (40 buoni × 50 € = 2.000 €, con scritta ESEMPIO), la cliente nuova portata da un'amica, la differenza pagata dalla cliente (piega + colore 70 €). Finale: a gennaio Giulia aspetta, Sara lavora. Poi le 3 mosse e la domanda "Sei Giulia o Sara?". Oggetti 3D in codice (saloni, busta, buono, monete, calendario, telefono), camera sempre in movimento, un taglio ogni 1-1,5 secondi, un suono su ogni taglio, voce femminile nuova e musica più leggera. 59 s, loop: l'ultima inquadratura torna sui due saloni dell'inizio. File: `apex-regalo-mg/renders/apex-regalo-mg-9x16.mp4`.
+Rifacimento del n. 91 come storia a confronto. Hook: due saloni 3D affiancati con "VS" e la domanda "CHI INCASSA DI PIÙ?" già dal primo fotogramma. Giulia fa il classico -20% (su un colore da 50 € ne incassa 40). Sara non tocca i prezzi e mette sul bancone un buono regalo da 50 €. Il conto d'esempio (40 buoni × 50 € = 2.000 €, con scritta ESEMPIO), la cliente nuova portata da un'amica, la differenza pagata dalla cliente (piega + colore 70 €). Finale: a gennaio Giulia aspetta, Sara lavora. Poi le 3 mosse e la domanda "Sei Giulia o Sara?". Oggetti 3D in codice (saloni, busta, buono, monete, calendario, telefono), camera sempre in movimento, un taglio ogni 1-1,5 secondi, un suono su ogni taglio, voce maschile (più espressiva, ritmo naturale) e musica più leggera. 61 s, loop: l'ultima inquadratura torna sui due saloni dell'inizio. File: `apex-regalo-mg/renders/apex-regalo-mg-9x16.mp4`.
 
 **TikTok**
 ```text
@@ -2969,4 +2969,81 @@ Scrivi REGALO e ti mando le frasi per venderlo alla cassa.
 
 Giulia e Sara sono personaggi di esempio. I numeri del video sono un esempio di calcolo, non dati di un salone reale.
 #parrucchiere #parrucchieri #salone #buonoregalo #natale #marketing #imprenditori #apexmedia
+```
+
+## 95. Una parola sola fa dire sì al 93% delle persone (parola PERCHÉ) · 3D MOTION GRAPHICS
+
+Lo studio della fotocopiatrice (Langer, Blank e Chanowitz, 1978). Hook: la fotocopiatrice 3D con le due nuvolette ("Posso passare?" e "Posso passare, perché…?") e la scritta "60% → 93%" già dal primo fotogramma. Le persone che si colorano di verde (6 su 10, poi 9 su 10), il cartellino della psicologa, le due frasi, le colonne 60% contro 93%, il cervello che "sente perché" e non controlla il motivo. Poi l'uso nel locale: il cartello "sconto del 10%, perché compiamo 5 anni" e il messaggio "prenota ora, perché sabato siamo quasi pieni". Il limite: funziona con le richieste piccole; per quelle grandi serve un motivo vero. Voce maschile, un taglio ogni 1-1,5 secondi, un suono su ogni taglio. 58 s, loop: l'ultima inquadratura torna sulla fotocopiatrice dell'inizio. File: `apex-perche/renders/apex-perche-9x16.mp4`.
+
+Fonte: Langer, E., Blank, A., Chanowitz, B. (1978). "The Mindlessness of Ostensibly Thoughtful Action". Journal of Personality and Social Psychology, 36(6), 635-642. Richiesta di 5 pagine: 60% di sì senza motivo, 94% con un motivo vero, 93% con il motivo "perché devo fare delle fotocopie". Con 20 pagine, solo il motivo vero alzava i sì. Una replica successiva (Folkes, 1985) ha confermato l'effetto solo in parte: per questo nel video c'è il limite delle richieste piccole.
+
+**TikTok**
+```text
+Stessa richiesta, due frasi. Con la prima dice sì il 60%. Con la seconda il 93%. La differenza è una parola. Scrivi PERCHÉ e ti mando 5 frasi pronte da copiare.
+#marketing #psicologia #ristoranti #apexmedia
+```
+
+**Instagram**
+```text
+Stessa richiesta. Due frasi diverse. Con la prima dice sì il 60% delle persone. Con la seconda il 93%.
+
+La differenza è una parola sola: perché.
+
+Nel 1978 la psicologa Ellen Langer fa un esperimento. Una persona chiede a chi sta per fare fotocopie di passare prima.
+"Scusi, ho 5 pagine. Posso passare prima io?" Dice sì il 60%.
+"Posso passare prima io, perché devo fare delle fotocopie?" Dice sì il 93%.
+
+Il motivo non dice niente di nuovo: anche l'altro deve fare fotocopie. Ma il cervello sente "perché" e non controlla il motivo.
+
+Come usarlo nel tuo locale:
+1. Non "Sconto del 10%". Ma "Sconto del 10%, perché compiamo 5 anni".
+2. Non "Prenota ora". Ma "Prenota ora, perché sabato siamo quasi pieni".
+3. Usa sempre un motivo vero.
+
+Attenzione: funziona con le richieste piccole. Per quelle grandi serve un motivo vero e forte.
+
+Tu nei tuoi post lo usi, il perché? Scrivilo nei commenti.
+
+Scrivi PERCHÉ e ti mando 5 frasi pronte da copiare.
+
+Fonte: Langer, Blank e Chanowitz, Journal of Personality and Social Psychology, 1978. Le frasi del locale sono esempi.
+#marketing #psicologia #copywriting #ristoranti #negozi #imprenditori #apexmedia
+```
+
+## 96. Un post-it giallo fa rispondere il doppio delle persone (parola POST-IT) · 3D MOTION GRAPHICS
+
+Lo studio del post-it (Garner, 2005). Hook: due questionari 3D affiancati, uno con il post-it giallo, e la scritta "36% → 76%" già dal primo fotogramma. Le colonne 36 contro 76, il "×2", il cartellino del ricercatore, le buste ai professori, i tre gruppi (solo il foglio 36%, frase a mano sulla lettera 48%, la stessa frase su un post-it 76%). Perché funziona: il post-it si nota e dice "l'ho scritto per te". Poi l'uso nel lavoro: il biglietto a mano nel pacco con il nome del cliente, due righe a mano nel sacchetto invece del messaggio automatico per la recensione. Costa 10 secondi. Voce maschile, un taglio ogni 1-1,5 secondi, un suono su ogni taglio. 55 s, loop: l'ultima inquadratura torna sui due questionari dell'inizio. File: `apex-post-it/renders/apex-post-it-9x16.mp4`.
+
+Fonte: Garner, R. (2005). "Post-It Note Persuasion: A Sticky Influence". Journal of Consumer Psychology, 15(3), 230-237. 150 professori universitari divisi in 3 gruppi: 36% di risposte con il solo questionario, 48% con un messaggio scritto a mano sulla lettera, 76% con lo stesso messaggio su un post-it.
+
+**TikTok**
+```text
+Stesso questionario. Senza niente torna indietro 36 volte su 100. Con un post-it giallo, 76. Più del doppio. Scrivi POST-IT e ti mando le frasi da scrivere sul biglietto.
+#marketing #psicologia #ecommerce #apexmedia
+```
+
+**Instagram**
+```text
+Stesso questionario. Stessa richiesta. Il primo torna indietro 36 volte su 100. Il secondo 76. Più del doppio.
+
+La differenza? Un post-it giallo.
+
+Nel 2005 il ricercatore Randy Garner manda un questionario a 150 professori universitari, divisi in 3 gruppi.
+1. Solo il questionario: risponde il 36%.
+2. Una frase scritta a mano sulla lettera: 48%.
+3. La stessa frase, ma su un post-it attaccato sopra: 76%.
+
+Perché? Il post-it si nota. E dice: questo l'ho scritto per te.
+
+Come usarlo nel tuo lavoro:
+1. Spedisci un pacco? Dentro metti un biglietto scritto a mano, con il nome del cliente.
+2. Vuoi una recensione? Non il solito messaggio automatico: due righe a mano, nel sacchetto.
+3. Costa 10 secondi.
+
+Tu scrivi ancora qualcosa a mano ai tuoi clienti? Scrivilo nei commenti.
+
+Scrivi POST-IT e ti mando le frasi da scrivere sul biglietto.
+
+Fonte: Garner, Journal of Consumer Psychology, 2005. I biglietti del video (Marta, Luca) sono esempi.
+#marketing #psicologia #ecommerce #negozi #recensioni #imprenditori #apexmedia
 ```
