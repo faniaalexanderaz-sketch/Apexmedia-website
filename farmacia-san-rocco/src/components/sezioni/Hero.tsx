@@ -47,8 +47,8 @@ export function Hero() {
         <div className="hero-blocco" aria-hidden />
         <div className="hero-cornice">
           <Image
-            src="/img/banco-legno.webp"
-            alt="Il banco della farmacia: armadi in legno con le ante di vetro, piante sul ripiano e il pavimento a intarsio"
+            src="/img/interno.webp"
+            alt="L’interno della farmacia: pareti bianche curve, scaffali illuminati e un lungo banco in legno chiaro per la consulenza"
             fill
             preload
             sizes="(max-width: 860px) 92vw, 42vw"
