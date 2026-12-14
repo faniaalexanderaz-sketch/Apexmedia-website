@@ -93,7 +93,7 @@ esposto su `/api/modello`), si aggiorna subito con `POST /api/revalidate` e cons
 Sul telefono (sotto 768 px) tutto in stile Apple: San Francisco di sistema sull'iPhone, Inter (`fonts/inter-variabile.woff2`)
 altrove, titoli 800 stretti; blocco "TELEFONO" in fondo a `globals.css`. Le FAQ senza risposta (`daCompilare`) non vanno online.
 Marchio Olivetti ufficiale, non ritoccarlo. In cima alla home c'è la targa "Olivetti · Concessionario ufficiale"
-(`hero-partner` in `home/Hero.tsx`, testo da `SITO.rapportoOlivetti`, dicitura ancora da confermare con la titolare).
+(`hero-partner` in `home/Hero.tsx`, testo da `SITO.rapportoOlivetti`, dicitura confermata da Alex a dicembre 2026).
 
 ## Studio (`/studio`)
 
