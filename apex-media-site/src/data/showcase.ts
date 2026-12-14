@@ -60,4 +60,11 @@ export const showcase: ShowcaseItem[] = [
     url: "https://star-clean-gamma.vercel.app",
     fallback: "starclean",
   },
+  {
+    image: "/showcase/sito-7.jpg",
+    name: "Farmacia San Rocco",
+    work: "Progetto dimostrativo: prenotazione dei servizi in quattro passi, orari e turni sempre aggiornati",
+    url: "https://farmacia-san-rocco.vercel.app",
+    fallback: "farmacia",
+  },
 ];

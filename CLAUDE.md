@@ -45,6 +45,15 @@ furba"), Fuori Scala 700 € o 50 € + 12 × 65 €; prezzi finali, mai "+ IVA"
 `nolo_richieste` + email con Resend. Niente numeri, recensioni o clienti inventati; niente volti generati
 finché non c'è la foto di Alex. Le immagini dell'hero le ha mandate Alex (`public/img/`).
 
+## Farmacia San Rocco (`farmacia-san-rocco/`)
+
+Sito dimostrativo per il portfolio Apex Media: farmacia di quartiere inventata ad Alessandria. Next.js 16
++ GSAP, niente database (prenotazione finta in stato locale, file .ics vero). Leggi
+`farmacia-san-rocco/README.md` prima di toccarlo. Colori: salvia #2F5D50, corallo #E8735A (solo azioni,
+testo inchiostro sopra), burro #F4D58D, crema #FAF6EF, inchiostro #1C1C1A. Fraunces + Instrument Sans
+ritagliati in `src/app/fonts/`. Contenuti tutti in `src/lib/dati.ts`. Sito `noindex` (attività finta).
+Progetto Vercel `farmacia-san-rocco` (root directory `farmacia-san-rocco`).
+
 ## AURUM NOIR (`aurum-noir/`)
 
 E-commerce gourmet di lusso (caviale, ibérico, eccellenze) per un cliente: Next.js 16 + Shopify headless.

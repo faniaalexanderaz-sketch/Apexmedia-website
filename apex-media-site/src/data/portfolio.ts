@@ -79,4 +79,14 @@ export const portfolio: PortfolioItem[] = [
     caption: "Star Clean — sito e richieste di preventivo",
     shots: { ...shot("starclean"), full: { src: "/work/starclean-full.webp", width: 1200, height: 6686 } },
   },
+  {
+    slug: "farmacia",
+    name: "Farmacia San Rocco",
+    sector: "Progetto dimostrativo: farmacia di quartiere ad Alessandria",
+    work: "Sito con prenotazione dei servizi in quattro passi, orari e turni sempre aggiornati",
+    url: "https://farmacia-san-rocco.vercel.app",
+    domain: "farmacia-san-rocco.vercel.app",
+    caption: "Farmacia San Rocco — progetto dimostrativo con prenotazioni",
+    shots: { ...shot("farmacia"), full: { src: "/work/farmacia-full.webp", width: 1200, height: 7330 } },
+  },
 ];
