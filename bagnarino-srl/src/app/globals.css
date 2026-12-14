@@ -1282,3 +1282,67 @@ html.gsap main .foto {
 .parola {
   display: inline-block;
 }
+
+/* Apertura della home sul telefono: foto calda a tutto schermo, testo chiaro sopra */
+@media (max-width: 1023px) {
+  .hero {
+    padding-top: 0 !important;
+  }
+  .hero-sfondo {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-inline: calc(var(--margine) * -1);
+    padding: 44px var(--margine) 56px;
+    min-height: calc(100svh - var(--h-testata));
+    align-content: end;
+    background: var(--color-notte);
+    --testo: #fbf7ef;
+    --testo-2: #e6ddcc;
+    --linea: rgb(255 255 255 / 0.2);
+    --anello: var(--color-ocra);
+    --primario-bg: var(--color-ocra);
+    --primario-fg: var(--color-notte);
+    --primario-hover: #fbf7ef;
+    --primario-fg-hover: var(--color-notte);
+    color: var(--testo);
+  }
+  .hero-sfondo-foto {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .hero-sfondo-foto img {
+    object-fit: cover;
+    object-position: 50% 70%;
+    animation: hero-respira 18s ease-in-out infinite alternate;
+  }
+  /* velo blu notte: in alto più scuro per leggere il titolo, in basso lascia vedere la cassa */
+  .hero-sfondo-foto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgb(17 25 34 / 0.55) 0%, rgb(17 25 34 / 0.35) 30%, rgb(17 25 34 / 0.7) 62%, rgb(17 25 34 / 0.92) 100%),
+      radial-gradient(120% 60% at 80% 20%, rgb(201 151 59 / 0.25), transparent 60%);
+  }
+  .hero-sfondo .sopratitolo {
+    color: #f3d79c;
+  }
+  .hero-sfondo .titolo-hero {
+    text-shadow: 0 2px 24px rgb(0 0 0 / 0.35);
+  }
+}
+@keyframes hero-respira {
+  from {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.16) translate3d(-2%, -3%, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-sfondo-foto img {
+    animation: none;
+  }
+}

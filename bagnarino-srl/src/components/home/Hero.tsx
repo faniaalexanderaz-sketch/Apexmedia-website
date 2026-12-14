@@ -1,4 +1,6 @@
-import { SITO, garanzie } from "@/config/site";
+import Image from "next/image";
+import { SITO, garanzie, linkTel } from "@/config/site";
+import { Button } from "@/components/ui/Button";
 import { MarchioOlivetti } from "@/components/brand/MarchioOlivetti";
 import { BottoneRichiamami } from "@/components/ui/BottoneRichiamami";
 import { PhoneLink } from "@/components/ui/PhoneLink";
@@ -10,8 +12,12 @@ export function Hero() {
     <section className="hero pt-8 md:pt-12" aria-labelledby="titolo-hero">
       <div className="contenitore">
         {/* Su computer: testo a sinistra, foto a destra. Sul telefono tutto in colonna, foto per ultima. */}
-        <div className="griglia items-start gap-y-12">
-          <div className="col-span-12 lg:col-span-7 xl:col-span-8">
+        <div className="hero-sfondo griglia items-start gap-y-12">
+          {/* Solo sul telefono: foto a tutto schermo dietro il testo, con un lento movimento */}
+          <div className="hero-sfondo-foto lg:hidden" aria-hidden="true">
+            <Image src="/foto/hero-telefono.jpg" alt="" fill sizes="(max-width: 1023px) 100vw, 1px" priority />
+          </div>
+          <div className="relative col-span-12 lg:col-span-7 xl:col-span-8">
             <p className="sopratitolo entra-subito">
               {SITO.citta} · dal {SITO.dal}
             </p>
@@ -30,16 +36,29 @@ export function Hero() {
                 una persona che risponde.
               </p>
               <div className="mt-8 flex flex-col gap-x-7 gap-y-4 sm:flex-row sm:items-center">
-                <BottoneRichiamami freccia className="max-sm:w-full" />
-                <p className="text-[16px] text-[color:var(--testo-2)]">
+                {/* Telefono: si chiama con un tocco. Computer: si lascia il numero. */}
+                <Button
+                  href={linkTel()}
+                  freccia
+                  evento="click_tel"
+                  datiEvento={{ origine: "hero", modo: "chiamata" }}
+                  className="w-full lg:!hidden"
+                >
+                  Chiamaci
+                </Button>
+                <BottoneRichiamami freccia className="max-lg:!hidden" />
+                <p className="text-[16px] text-[color:var(--testo-2)] max-lg:hidden">
                   Oppure chiama il{" "}
                   <PhoneLink origine="hero" className="link !inline-flex font-medium text-[17px] text-[color:var(--testo)]" />
                 </p>
+                <a href="#richiamami" className="link tocco self-start text-[16px] font-medium lg:hidden">
+                  Oppure ti richiamiamo noi
+                </a>
               </div>
             </div>
           </div>
 
-          <div className="col-span-12 lg:col-span-5 lg:col-start-8 lg:pt-12 xl:col-span-4 xl:col-start-9">
+          <div className="col-span-12 max-lg:hidden lg:col-span-5 lg:col-start-8 lg:pt-12 xl:col-span-4 xl:col-start-9">
             <Foto
               foto="hero"
               alt="Un registratore di cassa telematico su un banco in legno"
