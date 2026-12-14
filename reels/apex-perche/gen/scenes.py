@@ -290,4 +290,4 @@ S('r34', 'mando', 'END', [
     BIG('f3-t', '5 FRASI', 1110, '«frasi» - 0.15', box=GRN, col=INK), SM('f3-s', 'pronte da copiare', 1260, '«copiare» - 0.3')],
     fx=[('notif', 'mando', 0.0, 0.35), ('pop', 'mando', 0.45, 0.25), ('register', 'copiare', 0.3, 0.4)])
 
-BED = 0.10; ROOT = '#08060d'
+BED = 0.07; ROOT = '#08060d'

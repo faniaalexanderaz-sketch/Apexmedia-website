@@ -273,4 +273,4 @@ S('p29', 'mando', 'END', [
     BIG('f3-t', 'LE FRASI', 1110, '«frasi» - 0.15', box=YEL, col=INK), SM('f3-s', 'da scrivere sul biglietto', 1260, '«biglietto2» - 0.4')],
     fx=[('notif', 'mando', 0.0, 0.35), ('pop', 'mando', 0.45, 0.25), ('register', 'biglietto2', 0.2, 0.4)])
 
-BED = 0.10; ROOT = '#08060d'
+BED = 0.07; ROOT = '#08060d'
