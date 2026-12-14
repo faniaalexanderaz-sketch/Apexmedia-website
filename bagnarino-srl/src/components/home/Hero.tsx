@@ -17,7 +17,7 @@ export function Hero({ c }: { c: Contenuti }) {
       {/* Sfondo: calcolatrici e registratori Olivetti (Nano Banana Pro), chiaro e semitrasparente */}
       <div className="hero-scena" aria-hidden="true">
         <Image src={sfondoTelefono.url} alt="" fill unoptimized={fotoEsterna(sfondoTelefono.url)} sizes="(max-width: 1023px) 100vw, 1px" priority className="lg:hidden" />
-        <Image src={sfondoComputer.url} alt="" fill unoptimized={fotoEsterna(sfondoComputer.url)} sizes="(min-width: 1024px) 60vw, 1px" priority className="max-lg:hidden" />
+        <Image src={sfondoComputer.url} alt="" fill unoptimized={fotoEsterna(sfondoComputer.url)} sizes="(min-width: 1024px) 100vw, 1px" priority className="max-lg:hidden" />
       </div>
       <div className="contenitore relative">
         {/* Testo a sinistra; le macchine Olivetti si vedono nello sfondo */}

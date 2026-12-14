@@ -252,7 +252,7 @@ const PAGINE = [
       t("home.apertura.oppure-richiamiamo", "Collegamento sotto il pulsante (telefono)", "Oppure ti richiamiamo noi", "Sul telefono, sotto il pulsante: porta al modulo."),
       t("home.apertura.garanzia-negozio", "Riga delle tre scritte: quella al centro", "Negozio in corso Lamarmora 46", "Sotto il titolo ci sono tre scritte in fila: la prima è la dicitura Olivetti, l’ultima è l’apertura. Questa è quella al centro."),
       f("home.apertura.sfondo-telefono", "Immagine di sfondo (telefono)", "9:16", "/foto/sfondo-home-telefono.jpg", "", "L’immagine chiara dietro il titolo, sul telefono. Resta molto sfumata: serve un’immagine alta e stretta."),
-      f("home.apertura.sfondo-computer", "Immagine di sfondo (computer)", "7:8", "/foto/sfondo-home-computer.jpg", "", "L’immagine chiara dietro il titolo, sul computer. Resta molto sfumata, sulla destra."),
+      f("home.apertura.sfondo-computer", "Immagine di sfondo (computer)", "16:9", "/foto/sfondo-home-largo.jpg", "", "L’immagine chiara dietro il titolo, sul computer. Resta molto sfumata, sulla destra."),
     ]),
     sez("servizi", "Servizi", "L’elenco numerato di quello che fate", "servizi", [
       t("home.servizi.sopra", "Scritta piccola sopra il titolo", "Servizi", "La parola in piccolo sopra il titolo."),
@@ -361,7 +361,7 @@ const PAGINE = [
     sez("apertura", "Apertura", "La prima cosa che si vede aprendo la pagina Chi siamo", "apertura", [
       t("chi-siamo.apertura.sopra", "Scritta piccola sopra il titolo", "Chi siamo · Alessandria, dal 1983", "La riga in piccolo sopra il titolo."),
       t("chi-siamo.apertura.nome", "Titolo grande: prima riga", SITO.nome, "La prima riga del titolo grande: il nome del negozio."),
-      t("chi-siamo.apertura.titolo", "Titolo grande: il resto", "Registratori di cassa ad Alessandria, dal 1983.", "Il titolo grande, sotto il nome."),
+      t("chi-siamo.apertura.titolo", "Titolo grande: il resto", "Registratori di cassa ad Alessandria,\u00a0dal\u00a01983.", "Il titolo grande, sotto il nome."),
       t("chi-siamo.apertura.testo", "Frase sotto il titolo", "Bagnarino è gestito da Marcella. Qui trovi registratori di cassa Olivetti, calcolatrici e consumabili, l’assistenza per farli funzionare e uno spazio dove lavorare in tranquillità.", "Due o tre righe per presentarti.", { lungo: true }),
       f("chi-siamo.apertura.foto", "Foto in alto", "4:5", "/foto/marcella-ritratto.jpg", "Marcella Bagnarino al banco del negozio", "La foto in piedi a destra del titolo."),
       t("chi-siamo.apertura.didascalia", "Scritta sotto la foto", "Marcella, al banco di corso Lamarmora 46", "La riga piccola sotto la foto."),
