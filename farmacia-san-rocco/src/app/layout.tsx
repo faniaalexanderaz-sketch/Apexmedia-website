@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { PrenotazioneProvider } from "@/components/prenota/Contesto";
 import { BadgeApex } from "@/components/BadgeApex";
+import { NegozioProvider } from "@/components/negozio/ContestoNegozio";
 import "./globals.css";
+import "./negozio.css";
 
 // Font ritagliati in casa (src/app/fonts/LEGGIMI.md): Fraunces fissato a peso 400 con l'ottica
 // variabile, solo caratteri latini e italiani. Da 330 KB a 120 KB, la pagina compare prima.
@@ -28,12 +30,12 @@ const URL_SITO = process.env.NEXT_PUBLIC_SITE_URL ?? "https://farmacia-san-rocco
 
 export const metadata: Metadata = {
   metadataBase: new URL(URL_SITO),
-  title: "Farmacia San Rocco · Alessandria | Pressione, analisi rapide, ECG",
+  title: "Farmacia San Rocco · Alessandria | Negozio online, ritiro in 2 ore",
   description:
-    "Farmacia di quartiere in Via San Rocco 18 ad Alessandria. Pressione, glicemia e colesterolo in 5 minuti, ECG refertato entro 24 ore, holter e consulenze pelle. Prenoti online in un minuto.",
+    "Integratori, raffreddore e gola, viso, capelli, mamma e bimbo, sanitari. Ordini online e ritiri in farmacia in 2 ore, o arriva a casa: spedizione gratis da 39 €. Via San Rocco 18, Alessandria.",
   openGraph: {
     title: "Farmacia San Rocco · Alessandria",
-    description: "Pressione, analisi rapide e consigli veri. Sotto casa. Prenoti online, paghi al banco.",
+    description: "La farmacia di quartiere, anche online. Ordini adesso, ritiri in 2 ore o arriva a casa.",
     locale: "it_IT",
     type: "website",
     siteName: "Farmacia San Rocco",
@@ -54,8 +56,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Vai al contenuto
         </a>
         <PrenotazioneProvider>
-          {children}
-          <BadgeApex />
+          <NegozioProvider>
+            {children}
+            <BadgeApex />
+          </NegozioProvider>
         </PrenotazioneProvider>
       </body>
     </html>

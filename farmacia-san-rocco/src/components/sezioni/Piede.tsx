@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { FARMACIA, SERVIZI } from "@/lib/dati";
+import { CATEGORIE, euro, SPEDIZIONE } from "@/lib/negozio";
 import { Croce } from "../Croce";
 import { BottonePrenota } from "../prenota/BottonePrenota";
 
@@ -7,9 +9,11 @@ export function Piede() {
     <footer className="piede">
       <div className="piede-cta">
         <p className="piede-titolo">
-          Ti aspettiamo in <em>Via San Rocco 18.</em>
+          Ordini adesso, <em>ritiri in 2 ore.</em>
         </p>
-        <BottonePrenota className="btn btn-corallo">Prenota un servizio</BottonePrenota>
+        <Link href="/negozio" className="btn btn-corallo">
+          Vai al negozio
+        </Link>
       </div>
       <div className="piede-griglia">
         <div>
@@ -41,11 +45,29 @@ export function Piede() {
           </p>
         </div>
         <div>
-          <h2 className="piede-h">Servizi</h2>
+          <h2 className="piede-h">Negozio</h2>
+          <ul>
+            <li>
+              <Link href="/negozio?cat=offerte">Offerte della settimana</Link>
+            </li>
+            {CATEGORIE.map((c) => (
+              <li key={c.id}>
+                <Link href={`/negozio?cat=${c.id}`}>{c.nome}</Link>
+              </li>
+            ))}
+          </ul>
+          <p className="piede-spedizione">
+            Spedizione {euro(SPEDIZIONE.costo)}, gratis da {euro(SPEDIZIONE.gratisDa)}. Resi entro 14 giorni.
+          </p>
+        </div>
+        <div>
+          <h2 className="piede-h">Servizi in farmacia</h2>
           <ul>
             {SERVIZI.map((s) => (
               <li key={s.id}>
-                {s.nome} · {s.prezzoTesto}
+                <BottonePrenota servizio={s.id} className="piede-servizio">
+                  {s.nome} · {s.prezzoTesto}
+                </BottonePrenota>
               </li>
             ))}
           </ul>

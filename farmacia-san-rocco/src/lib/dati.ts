@@ -172,24 +172,28 @@ export const TEAM = [
 
 export const DOMANDE = [
   {
-    d: "Ho la ricetta elettronica: cosa devo portare?",
-    r: "Basta il numero di ricetta (NRE) insieme alla tessera sanitaria. Vanno bene anche il promemoria stampato, l’SMS o l’email del medico mostrati dal telefono.",
+    d: "Quanto costa la spedizione?",
+    r: "4,90 €, gratis sopra i 39 €. Spediamo il giorno stesso se ordini entro le 12, e arriva in 1-2 giorni lavorativi. Il ritiro in farmacia invece è sempre gratis.",
   },
   {
-    d: "Quanto devo aspettare i risultati?",
-    r: "Glicemia, colesterolo e pressione: subito, al banco. ECG: entro 24 ore, quasi sempre in giornata. Holter: entro 48 ore dalla riconsegna. I referti te li mandiamo via email o li stampi da noi.",
+    d: "Quando posso ritirare l’ordine in farmacia?",
+    r: "Dopo 2 ore, nei nostri orari: ti mandiamo un SMS quando è pronto. Lo teniamo da parte per 7 giorni, al banco basta dire il nome.",
+  },
+  {
+    d: "Vendete online anche i farmaci con ricetta?",
+    r: "No, per legge online si vendono solo prodotti senza ricetta. Con la ricetta elettronica chiamaci o scrivici il numero NRE: prepariamo tutto e lo ritiri in farmacia con la tessera sanitaria.",
+  },
+  {
+    d: "Come pago?",
+    r: "Quando ricevi l’ordine: al banco se lo ritiri, al corriere se arriva a casa. Carta, bancomat o contanti. Online non ti chiediamo i dati della carta.",
+  },
+  {
+    d: "Posso restituire un prodotto?",
+    r: "Sì, entro 14 giorni se la confezione è ancora sigillata. I prodotti per l’igiene e i dispositivi aperti non si possono riprendere, per la sicurezza di tutti.",
   },
   {
     d: "Per glicemia e colesterolo devo essere a digiuno?",
     r: "Sì, da almeno 8 ore. Puoi bere acqua, non caffè o succhi. Per questo le autoanalisi si fanno solo al mattino, fino alle 11:30.",
-  },
-  {
-    d: "Se non riesco a venire, come disdico?",
-    r: "Chiamaci allo 0131 254 187 fino a 2 ore prima. Non ci sono penali: ci serve solo saperlo per dare il posto a qualcun altro.",
-  },
-  {
-    d: "Posso scaricare le spese dalle tasse?",
-    r: "Sì. Dacci il codice fiscale alla cassa e lo scontrino diventa parlante: autoanalisi, ECG e holter sono detraibili al 19% come spese sanitarie.",
   },
 ];
 
