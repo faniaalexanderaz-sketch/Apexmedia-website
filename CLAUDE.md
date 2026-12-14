@@ -54,6 +54,23 @@ Dati societari, CITES, prezzi e testi legali sono segnaposto (`src/lib/site.ts`,
 Progetto Vercel `aurum-noir` (root directory `aurum-noir`), dominio aurumnoir.it aggiunto ma ancora da
 registrare (DNS: A @ 216.198.79.1, CNAME www → 61bd43ed40254e43.vercel-dns-017.com).
 
+## Bagnarino S.r.l. (`bagnarino-srl/`)
+
+Sito del cliente Bagnarino S.r.l. (registratori di cassa e stampanti Olivetti, corso Lamarmora 46,
+Alessandria): Next.js 16 + Tailwind 4, progetto Vercel con root directory `bagnarino-srl`. Leggi
+`bagnarino-srl/README.md` prima di toccarlo. Un solo obiettivo: chiamata o modulo "Richiamami"
+(`/api/richiamami` → tabella `richieste` + email Resend). Dati del negozio SOLO in `src/config/site.ts`:
+un dato che manca è `daCompilare("...")` e compare come riquadro `[[DA_COMPILARE]]`, mai inventarlo
+(niente numeri, recensioni o certificazioni). Interruttore `PIANO` ("plus" | "base") nella stessa
+pagina: Plus aggiunge `/prodotti` (`src/features/prodotti/`, dati in `data.ts`, tutti `daVerificare`
+finché la titolare non conferma; bollini e card segnaposto solo in locale e nelle anteprime) e il
+promemoria della verificazione biennale (`src/features/promemoria/`, cron giornaliero
+`/api/cron/promemoria` protetto da `CRON_SECRET`). Titolo della home voluto da Alex: "Bagnarino
+S.r.l. Assistenza registratori di cassa." (nome + parole chiave, niente slogan). Colori: carta
+#F1EBE0, inchiostro #1B2A3A, ocra #C9973B; titoli Archivo, testi Instrument Sans, dati IBM Plex Mono.
+Foto prodotto: originali del vecchio sito in `assets/prodotti-originali/`, preparate con
+`node scripts/prepara-foto.mjs`; mai foto generate. Marchio Olivetti ufficiale, non ritoccarlo.
+
 ## Studio (`/studio`)
 
 L'area riservata del titolare: ufficio 3D degli agenti AI, conti, clienti e
