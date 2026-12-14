@@ -14,7 +14,7 @@ export async function Hero() {
       {/* Sfondo: calcolatrici e registratori Olivetti (Nano Banana Pro), chiaro e semitrasparente */}
       <div className="hero-scena" aria-hidden="true">
         <Image src="/foto/sfondo-home-telefono.jpg" alt="" fill sizes="(max-width: 1023px) 100vw, 1px" priority className="lg:hidden" />
-        <Image src="/foto/sfondo-home-computer.jpg" alt="" fill sizes="(min-width: 1024px) 60vw, 1px" priority className="max-lg:hidden" />
+        <Image src="/foto/sfondo-home-largo.jpg" alt="" fill sizes="(min-width: 1024px) 100vw, 1px" priority className="max-lg:hidden" />
       </div>
       <div className="contenitore relative">
         {/* Testo a sinistra; le macchine Olivetti si vedono nello sfondo */}
