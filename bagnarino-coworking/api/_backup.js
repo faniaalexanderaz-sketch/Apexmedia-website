@@ -58,7 +58,7 @@ async function creaBackup(motivo) {
     for (const v of vecchi) { try { await del(v.url); } catch (e) { /* già tolto */ } await q('DELETE FROM backup WHERE id = $1', [v.id]); }
   } else {
     await q('INSERT INTO backup (motivo, dati, byte) VALUES ($1, $2, $3)', [motivo || 'giornaliero', compresso.toString('base64'), compresso.length]);
-    await q('DELETE FROM backup WHERE id IN (SELECT id FROM backup WHERE url IS NULL ORDER BY creato_il DESC, id DESC OFFSET $1)', [TENERE_DB]);
+    await q('DELETE FROM backup WHERE id IN (SELECT id FROM backup WHERE url IS NULL AND motivo NOT LIKE \'prima dell%\' ORDER BY creato_il DESC, id DESC OFFSET $1)', [TENERE_DB]);
   }
   return { ok: true, dove: url ? 'blob' : 'database', url, byte: compresso.length, righe };
 }

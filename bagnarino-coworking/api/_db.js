@@ -373,16 +373,41 @@ async function migra(a) {
   }
 }
 
+/* Copia completa del database com'è adesso, nella tabella "backup" (JSON compresso),
+   fatta una volta sola prima di ogni aggiornamento dello schema. Gli aggiornamenti
+   aggiungono soltanto tabelle e colonne: la copia serve a poter confrontare e
+   recuperare qualunque riga. Si rilegge con strumenti/leggi-backup.js. */
+async function copiaPrimaDiAggiornare(a, da) {
+  try {
+    await a.query(SCHEMA.find(x => /CREATE TABLE IF NOT EXISTS backup /.test(x)));
+    const motivo = 'prima dell’aggiornamento ' + da + ' → ' + VERSIONE_SCHEMA;
+    if ((await a.query('SELECT 1 FROM backup WHERE motivo = $1 LIMIT 1', [motivo])).length) return;
+    const nomi = await a.query("SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' AND table_type = 'BASE TABLE'");
+    const dati = { creato: new Date().toISOString(), versione: 1, schema: da, tabelle: {} };
+    for (const n of nomi) {
+      const t = n.table_name;
+      if (!/^[a-z_]+$/.test(t) || t === 'backup' || t === 'sessioni' || t === 'tentativi' || t === 'sfide') continue;
+      dati.tabelle[t] = t === 'foto' ? await a.query('SELECT id, tipo, larghezza, altezza, creato_il FROM foto') : await a.query('SELECT * FROM ' + t);
+    }
+    const compresso = require('zlib').gzipSync(Buffer.from(JSON.stringify(dati)));
+    await a.query('INSERT INTO backup (motivo, dati, byte) VALUES ($1, $2, $3)', [motivo, compresso.toString('base64'), compresso.length]);
+  } catch (e) { console.error('Copia prima dell’aggiornamento non riuscita:', e.message); }
+}
+
 let schemaPronto = null;
 function assicuraSchema() {
   if (schemaPronto) return schemaPronto;
   const a = db();
   schemaPronto = (async () => {
     /* schema già aggiornato: una lettura e via */
+    let prima = null;
     try {
       const v = await a.query("SELECT valore FROM impostazioni WHERE chiave = 'schema'");
       if (v.length && Number(v[0].valore) === VERSIONE_SCHEMA) return;
+      if (v.length) prima = Number(v[0].valore);
     } catch (e) { /* database nuovo: la tabella non c'è ancora */ }
+    /* database già in uso: prima di aggiornarlo se ne mette da parte una copia completa */
+    if (prima !== null) await copiaPrimaDiAggiornare(a, prima);
     for (const s of SCHEMA) await a.query(s);
     await migra(a);
     /* prime postazioni dal file di configurazione */
