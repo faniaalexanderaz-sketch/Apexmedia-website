@@ -158,17 +158,17 @@
 
     const tl = gsap.timeline({ paused: true });
     enter(tl, "#r40-st", "N");
-    camPath(tl, "#r40-w", [[0.00, {x: 0, y: 60, z: 0, d: 300, ry: 0, rx: -3, rz: 0}], [2.52, {x: 0, y: 60, z: 0, d: 1000, ry: -24, rx: -9, rz: 0}, "power2.inOut"]]);
-    tl.to("#e3-tm", { opacity: 0, duration: 0.2 }, 2.52 - 0.5);
-    tl.to("#e3-ov", { opacity: 0, duration: 0.3 }, 2.52 - 0.45);
+    camPath(tl, "#r40-w", [[0.00, {x: 0, y: 60, z: 0, d: 300, ry: 0, rx: -3, rz: 0}], [2.08, {x: 0, y: 60, z: 0, d: 1000, ry: -24, rx: -9, rz: 0}, "power2.inOut"]]);
+    tl.to("#e3-tm", { opacity: 0, duration: 0.2 }, 2.08 - 0.5);
+    tl.to("#e3-ov", { opacity: 0, duration: 0.3 }, 2.08 - 0.45);
     tl.fromTo("#e3-dm", { y: -900, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "back.out(1.4)" }, 0.0);
     tl.fromTo("#e3-doc", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)" }, 0.45);
-    tl.to("#e3-dm", { y: -1400, opacity: 0, duration: 0.3, ease: "power3.in" }, 2.52 - 0.45);
-    tl.fromTo("#e3-t", { opacity: 0, scale: 1.7, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: "power4.in" }, 0.55 - 0.15);
-    shake(tl, "#e3-t", 0.55 - 0.15 + 0.2, 10);
-    wordsIn(tl, "#e3-s", 1.17 - 0.2, 0.06);
+    tl.to("#e3-dm", { y: -1400, opacity: 0, duration: 0.3, ease: "power3.in" }, 2.08 - 0.45);
+    tl.fromTo("#e3-t", { opacity: 0, scale: 1.7, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: "power4.in" }, 0.42 - 0.15);
+    shake(tl, "#e3-t", 0.42 - 0.15 + 0.2, 10);
+    wordsIn(tl, "#e3-s", 0.89 - 0.2, 0.06);
 
-    exit(tl, "#r40-st", "N", 2.35);
+    exit(tl, "#r40-st", "N", 1.91);
     window.__timelines["r40"] = tl;
   </script>
 </template>

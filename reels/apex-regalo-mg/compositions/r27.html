@@ -156,13 +156,13 @@
     const fold = (tl, id, a0, a1, t, d, ease) => { const o = { a: a0 }; tl.to(o, { a: a1, duration: d, ease: ease || "power3.inOut", onUpdate: () => duoSet(id, o.a) }, t); };
 
     const tl = gsap.timeline({ paused: true });
-    enter(tl, "#r27-st", "R");
-    camPath(tl, "#r27-w", [[0.00, {x: 0, y: -40, z: 0, d: 1100, ry: 30, rx: -10, rz: 0}], [0.92, {x: 0, y: -40, z: 0, d: 750, ry: 0, rx: -5, rz: 0}, "power3.out"]]);
-    tl.fromTo("#d0-q", { rotationY: 0 }, { rotationY: 360, duration: 0.92, ease: "power1.inOut" }, 0);
+    enter(tl, "#r27-st", "N");
+    camPath(tl, "#r27-w", [[0.00, {x: 0, y: -40, z: 0, d: 1100, ry: 30, rx: -10, rz: 0}], [0.65, {x: 0, y: -40, z: 0, d: 750, ry: 0, rx: -5, rz: 0}, "power3.out"]]);
+    tl.fromTo("#d0-q", { rotationY: 0 }, { rotationY: 360, duration: 0.65, ease: "power1.inOut" }, 0);
     tl.fromTo("#d0-t", { opacity: 0, scale: 1.7, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: "power4.in" }, 0.05);
     shake(tl, "#d0-t", 0.05 + 0.2, 10);
 
-    exit(tl, "#r27-st", "N", 0.75);
+    exit(tl, "#r27-st", "N", 0.48);
     window.__timelines["r27"] = tl;
   </script>
 </template>

@@ -157,15 +157,15 @@
 
     const tl = gsap.timeline({ paused: true });
     enter(tl, "#r38-st", "N");
-    camPath(tl, "#r38-w", [[0.00, {x: 0, y: 60, z: 0, d: 640, ry: 0, rx: -5, rz: 0}], [1.39, {x: 0, y: 60, z: 0, d: 900, ry: 0, rx: -6, rz: 0}, "power2.out"]]);
+    camPath(tl, "#r38-w", [[0.00, {x: 0, y: 60, z: 0, d: 640, ry: 0, rx: -5, rz: 0}], [1.34, {x: 0, y: 60, z: 0, d: 900, ry: 0, rx: -6, rz: 0}, "power2.out"]]);
     wordsIn(tl, "#e1-s", 0.00, 0.06);
-    tl.fromTo("#e1-a", { opacity: 0, scale: 1.7 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.in" }, 0.46 - 0.1);
-    tl.fromTo("#e1-o", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.46 + 0.35);
-    tl.fromTo("#e1-b", { opacity: 0, scale: 1.7 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.in" }, 1.01 - 0.1);
-    tl.fromTo("#e1-g", { scale: 1 }, { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1, immediateRender: false }, 0.46);
-    tl.fromTo("#e1-s", { scale: 1 }, { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1, immediateRender: false }, 1.01);
+    tl.fromTo("#e1-a", { opacity: 0, scale: 1.7 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.in" }, 0.40 - 0.1);
+    tl.fromTo("#e1-o", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.40 + 0.35);
+    tl.fromTo("#e1-b", { opacity: 0, scale: 1.7 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.in" }, 0.84 - 0.1);
+    tl.fromTo("#e1-g", { scale: 1 }, { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1, immediateRender: false }, 0.40);
+    tl.fromTo("#e1-s", { scale: 1 }, { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1, immediateRender: false }, 0.84);
 
-    exit(tl, "#r38-st", "R", 1.22);
+    exit(tl, "#r38-st", "Z", 1.17);
     window.__timelines["r38"] = tl;
   </script>
 </template>

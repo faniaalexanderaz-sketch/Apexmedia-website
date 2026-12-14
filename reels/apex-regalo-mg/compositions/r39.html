@@ -158,22 +158,22 @@
     const fold = (tl, id, a0, a1, t, d, ease) => { const o = { a: a0 }; tl.to(o, { a: a1, duration: d, ease: ease || "power3.inOut", onUpdate: () => duoSet(id, o.a) }, t); };
 
     const tl = gsap.timeline({ paused: true });
-    enter(tl, "#r39-st", "R");
-    camPath(tl, "#r39-w", [[0.00, {x: 0, y: 0, z: 0, d: 600, ry: -10, rx: 0, rz: 0}], [2.02, {x: 0, y: 0, z: 0, d: 900, ry: 10, rx: 0, rz: 0}, "none"]]);
-    tl.fromTo("#e2-w", { opacity: 0, scale: 1.7, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: "power4.in" }, 0.47 - 0.2);
-    shake(tl, "#e2-w", 0.47 - 0.2 + 0.2, 10);
-    tl.to("#e2-ph", { opacity: 0, duration: 0.05 }, 0.47 - 0.2);
-    typeIn(tl, "#e2-t", 0.47 - 0.2, 0.08);
+    enter(tl, "#r39-st", "Z");
+    camPath(tl, "#r39-w", [[0.00, {x: 0, y: 0, z: 0, d: 600, ry: -10, rx: 0, rz: 0}], [1.93, {x: 0, y: 0, z: 0, d: 900, ry: 10, rx: 0, rz: 0}, "none"]]);
+    tl.fromTo("#e2-w", { opacity: 0, scale: 1.7, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: "power4.in" }, 0.43 - 0.2);
+    shake(tl, "#e2-w", 0.43 - 0.2 + 0.2, 10);
+    tl.to("#e2-ph", { opacity: 0, duration: 0.05 }, 0.43 - 0.2);
+    typeIn(tl, "#e2-t", 0.43 - 0.2, 0.08);
     tl.fromTo("#e2-kb", { y: 700 }, { y: 0, duration: 0.3, ease: "expo.out" }, 0.0);
-    tl.to("#e2-k-R", { y: -12, scale: 1.16, filter: "brightness(1.4)", duration: 0.05, yoyo: true, repeat: 1, ease: "power1.out" }, 0.47 - 0.2 + 0.00);
-    tl.to("#e2-k-E", { y: -12, scale: 1.16, filter: "brightness(1.4)", duration: 0.05, yoyo: true, repeat: 1, ease: "power1.out" }, 0.47 - 0.2 + 0.08);
-    tl.to("#e2-k-G", { y: -12, scale: 1.16, filter: "brightness(1.4)", duration: 0.05, yoyo: true, repeat: 1, ease: "power1.out" }, 0.47 - 0.2 + 0.16);
-    tl.to("#e2-k-A", { y: -12, scale: 1.16, filter: "brightness(1.4)", duration: 0.05, yoyo: true, repeat: 1, ease: "power1.out" }, 0.47 - 0.2 + 0.24);
-    tl.to("#e2-k-L", { y: -12, scale: 1.16, filter: "brightness(1.4)", duration: 0.05, yoyo: true, repeat: 1, ease: "power1.out" }, 0.47 - 0.2 + 0.32);
-    tl.to("#e2-k-O", { y: -12, scale: 1.16, filter: "brightness(1.4)", duration: 0.05, yoyo: true, repeat: 1, ease: "power1.out" }, 0.47 - 0.2 + 0.40);
-    tl.fromTo("#e2-pub", { scale: 1 }, { scale: 1.25, duration: 0.08, yoyo: true, repeat: 1 }, 0.47 + 0.6);
+    tl.to("#e2-k-R", { y: -12, scale: 1.16, filter: "brightness(1.4)", duration: 0.05, yoyo: true, repeat: 1, ease: "power1.out" }, 0.43 - 0.2 + 0.00);
+    tl.to("#e2-k-E", { y: -12, scale: 1.16, filter: "brightness(1.4)", duration: 0.05, yoyo: true, repeat: 1, ease: "power1.out" }, 0.43 - 0.2 + 0.08);
+    tl.to("#e2-k-G", { y: -12, scale: 1.16, filter: "brightness(1.4)", duration: 0.05, yoyo: true, repeat: 1, ease: "power1.out" }, 0.43 - 0.2 + 0.16);
+    tl.to("#e2-k-A", { y: -12, scale: 1.16, filter: "brightness(1.4)", duration: 0.05, yoyo: true, repeat: 1, ease: "power1.out" }, 0.43 - 0.2 + 0.24);
+    tl.to("#e2-k-L", { y: -12, scale: 1.16, filter: "brightness(1.4)", duration: 0.05, yoyo: true, repeat: 1, ease: "power1.out" }, 0.43 - 0.2 + 0.32);
+    tl.to("#e2-k-O", { y: -12, scale: 1.16, filter: "brightness(1.4)", duration: 0.05, yoyo: true, repeat: 1, ease: "power1.out" }, 0.43 - 0.2 + 0.40);
+    tl.fromTo("#e2-pub", { scale: 1 }, { scale: 1.25, duration: 0.08, yoyo: true, repeat: 1 }, 0.43 + 0.6);
 
-    exit(tl, "#r39-st", "N", 1.85);
+    exit(tl, "#r39-st", "N", 1.76);
     window.__timelines["r39"] = tl;
   </script>
 </template>

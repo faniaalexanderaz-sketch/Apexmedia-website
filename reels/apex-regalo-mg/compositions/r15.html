@@ -158,7 +158,7 @@
 
     const tl = gsap.timeline({ paused: true });
     enter(tl, "#r15-st", "Z");
-    camPath(tl, "#r15-w", [[0.00, {x: 0, y: -130, z: 0, d: 650, ry: -20, rx: -4, rz: 0}], [1.91, {x: 0, y: -130, z: 0, d: 480, ry: 20, rx: -2, rz: 0}, "sine.inOut"]]);
+    camPath(tl, "#r15-w", [[0.00, {x: 0, y: -130, z: 0, d: 650, ry: -20, rx: -4, rz: 0}], [1.85, {x: 0, y: -130, z: 0, d: 480, ry: 20, rx: -2, rz: 0}, "sine.inOut"]]);
     tl.fromTo("#b5-q0", { scale: 0, rotationY: -180 }, { scale: 1, rotationY: 0, duration: 0.34, ease: "back.out(2.6)" }, 0.05);
     tl.to("#b5-q0", { y: -40, duration: 0.5, yoyo: true, repeat: 2, ease: "sine.inOut" }, 0.40);
     tl.fromTo("#b5-q1", { scale: 0, rotationY: -180 }, { scale: 1, rotationY: 0, duration: 0.34, ease: "back.out(2.6)" }, 0.31);
@@ -170,10 +170,10 @@
     tl.fromTo("#b5-q4", { scale: 0, rotationY: -180 }, { scale: 1, rotationY: 0, duration: 0.34, ease: "back.out(2.6)" }, 1.09);
     tl.to("#b5-q4", { y: -40, duration: 0.5, yoyo: true, repeat: 2, ease: "sine.inOut" }, 1.44);
     wordsIn(tl, "#b5-s", 0.00, 0.06);
-    tl.fromTo("#b5-t", { opacity: 0, scale: 1.7, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: "power4.in" }, 1.27 - 0.15);
-    shake(tl, "#b5-t", 1.27 - 0.15 + 0.2, 10);
+    tl.fromTo("#b5-t", { opacity: 0, scale: 1.7, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: "power4.in" }, 1.13 - 0.15);
+    shake(tl, "#b5-t", 1.13 - 0.15 + 0.2, 10);
 
-    exit(tl, "#r15-st", "N", 1.74);
+    exit(tl, "#r15-st", "N", 1.68);
     window.__timelines["r15"] = tl;
   </script>
 </template>

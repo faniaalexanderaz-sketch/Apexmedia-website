@@ -158,15 +158,15 @@
 
     const tl = gsap.timeline({ paused: true });
     enter(tl, "#r13-st", "W");
-    camPath(tl, "#r13-w", [[0.00, {x: 0, y: -30, z: 0, d: 480, ry: 10, rx: -6, rz: 0}], [2.02, {x: 0, y: -300, z: 0, d: 230, ry: -8, rx: -2, rz: 0}, "power2.inOut"]]);
+    camPath(tl, "#r13-w", [[0.00, {x: 0, y: -30, z: 0, d: 480, ry: 10, rx: -6, rz: 0}], [2.31, {x: 0, y: -300, z: 0, d: 230, ry: -8, rx: -2, rz: 0}, "power2.inOut"]]);
     tl.fromTo("#b3-e-flap", { rotationX: 0 }, { rotationX: -180, duration: 0.45, ease: "power2.inOut" }, 0.0);
-    tl.fromTo("#b3-e-card", { y: 0 }, { y: -330, duration: 0.5, ease: "back.out(1.6)" }, 0.58 - 0.35);
-    tl.fromTo("#b3-sp", { scale: 0.3, opacity: 0 }, { scale: 1.2, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.94 - 0.1);
-    tl.fromTo("#b3-t", { opacity: 0, scale: 1.7, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: "power4.in" }, 0.58 - 0.1);
-    shake(tl, "#b3-t", 0.58 - 0.1 + 0.2, 10);
-    tl.fromTo("#b3-c", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.26, ease: "back.out(2.6)" }, 1.52 - 0.1);
+    tl.fromTo("#b3-e-card", { y: 0 }, { y: -330, duration: 0.5, ease: "back.out(1.6)" }, 0.63 - 0.35);
+    tl.fromTo("#b3-sp", { scale: 0.3, opacity: 0 }, { scale: 1.2, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.91 - 0.1);
+    tl.fromTo("#b3-t", { opacity: 0, scale: 1.7, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: "power4.in" }, 0.63 - 0.1);
+    shake(tl, "#b3-t", 0.63 - 0.1 + 0.2, 10);
+    tl.fromTo("#b3-c", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.26, ease: "back.out(2.6)" }, 1.47 - 0.1);
 
-    exit(tl, "#r13-st", "N", 1.85);
+    exit(tl, "#r13-st", "N", 2.14);
     window.__timelines["r13"] = tl;
   </script>
 </template>

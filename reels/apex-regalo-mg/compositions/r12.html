@@ -158,13 +158,13 @@
 
     const tl = gsap.timeline({ paused: true });
     enter(tl, "#r12-st", "N");
-    camPath(tl, "#r12-w", [[0.00, {x: 0, y: 0, z: 0, d: 800, ry: -30, rx: -12, rz: 0}], [1.74, {x: 0, y: -30, z: 0, d: 480, ry: 10, rx: -6, rz: 0}, "power2.inOut"]]);
-    tl.fromTo("#b2-ev", { y: -1300, rotationZ: -25 }, { y: 0, rotationZ: 0, duration: 0.55, ease: "bounce.out" }, 1.31 - 0.45);
+    camPath(tl, "#r12-w", [[0.00, {x: 0, y: 0, z: 0, d: 800, ry: -30, rx: -12, rz: 0}], [1.60, {x: 0, y: -30, z: 0, d: 480, ry: 10, rx: -6, rz: 0}, "power2.inOut"]]);
+    tl.fromTo("#b2-ev", { y: -1300, rotationZ: -25 }, { y: 0, rotationZ: 0, duration: 0.55, ease: "bounce.out" }, 1.11 - 0.45);
     wordsIn(tl, "#b2-s", 0.00, 0.06);
-    tl.fromTo("#b2-t", { opacity: 0, scale: 1.7, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: "power4.in" }, 1.31 - 0.1);
-    shake(tl, "#b2-t", 1.31 - 0.1 + 0.2, 10);
+    tl.fromTo("#b2-t", { opacity: 0, scale: 1.7, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: "power4.in" }, 1.11 - 0.1);
+    shake(tl, "#b2-t", 1.11 - 0.1 + 0.2, 10);
 
-    exit(tl, "#r12-st", "W", 1.57);
+    exit(tl, "#r12-st", "W", 1.43);
     window.__timelines["r12"] = tl;
   </script>
 </template>

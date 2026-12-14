@@ -1,0 +1,824 @@
+[
+  {
+    "text": "Stesso",
+    "start": 0.02,
+    "end": 0.38,
+    "id": "w0"
+  },
+  {
+    "text": "questionario,",
+    "start": 0.38,
+    "end": 1.31,
+    "id": "w1"
+  },
+  {
+    "text": "stessa",
+    "start": 1.33,
+    "end": 1.7,
+    "id": "w2"
+  },
+  {
+    "text": "richiesta,",
+    "start": 1.7,
+    "end": 2.46,
+    "id": "w3"
+  },
+  {
+    "text": "il",
+    "start": 2.46,
+    "end": 2.6,
+    "id": "w4"
+  },
+  {
+    "text": "primo",
+    "start": 2.6,
+    "end": 2.84,
+    "id": "w5"
+  },
+  {
+    "text": "torna",
+    "start": 3.01,
+    "end": 3.29,
+    "id": "w6"
+  },
+  {
+    "text": "indietro",
+    "start": 3.29,
+    "end": 3.86,
+    "id": "w7"
+  },
+  {
+    "text": "36",
+    "start": 3.86,
+    "end": 4.28,
+    "id": "w8"
+  },
+  {
+    "text": "volte",
+    "start": 4.28,
+    "end": 4.64,
+    "id": "w9"
+  },
+  {
+    "text": "su",
+    "start": 4.64,
+    "end": 4.76,
+    "id": "w10"
+  },
+  {
+    "text": "100,",
+    "start": 4.76,
+    "end": 5.44,
+    "id": "w11"
+  },
+  {
+    "text": "il",
+    "start": 5.54,
+    "end": 5.62,
+    "id": "w12"
+  },
+  {
+    "text": "secondo",
+    "start": 5.62,
+    "end": 6.13,
+    "id": "w13"
+  },
+  {
+    "text": "76,",
+    "start": 6.29,
+    "end": 7.33,
+    "id": "w14"
+  },
+  {
+    "text": "più",
+    "start": 7.37,
+    "end": 7.46,
+    "id": "w15"
+  },
+  {
+    "text": "del",
+    "start": 7.46,
+    "end": 7.72,
+    "id": "w16"
+  },
+  {
+    "text": "doppio,",
+    "start": 7.72,
+    "end": 8.32,
+    "id": "w17"
+  },
+  {
+    "text": "la",
+    "start": 8.4,
+    "end": 8.43,
+    "id": "w18"
+  },
+  {
+    "text": "differenza?",
+    "start": 8.43,
+    "end": 9.04,
+    "id": "w19"
+  },
+  {
+    "text": "Un",
+    "start": 9.3,
+    "end": 9.37,
+    "id": "w20"
+  },
+  {
+    "text": "post-it",
+    "start": 9.37,
+    "end": 9.96,
+    "id": "w21"
+  },
+  {
+    "text": "giallo.",
+    "start": 9.96,
+    "end": 10.5,
+    "id": "w22"
+  },
+  {
+    "text": "Randy",
+    "start": 10.52,
+    "end": 10.8,
+    "id": "w23"
+  },
+  {
+    "text": "Garner,",
+    "start": 10.82,
+    "end": 11.31,
+    "id": "w24"
+  },
+  {
+    "text": "ricercatore",
+    "start": 11.31,
+    "end": 12.02,
+    "id": "w25"
+  },
+  {
+    "text": "americano",
+    "start": 12.02,
+    "end": 12.59,
+    "id": "w26"
+  },
+  {
+    "text": "nel",
+    "start": 12.59,
+    "end": 12.67,
+    "id": "w27"
+  },
+  {
+    "text": "2005,",
+    "start": 12.93,
+    "end": 13.67,
+    "id": "w28"
+  },
+  {
+    "text": "manda",
+    "start": 13.67,
+    "end": 13.96,
+    "id": "w29"
+  },
+  {
+    "text": "un",
+    "start": 14.04,
+    "end": 14.1,
+    "id": "w30"
+  },
+  {
+    "text": "questionario",
+    "start": 14.1,
+    "end": 14.86,
+    "id": "w31"
+  },
+  {
+    "text": "a",
+    "start": 14.86,
+    "end": 14.92,
+    "id": "w32"
+  },
+  {
+    "text": "dei",
+    "start": 14.92,
+    "end": 15.04,
+    "id": "w33"
+  },
+  {
+    "text": "professori",
+    "start": 15.13,
+    "end": 15.74,
+    "id": "w34"
+  },
+  {
+    "text": "universitari.",
+    "start": 15.74,
+    "end": 16.63,
+    "id": "w35"
+  },
+  {
+    "text": "Primo",
+    "start": 16.78,
+    "end": 16.94,
+    "id": "w36"
+  },
+  {
+    "text": "gruppo,",
+    "start": 17.08,
+    "end": 17.5,
+    "id": "w37"
+  },
+  {
+    "text": "solo",
+    "start": 17.5,
+    "end": 17.62,
+    "id": "w38"
+  },
+  {
+    "text": "il",
+    "start": 17.87,
+    "end": 17.98,
+    "id": "w39"
+  },
+  {
+    "text": "questionario,",
+    "start": 17.98,
+    "end": 19.05,
+    "id": "w40"
+  },
+  {
+    "text": "lo",
+    "start": 19.16,
+    "end": 19.26,
+    "id": "w41"
+  },
+  {
+    "text": "rimanda",
+    "start": 19.26,
+    "end": 19.82,
+    "id": "w42"
+  },
+  {
+    "text": "il",
+    "start": 19.82,
+    "end": 19.95,
+    "id": "w43"
+  },
+  {
+    "text": "36%.",
+    "start": 20.04,
+    "end": 20.77,
+    "id": "w44"
+  },
+  {
+    "text": "Secondo",
+    "start": 20.82,
+    "end": 21.34,
+    "id": "w45"
+  },
+  {
+    "text": "gruppo,",
+    "start": 21.35,
+    "end": 21.87,
+    "id": "w46"
+  },
+  {
+    "text": "in",
+    "start": 22.13,
+    "end": 22.16,
+    "id": "w47"
+  },
+  {
+    "text": "più",
+    "start": 22.16,
+    "end": 22.39,
+    "id": "w48"
+  },
+  {
+    "text": "una",
+    "start": 22.4,
+    "end": 22.64,
+    "id": "w49"
+  },
+  {
+    "text": "frase",
+    "start": 22.64,
+    "end": 22.97,
+    "id": "w50"
+  },
+  {
+    "text": "scritta",
+    "start": 23.22,
+    "end": 23.6,
+    "id": "w51"
+  },
+  {
+    "text": "a",
+    "start": 23.6,
+    "end": 23.65,
+    "id": "w52"
+  },
+  {
+    "text": "mano",
+    "start": 23.81,
+    "end": 24,
+    "id": "w53"
+  },
+  {
+    "text": "sulla",
+    "start": 24,
+    "end": 24.4,
+    "id": "w54"
+  },
+  {
+    "text": "lettera,",
+    "start": 24.4,
+    "end": 25.12,
+    "id": "w55"
+  },
+  {
+    "text": "48%.",
+    "start": 25.12,
+    "end": 25.92,
+    "id": "w56"
+  },
+  {
+    "text": "Terzo",
+    "start": 26.03,
+    "end": 26.38,
+    "id": "w57"
+  },
+  {
+    "text": "gruppo,",
+    "start": 26.44,
+    "end": 27.05,
+    "id": "w58"
+  },
+  {
+    "text": "la",
+    "start": 27.05,
+    "end": 27.07,
+    "id": "w59"
+  },
+  {
+    "text": "stessa",
+    "start": 27.33,
+    "end": 27.69,
+    "id": "w60"
+  },
+  {
+    "text": "frase,",
+    "start": 27.69,
+    "end": 28.17,
+    "id": "w61"
+  },
+  {
+    "text": "ma",
+    "start": 28.17,
+    "end": 28.43,
+    "id": "w62"
+  },
+  {
+    "text": "su",
+    "start": 28.43,
+    "end": 28.52,
+    "id": "w63"
+  },
+  {
+    "text": "un",
+    "start": 28.59,
+    "end": 28.74,
+    "id": "w64"
+  },
+  {
+    "text": "post-it",
+    "start": 28.74,
+    "end": 29.29,
+    "id": "w65"
+  },
+  {
+    "text": "attaccato",
+    "start": 29.29,
+    "end": 29.94,
+    "id": "w66"
+  },
+  {
+    "text": "sopra,",
+    "start": 30.02,
+    "end": 30.54,
+    "id": "w67"
+  },
+  {
+    "text": "76%.",
+    "start": 30.63,
+    "end": 31.28,
+    "id": "w68"
+  },
+  {
+    "text": "Perché?",
+    "start": 31.54,
+    "end": 32,
+    "id": "w69"
+  },
+  {
+    "text": "Il",
+    "start": 32,
+    "end": 32.13,
+    "id": "w70"
+  },
+  {
+    "text": "post-it",
+    "start": 32.29,
+    "end": 33.03,
+    "id": "w71"
+  },
+  {
+    "text": "si",
+    "start": 33.04,
+    "end": 33.12,
+    "id": "w72"
+  },
+  {
+    "text": "nota",
+    "start": 33.37,
+    "end": 33.8,
+    "id": "w73"
+  },
+  {
+    "text": "e",
+    "start": 33.8,
+    "end": 33.89,
+    "id": "w74"
+  },
+  {
+    "text": "dice,",
+    "start": 34.02,
+    "end": 34.55,
+    "id": "w75"
+  },
+  {
+    "text": "questo",
+    "start": 34.65,
+    "end": 35.02,
+    "id": "w76"
+  },
+  {
+    "text": "lo",
+    "start": 35.02,
+    "end": 35.04,
+    "id": "w77"
+  },
+  {
+    "text": "scritto",
+    "start": 35.3,
+    "end": 35.63,
+    "id": "w78"
+  },
+  {
+    "text": "per",
+    "start": 35.63,
+    "end": 35.83,
+    "id": "w79"
+  },
+  {
+    "text": "te.",
+    "start": 35.83,
+    "end": 36,
+    "id": "w80"
+  },
+  {
+    "text": "Enel",
+    "start": 36.01,
+    "end": 36.25,
+    "id": "w81"
+  },
+  {
+    "text": "tuo",
+    "start": 36.28,
+    "end": 36.38,
+    "id": "w82"
+  },
+  {
+    "text": "lavoro,",
+    "start": 36.44,
+    "end": 36.94,
+    "id": "w83"
+  },
+  {
+    "text": "spedisci",
+    "start": 36.94,
+    "end": 37.39,
+    "id": "w84"
+  },
+  {
+    "text": "un",
+    "start": 37.43,
+    "end": 37.54,
+    "id": "w85"
+  },
+  {
+    "text": "pacco,",
+    "start": 37.54,
+    "end": 37.97,
+    "id": "w86"
+  },
+  {
+    "text": "dentro",
+    "start": 37.97,
+    "end": 38.17,
+    "id": "w87"
+  },
+  {
+    "text": "un",
+    "start": 38.42,
+    "end": 38.47,
+    "id": "w88"
+  },
+  {
+    "text": "biglietto",
+    "start": 38.47,
+    "end": 39.03,
+    "id": "w89"
+  },
+  {
+    "text": "scritto",
+    "start": 39.03,
+    "end": 39.46,
+    "id": "w90"
+  },
+  {
+    "text": "a",
+    "start": 39.46,
+    "end": 39.54,
+    "id": "w91"
+  },
+  {
+    "text": "mano,",
+    "start": 39.54,
+    "end": 39.9,
+    "id": "w92"
+  },
+  {
+    "text": "con",
+    "start": 39.9,
+    "end": 40.09,
+    "id": "w93"
+  },
+  {
+    "text": "il",
+    "start": 40.09,
+    "end": 40.19,
+    "id": "w94"
+  },
+  {
+    "text": "nome",
+    "start": 40.21,
+    "end": 40.46,
+    "id": "w95"
+  },
+  {
+    "text": "del",
+    "start": 40.46,
+    "end": 40.65,
+    "id": "w96"
+  },
+  {
+    "text": "cliente.",
+    "start": 40.65,
+    "end": 41.28,
+    "id": "w97"
+  },
+  {
+    "text": "Vuoi",
+    "start": 41.54,
+    "end": 41.69,
+    "id": "w98"
+  },
+  {
+    "text": "una",
+    "start": 41.69,
+    "end": 41.84,
+    "id": "w99"
+  },
+  {
+    "text": "recensione?",
+    "start": 41.84,
+    "end": 42.44,
+    "id": "w100"
+  },
+  {
+    "text": "Non",
+    "start": 42.58,
+    "end": 42.68,
+    "id": "w101"
+  },
+  {
+    "text": "il",
+    "start": 42.68,
+    "end": 42.8,
+    "id": "w102"
+  },
+  {
+    "text": "solito",
+    "start": 42.8,
+    "end": 43.12,
+    "id": "w103"
+  },
+  {
+    "text": "messaggio",
+    "start": 43.37,
+    "end": 43.7,
+    "id": "w104"
+  },
+  {
+    "text": "automatico.",
+    "start": 43.7,
+    "end": 44.5,
+    "id": "w105"
+  },
+  {
+    "text": "Due",
+    "start": 44.51,
+    "end": 44.71,
+    "id": "w106"
+  },
+  {
+    "text": "righe",
+    "start": 44.71,
+    "end": 45.04,
+    "id": "w107"
+  },
+  {
+    "text": "a",
+    "start": 45.04,
+    "end": 45.13,
+    "id": "w108"
+  },
+  {
+    "text": "mano",
+    "start": 45.13,
+    "end": 45.42,
+    "id": "w109"
+  },
+  {
+    "text": "nel",
+    "start": 45.42,
+    "end": 45.57,
+    "id": "w110"
+  },
+  {
+    "text": "sacchetto,",
+    "start": 45.83,
+    "end": 46.4,
+    "id": "w111"
+  },
+  {
+    "text": "costa",
+    "start": 46.4,
+    "end": 46.77,
+    "id": "w112"
+  },
+  {
+    "text": "10",
+    "start": 46.93,
+    "end": 47.2,
+    "id": "w113"
+  },
+  {
+    "text": "secondi.",
+    "start": 47.2,
+    "end": 47.96,
+    "id": "w114"
+  },
+  {
+    "text": "Tu",
+    "start": 48.04,
+    "end": 48.11,
+    "id": "w115"
+  },
+  {
+    "text": "scrivi",
+    "start": 48.11,
+    "end": 48.44,
+    "id": "w116"
+  },
+  {
+    "text": "ancora",
+    "start": 48.52,
+    "end": 48.79,
+    "id": "w117"
+  },
+  {
+    "text": "qualcosa",
+    "start": 48.79,
+    "end": 49.2,
+    "id": "w118"
+  },
+  {
+    "text": "a",
+    "start": 49.22,
+    "end": 49.3,
+    "id": "w119"
+  },
+  {
+    "text": "mano",
+    "start": 49.3,
+    "end": 49.53,
+    "id": "w120"
+  },
+  {
+    "text": "ai",
+    "start": 49.53,
+    "end": 49.63,
+    "id": "w121"
+  },
+  {
+    "text": "tuoi",
+    "start": 49.64,
+    "end": 49.82,
+    "id": "w122"
+  },
+  {
+    "text": "clienti?",
+    "start": 50.04,
+    "end": 50.5,
+    "id": "w123"
+  },
+  {
+    "text": "Scrivi",
+    "start": 50.5,
+    "end": 50.86,
+    "id": "w124"
+  },
+  {
+    "text": "post-it",
+    "start": 50.86,
+    "end": 51.29,
+    "id": "w125"
+  },
+  {
+    "text": "nei",
+    "start": 51.29,
+    "end": 51.47,
+    "id": "w126"
+  },
+  {
+    "text": "commenti",
+    "start": 51.47,
+    "end": 52,
+    "id": "w127"
+  },
+  {
+    "text": "e",
+    "start": 52,
+    "end": 52.01,
+    "id": "w128"
+  },
+  {
+    "text": "ti",
+    "start": 52.08,
+    "end": 52.18,
+    "id": "w129"
+  },
+  {
+    "text": "mando",
+    "start": 52.18,
+    "end": 52.49,
+    "id": "w130"
+  },
+  {
+    "text": "le",
+    "start": 52.5,
+    "end": 52.61,
+    "id": "w131"
+  },
+  {
+    "text": "frasi",
+    "start": 52.61,
+    "end": 52.91,
+    "id": "w132"
+  },
+  {
+    "text": "da",
+    "start": 52.91,
+    "end": 53.03,
+    "id": "w133"
+  },
+  {
+    "text": "scrivere",
+    "start": 53.03,
+    "end": 53.52,
+    "id": "w134"
+  },
+  {
+    "text": "sul",
+    "start": 53.52,
+    "end": 53.54,
+    "id": "w135"
+  },
+  {
+    "text": "biglietto.",
+    "start": 53.8,
+    "end": 54.49,
+    "id": "w136"
+  }
+]

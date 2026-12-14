@@ -158,13 +158,13 @@
 
     const tl = gsap.timeline({ paused: true });
     enter(tl, "#r16-st", "N");
-    camPath(tl, "#r16-w", [[0.00, {x: 0, y: -140, z: 0, d: 1100, ry: 14, rx: -2, rz: 0}], [1.38, {x: 0, y: -140, z: 0, d: 800, ry: -6, rx: 0, rz: 0}, "power2.out"]]);
+    camPath(tl, "#r16-w", [[0.00, {x: 0, y: -140, z: 0, d: 1100, ry: 14, rx: -2, rz: 0}], [1.54, {x: 0, y: -140, z: 0, d: 800, ry: -6, rx: 0, rz: 0}, "power2.out"]]);
     tl.fromTo("#r16-w .ev", { opacity: 0, scale: 0.2, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.18, ease: "back.out(2)", stagger: 0.022 }, 0.05);
     count(tl, "#b6-n", 0, 40, 0.05, 0.9);
     pop(tl, "#b6-t", 0.05);
     wordsIn(tl, "#b6-s", 0.00, 0.06);
 
-    exit(tl, "#r16-st", "R", 1.21);
+    exit(tl, "#r16-st", "R", 1.37);
     window.__timelines["r16"] = tl;
   </script>
 </template>

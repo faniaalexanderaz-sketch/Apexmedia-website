@@ -157,14 +157,14 @@
 
     const tl = gsap.timeline({ paused: true });
     enter(tl, "#r05-st", "Z");
-    camPath(tl, "#r05-w", [[0.00, {x: 0, y: 60, z: 0, d: 1050, ry: 26, rx: -8, rz: 0}], [1.06, {x: 0, y: 60, z: 0, d: 760, ry: -14, rx: -6, rz: 0}, "power2.out"]]);
+    camPath(tl, "#r05-w", [[0.00, {x: 0, y: 60, z: 0, d: 1050, ry: 26, rx: -8, rz: 0}], [1.33, {x: 0, y: 60, z: 0, d: 760, ry: -14, rx: -6, rz: 0}, "power2.out"]]);
     tl.fromTo("#a5-gb", { scaleY: 0.02 }, { scaleY: 1, duration: 0.4, ease: "power3.out" }, 0.0);
     tl.fromTo("#a5-sb", { scaleY: 0.02 }, { scaleY: 1, duration: 0.6, ease: "back.out(1.4)" }, 0.08);
     count(tl, "#a5-n", 0, 2000, 0.08, 0.6);
     tl.fromTo("#a5-t", { opacity: 0, scale: 1.7, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: "power4.in" }, 0.00 + 0.6);
     shake(tl, "#a5-t", 0.00 + 0.6 + 0.2, 10);
 
-    exit(tl, "#r05-st", "N", 0.89);
+    exit(tl, "#r05-st", "N", 1.16);
     window.__timelines["r05"] = tl;
   </script>
 </template>
