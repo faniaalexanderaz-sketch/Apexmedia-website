@@ -427,6 +427,7 @@ a.g-cr { border-color: var(--blu); }
    decorative, testo scuro, pulsanti alti almeno 56px.
    ============================================================= */
 html.g-grande { font-size: 115%; }                     /* "Testo più grande": tutto l'app usa rem */
+@media (max-width: 480px) { html.g-grande .g-due { grid-template-columns: 1fr; } }   /* col testo grande due pulsanti affiancati non ci stanno */
 body.g-fermo { overflow: hidden; }
 .g-solo-lettori { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 button.g-profilo { background: transparent; color: inherit; cursor: pointer; padding: 0; }

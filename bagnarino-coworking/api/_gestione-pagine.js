@@ -30,7 +30,7 @@ function testa(titolo) {
     '<meta name="apple-mobile-web-app-title" content="Bagnarino">\n' +
     '<meta name="apple-mobile-web-app-status-bar-style" content="default">\n' +
     '<link rel="preload" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n' +
-    '<link rel="stylesheet" href="/app-gestione.css?v=ddd6a097">\n' +
+    '<link rel="stylesheet" href="/app-gestione.css?v=76795f1a">\n' +
     '</head>\n';
 }
 
