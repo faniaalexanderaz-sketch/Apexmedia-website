@@ -13,7 +13,7 @@ export function PiedePagina() {
       <div className="contenitore pt-20 pb-10 md:pt-24">
         <div className="griglia gap-y-14">
           <div className="col-span-12 lg:col-span-5">
-            <Logo tono="scuro" className="h-[22px] w-auto md:h-[26px]" />
+            <Logo variante="v3" tono="scuro" className="h-[38px] w-auto md:h-[46px]" />
             <p className="mt-8 max-w-[26em] text-[color:var(--testo-2)]">
               Vendita e assistenza di registratori di cassa e calcolatrici Olivetti ad {SITO.citta}. In {indirizzo.via.charAt(0).toLowerCase() + indirizzo.via.slice(1)} dal {SITO.dal}.
             </p>

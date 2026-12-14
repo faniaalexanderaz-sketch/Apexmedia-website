@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { LOGO_V1 } from "@/components/brand/logo-data";
+import { LOGO_V3 } from "@/components/brand/logo-data";
 import { SITO } from "@/config/site";
 
 export const MISURE = { width: 1200, height: 630 };
@@ -19,12 +19,12 @@ export async function immagineSocial({
     readFile(join(cartella, "instrument-sans-500.ttf")),
   ]);
   const colori = { ink: "#1B2A3A", accent: "#C9973B", muted: "#1B2A3A" } as const;
-  const altezzaLogo = 30;
+  const altezzaLogo = 56;
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#F1EBE0", color: "#1B2A3A", padding: "64px 72px" }}>
-        <svg viewBox={LOGO_V1.viewBox} width={(LOGO_V1.w / LOGO_V1.h) * altezzaLogo} height={altezzaLogo}>
-          {LOGO_V1.parts.map((p, i) => (
+        <svg viewBox={LOGO_V3.viewBox} width={(LOGO_V3.w / LOGO_V3.h) * altezzaLogo} height={altezzaLogo}>
+          {LOGO_V3.parts.map((p, i) => (
             <path key={i} d={p.d} fill={colori[p.ruolo]} />
           ))}
         </svg>

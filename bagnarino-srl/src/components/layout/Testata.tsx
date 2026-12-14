@@ -13,7 +13,7 @@ export function Testata() {
       <div className="testata-barra">
         <div className="contenitore flex items-center justify-between gap-4 lg:gap-6">
           <Link href="/" className="testata-logo -my-4 flex items-center py-4" aria-label="Bagnarino s.r.l., vai all’assistenza">
-            <Logo className="h-[15px] w-auto sm:h-[18px] lg:h-[21px]" decorativo />
+            <Logo variante="v3" className="h-[30px] w-auto sm:h-[34px] lg:h-[40px]" decorativo />
           </Link>
 
           <nav aria-label="Principale" className="hidden items-center gap-7 lg:flex">

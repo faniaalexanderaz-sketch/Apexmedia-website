@@ -11,7 +11,7 @@ const PROPOSTE: { v: VarianteLogo; nome: string; nota: string }[] = [
   {
     v: "v1",
     nome: "Variante 1 · Riga",
-    nota: "Simbolo, BAGNARINO e s.r.l. sulla stessa linea di base. È quella in uso sul sito: la più compatta in testata e la più leggibile in piccolo.",
+    nota: "Simbolo, BAGNARINO e s.r.l. sulla stessa linea di base. La più compatta, ma la B resta piccola.",
   },
   {
     v: "v2",
@@ -21,7 +21,7 @@ const PROPOSTE: { v: VarianteLogo; nome: string; nota: string }[] = [
   {
     v: "v3",
     nome: "Variante 3 · Insegna",
-    nota: "Simbolo alto due righe, nome sopra e ragione sociale con la città sotto. Pensata per insegna, vetrofania e adesivi.",
+    nota: "Simbolo alto due righe, nome sopra e ragione sociale con la città sotto, come il logo di bagnarinocoworking.it. È quella in uso sul sito.",
   },
 ];
 
@@ -41,8 +41,8 @@ export default function PaginaLogo() {
       <p className="sopratitolo">Pagina interna · non indicizzata</p>
       <h1 className="titolo-pagina mt-6 !text-[clamp(2.2rem,1.4rem+3.6vw,4rem)]">Logo Bagnarino s.r.l.</h1>
       <p className="misura mt-6 text-[color:var(--testo-2)]">
-        Tre proposte derivate dall’identità Bagnarino: stesso blu inchiostro, stessa riga ocra, stessa «B» a tre fasce ma con gli spigoli
-        vivi. Il nome è in Archivo largo, «s.r.l.» in IBM Plex Mono. Ognuna è mostrata su fondo chiaro, su fondo scuro e a 32 px di altezza.
+        Tre proposte derivate dall’identità Bagnarino: stesso blu inchiostro, stessa riga ocra, stessa «B» a tre fasce di
+        bagnarinocoworking.it. Il nome è in Archivo largo, «s.r.l.» in IBM Plex Mono. Ognuna è mostrata su fondo chiaro, su fondo scuro e a 32 px di altezza.
       </p>
 
       <div className="mt-14 space-y-16">

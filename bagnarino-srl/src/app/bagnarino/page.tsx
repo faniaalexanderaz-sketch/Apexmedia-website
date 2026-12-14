@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { NEGOZIO, PREZZI_COWORKING, SITO } from "@/config/site";
+import { NEGOZIO, NOTA_PREZZI_COWORKING, PREZZI_COWORKING, SITO } from "@/config/site";
 import { CtaBand } from "@/components/CtaBand";
 import { MappaAlClic } from "@/components/bagnarino/MappaAlClic";
 import { MarchioOlivetti } from "@/components/brand/MarchioOlivetti";
@@ -117,13 +117,16 @@ export default function ChiSiamo() {
                   {PREZZI_COWORKING.map((p) => (
                     <div key={p.voce} className="flex items-baseline justify-between gap-4 border-b border-[var(--linea)] py-3">
                       <dt>{p.voce}</dt>
-                      <dd className="mono numeri font-medium">{p.prezzo} €</dd>
+                      <dd className="mono numeri font-medium">
+                        {p.prezzo} €{p.unita && <span className="text-[color:var(--testo-2)]"> {p.unita}</span>}
+                      </dd>
                     </div>
                   ))}
                 </dl>
+                <p className="mt-3 text-[13px] text-[color:var(--testo-2)]">{NOTA_PREZZI_COWORKING}</p>
                 <div className="mt-8">
                   <Button href={SITO.sitoCoworkingConUtm} esterno variante="secondary" freccia evento="click_coworking" datiEvento={{ origine: "chi-siamo" }}>
-                    Prenota su bagnarino.it
+                    Prenota su bagnarinocoworking.it
                   </Button>
                 </div>
               </div>

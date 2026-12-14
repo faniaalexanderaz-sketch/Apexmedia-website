@@ -22,7 +22,7 @@ export function BandaNegozio() {
             {SITO.nomeBreve} è anche un negozio e uno spazio di coworking in centro.
           </h2>
           <p className="mt-5 text-[17px] text-[color:var(--testo-2)]">
-            Coworking da {PREZZI_COWORKING[0].prezzo} € la mezza giornata, {PREZZI_COWORKING[1].prezzo} € la giornata.
+            Coworking da {PREZZI_COWORKING[0].prezzo} € la mezza giornata, {PREZZI_COWORKING[1].prezzo} € la giornata, IVA compresa.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button href="/bagnarino" variante="secondary" freccia>

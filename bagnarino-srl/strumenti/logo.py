@@ -4,12 +4,12 @@ Logo Bagnarino s.r.l. — generato in codice, nessun file di grafica.
 Prende i contorni veri delle lettere (Archivo 800 larghezza 125 per BAGNARINO,
 IBM Plex Mono 500 per "s.r.l.") e li trasforma in tracciati SVG, con la
 spaziatura regolata a mano coppia per coppia (TRACK). Il simbolo è la "B" a tre
-fasce dell'identità Bagnarino (blu, ocra, blu) ridisegnata più semplice.
+fasce dell'identità Bagnarino (blu, ocra, blu), identica a quella di bagnarinocoworking.it.
 
 Uso:  python3 strumenti/logo.py
 Scrive: src/components/brand/logo-data.ts  e  public/brand/bagnarino-srl/*.svg
 """
-import json, os
+import json, os, re
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
@@ -68,25 +68,46 @@ def contorni(font_path, testo, track_base=0, track=None, x0=0.0, scala=1.0, y_ba
 CAP = 686  # altezza delle maiuscole di Archivo a 125/800
 
 
+# La "B" originale dell'identità Bagnarino, identica a quella di bagnarinocoworking.it
+# (img/logo-mark.svg, riquadro 380 x 402): lobo alto, filetto ocra, lobo basso.
+B_ALTEZZA, B_LARGHEZZA = 402.0, 362.0
+B_ORIGINALE = [
+    ("M40 0H267A103 103 0 0 1 343.5 172H0V40A40 40 0 0 1 40 0Z", "ink"),
+    ("M0 192H317C331 195 340 202 345 210H0Z", "accent"),
+    ("M0 230H362A112 112 0 0 1 267 401H40A40 40 0 0 1 0 361Z", "ink"),
+]
+
+
+def _scala_tracciato(d, x, y, k):
+    """Sposta e scala un tracciato assoluto (M H V L C A Z) di fattore k."""
+    out, tok = [], re.findall(r"[MHVLCAZ]|-?[\d.]+", d)
+    i, cmd = 0, None
+    f = lambda v: f"{v:.2f}".rstrip("0").rstrip(".")
+    while i < len(tok):
+        if tok[i].isalpha():
+            cmd = tok[i]; out.append(cmd); i += 1
+            if cmd == "Z":
+                continue
+        n = {"M": 2, "L": 2, "H": 1, "V": 1, "C": 6, "A": 7}[cmd]
+        v = [float(t) for t in tok[i:i + n]]; i += n
+        if cmd == "H":
+            out.append(f(x + v[0] * k))
+        elif cmd == "V":
+            out.append(f(y + v[0] * k))
+        elif cmd == "A":
+            out.append(" ".join([f(v[0] * k), f(v[1] * k), f(v[2]), str(int(v[3])), str(int(v[4])), f(x + v[5] * k), f(y + v[6] * k)]))
+        else:
+            out.append(" ".join(f((x if q % 2 == 0 else y) + c * k) for q, c in enumerate(v)))
+        if not tok[i:i + 1] or tok[i].isalpha():
+            continue
+        out.append(" ")
+    return "".join(out)
+
+
 def simbolo(x, y, h):
-    """La B a tre fasce: lobo alto, filetto ocra, lobo basso più largo.
-    Angoli sinistri vivi (più istituzionale dell'originale), lati destri a semicerchio.
-    Disegnata su una griglia di 12 moduli di altezza."""
-    m = h / 12.0
-    # lobo alto: alto 5 moduli, largo 7.5
-    ra = 2.5 * m
-    a_w = 7.5 * m
-    alto = (f"M{x:.2f} {y:.2f}H{x + a_w - ra:.2f}A{ra:.2f} {ra:.2f} 0 0 1 {x + a_w - ra:.2f} {y + 5 * m:.2f}"
-            f"H{x:.2f}Z")
-    # filetto ocra: 1 modulo, tra 5.5 e 6.5
-    f_w = 8.5 * m
-    filetto = f"M{x:.2f} {y + 5.5 * m:.2f}H{x + f_w:.2f}V{y + 6.5 * m:.2f}H{x:.2f}Z"
-    # lobo basso: da 7 a 12 (5 moduli), largo 8.5
-    rb = 2.5 * m
-    b_w = 9 * m
-    basso = (f"M{x:.2f} {y + 7 * m:.2f}H{x + b_w - rb:.2f}A{rb:.2f} {rb:.2f} 0 0 1 {x + b_w - rb:.2f} {y + 12 * m:.2f}"
-             f"H{x:.2f}Z")
-    return [(alto, "ink"), (filetto, "accent"), (basso, "ink")], 9 * m
+    """La B di bagnarinocoworking.it, alta h. Restituisce (parti, larghezza)."""
+    k = h / B_ALTEZZA
+    return [(_scala_tracciato(d, x, y, k), r) for d, r in B_ORIGINALE], B_LARGHEZZA * k
 
 
 def variante_1():
@@ -133,7 +154,7 @@ def variante_2():
 
 def variante_3():
     """Insegna: simbolo alto due righe, BAGNARINO sopra, riga mono sotto."""
-    sc = 0.30
+    sc = 0.36
     cap_mono = 0.698 * 1000 * sc
     riga2 = CAP + 0.30 * CAP + cap_mono
     h = riga2
@@ -143,9 +164,9 @@ def variante_3():
     xw = w_s + gap - sx
     d, w_word, sx = contorni(ARCHIVO, "BAGNARINO", TRACK_BASE, TRACK, x0=xw, y_base=CAP)
     parti.append((d, "ink"))
-    testo = "S.R.L. · ALESSANDRIA"
-    d3, w3, sx3 = contorni(PLEX, testo, 40, {}, x0=0, scala=sc, y_base=0)
-    d3, w3, sx3 = contorni(PLEX, testo, 40, {}, x0=xw + sx - sx3, scala=sc, y_base=riga2)
+    testo = "s.r.l. · Alessandria"
+    d3, w3, sx3 = contorni(PLEX, testo, 60, {}, x0=0, scala=sc, y_base=0)
+    d3, w3, sx3 = contorni(PLEX, testo, 60, {}, x0=xw + sx - sx3, scala=sc, y_base=riga2)
     parti.append((d3, "muted"))
     larg = max(xw + sx + w_word, xw + sx + w3)
     return {"viewBox": f"0 0 {larg:.0f} {riga2:.0f}", "w": round(larg), "h": round(riga2), "parts": parti}
@@ -159,9 +180,8 @@ def monogramma():
 def icona(lato=64, sfondo=CARTA, raggio=0):
     """Icona quadrata: monogramma centrato su carta. Per favicon e icona Apple."""
     h = lato * 0.56
-    m = h / 12.0
-    w = 9 * m
-    parti, _ = simbolo((lato - w) / 2 + 0.25 * m, (lato - h) / 2, h)
+    w = B_LARGHEZZA * h / B_ALTEZZA
+    parti, _ = simbolo((lato - w) / 2, (lato - h) / 2, h)
     righe = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {lato} {lato}">',
              f'<rect width="{lato}" height="{lato}" rx="{raggio}" fill="{sfondo}"/>']
     for d, ruolo in parti:
@@ -207,7 +227,7 @@ if __name__ == "__main__":
 
     out = os.path.join(RADICE, "public/brand/bagnarino-srl")
     os.makedirs(out, exist_ok=True)
-    scelta = V["v1"]  # variante in uso sul sito
+    scelta = V["v3"]  # variante in uso sul sito: come il logo di bagnarinocoworking.it, B alta due righe
     open(f"{out}/bagnarino-srl-orizzontale.svg", "w").write(svg(scelta, "chiaro"))
     open(f"{out}/bagnarino-srl-orizzontale-negativo.svg", "w").write(svg(scelta, "scuro"))
     open(f"{out}/bagnarino-srl-bianco.svg", "w").write(svg(scelta, "bianco"))
@@ -215,6 +235,6 @@ if __name__ == "__main__":
     open(f"{out}/bagnarino-srl-monogramma-bianco.svg", "w").write(svg(V["mono"], "bianco", "Bagnarino s.r.l."))
     open(f"{out}/bagnarino-srl-icona.svg", "w").write(icona(64, raggio=0))
     open(os.path.join(RADICE, "src/app/icon.svg"), "w").write(icona(64, raggio=12))
-    for k in ("v2", "v3"):
+    for k in ("v1", "v2"):
         open(f"{out}/proposta-{k}.svg", "w").write(svg(V[k], "chiaro"))
     print({k: (v["w"], v["h"]) for k, v in V.items()})

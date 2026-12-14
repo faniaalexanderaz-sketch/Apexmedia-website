@@ -92,9 +92,9 @@ export const SITO = {
   url: urlSito(),
   dominioDeciso: Boolean(process.env.NEXT_PUBLIC_SITO_URL),
 
-  sitoCoworking: "https://bagnarino.it",
+  sitoCoworking: "https://bagnarinocoworking.it",
   /** Link verso il coworking con le UTM richieste dal brief */
-  sitoCoworkingConUtm: "https://bagnarino.it/?utm_source=sito_assistenza&utm_medium=referral",
+  sitoCoworkingConUtm: "https://bagnarinocoworking.it/?utm_source=sito_assistenza&utm_medium=referral",
 
   /** APERTURA. DA CONFERMARE con la cliente (vale anche per l'assistenza?). */
   apertura: "Su appuntamento, tutti i giorni",
@@ -237,20 +237,22 @@ export const CALCOLATRICI: Calcolatrice[] = [
   { id: "logos-914t", nome: "Olivetti Logos 914T", prezzo: 170, tipo: "Calcolatrice scrivente da tavolo", foto: "/calcolatrici/logos-914t.jpg" },
 ];
 /** DA CONFERMARE con la titolare: i prezzi sono IVA compresa? Finché non lo dice, non scriviamo nulla. */
-export const NOTA_PREZZI_CALCOLATRICI = "";
+export const NOTA_PREZZI_CALCOLATRICI = "Prezzi IVA compresa";
 
 export const testoWhatsAppCalcolatrice = (c: Calcolatrice) =>
   `Buongiorno, vorrei informazioni sulla calcolatrice ${c.nome} (${c.prezzo} €). È disponibile?`;
 
 /* ------------------------------ Coworking ------------------------------ */
-/* Prezzi dati dalla titolare (dicembre 2026). */
+/* Prezzi dati dalla titolare (dicembre 2026), IVA compresa. */
 export const PREZZI_COWORKING = [
-  { voce: "Mezza giornata", prezzo: 10 },
-  { voce: "Giornata", prezzo: 20 },
-  { voce: "Carnet", prezzo: 180 }, // DA CONFERMARE: quanti ingressi?
-  { voce: "Mese", prezzo: 240 },
-  { voce: "Postazione fissa", prezzo: 280 },
+  { voce: "Mezza giornata", prezzo: 10, unita: "" },
+  { voce: "Giornata", prezzo: 20, unita: "" },
+  { voce: "Carnet 10 ingressi", prezzo: 180, unita: "" },
+  { voce: "Mese", prezzo: 240, unita: "" },
+  { voce: "Postazione fissa", prezzo: 280, unita: "al mese" },
 ] as const;
+
+export const NOTA_PREZZI_COWORKING = "Prezzi IVA compresa";
 
 /* ------------------------------ Form ------------------------------ */
 

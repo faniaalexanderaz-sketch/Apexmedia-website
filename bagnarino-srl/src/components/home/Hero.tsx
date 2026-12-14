@@ -4,19 +4,19 @@ import { Button } from "@/components/ui/Button";
 import { MarchioOlivetti } from "@/components/brand/MarchioOlivetti";
 import { BottoneRichiamami } from "@/components/ui/BottoneRichiamami";
 import { PhoneLink } from "@/components/ui/PhoneLink";
-import { Foto } from "@/components/ui/Foto";
 
 export function Hero() {
   const voci = garanzie();
   return (
     <section className="hero pt-8 md:pt-12" aria-labelledby="titolo-hero">
-      <div className="contenitore">
-        {/* Su computer: testo a sinistra, foto a destra. Sul telefono tutto in colonna, foto per ultima. */}
+      {/* Sfondo: calcolatrici e registratori Olivetti (Nano Banana Pro), chiaro e semitrasparente */}
+      <div className="hero-scena" aria-hidden="true">
+        <Image src="/foto/sfondo-home-telefono.jpg" alt="" fill sizes="(max-width: 1023px) 100vw, 1px" priority className="lg:hidden" />
+        <Image src="/foto/sfondo-home-computer.jpg" alt="" fill sizes="(min-width: 1024px) 60vw, 1px" priority className="max-lg:hidden" />
+      </div>
+      <div className="contenitore relative">
+        {/* Testo a sinistra; le macchine Olivetti si vedono nello sfondo */}
         <div className="hero-sfondo griglia items-start gap-y-12">
-          {/* Solo sul telefono: foto a tutto schermo dietro il testo, con un lento movimento */}
-          <div className="hero-sfondo-foto lg:hidden" aria-hidden="true">
-            <Image src="/foto/hero-telefono.jpg" alt="" fill sizes="(max-width: 1023px) 100vw, 1px" priority />
-          </div>
           <div className="relative col-span-12 lg:col-span-7 xl:col-span-8">
             <p className="sopratitolo entra-subito">
               {SITO.citta} · dal {SITO.dal}
@@ -51,24 +51,13 @@ export function Hero() {
                   Oppure chiama il{" "}
                   <PhoneLink origine="hero" className="link !inline-flex font-medium text-[17px] text-[color:var(--testo)]" />
                 </p>
-                <a href="#richiamami" className="link tocco self-start text-[16px] font-medium lg:hidden">
+                <a href="#richiamami" className="link tocco self-start text-[16px] font-medium lg:!hidden">
                   Oppure ti richiamiamo noi
                 </a>
               </div>
             </div>
           </div>
 
-          <div className="col-span-12 max-lg:hidden lg:col-span-5 lg:col-start-8 lg:pt-12 xl:col-span-4 xl:col-start-9">
-            <Foto
-              foto="hero"
-              alt="Un registratore di cassa telematico su un banco in legno"
-              sizes="(min-width: 1280px) 30vw, (min-width: 1024px) 40vw, 100vw"
-              priority
-              proporzione="4 / 5"
-              didascalia="Immagine illustrativa: da sostituire con la foto del banco"
-              className="max-lg:[&_.foto]:!aspect-[4/3.6]"
-            />
-          </div>
         </div>
 
         {/* Garanzie: testo semplice separato da linee sottili, niente card */}
