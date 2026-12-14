@@ -148,7 +148,7 @@ module.exports = async (req, res) => {
 
     const cfg = await impostazioni(), sito = sitoUrl(req);
     if (!scrive) {
-      if (azione === 'oggi') { json(res, 200, Object.assign(await G.oggi(cfg), { nome: utente.nome, ruolo: utente.ruolo, numeri: await C.numeriAdesso() })); return; }
+      if (azione === 'oggi') { json(res, 200, Object.assign(await G.oggi(cfg), { nome: utente.nome, ruolo: utente.ruolo, numeri: await C.numeriAdesso(), negozio: { chiuso: !!(cfg.negozio && cfg.negozio.chiuso), messaggio: (cfg.negozio && cfg.negozio.messaggio) || '' } })); return; }
       if (azione === 'chiusure') { json(res, 200, await G.chiusureInProgramma()); return; }
       if (azione === 'calendario') { json(res, 200, await G.calendario(req.query.mese, cfg)); return; }
       if (azione === 'giorno') { json(res, 200, await G.giorno(req.query.data, cfg)); return; }
@@ -220,6 +220,9 @@ module.exports = async (req, res) => {
 
     if (azione === 'avviso') { json(res, 200, await G.salvaAvviso(b)); return; }
     if (azione === 'contatti') { json(res, 200, await G.salvaContatti(b)); return; }
+    if (azione === 'negozio') { json(res, 200, await G.salvaNegozio(b)); return; }
+    if (azione === 'testi') { json(res, 200, await G.salvaTesti(b)); return; }
+    if (azione === 'calcolatrici') { json(res, 200, await G.salvaCalcolatrici(b)); return; }
     if (azione === 'foto-aggiungi') { json(res, 200, await G.aggiungiFoto(b)); return; }
     if (azione === 'foto-togli') { json(res, 200, await G.togliFoto(b.id)); return; }
     if (azione === 'foto-ordine') { json(res, 200, await G.ordinaFoto(b.ids)); return; }

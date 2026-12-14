@@ -36,6 +36,15 @@ async function modifiche() {
     const r = await q("SELECT valore FROM impostazioni WHERE chiave = 'config'");
     const m = r.length ? r[0].valore : {};
     if (m && m.orari) delete m.orari;
+    /* le foto di base prendono sempre i testi di config.js: così una
+       correzione fatta lì (es. niente più stampanti) vale anche per le
+       foto già salvate dall'app */
+    if (m && Array.isArray(m.galleria)) {
+      m.galleria = m.galleria.map(f => {
+        const b = f && (BASE.galleria || []).find(x => x.id === f.id);
+        return b ? Object.assign({}, f, { alt: b.alt, didascalia: b.didascalia }) : f;
+      });
+    }
     return m || {};
   } catch (e) { return {}; }
 }

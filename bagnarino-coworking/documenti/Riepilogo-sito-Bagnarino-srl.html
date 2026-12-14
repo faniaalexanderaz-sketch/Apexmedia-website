@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Il nuovo sito · Bagnarino s.r.l.</title>
+<style>
+@font-face { font-family: 'Space Grotesk'; src: url('stile/SpaceGrotesk-500.ttf'); font-weight: 500; }
+@font-face { font-family: 'Space Grotesk'; src: url('stile/SpaceGrotesk-700.ttf'); font-weight: 700; }
+@font-face { font-family: 'Inter'; src: url('stile/Inter-400.ttf'); font-weight: 400; }
+@font-face { font-family: 'Inter'; src: url('stile/Inter-500.ttf'); font-weight: 500; }
+@font-face { font-family: 'Inter'; src: url('stile/Inter-600.ttf'); font-weight: 600; }
+@page { size: A4; margin: 0; }
+:root {
+  --viola: #5b2eff; --ink: #17161f; --testo: #2a2934; --grigio: #6d6c78; --chiaro: #97969f;
+  --lavA: #f1edff; --lavB: #f7f5ff; --lavBordo: #ddd3ff; --lavFondo: #b9a7ff;
+  --cremaA: #fffdf7; --cremaB: #fff3d6; --cremaBordo: #f2dfa9; --cremaFondo: #e8c96b; --lineaCrema: #efe3c2;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; }
+body { font-family: 'Inter', system-ui, sans-serif; color: var(--testo); font-size: 12.2px; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.pagina { width: 794px; height: 1123px; padding: 40px 57px 26px; display: flex; flex-direction: column; overflow: hidden; page-break-after: always; position: relative; }
+.pagina:last-child { page-break-after: auto; }
+b, strong { font-weight: 600; color: var(--ink); }
+
+.testa { display: flex; align-items: center; gap: 22px; margin-bottom: 22px; }
+.testa img { width: 78px; height: 78px; border-radius: 50%; }
+.marchio b { display: block; font-family: 'Space Grotesk'; font-weight: 700; font-size: 17px; letter-spacing: .32em; color: var(--ink); }
+.marchio span { display: block; margin-top: 4px; font-size: 8.5px; letter-spacing: .3em; color: var(--grigio); text-transform: uppercase; }
+.titolo { margin-left: auto; text-align: right; }
+.titolo h1 { margin: 0 0 10px; font-family: 'Space Grotesk'; font-weight: 500; font-size: 37px; line-height: 1; color: var(--ink); letter-spacing: -.01em; }
+.pillole { display: flex; gap: 8px; justify-content: flex-end; }
+.pillola { padding: 5px 13px; border-radius: 99px; background: #fff; border: .7px solid #e6e1f6; box-shadow: 0 1.5px 0 #e9e4fb; font-size: 9.5px; color: var(--grigio); white-space: nowrap; }
+.pillola b { margin-left: 6px; color: var(--ink); }
+.testa.piccola { margin-bottom: 18px; }
+.testa.piccola img { width: 46px; height: 46px; }
+.testa.piccola .marchio b { font-size: 13px; }
+.testa.piccola .titolo h1 { font-size: 22px; margin: 0; }
+
+.riq { border-radius: 16px; padding: 20px 24px; position: relative; }
+.lav { background: linear-gradient(180deg, var(--lavA), var(--lavB)); border: .7px solid var(--lavBordo); box-shadow: 0 3px 0 var(--lavFondo), 0 6px 14px rgba(107,85,200,.06); }
+.crema { background: linear-gradient(180deg, var(--cremaA), var(--cremaB)); border: .7px solid var(--cremaBordo); box-shadow: 0 3px 0 var(--cremaFondo), 0 6px 14px rgba(107,85,200,.05); }
+.bianco { background: #fff; border: .7px solid #e6e1f6; box-shadow: 0 2.5px 0 #e2dcf7, 0 6px 14px rgba(107,85,200,.04); }
+.etichetta { font-size: 8.5px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--viola); margin-bottom: 9px; }
+
+.oggetto { display: flex; gap: 30px; align-items: flex-end; margin-bottom: 22px; }
+.oggetto .sx { flex: 1; }
+.oggetto h2 { margin: 0 0 8px; font-family: 'Inter'; font-weight: 500; font-size: 20px; color: var(--ink); }
+.oggetto p { margin: 0; }
+.indirizzo { text-align: right; white-space: nowrap; }
+.indirizzo .etichetta { margin-bottom: 4px; }
+.indirizzo .url { font-family: 'Space Grotesk'; font-weight: 700; font-size: 17px; color: var(--ink); letter-spacing: -.01em; }
+.indirizzo small { display: block; margin-top: 4px; font-size: 9.5px; color: var(--grigio); }
+
+.sezione { display: flex; align-items: center; gap: 14px; margin: 4px 0 13px; font-size: 9px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--ink); }
+.sezione::after { content: ''; flex: 1; height: .8px; background: #dedbe6; }
+
+/* schermate */
+.browser { border-radius: 12px; overflow: hidden; border: .7px solid #e2deee; box-shadow: 0 3px 0 #e2dcf7, 0 10px 24px rgba(23,22,31,.08); background: #fff; }
+.browser .barra { display: flex; align-items: center; gap: 5px; height: 24px; padding: 0 12px; background: #f6f5f9; border-bottom: .7px solid #e6e3ef; }
+.browser .barra i { width: 7px; height: 7px; border-radius: 50%; background: #d9d6e2; }
+.browser .barra span { margin-left: 12px; padding: 2px 12px; border-radius: 99px; background: #fff; border: .7px solid #e6e3ef; font-size: 8.5px; color: var(--grigio); }
+.browser img { display: block; width: 100%; }
+.didascalia { margin: 8px 2px 0; font-size: 10.4px; color: var(--grigio); }
+.didascalia b { color: var(--ink); }
+
+.telefono { width: 100%; border-radius: 22px; padding: 6px; background: #17161f; box-shadow: 0 10px 22px rgba(23,22,31,.14); }
+.telefono img { display: block; width: 100%; border-radius: 17px; }
+.telefono-tit { margin-top: 9px; font-size: 10.4px; text-align: center; color: var(--grigio); }
+.telefono-tit b { display: block; color: var(--ink); font-size: 11px; }
+
+/* novità */
+.novita { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
+.novita .riq { padding: 15px 18px 14px; }
+.novita h3 { margin: 0 0 5px; display: flex; align-items: baseline; gap: 9px; font-family: 'Inter'; font-weight: 600; font-size: 13.4px; color: var(--ink); }
+.novita h3 em { font-style: normal; font-family: 'Space Grotesk'; font-weight: 700; font-size: 10px; color: var(--viola); letter-spacing: .08em; }
+.novita p { margin: 0; font-size: 11px; line-height: 1.5; }
+
+/* pagina 2 */
+.coppia { display: grid; grid-template-columns: 392px 1fr; gap: 20px; align-items: start; margin-bottom: 12px; }
+.prezzi-cw { padding: 16px 18px 12px; }
+.prezzi-cw img { display: block; width: 100%; }
+.app { display: grid; grid-template-columns: 1fr 126px 126px 126px; gap: 16px; align-items: start; margin-bottom: 20px; }
+.app .spiega h3 { margin: 0 0 8px; font-family: 'Inter'; font-weight: 600; font-size: 15px; line-height: 1.3; color: var(--ink); }
+.app .spiega p { margin: 0 0 9px; font-size: 11px; }
+ul.punti { list-style: none; margin: 0; padding: 0; }
+ul.punti li { position: relative; margin-bottom: 6px; padding-left: 13px; font-size: 11px; line-height: 1.42; }
+ul.punti li::before { content: ''; position: absolute; left: 0; top: 6px; width: 4.5px; height: 4.5px; border-radius: 50%; background: var(--viola); }
+.dafare { padding: 15px 22px; margin-bottom: 18px; }
+.dafare .righe { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.dafare p { margin: 0; font-size: 11px; }
+
+.piede { display: flex; justify-content: space-between; margin-top: auto; padding-top: 10px; border-top: .8px solid #e4e2ea; font-size: 8.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--chiaro); }
+</style>
+</head>
+<body>
+
+<!-- PAGINA 1 -->
+<section class="pagina">
+  <div class="testa">
+    <img src="stile/apex-logo.png" alt="Apex Media">
+    <div class="marchio"><b>APEX MEDIA</b><span>Performance agency</span></div>
+    <div class="titolo">
+      <h1>Il nuovo sito</h1>
+      <div class="pillole"><span class="pillola">Cliente<b>Bagnarino s.r.l.</b></span><span class="pillola">Data<b>14/12/2026</b></span></div>
+    </div>
+  </div>
+
+  <div class="riq lav oggetto">
+    <div class="sx">
+      <div class="etichetta">Riepilogo</div>
+      <h2>Il sito di Bagnarino s.r.l. è online</h2>
+      <p>Un sito pensato per far chiamare il negozio: chi ha la cassa ferma trova subito il numero o lascia il suo per essere richiamato. Da questo mese ci sono anche le calcolatrici Olivetti in vendita e i prezzi aggiornati del coworking.</p>
+    </div>
+    <div class="indirizzo">
+      <div class="etichetta">Lo trovi qui</div>
+      <div class="url">bagnarino-srl.vercel.app</div>
+      <small>Online da adesso</small>
+    </div>
+  </div>
+
+  <div class="browser">
+    <div class="barra"><i></i><i></i><i></i><span>bagnarino-srl.vercel.app</span></div>
+    <img src="riepilogo-sito/home-desk.jpg" alt="La prima pagina del sito di Bagnarino s.r.l. vista da computer">
+  </div>
+  <p class="didascalia"><b>La prima pagina.</b> Il titolo dice subito cosa fate, i tasti «Chiama» e «Richiamami» sono sempre in vista. Dietro, uno sfondo leggero con calcolatrici e registratori Olivetti.</p>
+
+  <div class="sezione" style="margin-top: 20px;">Cosa abbiamo aggiunto</div>
+  <div class="novita">
+    <div class="riq crema">
+      <h3><em>01</em>Calcolatrici Olivetti in vendita</h3>
+      <p>Logos 912 a <b>145 €</b> e Logos 914T a <b>170 €</b>, con foto vere. Il tasto apre WhatsApp con il modello e il prezzo già scritti.</p>
+    </div>
+    <div class="riq crema">
+      <h3><em>02</em>Prezzi del coworking aggiornati</h3>
+      <p>Mezza giornata 10 €, giornata 20 €, carnet da 10 ingressi 180 €, mese 240 €, postazione fissa 280 € al mese. Tutti IVA compresa.</p>
+    </div>
+    <div class="riq bianco">
+      <h3><em>03</em>Il logo con la B originale</h3>
+      <p>La stessa B di Bagnarino Coworking, così i due siti si riconoscono come una sola famiglia.</p>
+    </div>
+    <div class="riq bianco">
+      <h3><em>04</em>Via le stampanti</h3>
+      <p>Le stampanti non compaiono più, né su questo sito né su bagnarinocoworking.it.</p>
+    </div>
+  </div>
+
+  <div class="piede"><span>Apex Media · Alessandria</span><span>Il nuovo sito · Bagnarino s.r.l. · 1 / 2</span></div>
+</section>
+
+<!-- PAGINA 2 -->
+<section class="pagina">
+  <div class="testa piccola">
+    <img src="stile/apex-logo.png" alt="Apex Media">
+    <div class="marchio"><b>APEX MEDIA</b><span>Performance agency</span></div>
+    <div class="titolo"><h1>Il nuovo sito</h1></div>
+  </div>
+
+  <div class="sezione">Le calcolatrici e i prezzi</div>
+  <div class="coppia">
+    <div>
+      <div class="browser">
+        <img src="riepilogo-sito/calc-sez.jpg" alt="La sezione delle calcolatrici Olivetti con i prezzi">
+      </div>
+      <p class="didascalia"><b>Calcolatrici.</b> Se una finisce, sul sito compare «Esaurita» e il tasto diventa «Chiedi quando torna».</p>
+    </div>
+    <div>
+      <div class="riq bianco prezzi-cw">
+        <img src="riepilogo-sito/cowork-prezzi.jpg" alt="I prezzi del coworking nella pagina Bagnarino">
+      </div>
+      <p class="didascalia"><b>Coworking.</b> I prezzi arrivano dal sito del coworking: li cambi in un posto e si aggiornano su tutti e due.</p>
+    </div>
+  </div>
+
+  <div class="sezione">Lo cambi tu, dal telefono</div>
+  <div class="app">
+    <div class="spiega">
+      <h3>Nell'app del coworking c'è «Il mio sito»</h3>
+      <p>Tasti grandi, una cosa per schermata. Quello che salvi si vede sui siti entro un minuto.</p>
+      <ul class="punti">
+        <li>Negozio aperto o chiuso, con una frase per i clienti</li>
+        <li>Prezzi del coworking</li>
+        <li>Prezzi delle calcolatrici, «Esaurita» o nascosta</li>
+        <li>Titoli e frasi dei due siti</li>
+      </ul>
+    </div>
+    <div>
+      <div class="telefono"><img src="riepilogo-sito/home-mob.jpg" alt="Il sito visto dal telefono"></div>
+      <div class="telefono-tit"><b>Il sito sul telefono</b>Tre tasti in basso</div>
+    </div>
+    <div>
+      <div class="telefono"><img src="riepilogo-sito/app-sito.jpg" alt="La schermata Il mio sito nell'app"></div>
+      <div class="telefono-tit"><b>Il mio sito</b>Tutto da un tocco</div>
+    </div>
+    <div>
+      <div class="telefono"><img src="riepilogo-sito/app-negozio.jpg" alt="La schermata per aprire o chiudere il negozio"></div>
+      <div class="telefono-tit"><b>Negozio</b>Aperto o chiuso</div>
+    </div>
+  </div>
+
+  <div class="riq lav dafare">
+    <div class="etichetta">Da fare insieme</div>
+    <div class="righe">
+      <p><b>Postazione fissa a 280 €.</b> Su bagnarinocoworking.it oggi risulta 290 €: dall'app, Il mio sito → Prezzi → Postazione fissa, si corregge in un minuto.</p>
+      <p><b>Foto del coworking.</b> Nella pagina del coworking c'è ancora lo spazio vuoto per una foto delle postazioni: appena c'è, la mettiamo.</p>
+    </div>
+  </div>
+
+  <div class="piede"><span>Apex Media · Alessandria</span><span>Il nuovo sito · Bagnarino s.r.l. · 2 / 2</span></div>
+</section>
+
+</body>
+</html>

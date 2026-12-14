@@ -367,3 +367,56 @@ a.g-cr { border-color: var(--blu); }
 .g-passo h3 { font-weight: 800; font-size: 1.3rem; line-height: 1.25; margin-bottom: 6px; }
 .g-passo p { margin: 0; }
 .g-disegno { display: block; width: 100%; max-width: 360px; height: auto; margin: 14px auto 0; }
+
+/* ---------- Il mio sito: tessere grandi, titoli grandi ---------- */
+.g-testo-grande { font-size: 1.25rem; line-height: 1.45; }
+.g-sezione-grande { font-family: var(--f-titoli); font-weight: 600; font-size: 1.7rem; letter-spacing: -.01em; }
+.g-tessera {
+  display: flex; align-items: center; width: 100%; min-height: 96px; padding: 16px;
+  border: 2px solid var(--blu); border-radius: 16px; background: var(--bianco); color: var(--testo); text-decoration: none;
+}
+.g-tessera:active { background: var(--ocra-chiaro); }
+.g-tessera-ico { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; margin-right: 16px; border-radius: 14px; background: var(--ocra-chiaro); color: var(--blu); }
+.g-tessera-ico svg { width: 32px; height: 32px; }
+.g-tessera-testo { flex: 1; min-width: 0; }
+.g-tessera strong { display: block; font-weight: 800; font-size: 1.4rem; line-height: 1.2; overflow-wrap: anywhere; }
+.g-tessera small { display: block; margin-top: 4px; font-size: 1.125rem; line-height: 1.35; color: var(--testo-2); }
+.g-tessera::after { content: ''; flex-shrink: 0; width: 13px; height: 13px; margin-left: 12px; margin-right: 4px; border-right: 3px solid var(--blu); border-top: 3px solid var(--blu); transform: rotate(45deg); }
+
+/* negozio aperto o chiuso: il riquadro più grande della schermata */
+.g-negozio { display: flex; align-items: flex-start; margin: 18px 0 8px; padding: 20px; border-radius: 18px; text-decoration: none; border: 3px solid; }
+.g-negozio > span:last-child { flex: 1; min-width: 0; }
+.g-negozio small { display: block; font-size: 1.125rem; font-weight: 700; }
+.g-negozio strong { display: block; font-family: var(--f-titoli); font-weight: 600; font-size: 2.6rem; line-height: 1.05; margin-top: 2px; }
+.g-negozio em { display: block; margin-top: 6px; font-style: normal; font-size: 1.125rem; }
+.g-negozio b { display: block; margin-top: 10px; font-size: 1.125rem; text-decoration: underline; text-underline-offset: 4px; }
+.g-negozio-luce { flex-shrink: 0; width: 22px; height: 22px; margin: 34px 14px 0 2px; border-radius: 50%; }
+.g-negozio-aperto { background: var(--verde-chiaro); border-color: var(--verde); color: var(--testo); }
+.g-negozio-aperto .g-negozio-luce { background: var(--verde); }
+.g-negozio-chiuso { background: var(--blu); border-color: var(--blu); color: var(--bianco); }
+.g-negozio-chiuso .g-negozio-luce { background: #E5484D; }
+
+/* scelta grande a due voci: Aperto / Chiuso */
+.g-scelta { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 12px; gap: 12px; }
+.g-scelta-voce {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 120px; padding: 14px;
+  border: 3px solid var(--grigio-bordo); border-radius: 16px; background: var(--bianco); color: var(--testo);
+  font-family: var(--f-titoli); font-weight: 600; font-size: 1.8rem; cursor: pointer;
+}
+.g-scelta-voce span { width: 22px; height: 22px; margin-bottom: 10px; border-radius: 50%; background: var(--grigio); }
+.g-scelta-aperto[aria-checked='true'] { border-color: var(--verde); background: var(--verde-chiaro); }
+.g-scelta-aperto[aria-checked='true'] span { background: var(--verde); }
+.g-scelta-chiuso[aria-checked='true'] { border-color: var(--blu); background: var(--blu); color: var(--bianco); }
+.g-scelta-chiuso[aria-checked='true'] span { background: #E5484D; }
+.g-btn-grande { min-height: 68px; font-size: 1.35rem; }
+
+/* calcolatrici e testi */
+.g-calc { margin: 0; min-width: 0; }
+.g-calc legend { float: left; width: 100%; margin-bottom: 12px; font-size: 1.5rem; }
+.g-calc legend + * { clear: both; }
+.g-calc > * + * { margin-top: 14px; }
+.g-euro { display: flex; align-items: center; }
+.g-euro input { flex: 1; font-size: 1.8rem; font-weight: 800; }
+.g-euro b { margin-left: 12px; font-size: 1.8rem; }
+.g-testo-voce > * + * { margin-top: 10px; }
+.g-testo-voce textarea { font-size: 1.2rem; line-height: 1.45; }

@@ -22,7 +22,7 @@ var BGN_CONFIG = {
 
   azienda: {
     marchio: 'Bagnarino Coworking',
-    ragioneSociale: 'Bagnarino S.r.l.',
+    ragioneSociale: 'Bagnarino s.r.l.',
     indirizzo: 'Corso Lamarmora 46',
     cap: '15121',
     citta: 'Alessandria',
@@ -65,7 +65,7 @@ var BGN_CONFIG = {
 
   /* Prezzo (euro) di mattina o pomeriggio. La giornata intera è il
      prezzo della formula "Giornata" nel listino qui sotto. */
-  prezzoMezzaGiornata: 12,
+  prezzoMezzaGiornata: 10,
 
   /* Giorni chiusi fissi, formato 'AAAA-MM-GG'. Di norma resta vuoto:
      i giorni e le mezze giornate di chiusura li segna la titolare
@@ -90,11 +90,11 @@ var BGN_CONFIG = {
     {
       id: 'giornata',
       nome: 'Giornata',
-      prezzo: 25,
+      prezzo: 20,
       unita: 'al giorno',
-      nota: 'Mezza giornata a €12',
+      nota: 'Mezza giornata a €10',
       perChi: 'Per una prova o un uso occasionale',
-      include: ['Scrivania pronta al tuo arrivo', 'Wi-fi in fibra', 'Stampe e scansioni Olivetti'],
+      include: ['Scrivania pronta al tuo arrivo', 'Wi-fi in fibra', 'Stampe e scansioni'],
       cta: 'Richiedi il tuo posto',
       tipoData: 'giorno',
       etichettaData: 'Scegli il giorno'
@@ -102,9 +102,9 @@ var BGN_CONFIG = {
     {
       id: 'carnet',
       nome: 'Carnet 10 ingressi',
-      prezzo: 200,
+      prezzo: 180,
       unita: '10 giornate',
-      nota: '€20 al giorno · risparmi €50',
+      nota: '€18 al giorno · risparmi €20',
       perChi: 'Per chi viene una o due volte a settimana',
       include: ['10 giornate da usare quando vuoi', 'Valido 3 mesi dal primo ingresso', 'Tutto quello della giornata'],
       cta: 'Richiedi il tuo posto',
@@ -114,9 +114,9 @@ var BGN_CONFIG = {
     {
       id: 'mese_flessibile',
       nome: 'Mese flessibile',
-      prezzo: 270,
+      prezzo: 240,
       unita: 'al mese',
-      nota: 'Circa €13 al giorno',
+      nota: 'Circa €11 al giorno',
       perChi: 'Per chi lavora in sede quasi ogni giorno',
       include: ['Tutti i giorni, su prenotazione', 'Una scrivania libera a scelta', 'Stampe, scansioni e wi-fi inclusi'],
       cta: 'Richiedi il tuo posto',
@@ -130,9 +130,9 @@ var BGN_CONFIG = {
     {
       id: 'mese_fisso',
       nome: 'Mese, postazione fissa',
-      prezzo: 320,
+      prezzo: 280,
       unita: 'al mese',
-      nota: 'Circa €15 al giorno',
+      nota: 'Circa €13 al giorno',
       perChi: 'Per chi vuole una postazione riservata',
       include: ['Sempre la stessa scrivania', 'Cassettiera personale', 'Lasci le tue cose dove sono'],
       cta: 'Richiedi il tuo posto',
@@ -202,11 +202,31 @@ var BGN_CONFIG = {
      titolare dall'app di gestione (Sito → Avviso). */
   avviso: { attivo: false, testo: '' },
 
+  /* Negozio chiuso: lo accende la titolare dall'app (Il mio sito → Negozio
+     aperto o chiuso). Si vede in cima ai due siti, coworking e s.r.l. */
+  negozio: { chiuso: false, messaggio: '' },
+
+  /* Testi del sito cambiati dall'app (Il mio sito → Testi del sito):
+     chiave → testo. Vuoto = resta il testo scritto nella pagina. */
+  testi: {},
+
+  /* Sito Bagnarino s.r.l. (assistenza registratori di cassa): calcolatrici
+     in vendita e frasi in alto, cambiabili dall'app. Il sito s.r.l. li legge
+     da /api/impostazioni?formato=srl. */
+  srl: {
+    url: 'https://bagnarino-srl.vercel.app',
+    calcolatrici: [
+      { id: 'logos-912', nome: 'Olivetti Logos 912', prezzo: 145, visibile: true, esaurita: false },
+      { id: 'logos-914t', nome: 'Olivetti Logos 914T', prezzo: 170, visibile: true, esaurita: false }
+    ],
+    testi: {}
+  },
+
   /* Foto della sezione "Lo spazio". La titolare le aggiunge, toglie e
      riordina dall'app di gestione (Sito → Foto). p = piccola, g = grande. */
   galleria: [
     { id: 'base-1', p: '/img/foto/sala-stampa-720.webp', g: '/img/foto/sala-stampa-1280.webp', l: 1280, a: 960,
-      alt: 'Le postazioni vicino alla finestra e l’angolo stampa con le multifunzione Olivetti', didascalia: 'Le postazioni e l’angolo stampa' },
+      alt: 'Le postazioni vicino alla finestra, nella sala del coworking', didascalia: 'Le postazioni vicino alla finestra' },
     { id: 'base-2', p: '/img/foto/sala-coworking-720.webp', g: '/img/foto/sala-coworking-1280.webp', l: 1280, a: 960,
       alt: 'La sala del coworking con il tavolo rotondo per lavorare insieme', didascalia: 'Il tavolo per lavorare insieme' }
   ],

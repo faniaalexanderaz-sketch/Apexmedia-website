@@ -428,6 +428,7 @@
       var html = '<p class="g-saluto">' + (ora >= 18 ? 'Buonasera ' : 'Buongiorno ') + e(d.nome || NOME) + '</p><p class="g-data">' + e(giornoLungo(d.oggi)) + '</p>';
       /* in "Oggi" il riquadro compare solo quando c'è qualcosa da fare per ricevere le notifiche */
       if (st === 'da-attivare' || st === 'serve-app' || st === 'bloccate' || st === 'aggiorna-chrome') html += riquadroNotifiche(st, true);
+      if (d.negozio && d.negozio.chiuso) html += riquadroNegozio(d.negozio);
       html += cruscottoHtml(d);
 
       html += '<h2 class="g-sezione">Richieste da confermare</h2>';
@@ -455,6 +456,7 @@
       if (d.chiusura === 'giorno') html += '<p class="g-stato g-stato-chiuso">Oggi sei chiusa: sul sito non si può prenotare per oggi.</p><div class="g-pulsanti"><button class="g-btn g-btn-chiaro" type="button" data-riapri-oggi="' + d.oggi + '">Riapri oggi</button></div>';
       else html += '<button class="g-btn g-btn-grigio" type="button" data-chiudi-oggi="' + d.oggi + '">Oggi sono chiusa</button>';
       html += '</div>';
+      html += '<ul class="g-lista g-largo-su">' + tesseraSito('sito', 'negozio', 'Il mio sito', 'Negozio aperto o chiuso, prezzi, testi, calcolatrici') + '</ul>';
       html += andamentoHtml(d);
       vista.innerHTML = html;
       ascoltaNotifiche();
@@ -606,14 +608,182 @@
     });
   } };
 
-  /* ---------- Il mio sito ---------- */
-  SCHERMATE.sito = { titolo: 'Il mio sito', interna: 'profilo', disegna: function () {
+  /* ---------- Il mio sito ----------
+     Tutto quello che si legge sui due siti (coworking e s.r.l.), con
+     tessere grandi: negozio aperto o chiuso, prezzi, calcolatrici,
+     testi, avviso, foto, telefono. Le modifiche si vedono entro un minuto. */
+  var ICO_SITO = {
+    negozio: '<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/><path d="M10 21v-5h4v5"/>',
+    prezzi: '<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+    calcolatrice: '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/>',
+    testi: '<path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/>',
+    avviso: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+    foto: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+    telefono: ICO.telefono
+  };
+  function tesseraSito(dove, icona, titoloT, sotto, esterna) {
+    return '<li><a class="g-tessera" href="' + (esterna ? e(dove) : '#' + dove) + '"' + (esterna ? ' target="_blank" rel="noopener"' : '') + '>' +
+      '<span class="g-tessera-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + ICO_SITO[icona] + '</svg></span>' +
+      '<span class="g-tessera-testo"><strong>' + e(titoloT) + '</strong>' + (sotto ? '<small>' + e(sotto) + '</small>' : '') + '</span></a></li>';
+  }
+  /* il riquadro grande del negozio, in cima a "Il mio sito" (e in "Oggi" quando è chiuso) */
+  function riquadroNegozio(n) {
+    return '<a class="g-negozio ' + (n.chiuso ? 'g-negozio-chiuso' : 'g-negozio-aperto') + '" href="#sito-negozio">' +
+      '<span class="g-negozio-luce" aria-hidden="true"></span><span><small>Sul sito il negozio adesso è</small><strong>' + (n.chiuso ? 'Chiuso' : 'Aperto') + '</strong>' +
+      (n.chiuso && n.messaggio ? '<em>' + e(n.messaggio) + '</em>' : '') + '<b>' + (n.chiuso ? 'Tocca qui per riaprirlo' : 'Tocca qui per chiuderlo') + '</b></span></a>';
+  }
+  /* dopo un salvataggio: si torna alla schermata di prima */
+  function torna(predefinita) { if (storia.length > 1) history.back(); else vai(predefinita); }
+
+  SCHERMATE.sito = { titolo: 'Il mio sito', voce: 'sito', interna: 'profilo', disegna: function () {
     return leggi('sito').then(function (d) {
-      vista.innerHTML = '<p class="g-testo">Qui cambi quello che si legge sul sito. Le modifiche si vedono entro un minuto.</p><ul class="g-lista">' +
-        '<li><a class="g-voce" href="#sito-avviso"><span><strong>Avviso in prima pagina</strong><small>' + (d.avviso.attivo ? 'Si vede sul sito' : 'Adesso è nascosto') + '</small></span></a></li>' +
-        '<li><a class="g-voce" href="#sito-foto"><span><strong>Foto dello spazio</strong><small>' + (d.foto.length === 1 ? 'Una foto' : d.foto.length + ' foto') + '</small></span></a></li>' +
-        '<li><a class="g-voce" href="#sito-contatti"><span><strong>Telefono e WhatsApp</strong><small>' + e(d.contatti.telefono) + '</small></span></a></li></ul>' +
-        '<div class="g-pulsanti g-largo-su"><a class="g-btn g-btn-chiaro" href="/" target="_blank" rel="noopener">Guarda il sito</a></div>';
+      var nCalc = d.calcolatrici.filter(function (c) { return c.visibile; }).length;
+      vista.innerHTML = '<p class="g-testo g-testo-grande">Qui cambi i tuoi due siti dal telefono. Quello che salvi si vede entro un minuto.</p>' +
+        riquadroNegozio(d.negozio) +
+        '<h2 class="g-sezione g-sezione-grande">Sito del coworking</h2><ul class="g-lista">' +
+        tesseraSito('imp-prezzi', 'prezzi', 'Prezzi', 'Giornata, carnet, mese') +
+        tesseraSito('sito-testi/coworking', 'testi', 'Testi del sito', 'Titoli e frasi della pagina') +
+        tesseraSito('sito-avviso', 'avviso', 'Avviso in prima pagina', d.avviso.attivo ? 'Si vede sul sito' : 'Adesso è nascosto') +
+        tesseraSito('sito-foto', 'foto', 'Foto dello spazio', d.foto.length === 1 ? 'Una foto' : d.foto.length + ' foto') +
+        tesseraSito('sito-contatti', 'telefono', 'Telefono e WhatsApp', d.contatti.telefono) + '</ul>' +
+        '<h2 class="g-sezione g-sezione-grande">Sito Bagnarino s.r.l.</h2><ul class="g-lista">' +
+        tesseraSito('sito-calcolatrici', 'calcolatrice', 'Calcolatrici in vendita', nCalc === 1 ? 'Una sul sito' : nCalc + ' sul sito') +
+        tesseraSito('sito-testi/srl', 'testi', 'Frasi in alto', 'Sotto il titolo della prima pagina') + '</ul>' +
+        '<div class="g-pulsanti g-largo-su"><a class="g-btn g-btn-chiaro" href="/" target="_blank" rel="noopener">Guarda il sito del coworking</a>' +
+        (d.srlUrl ? '<a class="g-btn g-btn-chiaro" href="' + e(d.srlUrl) + '" target="_blank" rel="noopener">Guarda il sito s.r.l.</a>' : '') + '</div>';
+    });
+  } };
+
+  SCHERMATE['sito-negozio'] = { titolo: 'Negozio', voce: 'sito', interna: 'sito', disegna: function () {
+    return leggi('sito').then(function (d) {
+      var n = d.negozio, chiuso = n.chiuso;
+      vista.innerHTML = '<h2 class="g-titolo">Negozio aperto o chiuso</h2>' +
+        '<p class="g-testo">Quando è chiuso, in cima ai due siti compare una fascia: “Oggi il negozio è chiuso”, con la frase che scrivi qui sotto.</p>' +
+        '<form class="g-modulo" data-negozio novalidate>' +
+        '<div class="g-scelta" role="radiogroup" aria-label="Il negozio è">' +
+        '<button class="g-scelta-voce g-scelta-aperto" type="button" role="radio" data-stato="aperto"><span aria-hidden="true"></span>Aperto</button>' +
+        '<button class="g-scelta-voce g-scelta-chiuso" type="button" role="radio" data-stato="chiuso"><span aria-hidden="true"></span>Chiuso</button></div>' +
+        '<label class="g-campo" data-messaggio><span>Cosa scrivere ai clienti</span><textarea name="messaggio" maxlength="' + n.massimo + '" placeholder="Per esempio: riapriamo lunedì alle 9.">' + e(n.messaggio) + '</textarea><small>Facoltativo</small></label>' +
+        '<p class="g-errore" data-errore role="alert" hidden></p>' +
+        '<button class="g-btn g-btn-primario g-btn-grande" type="submit">Salva</button></form>' +
+        '<p class="g-testo g-largo-su">Per non ricevere prenotazioni del coworking in quei giorni, chiudili anche nel calendario.</p>' +
+        '<div class="g-pulsanti"><a class="g-btn g-btn-chiaro" href="#chiudi-giorni">Chiudi giorni nel calendario</a></div>';
+      var f = $('[data-negozio]', vista), err = $('[data-errore]', f);
+      var aggiorna = function () {
+        $$('[data-stato]', f).forEach(function (b) { b.setAttribute('aria-checked', (b.getAttribute('data-stato') === 'chiuso') === chiuso); });
+        $('[data-messaggio]', f).hidden = !chiuso;
+      };
+      $$('[data-stato]', f).forEach(function (b) { b.addEventListener('click', function () { chiuso = b.getAttribute('data-stato') === 'chiuso'; aggiorna(); }); });
+      aggiorna();
+      f.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        err.hidden = true;
+        chiama('negozio', { chiuso: chiuso, messaggio: chiuso ? f.messaggio.value : '' }).then(function (r) {
+          mostraFatto(r.chiuso ? 'Sui siti compare “Oggi il negozio è chiuso” entro un minuto.' : 'Il negozio risulta aperto. La fascia sparisce entro un minuto.', r.chiuso ? 'Negozio chiuso' : 'Negozio aperto');
+          torna('sito');
+        }, function (x) { err.textContent = x.message; err.hidden = false; });
+      });
+    });
+  } };
+
+  SCHERMATE['sito-calcolatrici'] = { titolo: 'Calcolatrici', voce: 'sito', interna: 'sito', disegna: function () {
+    return leggi('sito').then(function (d) {
+      var leva = function (nome, acceso, titoloL, si, no) {
+        return '<button class="g-interruttore" type="button" role="switch" aria-checked="' + !!acceso + '" data-leva="' + nome + '" data-si="' + e(si) + '" data-no="' + e(no) + '"><span><strong>' + e(titoloL) + '</strong><small></small></span><span class="g-leva" aria-hidden="true"></span></button>';
+      };
+      vista.innerHTML = '<h2 class="g-titolo">Calcolatrici in vendita</h2><p class="g-testo">Sono sul sito Bagnarino s.r.l. Prezzi in euro, IVA compresa: scrivi solo il numero.</p>' +
+        '<form class="g-modulo" data-calcolatrici novalidate>' + d.calcolatrici.map(function (c) {
+          return '<fieldset class="g-scheda g-calc" data-id="' + e(c.id) + '"><legend class="g-nome">' + e(c.nome) + '</legend>' +
+            '<label class="g-campo"><span>Prezzo</span><span class="g-euro"><input type="number" inputmode="numeric" min="1" max="100000" step="1" name="prezzo" value="' + c.prezzo + '" required><b>€</b></span></label>' +
+            leva('visibile', c.visibile, 'Si vede sul sito', 'Sì: si vede', 'No: è nascosta') +
+            leva('esaurita', c.esaurita, 'Esaurita', 'Sì: sul sito c’è scritto “Esaurita”', 'No: si può chiedere') + '</fieldset>';
+        }).join('') + '<p class="g-errore" data-errore role="alert" hidden></p><button class="g-btn g-btn-primario g-btn-grande" type="submit">Salva le calcolatrici</button></form>';
+      var f = $('[data-calcolatrici]', vista), err = $('[data-errore]', f);
+      var scrivi = function (b) { $('small', b).textContent = b.getAttribute(b.getAttribute('aria-checked') === 'true' ? 'data-si' : 'data-no'); };
+      $$('[data-leva]', f).forEach(function (b) {
+        scrivi(b);
+        b.addEventListener('click', function () { b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true'); scrivi(b); });
+      });
+      f.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        err.hidden = true;
+        var dati = $$('[data-id]', f).map(function (s) {
+          return { id: s.getAttribute('data-id'), prezzo: $('[name=prezzo]', s).value,
+            visibile: $('[data-leva=visibile]', s).getAttribute('aria-checked') === 'true', esaurita: $('[data-leva=esaurita]', s).getAttribute('aria-checked') === 'true' };
+        });
+        chiama('calcolatrici', { calcolatrici: dati }).then(function () {
+          mostraFatto('Sul sito s.r.l. si vede tutto entro un minuto.');
+          torna('sito');
+        }, function (x) { err.textContent = x.message; err.hidden = false; window.scrollTo(0, 0); });
+      });
+    });
+  } };
+
+  /* i testi che si possono cambiare: nome chiaro e, per il sito s.r.l., il testo di partenza
+     (quelli del coworking si leggono dalla pagina stessa) */
+  var TESTI_SITO = {
+    coworking: [
+      { k: 'hero_titolo', nome: 'Titolo grande in alto', nota: 'Subito dopo, in corsivo, resta “da €20 al giorno” con il prezzo giusto.' },
+      { k: 'hero_sotto', nome: 'Frase sotto il titolo' },
+      { k: 'negozio_titolo', nome: 'Titolo “Il negozio”', nota: 'Dopo, in corsivo, resta “di corso Lamarmora.”' },
+      { k: 'negozio_testo', nome: 'Testo “Il negozio”' },
+      { k: 'olivetti_titolo', nome: 'Titolo vendita e assistenza' },
+      { k: 'olivetti_testo', nome: 'Testo vendita e assistenza' },
+      { k: 'prezzi_intro', nome: 'Frase sopra i prezzi' },
+      { k: 'come_testo', nome: 'Testo “Come funziona”' }
+    ],
+    srl: [
+      { k: 'gancio', nome: 'Frase sotto il titolo', base: 'Cassa ferma? Ti richiamiamo noi.' },
+      { k: 'descrizione', nome: 'Descrizione', base: 'Vendita, assistenza e manutenzione di registratori di cassa telematici Olivetti. Un riferimento in città, con una persona che risponde.' }
+    ]
+  };
+  /* i testi originali del coworking: si leggono dalla pagina, così sono sempre quelli giusti */
+  function testiOriginali() {
+    return fetch('/', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html'), base = {};
+      $$('[data-testo]', doc).forEach(function (el) { base[el.getAttribute('data-testo')] = el.textContent.replace(/\s+/g, ' ').trim(); });
+      return base;
+    }, function () { return {}; });
+  }
+
+  SCHERMATE['sito-testi'] = { titolo: 'Testi', voce: 'sito', interna: 'sito', disegna: function (quale) {
+    quale = quale === 'srl' ? 'srl' : 'coworking';
+    return Promise.all([leggi('sito'), quale === 'coworking' ? testiOriginali() : Promise.resolve({})]).then(function (v) {
+      var d = v[0], pagina = v[1], salvati = d.testi[quale] || {}, massimi = d.testi.massimi[quale] || {};
+      var voci = TESTI_SITO[quale].map(function (t) { return { k: t.k, nome: t.nome, nota: t.nota, base: t.base || pagina[t.k] || '' }; })
+        .filter(function (t) { return t.base || salvati[t.k]; });
+      vista.innerHTML = '<h2 class="g-titolo">' + (quale === 'srl' ? 'Frasi del sito s.r.l.' : 'Testi del sito del coworking') + '</h2>' +
+        '<p class="g-testo">Cambia le parole e tocca “Salva”. Il disegno del sito resta uguale. Se cambi idea, “Rimetti il testo di prima” torna al testo originale.</p>' +
+        '<form class="g-modulo" data-testi novalidate>' + voci.map(function (t) {
+          var ora = salvati[t.k] || t.base;
+          return '<div class="g-scheda g-testo-voce"><label class="g-campo"><span>' + e(t.nome) + '</span><textarea name="' + e(t.k) + '" maxlength="' + (massimi[t.k] || 400) + '" rows="' + (ora.length > 90 ? 5 : 2) + '">' + e(ora) + '</textarea>' +
+            (t.nota ? '<small>' + e(t.nota) + '</small>' : '') + '</label>' +
+            '<p class="g-conta" data-conta="' + e(t.k) + '"></p>' +
+            '<button class="g-btn g-btn-chiaro" type="button" data-originale="' + e(t.k) + '">Rimetti il testo di prima</button></div>';
+        }).join('') + '<p class="g-errore" data-errore role="alert" hidden></p><button class="g-btn g-btn-primario g-btn-grande" type="submit">Salva i testi</button></form>';
+      var f = $('[data-testi]', vista), err = $('[data-errore]', f);
+      var conta = function (k) {
+        var resto = (massimi[k] || 400) - f[k].value.length;
+        $('[data-conta="' + k + '"]', f).textContent = resto === 1 ? 'Puoi scrivere ancora una lettera.' : 'Puoi scrivere ancora ' + resto + ' lettere.';
+      };
+      voci.forEach(function (t) {
+        conta(t.k);
+        f[t.k].addEventListener('input', function () { conta(t.k); });
+        $('[data-originale="' + t.k + '"]', f).addEventListener('click', function () { f[t.k].value = t.base; conta(t.k); f[t.k].focus(); });
+      });
+      f.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        err.hidden = true;
+        var testi = {};
+        voci.forEach(function (t) {
+          var val = f[t.k].value.replace(/\s+/g, ' ').trim();
+          testi[t.k] = !val || val === t.base ? '' : val;   /* uguale all'originale: non serve salvarlo */
+        });
+        chiama('testi', { sito: quale, testi: testi }).then(function () {
+          mostraFatto('I testi nuovi si vedono sul sito entro un minuto.');
+          torna('sito');
+        }, function (x) { err.textContent = x.message; err.hidden = false; window.scrollTo(0, 0); });
+      });
     });
   } };
 
@@ -642,7 +812,7 @@
         err.hidden = true;
         chiama('avviso', { testo: f.testo.value, attivo: leva.getAttribute('aria-checked') === 'true' }).then(function (r) {
           mostraFatto(r.attivo ? 'L’avviso si vede sul sito entro un minuto.' : 'L’avviso è nascosto.');
-          vai('sito');
+          torna('sito');
         }, function (x) { err.textContent = x.message; err.hidden = false; });
       });
     });
@@ -780,7 +950,7 @@
         err.hidden = true;
         chiama('contatti', { telefono: f.telefono.value, whatsapp: f.whatsapp.value }).then(function () {
           mostraFatto('I numeri nuovi si vedono sul sito entro un minuto.');
-          vai('sito');
+          torna('sito');
         }, function (x) { err.textContent = x.message; err.hidden = false; });
       });
     });
@@ -791,7 +961,7 @@
     vista.innerHTML = '<ul class="g-lista">' +
       voce('clienti', 'Clienti', 'Chi viene e quante volte') +
       voce('incassi', 'Incassi', 'Chi ha pagato e chi deve ancora pagare') +
-      voce('sito', 'Il mio sito', 'Avviso, foto, telefono e WhatsApp') +
+      voce('sito', 'Il mio sito', 'Negozio aperto o chiuso, prezzi, testi, calcolatrici, foto') +
       voce('impostazioni', 'Impostazioni', 'Notifiche, prezzi, chiusure, password') + '</ul>';
     return Promise.resolve();
   } };
@@ -1362,7 +1532,7 @@
   function salvaCoworking(dati, messaggio, bottone, err) {
     err.hidden = true;
     bottone.disabled = true;
-    return chiama('coworking', dati).then(function () { mostraFatto(messaggio); vai('impostazioni'); },
+    return chiama('coworking', dati).then(function () { mostraFatto(messaggio); torna('impostazioni'); },
       function (x) { bottone.disabled = false; err.textContent = x.message; err.hidden = false; });
   }
   SCHERMATE['imp-prezzi'] = { titolo: 'Prezzi', interna: 'impostazioni', disegna: function () {

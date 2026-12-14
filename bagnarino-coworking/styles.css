@@ -1568,6 +1568,10 @@ body.menu-aperto { overflow: hidden; }
    ============================================================= */
 .avviso-home { background: var(--ocra); color: var(--notte); }
 .avviso-home[hidden] { display: none; }
+.negozio-chiuso { background: #111922; color: #FAF6EE; }
+.negozio-chiuso[hidden] { display: none; }
+.negozio-chiuso p { margin: 0 auto; max-width: var(--larghezza); padding: 11px var(--margine); text-align: center; font-size: .98rem; line-height: 1.4; overflow-wrap: anywhere; }
+.cartellino.chiuso .cartellino-luce { background: #B3261E; box-shadow: none; animation: none; }
 .avviso-home p { margin: 0 auto; max-width: var(--larghezza); padding: 11px var(--margine); text-align: center; font-size: .98rem; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
 
 /* =============================================================

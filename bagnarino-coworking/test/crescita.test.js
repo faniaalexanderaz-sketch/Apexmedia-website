@@ -84,18 +84,18 @@ test('crescita: numeri automatici del mese, clienti che tornano, canali e frase 
   assert.equal(ott.ritorni, 1);
   assert.equal(ott.quotaRitorni, 33);
   assert.equal(ott.presenti, 1);
-  assert.equal(ott.incassato, 2500);
+  assert.equal(ott.incassato, 2000);
   assert.deepEqual(ott.canali, { Instagram: 1, Facebook: 1, Diretto: 1 });
   assert.equal(c.kpi.prenotazioni.prima, 2);
   assert.deepEqual(c.kpi.followerInstagram, { valore: 138, prima: 100 });
   assert.equal(c.kpi.azioniGoogle.valore, 10);
   /* €50 di pubblicità ÷ 3 prenotazioni = €16,67 a prenotazione */
   assert.equal(c.kpi.costoPrenotazione.valore, 1667);
-  /* Instagram + Facebook hanno portato €50 di prenotazioni su €50 spesi */
-  assert.equal(c.kpi.ritornoPubblicita.valore, 1);
+  /* Instagram + Facebook hanno portato €40 di prenotazioni su €50 spesi */
+  assert.equal(c.kpi.ritornoPubblicita.valore, 0.8);
   assert.match(c.riassunto, /^Ottobre: 3 prenotazioni, \+50% rispetto a settembre\./);
   assert.match(c.riassunto, /Instagram \+38 follower\./);
-  assert.match(c.riassunto, /Ogni €1 speso in pubblicità ha portato €1,00 di prenotazioni\./);
+  assert.match(c.riassunto, /Ogni €1 speso in pubblicità ha portato €0,80 di prenotazioni\./);
   assert.deepEqual(c.imbuto.map(x => [x.nome, x.valore, x.quota]), [
     ['Persone raggiunte sui social', 4000, null], ['Visite al sito', 300, 7.5], ['Prenotazioni', 3, 1], ['Arrivati in sede', 1, 33.3]
   ]);

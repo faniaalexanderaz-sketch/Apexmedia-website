@@ -209,7 +209,7 @@ test('Oggi e Prenotazioni: richieste in attesa, arrivi in ordine di orario, elen
   const attesa = await P.prenota(cliente({ data: '2026-11-06', fascia: 'mattina', nome: 'Attesa', telefono: '0039 347 555 6677' }), { adesso: ADESSO });
   const o = await G.oggi(cfg, ADESSO);
   assert.deepEqual(o.arrivi.map(p => p.soloNome), ['Mattina', 'Giornata', 'Pomeriggio']);
-  assert.deepEqual(o.inAttesa.map(p => [p.soloNome, p.quando, p.cosa, p.prezzo]), [['Attesa', 'venerdì 6 novembre, mattina', 'Mattina', '€12 da pagare in sede']]);
+  assert.deepEqual(o.inAttesa.map(p => [p.soloNome, p.quando, p.cosa, p.prezzo]), [['Attesa', 'venerdì 6 novembre, mattina', 'Mattina', '€10 da pagare in sede']]);
   /* i numeri sono già pronti per "Chiama" e "Scrivi su WhatsApp" */
   assert.deepEqual([o.inAttesa[0].telefonoLink, o.inAttesa[0].whatsapp], ['+393475556677', '393475556677']);
   const no = await P.prenota(cliente({ data: '2026-11-07', nome: 'Rifiutata' }), { adesso: ADESSO });
@@ -264,7 +264,7 @@ test('Il mio sito: solo contenuti (avviso, telefono, foto), mai prezzi o disegno
   cfg = await impostazioni();
   assert.deepEqual(cfg.galleria.map(x => x.id), ['base-1']);
   /* prezzi, postazioni e listino non sono stati toccati: si cambiano solo dalla schermata "Prezzi", con la conferma */
-  assert.deepEqual([cfg.listino[0].prezzo, cfg.postazioni, cfg.prezzoMezzaGiornata], [25, 8, 12]);
+  assert.deepEqual([cfg.listino[0].prezzo, cfg.postazioni, cfg.prezzoMezzaGiornata], [20, 8, 10]);
   const io = await entra();
   assert.equal((await chiama('POST', { azione: 'impostazioni' }, { listino: [{ id: 'giornata', prezzo: 1 }] }, io)).stato, 404);
 });
@@ -328,9 +328,9 @@ test('prenotazione aggiunta a mano dall’app: già confermata, email solo se c�
   assert.match(r.json.codice, /^BGN-/);
   assert.equal(inviate.length, 0);
   let p = (await chiama('GET', { azione: 'prenotazione', id: String(r.json.id) }, null, io)).json;
-  assert.deepEqual([p.stato, p.fascia, p.importo, p.pagato, p.arrivaDa, p.puoPagare, p.email, p.nota], ['confermata', 'mattina', 1200, false, 'Aggiunta da te', true, '', 'Vicino alla finestra']);
+  assert.deepEqual([p.stato, p.fascia, p.importo, p.pagato, p.arrivaDa, p.puoPagare, p.email, p.nota], ['confermata', 'mattina', 1000, false, 'Aggiunta da te', true, '', 'Vicino alla finestra']);
   assert.match(p.posto, /^Postazione \d+$/);
-  assert.equal(p.prezzo, '€12 da pagare in sede');
+  assert.equal(p.prezzo, '€10 da pagare in sede');
   /* con l'email: parte la conferma al cliente, con reply-to della titolare */
   r = await chiama('POST', { azione: 'prenotazione-nuova' }, { pacchetto: 'giornata', data: domani, fascia: 'giornata', nome: 'Ugo', cognome: 'Verdi', telefono: '3472223344', email: 'ugo@esempio.it' }, io);
   assert.deepEqual([r.stato, r.json.conEmail], [200, true]);
@@ -352,18 +352,18 @@ test('incassi: da incassare, pagato con il metodo, elenco da scaricare', async (
   await P.prenota(cliente({ data: iso(new Date(Date.now() + 864e5)), nome: 'Carla', cognome: 'Conti' }), {});   /* richiesta in attesa: non è ancora un incasso */
   let r = (await chiama('GET', { azione: 'incassi', periodo: 'giorno', da: oggi }, null, io)).json;
   assert.deepEqual([r.periodo, r.inizio, r.fine, r.righe.length], ['giorno', oggi, oggi, 2]);
-  assert.deepEqual(r.totali, { previsto: 3700, incassato: 0, daIncassare: 3700, daIncassareOra: 3700 });
-  assert.deepEqual(r.righe.map(x => [x.nome, x.importo, x.pagato, x.cosa]), [['Anna Abate', 2500, false, 'Giornata'], ['Bruno Bassi', 1200, false, 'Giornata · mattina']]);
+  assert.deepEqual(r.totali, { previsto: 3000, incassato: 0, daIncassare: 3000, daIncassareOra: 3000 });
+  assert.deepEqual(r.righe.map(x => [x.nome, x.importo, x.pagato, x.cosa]), [['Anna Abate', 2000, false, 'Giornata'], ['Bruno Bassi', 1000, false, 'Giornata · mattina']]);
   /* pagato in contanti */
   let pg = await chiama('POST', { azione: 'pagato' }, { id: a.id, pagato: true, metodo: 'contanti' }, io);
   assert.deepEqual([pg.stato, pg.json.pagato, pg.json.metodo], [200, true, 'contanti']);
   r = (await chiama('GET', { azione: 'incassi', periodo: 'mese', da: oggi }, null, io)).json;
-  assert.deepEqual([r.totali.incassato, r.totali.daIncassare], [2500, r.totali.previsto - 2500]);
+  assert.deepEqual([r.totali.incassato, r.totali.daIncassare], [2000, r.totali.previsto - 2000]);
   let scheda = (await chiama('GET', { azione: 'prenotazione', id: String(a.id) }, null, io)).json;
-  assert.deepEqual([scheda.pagato, scheda.metodo, scheda.pagataIl, scheda.prezzo], [true, 'contanti', oggi, '€25 · pagato']);
+  assert.deepEqual([scheda.pagato, scheda.metodo, scheda.pagataIl, scheda.prezzo], [true, 'contanti', oggi, '€20 · pagato']);
   /* "Come va": da incassare resta solo Bruno */
   const cv = (await chiama('GET', { azione: 'come-va' }, null, io)).json;
-  assert.deepEqual([cv.numeri.daIncassare, cv.numeri.daIncassareN, cv.kpi.incasso.valore], [1200, 1, 2500]);
+  assert.deepEqual([cv.numeri.daIncassare, cv.numeri.daIncassareN, cv.kpi.incasso.valore], [1000, 1, 2000]);
   /* ho sbagliato: non ha pagato */
   pg = await chiama('POST', { azione: 'pagato' }, { id: a.id, pagato: false }, io);
   assert.deepEqual([pg.json.pagato, pg.json.metodo], [false, null]);
@@ -378,7 +378,7 @@ test('incassi: da incassare, pagato con il metodo, elenco da scaricare', async (
   const righe = csv.testo.trim().split('\r\n');
   assert.equal(righe.length, 3);
   assert.match(righe[0], /Data;Codice;Cliente;Telefono;Email;P\. IVA \/ C\.F\.;Formula;Importo \(EUR\);Pagato;Metodo/);
-  assert.match(righe[2], /Bruno Bassi;.*;12345678901;Giornata · mattina;12,00;sì;carta;/);
+  assert.match(righe[2], /Bruno Bassi;.*;12345678901;Giornata · mattina;10,00;sì;carta;/);
 });
 
 test('clienti: elenco, ricerca, scheda con la storia, eliminazione', async () => {
@@ -417,7 +417,7 @@ test('prezzi, posti e messaggi di WhatsApp: si cambiano dall’app e arrivano su
   await nuovoDb();
   const io = await entra();
   let c = (await chiama('GET', { azione: 'coworking' }, null, io)).json;
-  assert.deepEqual([c.listino.map(p => p.id).join(), c.listino[0].prezzo, c.mezza, c.postazioni], ['giornata,carnet,mese_flessibile,mese_fisso', 25, 12, 8]);
+  assert.deepEqual([c.listino.map(p => p.id).join(), c.listino[0].prezzo, c.mezza, c.postazioni], ['giornata,carnet,mese_flessibile,mese_fisso', 20, 10, 8]);
   assert.deepEqual(c.fasce.map(f => f.id), ['mattina', 'pomeriggio', 'giornata']);
   assert.equal((await chiama('GET', { azione: 'coworking' })).stato, 401);
   /* prezzi sbagliati: non si salva niente */
@@ -425,12 +425,12 @@ test('prezzi, posti e messaggi di WhatsApp: si cambiano dall’app e arrivano su
   assert.equal(r.stato, 400);
   assert.match(r.json.messaggio, /Giornata/);
   assert.match(r.json.messaggio, /mezza giornata/);
-  assert.equal((await impostazioni()).listino[0].prezzo, 25);
+  assert.equal((await impostazioni()).listino[0].prezzo, 20);
   /* prezzi nuovi: valgono per il sito e per le prossime richieste */
   r = await chiama('POST', { azione: 'coworking' }, { listino: [{ id: 'giornata', prezzo: '30' }, { id: 'inventato', prezzo: '1' }], mezza: '15' }, io);
   assert.deepEqual([r.stato, r.json.listino[0].prezzo, r.json.mezza], [200, 30, 15]);
   let cfg = await impostazioni();
-  assert.deepEqual([cfg.listino[0].prezzo, cfg.prezzoMezzaGiornata, cfg.listino[0].nota, cfg.listino[1].prezzo], [30, 15, 'Mezza giornata a €15', 200]);
+  assert.deepEqual([cfg.listino[0].prezzo, cfg.prezzoMezzaGiornata, cfg.listino[0].nota, cfg.listino[1].prezzo], [30, 15, "Mezza giornata a €15", 180]);
   const traTreGiorni = (() => { const d = new Date(Date.now() + 3 * 864e5); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
   const p = await P.prenota(cliente({ data: traTreGiorni, fascia: 'mattina' }), {});
   assert.equal((await db.q('SELECT prezzo_centesimi FROM prenotazioni WHERE id = $1', [p.id]))[0].prezzo_centesimi, 1500);
@@ -492,18 +492,18 @@ test('cruscotto e previsione: numeri di adesso, ultime settimane e mesi, fine me
   await db.q("UPDATE prenotazioni SET creato_il = '2026-10-12T09:00:00Z', pagato = true, pagato_il = '2026-10-12T10:00:00Z' WHERE id = $1", [ott.id]);
 
   const n = await C.numeriAdesso(adesso);
-  assert.deepEqual([n.occupate, n.postazioni, n.incassoMese, n.incassoMesePrima, n.daIncassare, n.daIncassareN], [1, 8, 2500, 2500, 0, 0]);
-  assert.deepEqual(n.mesi.slice(-2).map(m => m.centesimi), [2500, 2500]);
+  assert.deepEqual([n.occupate, n.postazioni, n.incassoMese, n.incassoMesePrima, n.daIncassare, n.daIncassareN], [1, 8, 2000, 2000, 0, 0]);
+  assert.deepEqual(n.mesi.slice(-2).map(m => m.centesimi), [2000, 2000]);
   assert.deepEqual(n.settimane.map(s => s.n), [0, 0, 1, 0, 0, 0, 6, 0]);
   assert.deepEqual(n.fonti, [{ fonte: 'Instagram', n: 5 }, { fonte: 'In sede / telefono', n: 2 }]);
   /* 6 prenotazioni in 18 giorni → circa 10 in un mese di 30; il valore segue la stessa regola */
-  assert.deepEqual(n.previsione.finora, { prenotazioni: 6, valore: 15000 });
-  assert.deepEqual(n.previsione.stima, { prenotazioni: 10, valore: 25000 });
-  assert.deepEqual(n.previsione.mesePrima, { prenotazioni: 1, valore: 2500 });
+  assert.deepEqual(n.previsione.finora, { prenotazioni: 6, valore: 12000 });
+  assert.deepEqual(n.previsione.stima, { prenotazioni: 10, valore: 20000 });
+  assert.deepEqual(n.previsione.mesePrima, { prenotazioni: 1, valore: 2000 });
   /* già in calendario nei prossimi 30 giorni: le quattro confermate di novembre più quella di ottobre (non la richiesta di dicembre ancora in attesa) */
-  assert.deepEqual(n.previsione.inCalendario, { prenotazioni: 5, valore: 12500 });
+  assert.deepEqual(n.previsione.inCalendario, { prenotazioni: 5, valore: 10000 });
   /* devono ancora entrare: le quattro confermate non pagate */
-  assert.equal(n.previsione.daEntrare, 10000);
+  assert.equal(n.previsione.daEntrare, 8000);
   /* nei primi tre giorni del mese la previsione non si fa: sarebbe un numero a caso */
   assert.equal((await C.numeriAdesso(new Date('2026-11-03T11:00:00Z'))).previsione.stima, null);
   /* anche "Oggi" porta questi numeri */

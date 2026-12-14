@@ -54,6 +54,31 @@ Dati societari, CITES, prezzi e testi legali sono segnaposto (`src/lib/site.ts`,
 Progetto Vercel `aurum-noir` (root directory `aurum-noir`), dominio aurumnoir.it aggiunto ma ancora da
 registrare (DNS: A @ 216.198.79.1, CNAME www → 61bd43ed40254e43.vercel-dns-017.com).
 
+## Bagnarino s.r.l. (`bagnarino-srl/`)
+
+Sito del cliente Bagnarino s.r.l. (registratori di cassa Olivetti, corso Lamarmora 46, Alessandria):
+Next.js 16 + Tailwind 4, progetto Vercel `bagnarino-srl` (root directory `bagnarino-srl`), online su
+https://bagnarino-srl.vercel.app; deploy a mano con `create_deployment` e SHA completo. Leggi
+`bagnarino-srl/README.md` prima di toccarlo. Nome sempre con la "s" piccola: "s.r.l." (anche nel logo,
+generato da `strumenti/logo.py`). La titolare ha scelto il sito da 200 €: `PIANO = "base"` (2 pagine,
+niente /prodotti né promemoria; il codice Plus resta pronto). Obiettivi: chiamata, modulo "Richiamami"
+(`/api/richiamami` → tabella `richieste` + email Resend) e, per le calcolatrici, WhatsApp. Stampanti
+tolte dal sito. Dati SOLO in `src/config/site.ts`: un dato che manca è `daCompilare("...")`, mai
+inventarlo (niente numeri, recensioni o certificazioni). Lì stanno anche `CALCOLATRICI` (Logos 912 a
+145 €, Logos 914T a 170 €; sezione `home/Calcolatrici.tsx`, link WhatsApp con modello e prezzo già
+scritti) e `PREZZI_COWORKING` (mezza giornata 10, giornata 20, carnet 180, mese 240, postazione fissa
+280). Grafiche delle calcolatrici: foto vere scontornate con Higgsfield (`assets/calcolatrici-originali/`)
+e composte con `node scripts/prepara-calcolatrici.mjs` (fondo bianco, marchio Olivetti ufficiale in alto).
+Titolo della home voluto da Alex: "Bagnarino s.r.l. Assistenza registratori di cassa." Logo: la B
+originale di bagnarinocoworking.it, alta due righe (variante 3 di `strumenti/logo.py`). Negozio
+aperto/chiuso, calcolatrici, frasi in alto e prezzi coworking li cambia la titolare dall'app del
+coworking (`/gestione` → Il mio sito) e il sito li legge ogni minuto (`src/lib/datiTitolare.ts`). Colori: carta
+#F1EBE0, inchiostro #1B2A3A, ocra #C9973B; titoli Archivo, testi Instrument Sans, dati IBM Plex Mono (computer).
+Sul telefono (sotto 768 px) tutto in stile Apple: San Francisco di sistema sull'iPhone, Inter (`fonts/inter-variabile.woff2`)
+altrove, titoli 800 stretti; blocco "TELEFONO" in fondo a `globals.css`. Le FAQ senza risposta (`daCompilare`) non vanno online.
+Marchio Olivetti ufficiale, non ritoccarlo. In cima alla home c'è la targa "Olivetti · Concessionario ufficiale"
+(`hero-partner` in `home/Hero.tsx`, testo da `SITO.rapportoOlivetti`, dicitura ancora da confermare con la titolare).
+
 ## Studio (`/studio`)
 
 L'area riservata del titolare: ufficio 3D degli agenti AI, conti, clienti e

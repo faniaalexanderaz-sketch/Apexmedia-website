@@ -20,6 +20,14 @@ const { classificaFonte } = require('./_report');
 const ORDINE_FASCIA = { mattina: 1, giornata: 2, pomeriggio: 3 };
 const MAX_FOTO = 12;
 const MAX_AVVISO = 160;
+const MAX_NEGOZIO = 160;
+/* testi che la titolare può cambiare dall'app: chiave → lettere al massimo.
+   Le chiavi sono gli attributi data-testo di index.html (coworking) e le
+   frasi in alto del sito s.r.l. */
+const TESTI = {
+  coworking: { hero_titolo: 90, hero_sotto: 400, negozio_titolo: 90, negozio_testo: 400, olivetti_titolo: 90, olivetti_testo: 300, prezzi_intro: 300, come_testo: 500 },
+  srl: { gancio: 80, descrizione: 300 }
+};
 
 function emailVera(e) { return e && !/\.invalid$/.test(e) ? e : ''; }
 function soloCifre(t) { return String(t || '').replace(/\D/g, ''); }
@@ -223,8 +231,58 @@ function sito(cfg) {
   return {
     avviso: { attivo: !!(cfg.avviso && cfg.avviso.attivo), testo: (cfg.avviso && cfg.avviso.testo) || '', massimo: MAX_AVVISO },
     foto: (cfg.galleria || []).map(f => ({ id: f.id, src: f.p, alt: f.alt || '' })), massimoFoto: MAX_FOTO,
-    contatti: { telefono: cfg.contatti.cellulareVisibile, whatsapp: telefonoVisibile(cfg.contatti.whatsapp) }
+    contatti: { telefono: cfg.contatti.cellulareVisibile, whatsapp: telefonoVisibile(cfg.contatti.whatsapp) },
+    negozio: { chiuso: !!(cfg.negozio && cfg.negozio.chiuso), messaggio: (cfg.negozio && cfg.negozio.messaggio) || '', massimo: MAX_NEGOZIO },
+    testi: { coworking: Object.assign({}, cfg.testi), srl: Object.assign({}, cfg.srl && cfg.srl.testi), massimi: TESTI },
+    srlUrl: (cfg.srl && cfg.srl.url) || '',
+    calcolatrici: ((cfg.srl && cfg.srl.calcolatrici) || []).map(c => ({ id: c.id, nome: c.nome, prezzo: c.prezzo, visibile: c.visibile !== false, esaurita: !!c.esaurita }))
   };
+}
+
+/* Negozio aperto o chiuso: una fascia in cima ai due siti */
+async function salvaNegozio(b) {
+  const chiuso = !!(b && b.chiuso);
+  const messaggio = String((b && b.messaggio) || '').replace(/\s+/g, ' ').trim().slice(0, MAX_NEGOZIO);
+  await salvaModifiche(m => { m.negozio = { chiuso, messaggio }; });
+  return { chiuso, messaggio };
+}
+
+/* Testi del sito: si salvano solo quelli previsti; vuoto = torna il testo originale */
+async function salvaTesti(b) {
+  const quale = b && b.sito === 'srl' ? 'srl' : 'coworking', massimi = TESTI[quale], nuovi = (b && b.testi) || {};
+  const pronti = {};
+  Object.keys(nuovi).forEach(k => {
+    if (!massimi[k]) return;
+    const t = String(nuovi[k] == null ? '' : nuovi[k]).replace(/\s+/g, ' ').trim();
+    if (t.length > massimi[k]) throw P.errore('DATI', 'Questo testo è troppo lungo: al massimo ' + massimi[k] + ' lettere.');
+    pronti[k] = t;
+  });
+  let salvati = {};
+  await salvaModifiche(m => {
+    let dove;
+    if (quale === 'srl') { m.srl = m.srl || {}; dove = m.srl.testi = Object.assign({}, m.srl.testi); }
+    else dove = m.testi = Object.assign({}, m.testi);
+    Object.keys(pronti).forEach(k => { if (pronti[k]) dove[k] = pronti[k]; else delete dove[k]; });
+    salvati = Object.assign({}, dove);
+  });
+  return { sito: quale, testi: salvati };
+}
+
+/* Calcolatrici del sito s.r.l.: prezzo, sul sito sì/no, esaurita */
+async function salvaCalcolatrici(b) {
+  const base = (BASE.srl && BASE.srl.calcolatrici) || [];
+  const arrivate = Array.isArray(b && b.calcolatrici) ? b.calcolatrici : [];
+  const attuali = ((await modifiche()).srl || {}).calcolatrici || base;
+  const nuove = base.map(c => {
+    const prima = attuali.find(x => x && x.id === c.id) || c;
+    const a = arrivate.find(x => x && x.id === c.id);
+    if (!a) return Object.assign({}, c, { prezzo: prima.prezzo, visibile: prima.visibile !== false, esaurita: !!prima.esaurita });
+    const prezzo = Math.round(Number(String(a.prezzo).replace(',', '.')));
+    if (!Number.isFinite(prezzo) || prezzo < 1 || prezzo > 100000) throw P.errore('DATI', 'Controlla il prezzo della ' + c.nome + ': scrivi solo il numero, per esempio 145.');
+    return Object.assign({}, c, { prezzo, visibile: a.visibile !== false, esaurita: !!a.esaurita });
+  });
+  await salvaModifiche(m => { m.srl = m.srl || {}; m.srl.calcolatrici = nuove; });
+  return { calcolatrici: nuove };
 }
 
 async function salvaAvviso(b) {
@@ -327,6 +385,7 @@ async function comeVa(adesso) {
 }
 
 module.exports = {
+  salvaNegozio, salvaTesti, salvaCalcolatrici, TESTI,
   oggi, calendario, giorno, chiusureInProgramma, chiudi, mandaScuse, prenotazioni, prenotazione,
   sito, salvaAvviso, salvaContatti, aggiungiFoto, togliFoto, ordinaFoto, leggiFoto, comeVa, riga, MAX_FOTO,
   internazionale, emailVera

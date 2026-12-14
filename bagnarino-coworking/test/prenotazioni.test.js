@@ -51,7 +51,7 @@ test('prenotazione: assegna un posto e lo toglie dalla disponibilità', async ()
   await nuovoDb();
   const p = await P.prenota(cliente(), ctx);
   assert.match(p.codice, /^BGN-[A-Z0-9]{4}$/);
-  assert.equal(p.prezzo, 2500);
+  assert.equal(p.prezzo, 2000);
   const r = await P.disponibilita('2026-11-04', 1, 'giornata', ADESSO);
   assert.equal(r.giorni['2026-11-04'], 7);
 });
@@ -106,7 +106,7 @@ test('carnet: 10 ingressi, ogni giornata ne scala uno ed è già pagata', async 
   await nuovoDb();
   const dati = cliente({ pacchetto: 'carnet', data: '2026-11-03' });
   const c = await P.prenota(dati, ctx);
-  assert.equal(c.prezzo, 20000);
+  assert.equal(c.prezzo, 18000);
   assert.equal(c.carnet.residui, 9);
   const g = await P.prenota(Object.assign({}, dati, { pacchetto: 'giornata', data: '2026-11-10' }), ctx);
   assert.equal(g.prezzo, 0);
