@@ -81,4 +81,11 @@ export const showcase: ShowcaseItem[] = [
     url: "https://vetro-bar-plum.vercel.app",
     fallback: "vetro",
   },
+  {
+    image: "/showcase/sito-10.jpg",
+    name: "Barberia Trentasei",
+    work: "Progetto dimostrativo: prenotazione con il barbiere che scegli, posti liberi in tempo reale e gift card",
+    url: "https://barberia-trentasei.vercel.app",
+    fallback: "barberia",
+  },
 ];

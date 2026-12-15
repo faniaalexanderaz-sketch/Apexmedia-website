@@ -109,4 +109,14 @@ export const portfolio: PortfolioItem[] = [
     caption: "Vetro Bar & Club — sito dimostrativo giorno e notte",
     shots: { ...shot("vetro"), full: { src: "/work/vetro-full.webp", width: 1200, height: 10696 } },
   },
+  {
+    slug: "barberia",
+    name: "Barberia Trentasei",
+    sector: "Progetto dimostrativo: barberia su appuntamento ad Alessandria",
+    work: "Sito con prenotazione online per barbiere, posti liberi in tempo reale, listino cliccabile e gift card scaricabile",
+    url: "https://barberia-trentasei.vercel.app",
+    domain: "barberia-trentasei.vercel.app",
+    caption: "Barberia Trentasei — progetto dimostrativo con prenotazioni",
+    shots: { ...shot("barberia"), full: { src: "/work/barberia-full.webp", width: 1200, height: 9279 } },
+  },
 ];

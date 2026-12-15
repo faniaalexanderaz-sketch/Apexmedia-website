@@ -83,6 +83,16 @@ scelta dall'ora di Alessandria, `?modo=notte` per forzarla. Contenuti SOLO in `v
 Progetto Vercel previsto `vetro-bar` (root directory `vetro-bar`). Disclaimer "Attività non reale"
 obbligatorio, `noindex` salvo `INDICIZZA=1`.
 
+## Barberia Trentasei (`barberia-trentasei/`)
+
+Demo per il portfolio: barberia inventata ad Alessandria, due barbieri (Davide e Samir), Next.js 16 +
+GSAP + Lenis, nessun database (prenotazione finta in localStorage, file .ics vero, gift card PNG).
+Leggi `barberia-trentasei/README.md` prima di toccarlo. Contenuti SOLO in `barberia-trentasei/data/`.
+Colori: verde #1E4D3A, mattone #B23A2B, senape #E0A526, azzurro #8FB8C9, crema #F3EADB, inchiostro
+#191714. Le foto prima/dopo vanno sostituite con quelle reali del cliente. Disclaimer "Attività non
+reale" obbligatorio, sito `noindex`. Progetto Vercel `barberia-trentasei` (root directory
+`barberia-trentasei`), nel portfolio di infoapex.eu come slug `barberia`.
+
 ## Studio (`/studio`)
 
 L'area riservata del titolare: ufficio 3D degli agenti AI, conti, clienti e
