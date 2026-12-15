@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Anton, Montserrat, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { VisiteSito } from "@/components/VisiteSito";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -10,10 +10,20 @@ import { TrackingListener } from "@/components/TrackingListener";
 import { ConsentBanner } from "@/components/ConsentBanner";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+/** Titoli: stretto e pesantissimo, come le grafiche di Apex Media */
+const anton = Anton({
   subsets: ["latin"],
-  weight: ["500", "700"],
-  variable: "--font-space-grotesk",
+  weight: ["400"],
+  variable: "--font-anton",
+  display: "swap",
+  preload: true,
+});
+
+/** Solo per la scritta del logo, come sul biglietto da visita */
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-montserrat",
   display: "swap",
   preload: true,
 });
@@ -100,7 +110,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="it-IT" className={`${spaceGrotesk.variable} ${jakarta.variable} ${jetbrains.variable} h-full`}>
+    <html lang="it-IT" className={`${anton.variable} ${montserrat.variable} ${jakarta.variable} ${jetbrains.variable} h-full`}>
       <head>
         {/* Segnala che JS c’è: solo allora il CSS nasconde gli elementi dell’hero prima dell’animazione */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

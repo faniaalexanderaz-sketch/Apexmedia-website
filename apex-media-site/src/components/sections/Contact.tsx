@@ -46,7 +46,7 @@ export function Contact({ numero = "07" }: { numero?: string }) {
                 href={`mailto:${site.email}`}
                 data-track="click_email"
                 data-track-posizione="contatti"
-                className="mt-3 block break-all font-display text-[22px] font-medium tracking-tight text-ink hover:text-viola"
+                className="mt-3 block break-all font-sans text-[22px] font-semibold tracking-tight text-ink hover:text-viola"
               >
                 {site.email}
               </a>
