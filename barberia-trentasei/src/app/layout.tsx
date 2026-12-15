@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Serif_Display, Instrument_Sans, Rye } from "next/font/google";
+import { Big_Shoulders, Hanken_Grotesk, Space_Mono } from "next/font/google";
 import { LOCALE } from "@data/locale";
 import "./globals.css";
 
-const insegna = Rye({ subsets: ["latin"], weight: "400", variable: "--f-rye", display: "swap" });
-const titoli = DM_Serif_Display({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--f-dmserif", display: "swap" });
-const testo = Instrument_Sans({ subsets: ["latin"], variable: "--f-instrument", display: "swap" });
+// Big Shoulders con l'asse "opsz": a 72 è la versione Display, quella da manifesto.
+const titoli = Big_Shoulders({ subsets: ["latin"], axes: ["opsz"], variable: "--f-titoli", display: "swap", adjustFontFallback: false });
+const mono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--f-mono", display: "swap" });
+const testo = Hanken_Grotesk({ subsets: ["latin"], style: ["normal", "italic"], variable: "--f-testo", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(LOCALE.sito),
@@ -25,14 +26,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1E4D3A",
+  themeColor: "#0C0C0C",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="it" className={`${insegna.variable} ${titoli.variable} ${testo.variable}`}>
+    <html lang="it" className={`${titoli.variable} ${mono.variable} ${testo.variable}`}>
       <body>{children}</body>
     </html>
   );

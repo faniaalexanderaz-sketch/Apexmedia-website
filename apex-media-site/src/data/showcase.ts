@@ -84,7 +84,7 @@ export const showcase: ShowcaseItem[] = [
   {
     image: "/showcase/sito-10.jpg",
     name: "Barberia Trentasei",
-    work: "Progetto dimostrativo: prenotazione con il barbiere che scegli, posti liberi in tempo reale e gift card",
+    work: "Progetto dimostrativo: barberia in bianco e nero con tipografia animata e prenotazione a schermo intero",
     url: "https://barberia-trentasei.vercel.app",
     fallback: "barberia",
   },
@@ -129,5 +129,19 @@ export const showcase: ShowcaseItem[] = [
     work: "Progetto dimostrativo: cassa, fatture e conti per una gastronomia",
     url: "https://banco-galimberti.vercel.app",
     fallback: "banco",
+  },
+  {
+    image: "/showcase/sito-17.jpg",
+    name: "Netto Barberia",
+    work: "Progetto dimostrativo: barberia minimale con prenotazione in pagina e posti liberi in tempo reale",
+    url: "https://netto-barberia.vercel.app",
+    fallback: "netto",
+  },
+  {
+    image: "/showcase/sito-18.jpg",
+    name: "Credito Cittadella",
+    work: "Progetto dimostrativo: filiale bancaria con prenotazioni, coda digitale, mutuo e area clienti",
+    url: "https://credito-cittadella.vercel.app",
+    fallback: "credito",
   },
 ];

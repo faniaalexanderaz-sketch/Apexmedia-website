@@ -8,33 +8,44 @@ export const contentType = "image/png";
 
 export default async function Immagine() {
   const cartella = join(process.cwd(), "src/lib/og");
-  const [rye, serif, foto] = await Promise.all([
-    readFile(join(cartella, "Rye.ttf")),
-    readFile(join(cartella, "DMSerifDisplay.ttf")),
+  const [titoli, mono, foto] = await Promise.all([
+    readFile(join(cartella, "BigShoulders.ttf")),
+    readFile(join(cartella, "SpaceMono.ttf")),
     readFile(join(cartella, "foto.jpg"), "base64"),
   ]);
-  const strisce = "repeating-linear-gradient(-45deg, #B23A2B 0 16px, #F3EADB 16px 32px, #8FB8C9 32px 48px, #F3EADB 48px 64px)";
+  const osso = "#ECE6DA";
+  const riga = { fontFamily: "Titoli", fontSize: 112, lineHeight: 0.86, color: osso, textTransform: "uppercase" as const, display: "flex" };
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "#1E4D3A", position: "relative" }}>
-        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 30, backgroundImage: strisce, display: "flex" }} />
-        <div style={{ display: "flex", flexDirection: "column", padding: "52px 0 0 64px", width: 720 }}>
-          <div style={{ fontFamily: "Rye", fontSize: 40, color: "#E0A526" }}>Trentasei</div>
-          <div style={{ fontFamily: "DM Serif", fontSize: 30, color: "#F3EADB", marginTop: 4 }}>Barberia · Via San Lorenzo 36, Alessandria</div>
-          <div style={{ fontFamily: "DM Serif", fontSize: 108, lineHeight: 0.95, color: "#F3EADB", marginTop: 46 }}>Entra spettinato.</div>
-          <div style={{ fontFamily: "DM Serif", fontSize: 108, lineHeight: 0.95, color: "#E0A526" }}>Esci come si deve.</div>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "#0C0C0C", position: "relative" }}>
+        <div style={{ position: "absolute", right: 64, top: 56, width: 380, height: 475, display: "flex" }}>
+          <img src={`data:image/jpeg;base64,${foto}`} width={380} height={475} style={{ objectFit: "cover" }} alt="" />
         </div>
-        <div style={{ position: "absolute", right: 70, top: 46, width: 380, height: 500, display: "flex", borderRadius: "190px 190px 8px 8px", overflow: "hidden", border: "8px solid #F3EADB", transform: "rotate(3deg)" }}>
-          <img src={`data:image/jpeg;base64,${foto}`} width={380} height={500} style={{ objectFit: "cover" }} alt="" />
+        <div style={{ display: "flex", flexDirection: "column", padding: "52px 0 0 60px" }}>
+          <div style={{ display: "flex", fontFamily: "Mono", fontSize: 22, color: osso, letterSpacing: 2, textTransform: "uppercase" }}>
+            <span style={{ width: 14, height: 14, borderRadius: 7, background: "#E0301E", marginRight: 14, marginTop: 6 }} />
+            Barberia Trentasei — Alessandria
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", marginTop: 40 }}>
+            <div style={riga}>Entra</div>
+            <div style={riga}>spettinato.</div>
+            <div style={riga}>Esci come</div>
+            <div style={{ ...riga, color: "#E0301E" }}>si deve.</div>
+          </div>
+        </div>
+        <div style={{ position: "absolute", left: 60, right: 64, bottom: 34, display: "flex", justifyContent: "space-between", fontFamily: "Mono", fontSize: 20, color: osso, textTransform: "uppercase" }}>
+          <span>Via San Lorenzo 36</span>
+          <span>Taglio 20 € · 30 min</span>
+          <span>Prenoti online</span>
         </div>
       </div>
     ),
     {
       ...size,
       fonts: [
-        { name: "Rye", data: rye, weight: 400, style: "normal" },
-        { name: "DM Serif", data: serif, weight: 400, style: "normal" },
+        { name: "Titoli", data: titoli, weight: 800, style: "normal" },
+        { name: "Mono", data: mono, weight: 400, style: "normal" },
       ],
     },
   );

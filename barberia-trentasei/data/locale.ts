@@ -30,9 +30,3 @@ export const REGOLE = [
   "Non puoi venire? Spostalo dal link nel messaggio, anche un'ora prima.",
   "Bambini sotto i 12 anni: con un adulto, il seggiolino ce l'abbiamo noi.",
 ];
-
-export const GIFT = {
-  importi: [20, 30, 50],
-  validita: "12 mesi",
-  maxMessaggio: 90,
-};
