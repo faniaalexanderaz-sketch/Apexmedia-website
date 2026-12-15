@@ -1,0 +1,636 @@
+@import "tailwindcss";
+
+/* ============ Token Kinetica ============
+   Un solo set di token per sito, area clienti e gestionale. */
+@theme {
+  --color-cobalto: #2340d9;
+  --color-cobalto-scuro: #1a2fa8;
+  --color-cobalto-notte: #121f6e;
+  --color-cobalto-velo: #e6eafb;
+  --color-arancio: #ff5b1f;
+  --color-arancio-scuro: #c23a0a; /* arancio usabile come testo su gesso (4,9:1) */
+  --color-cipria: #f2c4ce;
+  --color-cipria-velo: #fbecef;
+  --color-gesso: #f7f7f2;
+  --color-carta: #ffffff;
+  --color-grafite: #16181d;
+  --color-grafite-2: #4a4d55; /* testo secondario: 8:1 su gesso */
+  --color-grafite-3: #6b6e76; /* didascalie: 5:1 su gesso */
+  --color-linea: #dcdcd3;
+  --color-linea-forte: #b9b9b0;
+
+  --font-display: var(--f-syne), "Arial Black", sans-serif;
+  --font-sans: var(--f-general), system-ui, sans-serif;
+  --font-num: var(--f-num), var(--f-general), system-ui, sans-serif;
+
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 20px;
+
+  --ease-scatto: cubic-bezier(0.2, 0.8, 0.1, 1);
+}
+
+@layer components {
+:root {
+  --ombra-s: 0 1px 0 rgb(22 24 29 / 0.06), 0 1px 3px rgb(22 24 29 / 0.06);
+  --ombra-m: 0 2px 0 rgb(22 24 29 / 0.04), 0 8px 24px -8px rgb(22 24 29 / 0.18);
+  --ombra-l: 0 24px 60px -20px rgb(22 24 29 / 0.35);
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 88px;
+}
+body {
+  background: var(--color-gesso);
+  color: var(--color-grafite);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection {
+  background: var(--color-cipria);
+  color: var(--color-grafite);
+}
+
+/* Titoli: Syne larga, sempre a capo con equilibrio. */
+.titolo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+.titolo-sezione {
+  font-size: clamp(2rem, 5vw, 5rem);
+}
+.titolo-m {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+.occhiello {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Focus sempre visibile, coerente in tutte e tre le parti. */
+:focus-visible {
+  outline: 3px solid var(--color-arancio);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.su-cobalto :focus-visible {
+  outline-color: var(--color-gesso);
+}
+
+.salta {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  background: var(--color-grafite);
+  color: var(--color-gesso);
+  padding: 10px 16px;
+  border-radius: var(--radius-s);
+}
+.salta:focus {
+  top: 12px;
+}
+
+/* ============ Bottoni ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    transform 0.15s var(--ease-scatto),
+    background-color 0.15s,
+    box-shadow 0.15s;
+  cursor: pointer;
+  user-select: none;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.btn-azione {
+  background: var(--color-arancio);
+  color: var(--color-grafite);
+}
+.btn-azione:hover {
+  background: #ff7340;
+}
+.btn-primario {
+  background: var(--color-cobalto);
+  color: #fff;
+}
+.btn-primario:hover {
+  background: var(--color-cobalto-scuro);
+}
+.btn-scuro {
+  background: var(--color-grafite);
+  color: var(--color-gesso);
+}
+.btn-scuro:hover {
+  background: #2a2d35;
+}
+.btn-bordo {
+  border: 1.5px solid currentColor;
+  background: transparent;
+}
+.btn-bordo:hover {
+  background: rgb(22 24 29 / 0.05);
+}
+.btn-quieto {
+  background: transparent;
+  color: var(--color-grafite-2);
+  padding: 0 0.75rem;
+}
+.btn-quieto:hover {
+  background: rgb(22 24 29 / 0.06);
+  color: var(--color-grafite);
+}
+.btn-s {
+  min-height: 36px;
+  padding: 0 0.85rem;
+  font-size: 0.86rem;
+}
+@media (pointer: coarse) {
+  .btn-s {
+    min-height: 44px;
+  }
+}
+.btn-tondo {
+  width: 44px;
+  padding: 0;
+}
+
+/* Chip dei filtri */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-linea-forte);
+  font-size: 0.88rem;
+  font-weight: 500;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+@media (pointer: coarse) {
+  .chip {
+    min-height: 44px;
+  }
+}
+.chip:hover {
+  border-color: var(--color-grafite);
+}
+.chip[aria-pressed="true"],
+.chip[aria-checked="true"],
+.chip[aria-selected="true"] {
+  background: var(--color-grafite);
+  border-color: var(--color-grafite);
+  color: var(--color-gesso);
+}
+
+/* Campi */
+.campo {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-s);
+  border: 1.5px solid var(--color-linea-forte);
+  background: var(--color-carta);
+  font: inherit;
+  color: inherit;
+}
+.campo:focus-visible {
+  outline: 3px solid var(--color-cobalto);
+  outline-offset: 1px;
+  border-color: var(--color-cobalto);
+}
+.campo[aria-invalid="true"] {
+  border-color: var(--color-arancio-scuro);
+}
+.etichetta {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+.errore {
+  color: var(--color-arancio-scuro);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: 0.35rem;
+}
+
+/* ============ Linee cinetiche (elemento firma) ============ */
+.linee-cinetiche path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+/* ============ Badge Apex ============ */
+.badge-apex {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 60;
+}
+
+/* ============ Movimento ============ */
+@keyframes entra-su {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes linea-entra {
+  from {
+    stroke-dashoffset: var(--lung, 600);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pulsa {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.punto-vivo {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--color-arancio);
+  animation: pulsa 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Barra di scorrimento sottile nei pannelli densi */
+.scorri-sottile {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-linea-forte) transparent;
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ============ Finestre ============ */
+.finestra {
+  padding: 0;
+  border: 0;
+  background: var(--color-carta);
+  color: var(--color-grafite);
+  box-shadow: var(--ombra-l);
+  max-height: min(88dvh, 880px);
+  overflow: hidden;
+}
+.finestra::backdrop {
+  background: rgb(22 24 29 / 0.48);
+}
+.finestra[open] {
+  animation: entra-su 0.22s var(--ease-scatto);
+}
+.finestra-centro {
+  width: min(calc(100vw - 24px), var(--larghezza));
+  margin: auto;
+  border-radius: var(--radius-l);
+}
+.finestra-lato {
+  width: min(100vw, var(--larghezza));
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  border-radius: var(--radius-l) 0 0 var(--radius-l);
+}
+.finestra-lato > div {
+  height: 100%;
+}
+@keyframes entra-lato {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+.finestra-lato[open] {
+  animation: entra-lato 0.26s var(--ease-scatto);
+}
+@media (max-width: 640px) {
+  .finestra-lato,
+  .finestra-centro {
+    width: 100vw;
+    max-width: 100vw;
+    height: auto;
+    max-height: 92dvh;
+    margin: auto 0 0 0;
+    border-radius: var(--radius-l) var(--radius-l) 0 0;
+  }
+  .finestra-lato > div {
+    max-height: 92dvh;
+  }
+  .finestra-lato[open],
+  .finestra-centro[open] {
+    animation: entra-su 0.26s var(--ease-scatto);
+  }
+}
+
+/* ============ Sito: righe dei titoli ============ */
+.riga {
+  display: block;
+  clip-path: inset(-0.2em -100vw 0 -100vw);
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.riga-dentro {
+  display: block;
+}
+.riga-subito {
+  animation: riga-sale 0.95s var(--ease-scatto) both;
+}
+@keyframes riga-sale {
+  from {
+    transform: translateY(105%);
+  }
+}
+.fermo [data-linea] {
+  stroke-dashoffset: 0 !important;
+}
+.linee-hero [data-linea] {
+  animation: linea-entra 1.3s var(--ease-scatto) both;
+  --lung: 1;
+}
+.linee-hero [data-linea]:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.linee-hero [data-linea]:nth-child(3) {
+  animation-delay: 0.22s;
+}
+.linee-hero [data-linea]:nth-child(4) {
+  animation-delay: 0.32s;
+}
+.sale {
+  animation: entra-su 0.8s var(--ease-scatto) both;
+}
+
+/* ============ Sito: metodo ============ */
+.metodo-passi {
+  display: grid;
+  gap: 4.5rem;
+  padding: 3rem 0 5rem;
+}
+.metodo-passo {
+  display: grid;
+  gap: 2rem;
+}
+.metodo-img {
+  aspect-ratio: 4 / 3;
+}
+.metodo-linee,
+.metodo-indice {
+  display: none !important;
+}
+.metodo-attivo .metodo-indice {
+  display: grid !important;
+}
+@media (min-width: 1024px) {
+  .metodo-passo {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: center;
+    gap: 4rem;
+  }
+  .metodo-img {
+    aspect-ratio: 4 / 5;
+    max-height: 70vh;
+  }
+  .metodo-attivo .metodo-scena {
+    position: relative;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+  }
+  .metodo-attivo .metodo-testa {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    column-gap: 4rem;
+    align-items: end;
+    padding-top: 5.5rem;
+  }
+  .metodo-attivo .metodo-testa h2 {
+    grid-column: 1;
+  }
+  .metodo-attivo .metodo-indice {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: end;
+    margin-top: 0;
+  }
+  .metodo-attivo .metodo-passi {
+    position: relative;
+    padding: 0;
+  }
+  .metodo-attivo .metodo-passo {
+    position: absolute;
+    inset: 2rem 0 3.5rem;
+  }
+  .metodo-attivo .metodo-img {
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+  .metodo-attivo .metodo-linee {
+    display: block;
+    position: absolute;
+    right: 34%;
+    bottom: 4%;
+    width: 22%;
+    z-index: 2;
+  }
+  .metodo-barra-wrap {
+    position: absolute;
+    left: 0;
+    top: 10rem;
+    bottom: 3.5rem;
+    width: 3px;
+    background: var(--color-linea);
+    display: none;
+  }
+  .metodo-attivo .metodo-barra-wrap {
+    display: block;
+    left: 16px;
+  }
+  .metodo-barra {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: var(--color-arancio);
+    transform-origin: top;
+    transform: scaleY(0);
+  }
+}
+
+/* ============ Sito: cartellini dei prezzi ============ */
+.cartellino-wrap {
+  position: relative;
+  padding-top: 34px;
+}
+.cartellino-cordino {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 52px;
+  background: var(--color-cipria);
+  opacity: 0.75;
+}
+.cartellino {
+  position: relative;
+  padding: 1.6rem 1.5rem 1.6rem;
+  border-radius: 14px 14px var(--radius-m) var(--radius-m);
+  clip-path: polygon(16% 0, 84% 0, 100% 9%, 100% 100%, 0 100%, 0 9%);
+  transform: rotate(var(--giro, 0deg));
+  transform-origin: 50% 0;
+  transition: transform 0.4s var(--ease-scatto);
+}
+.cartellino-wrap:hover .cartellino {
+  transform: rotate(0deg);
+}
+.cartellino-foro {
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 99px;
+  background: var(--color-cobalto);
+  box-shadow: inset 0 0 0 3px rgb(22 24 29 / 0.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cartellino {
+    transform: none;
+  }
+}
+
+}
+
+/* ============ Gestionale: impaginazione ============ */
+@layer components {
+  .gestionale-sidebar {
+    width: 248px;
+  }
+  .gestionale-corpo {
+    min-width: 0;
+  }
+  @media (min-width: 768px) {
+    .gestionale-corpo {
+      margin-left: 248px;
+    }
+  }
+  /* Tablet in verticale: barra stretta con sole icone */
+  @media (min-width: 768px) and (max-width: 1099px) {
+    .gestionale-sidebar {
+      width: 76px;
+    }
+    .gestionale-sidebar .gestionale-etichetta,
+    .gestionale-sidebar .logo-resto {
+      display: none;
+    }
+    .gestionale-sidebar > div:first-child {
+      justify-content: center;
+      padding: 0;
+    }
+    .gestionale-sidebar nav a,
+    .gestionale-sidebar button {
+      justify-content: center;
+      padding: 0;
+    }
+    .gestionale-sidebar nav a > span.num {
+      position: absolute;
+      margin: -22px 0 0 22px;
+    }
+    .gestionale-sidebar nav a {
+      position: relative;
+    }
+    .gestionale-corpo {
+      margin-left: 76px;
+    }
+  }
+  .gestionale .carta {
+    background: var(--color-carta);
+    border: 1px solid var(--color-linea);
+    border-radius: var(--radius-m);
+    min-width: 0;
+  }
+}
+
+@layer components {
+  .trascinando,
+  .trascinando * {
+    cursor: grabbing !important;
+    user-select: none !important;
+  }
+  .scheda-trascinabile {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: grab;
+  }
+}
