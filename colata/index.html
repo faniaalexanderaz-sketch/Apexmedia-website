@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Colata · Gelato artigianale ad Alessandria (demo)</title>
+<meta name="description" content="Colata, gelateria artigianale in Via dei Guasco ad Alessandria. La vetrina del bancone: diciotto gusti, la coppetta da comporre, le vaschette da asporto. Demo realizzata da Apex Media.">
+<meta name="claude:search" content="Sito dimostrativo di una gelateria artigianale inventata ad Alessandria: la home è il bancone visto di fronte, la vetrina con 18 vaschette scorre in orizzontale, ogni gusto si apre in primo piano, la coppetta si compone con la fisica (palline che cadono e si lanciano), titoli che colano in WebGL, ordine della vaschetta da asporto in 4 passi. Portfolio di una web agency.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#8E3E22">
+<link rel="preload" href="assets/fonts/shrikhand-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/chivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/chivo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+
+<a class="skip" href="#indice" data-open-index>Salta l'esperienza: gusti, prezzi, orari e ordine</a>
+
+<!-- Loader: una goccia cade e riempie la parola. Solo alla prima visita. -->
+<div class="loader" id="loader" aria-hidden="true" hidden>
+  <svg class="ld-svg" viewBox="0 0 600 260">
+    <defs>
+      <clipPath id="ldClip"><text x="300" y="190" text-anchor="middle" class="ld-word">Colata</text></clipPath>
+    </defs>
+    <text x="300" y="190" text-anchor="middle" class="ld-word ld-outline">Colata</text>
+    <g clip-path="url(#ldClip)"><path id="ldFill" class="ld-fill" d="M0 260 Q75 250 150 260 T300 260 T450 260 T600 260 V400 H0Z"/></g>
+    <path id="ldDrop" class="ld-drop" d="M300 0 C306 12 314 22 314 32 A14 14 0 0 1 286 32 C286 22 294 12 300 0Z"/>
+  </svg>
+</div>
+
+<!-- Il bancone -->
+<main class="shop" id="shop" aria-label="Il bancone di Colata. Scorri, usa le frecce o trascina per far passare la vetrina. Tocca una vaschetta per vedere il gusto da vicino.">
+  <div class="wall" id="wall" aria-hidden="true"></div>
+  <div class="track back" id="back"></div>
+  <canvas class="melt-cv" id="meltCv" aria-hidden="true"></canvas>
+  <div class="track front" id="front"></div>
+</main>
+
+<!-- Comandi fissi -->
+<a class="mark" href="#inizio" id="markHome" aria-label="Colata, torna all'inizio della vetrina">Colata</a>
+<div class="corner">
+  <button class="ui-btn" type="button" id="soundBtn" aria-pressed="false"><span class="snd-ico" aria-hidden="true"></span><span class="snd-t">Suono: spento</span></button>
+  <button class="ui-btn ui-ink" type="button" id="indexBtn" data-open-index aria-expanded="false" aria-controls="indice">Salta l'esperienza</button>
+</div>
+
+<nav class="rail" id="rail" aria-label="Il bancone, da sinistra a destra">
+  <button class="rail-arr" type="button" id="railPrev" aria-label="Indietro lungo il bancone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <ol class="rail-list" id="railList"></ol>
+  <p class="rail-now" id="railNow" aria-live="polite"></p>
+  <button class="rail-arr" type="button" id="railNext" aria-label="Avanti lungo il bancone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <span class="rail-bar" aria-hidden="true"><i id="railBar"></i></span>
+</nav>
+
+<div class="cursor" id="cursor" aria-hidden="true">
+  <svg viewBox="0 0 60 120"><g class="cur-g">
+    <path class="cur-blade" d="M30 4c13 0 20 9 20 22 0 15-7 26-13 32h-14C17 52 10 41 10 26 10 13 17 4 30 4z"/>
+    <path class="cur-shine" d="M22 14c-4 4-5 10-4 18" />
+    <rect class="cur-neck" x="26" y="56" width="8" height="14" rx="3"/>
+    <rect class="cur-handle" x="23" y="68" width="14" height="48" rx="7"/>
+  </g></svg>
+  <span class="cur-lbl" id="cursorLbl"></span>
+</div>
+
+<!-- Il gusto in primo piano -->
+<div class="gusto" id="gusto" role="dialog" aria-modal="true" aria-labelledby="gTitle" hidden>
+  <div class="g-bg" id="gBg"><img class="g-atmo" src="assets/img/colata-macro-s.webp" srcset="assets/img/colata-macro-s.webp 640w, assets/img/colata-macro-l.webp 1280w" sizes="60vw" alt="" decoding="async"></div>
+  <div class="g-stage" id="gStage"></div>
+  <article class="g-card" id="gCard"></article>
+  <div class="g-nav">
+    <button class="ui-btn" type="button" id="gPrev" aria-label="Gusto precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="ui-btn" type="button" id="gNext" aria-label="Gusto successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <button class="ui-btn g-x" type="button" data-close-gusto>Torna alla vetrina</button>
+</div>
+
+<!-- Il banco della coppetta (fisica) -->
+<div class="banco" id="banco" role="dialog" aria-modal="true" aria-labelledby="bTitle" hidden>
+  <div class="b-scene" aria-hidden="true"><div class="b-wall"></div><div class="b-counter"></div></div>
+  <canvas class="b-cv" id="bCv" aria-label="Il tuo gelato. Trascina le palline per spostarle o lanciarle."></canvas>
+  <p class="b-hint" id="bHint" aria-hidden="true"></p>
+  <aside class="b-panel" id="bPanel">
+    <div class="b-head">
+      <h2 id="bTitle">Componi la tua</h2>
+      <button class="ui-btn" type="button" data-close-banco>Torna al bancone</button>
+    </div>
+    <div class="b-row">
+      <div class="seg" role="radiogroup" aria-label="Coppetta o cono" id="bVessel"></div>
+      <div class="seg" role="radiogroup" aria-label="Misura" id="bSize"></div>
+    </div>
+    <p class="b-lbl"><span>I gusti</span> <b id="bCount">0 di 2</b></p>
+    <ul class="b-pick" id="bPick" aria-label="Tocca un gusto per farlo cadere, toccalo di nuovo per toglierlo"></ul>
+    <p class="b-msg" id="bMsg" role="status" aria-live="polite"></p>
+    <div class="b-row b-extra" id="bExtra"></div>
+    <div class="b-sum">
+      <p class="b-tot"><span>Totale</span> <b id="bTot">2,80 €</b></p>
+      <p class="b-all"><span>Allergeni</span> <em id="bAll">Nessuno, per ora.</em></p>
+    </div>
+    <div class="b-row b-act">
+      <button class="btn btn-ghost" type="button" id="bReset">Svuota</button>
+      <button class="btn btn-red" type="button" id="bShake">Scuoti il banco</button>
+    </div>
+    <p class="note">Si ordina al bancone: questa è la coppetta da mostrare a chi ti serve.</p>
+  </aside>
+</div>
+
+<!-- Ordine vaschetta: sale dal bancone -->
+<div class="ordine" id="ordine" role="dialog" aria-modal="true" aria-labelledby="oTitle" hidden>
+  <div class="o-veil" data-close-ordine></div>
+  <form class="o-sheet" id="oForm" novalidate>
+    <div class="o-rail" aria-hidden="true"></div>
+    <div class="o-head">
+      <p class="o-k">Colata · vaschetta da asporto</p>
+      <h2 id="oTitle">La tua vaschetta</h2>
+      <button type="button" class="ui-btn" data-close-ordine>Chiudi</button>
+    </div>
+    <ol class="o-prog" id="oProg"></ol>
+    <div class="o-body" id="oBody" tabindex="-1"></div>
+    <div class="o-foot">
+      <button type="button" class="btn btn-ghost" id="oBack">Indietro</button>
+      <p class="o-sum" id="oSum" aria-live="polite"></p>
+      <button type="submit" class="btn btn-red" id="oNext">Avanti</button>
+    </div>
+  </form>
+</div>
+
+<!-- Indice: il modo semplice -->
+<div class="indice" id="indice" role="dialog" aria-modal="true" aria-labelledby="ixTitle" hidden>
+  <div class="ix-in" id="ixIn"></div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
