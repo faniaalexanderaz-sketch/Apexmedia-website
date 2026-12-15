@@ -37,7 +37,7 @@ export function Catalogo({ articoli, scegli, onCodice, ricerca, setRicerca }: { 
             id="ricerca-articoli"
             value={ricerca}
             onChange={(e) => setRicerca(e.target.value)}
-            placeholder="Cerca un articolo o leggi il codice a barre"
+            placeholder="Cerca articolo o codice a barre"
             aria-label="Cerca un articolo o digita il codice a barre e premi Invio"
             className="h-14 w-full rounded-l bg-bianco pl-11 pr-28 text-[16px] ring-1 ring-inset ring-riga-forte outline-none placeholder:text-grafite/80 focus:ring-2 focus:ring-inchiostro"
           />
@@ -93,7 +93,7 @@ export function Catalogo({ articoli, scegli, onCodice, ricerca, setRicerca }: { 
                 style={{ borderLeft: `6px solid ${r.colore}` }}
               >
                 <span className="flex items-start justify-between gap-1.5">
-                  <span className="line-clamp-2 text-[14.5px] font-medium leading-snug text-nero">{a.nome}</span>
+                  <span className="line-clamp-3 text-[14px] font-medium leading-[1.25] banco:text-[14.5px] banco:leading-snug text-nero">{a.nome}</span>
                   {a.unita === "peso" && <Scales size={17} className="mt-0.5 shrink-0 text-grafite" aria-label="a peso" />}
                 </span>
                 <span className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">

@@ -68,7 +68,7 @@ export function PaginaChiusura() {
         }
       />
 
-      <div className="grid gap-8 pag:grid-cols-[360px_minmax(0,1fr)]">
+      <div className="grid gap-8 [&>*]:min-w-0 pag:grid-cols-[360px_minmax(0,1fr)]">
         {/* Il rapporto di chiusura, come esce dalla cassa */}
         <div className="relative mx-auto w-full max-w-[360px]">
           <article aria-label="Rapporto di chiusura" className="carta-termica seghettato mono relative bg-bianco px-6 pb-10 pt-6 text-[12.5px] leading-[1.6] text-nero shadow-[0_1px_0_#e2dac6,0_10px_24px_-14px_rgba(29,46,107,.35)]">

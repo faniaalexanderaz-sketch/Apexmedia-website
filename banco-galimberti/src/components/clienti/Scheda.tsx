@@ -70,7 +70,7 @@ export function SchedaCliente({ id }: { id: string }) {
         </div>
       </dl>
 
-      <div className="mt-8 grid gap-8 pag:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="mt-8 grid gap-8 [&>*]:min-w-0 pag:grid-cols-[minmax(0,1fr)_360px]">
         <section aria-labelledby="storico">
           <h2 id="storico" className="mb-3 text-[18px] font-semibold text-inchiostro">Fatture e note di credito</h2>
           {!sue.length ? (

@@ -176,7 +176,7 @@ export function Cassa() {
   const contoSel = conto.righe.find((r) => r.id === sel);
 
   return (
-    <div className="grid h-[calc(100dvh-56px)] grid-rows-[auto_1fr] md:h-dvh md:grid-cols-[minmax(0,1fr)_340px] md:grid-rows-[1fr] banco:grid-cols-[minmax(0,1fr)_340px_318px]">
+    <div className="grid h-[calc(100dvh-56px)] grid-rows-[auto_1fr] md:h-dvh md:grid-cols-[minmax(0,1fr)_320px] md:grid-rows-[1fr] banco:grid-cols-[minmax(0,1fr)_290px_310px] largo:grid-cols-[minmax(0,1fr)_340px_318px]">
       {/* Telefono: un pannello alla volta */}
       <div role="tablist" aria-label="Sezioni della cassa" className="grid grid-cols-3 gap-1 border-b border-riga bg-carta-2 p-1.5 md:hidden">
         {(["articoli", "carrello", "scontrino"] as const).map((v) => (
@@ -263,11 +263,11 @@ export function Cassa() {
 
         <footer className="border-t border-riga bg-carta-2 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3">
           <div className="grid grid-cols-3 gap-2">
-            <Bottone taglia="m" className="!h-12" disabled={!righe.length} onClick={() => setScontoDi("totale")} icona={<Percent size={18} />}>
+            <Bottone taglia="m" className="!h-12 !gap-1.5 !px-2" disabled={!righe.length} onClick={() => setScontoDi("totale")} icona={<Percent size={18} />}>
               {scontoTotale ? testoSconto(scontoTotale) : "Sconto"}
             </Bottone>
-            <Bottone taglia="m" className="!h-12" onClick={() => setNotaAperta(true)} icona={<Note size={18} />}>{nota ? "Nota ✓" : "Nota"}</Bottone>
-            <Bottone taglia="m" className="!h-12" disabled={!righe.length} onClick={sospendiAttuale} icona={<PauseCircle size={18} />}>Sospendi</Bottone>
+            <Bottone taglia="m" className="!h-12 !gap-1.5 !px-2" onClick={() => setNotaAperta(true)} icona={<Note size={18} />}>{nota ? "Nota ✓" : "Nota"}</Bottone>
+            <Bottone taglia="m" className="!h-12 !gap-1.5 !px-2" disabled={!righe.length} onClick={sospendiAttuale} icona={<PauseCircle size={18} />}>Sospendi</Bottone>
           </div>
           <div className="mt-3 flex items-baseline justify-between">
             <span className="text-[15px] font-medium">

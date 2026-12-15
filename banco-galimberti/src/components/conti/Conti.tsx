@@ -84,7 +84,7 @@ export function PaginaConti() {
         ))}
       </dl>
 
-      <div className="mt-6 grid gap-6 ampio:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+      <div className="mt-6 grid gap-6 [&>*]:min-w-0 ampio:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <Riquadro titolo="Incasso giorno per giorno" sotto={`Banco ${euro(totBanco)} · fatture ${euro(totFatt)}. Le fatture nate da uno scontrino sono già nel banco.`} tabella={tab.mese} setTabella={(t) => setTab({ ...tab, mese: t })}>
           <div className="mb-3 flex gap-4 text-[12.5px]">
             <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded-[3px]" style={{ background: SERIE.banco }} />Banco</span>
@@ -98,7 +98,7 @@ export function PaginaConti() {
         </Riquadro>
       </div>
 
-      <div className="mt-6 grid gap-6 ampio:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+      <div className="mt-6 grid gap-6 [&>*]:min-w-0 ampio:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
         <Riquadro titolo="Cosa rende di più" sotto="Margine degli ultimi 30 giorni: incasso senza IVA meno costo d'acquisto." tabella={tab.margini} setTabella={(t) => setTab({ ...tab, margini: t })}>
           <Margini voci={top} tabella={tab.margini} />
         </Riquadro>

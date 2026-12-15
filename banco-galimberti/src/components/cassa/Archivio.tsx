@@ -37,7 +37,7 @@ export function Archivio({ scontrini, ultimo, chiudiUltimo }: { scontrini: Scont
     if (id) router.push(`/fatture/${id}`);
   };
   const azioni = (s: Scontrino, piccole = false) => (
-    <div className={`grid gap-2 ${piccole ? "grid-cols-3" : "grid-cols-1 sm:grid-cols-3"}`}>
+    <div className={`grid gap-2 ${ruolo !== "titolare" ? (piccole ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2") : piccole ? "grid-cols-3" : "grid-cols-1 sm:grid-cols-3"}`}>
       <a href={linkWhatsApp(testoWhatsApp(s, dati.negozio))} target="_blank" rel="noopener" className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-m bg-bianco px-2 text-[13.5px] font-medium text-inchiostro ring-1 ring-inset ring-riga-forte hover:ring-inchiostro">
         <WhatsappLogo size={19} /> WhatsApp
       </a>
@@ -46,9 +46,7 @@ export function Archivio({ scontrini, ultimo, chiudiUltimo }: { scontrini: Scont
         <Bottone taglia="m" className="!min-h-12 !px-2 !text-[13.5px]" icona={<Receipt size={19} />} onClick={() => fattura(s)} disabled={!!s.annullo}>
           {s.fatturaId ? "Vedi fattura" : "Fattura"}
         </Bottone>
-      ) : (
-        <Bottone taglia="m" className="!min-h-12 !px-2 !text-[13.5px]" disabled title="Le fatture le emette il titolare">Fattura</Bottone>
-      )}
+      ) : null}
     </div>
   );
 

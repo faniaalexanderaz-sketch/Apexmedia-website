@@ -22,7 +22,7 @@ export function PaginaImpostazioni() {
   const dato = (k: string, v: string, mono = false) => (
     <div className="flex gap-3 border-b border-riga py-2 text-[14px] last:border-0">
       <dt className="w-[140px] shrink-0 text-grafite">{k}</dt>
-      <dd className={`min-w-0 break-words ${mono ? "num" : ""}`}>{v}</dd>
+      <dd className={`min-w-0 [overflow-wrap:anywhere] ${mono ? "num" : ""}`}>{v}</dd>
     </div>
   );
 
@@ -30,7 +30,7 @@ export function PaginaImpostazioni() {
     <>
       <TitoloPagina titolo="Impostazioni" sotto="Dati della bottega, registro delle azioni e azzeramento della demo." />
 
-      <div className="grid gap-8 pag:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="grid gap-8 [&>*]:min-w-0 pag:grid-cols-[minmax(0,1fr)_380px]">
         <section aria-labelledby="registro">
           <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -63,7 +63,7 @@ export function PaginaImpostazioni() {
           )}
         </section>
 
-        <div className="grid content-start gap-6">
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-6">
           <section aria-labelledby="negozio" className="rounded-l bg-bianco p-5 ring-1 ring-riga">
             <h2 id="negozio" className="mb-2 text-[16px] font-semibold text-inchiostro">La bottega</h2>
             <dl>
