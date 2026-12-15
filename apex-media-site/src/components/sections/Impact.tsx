@@ -2,21 +2,19 @@
 
 import { useRef } from "react";
 import { Container } from "@/components/ui/Container";
-import { PanelBg } from "@/components/ui/PanelBg";
 import { deferSetup, gsap, useGSAP, MEDIA, enterAt } from "@/lib/gsap";
 
-/**
- * Ogni riga: a sinistra il numero "di vanità" che mostrano gli altri (viene barrato),
- * a destra quello che conta davvero per chi ha un’attività (entra al suo posto).
- */
-const SCAMBI = [
-  { prima: "Like", dopo: "Telefonate" },
-  { prima: "Follower", dopo: "Richieste dal sito" },
-  { prima: "Visualizzazioni", dopo: "Appuntamenti" },
-  { prima: "“Siamo online”", dopo: "Costo per cliente" },
+/** I tre riquadri crema, uguali alla grafica "Portiamo clienti, non like". */
+const PROVE = [
+  { grande: "4 anni", piccolo: "di esperienza" },
+  { grande: "Gratis", piccolo: "analisi iniziale", href: "#contatti" },
+  { grande: "Google & Meta", piccolo: "partner certificati" },
 ];
 
-/** "Non vendiamo visibilità. Vendiamo clienti.": i numeri finti vengono barrati, quelli veri prendono il loro posto. */
+/** Strisce verticali a destra (in basso su telefono): i colori delle grafiche. */
+const STRISCE = ["bg-arancio", "bg-lime", "bg-rosa", "bg-sole"];
+
+/** Poster blu: "Portiamo clienti, non like." con la linea che sale mentre scorri. */
 export function Impact() {
   const ref = useRef<HTMLElement>(null);
 
@@ -31,71 +29,62 @@ export function Impact() {
           const mm = gsap.matchMedia();
 
           mm.add([MEDIA.desktop, MEDIA.mobile], () => {
-            // Titolo: "visibilità" viene barrata, poi "Vendiamo clienti." sale dalla sua maschera
-            const title = q("[data-impact-title]")[0] as HTMLElement;
-            gsap
-              .timeline({ scrollTrigger: enterAt(title, "top 80%") })
-              .fromTo(
-                q("[data-impact-head]"),
-                { yPercent: 110 },
-                { yPercent: 0, duration: 0.8, ease: "power4.out" },
-              )
-              .fromTo(
-                q("[data-impact-strike]"),
-                { scaleX: 0 },
-                { scaleX: 1, duration: 0.45, ease: "power2.inOut" },
-                "+=0.15",
-              )
-              .fromTo(
-                q("[data-impact-dim]"),
-                { opacity: 1 },
-                { opacity: 0.4, duration: 0.3 },
-                "<0.2",
-              )
-              .fromTo(
-                q("[data-impact-claim]"),
-                { yPercent: 110 },
-                { yPercent: 0, duration: 0.8, ease: "power4.out" },
-                "-=0.05",
-              );
-
-            // Righe: la parola vecchia si barra e si spegne, la nuova entra da sotto
-            q("[data-impact-row]").forEach((row) => {
-              const r = gsap.utils.selector(row);
-              gsap
-                .timeline({ scrollTrigger: enterAt(row, "top 82%") })
-                .fromTo(
-                  r("[data-row-old]"),
-                  { opacity: 0, y: 10 },
-                  { opacity: 1, y: 0, duration: 0.4 },
-                )
-                .fromTo(
-                  r("[data-row-strike]"),
-                  { scaleX: 0 },
-                  { scaleX: 1, duration: 0.4, ease: "power2.inOut" },
-                  "+=0.1",
-                )
-                .to(r("[data-row-old]"), { opacity: 0.38, duration: 0.3 }, "<0.15")
-                .fromTo(
-                  r("[data-row-arrow]"),
-                  { opacity: 0, x: -12 },
-                  { opacity: 1, x: 0, duration: 0.35 },
-                  "<",
-                )
-                .fromTo(
-                  r("[data-row-new]"),
-                  { yPercent: 110 },
-                  { yPercent: 0, duration: 0.7, ease: "power4.out" },
-                  "<0.1",
-                );
-            });
-
-            const end = q("[data-impact-end]");
             gsap.fromTo(
-              end,
-              { opacity: 0, y: 20 },
-              { opacity: 1, y: 0, duration: 0.7, scrollTrigger: enterAt(end[0], "top 88%") },
+              q("[data-riga] > span"),
+              { yPercent: 105 },
+              {
+                yPercent: 0,
+                duration: 0.9,
+                stagger: 0.12,
+                ease: "power4.out",
+                scrollTrigger: enterAt(root, "top 70%"),
+              },
             );
+            gsap.fromTo(
+              q("[data-prova]"),
+              { scale: 0.6, rotate: -6, opacity: 0 },
+              {
+                scale: 1,
+                rotate: 0,
+                opacity: 1,
+                duration: 0.6,
+                stagger: 0.12,
+                ease: "back.out(1.8)",
+                scrollTrigger: enterAt(q("[data-prove]")[0], "top 85%"),
+              },
+            );
+            gsap.fromTo(
+              q("[data-striscia]"),
+              { scaleY: 0 },
+              {
+                scaleY: 1,
+                duration: 0.8,
+                stagger: 0.08,
+                ease: "power3.out",
+                scrollTrigger: enterAt(root, "top 75%"),
+              },
+            );
+
+            // La linea del grafico si disegna seguendo lo scroll, la punta compare alla fine
+            const linea = root.querySelector<SVGPathElement>("[data-linea]");
+            if (linea) {
+              const len = linea.getTotalLength();
+              gsap
+                .timeline({
+                  scrollTrigger: {
+                    trigger: root,
+                    start: "top 75%",
+                    end: "bottom 75%",
+                    scrub: 0.6,
+                  },
+                })
+                .fromTo(
+                  linea,
+                  { strokeDasharray: len, strokeDashoffset: len },
+                  { strokeDashoffset: 0, ease: "none", duration: 1 },
+                )
+                .fromTo(q("[data-punta]"), { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.92);
+            }
           });
         },
         90,
@@ -107,87 +96,103 @@ export function Impact() {
     <section
       ref={ref}
       id="approccio"
-      className="relative isolate text-paper"
+      className="relative isolate overflow-hidden bg-elettrico text-crema"
       data-section="approccio"
       aria-labelledby="impact-title"
     >
-      <PanelBg />
-      <Container className="py-20 lg:py-32">
-        <p className="label-mono text-paper/60">Il nostro approccio</p>
+      {/* Linea a gradini con la freccia: sale da sinistra in basso verso destra in alto */}
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 h-full w-full"
+        viewBox="0 0 1000 1000"
+        preserveAspectRatio="none"
+        fill="none"
+      >
+        <path
+          data-linea
+          d="M 60 1010 L 330 690 L 560 690 L 905 300"
+          stroke="currentColor"
+          strokeWidth="4"
+          vectorEffect="non-scaling-stroke"
+          strokeLinejoin="miter"
+        />
+        <path
+          data-punta
+          d="M 838 318 L 905 300 L 892 368"
+          stroke="currentColor"
+          strokeWidth="4"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
 
+      {/* Strisce: in verticale a destra da 1024px, in basso su telefono */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 -z-10 flex h-5 flex-col lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:w-[22vw] lg:max-w-[440px] lg:flex-row"
+      >
+        {STRISCE.map((c) => (
+          <span
+            key={c}
+            data-striscia
+            className={`${c} block flex-1 origin-bottom`}
+          />
+        ))}
+      </div>
+
+      <Container className="pb-24 pt-20 lg:min-h-[100svh] lg:pb-28 lg:pt-28">
         <h2
           id="impact-title"
-          className="impact-title mt-6"
-          data-impact-title
+          className="font-display text-[19vw] leading-[0.92] lg:max-w-[70vw] lg:text-[clamp(5rem,9.2vw,10rem)]"
         >
-          <span className="impact-mask">
-            <span className="block" data-impact-head>
-              Non vendiamo{" "}
-              <span className="relative inline-block">
-                <span data-impact-dim>visibilità</span>
-                <span className="impact-strike" aria-hidden="true" data-impact-strike />
-              </span>
-              .
-            </span>
+          <span className="block overflow-hidden pb-[0.04em]" data-riga>
+            <span className="block">Portiamo clienti,</span>
           </span>
-          <span className="impact-mask">
-            <span className="block text-giallo" data-impact-claim>
-              Vendiamo clienti.
-            </span>
+          <span className="block overflow-hidden pb-[0.04em]" data-riga>
+            <span className="block">non like.</span>
           </span>
         </h2>
 
-        <div className="impact-ledger mt-14 lg:mt-20">
-          <div className="impact-row impact-row--head label-mono" aria-hidden="true">
-            <span className="text-paper/45">Gli altri ti mostrano</span>
-            <span />
-            <span className="text-giallo">Noi ti mostriamo</span>
-          </div>
+        <p className="mt-5 font-display text-[clamp(1rem,0.7rem+1.4vw,2rem)] leading-none">
+          Apex Media · Performance agency · Alessandria
+        </p>
 
-          <ul role="list">
-            {SCAMBI.map((s) => (
-              <li key={s.dopo} className="impact-row" data-impact-row>
-                <span className="impact-old" data-row-old>
-                  <span className="sr-only">Invece di </span>
-                  <span className="relative inline-block">
-                    {s.prima}
-                    <span className="impact-strike impact-strike--thin" aria-hidden="true" data-row-strike />
-                  </span>
-                </span>
-                <span className="impact-arrow" aria-hidden="true" data-row-arrow>
-                  →
-                </span>
-                <span className="impact-mask">
-                  <span className="impact-new" data-row-new>
-                    <span className="sr-only">: </span>
-                    {s.dopo}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div
-          className="mt-12 flex flex-col gap-6 lg:mt-16 lg:flex-row lg:items-end lg:justify-between"
-          data-impact-end
+        <ul
+          role="list"
+          className="mt-14 grid grid-cols-3 gap-2.5 sm:gap-4 lg:mt-20 lg:w-[min(62vw,860px)] lg:ml-auto lg:mr-[calc(min(22vw,440px)-4vw)]"
+          data-prove
         >
-          <p className="max-w-[34ch] text-[17px] leading-relaxed text-paper/70 lg:text-xl">
-            Ogni mese ti diciamo quanti clienti sono arrivati e quanto ti è costato ognuno.
-            Se un numero non porta clienti, non lo contiamo.
-          </p>
-          <a
-            href="#contatti"
-            className="group inline-flex min-h-12 items-center gap-3 self-start text-lg font-semibold text-giallo underline decoration-giallo/40 underline-offset-[6px] transition-colors hover:decoration-giallo lg:self-auto"
-            data-track="click_cta"
-            data-track-posizione="approccio"
-          >
-            Scopri dove perdi clienti oggi
-            <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
-              →
-            </span>
-          </a>
-        </div>
+          {PROVE.map((p) => {
+            const dentro = (
+              <>
+                <span className="font-display text-[clamp(1.6rem,0.8rem+4vw,4.5rem)] leading-[0.9]">
+                  {p.grande}
+                </span>
+                <span className="mt-3 text-[10px] font-semibold uppercase leading-tight tracking-wide sm:text-[12px] lg:text-[14px]">
+                  {p.piccolo}
+                </span>
+              </>
+            );
+            const classi =
+              "flex h-full min-h-[132px] flex-col items-center justify-center bg-crema px-2 py-5 text-center text-ink sm:min-h-[170px] lg:min-h-[230px]";
+            return (
+              <li key={p.grande} data-prova>
+                {p.href ? (
+                  <a
+                    href={p.href}
+                    className={`${classi} transition-transform hover:-rotate-2`}
+                    data-track="click_cta"
+                    data-track-posizione="approccio"
+                    data-preselect="Non lo so ancora"
+                  >
+                    {dentro}
+                  </a>
+                ) : (
+                  <div className={classi}>{dentro}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </Container>
     </section>
   );
