@@ -145,6 +145,20 @@ ambra, rosso solo stati. Font SOLO Familjen Grotesk e Newsreader, icone solo Luc
 numero. Vietati: gradienti viola-blu, glassmorphism, emoji come icone, copy da "potenzia la tua agenzia".
 Sito `noindex`. Progetto Vercel `tanaro-case` (root directory `tanaro-case`).
 
+## Banco · Bottega Galimberti (`banco-galimberti/`)
+
+Demo per il portfolio: cassa + fatturazione elettronica + conti per una gastronomia inventata ad
+Alessandria. Next.js 16 + Tailwind v4 + Framer Motion, niente database (Zustand + localStorage
+`banco-galimberti-demo` seminato da `src/data/seed.ts`; i componenti scrivono SOLO da `src/lib/repo/`).
+Leggi `banco-galimberti/README.md` prima di toccarlo. Importi in centesimi interi, calcoli in
+`src/lib/fiscal/` con test (`npm test`). DEMO obbligatorio su ogni scontrino, fattura, PDF, XML ed
+export: niente invii veri allo SdI, non è un registratore telematico. Ruoli: titolare (tutto) e
+commessa (solo cassa). Font SOLO Spline Sans e Spline Sans Mono; icone solo Phosphor. Colori: carta
+#FBF8F1, inchiostro #1D2E6B, verde #2F7A55 (incassato), bordeaux #7A1F2B (azioni), rosso #D2402F
+(errori), giallo evidenziatore #F7E37A, matita #8A8A85; grafici banco #2F4BA8 / fatture #B07D12.
+Vietati: gradienti viola-blu, glassmorphism, emoji, recensioni o numeri che non tornano. Sito `noindex`.
+Progetto Vercel `banco-galimberti` (root directory `banco-galimberti`).
+
 ## Studio (`/studio`)
 
 L'area riservata del titolare: ufficio 3D degli agenti AI, conti, clienti e
