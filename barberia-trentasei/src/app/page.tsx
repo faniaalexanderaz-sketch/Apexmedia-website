@@ -1,16 +1,13 @@
-import { BadgeApex, CassettoPigro } from "@/components/Apex";
-import { Carte } from "@/components/Carte";
-import { GiftCard } from "@/components/GiftCard";
-import { Palo } from "@/components/Grafica";
-import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { Faq } from "@/components/Faq";
-import { Info, PieDiPagina } from "@/components/Info";
+import { Apertura, Nastro } from "@/components/Apertura";
+import { BadgeApex, PrenotaPigra } from "@/components/Apex";
+import { Barbieri } from "@/components/Barbieri";
+import { Domande, Dove, Fascia, Piede } from "@/components/Dove";
 import { Lavori } from "@/components/Lavori";
 import { Listino } from "@/components/Listino";
 import { Movimento } from "@/components/Movimento";
-import { Rituale } from "@/components/Rituale";
 import { StatoProvider } from "@/components/Stato";
+import { Tempo } from "@/components/Tempo";
+import { Testata } from "@/components/Testata";
 import { LOCALE } from "@data/locale";
 import { SERVIZI } from "@data/servizi";
 
@@ -46,27 +43,26 @@ const schema = {
 export default function Pagina() {
   return (
     <StatoProvider>
-      <a className="salta" href="#servizi">
+      <a className="salta" href="#listino">
         Vai al listino
       </a>
       <div id="contenuto">
-        <Header />
+        <Testata />
         <main>
-          <Hero />
-          <Palo />
+          <Apertura />
+          <Nastro />
           <Listino />
-          <Carte />
+          <Barbieri />
+          <Tempo />
           <Lavori />
-          <Rituale />
-          <GiftCard />
-          <Palo />
-          <Info />
-          <Faq />
+          <Fascia />
+          <Dove />
+          <Domande />
         </main>
-        <PieDiPagina />
+        <Piede />
         <BadgeApex />
       </div>
-      <CassettoPigro />
+      <PrenotaPigra />
       <Movimento />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     </StatoProvider>
