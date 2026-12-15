@@ -74,6 +74,18 @@ database, prenotazione e asporto finti in stato locale). Leggi `forno-zingarelli
 toccarlo. Contenuti, prezzi e orari SOLO in `src/lib/dati.ts`. Progetto Vercel previsto
 `forno-zingarelli` (root directory `forno-zingarelli`). Disclaimer "Attività non reale" obbligatorio.
 
+## Officina Bormida (`officina-bormida/`)
+
+Demo per il portfolio: officina meccanica e gommista inventata ad Alessandria, famiglia Ferraris dal
+1962. Stile "tavola tecnica" (griglia millimetrata, quote, esplosi SVG che si montano allo scroll).
+Tre funzioni finte in localStorage: preventivo in 1 minuto con PDF vero (`/preventivo`), prenotazione
+con .ics (`/prenota`), stato della riparazione con approvazione voce per voce (`/stato`, noindex;
+pratica di esempio OB-2412-0378 / GE482KT). Leggi `officina-bormida/README.md` prima di toccarlo.
+Contenuti e listino SOLO in `src/data/`. Font solo Archivo (asse wdth), IBM Plex Sans, IBM Plex Mono.
+Colori: giallo #FFC400 (blocchi con testo nero, mai testo giallo su chiaro), blu #1F3A5F, cemento
+#D9D6CF, carta #F1EEE6, nero #121212, rosso #C8341F solo avvisi. Progetto Vercel `officina-bormida`
+(root directory `officina-bormida`). Disclaimer "Attività non reale" obbligatorio.
+
 ## Studio (`/studio`)
 
 L'area riservata del titolare: ufficio 3D degli agenti AI, conti, clienti e

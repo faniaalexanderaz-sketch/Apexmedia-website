@@ -1,0 +1,551 @@
+@import "tailwindcss";
+
+/* ── Token: un solo posto per colori, font e misure ───────────────────── */
+:root {
+  --carta: #f1eee6;
+  --cemento: #d9d6cf;
+  --blu: #1f3a5f;
+  --nero: #121212;
+  --giallo: #ffc400;
+  --rosso: #c8341f;
+  --grigio: #5e5b55; /* testo secondario: 5,8:1 su carta, 4,7:1 su cemento */
+  --filo: rgba(18, 18, 18, 0.16);
+  --filo-forte: rgba(18, 18, 18, 0.55);
+  --bordo: 1.5px;
+  --margine: clamp(16px, 3.2vw, 48px);
+  --header: 64px;
+  --secco: cubic-bezier(0.7, 0, 0.2, 1); /* easing meccanico: parte e si ferma netto */
+}
+
+@theme inline {
+  --color-carta: var(--carta);
+  --color-cemento: var(--cemento);
+  --color-blu: var(--blu);
+  --color-nero: var(--nero);
+  --color-giallo: var(--giallo);
+  --color-rosso: var(--rosso);
+  --color-grigio: var(--grigio);
+  --font-titolo: var(--f-archivo), sans-serif;
+  --font-sans: var(--f-plex), sans-serif;
+  --font-mono: var(--f-plex-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-padding-top: calc(var(--header) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--carta);
+  /* carta millimetrata: righe da 8px, maggiori ogni 40px (SVG, niente sfumature) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M8 0V40M16 0V40M24 0V40M32 0V40M0 8H40M0 16H40M0 24H40M0 32H40' stroke='%23121212' stroke-opacity='.045' stroke-width='.5'/%3E%3Cpath d='M0 .25H40M.25 0V40' stroke='%23121212' stroke-opacity='.09' stroke-width='.5'/%3E%3C/svg%3E");
+  color: var(--nero);
+  font-family: var(--f-plex), sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--giallo);
+  color: var(--nero);
+}
+
+:focus-visible {
+  outline: 3px solid var(--blu);
+  outline-offset: 3px;
+}
+.su-scuro :focus-visible,
+.su-scuro:focus-visible {
+  outline-color: var(--giallo);
+}
+
+/* ── Tipografia: Archivo con l'asse della larghezza ───────────────────── */
+.t-espanso {
+  font-family: var(--f-archivo), sans-serif;
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+}
+.t-largo {
+  font-family: var(--f-archivo), sans-serif;
+  font-stretch: 112%;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.t-etichetta {
+  font-family: var(--f-archivo), sans-serif;
+  font-stretch: 75%;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 13px;
+  line-height: 1.2;
+}
+.t-mono {
+  font-family: var(--f-plex-mono), monospace;
+  font-feature-settings: "zero" 1;
+}
+
+/* ── Struttura: tavole, griglia a 12 colonne visibile ─────────────────── */
+.tavola {
+  position: relative;
+  border-top: var(--bordo) solid var(--nero);
+  padding-inline: var(--margine);
+}
+.griglia {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 0;
+}
+.colonne {
+  position: absolute;
+  inset: 0 var(--margine);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  pointer-events: none;
+}
+.colonne > span {
+  border-left: 1px solid var(--filo);
+}
+.colonne > span:last-child {
+  border-right: 1px solid var(--filo);
+}
+@media (max-width: 767px) {
+  .colonne {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .colonne > span:nth-child(n + 5) {
+    display: none;
+  }
+  .colonne > span:nth-child(4) {
+    border-right: 1px solid var(--filo);
+  }
+}
+
+.testata-tav {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--filo-forte);
+}
+
+/* ── Controlli ────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: var(--bordo) solid var(--nero);
+  font-family: var(--f-archivo), sans-serif;
+  font-stretch: 100%;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 120ms var(--secco), box-shadow 120ms var(--secco);
+  box-shadow: 3px 3px 0 var(--nero);
+}
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--nero);
+}
+.btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--nero);
+}
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  background: var(--cemento);
+  color: var(--grigio);
+  box-shadow: none;
+  transform: none;
+  border-style: dashed;
+}
+.btn-giallo {
+  background: var(--giallo);
+  color: var(--nero);
+}
+.btn-blu {
+  background: var(--blu);
+  color: #fff;
+}
+.btn-carta {
+  background: var(--carta);
+  color: var(--nero);
+}
+.btn-piccolo {
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.campo {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  background: #fff;
+  border: var(--bordo) solid var(--nero);
+  border-radius: 0;
+  font: inherit;
+  color: var(--nero);
+}
+.campo[aria-invalid="true"] {
+  border-color: var(--rosso);
+  box-shadow: inset 4px 0 0 var(--rosso);
+}
+.errore {
+  color: var(--rosso);
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+/* Targa italiana: bande blu, lettere nere su bianco */
+.targa {
+  display: flex;
+  align-items: stretch;
+  height: 72px;
+  max-width: 360px;
+  background: #fff;
+  border: 2px solid var(--nero);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 3px 3px 0 var(--nero);
+}
+.targa-banda {
+  width: 38px;
+  background: #003399;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 8px;
+  font-family: var(--f-plex-mono), monospace;
+  font-weight: 600;
+  font-size: 16px;
+  flex: none;
+}
+.targa input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  font-family: var(--f-plex-mono), monospace;
+  font-weight: 600;
+  font-size: clamp(28px, 8vw, 38px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nero);
+}
+.targa input:focus {
+  outline: none;
+}
+.targa:focus-within {
+  outline: 3px solid var(--blu);
+  outline-offset: 3px;
+}
+.targa-banda-dx {
+  background: #003399;
+  width: 38px;
+  flex: none;
+}
+.targa[data-errore="true"] {
+  border-color: var(--rosso);
+  box-shadow: 3px 3px 0 var(--rosso);
+}
+
+/* Scelte a blocchi (checkbox e radio con aspetto da modulo) */
+.scelta {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: var(--bordo) solid var(--nero);
+  background: var(--carta);
+  cursor: pointer;
+}
+.scelta:has(input:checked) {
+  background: var(--giallo);
+}
+.scelta:has(input:disabled) {
+  cursor: not-allowed;
+  background: var(--cemento);
+  border-style: dashed;
+}
+.scelta:has(input:focus-visible) {
+  outline: 3px solid var(--blu);
+  outline-offset: 2px;
+}
+.scelta input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: inherit;
+}
+.casella {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border: var(--bordo) solid var(--nero);
+  background: #fff;
+  display: grid;
+  place-items: center;
+}
+.scelta:has(input:checked) .casella::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--nero);
+}
+
+/* Disegni a linea */
+.disegno {
+  overflow: visible;
+}
+.disegno .l {
+  fill: none;
+  stroke: var(--nero);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.disegno .sottile {
+  fill: none;
+  stroke: var(--nero);
+  stroke-width: 0.7;
+  vector-effect: non-scaling-stroke;
+}
+.disegno .asse {
+  fill: none;
+  stroke: var(--blu);
+  stroke-width: 0.8;
+  stroke-dasharray: 14 4 2 4;
+  vector-effect: non-scaling-stroke;
+}
+.disegno .quota {
+  fill: none;
+  stroke: var(--blu);
+  stroke-width: 0.9;
+  vector-effect: non-scaling-stroke;
+}
+.disegno .pieno-giallo {
+  fill: var(--giallo);
+}
+.disegno .pieno-carta {
+  fill: var(--carta);
+}
+.disegno text {
+  font-family: var(--f-plex-mono), monospace;
+  font-size: 11px;
+  fill: var(--blu);
+}
+.disegno .num {
+  font-family: var(--f-archivo), sans-serif;
+  font-stretch: 75%;
+  font-weight: 700;
+  fill: var(--nero);
+}
+
+/* FAQ */
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .segno-piu {
+  transform: rotate(45deg);
+}
+.segno-piu {
+  transition: transform 160ms var(--secco);
+}
+
+/* Entrate in scena: senza JS (o con movimento ridotto) tutto è già al suo posto */
+.js [data-entra] {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-entra] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+@keyframes lampeggio {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  61%,
+  100% {
+    opacity: 0.25;
+  }
+}
+.spia {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border: 1.5px solid var(--nero);
+}
+.spia[data-aperto="true"] {
+  background: var(--nero);
+  animation: lampeggio 1.6s steps(1) infinite;
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Badge Apex: in basso a sinistra; su mobile sale sopra la barra delle azioni */
+.badge-apex {
+  bottom: 12px;
+}
+@media (max-width: 1023px) {
+  body:has(.barra-azioni) .badge-apex {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+  body:has(.barra-azioni) {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Accessi grandi dell'hero */
+.accesso {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 64px 18px 18px;
+  border: var(--bordo) solid var(--nero);
+  box-shadow: 5px 5px 0 var(--nero);
+  text-decoration: none;
+  transition: transform 120ms var(--secco), box-shadow 120ms var(--secco);
+}
+.accesso:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--nero);
+}
+.accesso:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 var(--nero);
+}
+.accesso-freccia {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  translate: 0 -50%;
+  font-family: var(--f-plex-mono), monospace;
+  font-size: 30px;
+}
+
+.riga-listino {
+  transition: background-color 80ms steps(1);
+}
+.riga-listino:hover {
+  background: var(--giallo);
+}
+.riga-listino:hover span {
+  color: var(--nero);
+}
+/* Il badge è una linguetta verticale nel margine sinistro: non copre azioni né testo */
+@media all {
+  .badge-apex {
+    left: 0;
+  }
+  .badge-apex > button {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    min-height: 0;
+    min-width: 0;
+    width: 28px;
+    border-left: 0;
+    box-shadow: none;
+  }
+  .badge-apex > button > span {
+    padding: 8px 0;
+    justify-content: center;
+  }
+  .badge-apex > [role="dialog"] {
+    margin-left: 12px;
+  }
+}
+
+/* La fase appena raggiunta entra con uno scatto secco, come un timbro */
+@keyframes fase-entra {
+  0% {
+    transform: translateX(-14px);
+    opacity: 0;
+  }
+  55% {
+    transform: translateX(3px);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+.fase-entra {
+  animation: fase-entra 320ms var(--secco) both;
+}
+
+/* Linea di montaggio: si allunga in orizzontale solo quando GSAP la può far scorrere */
+@media (min-width: 1024px) {
+  .linea-attiva .nastro {
+    display: flex;
+    flex-direction: row;
+    border-left: 0;
+    padding-left: 260px;
+    padding-top: 96px;
+  }
+  .linea-attiva .stazione {
+    flex: none;
+    width: min(560px, 42vw);
+    padding-right: 40px;
+  }
+  .linea-attiva .coda {
+    display: block;
+    flex: none;
+    width: 30vw;
+  }
+  .linea-attiva .auto-ferma {
+    display: block;
+  }
+  .linea-attiva .rulli {
+    top: 80px;
+  }
+}
+
+@media (max-width: 767px) {
+  .disegno text {
+    font-size: 17px;
+  }
+}
+.scelta .casella[class*="rounded-full"]::after {
+  border-radius: 50%;
+}
