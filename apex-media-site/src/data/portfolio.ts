@@ -189,4 +189,14 @@ export const portfolio: PortfolioItem[] = [
     caption: "Netto Barberia — progetto dimostrativo con prenotazioni",
     shots: { ...shot("netto"), full: { src: "/work/netto-full.webp", width: 1200, height: 11405 } },
   },
+  {
+    slug: "credito",
+    name: "Credito Cittadella",
+    sector: "Progetto dimostrativo: filiale di una banca nel centro di Alessandria",
+    work: "Sito chiaro anche per chi ha 75 anni: prenotazione dal consulente con checklist dei documenti, numero per lo sportello dal telefono, calcolo della rata del mutuo e area clienti dimostrativa",
+    url: "https://credito-cittadella.vercel.app",
+    domain: "credito-cittadella.vercel.app",
+    caption: "Credito Cittadella — progetto dimostrativo con prenotazioni e area clienti",
+    shots: { ...shot("credito"), full: { src: "/work/credito-full.webp", width: 1200, height: 3547 } },
+  },
 ];

@@ -231,7 +231,10 @@ html[data-movimento="ridotto"] *, html[data-movimento="ridotto"] *::before, html
   animation-duration: 0.001ms !important; animation-iteration-count: 1 !important;
   transition-duration: 0.001ms !important; scroll-behavior: auto !important;
 }
+/* senza animazioni la tenda dell'hero non deve coprire il disegno */
+html[data-movimento="ridotto"] [data-tenda] { display: none; }
 @media (prefers-reduced-motion: reduce) {
+  [data-tenda] { display: none; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
 

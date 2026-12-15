@@ -13,7 +13,11 @@ export function Hero() {
 
   useEffect(() => {
     const el = radice.current;
-    if (!el || movimentoRidotto()) return;
+    if (!el) return;
+    if (movimentoRidotto()) {
+      el.querySelector<HTMLElement>("[data-tenda]")?.style.setProperty("display", "none");
+      return;
+    }
     let ctx: gsap.Context | null = null;
     const titolo = el.querySelector<HTMLElement>("h1")!;
     // nascosto subito, animato dopo l'intro

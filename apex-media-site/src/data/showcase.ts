@@ -137,4 +137,11 @@ export const showcase: ShowcaseItem[] = [
     url: "https://netto-barberia.vercel.app",
     fallback: "netto",
   },
+  {
+    image: "/showcase/sito-18.jpg",
+    name: "Credito Cittadella",
+    work: "Progetto dimostrativo: filiale bancaria con prenotazioni, coda digitale, mutuo e area clienti",
+    url: "https://credito-cittadella.vercel.app",
+    fallback: "credito",
+  },
 ];

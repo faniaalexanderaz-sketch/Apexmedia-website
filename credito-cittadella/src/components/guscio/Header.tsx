@@ -91,7 +91,7 @@ export function Header() {
               onClick={() => setAperto((v) => !v)}
             >
               {aperto ? <X size={20} weight="light" aria-hidden /> : <List size={20} weight="light" aria-hidden />}
-              Menu
+              <span className="max-[359px]:sr-only">Menu</span>
             </button>
           </div>
         </div>
