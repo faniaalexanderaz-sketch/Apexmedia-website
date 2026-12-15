@@ -65,7 +65,7 @@ export function Guscio({ children }: { children: ReactNode }) {
               <Link
                 href={href}
                 aria-current={attiva(href) ? "page" : undefined}
-                className={`flex items-center rounded-m text-[14.5px] font-medium transition-colors ${compatta ? "h-14 flex-col justify-center gap-0.5 text-[10.5px] tracking-[-0.01em]" : "h-11 gap-3 px-3"} ${
+                className={`flex items-center rounded-m font-medium transition-colors ${compatta ? "h-14 flex-col justify-center gap-0.5 text-[10.5px] tracking-[-0.01em]" : "h-11 gap-3 px-3 text-[14.5px]"} ${
                   attiva(href) ? "bg-inchiostro text-bianco" : "text-nero hover:bg-carta-3"
                 }`}
               >

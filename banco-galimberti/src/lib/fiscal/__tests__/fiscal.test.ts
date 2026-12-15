@@ -18,7 +18,7 @@ describe("importi", () => {
     expect(arrotonda(2.4999)).toBe(2);
   });
   it("formatta e legge gli euro", () => {
-    expect(euro(123456)).toBe("1.234,56 €");
+    expect(euro(123456)).toBe("1.234,56\u00a0€");
     expect(puntoDecimale(-5)).toBe("-0.05");
     expect(leggiEuro("12,5")).toBe(1250);
     expect(leggiEuro("1.234,56")).toBe(123456);

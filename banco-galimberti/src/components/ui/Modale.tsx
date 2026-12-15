@@ -4,12 +4,17 @@ import { X } from "@phosphor-icons/react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, type ReactNode } from "react";
 
+let aperte = 0;
+/** Quante finestre sono aperte adesso (quelle che stanno sparendo non contano). */
+export const modaliAperte = () => aperte > 0;
+
 /** Finestra modale accessibile: focus dentro, Esc chiude, il focus torna dove era. */
 export function Modale({ aperta, chiudi, titolo, children, larghezza = 480, piede }: { aperta: boolean; chiudi: () => void; titolo: string; children: ReactNode; larghezza?: number; piede?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const riduci = useReducedMotion();
   useEffect(() => {
     if (!aperta) return;
+    aperte++;
     const prima = document.activeElement as HTMLElement | null;
     const t = setTimeout(() => {
       const el = ref.current?.querySelector<HTMLElement>("[data-autofocus], input, button:not([data-chiudi]), select, textarea");
@@ -35,6 +40,7 @@ export function Modale({ aperta, chiudi, titolo, children, larghezza = 480, pied
     window.addEventListener("keydown", tasto, true);
     return () => {
       clearTimeout(t);
+      aperte--;
       window.removeEventListener("keydown", tasto, true);
       prima?.focus?.();
     };

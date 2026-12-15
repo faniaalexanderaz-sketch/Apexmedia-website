@@ -26,7 +26,8 @@ export function PesoModale({ articolo, iniziale, chiudi, conferma }: { articolo:
   const timer = useRef<number[]>([]);
   useEffect(() => {
     setG(iniziale ? String(iniziale) : "");
-    return () => timer.current.forEach(clearTimeout);
+    const t = timer.current;
+    return () => t.forEach(clearTimeout);
   }, [articolo, iniziale]);
   const grammi = Number(g || 0);
   const ok = grammi > 0 && grammi <= 20000;

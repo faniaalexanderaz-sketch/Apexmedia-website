@@ -26,7 +26,7 @@ export function cifre(cent: number): string {
 
 /** 123456 -> "1.234,56 €" */
 export function euro(cent: number): string {
-  return `${cifre(cent)} €`;
+  return `${cifre(cent)}\u00a0€`; // spazio unificatore: l’euro non va mai a capo da solo
 }
 
 /** 123456 -> "1234.56" (formato FatturaPA e CSV tecnici) */

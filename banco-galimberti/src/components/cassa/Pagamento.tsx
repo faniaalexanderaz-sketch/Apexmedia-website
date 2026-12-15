@@ -71,6 +71,8 @@ export function PannelloPagamento({ totale, metodoIniziale, annulla, conferma }:
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pos]);
 
+  const premi = (t: string) => (campo === "carta" ? setCarta((v) => digitaEuro(v, t)) : setRicevuti((v) => digitaEuro(v, t)));
+
   // Invio = conferma, come sul tastierino del banco.
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
@@ -88,7 +90,6 @@ export function PannelloPagamento({ totale, metodoIniziale, annulla, conferma }:
     return () => window.removeEventListener("keydown", k);
   });
 
-  const premi = (t: string) => (campo === "carta" ? setCarta((v) => digitaEuro(v, t)) : setRicevuti((v) => digitaEuro(v, t)));
   const tagli = tagliSuggeriti(dovutoContanti);
   const usaContanti = metodo !== "carta" && dovutoContanti > 0;
 

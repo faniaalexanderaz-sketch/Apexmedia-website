@@ -7,7 +7,7 @@ import { Minus, Note, PauseCircle, Percent, Plus, Receipt, Scales, Trash, ClockC
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Bottone } from "@/components/ui/Bottone";
-import { Modale } from "@/components/ui/Modale";
+import { Modale, modaliAperte } from "@/components/ui/Modale";
 import { CartaScontrino } from "./CartaScontrino";
 import { Catalogo } from "./Catalogo";
 import { PannelloPagamento, type EsitoIncasso, type Metodo } from "./Pagamento";
@@ -120,7 +120,7 @@ export function Cassa() {
     const k = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement;
       const inCampo = el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT";
-      if (document.querySelector("[role=dialog]")) return;
+      if (modaliAperte()) return;
       if (e.key === "F1") { e.preventDefault(); apriPagamento("contanti"); return; }
       if (e.key === "F2") { e.preventDefault(); apriPagamento("carta"); return; }
       if (fase !== "vendita" || inCampo) return;
