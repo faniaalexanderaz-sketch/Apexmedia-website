@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stanza 17 · Escape room ad Alessandria (demo)</title>
+<meta name="description" content="Stanza 17, escape room in Via dei Mercanti 17 ad Alessandria. Tre stanze, da 2 a 6 giocatori, 60 minuti. Demo realizzata da Apex Media.">
+<meta name="claude:search" content="Sito dimostrativo di una escape room inventata: la stanza è il sito. Un archivio buio anni '30 esplorato in orizzontale con una torcia in WebGL che segue il cursore; gli oggetti (fascicolo, orologio, mappa, schedario, porta blindata) sono la navigazione e si aprono in primo piano. La prenotazione è dietro una porta che si apre risolvendo un lucchetto, un cifrario e una chiave nascosta. Portfolio di una web agency.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0a07">
+<link rel="preload" href="assets/fonts/special-elite-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/courier-prime-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/panorama-l.webp" as="image">
+<link rel="stylesheet" href="./src/style.css">
+<script>try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');if(!localStorage.getItem('stanza17:visto'))document.documentElement.classList.add('primo-ingresso')}catch(e){}</script>
+</head>
+<body>
+
+<a class="skip" href="#indice" data-indice>Salta l'esperienza: indice, prenotazione e contatti</a>
+
+<!-- Loader: l'interruttore scatta, la torcia si accende (solo alla prima visita) -->
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="ld-int" viewBox="0 0 80 120">
+    <rect x="6" y="6" width="68" height="108" rx="10" fill="#1c140d" stroke="#6d5332" stroke-width="2"/>
+    <circle cx="40" cy="18" r="3" fill="#6d5332"/><circle cx="40" cy="102" r="3" fill="#6d5332"/>
+    <rect x="28" y="34" width="24" height="52" rx="5" fill="#0c0805"/>
+    <g class="ld-leva"><rect x="31" y="38" width="18" height="24" rx="4" fill="#d9c6a0"/><rect x="31" y="38" width="18" height="6" rx="3" fill="#f2e6cb"/></g>
+  </svg>
+  <p class="ld-t">Stanza 17</p>
+</div>
+
+<!-- La stanza -->
+<div class="scena" id="scena">
+  <main class="stanza" id="stanza" aria-label="La stanza. Trascinate o usate le frecce per guardarvi intorno. Gli oggetti si aprono con Invio.">
+    <div class="track" id="track">
+      <img class="foto" id="foto" src="assets/img/panorama-l.webp" alt="Archivio di polizia anni Trenta, al buio: scrivania con lampada verde e fascicolo, orologio a muro, mappa incorniciata, schedario chiuso con catena e lucchetto, porta blindata." width="1344" height="576" decoding="async">
+      <div class="orologio-foto" id="orologioFoto"></div>
+      <div class="chiave-vis" id="chiaveVis" aria-hidden="true">
+        <svg viewBox="0 0 90 36"><g fill="none" stroke="#c9a45a" stroke-width="4" stroke-linecap="round"><circle cx="16" cy="18" r="11"/><path d="M27 18h56M70 18v9M78 18v7"/></g><circle cx="16" cy="18" r="4" fill="#5a4118"/></svg>
+      </div>
+    </div>
+  </main>
+  <canvas class="torcia" id="torcia" aria-hidden="true"></canvas>
+  <div class="buio" id="buio" aria-hidden="true"></div>
+  <div class="oggetti" id="oggetti">
+    <div class="track track-su" id="trackSu"></div>
+  </div>
+</div>
+
+<!-- HUD -->
+<header class="hud">
+  <div class="hud-sx">
+    <p class="marchio" aria-label="Stanza 17, escape room ad Alessandria"><span>Stanza</span> 17</p>
+    <div class="indizi" id="indizi">
+      <button type="button" class="cartella" id="indiziBtn" aria-expanded="false" aria-controls="indiziPan">Indizi <b id="indiziN">0/3</b></button>
+      <div class="indizi-pan" id="indiziPan" hidden>
+        <p class="ip-k">La porta si apre con tre prove</p>
+        <ol id="indiziLista"></ol>
+        <div class="ip-az">
+          <button type="button" class="tasto tasto-r" id="saltaEnigmi">Ho fretta, salta gli enigmi</button>
+          <button type="button" class="tasto tasto-v" id="azzera">Ricomincia da capo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hud-dx">
+    <button type="button" class="tasto tasto-hud suono" id="suonoBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="onde" d="M16 9c1.3 1.6 1.3 4.4 0 6M18.5 6.5c2.6 3 2.6 8 0 11" fill="none" stroke="currentColor" stroke-width="1.8"/><path class="muto" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="1.8"/></svg><span>Suono</span></button>
+    <button type="button" class="tasto tasto-hud tasto-indice" data-indice aria-expanded="false" aria-controls="indice">Salta l'esperienza</button>
+  </div>
+</header>
+
+<div class="binario" id="binario" aria-hidden="true">
+  <div class="bin-linea"><span class="bin-vista" id="binVista"></span></div>
+  <ul id="binLista"></ul>
+</div>
+<p class="suggerimento" id="suggerimento" aria-live="polite"></p>
+
+<div class="cursore" id="cursore" aria-hidden="true"><i></i><span id="cursoreLbl"></span></div>
+
+<!-- Primo piano di un oggetto -->
+<div class="primo" id="primo" role="dialog" aria-modal="true" aria-labelledby="primoTitolo" hidden>
+  <div class="primo-media" id="primoMedia"></div>
+  <div class="primo-foglio" id="primoFoglio"></div>
+  <button type="button" class="primo-x tasto tasto-v" id="primoX">Torna nella stanza</button>
+</div>
+
+<!-- Dietro la porta: prenotazione -->
+<div class="lampo" id="lampo" aria-hidden="true"></div>
+<div class="prenota" id="prenota" role="dialog" aria-modal="true" aria-label="Prenotazione" hidden></div>
+
+<!-- Indice: tutto il contenuto leggibile -->
+<div class="indice" id="indice" role="dialog" aria-modal="true" aria-labelledby="ixTitolo" hidden>
+  <div class="ix-foglio" id="ixFoglio"></div>
+</div>
+
+<div class="avviso" id="avviso" role="status" aria-live="polite"></div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
