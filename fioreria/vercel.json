@@ -36,5 +36,6 @@
         { "key": "Referrer-Policy", "value": "no-referrer" }
       ]
     }
-  ]
+  ],
+  "git": { "deploymentEnabled": false }
 }

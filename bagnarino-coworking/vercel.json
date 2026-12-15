@@ -231,5 +231,6 @@
       "path": "/api/cron?compito=attese",
       "schedule": "20 20 * * *"
     }
-  ]
+  ],
+  "git": { "deploymentEnabled": false }
 }

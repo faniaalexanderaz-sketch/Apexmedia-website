@@ -124,7 +124,7 @@ generiche, recensioni o stelline, gradienti viola-blu, glassmorphism. Progetto V
 L'area riservata del titolare: ufficio 3D degli agenti AI, conti, clienti e
 lavori. Vive nel sito Next.js in `apex-media-site/` ed è online su
 https://infoapex.eu/studio (password: variabile `STUDIO_PASSWORD` su Vercel).
-Ogni merge su `main` la pubblica (progetto Vercel `apex-media-site`).
+Si pubblica con `create_deployment` sul progetto Vercel `apex-media-site` dopo il push su `main` (vedi le regole sui deploy più sotto).
 
 Prima di toccarla leggi `apex-media-site/README.md`, sezione "Studio", e
 `apex-media-site/AGENTS.md`: questa versione di Next.js (16.4) è diversa da
@@ -186,13 +186,16 @@ Come lavorare con il titolare:
   Playwright (1440×900 e 390×844, `STUDIO_PASSWORD` di prova in locale),
   poi push diretto su `main` (il titolare non vuole PR: va pubblicato
   subito) e controllo che la versione nuova sia online.
-- Vercel (piano gratuito) fa al massimo 100 deploy al giorno: spingi solo
-  su `main`, non anche sul branch di lavoro (ogni push è un deploy), e
-  raggruppa le modifiche in pochi push.
-- Il repo è collegato a più progetti Vercel e ogni push li fa partire tutti:
-  il limite di deploy si raggiunge in fretta. Se un push su `main` non crea
-  il deploy, avvialo a mano con `create_deployment` usando lo SHA completo
-  del commit di `main` (quello corto viene rifiutato).
+- Deploy (dal 15/12/2026): i deploy automatici da GitHub sono SPENTI in tutti i
+  progetti (`"git": { "deploymentEnabled": false }` in ogni `vercel.json`, anche
+  in quello della radice). Un push su `main` non pubblica niente. Dopo il push
+  pubblica SOLO il progetto che hai toccato con `create_deployment` (team
+  `team_76TjVM9kEcqtcwGL5ch9oIkN`, `project` = nome del progetto Vercel,
+  `target: "production"`, `gitSource` github con `ref: "main"` e lo SHA
+  completo del commit; quello corto viene rifiutato). Un deploy per progetto
+  toccato, non di più: il piano gratuito ne permette 100 al giorno.
+- Ogni progetto nuovo deve avere nel suo `vercel.json`
+  `"git": { "deploymentEnabled": false }`, altrimenti riparte a ogni push.
 - Il titolare non può scaricare né mandare file: tutto il lavoro lo fai tu,
   con modelli da librerie libere scaricabili senza account o costruiti nel
   codice.
