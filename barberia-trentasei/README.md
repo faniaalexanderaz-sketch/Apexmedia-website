@@ -26,3 +26,5 @@ database: la prenotazione è finta e resta nel browser (localStorage), il file .
 - Disclaimer "Attività non reale" obbligatorio. Sito `noindex`: per farlo indicizzare impostare
   `NEXT_PUBLIC_INDICIZZA=1`.
 - Vercel: progetto `barberia-trentasei`, root directory `barberia-trentasei`, online su https://barberia-trentasei.vercel.app.
+
+- Primo deploy: 16/12/2026.
