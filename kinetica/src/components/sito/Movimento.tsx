@@ -8,6 +8,14 @@ import { caricaGsap, movimentoRidotto, quandoLibero } from "@/lib/gsap";
 
 export function Movimento() {
   useEffect(() => {
+    // Le foto più in basso si scaricano appena la pagina è pronta, non quando ci arrivi:
+    // sul telefono con rete lenta non compaiono più in ritardo.
+    const scaricaFoto = () =>
+      document.querySelectorAll<HTMLImageElement>('main img[loading="lazy"]').forEach((img) => {
+        img.loading = "eager";
+      });
+    if (document.readyState === "complete") quandoLibero(scaricaFoto);
+    else window.addEventListener("load", () => quandoLibero(scaricaFoto), { once: true });
     if (movimentoRidotto()) {
       document.documentElement.classList.add("fermo");
       return;
@@ -20,7 +28,7 @@ export function Movimento() {
             gsap.fromTo(
               el.querySelectorAll(".riga-dentro"),
               { yPercent: 105 },
-              { yPercent: 0, duration: 0.9, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: el, start: "top 88%", once: true } },
+              { yPercent: 0, duration: 0.55, ease: "expo.out", stagger: 0.05, scrollTrigger: { trigger: el, start: "top bottom+=40", once: true } },
             );
           });
           gsap.utils.toArray<SVGSVGElement>("[data-linee]").forEach((svg) => {
@@ -34,11 +42,23 @@ export function Movimento() {
             gsap.to(el, { yPercent: Number(el.dataset.scia) || -12, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
           });
           gsap.utils.toArray<HTMLElement>("[data-entra]").forEach((el) => {
-            gsap.from(el, { y: 28, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%", once: true } });
+            gsap.from(el, { y: 18, opacity: 0, duration: 0.45, ease: "power3.out", scrollTrigger: { trigger: el, start: "top bottom+=80", once: true } });
           });
         });
         ScrollTrigger.refresh();
-        pulisci = () => ctx.revert();
+        // La pagina cambia altezza dopo il caricamento (foto, calendario con i posti, metodo
+        // bloccato): ogni volta si ricalcolano i punti di partenza, così niente arriva in ritardo.
+        let attesa = 0;
+        const ro = new ResizeObserver(() => {
+          clearTimeout(attesa);
+          attesa = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+        });
+        ro.observe(document.body);
+        pulisci = () => {
+          ro.disconnect();
+          clearTimeout(attesa);
+          ctx.revert();
+        };
       });
     });
     return () => pulisci();

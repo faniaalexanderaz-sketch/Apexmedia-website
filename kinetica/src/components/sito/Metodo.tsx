@@ -46,7 +46,7 @@ export function Metodo() {
     if (!el || movimentoRidotto()) return;
     let pulisci = () => {};
     quandoLibero(() => {
-      caricaGsap().then(({ gsap }) => {
+      caricaGsap().then(({ gsap, ScrollTrigger }) => {
         const mm = gsap.matchMedia();
         mm.add("(min-width: 1024px)", () => {
           el.classList.add("metodo-attivo");
@@ -55,7 +55,7 @@ export function Metodo() {
           gsap.set(passi.slice(1), { autoAlpha: 0 });
           gsap.set(indici[0], { opacity: 1 });
           const tl = gsap.timeline({
-            scrollTrigger: { trigger: el.querySelector(".metodo-scena"), start: "top top", end: "+=220%", pin: true, scrub: 0.5, anticipatePin: 1 },
+            scrollTrigger: { trigger: el.querySelector(".metodo-scena"), start: "top top", end: "+=160%", pin: true, scrub: 0.4, anticipatePin: 1, refreshPriority: 1 },
           });
           tl.fromTo(el.querySelector(".metodo-barra"), { scaleY: 0 }, { scaleY: 1, ease: "none", duration: 3 }, 0);
           passi.forEach((p, i) => {
@@ -73,6 +73,8 @@ export function Metodo() {
           tl.to({}, { duration: 0.3 });
           return () => el.classList.remove("metodo-attivo");
         });
+        // Il pin aggiunge spazio alla pagina: le animazioni più in basso vanno ricalcolate subito.
+        ScrollTrigger.refresh();
         pulisci = () => mm.revert();
       });
     });
