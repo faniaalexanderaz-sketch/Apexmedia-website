@@ -181,7 +181,7 @@ export function Cassa() {
                 disabled={i > passo}
                 onClick={() => vai(i)}
                 aria-current={i === passo ? "step" : undefined}
-                className="flex w-full flex-col items-start gap-1.5 text-left disabled:cursor-default"
+                className="flex min-h-12 w-full flex-col justify-center items-start gap-1.5 text-left disabled:cursor-default"
               >
                 <span className={`h-2.5 w-full rounded-full ${i < passo ? "bg-[var(--color-pistacchio-scuro)]" : i === passo ? "bg-[var(--color-oltremare)]" : "bg-black/12"}`} aria-hidden="true" />
                 <span className={`text-[0.85rem] font-semibold ${i === passo ? "" : "text-[var(--color-nero-2)]"}`}>
@@ -483,7 +483,7 @@ export function Cassa() {
                 <span>
                   <strong>Pizza gratis</strong> con {codice}
                 </span>
-                <button type="button" className="min-h-11 px-2 font-semibold underline underline-offset-4" onClick={() => impostaCodice(null)}>
+                <button type="button" className="min-h-12 px-2 font-semibold underline underline-offset-4" onClick={() => impostaCodice(null)}>
                   Togli
                 </button>
               </p>

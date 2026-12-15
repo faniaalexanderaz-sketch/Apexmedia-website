@@ -227,7 +227,7 @@ export function PaginaFedelta() {
         {usati.length > 0 && <p className="mt-4 text-[0.92rem] text-[var(--color-nero-2)]">Già usati: {usati.map((c) => c.codice).join(", ")}.</p>}
         <p className="mt-8 text-[0.95rem]">
           Timbri presi da sempre: <strong>{pronto ? tessera.totali : "…"}</strong>.{" "}
-          <Link href="/ordini" className="link">
+          <Link href="/ordini" className="link inline-flex min-h-12 items-center">
             Vedi i tuoi ordini
           </Link>
         </p>

@@ -99,7 +99,7 @@ function RigaCarrello({ r }: { r: Riga }) {
                   <button
                     key={n}
                     type="button"
-                    className="min-h-11 rounded-full bg-white px-3 text-[0.88rem] font-semibold ring-2 ring-black/15 hover:ring-[var(--color-nero)]"
+                    className="min-h-12 rounded-full bg-white px-3 text-[0.88rem] font-semibold ring-2 ring-black/15 hover:ring-[var(--color-nero)]"
                     onClick={() => nota(r.id, r.note ? `${r.note}, ${n.toLowerCase()}` : n)}
                   >
                     + {n}

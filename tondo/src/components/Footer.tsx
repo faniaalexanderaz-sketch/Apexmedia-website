@@ -22,7 +22,7 @@ export function Footer() {
               ["/fedelta", "Tessera fedeltà"],
             ].map(([h, t]) => (
               <li key={h}>
-                <Link href={h} className="inline-flex min-h-11 items-center hover:underline">
+                <Link href={h} className="inline-flex min-h-12 min-w-12 items-center hover:underline">
                   {t}
                 </Link>
               </li>
@@ -36,7 +36,7 @@ export function Footer() {
             <br />
             {LOCALE.cap} {LOCALE.citta}
             <br />
-            <a href={LOCALE.telefonoHref} className="inline-flex min-h-11 items-center underline underline-offset-4">
+            <a href={LOCALE.telefonoHref} className="inline-flex min-h-12 items-center underline underline-offset-4">
               {LOCALE.telefono}
             </a>
           </p>

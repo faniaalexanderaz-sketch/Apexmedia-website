@@ -281,7 +281,7 @@ export function Configuratore() {
                         <button
                           type="button"
                           onClick={() => tocca(id)}
-                          className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--color-nero)] py-1 pr-3 pl-1 text-[0.9rem] font-semibold text-[var(--color-crema)]"
+                          className="inline-flex min-h-12 items-center gap-1.5 rounded-full bg-[var(--color-nero)] py-1 pr-3 pl-1 text-[0.9rem] font-semibold text-[var(--color-crema)]"
                           aria-label={`Togli ${i.nome}`}
                         >
                           <IconaIngrediente forma={i.forma} colore={i.colore} dettaglio={i.dettaglio} id={i.id} size={34} />

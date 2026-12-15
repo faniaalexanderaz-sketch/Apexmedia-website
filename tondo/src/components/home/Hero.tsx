@@ -25,7 +25,7 @@ export function Hero() {
               la tua
             </Link>
             <div className="flex flex-col gap-1">
-              <Link href="/#menu" className="link inline-flex min-h-11 items-center text-[1.08rem]">
+              <Link href="/#menu" className="link inline-flex min-h-12 items-center text-[1.08rem]">
                 Scegli dal menu
               </Link>
               <span className="text-[0.92rem] text-[var(--color-nero-2)]">Margherita 7 €, consegna gratis sopra i 30 €</span>

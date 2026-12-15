@@ -146,7 +146,7 @@ export function Consegna() {
                   <li key={q}>
                     <button
                       type="button"
-                      className="min-h-11 rounded-full bg-[var(--color-crema)] px-3.5 text-[0.92rem] font-semibold ring-2 ring-black/15 hover:ring-[var(--color-nero)]"
+                      className="min-h-12 rounded-full bg-[var(--color-crema)] px-3.5 text-[0.92rem] font-semibold ring-2 ring-black/15 hover:ring-[var(--color-nero)]"
                       onClick={() => {
                         setTesto(q);
                         verifica(q);
@@ -203,7 +203,7 @@ export function Consegna() {
                     <li key={q}>
                       <button
                         type="button"
-                        className="min-h-11 rounded-full bg-white px-3.5 text-[0.92rem] font-semibold ring-2 ring-black/15 hover:ring-[var(--color-nero)]"
+                        className="min-h-12 rounded-full bg-white px-3.5 text-[0.92rem] font-semibold ring-2 ring-black/15 hover:ring-[var(--color-nero)]"
                         onClick={() => {
                           setTesto(q);
                           verifica(q);

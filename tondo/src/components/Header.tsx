@@ -124,7 +124,7 @@ export function Header() {
               <Link
                 href={v.href}
                 aria-current={v.href === percorso ? "page" : undefined}
-                className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-3.5 text-[0.95rem] font-semibold ring-2 ${t.scuro ? "ring-white/40" : "ring-black/15"} ${v.href === percorso ? "bg-[var(--color-nero)] text-[var(--color-crema)] ring-[var(--color-nero)]" : ""}`}
+                className={`inline-flex min-h-12 items-center whitespace-nowrap rounded-full px-3.5 text-[0.95rem] font-semibold ring-2 ${t.scuro ? "ring-white/40" : "ring-black/15"} ${v.href === percorso ? "bg-[var(--color-nero)] text-[var(--color-crema)] ring-[var(--color-nero)]" : ""}`}
               >
                 {v.label}
               </Link>
