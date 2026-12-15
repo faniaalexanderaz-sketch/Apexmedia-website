@@ -70,7 +70,7 @@ export const ESPERIENZE: Esperienza[] = [
       "Tutti e sei i vini, a tavola",
     ],
     nota: "Solo da maggio a ottobre, venerdì, sabato e domenica. Se piove si mangia sotto il portico.",
-    foto: "/foto/vignaiolo.jpg",
+    foto: "/foto/tavola.jpg",
   },
 ];
 

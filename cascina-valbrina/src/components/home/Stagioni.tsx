@@ -66,7 +66,7 @@ export function Stagioni() {
                   <Image src={s.foto} alt={`La vigna in ${s.nome.toLowerCase()}`} fill sizes="(min-width: 768px) 50vw, 100vw" quality={60} className="object-cover" />
                 </div>
                 <h3 className="titolo t-l mt-5">
-                  {s.nome}<span className="mx-[0.35em] text-inchiostro-2">·</span><span className="corsivo text-inchiostro-2">{s.lavoro}</span>
+                  {s.nome}<span className="ml-[0.3em] mr-[0.5em] text-inchiostro-2">·</span><span className="corsivo text-inchiostro-2">{s.lavoro}</span>
                 </h3>
                 <p className="num mt-1 text-[0.875rem] text-matita">{s.mesi}</p>
                 <p className="mt-3 max-w-[34rem] text-inchiostro-2">{s.testo}</p>
@@ -99,7 +99,7 @@ export function Stagioni() {
               <p className="num text-[0.875rem] text-carta/75">{s.mesi}</p>
               <h3 className="titolo t-xl mt-2">
                 {s.nome}
-                <span className="mx-[0.35em] text-[0.5em] text-carta/80">·</span><span className="corsivo text-[0.5em] text-carta/80">{s.lavoro}</span>
+                <span className="ml-[0.3em] mr-[0.5em] text-[0.5em] text-carta/80">·</span><span className="corsivo text-[0.5em] text-carta/80">{s.lavoro}</span>
               </h3>
               <p className="mt-4 text-[1.0625rem] leading-relaxed text-carta/90">{s.testo}</p>
             </article>

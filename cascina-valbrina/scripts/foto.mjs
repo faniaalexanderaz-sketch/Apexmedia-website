@@ -1,4 +1,4 @@
-// Prepara le foto (Pexels, licenza libera): ritaglio, tono caldo, grana leggera, JPEG progressivo.
+// Prepara le foto (Pexels, licenza libera): ritaglio, tono caldo, colori pieni, grana leggerissima, JPEG progressivo.
 // Uso: node scripts/foto.mjs <cartella sorgenti>
 import sharp from "sharp";
 import path from "node:path";
@@ -21,9 +21,19 @@ const FOTO = [
   ["5273012", "cortese", 1300, 1950],
   ["30755942", "viti-vecchie", 2000, 1330],
   ["34666199", "filari", 2000, 1330],
+  // il vino nel bicchiere, uno per vino, più scaffale, infernot e tavola
+  ["15597345", "bicchiere-grignolino", 1400, 1750],
+  ["10075346", "bicchiere-barbera", 1400, 1750],
+  ["2448729", "bicchiere-superiore", 1400, 1750],
+  ["7458524", "bicchiere-dolcetto", 1400, 1750],
+  ["2584445", "bicchiere-cortese", 1400, 1750],
+  ["11976218", "bicchiere-metodo", 1400, 1750],
+  ["13570575", "scaffale", 2400, 1400],
+  ["31631253", "infernot", 2200, 1400],
+  ["15521441", "tavola", 2000, 1330],
 ];
 
-function grana(w, h, forza = 18) {
+function grana(w, h, forza = 9) {
   const buf = Buffer.alloc(w * h);
   for (let i = 0; i < buf.length; i++) buf[i] = 128 + Math.round((Math.random() - 0.5) * 2 * forza);
   return sharp(buf, { raw: { width: w, height: h, channels: 1 } }).png().toBuffer();
@@ -34,11 +44,13 @@ for (const [id, nome, w, h] of FOTO) {
     .resize(w, h, { fit: "cover", position: "attention" })
     // tono caldo e un filo più morbido: rossi su, blu giù
     .recomb([
-      [1.06, 0.02, 0],
-      [0.01, 1.0, 0],
-      [0, 0.02, 0.9],
+      [1.04, 0.01, 0],
+      [0, 1.0, 0],
+      [0, 0.01, 0.96],
     ])
-    .modulate({ saturation: 0.88, brightness: 1.0 })
+    // colori pieni e luminosi: il vino deve sembrare vino
+    .modulate({ saturation: 1.1, brightness: 1.04 })
+    .linear(1.06, -6)
     .toBuffer();
   await sharp(base)
     .composite([{ input: await grana(w, h), blend: "overlay" }])

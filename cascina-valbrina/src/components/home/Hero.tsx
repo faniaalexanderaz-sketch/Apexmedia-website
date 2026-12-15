@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { ArrowDown } from "@phosphor-icons/react";
+import { ArrowRight } from "@phosphor-icons/react";
 import { dopoIlGate, useScena } from "@/hooks/useScena";
 import { euro } from "@/lib/soldi";
 
@@ -58,12 +58,12 @@ export function Hero({ prezzoDa }: { prezzoDa: number }) {
             Barbera, Grignolino, Dolcetto, un Cortese e un metodo classico dalle colline del Casalese. Li puoi ordinare qui o assaggiare in cantina, nell&apos;infernot scavato nella pietra.
           </p>
           <div className="hero-dopo flex flex-wrap items-center gap-x-7 gap-y-3">
-            <Link href="/visita" className="btn btn-carta">
+            <Link href="/visita" className="btn btn-carta max-w-full text-center whitespace-normal">
               Prenota una degustazione · da {euro(prezzoDa, false)}
             </Link>
-            <a href="#vigneti" className="link inline-flex min-h-11 items-center gap-2 text-carta">
-              Esplora le vigne <ArrowDown size={16} weight="light" aria-hidden />
-            </a>
+            <Link href="/shop" className="link inline-flex min-h-11 items-center gap-2 font-medium text-carta">
+              Ordina i vini · da 12 € <ArrowRight size={16} weight="light" aria-hidden />
+            </Link>
           </div>
         </div>
       </div>

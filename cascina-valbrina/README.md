@@ -25,8 +25,11 @@ prenotazione delle visite. Cantina non reale: footer, badge "Demo · Apex Media"
 - **Test**: `npm test` (vitest): carrello, sconti cassa, spedizione, capienza, file .ics.
 - **Mappa**: il terreno inciso è servito statico da `/mappa/terreno.svg` e caricato quando la mappa si
   avvicina; `src/components/mappa/`.
-- **Foto**: Pexels (licenza libera), ritoccate con `scripts/foto.mjs` (toni caldi, grana). Unsplash
-  blocca i download automatici.
+- **Foto**: Pexels (licenza libera), ritoccate con `scripts/foto.mjs` (toni caldi, colori pieni, grana
+  leggerissima). Ogni vino ha la sua foto "nel bicchiere" (`foto` in `data/vini.ts`): sezione Vini, shop e
+  scheda. Mai bottiglie con etichette di marchi veri. Unsplash blocca i download automatici.
+- **Colori delle sezioni**: Vini su rosso Barbera, Visita su verde vigna, Wine club su rosso: il sito
+  deve sembrare acceso, non beige.
 
 ## Regole
 

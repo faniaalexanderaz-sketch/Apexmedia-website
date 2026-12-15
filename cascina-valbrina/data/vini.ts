@@ -25,6 +25,8 @@ export type Vino = {
   vetro: string;
   capsula: string;
   colore: string;
+  /** foto del vino nel bicchiere (Pexels, licenza libera) */
+  foto: string;
 };
 
 export const VINI: Vino[] = [
@@ -53,6 +55,7 @@ export const VINI: Vino[] = [
     vetro: "#2B2416",
     capsula: "#A44A3F",
     colore: "#9C3B33",
+    foto: "/foto/bicchiere-grignolino.jpg",
   },
   {
     slug: "barbera-d-asti",
@@ -79,6 +82,7 @@ export const VINI: Vino[] = [
     vetro: "#221C12",
     capsula: "#5E1A24",
     colore: "#5A1424",
+    foto: "/foto/bicchiere-barbera.jpg",
   },
   {
     slug: "barbera-superiore",
@@ -105,6 +109,7 @@ export const VINI: Vino[] = [
     vetro: "#1A150E",
     capsula: "#D9B65B",
     colore: "#4A1019",
+    foto: "/foto/bicchiere-superiore.jpg",
   },
   {
     slug: "dolcetto",
@@ -131,6 +136,7 @@ export const VINI: Vino[] = [
     vetro: "#241D14",
     capsula: "#4B5A2E",
     colore: "#4C1830",
+    foto: "/foto/bicchiere-dolcetto.jpg",
   },
   {
     slug: "cortese",
@@ -157,6 +163,7 @@ export const VINI: Vino[] = [
     vetro: "#B9B08A",
     capsula: "#D9B65B",
     colore: "#E4D27E",
+    foto: "/foto/bicchiere-cortese.jpg",
   },
   {
     slug: "metodo-classico",
@@ -183,6 +190,7 @@ export const VINI: Vino[] = [
     vetro: "#1E2A1A",
     capsula: "#F2EBDD",
     colore: "#E9D89A",
+    foto: "/foto/bicchiere-metodo.jpg",
   },
 ];
 
