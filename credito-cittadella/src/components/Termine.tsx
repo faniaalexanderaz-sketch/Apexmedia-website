@@ -2,13 +2,16 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { GLOSSARIO } from "@data/mutuo";
+import { GLOSSARIO_PRODOTTI } from "@data/prodotti";
+
+const PAROLE = [...GLOSSARIO, ...GLOSSARIO_PRODOTTI];
 
 /** Parola del glossario: un tocco apre la spiegazione semplice, Esc la chiude. */
 export function Termine({ t, children }: { t: string; children?: React.ReactNode }) {
   const [aperto, setAperto] = useState(false);
   const id = useId();
   const ref = useRef<HTMLSpanElement>(null);
-  const voce = GLOSSARIO.find((g) => g.termine === t);
+  const voce = PAROLE.find((g) => g.termine === t);
   useEffect(() => {
     if (!aperto) return;
     const fuori = (e: MouseEvent) => !ref.current?.contains(e.target as Node) && setAperto(false);

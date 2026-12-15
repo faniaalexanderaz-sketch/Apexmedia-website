@@ -12,6 +12,9 @@ export const COSTI = {
   incassoRata: 1.5,
 };
 
+/** Mutuo Primo Passo: sotto i 36 anni, prima casa. */
+export const PRIMO_PASSO = { sconto: 0.3, etaMax: 35 };
+
 export const LIMITI = {
   importoMin: 30000,
   importoMax: 600000,
