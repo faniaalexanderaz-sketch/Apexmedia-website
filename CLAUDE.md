@@ -181,6 +181,18 @@ latte #FAF7F2, espresso #141110, rame #B5562B, lavanda #C8C6E8 e acido #D4F25A s
 Disclaimer "Attività non reale" obbligatorio, sito `noindex`. Progetto Vercel `studio-nove` (root
 directory `studio-nove`).
 
+## Cascina Valbrina (`cascina-valbrina/`)
+
+Demo per il portfolio: cantina inventata a Vignale Monferrato (Barbera, Grignolino, Dolcetto, Cortese,
+metodo classico; 14 ettari in 8 parcelle). Next.js 16 + Tailwind v4 + GSAP + Lenis, niente database
+(Zustand + localStorage `cascina-valbrina-demo`). Firma: mappa incisa delle parcelle generata nel codice
+(`src/lib/terreno.ts`, `components/mappa/`). Leggi `cascina-valbrina/README.md` prima di toccarlo.
+Dati SOLO in `cascina-valbrina/data/`, importi in centesimi, test con `npm test`. Font SOLO Erode e
+Switzer, icone Phosphor Light. Colori: rosso Barbera #5E1A24, tufo #C9A57A, vigna #4B5A2E, carta
+#F2EBDD, inchiostro #1C1714, oro #D9B65B solo dettagli. Gate età e "Bevi responsabilmente" obbligatori,
+disclaimer "Cantina non reale", `noindex`. Progetto Vercel `cascina-valbrina` (root directory
+`cascina-valbrina`).
+
 ## Credito Cittadella (`credito-cittadella/`)
 
 Demo per il portfolio: filiale di una banca inventata nel centro di Alessandria (Palazzo Merlani) con

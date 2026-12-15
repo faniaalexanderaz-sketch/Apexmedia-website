@@ -144,4 +144,11 @@ export const showcase: ShowcaseItem[] = [
     url: "https://credito-cittadella.vercel.app",
     fallback: "credito",
   },
+  {
+    image: "/showcase/sito-19.jpg",
+    name: "Cascina Valbrina",
+    work: "Progetto dimostrativo: cantina con shop dei vini, degustazioni prenotabili e mappa delle vigne",
+    url: "https://cascina-valbrina.vercel.app",
+    fallback: "cascina",
+  },
 ];

@@ -1,0 +1,749 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Cascina Valbrina · token del "taccuino del vignaiolo"
+   I colori stanno qui e solo qui: i componenti usano le variabili.
+   ============================================================ */
+:root {
+  --rosso: #5e1a24; /* rosso Barbera: azioni, accenti */
+  --rosso-scuro: #46121a;
+  --tufo: #c9a57a; /* terra di tufo: superfici, mai testo su carta */
+  --vigna: #4b5a2e; /* verde vigna: filari, stati positivi */
+  --carta: #f2ebdd; /* carta vergata: fondo */
+  --carta-2: #e9dfcb; /* carta più spessa: pannelli */
+  --carta-3: #ddd0b6;
+  --inchiostro: #1c1714;
+  --inchiostro-2: #4a3f37; /* testo secondario: 8,5:1 su carta */
+  --matita: #6b5f55; /* annotazioni: 5,3:1 su carta */
+  --oro: #d9b65b; /* solo dettagli, mai testo su carta */
+  --linea: rgb(28 23 20 / 0.16);
+  --linea-forte: rgb(28 23 20 / 0.42);
+  --errore: #8f1d1d;
+
+  --f-titolo: var(--font-erode), "Iowan Old Style", Georgia, serif;
+  --f-testo: var(--font-switzer), "Helvetica Neue", Arial, sans-serif;
+
+  --ritmo: clamp(5rem, 11vw, 10rem);
+  --margine: clamp(1.25rem, 4vw, 3.5rem);
+  --header: 4.25rem;
+  --sicuro-basso: env(safe-area-inset-bottom, 0px);
+  --facile: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-rosso: var(--rosso);
+  --color-rosso-scuro: var(--rosso-scuro);
+  --color-tufo: var(--tufo);
+  --color-vigna: var(--vigna);
+  --color-carta: var(--carta);
+  --color-carta-2: var(--carta-2);
+  --color-carta-3: var(--carta-3);
+  --color-inchiostro: var(--inchiostro);
+  --color-inchiostro-2: var(--inchiostro-2);
+  --color-matita: var(--matita);
+  --color-oro: var(--oro);
+  --color-errore: var(--errore);
+  --font-titolo: var(--f-titolo);
+  --font-testo: var(--f-testo);
+}
+
+@layer components {
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header) + 1rem);
+  background: var(--carta);
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  margin: 0;
+  color: var(--inchiostro);
+  font-family: var(--f-testo);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* carta vergata: linee di vergatura fitte e filoni radi, appena visibili */
+  background-color: var(--carta);
+  background-image:
+    repeating-linear-gradient(0deg, rgb(28 23 20 / 0.018) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(28 23 20 / 0.035) 0 1px, transparent 1px 34px);
+}
+
+::selection {
+  background: var(--rosso);
+  color: var(--carta);
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--rosso);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.su-scuro :focus-visible {
+  outline-color: var(--oro);
+}
+
+.salta {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--inchiostro);
+  color: var(--carta);
+  transform: translateY(-200%);
+}
+.salta:not(:focus) {
+  clip-path: inset(50%);
+  opacity: 0;
+}
+.salta:focus {
+  transform: none;
+}
+
+/* ---------- tipografia ---------- */
+
+.titolo {
+  font-family: var(--f-titolo);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  font-feature-settings: "kern", "liga", "lnum";
+}
+.t-xxl {
+  font-size: clamp(3.1rem, 9.2vw, 9.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+.t-xl {
+  font-size: clamp(2.5rem, 6vw, 5.75rem);
+}
+.t-l {
+  font-size: clamp(1.9rem, 3.6vw, 3.25rem);
+  line-height: 1.04;
+}
+.t-m {
+  font-size: clamp(1.45rem, 2.2vw, 2rem);
+  line-height: 1.12;
+}
+.corsivo {
+  font-style: italic;
+  font-weight: 400;
+}
+/* annate e date: Erode corsivo con cifre tabellari */
+.annata {
+  font-family: var(--f-titolo);
+  font-style: italic;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.04em;
+}
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.occhiello {
+  font-family: var(--f-testo);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+/* annotazione "a matita": Erode corsivo sottile, leggermente storto */
+.matita {
+  font-family: var(--f-titolo);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--matita);
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.lead {
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  line-height: 1.55;
+  color: var(--inchiostro-2);
+}
+.prosa p + p {
+  margin-top: 1em;
+}
+
+/* ---------- strutture ---------- */
+
+.contenitore {
+  width: 100%;
+  max-width: 92rem;
+  margin-inline: auto;
+  padding-inline: var(--margine);
+}
+.sezione {
+  padding-block: var(--ritmo);
+}
+.filo {
+  border: 0;
+  height: 1px;
+  background: var(--linea);
+}
+/* riga tratteggiata a mano, come le quote sulla mappa */
+.filo-quota {
+  height: 1px;
+  background-image: linear-gradient(90deg, var(--linea-forte) 0 6px, transparent 6px 10px);
+  background-size: 10px 1px;
+}
+
+/* ---------- bottoni ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.25s var(--facile),
+    color 0.25s var(--facile),
+    border-color 0.25s var(--facile),
+    transform 0.25s var(--facile);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-rosso {
+  background: var(--rosso);
+  color: var(--carta);
+}
+.btn-rosso:hover {
+  background: var(--rosso-scuro);
+}
+.btn-linea {
+  border-color: var(--inchiostro);
+  color: var(--inchiostro);
+  background: transparent;
+}
+.btn-linea:hover {
+  background: var(--inchiostro);
+  color: var(--carta);
+}
+.btn-carta {
+  background: var(--carta);
+  color: var(--inchiostro);
+}
+.btn-carta:hover {
+  background: #fff8ea;
+}
+.btn-piccolo {
+  min-height: 44px;
+  padding: 0.55rem 1.05rem;
+  font-size: 0.9375rem;
+}
+.btn-icona {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--linea-forte);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.btn-icona:hover {
+  background: var(--carta-2);
+}
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--linea-forte);
+  transition: text-decoration-color 0.2s;
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- moduli ---------- */
+
+.campo {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+.campo > span:first-child {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--linea-forte);
+  border-radius: 6px;
+  background: rgb(255 252 244 / 0.7);
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.input:hover {
+  border-color: var(--inchiostro-2);
+}
+.input:focus-visible {
+  outline: 2px solid var(--rosso);
+  outline-offset: 1px;
+  background: #fffcf4;
+}
+.input[aria-invalid="true"] {
+  border-color: var(--errore);
+}
+textarea.input {
+  min-height: 6.5rem;
+  resize: vertical;
+}
+.errore {
+  color: var(--errore);
+  font-size: 0.875rem;
+}
+.scelta {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.scelta input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.2rem;
+  accent-color: var(--rosso);
+  flex: none;
+}
+/* pillole a scelta singola (lingua, formula, consegna) */
+.pillola {
+  position: relative;
+}
+.pillola input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+}
+.pillola > span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--linea-forte);
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.pillola input:checked + span {
+  border-color: var(--rosso);
+  background: rgb(94 26 36 / 0.07);
+  box-shadow: inset 0 0 0 1px var(--rosso);
+}
+.pillola input:focus-visible + span {
+  outline: 2px solid var(--rosso);
+  outline-offset: 2px;
+}
+
+/* ---------- carta incisa: bordi e cornici ---------- */
+
+.cornice {
+  border: 1px solid var(--linea-forte);
+  outline: 1px solid var(--linea);
+  outline-offset: 4px;
+}
+.foto {
+  position: relative;
+  overflow: hidden;
+  background: var(--carta-3);
+}
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.didascalia {
+  font-size: 0.8125rem;
+  color: var(--matita);
+  font-style: italic;
+  font-family: var(--f-titolo);
+}
+
+/* ---------- movimento ---------- */
+
+/* gli elementi che entrano allo scroll partono visibili: GSAP li nasconde solo se gira */
+[data-righe] .riga-in {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+html[data-movimento="ridotto"] *,
+html[data-movimento="ridotto"] *::before,
+html[data-movimento="ridotto"] *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- gate dell'età ---------- */
+html[data-eta="ok"] .gate {
+  display: none;
+}
+html:not([data-eta="ok"]) body.ha-gate {
+  overflow: hidden;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- bottiglie: finta rotazione ---------- */
+.bottiglia {
+  overflow: visible;
+  transition: transform 0.7s var(--facile);
+  transform-origin: 50% 96%;
+}
+.bottiglia-etichetta,
+.bottiglia-riflesso {
+  transition: transform 0.8s var(--facile);
+}
+.ruota:hover .bottiglia,
+.ruota:focus-within .bottiglia {
+  transform: rotate(-2.5deg) translateY(-6px);
+}
+.ruota:hover .bottiglia-etichetta,
+.ruota:focus-within .bottiglia-etichetta {
+  transform: translateX(-11px);
+}
+.ruota:hover .bottiglia-riflesso,
+.ruota:focus-within .bottiglia-riflesso {
+  transform: translateX(16px);
+}
+
+/* titolo dell'hero: nascosto solo se GSAP lo farà entrare; dopo 3 s compare comunque */
+html.anima #hero-titolo {
+  visibility: hidden;
+  animation: cv-mostra 0s 3s forwards;
+}
+@keyframes cv-mostra {
+  to {
+    visibility: visible;
+  }
+}
+
+/* ---------- mappa incisa ---------- */
+.mappa {
+  overflow: visible;
+  --z: 1;
+}
+.controscala {
+  transform: scale(calc(1 / var(--z)));
+}
+.mappa .terreno path {
+  fill: none;
+  stroke: var(--inchiostro);
+}
+.mappa .tratteggio {
+  stroke-width: calc(0.55px / var(--z));
+  stroke-opacity: 0.5;
+}
+.mappa .livello {
+  stroke-width: calc(0.6px / var(--z));
+  stroke-opacity: 0.75;
+}
+.mappa .livello.maestra {
+  stroke-width: calc(1.15px / var(--z));
+  stroke-opacity: 0.95;
+}
+.mappa .boschi {
+  stroke-width: calc(0.6px / var(--z));
+  stroke-opacity: 0.7;
+}
+.mappa .rio {
+  stroke-width: calc(0.9px / var(--z));
+  stroke-dasharray: calc(7px / var(--z)) calc(3px / var(--z)) calc(1px / var(--z)) calc(3px / var(--z));
+}
+.mappa .strada-bordo {
+  stroke-width: calc(4px / var(--z));
+}
+.mappa .strada {
+  stroke: var(--carta) !important;
+  stroke-width: calc(2.4px / var(--z));
+}
+.parcella {
+  cursor: pointer;
+  outline: none;
+}
+.parcella-fondo {
+  fill: var(--carta);
+  transition: fill 0.4s;
+}
+.parcella-filari {
+  fill: none;
+  stroke: var(--vigna);
+  stroke-width: calc(0.7px / var(--z));
+}
+.parcella-bordo {
+  fill: none;
+  stroke: var(--rosso);
+  stroke-width: calc(1.1px / var(--z));
+  transition: stroke-width 0.3s;
+}
+.parcella:hover .parcella-fondo,
+.parcella:focus-visible .parcella-fondo {
+  fill: #ead9bf;
+}
+.parcella:focus-visible .parcella-bordo {
+  stroke-width: calc(3px / var(--z));
+}
+.parcella.attiva .parcella-fondo {
+  fill: #ecdcc6;
+}
+.parcella.attiva .parcella-bordo {
+  stroke-width: calc(2px / var(--z));
+}
+.parcella .parcella-forma,
+.parcella .etichetta-mappa {
+  transition: opacity 0.5s;
+}
+.parcella.spenta .parcella-forma {
+  opacity: 0.45;
+}
+.parcella.spenta .etichetta-mappa {
+  opacity: 0.4;
+}
+.numero-fondo {
+  fill: var(--carta);
+  stroke: var(--rosso);
+  stroke-width: 0.8px;
+}
+.numero {
+  font-family: var(--f-titolo);
+  font-style: italic;
+  font-size: 12px;
+  fill: var(--rosso);
+}
+.cima {
+  fill: var(--inchiostro);
+}
+.nome-luogo {
+  font-family: var(--f-titolo);
+  font-style: italic;
+  font-size: 13px;
+  fill: var(--inchiostro);
+  paint-order: stroke;
+  stroke: var(--carta);
+  stroke-width: 3px;
+}
+.quota-luogo {
+  font-family: var(--f-testo);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  fill: var(--inchiostro-2);
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke;
+  stroke: var(--carta);
+  stroke-width: 3px;
+}
+.nota-mappa {
+  font-family: var(--f-titolo);
+  font-style: italic;
+  font-size: 11px;
+  fill: var(--matita);
+  paint-order: stroke;
+  stroke: var(--carta);
+  stroke-width: 3px;
+}
+.casa {
+  fill: var(--rosso);
+}
+.casa-tetto {
+  fill: none;
+  stroke: var(--rosso);
+  stroke-width: 1.2px;
+}
+.lista-parcelle {
+  scrollbar-width: none;
+}
+.lista-parcelle::-webkit-scrollbar {
+  display: none;
+}
+.scheda-entra {
+  animation: scheda-entra 0.6s var(--facile) both;
+}
+@keyframes scheda-entra {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+
+/* ---------- prenotazione: calendario e biglietto ---------- */
+
+.giorno {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(2.75rem, 7vw, 3.5rem);
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+  font-size: 1rem;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.giorno[data-stato="libero"] {
+  background: rgb(255 252 244 / 0.75);
+  border-color: var(--linea-forte);
+}
+.giorno[data-stato="ultimi"] {
+  background: rgb(255 252 244 / 0.75);
+  border: 1.5px solid var(--rosso);
+}
+.giorno[data-stato="ultimi"]::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rosso);
+}
+.giorno[data-stato="pieno"] {
+  color: var(--matita);
+  text-decoration: line-through;
+}
+.giorno[data-stato="chiuso"],
+.giorno[data-stato="fuori-stagione"],
+.giorno[data-stato="passato"] {
+  color: rgb(28 23 20 / 0.32);
+  border-color: transparent;
+}
+.giorno:not(:disabled):hover {
+  border-color: var(--inchiostro);
+}
+.giorno[aria-pressed="true"] {
+  background: var(--rosso);
+  border-color: var(--rosso);
+  color: var(--carta);
+}
+.giorno[aria-pressed="true"]::after {
+  background: var(--carta);
+}
+.giorno:focus-visible {
+  outline: 2px solid var(--rosso);
+  outline-offset: 2px;
+}
+.segno {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid var(--linea-forte);
+  background: rgb(255 252 244 / 0.75);
+}
+.segno[data-stato="ultimi"] {
+  border: 1.5px solid var(--rosso);
+}
+.segno[data-stato="pieno"] {
+  background: linear-gradient(to top right, transparent 46%, var(--matita) 48% 52%, transparent 54%);
+}
+.segno[data-stato="chiuso"] {
+  border-color: transparent;
+  background: rgb(28 23 20 / 0.08);
+}
+.cartolina {
+  position: relative;
+  padding: 1.75rem;
+  background: #fbf6ea;
+  border: 1px solid var(--linea-forte);
+  box-shadow: 0 1px 0 var(--linea), 0 18px 40px -24px rgb(28 23 20 / 0.45);
+}
+.cartolina::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--linea);
+  pointer-events: none;
+}
+.francobollo {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 5.25rem;
+  color: var(--rosso);
+  background: var(--carta);
+  border: 2px dotted var(--rosso);
+  outline: 1px solid var(--rosso);
+  outline-offset: -7px;
+  transform: rotate(3deg);
+}
+}
