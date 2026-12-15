@@ -159,6 +159,17 @@ commessa (solo cassa). Font SOLO Spline Sans e Spline Sans Mono; icone solo Phos
 Vietati: gradienti viola-blu, glassmorphism, emoji, recensioni o numeri che non tornano. Sito `noindex`.
 Progetto Vercel `banco-galimberti` (root directory `banco-galimberti`).
 
+## Studio N°9 (`studio-nove/`)
+
+Demo per il portfolio: salone di parrucchieri unisex inventato ad Alessandria (Via Dante 9), colore e
+tagli, stile "editoriale di moda". Next.js 16 + Tailwind 4 + GSAP + Lenis, nessun database
+(prenotazioni e consulenze in localStorage, .ics vero, PNG del colore). Leggi `studio-nove/README.md`
+prima di toccarlo. Agenda a fasi in `src/lib/agenda.ts` (durante la posa lo stylist è libero) con test
+vitest (`npm test`). Contenuti SOLO in `studio-nove/data/`. Font SOLO Bodoni Moda e Karla. Colori:
+latte #FAF7F2, espresso #141110, rame #B5562B, lavanda #C8C6E8 e acido #D4F25A solo come piccoli fondi.
+Disclaimer "Attività non reale" obbligatorio, sito `noindex`. Progetto Vercel `studio-nove` (root
+directory `studio-nove`).
+
 ## Studio (`/studio`)
 
 L'area riservata del titolare: ufficio 3D degli agenti AI, conti, clienti e
@@ -280,15 +291,3 @@ rendono di più. Le visite di infoapex.eu le conta il sito stesso senza cookie:
 `lib/studio/andamento.ts` li riassume per `api/studio/numeri`. Il browser del
 titolare non viene contato (lo Studio scrive `apex-titolare` in localStorage).
 Instagram e social: non ancora collegati (servono gli account su Zernio).
-
-
-## Studio N°9 (`studio-nove/`)
-
-Demo per il portfolio: salone di parrucchieri unisex inventato ad Alessandria (Via Dante 9), colore e
-tagli, stile "editoriale di moda". Next.js 16 + Tailwind 4 + GSAP + Lenis, nessun database
-(prenotazioni e consulenze in localStorage, .ics vero, PNG del colore). Leggi `studio-nove/README.md`
-prima di toccarlo. Agenda a fasi in `src/lib/agenda.ts` (durante la posa lo stylist è libero) con test
-vitest (`npm test`). Contenuti SOLO in `studio-nove/data/`. Font SOLO Bodoni Moda e Karla. Colori:
-latte #FAF7F2, espresso #141110, rame #B5562B, lavanda #C8C6E8 e acido #D4F25A solo come piccoli fondi.
-Disclaimer "Attività non reale" obbligatorio, sito `noindex`. Progetto Vercel `studio-nove` (root
-directory `studio-nove`).

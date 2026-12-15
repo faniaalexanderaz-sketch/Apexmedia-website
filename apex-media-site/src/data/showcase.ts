@@ -102,4 +102,32 @@ export const showcase: ShowcaseItem[] = [
     url: "https://kinetica-demo.vercel.app",
     fallback: "kinetica",
   },
+  {
+    image: "/showcase/sito-13.jpg",
+    name: "Tondo",
+    work: "Progetto dimostrativo: ordini online di una pizzeria, dal configuratore al tracking",
+    url: "https://tondo-pizza.vercel.app",
+    fallback: "tondo",
+  },
+  {
+    image: "/showcase/sito-14.jpg",
+    name: "Studio N°9",
+    work: "Progetto dimostrativo: salone di parrucchieri con prenotazione a tempi di posa",
+    url: "https://studio-nove.vercel.app",
+    fallback: "studio-nove",
+  },
+  {
+    image: "/showcase/sito-15.jpg",
+    name: "Tanaro Case",
+    work: "Progetto dimostrativo: CRM immobiliare con match automatico tra clienti e case",
+    url: "https://tanaro-case.vercel.app",
+    fallback: "tanaro-case",
+  },
+  {
+    image: "/showcase/sito-16.jpg",
+    name: "Banco · Bottega Galimberti",
+    work: "Progetto dimostrativo: cassa, fatture e conti per una gastronomia",
+    url: "https://banco-galimberti.vercel.app",
+    fallback: "banco",
+  },
 ];
