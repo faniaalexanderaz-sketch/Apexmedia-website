@@ -331,3 +331,14 @@ rendono di più. Le visite di infoapex.eu le conta il sito stesso senza cookie:
 `lib/studio/andamento.ts` li riassume per `api/studio/numeri`. Il browser del
 titolare non viene contato (lo Studio scrive `apex-titolare` in localStorage).
 Instagram e social: non ancora collegati (servono gli account su Zernio).
+
+## Studio Dentistico Moro & Associati (`studio-moro/`)
+
+Demo per il portfolio: studio dentistico inventato ad Alessandria (Corso Roma 41, 4 dentisti, 2 igieniste).
+Next.js 16 + Tailwind v4 + GSAP (SplitText, ScrollTrigger, Flip) + Lenis; React Three Fiber SOLO per il dente
+in sezione (`src/components/dente/`, caricato in lazy, fallback SVG). Niente database: `localStorage`
+(`studio-moro-demo`). Leggi `studio-moro/README.md` prima di toccarlo. Contenuti SOLO in `studio-moro/data/`,
+agenda e rate in `src/lib/` con test (`npm test`). Font SOLO Red Hat Display e Red Hat Text, icone solo
+Phosphor Light. Colori: bosco #0F2E25, porcellana #F4F1EC, salvia #C9D8CC, corallo #E98A6B solo azioni,
+grafite #1F2421. Vietati: prima/dopo, promesse di risultato, recensioni, sconti. Sito `noindex`.
+Progetto Vercel `studio-moro` (root directory `studio-moro`).

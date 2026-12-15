@@ -151,4 +151,11 @@ export const showcase: ShowcaseItem[] = [
     url: "https://cascina-valbrina.vercel.app",
     fallback: "cascina",
   },
+  {
+    image: "/showcase/sito-20.jpg",
+    name: "Studio Dentistico Moro",
+    work: "Progetto dimostrativo: studio dentistico con prezzi chiari, preventivo a rate e prenotazione online",
+    url: "https://studio-moro.vercel.app",
+    fallback: "moro",
+  },
 ];
