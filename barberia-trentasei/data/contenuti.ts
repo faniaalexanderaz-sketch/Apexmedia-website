@@ -1,10 +1,11 @@
 // Testi delle sezioni che non sono listino, barbieri o lavori.
 
-export const RITUALE = [
-  { nome: "Lavaggio", testo: "Acqua calda e shampoo: i capelli puliti si tagliano meglio, e tu intanto stacchi.", foto: "/img/rituale-lavaggio.webp", alt: "Testa sotto il getto del lavandino, con un asciugamano sulla fronte" },
-  { nome: "Taglio", testo: "Forbice o macchinetta, lo decidiamo insieme guardando lo specchio.", foto: "/img/rituale-taglio.webp", alt: "Barbiere che taglia a forbice sopra un pettine" },
-  { nome: "Barba con panno caldo", testo: "Due minuti di panno caldo e il rasoio scorre senza tirare.", foto: "/img/rituale-panno.webp", alt: "Mani che premono un panno caldo sul viso di un cliente in poltrona" },
-  { nome: "Rifinitura", testo: "Contorni a rasoio, un velo di pomata opaca, specchio dietro la nuca. Fatto.", foto: "/img/rituale-rifinitura.webp", alt: "Rasoio a mano libera che rifinisce il contorno sopra l'orecchio" },
+/** I cinquanta minuti di un taglio + barba, divisi in quattro tempi (da, a in minuti). */
+export const TEMPI = [
+  { nome: "Lavaggio", da: 0, a: 5, testo: "Acqua calda e shampoo. I capelli puliti si tagliano meglio, e tu intanto stacchi.", foto: "/img/t-lavaggio.webp", alt: "Acqua che scorre sulla testa di un cliente, con un asciugamano sulla fronte" },
+  { nome: "Taglio", da: 5, a: 30, testo: "Forbice o macchinetta: lo decidiamo insieme, guardando lo specchio.", foto: "/img/t-taglio.webp", alt: "Mani tatuate che tagliano a forbice sopra un pettine" },
+  { nome: "Panno caldo", da: 30, a: 45, testo: "Due minuti di panno caldo, poi il rasoio scorre senza tirare.", foto: "/img/t-panno.webp", alt: "Mani che premono un panno caldo sul viso di un cliente" },
+  { nome: "Rifinitura", da: 45, a: 50, testo: "Contorni a rasoio, un velo di pomata opaca, specchio dietro la nuca. Fatto.", foto: "/img/t-rifinitura.webp", alt: "Rasoio che rifinisce il contorno sopra l'orecchio" },
 ];
 
 export const FAQ = [

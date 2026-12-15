@@ -3,33 +3,31 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { LOCALE } from "@data/locale";
-import { Palo } from "./Grafica";
 import { useStato } from "./Stato";
 
-// Il cassetto si scarica solo la prima volta che serve: la pagina parte più leggera.
-// Mentre arriva, il palo fa da caricamento.
-const Cassetto = dynamic(() => import("./prenota/Cassetto"), {
+// Il pannello di prenotazione si scarica solo la prima volta che serve: la pagina parte più leggera.
+
+const Prenota = dynamic(() => import("./prenota/Prenota"), {
   ssr: false,
   loading: () => (
-    <div className="cassetto-carica" role="status">
-      <Palo />
-      <span>Apro l&apos;agenda…</span>
+    <div className="prenota-carica mono" role="status">
+      Apro l&apos;agenda…
     </div>
   ),
 });
 
-export function CassettoPigro() {
+export function PrenotaPigra() {
   const { aperto } = useStato();
   const [serve, setServe] = useState(false);
   if (aperto && !serve) setServe(true);
-  return serve ? <Cassetto /> : null;
+  return serve ? <Prenota /> : null;
 }
 
 /** Badge "Demo · Apex Media": piccolo, in basso a sinistra, apre un mini pannello. */
 export function BadgeApex() {
   const [aperto, setAperto] = useState(false);
   const [nascosto, setNascosto] = useState(false);
-  // Sul telefono compare solo dopo l'hero: non copre mai il bottone "Prenota".
+  // Compare solo dopo l'hero: non copre mai i prezzi né il bottone "Prenota".
   const [dopoHero, setDopoHero] = useState(false);
   const pannello = useRef<HTMLDivElement>(null);
   const bottone = useRef<HTMLButtonElement>(null);
@@ -72,7 +70,7 @@ export function BadgeApex() {
       {aperto && (
         <div className="apex-pannello" ref={pannello} id="apex-pannello" role="region" aria-label="Apex Media">
           <p className="apex-titolo">Vuoi un sito così per il tuo salone?</p>
-          <p>Prenotazioni online incluse: agenda per ogni collaboratore, listino, gift card. Disegnato su misura, non da un modello.</p>
+          <p>Prenotazioni online incluse: agenda per ogni collaboratore, listino con le durate, promemoria nel calendario. Disegnato su misura, non da un modello.</p>
           <a className="apex-link" href={LOCALE.apex} target="_blank" rel="noopener">
             Parliamone su infoapex.eu
           </a>

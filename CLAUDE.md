@@ -97,13 +97,24 @@ obbligatorio, `noindex` salvo `INDICIZZA=1`.
 
 ## Barberia Trentasei (`barberia-trentasei/`)
 
-Demo per il portfolio: barberia inventata ad Alessandria, due barbieri (Davide e Samir), Next.js 16 +
-GSAP + Lenis, nessun database (prenotazione finta in localStorage, file .ics vero, gift card PNG).
-Leggi `barberia-trentasei/README.md` prima di toccarlo. Contenuti SOLO in `barberia-trentasei/data/`.
-Colori: verde #1E4D3A, mattone #B23A2B, senape #E0A526, azzurro #8FB8C9, crema #F3EADB, inchiostro
-#191714. Le foto prima/dopo vanno sostituite con quelle reali del cliente. Disclaimer "Attività non
-reale" obbligatorio, sito `noindex`. Progetto Vercel `barberia-trentasei` (root directory
-`barberia-trentasei`), nel portfolio di infoapex.eu come slug `barberia`.
+Demo per il portfolio: barberia inventata ad Alessandria (Davide e Samir), rifatta a dicembre 2026 in
+stile "kinetic editorial" bianco e nero: Big Shoulders (titoli enormi maiuscoli), Space Mono (prezzi,
+orari), Hanken Grotesk (testi); nero #0C0C0C, osso #ECE6DA, rosso #E0301E solo accento. Foto B/N con
+grana. GSAP + Lenis: titolo per lettere, nastro legato allo scroll, foto che segue il cursore nel listino,
+lavori in scroll orizzontale pinnato, prenotazione a schermo intero (localStorage, .ics vero). Scartato
+da Alex: carte figurine colorate dei barbieri e sezioni a colori pieni. Leggi `barberia-trentasei/README.md`
+prima di toccarlo. Contenuti SOLO in `barberia-trentasei/data/`. Disclaimer "Attività non reale", `noindex`.
+Progetto Vercel `barberia-trentasei`, online su barberia-trentasei.vercel.app, nel portfolio (slug `barberia`).
+
+## Netto Barberia (`netto-barberia/`)
+
+Seconda demo barberia, volutamente opposta a Trentasei: minimale e moderna, "studio di architettura".
+Corso Roma 88 ad Alessandria, Luca e Matteo. Instrument Serif (titoli, seconda riga in corsivo), Geist,
+Geist Mono; carta #F4F1EC, pietra #D9D3C9, carbone #1B1B1A, oliva #5B6B4F pochissimo; linee 1px,
+niente card. Prenotazione in pagina in 4 passi (localStorage, .ics vero). Leggi `netto-barberia/README.md`
+prima di toccarlo. Contenuti SOLO in `netto-barberia/data/`. Disclaimer "Attività non reale", `noindex`.
+Progetto Vercel `netto-barberia`, online su netto-barberia.vercel.app, nel portfolio (slug `netto`).
+Regola per demo della stessa categoria: stili, font, colori e struttura completamente diversi.
 
 ## Kinetica (`kinetica/`)
 
