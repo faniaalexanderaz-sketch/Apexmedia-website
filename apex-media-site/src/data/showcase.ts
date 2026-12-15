@@ -144,4 +144,11 @@ export const showcase: ShowcaseItem[] = [
     url: "https://credito-cittadella.vercel.app",
     fallback: "credito",
   },
+  {
+    image: "/showcase/sito-19.jpg",
+    name: "Studio Dentistico Moro",
+    work: "Progetto dimostrativo: studio dentistico con prezzi chiari, preventivo a rate e prenotazione online",
+    url: "https://studio-moro.vercel.app",
+    fallback: "moro",
+  },
 ];

@@ -199,4 +199,14 @@ export const portfolio: PortfolioItem[] = [
     caption: "Credito Cittadella — progetto dimostrativo con prenotazioni e area clienti",
     shots: { ...shot("credito"), full: { src: "/work/credito-full.webp", width: 1200, height: 3547 } },
   },
+  {
+    slug: "moro",
+    name: "Studio Dentistico Moro & Associati",
+    sector: "Progetto dimostrativo: studio dentistico con 4 dentisti e 2 igieniste ad Alessandria",
+    work: "Sito che toglie i dubbi prima della visita: prezzi indicativi, preventivo con le rate, prossimo posto libero sempre in vista, prenotazione in 5 passi e percorso per le urgenze",
+    url: "https://studio-moro.vercel.app",
+    domain: "studio-moro.vercel.app",
+    caption: "Studio Moro — progetto dimostrativo con prenotazioni e preventivo a rate",
+    shots: { ...shot("moro"), full: { src: "/work/moro-full.webp", width: 1200, height: 12052 } },
+  },
 ];
