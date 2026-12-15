@@ -353,3 +353,42 @@ prova sulla pelle). Contenuti SOLO in `src/data.js` e `src/flash.js`. Foto Higgs
 Gotisch + Grenze. Progetto Vercel `apex-demo-ago-e-carta` (root `ago-e-carta`), online su
 ago-e-carta.vercel.app. Disclaimer "Attività non reale", `noindex`. Fa parte del rifacimento dei 5 demo
 (ordine: Ago & Carta, Colata, Stanza 17, Diottria, Marengo): ogni sito ha un'ossatura diversa.
+
+## Colata (`colata/`)
+
+Demo per il portfolio, rifatta a dicembre 2026: gelateria inventata ad Alessandria (Via dei Guasco 18). Il sito è
+"la vetrina del bancone": 18 vaschette ritagliate in fila, scorrimento orizzontale con inerzia, gusto in primo
+piano, coppetta con fisica vera (matter.js), titoli che colano (shader WebGL in `src/melt.js`), ordine vaschette
+in 4 passi con .ics. Vite + GSAP. Contenuti SOLO in `src/data.js`. Font Shrikhand + Chivo. Foto Higgsfield in
+`public/assets/img/` (prompt in `CREDITS.md`). Leggi `colata/README.md` prima di toccarlo. Progetto Vercel
+`apex-demo-colata` (root `colata`, senza collegamento GitHub: il repo ha già 25 progetti, si pubblica con
+`create_deployment` + gitSource), dominio colata-gelato.vercel.app. Niente ombre `filter: drop-shadow` sulle
+vaschette (pesano mentre la vetrina scorre).
+
+## Stanza 17 (`stanza-17/`)
+
+Demo per il portfolio, rifatta a dicembre 2026: escape room inventata ad Alessandria (Via dei Mercanti 17). "La
+stanza è il sito": panorama buio esplorato in orizzontale con una torcia WebGL (`src/torch.js`), gli oggetti
+(fascicolo, orologio, mappa, schedario, porta) aprono i contenuti, la porta si apre con 3 prove (lucchetto 7319,
+cifrario con spostamento 17, chiave nascosta) o con "salta"; dietro c'è la prenotazione in 5 passi con .ics.
+Contenuti SOLO in `src/data.js`. Font Courier Prime + Special Elite. Leggi `stanza-17/README.md`. Progetto Vercel
+`apex-demo-stanza-17` (root `stanza-17`, senza collegamento GitHub), dominio stanza-17.vercel.app.
+
+## Diottria (`diottria/`)
+
+Demo per il portfolio, rifatta a dicembre 2026: ottica inventata ad Alessandria (Via Milano 41). "Rivista
+sfogliata in orizzontale" (ScrollTrigger pinnato + Lenis), lente di prova WebGL2 al centro (`src/lente.js`: foto
+nitide dentro, sfocate fuori; il testo resta DOM e nitido; a lente tolta il WebGL va in pausa), indice = tavola
+ottotipica, prova montature su ritratto, gioco "Quanto vedi?", prenotazione con .ics. Contenuti SOLO in
+`src/data.js`. Font Atkinson Hyperlegible + Big Shoulders Display. Leggi `diottria/README.md`. Progetto Vercel
+`apex-demo-ottica-diottria` (root `diottria`), dominio diottria.vercel.app. La lente deve restare leggera:
+calcoli solo dove servono, risoluzione max 1.5, niente letture di layout dopo le scritture.
+
+## Autoscuola Marengo (`marengo/`)
+
+Demo per il portfolio, rifatta a dicembre 2026: autoscuola inventata ad Alessandria (Spalto Marengo 52). "Si
+guida": strada 3D al tramonto (three.js in lazy, `src/world.js`), lo scroll fa avanzare l'auto, i cartelli
+stradali sono le sezioni, il quiz è un incrocio con bivi Vero/Falso, l'iscrizione è all'"Arrivo"; "Salta
+l'esperienza" apre il libretto statico (anche fallback). Contenuti SOLO in `src/data.js`. Font Overpass +
+Overpass Mono. Leggi `marengo/README.md`. Progetto Vercel `apex-demo-marengo` (root `marengo`, senza
+collegamento GitHub), dominio autoscuola-marengo.vercel.app.
