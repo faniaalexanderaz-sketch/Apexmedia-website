@@ -515,6 +515,19 @@ details[open] > summary .plus-icon {
   }
 }
 
+/* ---------- Il test: ogni schermata entra da destra ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .test-entra {
+    animation: test-entra 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+@keyframes test-entra {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
 /* ---------- "Ogni euro investito, misurato.": etichette accanto ai blocchi 3D ---------- */
 .channel-label {
   position: absolute;

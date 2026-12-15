@@ -1,38 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { site } from "@/data/site";
+import { useDopoHero } from "@/lib/useDopoHero";
 
-/** Barra fissa in basso su mobile: appare dopo l’hero, sparisce su contatti e footer. */
+/** Barra fissa in basso su mobile: porta al test. Appare dopo l’hero, sparisce su test, contatti e footer. */
 export function MobileCtaBar() {
-  const [show, setShow] = useState(false);
-
-  useEffect(() => {
-    const hero = document.querySelector("[data-hero]");
-    const hide = [
-      document.getElementById("contatti"),
-      document.querySelector("[data-footer]"),
-    ].filter(Boolean) as Element[];
-    if (!hero) return;
-    const state = { heroVisible: true, hiddenZone: 0 };
-    const update = () => setShow(!state.heroVisible && state.hiddenZone === 0);
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const en of entries) {
-          if (en.target === hero) state.heroVisible = en.isIntersecting;
-          else state.hiddenZone += en.isIntersecting ? 1 : -1;
-        }
-        state.hiddenZone = Math.max(0, state.hiddenZone);
-        update();
-      },
-      { threshold: 0.05 },
-    );
-    io.observe(hero);
-    hide.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
+  const show = useDopoHero(["#test", "#contatti", "[data-footer]"]);
 
   return (
     <div
@@ -43,12 +18,12 @@ export function MobileCtaBar() {
     >
       <div className="flex items-center gap-3">
         <Button
-          href="#contatti"
+          href="#test"
           className="flex-1"
           data-track="click_cta"
-          data-track-posizione="barra-mobile"
+          data-track-posizione="barra-mobile-test"
         >
-          Prenota la call
+          Fai il test: quale pacchetto?
         </Button>
         <a
           href={site.whatsappUrl}

@@ -8,12 +8,13 @@ import { Showcase } from "@/components/sections/Showcase";
 import { Work } from "@/components/sections/Work";
 import { Servizi } from "@/components/sections/Servizi";
 import { Method } from "@/components/sections/Method";
-import { Pricing } from "@/components/sections/Pricing";
+import { Test } from "@/components/sections/Test";
 import { Team } from "@/components/sections/Team";
 import { Faq } from "@/components/sections/Faq";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 import { MobileCtaBar } from "@/components/MobileCtaBar";
+import { BottoneTest } from "@/components/BottoneTest";
 import { CustomCursor } from "@/components/CustomCursor";
 import { showTeam } from "@/data/team";
 
@@ -36,6 +37,9 @@ export default function Home() {
           <ServicesMarquee />
         </Suspense>
         <Suspense>
+          <Test />
+        </Suspense>
+        <Suspense>
           <Impact />
         </Suspense>
         <Suspense>
@@ -51,19 +55,17 @@ export default function Home() {
           <Method numero="03" />
         </Suspense>
         <Suspense>
-          <Pricing numero="04" />
-        </Suspense>
-        <Suspense>
           <Team />
-          <Faq numero={showTeam ? "06" : "05"} />
+          <Faq numero={showTeam ? "05" : "04"} />
         </Suspense>
         <Suspense>
-          <Contact numero={showTeam ? "07" : "06"} />
+          <Contact numero={showTeam ? "06" : "05"} />
         </Suspense>
       </main>
       <Suspense>
         <Footer />
         <MobileCtaBar />
+        <BottoneTest />
         <CustomCursor />
       </Suspense>
     </>

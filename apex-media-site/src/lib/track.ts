@@ -19,7 +19,9 @@ export type EventName =
   | "click_instagram"
   | "click_portfolio"
   | "click_pacchetto"
-  | "click_cta";
+  | "click_cta"
+  | "test_iniziato"
+  | "test_completato";
 
 /**
  * Un solo punto d’ingresso: Vercel Analytics sempre (senza cookie);
