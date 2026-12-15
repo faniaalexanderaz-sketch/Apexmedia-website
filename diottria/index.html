@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ottica Diottria · Alessandria (demo)</title>
+<meta name="claude:search" content="Sito dimostrativo di un'ottica inventata ad Alessandria, fatto come una rivista di moda sfogliata in orizzontale: scorrendo le doppie pagine girano di lato. Una lente di prova al centro dello schermo mette a fuoco e colora le foto (shader WebGL), il menu è una tavola ottotipica. Prova montature su un ritratto vero, gioco Quanto vedi, esame della vista, lenti spiegate, prenotazione con file .ics. Portfolio di una web agency.">
+<meta name="description" content="Ottica Diottria, Via Milano 41, Alessandria: esame della vista in 30 minuti, settecento montature, laboratorio lenti. Demo realizzata da Apex Media.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EFE9DE">
+<link rel="preload" href="assets/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  try { if (!localStorage.getItem('diottria:visto')) document.documentElement.classList.add('prima'); } catch (e) {}
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rm');
+</script>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+
+<a class="skip" href="#indice" data-apri-indice>Salta l'esperienza: indice, prenotazione e contatti</a>
+
+<!-- Loader: la parola va a fuoco (solo alla prima visita) -->
+<div class="loader" id="loader" aria-hidden="true">
+  <p class="loader-w">Diottria</p>
+  <p class="loader-s">Ottica · Alessandria · <span id="loaderD">−2,50</span></p>
+</div>
+
+<!-- La lente: le foto le disegna un canvas WebGL sotto il testo -->
+<canvas class="gl" id="gl" aria-hidden="true"></canvas>
+
+<!-- Testata fissa -->
+<header class="testata">
+  <a class="t-mast" href="#copertina" data-vai="copertina" aria-label="Ottica Diottria, torna alla copertina"><b>Diottria</b><span>Ottica · Alessandria</span></a>
+  <div class="t-pos" aria-hidden="true"><span id="posN">01/09</span><span id="posT">Copertina</span><i><b id="posBar"></b></i></div>
+  <div class="t-ui">
+    <button class="ui ui-ico" type="button" id="lenteBtn" aria-pressed="true" aria-label="Togli la lente: tutte le foto nitide" title="Togli la lente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><path class="sbarra" d="M4 20 20 4"/></svg><span class="ui-l">Lente</span>
+    </button>
+    <button class="ui ui-ico" type="button" id="suonoBtn" aria-pressed="false" aria-label="Suono delle pagine: spento" title="Suono delle pagine">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="onde" d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 6.5c3 3 3 8 0 11"/><path class="sbarra" d="M15 9l6 6M21 9l-6 6"/></svg><span class="ui-l">Suono</span>
+    </button>
+    <button class="ui ui-ink" type="button" id="indiceBtn" data-apri-indice aria-haspopup="dialog" aria-controls="indice" aria-label="Indice: salta l'esperienza, prenotazione e contatti">
+      <span class="e-ico" aria-hidden="true"><i></i><i></i><i></i></span>Indice
+    </button>
+  </div>
+</header>
+
+<!-- La rivista: lo scroll verticale la sfoglia in orizzontale -->
+<main class="rivista" id="rivista">
+  <div class="track" id="track"></div>
+</main>
+
+<!-- Bordo della lente di prova -->
+<div class="anello" id="anello" aria-hidden="true">
+  <svg viewBox="-110 -110 220 220" id="anelloSvg"></svg>
+</div>
+
+<div class="mirino" id="mirino" aria-hidden="true"><i></i></div>
+
+<!-- Indice: la tavola ottotipica -->
+<div class="indice" id="indice" role="dialog" aria-modal="true" aria-labelledby="ixT" hidden data-lenis-prevent>
+  <div class="ix-in">
+    <div class="ix-top">
+      <h2 id="ixT">Indice <span>Leggi la riga che ti serve</span></h2>
+      <button class="ui" type="button" data-chiudi-indice>Chiudi</button>
+    </div>
+    <div class="ix-g">
+      <ol class="tavola" id="tavola"></ol>
+      <aside class="ix-side">
+        <button class="btn btn-ink btn-big" type="button" data-prenota="esame">Prenota l'esame della vista</button>
+        <div class="ix-info" id="ixInfo"></div>
+        <p class="ix-demo"><b>Demo realizzata da Apex Media. Attività non reale.</b> <a href="https://infoapex.eu" target="_blank" rel="noopener">Demo · Apex Media</a></p>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- Inserto prenotazione -->
+<div class="inserto" id="inserto" role="dialog" aria-modal="true" aria-labelledby="insT" hidden data-lenis-prevent>
+  <div class="ins-velo" data-chiudi-inserto></div>
+  <div class="ins-foglio" id="insFoglio">
+    <div class="ins-top">
+      <p class="kicker">Inserto · Prenotazione</p>
+      <button class="ui" type="button" data-chiudi-inserto>Chiudi</button>
+    </div>
+    <h2 class="ins-t" id="insT">Prenota</h2>
+    <ol class="passi" id="passi" aria-label="Avanzamento"><li>Cosa</li><li>Giorno</li><li>Ora</li><li>Dati</li></ol>
+    <div class="ins-body" id="insBody" aria-live="polite"></div>
+    <p class="nota ins-nota">Demo: nessun dato inviato. La prenotazione resta solo in questo browser.</p>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
