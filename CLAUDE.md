@@ -117,7 +117,8 @@ stati, testo grafite sopra), cipria #F2C4CE, gesso #F7F7F2, grafite #16181D. Fon
 General Sans (cifre tabellari da `GeneralSansNum-*`, classe `.num`). Prezzi, corsi, orari e trainer
 in `src/data/catalogo.ts`. WhatsApp senza numero per i contatti finti. Vietati: frasi da palestra
 generiche, recensioni o stelline, gradienti viola-blu, glassmorphism. Progetto Vercel `kinetica`
-(root directory `kinetica`).
+(root directory `kinetica`), online su kinetica-fawn.vercel.app, nel portfolio di infoapex.eu come slug
+`kinetica`.
 
 ## Studio (`/studio`)
 

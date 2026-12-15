@@ -25,7 +25,7 @@ export function Hero() {
           </div>
         </div>
 
-        <LineeCinetiche variante="hero" className="linee-hero absolute right-[-20%] top-[56%] w-[90%] lg:left-[26%] lg:right-auto lg:top-[44%] lg:w-[34%] lg:opacity-100" />
+        <LineeCinetiche variante="hero" className="linee-hero absolute right-[-20%] top-[56%] w-[90%] lg:left-[47%] lg:right-auto lg:top-[60%] lg:w-[24%] lg:opacity-100" />
 
         <div className="relative z-10 lg:col-span-12 lg:col-start-1 lg:row-start-1">
           <p className="occhiello sale text-cipria">Functional training studio · Alessandria</p>
@@ -34,7 +34,7 @@ export function Hero() {
             id="hero-titolo"
             subito
             ritardo={80}
-            className="titolo mt-5 text-[clamp(2.1rem,6.6vw,8.75rem)] [text-shadow:0_2px_24px_rgb(18_31_110/0.35)]"
+            className="titolo mt-5 text-[clamp(1.6rem,8.6vw,2.1rem)] sm:text-[clamp(2.1rem,6.6vw,8.75rem)] [text-shadow:0_2px_24px_rgb(18_31_110/0.35)]"
             righe={[
               "Allenamento",
               "in piccoli gruppi.",

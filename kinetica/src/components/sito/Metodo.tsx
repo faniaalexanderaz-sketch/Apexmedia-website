@@ -95,7 +95,7 @@ export function Metodo() {
               </li>
             ))}
           </ol>
-          <div className="metodo-barra-wrap hidden lg:block" aria-hidden="true">
+          <div className="metodo-barra-wrap" aria-hidden="true">
             <span className="metodo-barra" />
           </div>
         </div>
@@ -103,7 +103,7 @@ export function Metodo() {
           {PRINCIPI.map((p) => (
             <article key={p.nome} className="metodo-passo">
               <div className="metodo-testo">
-                <h3 className="titolo text-[clamp(2.6rem,6.2vw,6.2rem)]">{p.titolo}</h3>
+                <h3 className="titolo text-[clamp(1.8rem,9vw,2.6rem)] sm:text-[clamp(2.6rem,6.2vw,6.2rem)]">{p.titolo}</h3>
                 <p className="mt-6 max-w-[36rem] text-[1.12rem] leading-relaxed text-grafite-2">{p.testo}</p>
                 <p className="mt-6 inline-flex items-center gap-3 rounded-full bg-cipria px-4 py-2 text-[0.92rem] font-medium">
                   <span className="occhiello text-[0.7rem]">In pratica</span> {p.pratica}

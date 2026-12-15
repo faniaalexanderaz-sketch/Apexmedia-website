@@ -52,8 +52,8 @@ export function Header() {
 
   return (
     <header className={`sticky top-0 z-50 bg-gesso transition-shadow ${scorso ? "shadow-[0_1px_0_var(--color-linea)]" : ""}`}>
-      <div className="mx-auto flex h-[68px] max-w-[1440px] items-center gap-2 px-3 sm:gap-4 sm:px-6 lg:px-10">
-        <Link href="/" className="shrink-0 text-[1.2rem] sm:text-[1.6rem]" aria-label="Kinetica, torna all'inizio">
+      <div className="mx-auto flex h-[68px] max-w-[1440px] items-center gap-1.5 px-2.5 min-[380px]:gap-2 min-[380px]:px-3 sm:gap-4 sm:px-6 lg:px-10">
+        <Link href="/" className="shrink-0 text-[0.82rem] min-[380px]:text-[1.2rem] sm:text-[1.6rem]" aria-label="Kinetica, torna all'inizio">
           <Logo />
         </Link>
         <nav aria-label="Sezioni" className="ml-6 hidden md:block">
@@ -72,7 +72,7 @@ export function Header() {
           <Link href="/accesso" className="btn btn-quieto hidden sm:inline-flex">
             Accedi
           </Link>
-          <a href="#prova" className="btn btn-azione px-4 sm:px-5">
+          <a href="#prova" className="btn btn-azione px-2.5 text-[0.88rem] min-[380px]:px-4 min-[380px]:text-base sm:px-5">
             Prova gratuita
           </a>
           <button className="btn btn-quieto btn-tondo md:hidden" aria-expanded={menu} aria-controls="menu-mobile" onClick={() => setMenu((m) => !m)} aria-label={menu ? "Chiudi il menu" : "Apri il menu"}>

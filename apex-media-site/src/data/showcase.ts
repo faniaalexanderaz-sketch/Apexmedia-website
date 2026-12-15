@@ -95,4 +95,11 @@ export const showcase: ShowcaseItem[] = [
     url: "https://officina-bormida.vercel.app",
     fallback: "officina",
   },
+  {
+    image: "/showcase/sito-12.jpg",
+    name: "Kinetica",
+    work: "Progetto dimostrativo: sito, app clienti e gestionale collegati, dalla prova gratuita all'iscrizione",
+    url: "https://kinetica-fawn.vercel.app",
+    fallback: "kinetica",
+  },
 ];

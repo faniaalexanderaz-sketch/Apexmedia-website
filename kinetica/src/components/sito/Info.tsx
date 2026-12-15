@@ -114,7 +114,7 @@ export function Info() {
       <footer className="bg-grafite text-gesso">
         <div className="mx-auto max-w-[1440px] px-4 pb-24 pt-16 sm:px-6 lg:px-10">
           <div className="flex flex-wrap items-end justify-between gap-8">
-            <Logo tono="chiaro" className="text-[clamp(2.2rem,9vw,9rem)]" />
+            <Logo tono="chiaro" className="text-[clamp(1.9rem,9vw,9rem)]" />
             <div className="grid gap-2 text-[0.95rem]">
               <Link href="/accesso" className="underline underline-offset-4 hover:text-cipria">
                 Area clienti e gestionale (demo)

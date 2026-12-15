@@ -129,4 +129,14 @@ export const portfolio: PortfolioItem[] = [
     caption: "Officina Bormida — progetto dimostrativo con preventivi online",
     shots: { ...shot("officina"), full: { src: "/work/officina-full.webp", width: 1200, height: 7525 } },
   },
+  {
+    slug: "kinetica",
+    name: "Kinetica",
+    sector: "Progetto dimostrativo: palestra di functional training in piccoli gruppi ad Alessandria",
+    work: "Sistema collegato: sito che genera contatti, app clienti per prenotare e fare check-in, gestionale con CRM, calendario e incassi",
+    url: "https://kinetica-fawn.vercel.app",
+    domain: "kinetica-fawn.vercel.app",
+    caption: "Kinetica — progetto dimostrativo con app clienti e gestionale",
+    shots: { ...shot("kinetica"), full: { src: "/work/kinetica-full.webp", width: 1200, height: 10326 } },
+  },
 ];
