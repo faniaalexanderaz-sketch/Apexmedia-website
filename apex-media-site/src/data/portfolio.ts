@@ -82,11 +82,11 @@ export const portfolio: PortfolioItem[] = [
   {
     slug: "farmacia",
     name: "Farmacia San Rocco",
-    sector: "Progetto dimostrativo: farmacia di quartiere ad Alessandria",
-    work: "Sito con prenotazione dei servizi in quattro passi, orari e turni sempre aggiornati",
+    sector: "Progetto dimostrativo: e-commerce di una farmacia di quartiere",
+    work: "Negozio online con carrello, ritiro in farmacia in 2 ore o consegna a casa, cassa in tre passi e prenotazione dei servizi",
     url: "https://farmacia-san-rocco.vercel.app",
     domain: "farmacia-san-rocco.vercel.app",
-    caption: "Farmacia San Rocco — progetto dimostrativo con prenotazioni",
-    shots: { ...shot("farmacia"), full: { src: "/work/farmacia-full.webp", width: 1200, height: 7330 } },
+    caption: "Farmacia San Rocco — e-commerce dimostrativo",
+    shots: { ...shot("farmacia"), full: { src: "/work/farmacia-full.webp", width: 1200, height: 8078 } },
   },
 ];

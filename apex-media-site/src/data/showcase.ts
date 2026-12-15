@@ -63,7 +63,7 @@ export const showcase: ShowcaseItem[] = [
   {
     image: "/showcase/sito-7.jpg",
     name: "Farmacia San Rocco",
-    work: "Progetto dimostrativo: prenotazione dei servizi in quattro passi, orari e turni sempre aggiornati",
+    work: "Progetto dimostrativo: e-commerce di farmacia con carrello, ritiro in 2 ore o consegna a casa",
     url: "https://farmacia-san-rocco.vercel.app",
     fallback: "farmacia",
   },

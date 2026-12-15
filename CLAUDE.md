@@ -47,8 +47,12 @@ finché non c'è la foto di Alex. Le immagini dell'hero le ha mandate Alex (`pub
 
 ## Farmacia San Rocco (`farmacia-san-rocco/`)
 
-Sito dimostrativo per il portfolio Apex Media: farmacia di quartiere inventata ad Alessandria. Next.js 16
-+ GSAP, niente database (prenotazione finta in stato locale, file .ics vero). Leggi
+Sito dimostrativo per il portfolio Apex Media: e-commerce di una farmacia di quartiere inventata ad
+Alessandria (home da negozio con card colorate, catalogo, scheda prodotto, carrello e cassa finta; più
+servizi prenotabili). Next.js 16 + GSAP, niente database (carrello in localStorage, ordine e prenotazione
+finti, file .ics vero). Prodotti in `src/lib/negozio.ts`, tutti "Linea San Rocco" con confezioni disegnate
+in SVG: niente marchi reali, niente recensioni o stelline inventate, online solo prodotti senza ricetta.
+Online su farmacia-san-rocco.vercel.app, nel portfolio di infoapex.eu come progetto dimostrativo. Leggi
 `farmacia-san-rocco/README.md` prima di toccarlo. Colori: salvia #2F5D50, corallo #E8735A (solo azioni,
 testo inchiostro sopra), burro #F4D58D, crema #FAF6EF, inchiostro #1C1C1A. Fraunces + Instrument Sans
 ritagliati in `src/app/fonts/`. Contenuti tutti in `src/lib/dati.ts`. Sito `noindex` (attività finta).
