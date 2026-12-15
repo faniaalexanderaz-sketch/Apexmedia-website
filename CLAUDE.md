@@ -120,6 +120,19 @@ generiche, recensioni o stelline, gradienti viola-blu, glassmorphism. Progetto V
 (root directory `kinetica`), online su kinetica-demo.vercel.app, nel portfolio di infoapex.eu come slug
 `kinetica`.
 
+## Tondo (`tondo/`)
+
+Demo per il portfolio: pizzeria d'asporto contemporanea inventata ad Alessandria, sito che è una
+macchina per ordinare (Next.js 16 + Tailwind v4 + GSAP per le sezioni narrative + Framer Motion per
+configuratore e carrello, nessun database: Zustand + localStorage `tondo-demo`). Configuratore con
+pizza SVG vista dall'alto (max 6 ingredienti, prezzo riga per riga), cassa in 4 passi con fasce del
+forno (12 pizze ogni 15'), tracking, I miei ordini, tessera 10 timbri con codice pizza gratis vero.
+Leggi `tondo/README.md` prima di toccarlo. Dati SOLO in `src/data/`, importi in centesimi, test in
+`src/lib/__test__/`. Font SOLO Unbounded e Onest. Colori: pistacchio #A8C66C, pesca #F7B7A3,
+oltremare #2B3FBF, pomodoro #E5482F (testo piccolo rosso #B8321C), crema #FFF6E9, nero #1A1A1A.
+Disclaimer "Attività non reale" e badge "Demo · Apex Media" obbligatori, `noindex` salvo
+`INDICIZZA=1`. Progetto Vercel `tondo` (root directory `tondo`).
+
 ## Studio (`/studio`)
 
 L'area riservata del titolare: ufficio 3D degli agenti AI, conti, clienti e

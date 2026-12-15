@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+/* ============ Token Tondo: "pop di stagione" ============ */
+@theme {
+  --color-pistacchio: #a8c66c;
+  --color-pistacchio-scuro: #7f9f45;
+  --color-pesca: #f7b7a3;
+  --color-pesca-chiaro: #fbd6c9;
+  --color-oltremare: #2b3fbf;
+  --color-oltremare-scuro: #1f2e94;
+  --color-pomodoro: #e5482f;
+  /* pomodoro scurito: rosso per testo piccolo su crema (5,6:1) */
+  --color-pomodoro-testo: #b8321c;
+  --color-crema: #fff6e9;
+  --color-cartone: #f6e7cf;
+  --color-cartone-scuro: #e8cfa8;
+  --color-nero: #1a1a1a;
+  --color-nero-2: #4a4440;
+
+  --font-titolo: var(--f-unbounded), "Arial Black", sans-serif;
+  --font-testo: var(--f-onest), system-ui, sans-serif;
+
+  --ease-rimbalzo: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-morbido: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: light;
+  --barra-basso: 0px;
+  --sicuro-basso: env(safe-area-inset-bottom, 0px);
+}
+
+@layer base {
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 92px;
+}
+body {
+  overflow-x: clip;
+  background: var(--color-crema);
+  color: var(--color-nero);
+  font-family: var(--font-testo);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+}
+
+@layer components {
+/* Titoli */
+.titolo {
+  font-family: var(--font-titolo);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.titolo-xl { font-size: clamp(2.6rem, 7.4vw, 6.4rem); font-weight: 900; }
+.titolo-l { font-size: clamp(2rem, 4.6vw, 3.6rem); }
+.titolo-m { font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 700; }
+.titolo-s { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+.occhiello {
+  font-family: var(--font-titolo);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Focus visibile ovunque, spesso e rotondo */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-oltremare);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+.su-scuro :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: var(--color-crema);
+}
+:where(input, textarea):focus-visible { border-radius: 14px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.salta {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  background: var(--color-nero); color: var(--color-crema);
+  padding: 12px 18px; border-radius: 999px; font-weight: 600;
+}
+.salta:focus { top: 12px; }
+
+/* ============ Bottoni ============ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 52px; padding: 0 1.5rem; border-radius: 999px;
+  font-family: var(--font-titolo); font-weight: 700; font-size: 0.98rem; letter-spacing: -0.01em;
+  transition: transform 0.2s var(--ease-rimbalzo), background-color 0.2s, color 0.2s, box-shadow 0.2s;
+  cursor: pointer; white-space: nowrap; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: scale(0.96); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; transform: none; }
+.btn-blu { background: var(--color-oltremare); color: var(--color-crema); box-shadow: 0 4px 0 var(--color-oltremare-scuro); }
+.btn-blu:hover { background: var(--color-oltremare-scuro); }
+.btn-nero { background: var(--color-nero); color: var(--color-crema); box-shadow: 0 4px 0 #000; }
+.btn-crema { background: var(--color-crema); color: var(--color-nero); box-shadow: inset 0 0 0 2px var(--color-nero); }
+.btn-crema:hover { background: #fff; }
+.btn-chiaro { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.btn-chiaro:hover { background: rgb(26 26 26 / 0.06); }
+.btn-piccolo { min-height: 48px; padding: 0 1.1rem; font-size: 0.88rem; }
+
+/* Bottone tondo, la firma: pomodoro con testo crema grande (>= 19px bold) */
+.btn-tondo {
+  display: grid; place-items: center; text-align: center;
+  width: var(--d, 148px); height: var(--d, 148px); border-radius: 50%;
+  background: var(--color-pomodoro); color: var(--color-crema);
+  font-family: var(--font-titolo); font-weight: 800; font-size: 1.2rem; line-height: 1.05;
+  box-shadow: 0 6px 0 #a8301d;
+  transition: transform 0.25s var(--ease-rimbalzo), box-shadow 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-tondo:hover { transform: rotate(-6deg) scale(1.04); }
+.btn-tondo:active { transform: scale(0.95); box-shadow: 0 2px 0 #a8301d; }
+
+.btn-icona {
+  display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  transition: transform 0.2s var(--ease-rimbalzo), background-color 0.2s;
+  -webkit-tap-highlight-color: transparent; flex: none;
+}
+.btn-icona:active { transform: scale(0.9); }
+
+/* Più: il bottone "aggiungi" rotondo */
+.btn-piu {
+  display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  background: var(--color-nero); color: var(--color-crema); flex: none;
+  transition: transform 0.2s var(--ease-rimbalzo), background-color 0.2s;
+}
+.btn-piu:hover { background: var(--color-oltremare); transform: rotate(90deg); }
+.btn-piu:active { transform: scale(0.9); }
+
+/* Link sottolineato spesso */
+.link {
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
+  font-weight: 600;
+}
+.link:hover { text-decoration-thickness: 3px; }
+
+/* ============ Adesivi ed etichette ============ */
+.adesivo {
+  display: inline-grid; place-items: center; text-align: center; border-radius: 50%;
+  font-family: var(--font-titolo); font-weight: 800; line-height: 1.02; letter-spacing: -0.01em;
+  rotate: var(--r, -8deg);
+  box-shadow: 0 3px 0 rgb(26 26 26 / 0.25);
+}
+.etichetta {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.35rem 0.8rem; border-radius: 999px;
+  font-size: 0.82rem; font-weight: 600; line-height: 1.2;
+}
+.chip-tag {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+  background: rgb(26 26 26 / 0.07);
+}
+
+/* ============ Campi ============ */
+.campo {
+  width: 100%; min-height: 54px; padding: 0.8rem 1.05rem; border-radius: 16px;
+  background: #fff; color: var(--color-nero); font-size: 1rem;
+  border: 2px solid var(--color-nero);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.campo::placeholder { color: #7a716b; }
+.campo:focus { outline: none; box-shadow: 0 0 0 3px var(--color-oltremare); border-color: var(--color-oltremare); }
+.campo[aria-invalid="true"] { border-color: var(--color-pomodoro-testo); background: #fff3f0; }
+.errore { color: var(--color-pomodoro-testo); font-size: 0.88rem; font-weight: 600; margin-top: 0.35rem; }
+
+/* ============ Sezioni a colori pieni ============ */
+.sezione { position: relative; padding-block: clamp(4rem, 9vw, 7.5rem); }
+.contenitore { width: min(1240px, 100% - 2.5rem); margin-inline: auto; }
+@media (min-width: 768px) { .contenitore { width: min(1240px, 100% - 4rem); } }
+.fondo-pesca { background: var(--color-pesca); }
+.fondo-pistacchio { background: var(--color-pistacchio); }
+.fondo-crema { background: var(--color-crema); }
+.fondo-blu { background: var(--color-oltremare); color: var(--color-crema); }
+.fondo-pomodoro { background: var(--color-pomodoro); }
+.fondo-nero { background: var(--color-nero); color: var(--color-crema); }
+
+/* Bordo smerlato in cima alle sezioni: come la carta del cartone, netto */
+.smerlo::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -15px; height: 16px;
+  background: radial-gradient(circle at 15px 16px, var(--smerlo) 14.5px, transparent 15.5px) 0 0 / 30px 16px repeat-x;
+  pointer-events: none;
+}
+
+/* ============ Animazioni CSS ============ */
+@keyframes giro { to { transform: rotate(360deg); } }
+.pizza-giro { animation: giro 90s linear infinite; transform-origin: 0 0; transform-box: view-box; }
+@keyframes ondeggia { 0%, 100% { rotate: var(--r, -8deg); } 50% { rotate: calc(var(--r, -8deg) + 6deg); } }
+.ondeggia { animation: ondeggia 6s ease-in-out infinite; }
+@keyframes pulsa { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.pallino-vivo { animation: pulsa 1.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+/* Scorrimento orizzontale senza barra */
+.senza-barra { scrollbar-width: none; }
+.senza-barra::-webkit-scrollbar { display: none; }
+
+/* Dettagli FAQ */
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .faq-piu { transform: rotate(45deg); }
+.faq-piu { transition: transform 0.25s var(--ease-rimbalzo); }
+
+/* Impasto pinnato: le tre fasi stanno una sopra l'altra e si danno il cambio */
+.impasto-animato .impasto-fasi { grid-template-areas: "fase"; }
+.impasto-animato .impasto-fase { grid-area: fase; }
+
+}
