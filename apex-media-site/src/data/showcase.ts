@@ -88,4 +88,11 @@ export const showcase: ShowcaseItem[] = [
     url: "https://barberia-trentasei.vercel.app",
     fallback: "barberia",
   },
+  {
+    image: "/showcase/sito-11.jpg",
+    name: "Officina Bormida",
+    work: "Progetto dimostrativo: preventivo in 1 minuto dalla targa, prenotazione e stato della riparazione dal telefono",
+    url: "https://officina-bormida.vercel.app",
+    fallback: "officina",
+  },
 ];
