@@ -86,6 +86,25 @@ Colori: giallo #FFC400 (blocchi con testo nero, mai testo giallo su chiaro), blu
 #D9D6CF, carta #F1EEE6, nero #121212, rosso #C8341F solo avvisi. Progetto Vercel `officina-bormida`
 (root directory `officina-bormida`). Disclaimer "Attività non reale" obbligatorio.
 
+## Vetro Bar & Club (`vetro-bar/`)
+
+Demo per il portfolio: bar caffetteria inventato ad Alessandria che venerdì e sabato diventa club
+(Next.js 16 + GSAP + Lenis, nessun database, lista e tavoli finti in stato locale con .ics e biglietto PNG).
+Leggi `vetro-bar/README.md` prima di toccarlo. Firma: interruttore Giorno/Notte nell'header, modalità
+scelta dall'ora di Alessandria, `?modo=notte` per forzarla. Contenuti SOLO in `vetro-bar/data/*.ts`.
+Progetto Vercel previsto `vetro-bar` (root directory `vetro-bar`). Disclaimer "Attività non reale"
+obbligatorio, `noindex` salvo `INDICIZZA=1`.
+
+## Barberia Trentasei (`barberia-trentasei/`)
+
+Demo per il portfolio: barberia inventata ad Alessandria, due barbieri (Davide e Samir), Next.js 16 +
+GSAP + Lenis, nessun database (prenotazione finta in localStorage, file .ics vero, gift card PNG).
+Leggi `barberia-trentasei/README.md` prima di toccarlo. Contenuti SOLO in `barberia-trentasei/data/`.
+Colori: verde #1E4D3A, mattone #B23A2B, senape #E0A526, azzurro #8FB8C9, crema #F3EADB, inchiostro
+#191714. Le foto prima/dopo vanno sostituite con quelle reali del cliente. Disclaimer "Attività non
+reale" obbligatorio, sito `noindex`. Progetto Vercel `barberia-trentasei` (root directory
+`barberia-trentasei`), nel portfolio di infoapex.eu come slug `barberia`.
+
 ## Studio (`/studio`)
 
 L'area riservata del titolare: ufficio 3D degli agenti AI, conti, clienti e
