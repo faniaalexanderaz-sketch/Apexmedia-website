@@ -8,7 +8,9 @@ const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--f-anton", 
 const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--f-instrument", display: "swap", axes: ["wdth"] });
 const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--f-plex", display: "swap", preload: false });
 
-const URL_SITO = process.env.NEXT_PUBLIC_SITE_URL ?? "https://vetro-bar.vercel.app";
+const URL_SITO =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://vetro-bar-plum.vercel.app");
 
 export const metadata: Metadata = {
   metadataBase: new URL(URL_SITO),
