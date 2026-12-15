@@ -1,0 +1,11 @@
+# Crediti immagini · Stanza 17
+
+Foto generate con Higgsfield (modello gpt_image_2_6, 1 credito l'una) il 15/12/2026 per il rifacimento della demo. Ottimizzate in WebP (`-l` max 1600 px, `-s` 800 px; ritagli 1000/500 px) con sharp. Le foto "multiple" (più oggetti su fondo trasparente) sono state tagliate in ritagli singoli con uno script.
+
+| File | Prompt |
+|---|---|
+| panorama | Wide cinematic photograph of a dim 1930s police archive room used as an escape room, basement with vaulted brick ceiling. From left to right: a heavy wooden desk with a green banker's lamp and an open paper dossier, a large antique wall clock, a framed old hand-drawn city map, a steel filing cabinet locked with a brass combination padlock on a chain, and on the far right a massive riveted steel armoured door with a wheel handle. Low warm light, deep shadows but every object readable, dust in the air, worn plaster, light film grain, no people, no readable text, no logos. (21:9) |
+| scrivania | Top-down editorial photograph of an old wooden desk: an open beige case file folder with typed pages, black-and-white photos with a paperclip, a magnifying glass, a fountain pen, a coffee ring stain, a red wax seal, warm desk lamp light, deep shadows, light film grain, text blurred and unreadable, no logos. |
+| lucchetto | Close-up editorial photograph of an old brass four-dial combination padlock hanging on a heavy iron chain across a steel cabinet handle, worn dials, scratches, a narrow beam of warm torch light from the upper left, dark background falling into black, shallow depth of field, light film grain, no logos. |
+| mappa | Editorial photograph of an antique hand-drawn city map pinned to a plaster wall: a river bending around a star-shaped fortress, streets in sepia ink, red pencil circles and a red string between two pins, yellowed paper with folds and stains, lettering illegible, warm side light, light film grain, no readable text. |
+| porta | Editorial photograph of a massive old riveted steel bank vault door, closed, with a large spoked wheel handle and a small brass number plate engraved 17, dark basement, a single warm raking light, rust stains, scratches, deep shadows, light film grain, no other text, no logos. |
