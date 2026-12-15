@@ -170,6 +170,18 @@ latte #FAF7F2, espresso #141110, rame #B5562B, lavanda #C8C6E8 e acido #D4F25A s
 Disclaimer "Attività non reale" obbligatorio, sito `noindex`. Progetto Vercel `studio-nove` (root
 directory `studio-nove`).
 
+## Credito Cittadella (`credito-cittadella/`)
+
+Demo per il portfolio: filiale di una banca inventata nel centro di Alessandria (Palazzo Merlani) con
+prenotazione consulenti (.ics + checklist PDF), coda digitale con tabellone, calcolatore mutuo e AREA CLIENTI
+DEMO (`/area-clienti`). Next.js 16 + Tailwind v4 + GSAP/Lenis + Framer Motion, niente database (Zustand +
+localStorage). Leggi `credito-cittadella/README.md` prima di toccarlo. Regole di sicurezza: nell'area clienti
+si entra SOLO col bottone "Entra con il cliente demo", MAI campi per credenziali, carte o IBAN, nessuna
+chiamata di rete in uscita, filigrana DEMO, `noindex` e fuori sitemap. Font SOLO Source Serif 4 e Public Sans,
+icone solo Phosphor light. Colori: notte #12263F, ottone #B08D57, avorio #F7F3EA, salvia #6F8F7A, mattone
+#A8432F (solo avvisi), grafite #2A2A2A. Dati SOLO in `credito-cittadella/data/`. Banner demo sempre visibile,
+sito `noindex`. Progetto Vercel `credito-cittadella` (root directory `credito-cittadella`).
+
 ## Studio (`/studio`)
 
 L'area riservata del titolare: ufficio 3D degli agenti AI, conti, clienti e
