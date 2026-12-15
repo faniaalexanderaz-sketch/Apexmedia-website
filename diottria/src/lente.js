@@ -34,25 +34,31 @@ void main(){
   float dentro = 1.0 - smoothstep(0.975, 1.0, r);
   float lod0 = max(0.0, log2(u_ts) - 0.5);
 
-  /* dentro: leggero ingrandimento verso il bordo (barile) e aberrazione cromatica */
-  float rr = min(r, 1.0);
-  vec2 q = u_lens.xy + d * (1.0 - 0.13 * rr * rr * rr) * 0.97;
-  vec2 dir = r > 0.0001 ? d / length(d) : vec2(0.0);
-  float ca = 0.010 * u_lens.z * smoothstep(0.5, 1.0, rr);
-  vec3 nitido = vec3(tx(q + dir * ca, lod0).r, tx(q, lod0).g, tx(q - dir * ca, lod0).b);
-
-  /* fuori: sfocato, desaturato, un velo di carta */
-  vec3 s = vec3(0.0);
-  float rad = 7.0;
-  float lod = max(0.0, log2(u_ts * rad * 0.9));
-  for (int i = 0; i < 12; i++) s += tx(p + D[i] * rad, lod);
-  s /= 12.0;
-  float g = dot(s, vec3(0.299, 0.587, 0.114));
-  vec3 sfoc = mix(vec3(g), s, 0.28);
-  sfoc = mix(sfoc, vec3(0.937, 0.914, 0.871), 0.14);
-
+  /* calcola solo quello che serve: dentro la lente il nitido, fuori lo sfocato (entrambi solo sul bordo) */
+  if (u_mix < 0.01) { o = vec4(tx(p, lod0), 1.0); return; }
+  vec3 nitido = vec3(0.0), sfoc = vec3(0.0);
+  if (r < 1.0) {
+    /* leggero ingrandimento verso il bordo (barile) e aberrazione cromatica */
+    float rr = r;
+    vec2 q = u_lens.xy + d * (1.0 - 0.13 * rr * rr * rr) * 0.97;
+    vec2 dir = r > 0.0001 ? d / length(d) : vec2(0.0);
+    float ca = 0.010 * u_lens.z * smoothstep(0.5, 1.0, rr);
+    if (ca > 0.05) nitido = vec3(tx(q + dir * ca, lod0).r, tx(q, lod0).g, tx(q - dir * ca, lod0).b);
+    else nitido = tx(q, lod0);
+  }
+  if (r > 0.975) {
+    /* fuori: sfocato (mipmap basso + 6 campioni), desaturato, un velo di carta */
+    float rad = 7.0;
+    float lod = max(0.0, log2(u_ts * rad * 1.1));
+    vec3 s = vec3(0.0);
+    for (int i = 0; i < 6; i++) s += tx(p + D[i * 2] * rad, lod);
+    s /= 6.0;
+    float g = dot(s, vec3(0.299, 0.587, 0.114));
+    sfoc = mix(mix(vec3(g), s, 0.28), vec3(0.937, 0.914, 0.871), 0.14);
+  }
   vec3 c = mix(sfoc, nitido, dentro);
   c *= 1.0 - 0.22 * smoothstep(0.86, 1.0, r) * dentro; /* ombra interna sul bordo del vetro */
+  if (u_mix > 0.99) { o = vec4(c, 1.0); return; }
   vec3 piatto = tx(p, lod0);
   o = vec4(mix(piatto, c, u_mix), 1.0);
 }`;
@@ -84,7 +90,7 @@ export function creaLente(canvas) {
   let dpr = 1, W = 0, H = 0, dirty = true, last = '', colpita = false;
 
   function resize() {
-    dpr = Math.min(devicePixelRatio || 1, innerWidth < 900 ? 1.5 : 2);
+    dpr = Math.min(devicePixelRatio || 1, innerWidth < 900 ? 1 : 1.5);
     W = innerWidth; H = innerHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
@@ -116,21 +122,31 @@ export function creaLente(canvas) {
     items.push(it);
     // le foto lazy vanno caricate comunque: le disegna il canvas
     img.loading = 'eager';
-    if (img.complete && img.naturalWidth) carica(it);
-    else img.addEventListener('load', () => carica(it), { once: true });
+    if (img.complete && img.naturalWidth) coda.push(it);
+    else img.addEventListener('load', () => coda.push(it), { once: true });
   }
 
+  const coda = [];
+  function caricaUna() {
+    // una texture per fotogramma, prima quelle vicine allo schermo: niente scatti all'avvio
+    if (!coda.length) return;
+    let k = coda.findIndex(it => { const r = it.fig.getBoundingClientRect(); return r.right > -W && r.left < 2 * W; });
+    if (k < 0) k = 0;
+    carica(coda.splice(k, 1)[0]);
+  }
   function disegna(lens, mix) {
-    const key = items.map(it => { if (!it.tex) return ''; const r = it.fig.getBoundingClientRect(); return (r.left | 0) + ',' + (r.top | 0); }).join('|') + `|${lens.x.toFixed(1)},${lens.y.toFixed(1)},${lens.r.toFixed(1)},${mix.toFixed(3)}`;
+    caricaUna();
+    const rects = items.map(it => it.tex ? it.fig.getBoundingClientRect() : null);
+    const key = rects.map(r => r ? (r.left | 0) + ',' + (r.top | 0) : '').join('|') + `|${lens.x.toFixed(1)},${lens.y.toFixed(1)},${lens.r.toFixed(1)},${mix.toFixed(3)}`;
     if (!dirty && key === last) return colpita;
     last = key; dirty = false; colpita = false;
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform2f(U.u_vp, W, H);
     gl.uniform3f(U.u_lens, lens.x, lens.y, lens.r);
     gl.uniform1f(U.u_mix, mix);
-    for (const it of items) {
+    for (let n = 0; n < items.length; n++) {
+      const it = items[n], fr = rects[n];
       if (!it.tex) continue;
-      const fr = it.fig.getBoundingClientRect();
       if (fr.right < 0 || fr.left > W || fr.bottom < 0 || fr.top > H || fr.width < 2) continue;
       const ir = it.img.getBoundingClientRect();
       const s = Math.max(ir.width / it.nw, ir.height / it.nh);

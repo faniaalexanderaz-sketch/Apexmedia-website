@@ -212,7 +212,7 @@ function applicaLente(anima = true) {
 lenteBtn.addEventListener('click', () => { lenteOn = !lenteOn; store.set('diottria:lente', lenteOn); applicaLente(); Suono.clic(); });
 
 /* la lente segue il cursore con ritardo; ferma da 3,5 s torna al centro */
-let idle = 0, intro = true, lenteSuFoto = null;
+let idle = 0, intro = true, lenteSuFoto = null, anelloD = null;
 if (FINE) {
   addEventListener('pointermove', e => {
     if (intro) intro = false;
@@ -220,20 +220,25 @@ if (FINE) {
   }, { passive: true });
   document.addEventListener('pointerleave', () => { idle = 0; });
 }
+let pausa = false;
 function tickLente() {
   if (!gl) return;
+  // lente tolta: niente WebGL, le foto tornano normali nel DOM (zero costo durante lo scroll)
+  const ferma = !lenteOn && mixLente.v < 0.01;
+  if (ferma !== pausa) { pausa = ferma; root.classList.toggle('gl-pausa', ferma); gl.segna(); }
+  if (ferma) return;
   const now = performance.now();
   if (FINE && !intro && now - idle > 3500) { const c = centro(); lens.tx = c.x; lens.ty = c.y; }
   const k = FINE ? 0.085 : 0.2;
   lens.x += (lens.tx - lens.x) * k; lens.y += (lens.ty - lens.y) * k;
   const r = lens.r;
+  const hit = gl.disegna(lens, mixLente.v); // prima le letture (posizioni), poi le scritture: niente ricalcoli forzati
   anello.style.transform = `translate3d(${(lens.x - r).toFixed(1)}px, ${(lens.y - r).toFixed(1)}px, 0)`;
-  anello.style.width = anello.style.height = (2 * r) + 'px';
-  const hit = gl.disegna(lens, mixLente.v);
+  const wr = (2 * r) + 'px'; if (anello.style.width !== wr) anello.style.width = anello.style.height = wr;
   if (hit !== lenteSuFoto) { lenteSuFoto = hit; anello.classList.toggle('vuoto', !hit); }
   // la "diottria" sul bordo cambia con la velocità: un dettaglio da porta-lenti
   const v = Math.hypot(lens.tx - lens.x, lens.ty - lens.y);
-  const d = $('#anelloD'); if (d) { const val = Math.min(4, v / 60).toFixed(2).replace('.', ','); if (d.textContent !== '+' + val) d.textContent = '+' + val; }
+  const d = anelloD || (anelloD = $('#anelloD')); if (d) { const val = Math.min(4, v / 60).toFixed(2).replace('.', ','); if (d.textContent !== '+' + val) d.textContent = '+' + val; }
 }
 /* intro: la lente va sugli occhi della copertina e poi aspetta il cursore */
 function introLente() {
