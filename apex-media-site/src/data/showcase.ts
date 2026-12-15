@@ -69,6 +69,13 @@ export const showcase: ShowcaseItem[] = [
   },
   {
     image: "/showcase/sito-8.jpg",
+    name: "Forno Zingarelli",
+    work: "Progetto dimostrativo: pizzeria con menu interattivo, prenotazione del tavolo e ordini da asporto",
+    url: "https://forno-zingarelli.vercel.app",
+    fallback: "forno",
+  },
+  {
+    image: "/showcase/sito-9.jpg",
     name: "Vetro Bar & Club",
     work: "Progetto dimostrativo: bar di giorno, club il weekend, con lista serate e prenotazione tavoli",
     url: "https://vetro-bar-plum.vercel.app",
