@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ago & Carta · Tatuaggi ad Alessandria (demo)</title>
+<meta name="description" content="Ago & Carta, studio di tatuaggi ad Alessandria. Il muro dello studio: flash, lavori, artisti e prenotazione. Demo realizzata da Apex Media.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a2219">
+<link rel="preload" href="/fonts/grenze-gotisch-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/grenze-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/img/intonaco.webp" as="image">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+<a class="skip" href="#indice" data-open-index>Salta l'esperienza: indice, prenotazione e contatti</a>
+
+<!-- Loader, solo alla prima visita -->
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="loader-blot" viewBox="0 0 200 200"><path id="blot" d="M100 100 m-1 0 a1 1 0 1 0 2 0 a1 1 0 1 0 -2 0" fill="#141210"/></svg>
+  <p class="loader-word">Ago <span>&amp;</span> Carta</p>
+</div>
+
+<!-- Il muro -->
+<main class="viewport" id="viewport" aria-label="Il muro dello studio. Trascina per muoverti, tocca un elemento per aprirlo. Frecce per spostarti, più e meno per avvicinarti.">
+  <div class="world" id="world"></div>
+</main>
+
+<!-- Comandi fissi -->
+<a class="mark" href="#centro" id="markHome" aria-label="Ago e Carta, torna al centro del muro">Ago <i>&amp;</i> Carta</a>
+
+<div class="corner-tr">
+  <button class="ui-btn" type="button" id="soundBtn" aria-pressed="false" title="Suono della macchinetta mentre trascini">Suono: spento</button>
+  <button class="ui-btn ui-btn-ink" type="button" id="indexBtn" data-open-index aria-expanded="false" aria-controls="indice">Salta l'esperienza</button>
+</div>
+
+<nav class="minimap" id="minimap" aria-label="Mappa del muro">
+  <canvas id="miniCv" width="180" height="125" aria-hidden="true"></canvas>
+  <span class="mini-view" id="miniView"></span>
+  <div class="mini-z"><button type="button" class="ui-btn" id="zIn" aria-label="Avvicinati al muro">+</button><button type="button" class="ui-btn" id="zOut" aria-label="Allontanati dal muro">−</button><p class="mini-lbl">Trascina il muro</p></div>
+</nav>
+
+<button class="stamp" type="button" data-book="fisso"><span>Prenota</span><small>una consulenza</small></button>
+
+<div class="cursor" id="cursor" aria-hidden="true"><i></i><span id="cursorLbl"></span></div>
+
+<!-- Primo piano -->
+<div class="close-up" id="closeUp" role="dialog" aria-modal="true" aria-labelledby="cuTitle" hidden>
+  <div class="cu-veil" data-close></div>
+  <div class="cu-stage" id="cuStage"></div>
+  <article class="cu-card" id="cuCard"></article>
+  <button class="cu-x" type="button" data-close aria-label="Chiudi e torna al muro">Torna al muro</button>
+</div>
+
+<!-- Indice: il modo semplice -->
+<div class="index" id="indice" role="dialog" aria-modal="true" aria-labelledby="ixTitle" hidden>
+  <div class="ix-in">
+    <div class="ix-top">
+      <h2 id="ixTitle">Indice dello studio</h2>
+      <button class="ui-btn" type="button" data-close-index>Chiudi</button>
+    </div>
+    <button class="ix-book" type="button" data-book="indice">Prenota una consulenza <small>4 passi, caparra di 50 € scalata dal prezzo</small></button>
+    <ul class="ix-list" id="ixList"></ul>
+    <div class="ix-info" id="ixInfo"></div>
+    <p class="ix-apex">Demo realizzata da Apex Media. Attività non reale. <a href="https://infoapex.eu" target="_blank" rel="noopener">Demo · Apex Media</a></p>
+  </div>
+</div>
+
+<!-- Provalo sulla pelle -->
+<div class="skin" id="skin" role="dialog" aria-modal="true" aria-labelledby="skTitle" hidden>
+  <div class="sk-stage" id="skStage">
+    <canvas id="skCv" aria-label="Anteprima del tatuaggio sulla pelle. Trascina per spostarlo."></canvas>
+    <p class="sk-hint" id="skHint">Trascina il disegno sulla pelle</p>
+  </div>
+  <div class="sk-panel">
+    <div class="sk-top">
+      <h2 id="skTitle">Provalo sulla pelle</h2>
+      <button class="ui-btn" type="button" data-close-skin>Torna al muro</button>
+    </div>
+    <div class="sk-views" role="group" aria-label="Zona">
+      <button type="button" class="tab" data-v="braccio" aria-pressed="true">Avambraccio</button>
+      <button type="button" class="tab" data-v="schiena" aria-pressed="false">Schiena</button>
+    </div>
+    <ul class="sk-tray" id="skTray" aria-label="Scegli il disegno"></ul>
+    <label class="rng"><span>Misura <b id="skSizeO">10 cm</b></span><input type="range" id="skSize" min="4" max="30" step="1" value="10"></label>
+    <label class="rng"><span>Inclinazione <b id="skRotO">0°</b></span><input type="range" id="skRot" min="-45" max="45" step="1" value="0"></label>
+    <div class="sk-quote" aria-live="polite"><p class="q-name" id="skName"></p><p class="q-price" id="skPrice"></p><p class="q-meta" id="skMeta"></p></div>
+    <button class="btn btn-red" type="button" id="skWant">Voglio questo</button>
+    <p class="note">Prezzo indicativo: misura, dettaglio e zona del corpo. Minimo di studio 80 €.</p>
+  </div>
+</div>
+
+<!-- Prenotazione -->
+<dialog class="bk" id="bk" aria-labelledby="bkTitle">
+  <form method="dialog" class="bk-in" id="bkForm" novalidate>
+    <div class="bk-head">
+      <p class="bk-k">Ago &amp; Carta · foglio appuntamento</p>
+      <h2 id="bkTitle">Prenota</h2>
+      <button type="button" class="ui-btn" id="bkClose">Chiudi</button>
+    </div>
+    <ol class="bk-prog" id="bkProg" aria-hidden="true"></ol>
+    <p class="stepno" id="stepNo"></p>
+    <div class="bk-body" id="bkBody"></div>
+    <div class="bk-foot">
+      <button type="button" class="btn btn-ghost" id="bkBack">Indietro</button>
+      <button type="button" class="btn btn-red" id="bkNext">Avanti</button>
+    </div>
+  </form>
+</dialog>
+
+<canvas class="ink-cv" id="inkCv" aria-hidden="true"></canvas>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
