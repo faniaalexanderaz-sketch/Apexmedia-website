@@ -200,6 +200,16 @@ export const portfolio: PortfolioItem[] = [
     shots: { ...shot("credito"), full: { src: "/work/credito-full.webp", width: 1200, height: 3547 } },
   },
   {
+    slug: "cascina",
+    name: "Cascina Valbrina",
+    sector: "Progetto dimostrativo: cantina nel Monferrato, 14 ettari in 8 vigne",
+    work: "E-commerce dei vini con cassa da 6 scontata, prenotazione delle degustazioni con posti veri per turno e mappa incisa delle vigne che si apre parcella per parcella",
+    url: "https://cascina-valbrina.vercel.app",
+    domain: "cascina-valbrina.vercel.app",
+    caption: "Cascina Valbrina — progetto dimostrativo con shop e prenotazioni",
+    shots: { ...shot("cascina"), full: { src: "/work/cascina-full.webp", width: 1200, height: 10937 } },
+  },
+  {
     slug: "moro",
     name: "Studio Dentistico Moro & Associati",
     sector: "Progetto dimostrativo: studio dentistico con 4 dentisti e 2 igieniste ad Alessandria",

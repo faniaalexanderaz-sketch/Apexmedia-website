@@ -46,8 +46,8 @@ export const istruttoria = (importo: number) =>
   Math.min(COSTI.istruttoriaMax, Math.max(COSTI.istruttoriaMin, (importo * COSTI.istruttoriaPerc) / 100));
 
 /** TAEG: tasso annuo che rende uguali soldi ricevuti (al netto delle spese) e rate pagate (con l'incasso). */
-export function taeg(importo: number, tan: number, anni: number) {
-  const netto = importo - istruttoria(importo) - COSTI.perizia;
+export function taeg(importo: number, tan: number, anni: number, senzaIstruttoria = false) {
+  const netto = importo - (senzaIstruttoria ? 0 : istruttoria(importo)) - COSTI.perizia;
   const pagamento = rata(importo, tan, anni) + COSTI.incassoRata;
   const n = anni * 12;
   const valore = (i: number) => {
@@ -63,15 +63,15 @@ export function taeg(importo: number, tan: number, anni: number) {
   return ((lo + hi) / 2) * 100;
 }
 
-export function riepilogo(importo: number, tan: number, anni: number, valore: number) {
+export function riepilogo(importo: number, tan: number, anni: number, valore: number, senzaIstruttoria = false) {
   const q = rata(importo, tan, anni);
   return {
     rata: q,
     totaleInteressi: q * anni * 12 - importo,
     totaleRestituito: q * anni * 12,
     ltv: ltv(importo, valore),
-    taeg: taeg(importo, tan, anni),
-    istruttoria: istruttoria(importo),
+    taeg: taeg(importo, tan, anni, senzaIstruttoria),
+    istruttoria: senzaIstruttoria ? 0 : istruttoria(importo),
   };
 }
 

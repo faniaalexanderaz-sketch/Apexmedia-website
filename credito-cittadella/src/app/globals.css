@@ -1,14 +1,21 @@
 @import "tailwindcss";
 
 /* ============ Credito Cittadella · token ============
-   Pietra, ottone, carta di pregio, luce naturale.
+   Avorio e notte come base, cinabro e zafferano accesi, fondi pastello (sole, pesca, cielo).
    Ogni colore è una variabile: "Alto contrasto" le riscrive tutte. */
 :root {
   --c-notte: #12263f;
   --c-notte-2: #1c3556;
-  --c-ottone: #b08d57;
-  --c-ottone-testo: #7a5f33; /* ottone per testo su avorio: 5,4:1 */
-  --c-ottone-chiaro: #c9a878; /* ottone per testo su notte: 6,8:1 */
+  /* dicembre 2026: accento acceso. Il nome "ottone" resta per non toccare ogni componente,
+     ma oggi è il cinabro (rosso-arancio nostro, non quello di altre banche) e lo zafferano. */
+  --c-ottone: #e8462a; /* cinabro: segni, filetti, stelle */
+  --c-ottone-testo: #c2341b; /* cinabro per testo su avorio: 4,9:1 */
+  --c-ottone-chiaro: #ffc53d; /* zafferano su notte e su rosso */
+  --c-rosso: #d23a1f; /* blocchi e bottoni pieni, testo bianco: 4,6:1 */
+  --c-rosso-2: #b32e16;
+  --c-sole: #fff1c7;
+  --c-pesca: #ffe3d8;
+  --c-cielo: #dfeaff;
   --c-avorio: #f7f3ea;
   --c-carta: #fffdf8;
   --c-pietra: #e6dfd0;
@@ -29,9 +36,14 @@
 html[data-contrasto="alto"] {
   --c-notte: #000814;
   --c-notte-2: #0b1a2e;
-  --c-ottone: #6b4f22;
-  --c-ottone-testo: #4d3810;
-  --c-ottone-chiaro: #f0d49c;
+  --c-ottone: #8a1d0a;
+  --c-ottone-testo: #7a1a08;
+  --c-ottone-chiaro: #ffd76a;
+  --c-rosso: #8a1d0a;
+  --c-rosso-2: #6a1406;
+  --c-sole: #ffffff;
+  --c-pesca: #ffffff;
+  --c-cielo: #ffffff;
   --c-avorio: #ffffff;
   --c-carta: #ffffff;
   --c-pietra: #8a8378;
@@ -50,6 +62,11 @@ html[data-contrasto="alto"] {
   --color-ottone: var(--c-ottone);
   --color-ottone-testo: var(--c-ottone-testo);
   --color-ottone-chiaro: var(--c-ottone-chiaro);
+  --color-rosso: var(--c-rosso);
+  --color-rosso-2: var(--c-rosso-2);
+  --color-sole: var(--c-sole);
+  --color-pesca: var(--c-pesca);
+  --color-cielo: var(--c-cielo);
   --color-avorio: var(--c-avorio);
   --color-carta: var(--c-carta);
   --color-pietra: var(--c-pietra);
@@ -160,10 +177,16 @@ html[data-testo="2"] { font-size: 125%; }
     text-decoration: none; cursor: pointer; white-space: nowrap;
   }
   .btn:active { transform: translateY(1px); }
-  .btn-primario { background: var(--c-notte); color: var(--c-avorio); }
-  .btn-primario:hover { background: var(--c-notte-2); }
-  .btn-ottone { background: var(--c-ottone); color: var(--c-notte); }
-  .btn-ottone:hover { background: var(--c-ottone-chiaro); }
+  .btn-primario { background: var(--c-rosso); color: #fff; }
+  .btn-primario:hover { background: var(--c-rosso-2); }
+  .btn-ottone { background: var(--c-ottone-chiaro); color: var(--c-notte); }
+  .btn-ottone:hover { background: #fff; }
+  .su-rosso { color: #fff; }
+  .su-rosso .occhiello { color: #fff; opacity: 0.92; }
+  .su-rosso .link { color: #fff; text-decoration-color: var(--c-ottone-chiaro); }
+  .su-rosso :focus-visible, .su-rosso:focus-visible { outline-color: var(--c-ottone-chiaro); }
+  .su-rosso .btn-secondario { color: #fff; border-color: #fff; }
+  .su-rosso .btn-secondario:hover { background: #fff; color: var(--c-rosso); }
   .btn-secondario { background: transparent; color: var(--c-notte); border-color: var(--c-notte); }
   .btn-secondario:hover { background: var(--c-notte); color: var(--c-avorio); }
   .su-notte .btn-secondario { color: var(--c-avorio); border-color: var(--c-ottone-chiaro); }
@@ -208,8 +231,8 @@ html[data-testo="2"] { font-size: 125%; }
     content: ""; position: absolute; left: 1.1rem; top: 1.25rem; width: 1.25rem; height: 1.25rem;
     border: 1.5px solid var(--c-muto); border-radius: 50%; background: var(--c-carta);
   }
-  .scelta[aria-checked="true"], .scelta:has(input:checked) { border-color: var(--c-notte); background: #fff; box-shadow: inset 0 0 0 1px var(--c-notte); }
-  .scelta[aria-checked="true"]::before, .scelta:has(input:checked)::before { border-color: var(--c-notte); background: radial-gradient(circle, var(--c-notte) 0 42%, var(--c-carta) 46%); }
+  .scelta[aria-checked="true"], .scelta:has(input:checked) { border-color: var(--c-rosso); background: #fff; box-shadow: inset 0 0 0 1px var(--c-rosso), 0 10px 24px -18px var(--c-rosso); }
+  .scelta[aria-checked="true"]::before, .scelta:has(input:checked)::before { border-color: var(--c-rosso); background: radial-gradient(circle, var(--c-rosso) 0 42%, var(--c-carta) 46%); }
   .scelta-piccola { width: auto; display: inline-block; padding: 0.6rem 1rem 0.6rem 2.6rem; }
   .scelta-piccola::before { top: 50%; left: 0.85rem; transform: translateY(-50%); width: 1.1rem; height: 1.1rem; }
   .scelta:has(input:focus-visible) { outline: 3px solid var(--c-ottone-testo); outline-offset: 3px; }
@@ -287,11 +310,11 @@ html.con-intro .intro-velo { display: grid; }
 
 /* ===== cursori (range) ===== */
 .cursore { appearance: none; -webkit-appearance: none; height: 2.25rem; background: transparent; cursor: pointer; }
-.cursore::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--c-notte) var(--pieno, 50%), var(--c-pietra-2) var(--pieno, 50%)); }
+.cursore::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--c-rosso) var(--pieno, 50%), var(--c-pietra-2) var(--pieno, 50%)); }
 .cursore::-moz-range-track { height: 4px; border-radius: 2px; background: var(--c-pietra-2); }
-.cursore::-moz-range-progress { height: 4px; background: var(--c-notte); }
-.cursore::-webkit-slider-thumb { -webkit-appearance: none; width: 1.6rem; height: 1.6rem; margin-top: calc(2px - 0.8rem); border-radius: 50%; background: var(--c-carta); border: 2px solid var(--c-notte); box-shadow: 0 0 0 4px var(--c-avorio); }
-.cursore::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--c-carta); border: 2px solid var(--c-notte); }
+.cursore::-moz-range-progress { height: 4px; background: var(--c-rosso); }
+.cursore::-webkit-slider-thumb { -webkit-appearance: none; width: 1.6rem; height: 1.6rem; margin-top: calc(2px - 0.8rem); border-radius: 50%; background: var(--c-carta); border: 3px solid var(--c-rosso); box-shadow: 0 0 0 4px var(--c-avorio); }
+.cursore::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--c-carta); border: 3px solid var(--c-rosso); }
 .cursore:focus-visible { outline: none; }
 .cursore:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--c-ottone-chiaro); }
 .cursore:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px var(--c-ottone-chiaro); }
