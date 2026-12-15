@@ -76,7 +76,7 @@ export function Guscio({ children }: { children: ReactNode }) {
           ))}
         </ul>
         <div className="mt-auto flex w-full flex-col gap-2">
-          <div className={`rounded-m bg-carta text-[12.5px] ring-1 ring-riga ${compatta ? "px-1 py-2 text-center" : "px-3 py-2.5"}`}>
+          <div className={`rounded-m bg-carta ring-1 ring-riga ${compatta ? "px-0.5 py-2 text-center text-[11px]" : "px-3 py-2.5 text-[12.5px]"}`}>
             <span className="occhiello block !text-[10px]">{compatta ? "Utente" : "Al banco"}</span>
             <span className="font-medium capitalize text-nero">{ruolo}</span>
           </div>

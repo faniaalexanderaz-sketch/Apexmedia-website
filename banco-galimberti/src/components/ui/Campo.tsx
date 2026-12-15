@@ -39,11 +39,13 @@ export function Campo({ etichetta, errore, aiuto, mono, className, ...p }: Base 
   );
 }
 
+const FRECCIA = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231D2E6B' stroke-width='1.6'/%3E%3C/svg%3E")`;
+
 export function Scelta({ etichetta, errore, aiuto, className, children, ...p }: Base & SelectHTMLAttributes<HTMLSelectElement>) {
   const id = useId();
   return (
     <Cornice id={id} etichetta={etichetta} errore={errore} aiuto={aiuto} className={className}>
-      <select id={id} aria-invalid={!!errore} className={`${stileInput(errore)} appearance-none bg-[url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231D2E6B' stroke-width='1.6'/%3E%3C/svg%3E")] bg-[length:12px] bg-[right_12px_center] bg-no-repeat pr-9`} {...p}>
+      <select id={id} aria-invalid={!!errore} className={`${stileInput(errore)} appearance-none pr-9`} style={{ backgroundImage: FRECCIA, backgroundRepeat: "no-repeat", backgroundPosition: "right 12px center", backgroundSize: 12 }} {...p}>
         {children}
       </select>
     </Cornice>

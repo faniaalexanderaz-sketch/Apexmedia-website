@@ -10,10 +10,10 @@ import { CATALOGO, REPARTI, SERVIZI } from "@/data/catalogo";
 import { calcolaFattura, calcolaScontrino, tagliSuggeriti } from "@/lib/fiscal/calcoli";
 import { formattaNumero } from "@/lib/fiscal/numerazione";
 import { cifraControlloPiva } from "@/lib/fiscal/validazioni";
-import { daIso, giornoSettimana, isoData, piuGiorni, scadenzaFineMese } from "@/lib/date";
+import { daIso, fineMese, giornoSettimana, isoData, piuGiorni, scadenzaFineMese } from "@/lib/date";
 import type { Articolo, Cliente, Dati, Fattura, Giornata, IdReparto, MetodoPagamento, Negozio, RigaBanco, RigaFattura, Ruolo, Scontrino } from "@/lib/tipi";
 
-export const VERSIONE_DATI = 3;
+export const VERSIONE_DATI = 4;
 export const GIORNI_STORICO = 92;
 export const GIORNI_DETTAGLIO = 3; // oggi + 2 giorni prima, scontrino per scontrino
 
@@ -303,7 +303,14 @@ export function riassumiGiornata(data: string, scontrini: Scontrino[]): Giornata
 
 // ------------------------------------------------------------------ anno scorso (solo incassi giornalieri)
 
-function annoScorso(r: Rng, oggiIso: string) {
+function annoScorso(r: Rng, oggiIso: string, lordoPerData: Map<string, number>, fattMese: Map<string, number>) {
+  // Base: quanto incassa oggi la bottega in quel mese e in quel giorno della settimana; l'anno scorso un po' meno.
+  const base = (ym: string, w: number) => {
+    const stesso = [...lordoPerData].filter(([d]) => d.slice(5, 7) === ym.slice(5, 7) && giornoSettimana(d) === w).map(([, v]) => v);
+    const tutti = [...lordoPerData].filter(([d]) => giornoSettimana(d) === w).map(([, v]) => v);
+    const l = stesso.length ? stesso : tutti;
+    return l.length ? l.reduce((a, b) => a + b, 0) / l.length : 0;
+  };
   const mesi: Record<string, number> = {};
   const giorni: Record<string, number[]> = {};
   const d = daIso(oggiIso);
@@ -312,14 +319,15 @@ function annoScorso(r: Rng, oggiIso: string) {
     const ym = isoData(primo).slice(0, 7);
     const ultimo = new Date(primo.getFullYear(), primo.getMonth() + 1, 0).getDate();
     const mese = primo.getMonth() + 1;
-    const stagione = mese === 12 ? 1.28 : mese === 11 ? 1.02 : 1;
     let cum = 0;
     const arr: number[] = [];
     for (let g = 1; g <= ultimo; g++) {
       const iso = isoData(new Date(primo.getFullYear(), primo.getMonth(), g, 12));
-      const f = FATTORE_GIORNO[giornoSettimana(iso)];
-      const banco = f ? Math.round(77 * f * stagione * (0.85 + r() * 0.3)) * tra(r, 1750, 2050) : 0;
-      const fatture = f && r() < 0.12 ? tra(r, 18000, 95000) : 0;
+      const w = giornoSettimana(iso);
+      const f = FATTORE_GIORNO[w];
+      const banco = f ? Math.round(base(`${oggiIso.slice(0, 4)}-${String(mese).padStart(2, "0")}`, w) * (0.86 + r() * 0.12)) : 0;
+      const mediaFatt = (fattMese.get(String(mese).padStart(2, "0")) ?? 600000) * 0.88;
+      const fatture = f && r() < 0.4 ? Math.round((mediaFatt / (ultimo * 0.85 * 0.4)) * (0.6 + r() * 0.8)) : 0;
       cum += banco + fatture;
       arr.push(cum);
     }
@@ -551,16 +559,27 @@ export function generaSeed(oggiIso: string, adesso = new Date()): Dati {
 
   const storico: Giornata[] = [];
   const scontrini: Scontrino[] = [];
+  const lordoPerData = new Map<string, number>();
   for (let k = GIORNI_STORICO; k >= 0; k--) {
     const data = piuGiorni(oggiIso, -k);
     const giorno = scontriniDelGiorno(ctx, data, k === 0 ? adesso : undefined);
+    if (k > 0 && giorno.length) lordoPerData.set(data, Object.values(riassumiGiornata(data, giorno).lordoPerAliquota).reduce<number>((a, v) => a + (v ?? 0), 0));
     if (k < GIORNI_DETTAGLIO) scontrini.push(...giorno);
     else if (giorno.length) storico.push(riassumiGiornata(data, giorno));
   }
 
   // Scorte: tolgo quanto venduto negli ultimi giorni di dettaglio dalla scorta di partenza del catalogo.
-  const anno = annoScorso(r, oggiIso);
   const { fatture: fs, invii } = fatture(r, arts, cls, oggiIso, adesso);
+  // Fatturato al mese di quest'anno (stimato sul mese intero se è il mese in corso): l'anno scorso un po' meno.
+  const fattMese = new Map<string, number>();
+  for (const f of fs) {
+    if (f.numero === null || f.daScontrino) continue;
+    const t = calcolaFattura(f.righe, f.impostaFissata).totale * (f.tipo === "TD04" ? -1 : 1);
+    fattMese.set(f.data.slice(5, 7), (fattMese.get(f.data.slice(5, 7)) ?? 0) + t);
+  }
+  const mm = oggiIso.slice(5, 7);
+  if (fattMese.has(mm)) fattMese.set(mm, Math.round((fattMese.get(mm)! * Number(fineMese(oggiIso).slice(8))) / Number(oggiIso.slice(8))));
+  const anno = annoScorso(r, oggiIso, lordoPerData, fattMese);
 
   return {
     versione: VERSIONE_DATI,
@@ -576,7 +595,10 @@ export function generaSeed(oggiIso: string, adesso = new Date()): Dati {
     sospesi: [],
     chiusure: [],
     log: [
-      { id: "l1", quando: new Date(adesso.getTime() - 86400000 * 2).toISOString(), chi: "titolare", azione: "Annullo approvato", dettaglio: "Scontrino battuto due volte" },
+      ...scontrini
+        .filter((s) => s.annullo)
+        .map((s, i) => ({ id: `la${i}`, quando: s.annullo!.quando, chi: s.annullo!.da, azione: "Annullo scontrino", dettaglio: `N. ${s.numero} del ${s.quando.slice(8, 10)}/${s.quando.slice(5, 7)} (${(s.totale / 100).toFixed(2).replace(".", ",")} €): ${s.annullo!.motivo}. Approvato da ${s.annullo!.approvatoDa}.` }))
+        .sort((a, b) => b.quando.localeCompare(a.quando)),
       { id: "l0", quando: new Date(adesso.getTime() - 86400000 * 3).toISOString(), chi: "titolare", azione: "Demo avviata", dettaglio: "Dati di esempio caricati" },
     ],
     invii,
