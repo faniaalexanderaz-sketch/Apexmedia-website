@@ -3,6 +3,7 @@ import { BANCA } from "@data/filiale";
 import { CosaDeviFare } from "@/components/home/CosaDeviFare";
 import { Hero } from "@/components/home/Hero";
 import { Oggi } from "@/components/home/Oggi";
+import { ProdottiHome } from "@/components/home/Prodotti";
 import { DatiStrutturati } from "@/components/DatiStrutturati";
 import { Intro } from "@/components/guscio/Intro";
 import { Separatore } from "@/components/segno/Pianta";
@@ -14,6 +15,7 @@ export default function Home() {
       <Hero />
       <Oggi />
       <CosaDeviFare />
+      <ProdottiHome />
 
       <div className="contenitore mt-24 md:mt-32">
         <Separatore />

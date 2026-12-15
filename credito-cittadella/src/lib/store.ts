@@ -37,7 +37,7 @@ export type Ticket = {
   avvisato: boolean;
 };
 
-export type BozzaMutuo = { importo: number; anni: number; tipo: "fisso" | "variabile"; valore: number };
+export type BozzaMutuo = { importo: number; anni: number; tipo: "fisso" | "variabile"; valore: number; giovane?: boolean };
 
 /** Precompilazione del flusso di prenotazione (dal calcolatore o dall'area clienti). */
 export type Precompila = { motivo: IdMotivo; nota: string; consulente?: string; dati?: { nome: string; email: string; telefono: string } } | null;

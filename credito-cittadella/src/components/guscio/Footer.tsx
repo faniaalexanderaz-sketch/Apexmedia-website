@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BANCA, ORARI_TESTO } from "@data/filiale";
 import { NAV } from "@data/navigazione";
+import { CATALOGO } from "@data/prodotti";
 import { Monogramma } from "../segno/Logo";
 import { Pianta } from "../segno/Pianta";
 import { RiduciAnimazioni } from "./RiduciAnimazioni";
@@ -11,7 +12,7 @@ export function Footer() {
       <Pianta className="pointer-events-none absolute -right-40 -bottom-56 h-[640px] w-[640px] text-ottone opacity-[0.16]" />
       <div className="contenitore relative pt-20 pb-32 md:pb-16">
         <div className="griglia gap-y-12">
-          <div className="col-span-12 md:col-span-5">
+          <div className="col-span-12 lg:col-span-5">
             <div className="flex items-center gap-3">
               <Monogramma className="h-12 w-12 text-avorio" />
               <p className="font-serif text-[1.6rem] leading-tight" style={{ fontVariationSettings: '"opsz" 40' }}>
@@ -33,7 +34,20 @@ export function Footer() {
             </p>
           </div>
 
-          <nav aria-label="Pagine del sito" className="col-span-6 md:col-span-3">
+          <nav aria-label="Prodotti" className="col-span-6 md:col-span-4 lg:col-span-2">
+            <p className="occhiello">Prodotti</p>
+            <ul className="mt-4 space-y-2.5">
+              {CATALOGO.flatMap((g) => g.voci).map((n) => (
+                <li key={n.href}>
+                  <Link href={n.href} className="link font-medium">
+                    {n.nome}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Pagine del sito" className="col-span-6 md:col-span-4 lg:col-span-2">
             <p className="occhiello">Il sito</p>
             <ul className="mt-4 space-y-2.5">
               {[{ href: "/", nome: "Pagina iniziale" }, ...NAV, { href: "/area-clienti", nome: "Area clienti (demo)" }, { href: "/note-legali", nome: "Note legali (demo)" }].map((n) => (
@@ -46,7 +60,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div className="col-span-12 sm:col-span-6 md:col-span-4">
+          <div className="col-span-12 sm:col-span-6 md:col-span-4 lg:col-span-3">
             <p className="occhiello">Orari</p>
             <dl className="mt-4 space-y-3">
               {ORARI_TESTO.map((o) => (

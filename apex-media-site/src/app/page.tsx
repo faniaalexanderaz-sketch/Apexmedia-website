@@ -5,17 +5,16 @@ import { TrustStrip } from "@/components/sections/TrustStrip";
 import { Impact } from "@/components/sections/Impact";
 import { ServicesMarquee } from "@/components/sections/ServicesMarquee";
 import { Showcase } from "@/components/sections/Showcase";
-import { Campaigns } from "@/components/sections/Campaigns";
 import { Work } from "@/components/sections/Work";
-import { Services } from "@/components/sections/Services";
-import { Performance } from "@/components/sections/Performance";
+import { Servizi } from "@/components/sections/Servizi";
 import { Method } from "@/components/sections/Method";
-import { Pricing } from "@/components/sections/Pricing";
+import { Test } from "@/components/sections/Test";
 import { Team } from "@/components/sections/Team";
 import { Faq } from "@/components/sections/Faq";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 import { MobileCtaBar } from "@/components/MobileCtaBar";
+import { BottoneTest } from "@/components/BottoneTest";
 import { CustomCursor } from "@/components/CustomCursor";
 import { showTeam } from "@/data/team";
 
@@ -38,40 +37,35 @@ export default function Home() {
           <ServicesMarquee />
         </Suspense>
         <Suspense>
+          <Test />
+        </Suspense>
+        <Suspense>
           <Impact />
         </Suspense>
         <Suspense>
           <Showcase />
         </Suspense>
         <Suspense>
-          <Campaigns />
-        </Suspense>
-        <Suspense>
           <Work />
         </Suspense>
         <Suspense>
-          <Services />
+          <Servizi numero="02" />
         </Suspense>
         <Suspense>
-          <Performance numero="03" />
-        </Suspense>
-        <Suspense>
-          <Method numero="04" />
-        </Suspense>
-        <Suspense>
-          <Pricing numero="05" />
+          <Method numero="03" />
         </Suspense>
         <Suspense>
           <Team />
-          <Faq numero={showTeam ? "07" : "06"} />
+          <Faq numero={showTeam ? "05" : "04"} />
         </Suspense>
         <Suspense>
-          <Contact numero={showTeam ? "08" : "07"} />
+          <Contact numero={showTeam ? "06" : "05"} />
         </Suspense>
       </main>
       <Suspense>
         <Footer />
         <MobileCtaBar />
+        <BottoneTest />
         <CustomCursor />
       </Suspense>
     </>

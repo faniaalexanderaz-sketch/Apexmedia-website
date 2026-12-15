@@ -6,7 +6,7 @@ import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
 import { movimentoRidotto } from "@/lib/preferenze";
 import { dopoIntro } from "../guscio/Intro";
 import { Pianta } from "../segno/Pianta";
-import { Salone } from "./Salone";
+import Image from "next/image";
 
 export function Hero() {
   const radice = useRef<HTMLElement>(null);
@@ -50,7 +50,7 @@ export function Hero() {
   }, []);
 
   return (
-    <section ref={radice} aria-labelledby="titolo-hero" className="relative overflow-hidden">
+    <section ref={radice} aria-labelledby="titolo-hero" className="relative overflow-hidden bg-sole">
       <div data-stella className="pointer-events-none absolute top-[-6rem] left-[-14rem] hidden h-[44rem] w-[44rem] text-ottone opacity-40 lg:block">
         <Pianta className="h-full w-full" spessore={0.8} />
       </div>
@@ -73,13 +73,42 @@ export function Hero() {
           </div>
         </div>
         <figure className="col-span-12 sm:col-span-8 sm:col-start-3 lg:col-span-5 lg:col-start-8">
-          <div className="relative aspect-[3/4] overflow-hidden rounded-t-[999px] bg-notte">
-            <Salone className="absolute inset-0 h-[108%] w-full -translate-y-[4%] text-ottone-chiaro" />
-            <div data-tenda aria-hidden="true" className="absolute inset-0 origin-bottom bg-avorio" />
+          <div className="relative aspect-[4/5]">
+            <div className="absolute inset-x-0 top-[30%] bottom-0 overflow-hidden rounded-t-[999px] bg-rosso">
+              <div data-parallasse className="absolute -top-[20%] left-1/2 w-[130%] -translate-x-1/2 text-ottone-chiaro opacity-50">
+                <Pianta className="h-full w-full" spessore={1.2} />
+              </div>
+            </div>
+            <Image
+              src="/img/coppia.webp"
+              alt="Una coppia sorridente mostra le chiavi della prima casa"
+              width={885}
+              height={945}
+              priority
+              sizes="(min-width: 1024px) 40vw, (min-width: 640px) 66vw, 92vw"
+              className="absolute bottom-0 left-1/2 w-[96%] max-w-none -translate-x-1/2"
+            />
+            <Link
+              href="/conti/under-35"
+              className="absolute top-[24%] -left-2 grid h-28 w-28 rotate-[-10deg] place-content-center rounded-full bg-ottone-chiaro text-center text-notte shadow-[0_18px_30px_-16px_rgba(18,38,63,0.6)] transition-transform duration-300 hover:rotate-0 sm:-left-6 sm:h-32 sm:w-32"
+            >
+              <span className="font-serif text-[2.4rem] leading-none sm:text-[2.8rem]">0 €</span>
+              <span className="mt-1 text-[0.8rem] leading-tight font-semibold">Conto
+                <br />
+                Under 35</span>
+            </Link>
+            <Link
+              href="/mutuo?giovane=1"
+              className="absolute right-0 bottom-[8%] max-w-[13rem] rounded-[6px] bg-carta p-4 text-notte shadow-[0_24px_40px_-20px_rgba(18,38,63,0.55)] transition-transform duration-300 hover:-translate-y-1 sm:-right-4"
+            >
+              <span className="block text-[0.8rem] font-semibold tracking-[0.1em] text-ottone-testo uppercase">Mutuo Primo Passo</span>
+              <span className="mt-1 block font-serif text-[1.9rem] leading-none">−0,30%</span>
+              <span className="mt-1 block text-[0.9rem] text-muto">sul tasso, sotto i 36 anni</span>
+            </Link>
+            <div data-tenda aria-hidden="true" className="absolute inset-0 origin-bottom bg-sole" />
           </div>
-          <figcaption data-entra className="mt-3 flex items-baseline justify-between gap-4 text-[0.9375rem] text-muto">
-            <span>Il salone delle volte, dove oggi c&apos;è lo sportello.</span>
-            <span className="cifre text-ottone-testo">1774</span>
+          <figcaption data-entra className="mt-3 text-[0.9375rem] text-muto">
+            Foto dimostrativa: persone e banca sono inventate.
           </figcaption>
         </figure>
       </div>

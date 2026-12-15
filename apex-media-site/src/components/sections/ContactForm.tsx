@@ -111,6 +111,19 @@ export function ContactForm() {
     return () => document.removeEventListener("click", onClick);
   }, []);
 
+  // Il test manda qui il pacchetto consigliato e le risposte, così arrivano già scritte nel messaggio
+  useEffect(() => {
+    const onTest = (e: Event) => {
+      const d = (e as CustomEvent<{ servizio: string; messaggio: string }>).detail;
+      if (!d) return;
+      if (isServiceOption(d.servizio)) setServizio(d.servizio);
+      setMessaggio(d.messaggio);
+      setSent(false);
+    };
+    window.addEventListener("apex-test", onTest);
+    return () => window.removeEventListener("apex-test", onTest);
+  }, []);
+
   const validate = (): Errors => {
     const e: Errors = {};
     if (nome.trim().length < 2) e.nome = "Scrivi il tuo nome.";

@@ -181,6 +181,18 @@ latte #FAF7F2, espresso #141110, rame #B5562B, lavanda #C8C6E8 e acido #D4F25A s
 Disclaimer "Attività non reale" obbligatorio, sito `noindex`. Progetto Vercel `studio-nove` (root
 directory `studio-nove`).
 
+## Cascina Valbrina (`cascina-valbrina/`)
+
+Demo per il portfolio: cantina inventata a Vignale Monferrato (Barbera, Grignolino, Dolcetto, Cortese,
+metodo classico; 14 ettari in 8 parcelle). Next.js 16 + Tailwind v4 + GSAP + Lenis, niente database
+(Zustand + localStorage `cascina-valbrina-demo`). Firma: mappa incisa delle parcelle generata nel codice
+(`src/lib/terreno.ts`, `components/mappa/`). Leggi `cascina-valbrina/README.md` prima di toccarlo.
+Dati SOLO in `cascina-valbrina/data/`, importi in centesimi, test con `npm test`. Font SOLO Erode e
+Switzer, icone Phosphor Light. Colori: rosso Barbera #5E1A24, tufo #C9A57A, vigna #4B5A2E, carta
+#F2EBDD, inchiostro #1C1714, oro #D9B65B solo dettagli. Gate età e "Bevi responsabilmente" obbligatori,
+disclaimer "Cantina non reale", `noindex`. Progetto Vercel `cascina-valbrina` (root directory
+`cascina-valbrina`).
+
 ## Credito Cittadella (`credito-cittadella/`)
 
 Demo per il portfolio: filiale di una banca inventata nel centro di Alessandria (Palazzo Merlani) con
@@ -189,8 +201,13 @@ DEMO (`/area-clienti`). Next.js 16 + Tailwind v4 + GSAP/Lenis + Framer Motion, n
 localStorage). Leggi `credito-cittadella/README.md` prima di toccarlo. Regole di sicurezza: nell'area clienti
 si entra SOLO col bottone "Entra con il cliente demo", MAI campi per credenziali, carte o IBAN, nessuna
 chiamata di rete in uscita, filigrana DEMO, `noindex` e fuori sitemap. Font SOLO Source Serif 4 e Public Sans,
-icone solo Phosphor light. Colori: notte #12263F, ottone #B08D57, avorio #F7F3EA, salvia #6F8F7A, mattone
-#A8432F (solo avvisi), grafite #2A2A2A. Dati SOLO in `credito-cittadella/data/`. Banner demo sempre visibile,
+icone solo Phosphor light. Colori (dal 15/12/2026, Alex lo voleva più acceso): notte #12263F, cinabro #E8462A
+(nel CSS si chiama ancora "ottone"; testo #C2341B), rosso pieno #D23A1F per bottoni e blocchi con testo bianco,
+zafferano #FFC53D (su notte e rosso), fondi pastello sole #FFF1C7, pesca #FFE3D8, cielo #DFEAFF, avorio #F7F3EA,
+salvia solo stati positivi, mattone solo avvisi. Mai il rosso di banche vere. Foto di persone scontornate in
+`public/img/` (coppia.webp, generata con kie.ai e scontornata con rembg), sempre con "Foto dimostrativa".
+Prodotti (conti, Under 35, carte, Platinum, prestiti, deposito, agevolazioni) SOLO in `data/prodotti.ts`, calcoli
+in `src/lib/prestito.ts` con test. Dati SOLO in `credito-cittadella/data/`. Banner demo sempre visibile,
 sito `noindex`. Progetto Vercel `credito-cittadella` (root directory `credito-cittadella`).
 
 ## Studio (`/studio`)
@@ -314,3 +331,14 @@ rendono di più. Le visite di infoapex.eu le conta il sito stesso senza cookie:
 `lib/studio/andamento.ts` li riassume per `api/studio/numeri`. Il browser del
 titolare non viene contato (lo Studio scrive `apex-titolare` in localStorage).
 Instagram e social: non ancora collegati (servono gli account su Zernio).
+
+## Studio Dentistico Moro & Associati (`studio-moro/`)
+
+Demo per il portfolio: studio dentistico inventato ad Alessandria (Corso Roma 41, 4 dentisti, 2 igieniste).
+Next.js 16 + Tailwind v4 + GSAP (SplitText, ScrollTrigger, Flip) + Lenis; React Three Fiber SOLO per il dente
+in sezione (`src/components/dente/`, caricato in lazy, fallback SVG). Niente database: `localStorage`
+(`studio-moro-demo`). Leggi `studio-moro/README.md` prima di toccarlo. Contenuti SOLO in `studio-moro/data/`,
+agenda e rate in `src/lib/` con test (`npm test`). Font SOLO Red Hat Display e Red Hat Text, icone solo
+Phosphor Light. Colori: bosco #0F2E25, porcellana #F4F1EC, salvia #C9D8CC, corallo #E98A6B solo azioni,
+grafite #1F2421. Vietati: prima/dopo, promesse di risultato, recensioni, sconti. Sito `noindex`.
+Progetto Vercel `studio-moro` (root directory `studio-moro`).

@@ -11,10 +11,18 @@
   --color-blu-deep: #1f5beb; /* blu per testo piccolo su sfondo chiaro (contrasto 5.1:1) */
   --color-giallo: #ffd84d;
   --color-verde: #17b26a;
+  /* Colori delle grafiche Apex Media (poster): blocchi pieni, mai sfumati */
+  --color-elettrico: #1f33ff;
+  --color-prato: #12b07a;
+  --color-lime: #d8f51f;
+  --color-sole: #ffc21a;
+  --color-arancio: #ff5a1f;
+  --color-rosa: #f0325c;
+  --color-crema: #f4efe6;
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-display: var(--font-anton), "Anton", Impact, "Arial Narrow", sans-serif;
   --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
 
@@ -40,6 +48,13 @@
   --blu-deep: #1f5beb;
   --giallo: #ffd84d;
   --verde: #17b26a;
+  --elettrico: #1f33ff;
+  --prato: #12b07a;
+  --lime: #d8f51f;
+  --sole: #ffc21a;
+  --arancio: #ff5a1f;
+  --rosa: #f0325c;
+  --crema: #f4efe6;
   --line: color-mix(in srgb, var(--ink) 8%, transparent);
   --line-strong: color-mix(in srgb, var(--ink) 14%, transparent);
   --nav-h: 64px;
@@ -87,12 +102,24 @@ body {
 }
 
 /* ---------- Tipografia ---------- */
+/* Scritta del logo: Montserrat spaziata, come sul biglietto da visita */
+.logo-scritta {
+  font-family: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+}
+
+/* I titoli sono in Anton, tutto maiuscolo, come le grafiche: Anton ha un solo peso,
+   quindi niente grassetto finto e niente spaziatura stretta (lo farebbe sembrare schiacciato) */
 .h-display {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.03em;
   line-height: 0.98;
   text-wrap: balance;
+}
+.h-display,
+.font-display {
+  text-transform: uppercase;
+  font-weight: 400 !important;
+  font-synthesis: none;
+  letter-spacing: 0.004em !important;
 }
 
 .text-body {
@@ -488,87 +515,16 @@ details[open] > summary .plus-icon {
   }
 }
 
-/* ---------- "Non vendiamo visibilità. Vendiamo clienti." ---------- */
-/* Di base (senza JS, reduced-motion) è già nello stato finale: parole barrate e sostituite.
-   GSAP parte da "non barrato" solo quando le animazioni sono attive. */
-.impact-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.6rem, 10.5vw, 7.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.04em;
-}
-/* Maschera: il testo sale da qui sotto */
-.impact-mask {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.06em;
-}
-.impact-strike {
-  position: absolute;
-  left: -0.04em;
-  right: -0.04em;
-  top: 54%;
-  height: 0.09em;
-  background: var(--giallo);
-  border-radius: 999px;
-  transform-origin: left center;
-  pointer-events: none;
-}
-.impact-strike--thin {
-  height: 2px;
-  background: currentColor;
-}
-.impact-ledger ul {
-  border-top: 1px solid color-mix(in srgb, var(--paper) 14%, transparent);
-}
-.impact-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: baseline;
-  gap: 0.35rem;
-  padding-block: 1.35rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--paper) 14%, transparent);
-}
-.impact-row--head {
-  display: none;
-}
-.impact-old {
-  font-size: 17px;
-  color: color-mix(in srgb, var(--paper) 38%, transparent);
-}
-.impact-arrow {
-  display: none;
-}
-.impact-new {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2rem, 9vw, 4.25rem);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-}
-@media (min-width: 768px) {
-  .impact-row {
-    grid-template-columns: minmax(0, 0.6fr) 3rem minmax(0, 1.4fr);
-    gap: 1.5rem;
-    padding-block: 1.75rem;
+/* ---------- Il test: ogni schermata entra da destra ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .test-entra {
+    animation: test-entra 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
-  .impact-row--head {
-    display: grid;
-    padding-block: 0 1rem;
-    border-bottom: 0;
-  }
-  .impact-old {
-    font-size: clamp(1.25rem, 2.2vw, 2rem);
-  }
-  .impact-arrow {
-    display: block;
-    color: var(--giallo);
-    font-size: clamp(1.25rem, 2.2vw, 2rem);
-  }
-  .impact-new {
-    font-size: clamp(2.25rem, 5vw, 4.75rem);
+}
+@keyframes test-entra {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
   }
 }
 

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useId, useMemo } from "react";
 import { Info, WarningCircle } from "@phosphor-icons/react";
-import { COSTI, GLOSSARIO, LIMITI, TASSI } from "@data/mutuo";
+import { COSTI, GLOSSARIO, LIMITI, PRIMO_PASSO, TASSI } from "@data/mutuo";
 import { euro, euroCent, perc, pianoAnnuale, riepilogo } from "@/lib/mutuo";
 import { useBanca, type BozzaMutuo } from "@/lib/store";
 import { Contatore } from "../Contatore";
@@ -77,12 +77,14 @@ export function Calcolatore() {
       if (q.get("valore")) parz.valore = Number(q.get("valore"));
       setMutuo(parz);
     }
+    if (q.get("giovane") === "1") setMutuo({ giovane: true });
   }, [q, setMutuo]);
 
   const { importo, anni, tipo, valore } = bozza;
-  const tan = TASSI[tipo].tan;
+  const giovane = !!bozza.giovane;
+  const tan = Math.round((TASSI[tipo].tan - (giovane ? PRIMO_PASSO.sconto : 0)) * 100) / 100;
   const ok = importo >= LIMITI.importoMin && importo <= LIMITI.importoMax;
-  const r = useMemo(() => riepilogo(importo, tan, anni, valore), [importo, tan, anni, valore]);
+  const r = useMemo(() => riepilogo(importo, tan, anni, valore, giovane), [importo, tan, anni, valore, giovane]);
   const annuale = useMemo(() => pianoAnnuale(importo, tan, anni), [importo, tan, anni]);
   const ltvAlto = r.ltv > LIMITI.ltvMax;
   const formatoRata = useMemo(() => (v: number) => euroCent(v), []);
@@ -91,7 +93,7 @@ export function Calcolatore() {
   const parliamone = () => {
     setPrecompila({
       motivo: "mutuo",
-      nota: `Dal calcolatore: ${euro(importo)} in ${anni} anni, tasso ${tipo} ${perc(tan)}, rata indicativa ${euroCent(r.rata)}, casa da ${euro(valore)}.`,
+      nota: `Dal calcolatore: ${euro(importo)} in ${anni} anni, tasso ${tipo} ${perc(tan)}${giovane ? " (Mutuo Primo Passo, under 36)" : ""}, rata indicativa ${euroCent(r.rata)}, casa da ${euro(valore)}.`,
     });
     router.push("/prenota");
   };
@@ -164,12 +166,24 @@ export function Calcolatore() {
                   <input type="radio" name="tipo" checked={tipo === t} onChange={() => setMutuo({ tipo: t })} className="sr-only" />
                   <span className="flex items-baseline justify-between gap-2">
                     <span className="font-semibold text-notte capitalize">{t}</span>
-                    <span className="cifre text-[0.95rem] text-ottone-testo">TAN {perc(TASSI[t].tan)}</span>
+                    <span className="cifre text-[0.95rem] text-ottone-testo">TAN {perc(TASSI[t].tan - (giovane ? PRIMO_PASSO.sconto : 0))}</span>
                   </span>
                   <span className="mt-1 block text-[0.95rem] text-muto">{TASSI[t].nota}</span>
                 </label>
               ))}
             </div>
+            <label className="mt-5 flex cursor-pointer items-start gap-3 text-[1rem]">
+              <input type="checkbox" checked={giovane} onChange={(e) => setMutuo({ giovane: e.target.checked })} className="mt-1 h-5 w-5 shrink-0 accent-[var(--c-notte)]" />
+              <span>
+                <strong className="text-notte">Ho meno di 36 anni ed è la mia prima casa</strong>
+                <span className="block text-muto">
+                  Mutuo Primo Passo: tasso più basso di {perc(PRIMO_PASSO.sconto)} e istruttoria gratis.{" "}
+                  <Link href="/agevolazioni" className="link">
+                    Tutte le agevolazioni
+                  </Link>
+                </span>
+              </span>
+            </label>
           </fieldset>
 
           <CampoImporto
@@ -263,7 +277,7 @@ export function Calcolatore() {
             ))}
           </dl>
           <p className="mt-5 text-[0.95rem] text-muto">
-            Spese considerate nel TAEG di esempio: istruttoria {euro(r.istruttoria)}, perizia {euro(COSTI.perizia)}, incasso rata {euroCent(COSTI.incassoRata)} al mese.
+            Spese considerate nel TAEG di esempio: istruttoria {r.istruttoria ? euro(r.istruttoria) : "gratis (Primo Passo)"}, perizia {euro(COSTI.perizia)}, incasso rata {euroCent(COSTI.incassoRata)} al mese.
           </p>
           <p className="mt-4">
             <Link href="/prenota?motivo=mutuo" className="link">
