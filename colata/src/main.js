@@ -28,7 +28,7 @@ front.innerHTML = html.front;
 const S = { s: 0, target: 0, max: 0, vel: 0, drag: null, lastS: 0 };
 let stationsX = []; // {id, x, w}
 let pxItems = [];   // elementi con parallasse
-let stickyEl = null, vetrina = null;
+let stickyEl = null, vetrina = null, stickyW = 0;
 
 function layout() {
   const vw = innerWidth;
@@ -36,7 +36,7 @@ function layout() {
   S.max = Math.max(0, total - vw);
   stationsX = STATIONS.map(st => { const el = $(`.st-${st.id}`, back); return { id: st.id, n: st.n, x: el.offsetLeft, w: el.offsetWidth }; });
   vetrina = stationsX[0];
-  stickyEl = $('#filters');
+  stickyEl = $('#filters'); stickyW = 0;
   // posizioni "a riposo" degli elementi con parallasse, in coordinate della traccia
   pxItems = $$('[data-px]').map(el => { el.style.translate = ''; const r = el.getBoundingClientRect(); return { el, k: parseFloat(el.dataset.px), cx: r.left + r.width / 2 + S.s }; });
   S.target = clamp(S.target); S.s = clamp(S.s);
@@ -58,7 +58,7 @@ function apply(force) {
   }
   if (stickyEl && vetrina) {
     const m = isMobile() ? 14 : 28;
-    const w = stickyEl.offsetWidth;
+    const w = stickyW || (stickyW = stickyEl.offsetWidth);
     const x = Math.max(0, Math.min(vetrina.w - w - m * 2 - 60, s - vetrina.x));
     stickyEl.style.translate = `${x}px 0`;
   }

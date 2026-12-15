@@ -88,7 +88,7 @@ export function initMelt(canvas, els, { mobile = false } = {}) {
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
 
-  const DPR = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
+  const DPR = Math.min(window.devicePixelRatio || 1, mobile ? 1 : 1.5);
   const items = [];
   let W = 0, H = 0;
 
@@ -156,15 +156,19 @@ export function initMelt(canvas, els, { mobile = false } = {}) {
   let rt; const onResize = () => { clearTimeout(rt); rt = setTimeout(resize, 150); };
   addEventListener('resize', onResize);
 
-  let drew = false;
+  let drew = true;
   function render(t) {
     let any = false;
+    // prima tutte le letture di posizione, poi il disegno
+    const rects = items.map(it => it.el.getBoundingClientRect());
+    const vis = rects.some((r, i) => { const [px, pt, pb] = items[i].pad; return !(r.left - px > W || r.right + px < 0 || r.top - pt > H || r.bottom + pb < 0 || r.width === 0); });
+    if (!vis && !drew) { items.forEach(it => { it.grow = Math.max(0, it.grow - 0.02); }); return false; } // niente da disegnare: il canvas resta vuoto
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform2f(U.uView, canvas.width, canvas.height);
     gl.uniform1f(U.uT, t);
-    for (const it of items) {
-      const r = it.el.getBoundingClientRect();
+    for (let n = 0; n < items.length; n++) {
+      const it = items[n], r = rects[n];
       const [px, pt, pb] = it.pad;
       const x0 = r.left - px, y0 = r.top - pt, w = r.width + px * 2, h = r.height + pt + pb;
       if (x0 > W || x0 + w < 0 || y0 > H || y0 + h < 0 || r.width === 0) { it.grow = Math.max(0, it.grow - 0.02); continue; }
