@@ -12,7 +12,7 @@ import { ProvaGratuita } from "@/components/sito/ProvaGratuita";
 import { Trainer } from "@/components/sito/Trainer";
 import { STUDIO } from "@/data/catalogo";
 
-const URL_SITO = process.env.NEXT_PUBLIC_SITE_URL ?? "https://kinetica-fawn.vercel.app";
+const URL_SITO = process.env.NEXT_PUBLIC_SITE_URL ?? "https://kinetica-demo.vercel.app";
 
 const schema = {
   "@context": "https://schema.org",

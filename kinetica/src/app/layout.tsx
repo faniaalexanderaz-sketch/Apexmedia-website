@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { general, generalNum, syne } from "./fonts";
 import "./globals.css";
 
-const URL_SITO = process.env.NEXT_PUBLIC_SITE_URL ?? "https://kinetica-fawn.vercel.app";
+const URL_SITO = process.env.NEXT_PUBLIC_SITE_URL ?? "https://kinetica-demo.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(URL_SITO),
