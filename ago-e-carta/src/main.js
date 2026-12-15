@@ -9,7 +9,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
-const img = (n, alt, sizes = '300px') => `<img src="/assets/img/${n}-s.webp" srcset="/assets/img/${n}-s.webp 800w, /assets/img/${n}-l.webp 1600w" sizes="${sizes}" alt="${esc(alt)}" draggable="false" decoding="async">`;
+const img = (n, alt, sizes = '300px') => `<img src="assets/img/${n}-s.webp" srcset="assets/img/${n}-s.webp 800w, assets/img/${n}-l.webp 1600w" sizes="${sizes}" alt="${esc(alt)}" draggable="false" decoding="async">`;
 const flashSvg = f => `<svg viewBox="0 0 120 120" aria-hidden="true">${f.svg}</svg>`;
 
 /* ------------------------------------------------------------------ */
@@ -17,6 +17,7 @@ const flashSvg = f => `<svg viewBox="0 0 120 120" aria-hidden="true">${f.svg}</s
 /* ------------------------------------------------------------------ */
 const ITEMS = []; // {el, x, y, w, h, kind, id, label}
 const world = $('#world'), viewport = $('#viewport');
+world.style.backgroundImage = 'url(assets/img/intonaco.webp)';
 world.style.width = WALL.w + 'px'; world.style.height = WALL.h + 'px';
 
 function put(html, x, y, w, rot = 0, mini = null) {
@@ -48,7 +49,7 @@ put(`<button class="it board" type="button" data-k="book" data-id="cartello" ari
 /* provalo sulla pelle */
 put(`<button class="it polaroid try" type="button" data-k="skin" data-id="prova" aria-label="Provalo sulla pelle: scegli un flash e guardalo sul braccio o sulla schiena">
   <span class="tape t1" aria-hidden="true"></span>
-  <span class="try-ph"><img src="/assets/img/pelle-braccio-s.webp" alt="" draggable="false"><svg class="try-fl" viewBox="0 0 120 120" aria-hidden="true">${byId.rondine.svg}</svg></span>
+  <span class="try-ph"><img src="assets/img/pelle-braccio-s.webp" alt="" draggable="false"><svg class="try-fl" viewBox="0 0 120 120" aria-hidden="true">${byId.rondine.svg}</svg></span>
   <span class="pol-cap">Provalo sulla pelle <em>braccio o schiena, misura e prezzo dal vivo</em></span>
 </button>`, 1060, 1360, 360, 4, '#F1E7D3');
 

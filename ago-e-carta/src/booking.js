@@ -48,7 +48,7 @@ const STEPS = [
     v() { if (!bk.kind) return 'Scegli un flash oppure "Un\'idea mia".'; if (bk.kind === 'custom' && (bk.desc || '').trim().length < 8) { $('#descE').textContent = 'Scrivi almeno una frase: soggetto, stile o dove lo vorresti.'; return false; } return true; } },
   { t: 'Artista', r() {
       const sug = bk.kind === 'flash' ? ARTISTS.find(a => a.style === byId[bk.flash].style)?.id : null;
-      return `<h3>Con chi</h3><div class="opts">${ARTISTS.map(a => `<button type="button" class="opt opt-a" data-a="${a.id}" aria-pressed="${bk.artist === a.id}"><img src="/assets/img/${a.img}-s.webp" alt=""><span><b>${a.n}${a.id === sug ? ' <em>consigliato per questo disegno</em>' : ''}</b><small>${esc(a.who)}</small></span></button>`).join('')}</div>`;
+      return `<h3>Con chi</h3><div class="opts">${ARTISTS.map(a => `<button type="button" class="opt opt-a" data-a="${a.id}" aria-pressed="${bk.artist === a.id}"><img src="assets/img/${a.img}-s.webp" alt=""><span><b>${a.n}${a.id === sug ? ' <em>consigliato per questo disegno</em>' : ''}</b><small>${esc(a.who)}</small></span></button>`).join('')}</div>`;
     },
     b() { $$('.opt', body).forEach(o => o.addEventListener('click', () => { bk.artist = o.dataset.a; bk.date = bk.time = null; render(); })); },
     v() { return bk.artist ? true : 'Scegli l\'artista.'; } },

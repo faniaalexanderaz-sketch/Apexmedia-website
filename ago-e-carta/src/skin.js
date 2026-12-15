@@ -142,7 +142,7 @@ async function setView(v) {
   $$('.sk-views .tab').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
   if (!imgs[v]) {
     const big = innerWidth > 900 && (devicePixelRatio || 1) >= 1;
-    imgs[v] = await loadImg(`/assets/img/${VIEWS[v].src}-${big ? 'l' : 's'}.webp`);
+    imgs[v] = await loadImg(`assets/img/${VIEWS[v].src}-${big ? 'l' : 's'}.webp`);
     profs[v] = profile(imgs[v], VIEWS[v].axis);
   }
   if (gl) {

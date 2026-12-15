@@ -1,10 +1,10 @@
-@font-face { font-family: 'Grenze Gotisch'; src: url('/fonts/grenze-gotisch-latin-900-normal.woff2') format('woff2'); font-weight: 900; font-display: swap; }
-@font-face { font-family: 'Grenze Gotisch'; src: url('/fonts/grenze-gotisch-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
-@font-face { font-family: 'Grenze Gotisch'; src: url('/fonts/grenze-gotisch-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Grenze'; src: url('/fonts/grenze-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Grenze'; src: url('/fonts/grenze-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: 'Grenze'; src: url('/fonts/grenze-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
-@font-face { font-family: 'Grenze'; src: url('/fonts/grenze-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Grenze Gotisch'; src: url('fonts/grenze-gotisch-latin-900-normal.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Grenze Gotisch'; src: url('fonts/grenze-gotisch-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Grenze Gotisch'; src: url('fonts/grenze-gotisch-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Grenze'; src: url('fonts/grenze-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Grenze'; src: url('fonts/grenze-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Grenze'; src: url('fonts/grenze-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Grenze'; src: url('fonts/grenze-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 
 :root {
   --red: #C1272D; --red-d: #9E1E23; --teal: #1E5C57; --ochre: #E0A526; --ink: #141210; --paper: #F1E7D3;
@@ -29,7 +29,7 @@ body.grab .viewport { cursor: grabbing; }
   background: radial-gradient(120% 90% at 50% 42%, rgba(255,214,150,.0) 35%, rgba(60,35,10,.22) 70%, rgba(20,12,6,.62) 100%);
 }
 .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform;
-  background: #cdb48e url('/assets/img/intonaco.webp') 0 0 / 1024px 1024px;
+  background: #cdb48e 0 0 / 1024px 1024px;
   box-shadow: 0 0 0 4000px var(--dark), inset 0 0 120px rgba(60,35,10,.35);
 }
 .world > * { position: absolute; transform: rotate(var(--r, 0deg)); }
