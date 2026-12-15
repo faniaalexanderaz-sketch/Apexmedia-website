@@ -342,3 +342,14 @@ agenda e rate in `src/lib/` con test (`npm test`). Font SOLO Red Hat Display e R
 Phosphor Light. Colori: bosco #0F2E25, porcellana #F4F1EC, salvia #C9D8CC, corallo #E98A6B solo azioni,
 grafite #1F2421. Vietati: prima/dopo, promesse di risultato, recensioni, sconti. Sito `noindex`.
 Progetto Vercel `studio-moro` (root directory `studio-moro`).
+
+## Ago & Carta (`ago-e-carta/`)
+
+Demo per il portfolio, rifatta a dicembre 2026: studio di tatuaggi inventato ad Alessandria. Il sito è
+"il muro dello studio": un canvas trascinabile (inerzia, pinch, mini-mappa) con flash, foto, artisti e
+cartello Prenota; ogni elemento si apre in primo piano. Vite + GSAP, WebGL a mano (inchiostro sulle foto,
+prova sulla pelle). Contenuti SOLO in `src/data.js` e `src/flash.js`. Foto Higgsfield in
+`public/assets/img/`, prompt in `CREDITS.md`. Leggi `ago-e-carta/README.md` prima di toccarlo. Font Grenze
+Gotisch + Grenze. Progetto Vercel `apex-demo-ago-e-carta` (root `ago-e-carta`), online su
+ago-e-carta.vercel.app. Disclaimer "Attività non reale", `noindex`. Fa parte del rifacimento dei 5 demo
+(ordine: Ago & Carta, Colata, Stanza 17, Diottria, Marengo): ogni sito ha un'ossatura diversa.

@@ -24,5 +24,5 @@ inchiostro #141210, carta #F1E7D3. Foto: vedi `CREDITS.md`.
 `npm run dev`, `npm run build` (Vite, uscita in `dist/`), `npm run img` per rigenerare le WebP dai PNG.
 
 ## Vercel
-Progetto `apex-demo-ago-e-carta`, root directory `ago-e-carta`, framework Vite. Deploy automatici spenti
+Progetto `apex-demo-ago-e-carta`, root directory `ago-e-carta`, framework Vite, online su https://ago-e-carta.vercel.app. Deploy automatici spenti
 (`vercel.json`): si pubblica con `create_deployment`.
