@@ -70,6 +70,15 @@ database, prenotazione e asporto finti in stato locale). Leggi `forno-zingarelli
 toccarlo. Contenuti, prezzi e orari SOLO in `src/lib/dati.ts`. Progetto Vercel previsto
 `forno-zingarelli` (root directory `forno-zingarelli`). Disclaimer "Attività non reale" obbligatorio.
 
+## Vetro Bar & Club (`vetro-bar/`)
+
+Demo per il portfolio: bar caffetteria inventato ad Alessandria che venerdì e sabato diventa club
+(Next.js 16 + GSAP + Lenis, nessun database, lista e tavoli finti in stato locale con .ics e biglietto PNG).
+Leggi `vetro-bar/README.md` prima di toccarlo. Firma: interruttore Giorno/Notte nell'header, modalità
+scelta dall'ora di Alessandria, `?modo=notte` per forzarla. Contenuti SOLO in `vetro-bar/data/*.ts`.
+Progetto Vercel previsto `vetro-bar` (root directory `vetro-bar`). Disclaimer "Attività non reale"
+obbligatorio, `noindex` salvo `INDICIZZA=1`.
+
 ## Studio (`/studio`)
 
 L'area riservata del titolare: ufficio 3D degli agenti AI, conti, clienti e
