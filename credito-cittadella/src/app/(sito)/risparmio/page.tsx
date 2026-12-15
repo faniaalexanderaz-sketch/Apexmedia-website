@@ -14,6 +14,7 @@ export default function PaginaRisparmio() {
     <>
       <TestataProdotto
         percorso={[{ href: "/risparmio", nome: "Risparmio" }]}
+        tinta="cielo"
         occhiello="Deposito Torrione"
         titolo={
           <>

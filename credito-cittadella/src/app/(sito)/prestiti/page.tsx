@@ -15,6 +15,7 @@ export default function PaginaPrestiti() {
     <>
       <TestataProdotto
         percorso={[{ href: "/prestiti", nome: "Prestiti" }]}
+        tinta="sole"
         occhiello="Finanziamenti"
         titolo={
           <>

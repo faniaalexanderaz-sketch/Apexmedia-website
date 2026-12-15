@@ -9,6 +9,7 @@ export function TestataProdotto({
   sotto,
   children,
   scura = false,
+  tinta = "carta",
 }: {
   percorso: { href: string; nome: string }[];
   occhiello: string;
@@ -16,10 +17,14 @@ export function TestataProdotto({
   sotto: string;
   children?: React.ReactNode;
   scura?: boolean;
+  tinta?: "carta" | "sole" | "pesca" | "cielo" | "rosso";
 }) {
+  const rosso = tinta === "rosso";
+  const chiaro = scura || rosso;
+  const fondo = scura ? "su-notte bg-notte text-avorio" : rosso ? "su-rosso bg-rosso" : { carta: "bg-carta", sole: "bg-sole", pesca: "bg-pesca", cielo: "bg-cielo" }[tinta];
   return (
-    <section className={`relative overflow-hidden border-b border-pietra ${scura ? "su-notte bg-notte text-avorio" : "bg-carta"}`} aria-labelledby="titolo-prodotto">
-      <Pianta className={`pointer-events-none absolute -right-24 -bottom-40 h-[34rem] w-[34rem] ${scura ? "text-ottone/25" : "text-ottone/30"}`} spessore={1} />
+    <section className={`relative overflow-hidden border-b border-pietra ${fondo}`} aria-labelledby="titolo-prodotto">
+      <Pianta className={`pointer-events-none absolute -right-24 -bottom-40 h-[34rem] w-[34rem] ${chiaro ? "text-ottone-chiaro/30" : "text-ottone/35"}`} spessore={1} />
       <div className="contenitore griglia relative gap-y-10 py-10 md:py-16">
         <div className={children ? "col-span-12 lg:col-span-7" : "col-span-12 lg:col-span-9"}>
           <nav aria-label="Percorso" className="text-[0.9375rem]">
@@ -31,9 +36,9 @@ export function TestataProdotto({
               </li>
               {percorso.map((p, i) => (
                 <li key={p.href} className="flex items-center gap-2">
-                  <span aria-hidden className={scura ? "text-avorio/50" : "text-muto"}>/</span>
+                  <span aria-hidden className={chiaro ? "opacity-60" : "text-muto"}>/</span>
                   {i === percorso.length - 1 ? (
-                    <span aria-current="page" className={scura ? "text-avorio/85" : "text-muto"}>
+                    <span aria-current="page" className={chiaro ? "opacity-90" : "text-muto"}>
                       {p.nome}
                     </span>
                   ) : (
@@ -46,10 +51,10 @@ export function TestataProdotto({
             </ol>
           </nav>
           <p className="occhiello mt-8">{occhiello}</p>
-          <h1 id="titolo-prodotto" className={`display mt-3 ${scura ? "text-avorio" : "text-notte"}`}>
+          <h1 id="titolo-prodotto" className={`display mt-3 ${scura ? "text-avorio" : rosso ? "text-white" : "text-notte"}`}>
             {titolo}
           </h1>
-          <p className={`introduzione mt-6 ${scura ? "text-avorio/85" : ""}`}>{sotto}</p>
+          <p className={`introduzione mt-6 ${scura ? "text-avorio/85" : rosso ? "text-white/90" : "text-grafite"}`}>{sotto}</p>
         </div>
         {children && <div className="col-span-12 self-center lg:col-span-5">{children}</div>}
       </div>

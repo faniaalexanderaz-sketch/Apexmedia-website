@@ -32,30 +32,30 @@ export function ProdottiHome() {
       </div>
 
       <div className="griglia mt-10 gap-y-5">
-        <Link href="/conti/under-35" className="su-notte group col-span-12 grid overflow-hidden rounded-[6px] bg-notte p-7 text-avorio md:p-10 lg:col-span-7" data-rivela>
+        <Link href="/conti/under-35" className="su-rosso group col-span-12 grid content-between overflow-hidden rounded-[6px] bg-rosso p-7 md:p-10 lg:col-span-7" data-rivela>
           <span className="occhiello">Conto Under 35</span>
           <span className="mt-4 flex flex-wrap items-end gap-x-6 gap-y-2">
             <span className="font-serif leading-[0.8]" style={{ fontSize: "clamp(6rem,13vw,10rem)", fontVariationSettings: '"opsz" 60', fontWeight: 400 }}>
               0<span className="text-ottone-chiaro">€</span>
             </span>
-            <span className="max-w-[16rem] pb-2 text-[1.125rem] text-avorio/85">di canone fino a 35 anni. Carta, bonifici e prelievi gratis.</span>
+            <span className="max-w-[16rem] pb-2 text-[1.125rem] text-white/90">di canone fino a 35 anni. Carta, bonifici e prelievi gratis.</span>
           </span>
-          <span className="mt-8 flex flex-wrap gap-2 text-[0.9375rem]">
+          <span className="mt-8 flex flex-wrap items-start gap-2 text-[0.9375rem]">
             {["Mutuo −0,30%", "Prestito studio 2,90%", "Cauzione a tasso zero"].map((t) => (
-              <span key={t} className="rounded-full border border-ottone-chiaro/60 px-3 py-1">
+              <span key={t} className="rounded-full bg-white/15 px-3 py-1">
                 {t}
               </span>
             ))}
           </span>
           <span className="mt-8 inline-flex items-center gap-3 font-semibold">
             Tutti i vantaggi
-            <span aria-hidden className="grid h-10 w-10 place-items-center rounded-full bg-ottone text-notte transition-transform duration-300 group-hover:translate-x-1">
+            <span aria-hidden className="grid h-10 w-10 place-items-center rounded-full bg-ottone-chiaro text-notte transition-transform duration-300 group-hover:translate-x-1">
               →
             </span>
           </span>
         </Link>
 
-        <Link href="/carte/platinum" className="group col-span-12 flex flex-col justify-between gap-6 rounded-[6px] border border-pietra bg-carta p-7 md:p-10 lg:col-span-5" data-rivela>
+        <Link href="/carte/platinum" className="group col-span-12 flex flex-col justify-between gap-6 rounded-[6px] bg-cielo p-7 md:p-10 lg:col-span-5" data-rivela>
           <span>
             <span className="occhiello">Carta di credito</span>
             <span className="mt-3 block font-serif text-[2rem] leading-tight text-notte" style={{ fontWeight: 500 }}>
@@ -80,7 +80,7 @@ export function ProdottiHome() {
       <ul className="mt-5 border-b border-pietra-2">
         {righe.map((r) => (
           <li key={r.href} data-rivela>
-            <Link href={r.href} className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 border-t border-pietra-2 py-6 transition-colors hover:bg-carta md:grid-cols-[minmax(0,12rem)_minmax(0,14rem)_minmax(0,1fr)_auto] md:px-3">
+            <Link href={r.href} className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 border-t border-pietra-2 py-6 transition-colors hover:bg-pesca md:grid-cols-[minmax(0,12rem)_minmax(0,14rem)_minmax(0,1fr)_auto] md:px-3">
               <span className="font-semibold text-notte">{r.cosa}</span>
               <span className="cifre col-start-1 font-serif text-[2rem] leading-none text-notte md:col-start-auto">{r.cifra}</span>
               <span className="col-start-1 text-muto md:col-start-auto">{r.dopo}</span>

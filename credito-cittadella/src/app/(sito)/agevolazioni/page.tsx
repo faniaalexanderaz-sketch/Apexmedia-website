@@ -13,6 +13,7 @@ export default function PaginaAgevolazioni() {
     <>
       <TestataProdotto
         percorso={[{ href: "/agevolazioni", nome: "Agevolazioni" }]}
+        tinta="pesca"
         occhiello="Agevolazioni"
         titolo={
           <>

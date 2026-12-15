@@ -16,7 +16,7 @@ export default function ContoUnder35() {
   return (
     <>
       <TestataProdotto
-        scura
+        tinta="rosso"
         percorso={[
           { href: "/conti", nome: "Conti" },
           { href: "/conti/under-35", nome: "Conto Under 35" },
@@ -32,10 +32,10 @@ export default function ContoUnder35() {
         sotto="Niente canone, carta inclusa, bonifici e prelievi gratis. E quando arriva il momento della prima casa, dello studio o dell'affitto, hai già le agevolazioni pronte."
       >
         <div className="text-center lg:text-right">
-          <p className="font-serif leading-[0.8] text-avorio" style={{ fontSize: "clamp(8rem,22vw,16rem)", fontVariationSettings: '"opsz" 60', fontWeight: 400 }} aria-hidden>
+          <p className="font-serif leading-[0.8] text-white" style={{ fontSize: "clamp(8rem,22vw,16rem)", fontVariationSettings: '"opsz" 60', fontWeight: 400 }} aria-hidden>
             0<span className="text-ottone-chiaro">€</span>
           </p>
-          <p className="mt-3 text-[1.125rem] text-avorio/85">di canone, ogni mese, fino ai 36 anni</p>
+          <p className="mt-3 text-[1.125rem] text-white/90">di canone, ogni mese, fino ai 36 anni</p>
           <div className="mt-6">
             <Prenotami motivo="conto" nota="Vorrei aprire il Conto Under 35." className="btn btn-ottone">
               Apri il conto in filiale
@@ -95,7 +95,7 @@ export default function ContoUnder35() {
         </div>
         <ol className="mt-10 grid gap-px overflow-hidden rounded-[6px] border border-pietra bg-pietra md:grid-cols-2 lg:grid-cols-3">
           {UNDER35.agevolazioni.map((a, i) => (
-            <li key={a.titolo} className={`flex flex-col bg-carta p-7 ${i === 0 ? "lg:col-span-2" : ""} ${i === 5 ? "lg:col-span-3" : ""}`}>
+            <li key={a.titolo} className={`flex flex-col p-7 ${["bg-sole", "bg-pesca", "bg-cielo"][i % 3]} ${i === 0 ? "lg:col-span-2" : ""} ${i === 5 ? "lg:col-span-3" : ""}`}>
               <p className="cifre font-serif text-[2.6rem] leading-none text-ottone-testo" style={{ fontVariationSettings: '"opsz" 60' }}>
                 {a.cifra}
               </p>

@@ -189,8 +189,13 @@ DEMO (`/area-clienti`). Next.js 16 + Tailwind v4 + GSAP/Lenis + Framer Motion, n
 localStorage). Leggi `credito-cittadella/README.md` prima di toccarlo. Regole di sicurezza: nell'area clienti
 si entra SOLO col bottone "Entra con il cliente demo", MAI campi per credenziali, carte o IBAN, nessuna
 chiamata di rete in uscita, filigrana DEMO, `noindex` e fuori sitemap. Font SOLO Source Serif 4 e Public Sans,
-icone solo Phosphor light. Colori: notte #12263F, ottone #B08D57, avorio #F7F3EA, salvia #6F8F7A, mattone
-#A8432F (solo avvisi), grafite #2A2A2A. Dati SOLO in `credito-cittadella/data/`. Banner demo sempre visibile,
+icone solo Phosphor light. Colori (dal 15/12/2026, Alex lo voleva più acceso): notte #12263F, cinabro #E8462A
+(nel CSS si chiama ancora "ottone"; testo #C2341B), rosso pieno #D23A1F per bottoni e blocchi con testo bianco,
+zafferano #FFC53D (su notte e rosso), fondi pastello sole #FFF1C7, pesca #FFE3D8, cielo #DFEAFF, avorio #F7F3EA,
+salvia solo stati positivi, mattone solo avvisi. Mai il rosso di banche vere. Foto di persone scontornate in
+`public/img/` (coppia.webp, generata con kie.ai e scontornata con rembg), sempre con "Foto dimostrativa".
+Prodotti (conti, Under 35, carte, Platinum, prestiti, deposito, agevolazioni) SOLO in `data/prodotti.ts`, calcoli
+in `src/lib/prestito.ts` con test. Dati SOLO in `credito-cittadella/data/`. Banner demo sempre visibile,
 sito `noindex`. Progetto Vercel `credito-cittadella` (root directory `credito-cittadella`).
 
 ## Studio (`/studio`)

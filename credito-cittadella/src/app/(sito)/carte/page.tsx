@@ -32,6 +32,7 @@ export default function PaginaCarte() {
     <>
       <TestataProdotto
         percorso={[{ href: "/carte", nome: "Carte" }]}
+        tinta="cielo"
         occhiello="Carte"
         titolo={
           <>
