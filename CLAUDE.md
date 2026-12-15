@@ -74,6 +74,20 @@ database, prenotazione e asporto finti in stato locale). Leggi `forno-zingarelli
 toccarlo. Contenuti, prezzi e orari SOLO in `src/lib/dati.ts`. Progetto Vercel previsto
 `forno-zingarelli` (root directory `forno-zingarelli`). Disclaimer "Attività non reale" obbligatorio.
 
+## Kinetica (`kinetica/`)
+
+Demo per il portfolio: palestra boutique inventata ad Alessandria che mostra un SISTEMA collegato
+(sito `/` che genera lead, area clienti PWA `/area`, gestionale/CRM `/gestionale`, accesso demo
+`/accesso` senza password). Next.js 16 + Tailwind v4 + GSAP (sito) + Framer Motion (gestionale).
+Niente database: Zustand + localStorage (`kinetica-demo`) seminato da `src/data/seed.ts`; i
+componenti passano SEMPRE da `src/lib/repo/` (pronto per Vercel Postgres). Leggi
+`kinetica/README.md` prima di toccarlo. Colori: cobalto #2340D9, arancio #FF5B1F (solo azioni e
+stati, testo grafite sopra), cipria #F2C4CE, gesso #F7F7F2, grafite #16181D. Font SOLO Syne e
+General Sans (cifre tabellari da `GeneralSansNum-*`, classe `.num`). Prezzi, corsi, orari e trainer
+in `src/data/catalogo.ts`. WhatsApp senza numero per i contatti finti. Vietati: frasi da palestra
+generiche, recensioni o stelline, gradienti viola-blu, glassmorphism. Progetto Vercel `kinetica`
+(root directory `kinetica`).
+
 ## Studio (`/studio`)
 
 L'area riservata del titolare: ufficio 3D degli agenti AI, conti, clienti e
