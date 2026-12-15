@@ -133,6 +133,18 @@ oltremare #2B3FBF, pomodoro #E5482F (testo piccolo rosso #B8321C), crema #FFF6E9
 Disclaimer "Attività non reale" e badge "Demo · Apex Media" obbligatori, `noindex` salvo
 `INDICIZZA=1`. Progetto Vercel `tondo` (root directory `tondo`).
 
+## Tanaro Case (`tanaro-case/`)
+
+Demo per il portfolio: CRM interno di un'agenzia immobiliare inventata ad Alessandria (4 agenti: Franco,
+Chiara, Marco, Elena). Next.js 16 + Tailwind v4 + Framer Motion + dnd-kit, niente database: Zustand +
+localStorage (`tanaro-case-demo`) seminato da `src/data/seed.ts`; i componenti passano SEMPRE da
+`src/lib/repo/`. Firma: match automatico acquirente/immobile (`src/lib/match.ts`, con test) e planimetrie
+SVG generate al posto delle foto mancanti. Leggi `tanaro-case/README.md` prima di toccarlo. Colori:
+petrolio #14524F, albicocca #F2A65A (azioni), lilla #C9C2E0, pietra #EDE9E1, carbone #1E1E1C; verde,
+ambra, rosso solo stati. Font SOLO Familjen Grotesk e Newsreader, icone solo Lucide. Link WhatsApp senza
+numero. Vietati: gradienti viola-blu, glassmorphism, emoji come icone, copy da "potenzia la tua agenzia".
+Sito `noindex`. Progetto Vercel `tanaro-case` (root directory `tanaro-case`).
+
 ## Studio (`/studio`)
 
 L'area riservata del titolare: ufficio 3D degli agenti AI, conti, clienti e
