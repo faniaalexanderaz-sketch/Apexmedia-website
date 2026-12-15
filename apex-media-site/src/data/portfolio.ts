@@ -89,4 +89,14 @@ export const portfolio: PortfolioItem[] = [
     caption: "Farmacia San Rocco — e-commerce dimostrativo",
     shots: { ...shot("farmacia"), full: { src: "/work/farmacia-full.webp", width: 1200, height: 8078 } },
   },
+  {
+    slug: "forno",
+    name: "Forno Zingarelli",
+    sector: "Progetto dimostrativo: pizzeria napoletana ad Alessandria",
+    work: "Sito con menu interattivo, prenotazione del tavolo in quattro passi e ordini da asporto",
+    url: "https://forno-zingarelli.vercel.app",
+    domain: "forno-zingarelli.vercel.app",
+    caption: "Forno Zingarelli — pizzeria dimostrativa con prenotazioni e asporto",
+    shots: { ...shot("forno"), full: { src: "/work/forno-full.webp", width: 1200, height: 5781 } },
+  },
 ];

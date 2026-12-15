@@ -67,4 +67,11 @@ export const showcase: ShowcaseItem[] = [
     url: "https://farmacia-san-rocco.vercel.app",
     fallback: "farmacia",
   },
+  {
+    image: "/showcase/sito-8.jpg",
+    name: "Forno Zingarelli",
+    work: "Progetto dimostrativo: pizzeria con menu interattivo, prenotazione del tavolo e ordini da asporto",
+    url: "https://forno-zingarelli.vercel.app",
+    fallback: "forno",
+  },
 ];
