@@ -73,7 +73,9 @@ async function bootRoad() {
   let world;
   try {
     const mod = await import('./world.js');
+    const tw = performance.now();
     world = mod.createWorld({ canvas, mobile: MOBILE });
+    if (params.has('debug')) console.log('createWorld ms', Math.round(performance.now() - tw));
   } catch (e) {
     console.warn('WebGL non disponibile, passo al libretto', e);
     $('#loader')?.remove(); $('#road').remove(); canvas.remove();
@@ -214,6 +216,7 @@ async function bootRoad() {
     fillPanel(id);
     pEl.hidden = false; pEl.style.transform = 'none';
     panel.F = pEl.getBoundingClientRect();
+    $('#cContent').scrollTop = 0;
     document.documentElement.classList.add('panel-open');
     panel.tw?.kill();
     panel.tw = gsap.to(panel.K, { v: 1, duration: 0.85, ease: 'power3.out', onComplete: () => { panel.phase = 'open'; } });
@@ -239,8 +242,13 @@ async function bootRoad() {
   function wantPanel() {
     if (inQuiz() || modalOpen()) return null;
     if (panel.cur === 'apex') return Math.abs(S.prog - apexAt) < 0.012 ? 'apex' : null;
-    const p = S.prog;
-    for (const s of stops) if (p >= s.win[0] && p <= s.win[1]) return dismissed.has(s.id) ? null : s.id;
+    const p = S.prog, dest = auto ? auto.vars.target : S.target;
+    for (const s of stops) if (p >= s.win[0] && p <= s.win[1]) {
+      if (dismissed.has(s.id)) return null;
+      // di passaggio a tutta velocità verso un altro cartello: non aprire
+      if (s.id !== panel.cur && S.kmh > 45 && (dest < s.win[0] || dest > s.win[1])) return null;
+      return s.id;
+    }
     return null;
   }
   function syncPanel() {

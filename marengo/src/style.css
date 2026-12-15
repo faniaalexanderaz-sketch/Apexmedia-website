@@ -111,11 +111,11 @@ kbd { font: 700 12px/1 var(--fm); padding: 4px 6px 3px; border-radius: 5px; back
 .pedal.down { transform: perspective(300px) rotateX(18deg) translateY(3px) scale(.96); }
 
 /* ---------------- cartello aperto ---------------- */
-.cartello { position: fixed; z-index: 20; right: 24px; top: 92px; bottom: 112px; width: min(440px, 40vw); transform-origin: 0 0; will-change: transform; color: var(--ink); --band: var(--carta); --band-t: var(--ink); }
+.cartello { position: fixed; z-index: 20; right: 24px; top: 92px; max-height: calc(100vh - 204px); display: flex; flex-direction: column; width: min(440px, 40vw); transform-origin: 0 0; will-change: transform; color: var(--ink); --band: var(--carta); --band-t: var(--ink); }
 .c-bg { position: absolute; inset: 0; background: var(--carta); border-radius: 16px; box-shadow: 0 30px 80px rgba(12,14,26,.45); }
 .c-face { position: absolute; inset: 0; pointer-events: none; }
 .c-face img { width: 100%; height: 100%; object-fit: fill; }
-.c-body { position: relative; height: 100%; display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; }
+.c-body { position: relative; flex: 1; min-height: 0; max-height: inherit; display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; }
 .c-head { display: grid; grid-template-columns: 56px 1fr 44px; gap: 14px; align-items: center; padding: 16px 14px 16px 18px; background: var(--band); color: var(--band-t); }
 .c-sign { width: 56px; height: 56px; object-fit: contain; }
 .c-kick { font: 600 11px/1 var(--fm); letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
@@ -123,7 +123,7 @@ kbd { font: 700 12px/1 var(--fm); padding: 4px 6px 3px; border-radius: 5px; back
 .c-x { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; transition: transform .25s, background .2s; }
 .c-x svg { width: 20px; }
 .c-x:hover { transform: rotate(90deg); background: rgba(0,0,0,.12); }
-.c-content { flex: 1; overflow: auto; overscroll-behavior: contain; padding: 18px 20px 22px; display: grid; gap: 16px; align-content: start; scrollbar-width: thin; }
+.c-content { flex: 1; min-height: 0; overflow: auto; overflow-anchor: none; overscroll-behavior: contain; padding: 18px 20px 22px; display: grid; gap: 16px; align-content: start; scrollbar-width: thin; }
 .c-foot { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #D9D5CA; background: var(--carta); }
 .c-nav { min-height: 58px; padding: 8px 16px; text-align: left; display: grid; align-content: center; gap: 2px; transition: background .2s; }
 .c-nav:hover { background: var(--carta-2); }
@@ -442,7 +442,7 @@ html.has-cursor input[type=text], html.has-cursor input:not([type]), html.has-cu
   .navi-next span { font-size: 12px; }
   .pedal { right: 12px; width: 92px; height: 62px; }
   html.panel-open .dash { transform: translateY(120%); }
-  .cartello { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: min(60vh, 560px); }
+  .cartello { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: min(62vh, 560px); }
   .cartello .c-bg, .cartello .c-body { border-radius: 18px 18px 0 0; }
   .c-head { grid-template-columns: 44px 1fr 44px; gap: 10px; padding: 12px 8px 12px 14px; }
   .c-sign { width: 44px; height: 44px; }
