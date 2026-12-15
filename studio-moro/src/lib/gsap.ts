@@ -36,3 +36,24 @@ type Lenis = import("lenis").default;
 let lenis: Lenis | null = null;
 export const setLenis = (l: Lenis | null) => (lenis = l);
 export const getLenis = () => lenis;
+
+/**
+ * Esegue fn al primo segno di vita dell'utente (scroll, tocco, tasto, mouse).
+ * Prima di allora sotto la prima schermata non c'è niente da animare: la pagina resta leggera.
+ */
+let interagito = false;
+export function dopoInterazione(fn: () => void) {
+  if (interagito) {
+    fn();
+    return () => {};
+  }
+  const eventi = ["scroll", "wheel", "pointerdown", "touchstart", "keydown", "mousemove"] as const;
+  const via = () => eventi.forEach((e) => window.removeEventListener(e, parti));
+  const parti = () => {
+    interagito = true;
+    via();
+    fn();
+  };
+  eventi.forEach((e) => window.addEventListener(e, parti, { passive: true, once: true }));
+  return via;
+}

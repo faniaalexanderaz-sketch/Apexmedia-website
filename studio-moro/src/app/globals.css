@@ -744,7 +744,7 @@ body {
 }
 .dente-pin {
   position: relative;
-  height: 100svh;
+  height: calc(100svh - var(--testata) - var(--barra));
   min-height: 36rem;
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -755,11 +755,12 @@ body {
   position: relative;
   align-self: center;
 }
+.dente-intro {
+  margin-bottom: clamp(1.5rem, 5vh, 3.5rem);
+}
 .dente-passo {
   position: absolute;
-  inset: auto 0 auto 0;
-  top: 50%;
-  transform: translateY(-50%);
+  inset: 0 0 auto 0;
   opacity: 0;
   transition: opacity 0.6s var(--ease-calmo), transform 0.6s var(--ease-calmo);
   pointer-events: none;
@@ -775,8 +776,8 @@ body {
   margin-bottom: 2rem;
 }
 .dente-avanzamento span {
-  height: 2px;
-  width: 2.5rem;
+  height: 3px;
+  width: 3rem;
   background: rgb(244 241 236 / 0.25);
   border-radius: 2px;
   overflow: hidden;
@@ -790,7 +791,7 @@ body {
 }
 .dente-tela {
   position: relative;
-  height: min(78svh, 46rem);
+  height: min(calc(100svh - var(--testata) - 2rem), 48rem);
 }
 .dente-tela canvas {
   touch-action: pan-y;
@@ -816,6 +817,10 @@ body {
   width: 1.75rem;
   height: 1px;
   background: var(--color-salvia);
+}
+.etichetta-3d--sinistra {
+  flex-direction: row-reverse;
+  translate: -100% 0;
 }
 .dente-attesa {
   position: absolute;
@@ -859,12 +864,11 @@ body {
     height: auto;
     order: -1;
   }
-  .dente-testi {
-    min-height: 11.5rem;
+  .dente-intro {
+    display: none;
   }
-  .dente-passo {
-    top: 0;
-    transform: none;
+  .dente-testi {
+    min-height: 13rem;
   }
   .tavole {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1209,7 +1213,7 @@ body {
   position: relative;
   padding-block: 2.25rem;
   border-top: 1px solid rgb(244 241 236 / 0.14);
-  opacity: 0.45;
+  opacity: 0.62;
   transition: opacity 0.6s var(--ease-calmo);
 }
 .tappa[data-attiva],
@@ -1513,7 +1517,10 @@ body {
   transition: transform 0.3s var(--ease-calmo);
 }
 .interruttore[aria-checked="true"] .binario {
-  background: var(--color-corallo);
+  background: var(--color-salvia);
+}
+.interruttore[aria-checked="true"] .binario::after {
+  background: var(--color-bosco);
 }
 .interruttore[aria-checked="true"] .binario::after {
   transform: translateX(1.15rem);
@@ -1654,6 +1661,9 @@ body {
 .voce-scelta[aria-pressed="true"] {
   background: var(--color-salvia-2);
   box-shadow: inset 0 0 0 2px var(--color-bosco);
+}
+.voce-scelta > small:last-child {
+  max-width: 6.5rem;
 }
 .voce-scelta small {
   display: block;
@@ -1927,9 +1937,10 @@ body {
     bottom: calc(var(--barra) + 0.6rem);
   }
   .apex-badge {
-    min-height: 2rem;
+    min-height: 1.75rem;
+    padding: 0.2rem 0.65rem;
     font-size: 0.6875rem;
-    opacity: 0.92;
+    opacity: 0.9;
   }
 }
 

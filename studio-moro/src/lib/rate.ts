@@ -31,7 +31,13 @@ export function piano(importo: number, mesi: number, tan = tanPer(mesi)): Piano 
 
 export const rateggiabile = (importo: number) => importo >= FINANZIAMENTO.minimo;
 
-export const euro = (cent: number, decimali = cent % 100 !== 0) =>
-  new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR", minimumFractionDigits: decimali ? 2 : 0, maximumFractionDigits: decimali ? 2 : 0 }).format(cent / 100);
+/** Migliaia sempre col punto ("1.200 €"): Intl in italiano non separa i numeri a 4 cifre. */
+const migliaia = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
-export const euroTondo = (e: number) => new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 }).format(e) + " €";
+export const euro = (cent: number, decimali = cent % 100 !== 0) => {
+  const intero = Math.floor(Math.abs(cent) / 100);
+  const dec = String(Math.abs(cent) % 100).padStart(2, "0");
+  return `${cent < 0 ? "−" : ""}${migliaia(intero)}${decimali ? `,${dec}` : ""} €`;
+};
+
+export const euroTondo = (e: number) => `${migliaia(Math.round(e))} €`;

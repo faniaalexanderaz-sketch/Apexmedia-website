@@ -48,7 +48,7 @@ const iscrivi = (a: () => void) => {
   };
 };
 
-export type Preset = { motivo?: string; persona?: string; data?: string; inizio?: number };
+export type Preset = { motivo?: string; persona?: string; data?: string; inizio?: number; nota?: string };
 
 type Contesto = Dati & {
   pronto: boolean;

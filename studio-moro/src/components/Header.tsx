@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { STUDIO } from "@data/studio";
 import { Monogramma } from "./Marchio";
@@ -40,13 +41,13 @@ export function Header() {
         Vai al contenuto
       </a>
       <div className="gabbia">
-        <a className="marchio" href="/" aria-label={`${STUDIO.nome}, torna all'inizio`}>
+        <Link className="marchio" href="/" aria-label="Moro & Associati, studio dentistico ad Alessandria: torna all'inizio">
           <Monogramma />
           <span className="marchio-testo">
             <b>Moro &amp; Associati</b>
             <span>Studio dentistico · Alessandria</span>
           </span>
-        </a>
+        </Link>
         <nav className="nav" aria-label="Sezioni">
           {VOCI.map((v) => (
             <a key={v.href} href={v.href}>
@@ -72,12 +73,12 @@ export function Header() {
               {v.t} <Freccia size={22} />
             </a>
           ))}
-          <a className="voce" href="/#preventivo" onClick={() => setMenu(false)}>
+          <Link className="voce" href="/#preventivo" onClick={() => setMenu(false)}>
             Preventivo e rate <Freccia size={22} />
-          </a>
-          <a className="voce" href="/#paura" onClick={() => setMenu(false)}>
+          </Link>
+          <Link className="voce" href="/#paura" onClick={() => setMenu(false)}>
             Paura del dentista? <Freccia size={22} />
-          </a>
+          </Link>
           <div style={{ marginTop: "1.5rem", display: "grid", gap: "0.75rem" }}>
             <button
               className="btn btn--grande"

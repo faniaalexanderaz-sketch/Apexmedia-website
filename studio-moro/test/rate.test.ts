@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { piano, tanPer, rateggiabile } from "@/lib/rate";
+import { euro, euroTondo, piano, tanPer, rateggiabile } from "@/lib/rate";
 
 describe("rate del preventivo", () => {
   it("fino a 12 mesi il TAN è zero e la rata è l'importo diviso i mesi", () => {
@@ -31,5 +31,12 @@ describe("rate del preventivo", () => {
     expect(piano(0, 12).rata).toBe(0);
     expect(rateggiabile(299)).toBe(false);
     expect(rateggiabile(300)).toBe(true);
+  });
+
+  it("formatta gli importi all'italiana", () => {
+    expect(euroTondo(1200)).toBe("1.200 €");
+    expect(euroTondo(12500)).toBe("12.500 €");
+    expect(euro(13418)).toBe("134,18 €");
+    expect(euro(120000)).toBe("1.200 €");
   });
 });
