@@ -12,9 +12,9 @@ export const site = {
    * Va sostituito con la partita IVA reale.
    */
   vat: "37833969281",
-  whatsappNumber: "393515940685",
-  whatsappDisplay: "+39 351 594 0685",
-  whatsappUrl: "https://wa.me/393515940685",
+  whatsappNumber: "393284704899",
+  whatsappDisplay: "+39 328 470 4899",
+  whatsappUrl: "https://wa.me/393284704899",
   email: "studio@infoapex.eu",
   instagramUrl: "https://www.instagram.com/apexmedia.it",
   instagramHandle: "@apexmedia.it",
