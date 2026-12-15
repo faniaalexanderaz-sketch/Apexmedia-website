@@ -67,4 +67,11 @@ export const showcase: ShowcaseItem[] = [
     url: "https://farmacia-san-rocco.vercel.app",
     fallback: "farmacia",
   },
+  {
+    image: "/showcase/sito-8.jpg",
+    name: "Vetro Bar & Club",
+    work: "Progetto dimostrativo: bar di giorno, club il weekend, con lista serate e prenotazione tavoli",
+    url: "https://vetro-bar-plum.vercel.app",
+    fallback: "vetro",
+  },
 ];

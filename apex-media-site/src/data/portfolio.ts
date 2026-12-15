@@ -89,4 +89,14 @@ export const portfolio: PortfolioItem[] = [
     caption: "Farmacia San Rocco — e-commerce dimostrativo",
     shots: { ...shot("farmacia"), full: { src: "/work/farmacia-full.webp", width: 1200, height: 8078 } },
   },
+  {
+    slug: "vetro",
+    name: "Vetro Bar & Club",
+    sector: "Progetto dimostrativo: bar caffetteria che il weekend diventa club",
+    work: "Interruttore Giorno/Notte che cambia tutto il sito, lista per le serate con biglietto e QR, prenotazione tavoli e privé",
+    url: "https://vetro-bar-plum.vercel.app",
+    domain: "vetro-bar-plum.vercel.app",
+    caption: "Vetro Bar & Club — sito dimostrativo giorno e notte",
+    shots: { ...shot("vetro"), full: { src: "/work/vetro-full.webp", width: 1200, height: 10696 } },
+  },
 ];
