@@ -29,6 +29,8 @@ const settore = (p: PortfolioItem) => {
   return t.charAt(0).toUpperCase() + t.slice(1);
 };
 const haPagina = (p: PortfolioItem) => p.shots.full.height > 0;
+/** Siti a esperienza: la "pagina intera" è una sequenza di momenti, non una pagina che scorre. */
+const INTERATTIVI = new Set(["ago", "colata", "stanza17", "diottria", "marengo"]);
 
 type Livello = "h2" | "h3";
 
@@ -280,7 +282,9 @@ function Visore({
               )}
             </div>
             <p className="mt-4 text-center text-[14px] text-crema/60">
-              {intera
+              {INTERATTIVI.has(item.slug)
+                ? "Alcuni momenti del sito. È interattivo: aprilo con “Visita il sito” per provarlo."
+                : intera
                 ? "Scorri per vedere tutta la pagina."
                 : "È un sito interattivo: aprilo con “Visita il sito” per provarlo."}
             </p>

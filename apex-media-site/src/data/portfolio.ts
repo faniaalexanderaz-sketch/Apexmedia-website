@@ -358,7 +358,10 @@ export const portfolio: PortfolioItem[] = [
     domain: "ago-e-carta.vercel.app",
     caption:
       "Ago & Carta — progetto dimostrativo con muro interattivo e prenotazioni",
-    shots: shot("ago"),
+    shots: {
+      ...shot("ago"),
+      full: { src: "/work/ago-full.webp", width: 1200, height: 3782 },
+    },
   },
   {
     slug: "colata",
@@ -370,7 +373,10 @@ export const portfolio: PortfolioItem[] = [
     domain: "colata-gelato.vercel.app",
     caption:
       "Colata — progetto dimostrativo con vetrina dei gusti e ordini da asporto",
-    shots: shot("colata"),
+    shots: {
+      ...shot("colata"),
+      full: { src: "/work/colata-full.webp", width: 1200, height: 6056 },
+    },
   },
   {
     slug: "stanza17",
@@ -381,7 +387,10 @@ export const portfolio: PortfolioItem[] = [
     url: "https://stanza-17.vercel.app",
     domain: "stanza-17.vercel.app",
     caption: "Stanza 17 — progetto dimostrativo con enigmi e prenotazioni",
-    shots: shot("stanza17"),
+    shots: {
+      ...shot("stanza17"),
+      full: { src: "/work/stanza17-full.webp", width: 1200, height: 4540 },
+    },
   },
   {
     slug: "diottria",
@@ -393,7 +402,10 @@ export const portfolio: PortfolioItem[] = [
     domain: "diottria.vercel.app",
     caption:
       "Diottria — progetto dimostrativo con prova montature e prenotazioni",
-    shots: shot("diottria"),
+    shots: {
+      ...shot("diottria"),
+      full: { src: "/work/diottria-full.webp", width: 1200, height: 7572 },
+    },
   },
   {
     slug: "marengo",
@@ -404,6 +416,9 @@ export const portfolio: PortfolioItem[] = [
     url: "https://autoscuola-marengo.vercel.app",
     domain: "autoscuola-marengo.vercel.app",
     caption: "Autoscuola Marengo — progetto dimostrativo con quiz e iscrizione",
-    shots: shot("marengo"),
+    shots: {
+      ...shot("marengo"),
+      full: { src: "/work/marengo-full.webp", width: 1200, height: 4540 },
+    },
   },
 ];
