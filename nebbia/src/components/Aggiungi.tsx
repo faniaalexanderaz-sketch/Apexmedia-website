@@ -13,7 +13,7 @@ type Props = {
   etichetta?: string;
 };
 
-export function Aggiungi({ slug, formato, sorgente, children, className = "tasto", etichetta }: Props) {
+export function Aggiungi({ slug, formato, sorgente, children, className = "tag tag--pieno", etichetta }: Props) {
   const aggiungi = useNegozio((s) => s.aggiungi);
   const [fatto, setFatto] = useState(false);
   return (

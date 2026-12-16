@@ -53,4 +53,22 @@ for src, dst in FLACONI.items():
     im = im.crop(bb)
     rgb = grain(grade(np.asarray(im.convert("RGB"))), 0.015)
     save(rgb, im.split()[3], "flacone-" + dst + ".webp", 90)
+# boccette dell'organo (ritagliate) e foto delle famiglie di materie: aggiunte col rifacimento "organo"
+for tinta in ["chiaro", "oro", "ambra", "verde", "scuro", "latte"]:
+    f = os.path.join(SRC, "boccetta-" + tinta + ".png")
+    if not os.path.exists(f):
+        continue
+    im = Image.open(f).convert("RGBA")
+    im = im.crop(im.split()[3].point(lambda v: 255 if v > 8 else 0).getbbox())
+    s = 420 / im.height
+    im = im.resize((round(im.width * s), 420), Image.LANCZOS)
+    rgb = grain(grade(np.asarray(im.convert("RGB"))), 0.012)
+    save(rgb, im.split()[3], "boccetta-" + tinta + ".webp", 88)
+for fam in ["agrumi", "erbe", "spezie", "fiori", "legni", "resine", "muschi", "minerali"]:
+    f = os.path.join(SRC, "fam-" + fam + ".png")
+    if not os.path.exists(f):
+        continue
+    im = Image.open(f).convert("RGB")
+    im = im.resize((1200, round(im.height * 1200 / im.width)), Image.LANCZOS)
+    save(grain(grade(np.asarray(im))), None, "famiglia-" + fam + ".webp", 84)
 print("ok")

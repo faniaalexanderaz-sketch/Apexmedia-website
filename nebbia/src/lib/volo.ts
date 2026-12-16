@@ -22,7 +22,7 @@ export function vola(sorgente: HTMLElement | null) {
   document.body.appendChild(nuvola);
 
   if (!bersaglioVisibile) {
-    // il carrello è nascosto (scaffale aperto): resta solo la nuvola, il flacone sfuma sul posto
+    // il carrello è nascosto (cassetto o foglio aperto): resta solo la nuvola, il flacone sfuma sul posto
     copia.remove();
     gsap.timeline({ onComplete: () => nuvola.remove() })
       .fromTo(nuvola, { scale: 0.3, opacity: 0 }, { scale: 1.4, opacity: 1, duration: 0.45, ease: "nebbia" })

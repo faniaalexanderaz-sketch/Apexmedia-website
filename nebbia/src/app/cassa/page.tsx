@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Cassa" };
 
 export default function PaginaCassa() {
   return (
-    <main className="libretto cassa">
+    <main className="pagina-cassa">
       <Cassa />
     </main>
   );

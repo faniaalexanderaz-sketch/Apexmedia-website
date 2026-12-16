@@ -4,57 +4,47 @@ Demo per il portfolio di Apex Media: un piccolo marchio di profumi inventato ad 
 (bottega in Via San Lorenzo 21), sei profumi ispirati alla nebbia della pianura e a luoghi della città.
 **Attività non reale**: niente ordini, pagamenti o dati inviati.
 
-## L'idea: la nebbia che si dirada
+## L'idea: l'organo del profumiere (rifatta il 16/12/2026)
 
-- Una nebbia WebGL vera copre tutto il sito (`src/lib/nebbia-motore.ts`, WebGL1 a mano, rumore fbm
-  lentissimo a metà risoluzione). Il cursore o il dito la aprono; la scia si richiude in circa 4 s.
-- La nebbia è un canvas fisso **sopra** il contenuto (`pointer-events: none`). Indice, carrello, scaffale,
-  cursore e loader stanno sopra.
-- `src/lib/nebbia.ts` è l'API usata dai componenti: `densita`, `copri` (muro di nebbia prima di cambiare
-  pagina), `dirada`, `traccia`.
-- Una sola colonna stretta, come un libretto di profumeria. Niente menu: in alto c'è un indice di parole
-  minuscole, che diventano nitide quando ci passi vicino.
-- Ogni profumo è un capitolo: il flacone si condensa dalla nebbia scorrendo, ruota col cursore, e le note
-  (testa, cuore, fondo) compaiono come cartellini legati da un filo (`Flacone.tsx`).
-- Aggiungendo al carrello, il flacone vola nel carrello e lascia una nuvoletta (`src/lib/volo.ts`).
+La home non è una colonna di prodotti: è il banco di lavoro del profumiere.
+
+- **L'organo** (`components/organo/Laboratorio.tsx`): 48 boccette di materie prime su tre gradini a
+  semicerchio. Testa davanti, cuore in mezzo, fondo dietro (`src/data/materie.ts`: 36 note dei sei
+  profumi + 12 riserve della bottega). La geometria è calcolata in uno spazio virtuale 1000 × 380
+  (`src/lib/organo.ts`) e resa in percentuali; sul telefono l'organo scorre di lato.
+- **Il banco**: i sei flaconi finiti. Toccandone uno le sue sei note si accendono sull'organo, fili sottili
+  le collegano al flacone, la nebbia si apre attorno a loro e il nome del profumo compare enorme dietro.
+- **La lezione**: passando o toccando una boccetta si apre un cartellino appeso (`Lezione.tsx`) con
+  famiglia, tipo (naturale, molecola, accordo), "sa di", "come si fa" e in quali profumi c'è.
+- **I cassetti** (`Cassetti.tsx`): Componi (scegli una boccetta per gradino, `src/lib/accordo.ts` dice
+  a quale profumo somiglia e perché, con test), Campioni, Da regalare, Prova, La bottega.
+- **La formula** `/profumi/[slug]`: un foglio che scorre da destra sopra l'organo (route group `(banco)`,
+  l'organo resta montato): tabella delle sei materie, curva di evaporazione in SVG, formati, acquisto.
+- Tasti: niente pillole, sono cartellini di carta con il foro (`.tag`, `.tag--pieno`, `.tag--ruggine`).
+- La nebbia WebGL scritta a mano resta sopra tutto (`src/lib/nebbia-motore.ts`, API in `src/lib/nebbia.ts`).
+- Stato dell'organo in `src/lib/banco.ts` (zustand, non salvato); carrello in `src/lib/negozio.ts`.
 
 ## Funzioni (finte, solo localStorage `nebbia-demo`)
 
-- **Scheda prodotto** `/profumi/[slug]`:
-  - formati 50 ml 95 €, 100 ml 140 €, campioncino 2 ml 6 €;
-  - note, intensità, durata, "Si abbina a".
-- **Trova il tuo profumo**: 4 domande, poi un risultato con il perché (`src/data/trova.ts`).
-- **Set di 6 campioni** a 24 €: alla conferma dà il codice `NEBBIA24`, che scala i 24 € dal primo
-  flacone da 50 o 100 ml.
-- **Carrello laterale**:
-  - spedizione gratuita da 80 € (altrimenti 6,90 €);
-  - confezione regalo con biglietto.
-- **Cassa in 3 passi** `/cassa`:
-  - dati, consegna o ritiro in bottega, riepilogo;
-  - nessun campo carta;
-  - conferma con codice NB-XXXXX.
-- **Prova in bottega** `/prova`:
-  - calendario martedì–sabato, festività chiuse;
-  - conferma PB-XXXXX e file `.ics` vero.
-- Scaffale rapido (tasto N), carrello (tasto C), Esc per chiudere.
+- Formati 50 ml 95 €, 100 ml 140 €, campioncino 2 ml 6 €.
+- **Set di 6 campioni** a 24 €: codice `NEBBIA24` che scala i 24 € dal primo flacone da 50 o 100 ml.
+- **Carrello laterale**: spedizione gratuita da 80 € (altrimenti 6,90 €), confezione regalo con biglietto.
+- **Cassa in 3 passi** `/cassa`: dati, consegna o ritiro, riepilogo; nessun campo carta; codice NB-XXXXX.
+- **Prova in bottega** `/prova`: calendario martedì–sabato, festività chiuse, codice PB-XXXXX e `.ics` vero.
+- Tastiera: N la bottega, C carrello, Esc chiude cassetti, formula e carrello.
 
 ## Regole
 
 - Font SOLO Italiana (titoli) e Fragment Mono (note, prezzi, etichette).
-- Colori:
-  - grigio nebbia #D9D8D4;
-  - latte #F5F4F0;
-  - grafite #1E1E1C;
-  - ruggine #8C4A2F solo per il carrello.
-- Testi, prezzi e dati SOLO in `src/data/` (`profumi.ts`, `trova.ts`, `bottega.ts`). Importi in centesimi.
-  Conti in `src/lib/conti.ts`, test con `npm test`.
-- Il quartiere "Feltro" richiama le fabbriche di cappelli, ma senza nominare marchi.
+- Colori: nebbia #D9D8D4, latte #F5F4F0, grafite #1E1E1C, ruggine #8C4A2F solo per il carrello.
+- Testi, prezzi e dati SOLO in `src/data/` (`profumi.ts`, `materie.ts`, `bottega.ts`). Importi in centesimi.
+  Test con `npm test` (conti, organo, accordo).
+- Il quartiere "Feltro" richiama le fabbriche di cappelli, senza nominare marchi.
 - Niente recensioni, numeri di clienti o scarsità inventati.
-- Il disclaimer "Demo realizzata da Apex Media. Attività non reale" e il badge "Demo · Apex Media" sono
-  obbligatori.
+- Disclaimer "Demo realizzata da Apex Media. Attività non reale" e badge "Demo · Apex Media" obbligatori
+  (striscia in fondo al banco e colophon delle pagine di servizio).
 - Il sito è `noindex`, salvo `NEXT_PUBLIC_INDICIZZA=1`.
-- Con "riduci movimento", o senza WebGL, la nebbia è un velo statico in CSS e i testi sono subito visibili.
-- Loader: solo alla prima visita e solo entrando dalla home.
+- Con "riduci movimento", o senza WebGL, la nebbia è un velo statico in CSS e niente entra animato.
 
 ## Comandi
 

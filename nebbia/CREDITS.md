@@ -62,6 +62,27 @@ Real editorial interior photograph of a tiny old perfumery workshop in a histori
 
 Real editorial macro photograph of perfume raw materials on grey slate: a few drops of golden translucent resin, a dried pale iris root and a fresh lilac-grey iris petal, wet fallen leaves with water droplets. Very shallow depth of field, soft motivated foggy window light from the left, muted grey palette with a faint warm amber and violet hint, light 35mm film grain, natural imperfections. No text, no logos, no hands.
 
+### Boccette dell'organo (boccetta-*.webp, scontornate)
+
+Stesso prompt per tutte e sei, cambia solo il liquido (chiaro, oro, ambra, verde, scuro, lattiginoso):
+
+Real editorial still-life photograph of one small perfumer's apothecary vial, about 10 cm tall, thick clear glass, straight cylinder with rounded shoulders, a natural cork stopper, filled two thirds with [colour] liquid, a small blank cream paper label tied with thin cotton string at the neck. Standing alone, centered, on a plain warm grey seamless paper background, straight-on eye-level view. Soft window light from the left like a foggy morning, real refraction, fine 35mm film grain. Same muted palette and same light for the whole series. No text, no logos, no writing on the label.
+
+Sfondo tolto con lo strumento di scontorno di Higgsfield, poi `scripts/preset.py`.
+
+### Famiglie delle materie (famiglia-*.webp)
+
+Real editorial macro photograph seen from above at a slight angle: [ingredients] arranged loosely on a dark grey slate surface. Soft diffused window light from the left like a foggy morning, shallow depth of field, muted desaturated palette, fine 35mm film grain. Same slate and same light for the whole series. No text, no props, no hands.
+
+- agrumi: bergamot peel, orange peel curl, a slice of unripe pear
+- erbe: wet poplar leaves, basil, fennel seeds, juniper berries
+- spezie: black peppercorns, cardamom pods, dried mint
+- fiori: iris rhizome, violets, orange blossoms
+- legni: cedar shavings, vetiver roots, oakmoss
+- resine: frankincense tears, tonka beans, a dried tobacco leaf
+- muschi: ambrette seeds, rice grains, a piece of grey felt, brown paper
+- minerali: a wet river stone, damp soil, frost on grass
+
 ## Caratteri
 
 - **Italiana** e **Fragment Mono**, Google Fonts, licenza SIL Open Font License 1.1, caricati con `next/font` (file serviti dal sito).

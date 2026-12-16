@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Emerge } from "@/components/Emerge";
 import { Prova } from "@/components/Prova";
 import { Colophon } from "@/components/Colophon";
 import { FOTO } from "@/lib/immagini";
@@ -12,21 +11,21 @@ export const metadata: Metadata = {
 
 export default function PaginaProva() {
   return (
-    <main className="libretto" style={{ paddingTop: "7rem" }}>
-      <p className="occhiello">Prova in bottega · 30 minuti · gratuita</p>
-      <Emerge as="h1" className="titolo-l" subito>
-        Sentili sulla pelle, non su una cartina.
-      </Emerge>
-      <div className="testo">
+    <main className="pagina-due">
+      <div className="pagina-due__lato">
+        <p className="occhio">Prova in bottega · 30 minuti · gratuita</p>
+        <h1 className="pagina-due__titolo">Sentili sulla pelle, non su una cartina.</h1>
         <p>
           Mezz&apos;ora al bancone con chi li ha fatti: ti facciamo sentire i sei profumi, ne scegli due da provare sui polsi e torni a casa con le cartine. Non
           devi comprare niente.
         </p>
+        <figure className="pagina-due__foto">
+          <Image src={FOTO.bottega} alt="Il bancone di legno della bottega con flaconi, bilancia e cartine" sizes="(max-width: 860px) 92vw, 420px" placeholder="blur" priority quality={70} />
+        </figure>
       </div>
-      <figure className="foto">
-        <Image src={FOTO.bottega} alt="Il bancone di legno della bottega con flaconi, bilancia e cartine" sizes="(max-width: 600px) 92vw, 544px" placeholder="blur" priority quality={70} />
-      </figure>
-      <Prova />
+      <div className="pagina-due__foglio">
+        <Prova />
+      </div>
       <Colophon />
     </main>
   );

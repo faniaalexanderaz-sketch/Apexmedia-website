@@ -395,16 +395,18 @@ collegamento GitHub), dominio autoscuola-marengo.vercel.app.
 
 ## Nebbia · Profumi d'Alessandria (`nebbia/`)
 
-Demo per il portfolio: casa di profumi inventata ad Alessandria (Via San Lorenzo 21), sei profumi ispirati alla
-nebbia della pianura e alla città (Prima Nebbia, Cittadella, Argine, Feltro, Sabato, Brina). Concept "la nebbia che si
-dirada": nebbia WebGL1 scritta a mano sopra tutto il sito (`src/lib/nebbia-motore.ts`, API in `src/lib/nebbia.ts`),
-il cursore o il dito la aprono; colonna unica da libretto, niente menu (indice di parole minuscole in alto), ogni
-profumo è un capitolo con flacone scontornato che si condensa e note su cartellini (`Flacone.tsx`). Next.js 16 + GSAP
-+ Lenis + zustand (localStorage `nebbia-demo`). Leggi `nebbia/README.md` prima di toccarlo. Testi e prezzi SOLO in
-`src/data/`, importi in centesimi, test con `npm test`. Font SOLO Italiana e Fragment Mono. Colori: nebbia #D9D8D4,
-latte #F5F4F0, grafite #1E1E1C, ruggine #8C4A2F solo carrello. Immagini Higgsfield con preset unico
+Demo per il portfolio: casa di profumi inventata ad Alessandria (Via San Lorenzo 21), sei profumi (Prima Nebbia,
+Cittadella, Argine, Feltro, Sabato, Brina). Rifatta il 16/12/2026 come "organo del profumiere" (scartata da Alex la
+versione a colonna unica con tasti a pillola): la home è il banco con 48 boccette di materie prime su tre gradini
+(testa, cuore, fondo; dati in `src/data/materie.ts`, geometria in `src/lib/organo.ts`), sei flaconi sul banco che
+accendono le loro note con fili, cartellino-lezione su ogni materia, cassetti (Componi l'accordo con
+`src/lib/accordo.ts`, Campioni, Regalo, Prova, Bottega) e la formula che scorre da destra (route group `(banco)`).
+Tasti = cartellini col foro (`.tag`), mai pillole. Nebbia WebGL1 a mano sopra tutto (`src/lib/nebbia-motore.ts`).
+Next.js 16 + GSAP + Lenis + zustand (localStorage `nebbia-demo`). Leggi `nebbia/README.md` prima di toccarlo. Testi e
+prezzi SOLO in `src/data/`, importi in centesimi, test con `npm test`. Font SOLO Italiana e Fragment Mono. Colori:
+nebbia #D9D8D4, latte #F5F4F0, grafite #1E1E1C, ruggine #8C4A2F solo carrello. Immagini Higgsfield con preset unico
 (`scripts/preset.py`, prompt in `CREDITS.md`). Disclaimer "Attività non reale", `noindex`. Progetto Vercel
-`apex-demo-nebbia` (root `nebbia`).
+`apex-demo-nebbia` (root `nebbia`), online su nebbia-profumi.vercel.app.
 
 ## Forno Alba (`forno-alba/`)
 

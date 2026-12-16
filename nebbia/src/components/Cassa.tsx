@@ -111,8 +111,8 @@ export function Cassa() {
           Demo: nessun dato inviato, nessun pagamento. L&apos;ordine resta solo in questo browser.
         </p>
         <div className="azioni" style={{ justifyContent: "flex-start" }}>
-          <Vai href="/" className="tasto tasto--vuoto">
-            Torna al libretto
+          <Vai href="/" className="tag">
+            Torna all&apos;organo
           </Vai>
         </div>
       </div>
@@ -125,7 +125,7 @@ export function Cassa() {
         <p className="testo" style={{ fontFamily: "var(--f-mono)", fontSize: "var(--t-testo)" }}>
           Aggiungi un profumo o il set dei campioncini, poi torna qui.
         </p>
-        <Vai href="/#capitoli" className="tasto">
+        <Vai href="/" className="tag tag--pieno">
           Guarda i sei profumi
         </Vai>
       </div>
@@ -190,7 +190,7 @@ export function Cassa() {
               <Vai href="/" className="collegamento">
                 ← Continua a guardare
               </Vai>
-              <button type="submit" className="tasto">
+              <button type="submit" className="tag tag--pieno">
                 Avanti: consegna
               </button>
             </div>
@@ -247,7 +247,7 @@ export function Cassa() {
               </button>
               <button
                 type="button"
-                className="tasto"
+                className="tag tag--pieno"
                 onClick={() => {
                   if (consegna === "casa" && !controlla()) return vaiA(0);
                   vaiA(2);
@@ -327,7 +327,7 @@ export function Cassa() {
               <button type="button" className="collegamento" onClick={() => vaiA(1)}>
                 ← Consegna
               </button>
-              <button type="button" className="tasto tasto--ruggine" onClick={conferma}>
+              <button type="button" className="tag tag--ruggine" onClick={conferma}>
                 Conferma l&apos;ordine · {euro(totale)}
               </button>
             </div>

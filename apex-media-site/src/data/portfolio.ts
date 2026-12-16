@@ -19,7 +19,7 @@ export const categories: { id: CategoryId; label: string; intro: string }[] = [
     id: "persona",
     label: "Bellezza, sport e tempo libero",
     intro:
-      "Barberie, parrucchieri, palestre, tatuaggi ed esperienze: agenda e prenotazioni.",
+      "Barberie, parrucchieri, profumerie, palestre, tatuaggi ed esperienze: agenda, prenotazioni e shop.",
   },
   {
     id: "salute",
@@ -433,6 +433,20 @@ export const portfolio: PortfolioItem[] = [
     shots: {
       ...shot("marengo"),
       full: { src: "/work/marengo-full.webp", width: 1200, height: 4540 },
+    },
+  },
+  {
+    slug: "nebbia",
+    category: "persona",
+    name: "Nebbia Profumi",
+    sector: "Progetto dimostrativo: casa di profumi ad Alessandria",
+    work: "La home è l’organo del profumiere: 48 materie prime da toccare per imparare cosa sono, sei profumi che accendono le loro note, un accordo da comporre e lo shop con campioni, regalo e prova in bottega",
+    url: "https://nebbia-profumi.vercel.app",
+    domain: "nebbia-profumi.vercel.app",
+    caption: "Nebbia — progetto dimostrativo con organo delle essenze e shop",
+    shots: {
+      ...shot("nebbia"),
+      full: { src: "/work/nebbia-full.webp", width: 1200, height: 3000 },
     },
   },
 ];

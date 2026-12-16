@@ -49,11 +49,11 @@ export function Prova() {
           {BOTTEGA.via}, {BOTTEGA.citta}. Vieni senza profumo addosso: così senti meglio i nostri. Se non puoi più venire, rispondi all&apos;email di conferma.
         </p>
         <div className="azioni" style={{ justifyContent: "flex-start" }}>
-          <button type="button" className="tasto" onClick={() => scarica(fatta)}>
+          <button type="button" className="tag tag--pieno" onClick={() => scarica(fatta)}>
             Aggiungi al calendario (.ics)
           </button>
           <Vai href="/" className="collegamento">
-            Torna al libretto
+            Torna all&apos;organo
           </Vai>
         </div>
         <p className="nota-demo" style={{ textAlign: "left" }}>
@@ -158,7 +158,7 @@ export function Prova() {
       )}
       <div className="navigazione-passi">
         <span className="nota-demo">Demo: nessun dato inviato.</span>
-        <button type="submit" className="tasto">
+        <button type="submit" className="tag tag--pieno">
           Prenota la prova{giorno && ora ? ` · ${GIORNI[(giorno.data.getDay() + 5) % 7]} ${giorno.data.getDate()}, ${ora}` : ""}
         </button>
       </div>

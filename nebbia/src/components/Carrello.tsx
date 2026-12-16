@@ -82,7 +82,7 @@ export function Carrello() {
           {s.righe.length === 0 ? (
             <div className="vuoto">
               <p>Il carrello è ancora vuoto.</p>
-              <button type="button" className="tasto tasto--vuoto" onClick={() => (s.apri(false), vai("/#capitoli"))}>
+              <button type="button" className="tag" onClick={() => (s.apri(false), vai("/"))}>
                 Guarda i sei profumi
               </button>
               <p className="nota-demo" style={{ marginTop: "1.4rem" }}>
@@ -149,7 +149,7 @@ export function Carrello() {
                   Hai il codice del set campioni?
                   <span style={{ display: "flex", gap: "0.5rem", alignItems: "stretch" }}>
                     <input value={bozza} onChange={(e) => setBozza(e.target.value)} placeholder={CODICE_SET} autoCapitalize="characters" />
-                    <button type="submit" className="tasto tasto--vuoto" style={{ padding: "0 1rem", alignItems: "center", minHeight: 0 }}>
+                    <button type="submit" className="tag" style={{ padding: "0 1rem", alignItems: "center", minHeight: 0 }}>
                       Usa
                     </button>
                   </span>
@@ -187,7 +187,7 @@ export function Carrello() {
               <span>Totale</span>
               <span>{euro(r.totale)}</span>
             </div>
-            <button type="button" className="tasto tasto--ruggine" style={{ justifyContent: "space-between", marginTop: "0.5rem" }} onClick={() => (s.apri(false), vai("/cassa"))}>
+            <button type="button" className="tag tag--ruggine" style={{ justifyContent: "space-between", marginTop: "0.5rem" }} onClick={() => (s.apri(false), vai("/cassa"))}>
               <span>Vai alla cassa</span>
               <span>3 passi →</span>
             </button>

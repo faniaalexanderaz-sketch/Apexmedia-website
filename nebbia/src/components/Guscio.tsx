@@ -1,19 +1,17 @@
 "use client";
-// Guscio comune a tutte le viste: nebbia, scorrimento morbido, indice, comando fisso, carrello, scaffale, cursore, loader.
+// Guscio comune a tutte le viste: nebbia, scorrimento morbido, testata, carrello, cursore.
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Lenis from "lenis";
 import { creaMotore } from "@/lib/nebbia-motore";
 import { DENSITA_BASE, impostaBase, nebbia } from "@/lib/nebbia";
 import { gsapPronto, menoMovimento, ScrollTrigger } from "@/lib/movimento";
 import { scorri } from "@/lib/scorri";
 import { useNegozio } from "@/lib/negozio";
-import { Indice } from "./Indice";
-import { Comando } from "./Comando";
+import { useBanco } from "@/lib/banco";
+import { Testata } from "./Testata";
 import { Carrello } from "./Carrello";
-import { Scaffale } from "./Scaffale";
 import { Cursore } from "./Cursore";
-import { Loader } from "./Loader";
 
 export function Guscio({ children }: { children: React.ReactNode }) {
   const tela = useRef<HTMLCanvasElement>(null);
@@ -27,7 +25,7 @@ export function Guscio({ children }: { children: React.ReactNode }) {
     document.documentElement.classList.add("js");
     const ridotto = menoMovimento();
     const leggero = innerWidth < 760 || (navigator.hardwareConcurrency ?? 8) <= 4;
-    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) impostaBase(0.8);
+    impostaBase(matchMedia("(hover: hover) and (pointer: fine)").matches ? 0.72 : 0.6);
     const motore = tela.current ? creaMotore(tela.current, { statico: ridotto, leggero }) : null;
     if (!motore) setFerma(true);
     nebbia.collega(motore);
@@ -64,36 +62,12 @@ export function Guscio({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // il dito o il cursore diradano la nebbia; le voci dell'indice diventano nitide quando passa la scia
+  // il dito o il cursore diradano la nebbia
   useEffect(() => {
-    const voci = () => Array.from(document.querySelectorAll<HTMLElement>("[data-nitido]"));
-    let elenco = voci();
-    const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (fine) elenco.forEach((v) => (v.style.setProperty("--b", "1.2px"), v.style.setProperty("--o", "0.7")));
-    const muovi = (x: number, y: number) => {
-      nebbia.traccia(x, y);
-      if (!fine) return;
-      if (!elenco.length || !elenco[0].isConnected) elenco = voci();
-      for (const v of elenco) {
-        const r = v.getBoundingClientRect();
-        const d = Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2));
-        if (d < 170) {
-          v.style.setProperty("--b", "0px");
-          v.style.setProperty("--o", "1");
-          clearTimeout(Number(v.dataset.t));
-          v.dataset.t = String(
-            setTimeout(() => {
-              v.style.setProperty("--b", "1.2px");
-              v.style.setProperty("--o", "0.7");
-            }, 2600),
-          );
-        }
-      }
-    };
-    const pm = (e: PointerEvent) => muovi(e.clientX, e.clientY);
+    const pm = (e: PointerEvent) => nebbia.traccia(e.clientX, e.clientY);
     const tm = (e: TouchEvent) => {
       const t = e.touches[0];
-      if (t) muovi(t.clientX, t.clientY);
+      if (t) nebbia.traccia(t.clientX, t.clientY);
     };
     addEventListener("pointermove", pm, { passive: true });
     addEventListener("touchmove", tm, { passive: true });
@@ -105,12 +79,18 @@ export function Guscio({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // ogni nuova vista: in cima (o all'ancora) e la nebbia si dirada
+  // ogni nuova vista: in cima (o all'ancora) e la nebbia si dirada.
+  // Tra l'organo e una formula invece non si muove niente: il foglio si apre sopra il banco.
+  const prima = useRef(percorso);
   useEffect(() => {
+    const banco = (x: string) => x === "/" || x.startsWith("/profumi/");
+    const daBanco = banco(prima.current) && banco(percorso);
+    prima.current = percorso;
     if (primo.current) {
       primo.current = false;
       return;
     }
+    if (daBanco) return;
     const hash = location.hash.slice(1);
     scorri.a(0, true);
     requestAnimationFrame(() => {
@@ -122,7 +102,8 @@ export function Guscio({ children }: { children: React.ReactNode }) {
 
   // scorciatoie: N negozio, C carrello, Esc chiude
   const apri = useNegozio((s) => s.apri);
-  const apriScaffale = useNegozio((s) => s.apriScaffale);
+  const apriCassetto = useBanco((s) => s.apriCassetto);
+  const router = useRouter();
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
@@ -130,27 +111,26 @@ export function Guscio({ children }: { children: React.ReactNode }) {
       const s = useNegozio.getState();
       if (e.key === "Escape") {
         if (s.aperto) apri(false);
-        if (s.scaffale) apriScaffale(false);
-      } else if (e.key.toLowerCase() === "n") apriScaffale(!s.scaffale);
-      else if (e.key.toLowerCase() === "c") apri(!s.aperto);
+      } else if (e.key.toLowerCase() === "n") {
+        const b = useBanco.getState();
+        apriCassetto(b.cassetto === "bottega" ? null : "bottega");
+        if (location.pathname !== "/" && !location.pathname.startsWith("/profumi")) router.push("/");
+      } else if (e.key.toLowerCase() === "c") apri(!s.aperto);
     };
     addEventListener("keydown", k);
     return () => removeEventListener("keydown", k);
-  }, [apri, apriScaffale]);
+  }, [apri, apriCassetto, router]);
 
   return (
     <>
       <a className="salta" href="#contenuto">
         Salta al contenuto
       </a>
-      <Indice />
+      <Testata />
       <div id="contenuto">{children}</div>
       {ferma ? <div className="nebbia-ferma" aria-hidden /> : <canvas ref={tela} className="nebbia-tela" aria-hidden />}
-      <Comando />
-      <Scaffale />
       <Carrello />
       <Cursore />
-      <Loader />
     </>
   );
 }

@@ -24,7 +24,6 @@ type Negozio = {
   ordini: Ordine[];
   prove: Prova[];
   aperto: boolean;
-  scaffale: boolean;
   aggiungi: (slug: string, formato: Formato | "set", qta?: number) => void;
   cambia: (id: string, qta: number) => void;
   togli: (id: string) => void;
@@ -32,7 +31,6 @@ type Negozio = {
   impostaRegalo: (r: boolean) => void;
   impostaBiglietto: (b: string) => void;
   apri: (v: boolean) => void;
-  apriScaffale: (v: boolean) => void;
   chiudiOrdine: (o: Ordine) => void;
   aggiungiProva: (p: Prova) => void;
 };
@@ -47,7 +45,6 @@ export const useNegozio = create<Negozio>()(
       ordini: [],
       prove: [],
       aperto: false,
-      scaffale: false,
       aggiungi: (slug, formato, qta = 1) =>
         set((s) => {
           const id = `${slug}:${formato}`;
@@ -62,8 +59,7 @@ export const useNegozio = create<Negozio>()(
       impostaCodice: (codice) => set({ codice }),
       impostaRegalo: (regalo) => set({ regalo }),
       impostaBiglietto: (biglietto) => set({ biglietto: biglietto.slice(0, 160) }),
-      apri: (aperto) => set({ aperto, scaffale: false }),
-      apriScaffale: (scaffale) => set({ scaffale, aperto: false }),
+      apri: (aperto) => set({ aperto }),
       chiudiOrdine: (o) => set((s) => ({ ordini: [o, ...s.ordini], righe: [], codice: null, regalo: false, biglietto: "" })),
       aggiungiProva: (p) => set((s) => ({ prove: [p, ...s.prove] })),
     }),

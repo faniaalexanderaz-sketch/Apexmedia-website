@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { riepilogo, euro } from "../conti";
-import { calcolaEsito } from "@data/trova";
 import { calendario, creaIcs } from "../agenda";
 
 describe("carrello", () => {
@@ -22,13 +21,6 @@ describe("carrello", () => {
   });
 });
 
-describe("trova il tuo profumo", () => {
-  it("bastioni e sera portano a Cittadella o Feltro", () => {
-    const e = calcolaEsito({ ora: "sera", stagione: "inverno", luogo: "bastioni", parola: "radici" }, ["prima-nebbia", "cittadella", "argine", "feltro", "sabato", "brina"]);
-    expect(e.slug).toBe("cittadella");
-    expect(e.motivi).toHaveLength(4);
-  });
-});
 
 describe("agenda", () => {
   it("solo martedì–sabato, mai nel passato", () => {

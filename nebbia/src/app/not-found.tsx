@@ -2,20 +2,17 @@ import { Vai } from "@/components/Vai";
 
 export default function Perso() {
   return (
-    <main className="libretto perso">
+    <main className="perso">
       <p className="occhiello">Errore 404</p>
-      <h1 className="titolo-xxl" style={{ fontSize: "clamp(4rem, 16vw, 11rem)" }}>
+      <h1 className="perso__titolo">
         Persi
       </h1>
-      <p className="frontespizio__sotto" style={{ marginTop: 0 }}>
+      <p className="perso__testo">
         Questa pagina è rimasta nella nebbia: non esiste, o non esiste più.
       </p>
       <div className="azioni">
-        <Vai href="/" className="tasto">
-          Torna al libretto
-        </Vai>
-        <Vai href="/#trova" className="collegamento">
-          Trova il tuo profumo
+        <Vai href="/" className="tag tag--pieno">
+          Torna all&apos;organo
         </Vai>
       </div>
     </main>
