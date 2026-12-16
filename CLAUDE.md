@@ -392,3 +392,15 @@ stradali sono le sezioni, il quiz è un incrocio con bivi Vero/Falso, l'iscrizio
 l'esperienza" apre il libretto statico (anche fallback). Contenuti SOLO in `src/data.js`. Font Overpass +
 Overpass Mono. Leggi `marengo/README.md`. Progetto Vercel `apex-demo-marengo` (root `marengo`, senza
 collegamento GitHub), dominio autoscuola-marengo.vercel.app.
+
+## Forno Alba (`forno-alba/`)
+
+Demo per il portfolio: panificio a legna inventato ad Alessandria (Via Trotti 34). "Il sito è una giornata del
+forno": lo scroll è un orologio dalle 3:00 alle 20:00, la STESSA foto del laboratorio in 6 ore diverse cambia luce in
+WebGL (`src/cielo.js`, dissolvenza a rumore + vapore), orologio con cifre a tamburo, menu = quadrante a 24 ore, la
+pagina parte dall'ora vera di Alessandria ("adesso in forno", `?ora=10:30` per forzarla), farina che si posa sui
+titoli (`src/farina.js`). Preordine del pane con cestino fisico (matter.js), codice ALBA-XXXX e .ics; panettone e
+colomba solo il sabato in stagione. Vite + GSAP + Lenis. Contenuti SOLO in `src/data.js`. Font SOLO Sorts Mill Goudy
+e Commissioner. Colori: farina #F3EEE4, crosta #8A5A32, notte #14120F, brace #D9502B solo nelle scene notturne.
+Foto Higgsfield (prompt in `CREDITS.md`). Leggi `forno-alba/README.md`. Progetto Vercel `forno-alba` (root
+`forno-alba`). Disclaimer "Attività non reale", `noindex`.
