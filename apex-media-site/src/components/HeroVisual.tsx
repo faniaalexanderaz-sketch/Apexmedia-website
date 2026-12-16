@@ -11,9 +11,9 @@ import { useEffect, useRef } from "react";
 
 /** Ogni telefono alterna due siti del portfolio (schermate in public/work). */
 const TELEFONI = [
-  { siti: ["forno", "officina"], nomi: ["Forno Zingarelli", "Officina Bormida"], classe: "hv-tel-1" },
-  { siti: ["kinetica", "bagnarino"], nomi: ["Kinetica", "Bagnarino Coworking"], classe: "hv-tel-2" },
-  { siti: ["farmacia", "studio-nove"], nomi: ["Farmacia San Rocco", "Studio N°9"], classe: "hv-tel-3" },
+  { siti: ["barberia", "officina"], nomi: ["Barberia Trentasei", "Officina Bormida"], classe: "hv-tel-1" },
+  { siti: ["diottria", "netto"], nomi: ["Diottria", "Netto Barberia"], classe: "hv-tel-2" },
+  { siti: ["marengo", "ago"], nomi: ["Autoscuola Marengo", "Ago & Carta"], classe: "hv-tel-3" },
 ];
 
 /** Altezze delle colonne del grafico, in percentuale: salgono, con un piccolo calo realistico. */
