@@ -432,6 +432,19 @@ ferro #23211F, ottone #A88A55 (testo #7A6236), un solo accento verde persiana #4
 `CREDITS.md`). Leggi `palazzo-gaia/README.md` prima di toccarlo. Disclaimer "Attività non reale", `noindex` salvo
 `INDICIZZA=1`. Progetto Vercel `apex-demo-palazzo-gaia` (root directory `palazzo-gaia`).
 
+## Cinema Moderno (`cinema-moderno/`)
+
+Demo per il portfolio: sala d'essai inventata ad Alessandria (Via Trotti 27, 180 poltrone, dal 1938).
+"Sei seduto in sala": si apre dall'ultima fila, le luci si spengono, tutto il sito sta DENTRO lo schermo;
+ogni sezione è un "rullo" (otturatore, grana, sfarfallio in uno shader WebGL, `Proiettore.tsx`), menu =
+programma di sala di carta, "La sala" = luci accese. Prenotazione: pianta 12×15 con corridoio e 4 posti
+carrozzina, "vista dal posto", biglietto con QR finto e .ics, tessera socio cineforum. Next.js 16 + GSAP,
+CSS puro, niente Lenis, niente database (localStorage). Leggi `cinema-moderno/README.md` prima di toccarlo.
+Contenuti SOLO in `cinema-moderno/data/`, test con `npm test`. Font SOLO Antonio e Azeret Mono. Colori:
+nero #0B0A09, velluto #4A0F14 solo poltrone e dettagli, bianco schermo #F2EFE8, grigio #6F6A63.
+Film e locandine inventati; immagini Higgsfield (`CREDITS.md`). Disclaimer "Attività non reale",
+`noindex`. Progetto Vercel `apex-demo-cinema-moderno` (root directory `cinema-moderno`).
+
 ## Tempo Perso (`tempo-perso/`)
 
 Demo per il portfolio: orologeria di famiglia inventata ad Alessandria (Via San Lorenzo 27, famiglia Rossetti dal

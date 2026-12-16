@@ -450,6 +450,20 @@ export const portfolio: PortfolioItem[] = [
     },
   },
   {
+    slug: "cinema",
+    category: "persona",
+    name: "Cinema Moderno",
+    sector: "Progetto dimostrativo: cinema d’essai ad Alessandria",
+    work: "Sei seduto in sala: le luci si spengono e il sito parte sullo schermo, il programma è una pellicola da trascinare e i biglietti si scelgono dalla pianta dei posti, con la vista dello schermo dal proprio posto",
+    url: "https://cinema-moderno.vercel.app",
+    domain: "cinema-moderno.vercel.app",
+    caption: "Cinema Moderno — progetto dimostrativo con scelta del posto e biglietti",
+    shots: {
+      ...shot("cinema"),
+      full: { src: "/work/cinema-full.webp", width: 1200, height: 5250 },
+    },
+  },
+  {
     slug: "tempo",
     category: "servizi",
     name: "Tempo Perso",
