@@ -406,3 +406,28 @@ Vite + GSAP, niente database (localStorage `solco-demo`). Leggi `solco/README.md
 SOLO in `src/data.js`. Font SOLO Darker Grotesque e Space Mono. Colori: cartone #C9B79C, nero vinile #111110,
 bianco busta #EFEBE3, un solo arancio #D9622B (testo nero sopra). Foto Higgsfield in `public/assets/img/`
 (`CREDITS.md`). Disclaimer "Attività non reale", `noindex`. Progetto Vercel `solco` (root directory `solco`, senza collegamento GitHub), online su solco-vinili.vercel.app.
+
+## Nebbia · Profumi d'Alessandria (`nebbia/`)
+
+Demo per il portfolio: casa di profumi inventata ad Alessandria (Via San Lorenzo 21), sei profumi ispirati alla
+nebbia della pianura e alla città (Prima Nebbia, Cittadella, Argine, Feltro, Sabato, Brina). Concept "la nebbia che si
+dirada": nebbia WebGL1 scritta a mano sopra tutto il sito (`src/lib/nebbia-motore.ts`, API in `src/lib/nebbia.ts`),
+il cursore o il dito la aprono; colonna unica da libretto, niente menu (indice di parole minuscole in alto), ogni
+profumo è un capitolo con flacone scontornato che si condensa e note su cartellini (`Flacone.tsx`). Next.js 16 + GSAP
++ Lenis + zustand (localStorage `nebbia-demo`). Leggi `nebbia/README.md` prima di toccarlo. Testi e prezzi SOLO in
+`src/data/`, importi in centesimi, test con `npm test`. Font SOLO Italiana e Fragment Mono. Colori: nebbia #D9D8D4,
+latte #F5F4F0, grafite #1E1E1C, ruggine #8C4A2F solo carrello. Immagini Higgsfield con preset unico
+(`scripts/preset.py`, prompt in `CREDITS.md`). Disclaimer "Attività non reale", `noindex`. Progetto Vercel
+`apex-demo-nebbia` (root `nebbia`).
+
+## Forno Alba (`forno-alba/`)
+
+Demo per il portfolio: panificio a legna inventato ad Alessandria (Via Trotti 34). "Il sito è una giornata del
+forno": lo scroll è un orologio dalle 3:00 alle 20:00, la STESSA foto del laboratorio in 6 ore diverse cambia luce in
+WebGL (`src/cielo.js`, dissolvenza a rumore + vapore), orologio con cifre a tamburo, menu = quadrante a 24 ore, la
+pagina parte dall'ora vera di Alessandria ("adesso in forno", `?ora=10:30` per forzarla), farina che si posa sui
+titoli (`src/farina.js`). Preordine del pane con cestino fisico (matter.js), codice ALBA-XXXX e .ics; panettone e
+colomba solo il sabato in stagione. Vite + GSAP + Lenis. Contenuti SOLO in `src/data.js`. Font SOLO Sorts Mill Goudy
+e Commissioner. Colori: farina #F3EEE4, crosta #8A5A32, notte #14120F, brace #D9502B solo nelle scene notturne.
+Foto Higgsfield (prompt in `CREDITS.md`). Leggi `forno-alba/README.md`. Progetto Vercel `forno-alba` (root
+`forno-alba`, senza collegamento GitHub), dominio forno-alba-panificio.vercel.app. Disclaimer "Attività non reale", `noindex`.
