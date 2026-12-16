@@ -6,14 +6,7 @@ import { GridLines } from "@/components/ui/GridLines";
 import { Button } from "@/components/ui/Button";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { site } from "@/data/site";
-import { heroPhone } from "@/data/hero";
-import dynamic from "next/dynamic";
-import { SceneSlot } from "@/components/three/SceneSlot";
-
-/* Il telefono 3D arriva dopo il titolo: non pesa sul primo caricamento */
-const HeroPhone = dynamic(() => import("@/components/three/HeroPhone"), {
-  ssr: false,
-});
+import { HeroVisual } from "@/components/HeroVisual";
 import { gsap, useGSAP, SplitText, MEDIA, EASE } from "@/lib/gsap";
 
 const PRE_HIDDEN =
@@ -190,28 +183,16 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Il telefono che riceve richieste: una simulazione, e lo dice */}
+          {/* Grafico che cresce e tre telefonini con i nostri siti: solo CSS, leggero */}
           <figure className="relative lg:col-span-5" data-hero-phone>
-            <div className="-mx-5 h-[400px] sm:-mx-8 sm:h-[460px] lg:mx-0 lg:h-[min(70svh,640px)]">
-              <SceneSlot
-                className="h-full w-full"
-                quietFallback
-                mountDelay={350}
-                fallback={{
-                  src: "/hero/telefono.webp",
-                  width: 900,
-                  height: 1100,
-                }}
-                alt="Un telefono riceve richieste di preventivo, prenotazioni e chiamate"
-              >
-                {(onReady) => <HeroPhone onReady={onReady} />}
-              </SceneSlot>
+            <div className="h-[420px] sm:h-[480px] lg:h-[min(68svh,600px)]">
+              <HeroVisual />
             </div>
             <figcaption
-              className="mx-auto mt-1 max-w-[34ch] text-center text-[13px] leading-snug text-ink/50"
+              className="mx-auto mt-4 max-w-[36ch] text-center text-[13px] leading-snug text-ink/50"
               data-hero-note
             >
-              {heroPhone.note}
+              Nei telefoni, alcuni siti fatti da noi. Il grafico è un esempio.
             </figcaption>
           </figure>
         </div>
