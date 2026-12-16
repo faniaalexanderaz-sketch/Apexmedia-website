@@ -416,4 +416,4 @@ titoli (`src/farina.js`). Preordine del pane con cestino fisico (matter.js), cod
 colomba solo il sabato in stagione. Vite + GSAP + Lenis. Contenuti SOLO in `src/data.js`. Font SOLO Sorts Mill Goudy
 e Commissioner. Colori: farina #F3EEE4, crosta #8A5A32, notte #14120F, brace #D9502B solo nelle scene notturne.
 Foto Higgsfield (prompt in `CREDITS.md`). Leggi `forno-alba/README.md`. Progetto Vercel `forno-alba` (root
-`forno-alba`). Disclaimer "Attività non reale", `noindex`.
+`forno-alba`, senza collegamento GitHub), dominio forno-alba-panificio.vercel.app. Disclaimer "Attività non reale", `noindex`.
