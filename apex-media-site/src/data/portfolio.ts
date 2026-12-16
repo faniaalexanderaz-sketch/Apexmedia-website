@@ -31,7 +31,7 @@ export const categories: { id: CategoryId; label: string; intro: string }[] = [
     id: "servizi",
     label: "Servizi e professioni",
     intro:
-      "Officine, autoscuole, agenzie e banche: preventivi, iscrizioni e gestionali.",
+      "Officine, autoscuole, botteghe artigiane, agenzie e banche: preventivi, riparazioni, iscrizioni e gestionali.",
   },
 ];
 
@@ -461,6 +461,20 @@ export const portfolio: PortfolioItem[] = [
     shots: {
       ...shot("cinema"),
       full: { src: "/work/cinema-full.webp", width: 1200, height: 5250 },
+    },
+  },
+  {
+    slug: "tempo",
+    category: "servizi",
+    name: "Tempo Perso",
+    sector: "Progetto dimostrativo: orologeria di famiglia ad Alessandria",
+    work: "Si entra dentro il movimento: lo scroll carica l’orologio e la camera passa di ruota in ruota; negozio con vista 360°, cinturino e incisione dal vivo, e revisione con preventivo e stato della riparazione",
+    url: "https://apex-demo-tempo-perso.vercel.app",
+    domain: "apex-demo-tempo-perso.vercel.app",
+    caption: "Tempo Perso — progetto dimostrativo con negozio e revisione",
+    shots: {
+      ...shot("tempo"),
+      full: { src: "/work/tempo-full.webp", width: 1200, height: 5250 },
     },
   },
   {

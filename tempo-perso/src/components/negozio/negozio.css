@@ -1,0 +1,32 @@
+.collezione { background: var(--nero); padding-bottom: calc(80px + var(--barra)); }
+.v-testata { padding: 130px clamp(20px, 6vw, 110px) 40px; display: grid; gap: 22px; max-width: 1100px; }
+.v-sezione { height: 100svh; overflow: hidden; position: relative; }
+.v-binario { list-style: none; display: flex; height: 100%; width: max-content; align-items: stretch; }
+.v-pezzo { position: relative; width: min(56vw, 860px); height: 100%; flex: none; border-left: 1px solid var(--riga); }
+.v-link { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; }
+.v-nome-grande { position: absolute; top: 12%; left: 0; font-size: clamp(120px, 17vw, 300px); line-height: 0.8; letter-spacing: -0.03em; color: rgba(241, 236, 226, 0.06); white-space: nowrap; pointer-events: none; }
+.v-testa { position: relative; z-index: 2; width: auto; height: min(58vh, 48vw); transition: transform 0.9s var(--molla), filter 0.9s; }
+.v-ombra { position: absolute; z-index: 1; left: 50%; top: 50%; width: min(40vh, 32vw); height: min(40vh, 32vw); transform: translate(-50%, -38%); border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0)); }
+.v-link:hover .v-testa { filter: brightness(1.06); }
+.v-scheda { position: absolute; z-index: 3; left: clamp(24px, 3vw, 48px); bottom: clamp(60px, 9vh, 100px); display: grid; gap: 6px; max-width: 24em; }
+.v-nome { color: var(--avorio); }
+.v-riga { color: rgba(241, 236, 226, 0.78); }
+.v-prezzo { font-size: 22px; color: var(--ottone); margin-top: 6px; }
+.v-fine { width: min(40vw, 560px); display: grid; align-content: center; gap: 18px; padding: 0 clamp(24px, 4vw, 70px); }
+.v-confronto { padding: 120px clamp(20px, 6vw, 110px) 40px; display: grid; gap: 34px; }
+.v-tabella { overflow-x: auto; }
+.v-tabella table { width: 100%; border-collapse: collapse; min-width: 760px; }
+.v-tabella th, .v-tabella td { text-align: left; padding: 14px 12px 14px 0; border-bottom: 1px solid var(--riga); vertical-align: top; font-weight: 400; }
+.v-tabella thead th { font-family: var(--f-titolo); font-size: 24px; letter-spacing: 0; text-transform: none; }
+.v-promesse { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; padding-top: 20px; }
+.v-promesse li { display: grid; gap: 8px; line-height: 1.6; }
+@media (max-width: 899px) {
+  .v-sezione { height: auto; }
+  .v-binario { overflow-x: auto; width: 100%; scroll-snap-type: x mandatory; height: 82svh; -webkit-overflow-scrolling: touch; }
+  .v-pezzo { width: 86vw; scroll-snap-align: start; }
+  .v-testa { height: 46vw; width: auto; max-height: 38svh; margin-top: -20svh; }
+  .v-ombra { width: 50vw; height: 50vw; transform: translate(-50%, -60%); }
+  .v-nome-grande { font-size: 34vw; }
+  .v-fine { width: 80vw; }
+  .v-promesse { grid-template-columns: 1fr 1fr; }
+}

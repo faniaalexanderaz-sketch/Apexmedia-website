@@ -458,3 +458,16 @@ Contenuti SOLO in `cinema-moderno/data/`, test con `npm test`. Font SOLO Antonio
 nero #0B0A09, velluto #4A0F14 solo poltrone e dettagli, bianco schermo #F2EFE8, grigio #6F6A63.
 Film e locandine inventati; immagini Higgsfield (`CREDITS.md`). Disclaimer "Attività non reale",
 `noindex`. Progetto Vercel `apex-demo-cinema-moderno` (root directory `cinema-moderno`).
+
+## Tempo Perso (`tempo-perso/`)
+
+Demo per il portfolio: orologeria di famiglia inventata ad Alessandria (Via San Lorenzo 27, famiglia Rossetti dal
+1962) con cinque orologi meccanici in vendita (Nebbia, Tanaro, Bormida, Cittadella, Marengo, 890–2.400 €) e
+revisione. "Dentro il movimento": la home è un palco fisso, lo scroll è la corona e la camera entra nel movimento
+ruota dopo ruota (livelli e fermate in `src/components/home/scena.ts`, rapporti veri in `src/lib/treno.ts` con test).
+Next.js 16 + GSAP + Lenis, three.js solo per la vista 360° (lazy). Niente database: carrello, ordine e revisione in
+localStorage, .ics veri, codici TP-XXXX / TP-R-XXXX, pratica di esempio TP-R-0418. Leggi `tempo-perso/README.md`
+prima di toccarlo. Dati SOLO in `tempo-perso/data/`. Font SOLO Gilda Display e Sometype Mono. Colori SOLO ottone
+#B9A27A, acciaio #8D9096, nero #121314, avorio #F1ECE2. Foto Higgsfield (prompt in `CREDITS.md`), ogni immagine ha
+una versione `-m` (e `-xs` per le teste) per il telefono. Disclaimer "Attività non reale", `noindex` salvo
+`NEXT_PUBLIC_INDICIZZA=1`. Progetto Vercel `apex-demo-tempo-perso` (root directory `tempo-perso`), online su apex-demo-tempo-perso.vercel.app, nel portfolio (slug `tempo`).
