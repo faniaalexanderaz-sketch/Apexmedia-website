@@ -19,7 +19,7 @@ export const categories: { id: CategoryId; label: string; intro: string }[] = [
     id: "persona",
     label: "Bellezza, sport e tempo libero",
     intro:
-      "Barberie, parrucchieri, palestre, tatuaggi ed esperienze: agenda e prenotazioni.",
+      "Barberie, parrucchieri, palestre, tatuaggi, hotel ed esperienze: agenda e prenotazioni.",
   },
   {
     id: "salute",
@@ -433,6 +433,20 @@ export const portfolio: PortfolioItem[] = [
     shots: {
       ...shot("marengo"),
       full: { src: "/work/marengo-full.webp", width: 1200, height: 4540 },
+    },
+  },
+  {
+    slug: "gaia",
+    category: "persona",
+    name: "Palazzo Gaia",
+    sector: "Progetto dimostrativo: boutique hotel con 12 camere ad Alessandria",
+    work: "Si sale con l’ascensore del palazzo: lo scroll porta di piano in piano, ogni camera si visita in tre foto e la prenotazione diretta mostra il prezzo notte per notte, le tariffe e la tassa di soggiorno",
+    url: "https://palazzo-gaia.vercel.app",
+    domain: "palazzo-gaia.vercel.app",
+    caption: "Palazzo Gaia — progetto dimostrativo con prenotazione diretta delle camere",
+    shots: {
+      ...shot("gaia"),
+      full: { src: "/work/gaia-full.webp", width: 1200, height: 3420 },
     },
   },
 ];
