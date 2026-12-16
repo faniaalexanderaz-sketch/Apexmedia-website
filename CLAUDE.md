@@ -392,3 +392,15 @@ stradali sono le sezioni, il quiz è un incrocio con bivi Vero/Falso, l'iscrizio
 l'esperienza" apre il libretto statico (anche fallback). Contenuti SOLO in `src/data.js`. Font Overpass +
 Overpass Mono. Leggi `marengo/README.md`. Progetto Vercel `apex-demo-marengo` (root `marengo`, senza
 collegamento GitHub), dominio autoscuola-marengo.vercel.app.
+
+## Filo · sartoria su misura (`filo/`)
+
+Demo per il portfolio: sartoria inventata ad Alessandria (Via Trotti 27, Elena e Tommaso), camicie su misura
+ordinabili online. "Il metro da sarta": un metro orizzontale attraversa lo schermo, lo scroll lo fa scorrere
+(Lenis), i centimetri sono le sezioni (0 sartoria, 40 tessuti, 80 metodo, 120 crea, 150 appuntamento); contenuti
+come cartamodelli sopra e sotto il nastro, cursore ago con cucitura. Configuratore "Il tavolo da taglio" con
+camicia a livelli (foto Higgsfield allineate al pixel) e tessuto come texture, iniziali ricamate, guida alle 6
+misure, carrello e cassa finta (nessun campo carta), prenotazione con .ics. Vite + GSAP. Contenuti SOLO in
+`src/data.js`. Font SOLO Castoro e DM Mono; gesso #EDE8DE, blu notte #1B2433, grigio fumo #8E8A82, rosso #B3261E
+solo cuciture e selezioni. Leggi `filo/README.md` prima di toccarlo. Originali foto in `filo/raw/` (fuori git).
+Disclaimer "attività non reale", `noindex`. Progetto Vercel previsto `filo-sartoria` (root directory `filo`).
