@@ -375,3 +375,5 @@ body:not(.is-notte) .scrim-giorno { opacity: 1; }
   .passi li { grid-template-columns: 34px 1fr; column-gap: 10px; padding: 12px 14px; }
   .passi .n { grid-row: span 2; font-size: 1.7rem; }
 }
+body:not(.is-notte) .orologio { text-shadow: 0 0 14px rgba(243,238,228,.95), 0 0 2px rgba(243,238,228,.9); }
+body.is-notte .orologio { text-shadow: 0 0 14px rgba(20,18,15,.8); }

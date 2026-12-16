@@ -379,6 +379,20 @@ export const portfolio: PortfolioItem[] = [
     },
   },
   {
+    slug: "alba",
+    category: "cibo",
+    name: "Forno Alba",
+    sector: "Progetto dimostrativo: panificio a legna ad Alessandria",
+    work: "Il sito è una giornata del forno: lo scroll va dalle 3 di notte alle 20 e la luce del laboratorio cambia ora dopo ora; preordine del pane con cestino che si riempie, codice di ritiro e promemoria",
+    url: "https://forno-alba.vercel.app",
+    domain: "forno-alba.vercel.app",
+    caption: "Forno Alba — progetto dimostrativo con preordine del pane",
+    shots: {
+      ...shot("alba"),
+      full: { src: "/work/alba-full.webp", width: 1200, height: 6000 },
+    },
+  },
+  {
     slug: "stanza17",
     category: "persona",
     name: "Stanza 17",
