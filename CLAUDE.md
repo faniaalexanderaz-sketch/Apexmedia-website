@@ -393,6 +393,45 @@ l'esperienza" apre il libretto statico (anche fallback). Contenuti SOLO in `src/
 Overpass Mono. Leggi `marengo/README.md`. Progetto Vercel `apex-demo-marengo` (root `marengo`, senza
 collegamento GitHub), dominio autoscuola-marengo.vercel.app.
 
+## Nebbia · Profumi d'Alessandria (`nebbia/`)
+
+Demo per il portfolio: casa di profumi inventata ad Alessandria (Via San Lorenzo 21), sei profumi ispirati alla
+nebbia della pianura e alla città (Prima Nebbia, Cittadella, Argine, Feltro, Sabato, Brina). Concept "la nebbia che si
+dirada": nebbia WebGL1 scritta a mano sopra tutto il sito (`src/lib/nebbia-motore.ts`, API in `src/lib/nebbia.ts`),
+il cursore o il dito la aprono; colonna unica da libretto, niente menu (indice di parole minuscole in alto), ogni
+profumo è un capitolo con flacone scontornato che si condensa e note su cartellini (`Flacone.tsx`). Next.js 16 + GSAP
++ Lenis + zustand (localStorage `nebbia-demo`). Leggi `nebbia/README.md` prima di toccarlo. Testi e prezzi SOLO in
+`src/data/`, importi in centesimi, test con `npm test`. Font SOLO Italiana e Fragment Mono. Colori: nebbia #D9D8D4,
+latte #F5F4F0, grafite #1E1E1C, ruggine #8C4A2F solo carrello. Immagini Higgsfield con preset unico
+(`scripts/preset.py`, prompt in `CREDITS.md`). Disclaimer "Attività non reale", `noindex`. Progetto Vercel
+`apex-demo-nebbia` (root `nebbia`).
+
+## Forno Alba (`forno-alba/`)
+
+Demo per il portfolio: panificio a legna inventato ad Alessandria (Via Trotti 34). "Il sito è una giornata del
+forno": lo scroll è un orologio dalle 3:00 alle 20:00, la STESSA foto del laboratorio in 6 ore diverse cambia luce in
+WebGL (`src/cielo.js`, dissolvenza a rumore + vapore), orologio con cifre a tamburo, menu = quadrante a 24 ore, la
+pagina parte dall'ora vera di Alessandria ("adesso in forno", `?ora=10:30` per forzarla), farina che si posa sui
+titoli (`src/farina.js`). Preordine del pane con cestino fisico (matter.js), codice ALBA-XXXX e .ics; panettone e
+colomba solo il sabato in stagione. Vite + GSAP + Lenis. Contenuti SOLO in `src/data.js`. Font SOLO Sorts Mill Goudy
+e Commissioner. Colori: farina #F3EEE4, crosta #8A5A32, notte #14120F, brace #D9502B solo nelle scene notturne.
+Foto Higgsfield (prompt in `CREDITS.md`). Leggi `forno-alba/README.md`. Progetto Vercel `forno-alba` (root
+`forno-alba`, senza collegamento GitHub), dominio forno-alba-panificio.vercel.app. Disclaimer "Attività non reale", `noindex`.
+
+## Palazzo Gaia (`palazzo-gaia/`)
+
+Demo per il portfolio: boutique hotel inventato ad Alessandria (Via Plana 21, palazzo del 1871, 12 camere). "Si sale
+con l'ascensore": il sito è il palazzo in sezione, lo scroll fa salire una cabina a gabbia (quadrante con lancetta,
+cancello a soffietto su canvas, pulsantiera d'ottone come menu; motore in `Ascensore.tsx`, GSAP + Lenis). Piani T/1/2/3/M;
+ogni camera si visita in 3 inquadrature in dissolvenza (`Visita.tsx`), pagine `/camere/[slug]`. Motore di prenotazione
+`/prenota` (`components/ricevimento/`): calendario coi prezzi per notte, tariffe Flessibile / Non rimborsabile −12%, extra,
+tassa di soggiorno a parte, conferma con codice e .ics; la disponibilità cambia davvero (zustand + localStorage
+`palazzo-gaia-demo`). Contenuti SOLO in `palazzo-gaia/data/`, calcoli in `src/lib/prezzi.ts` e `disponibilita.ts` con test
+(`npm test`). Font SOLO Libre Caslon Display (corsivo dei nomi: Libre Caslon Text Italic) e Jost. Colori: intonaco #EFE7DA,
+ferro #23211F, ottone #A88A55 (testo #7A6236), un solo accento verde persiana #44594A. Foto tutte Higgsfield (prompt in
+`CREDITS.md`). Leggi `palazzo-gaia/README.md` prima di toccarlo. Disclaimer "Attività non reale", `noindex` salvo
+`INDICIZZA=1`. Progetto Vercel `apex-demo-palazzo-gaia` (root directory `palazzo-gaia`).
+
 ## Tempo Perso (`tempo-perso/`)
 
 Demo per il portfolio: orologeria di famiglia inventata ad Alessandria (Via San Lorenzo 27, famiglia Rossetti dal
@@ -404,4 +443,4 @@ localStorage, .ics veri, codici TP-XXXX / TP-R-XXXX, pratica di esempio TP-R-041
 prima di toccarlo. Dati SOLO in `tempo-perso/data/`. Font SOLO Gilda Display e Sometype Mono. Colori SOLO ottone
 #B9A27A, acciaio #8D9096, nero #121314, avorio #F1ECE2. Foto Higgsfield (prompt in `CREDITS.md`), ogni immagine ha
 una versione `-m` (e `-xs` per le teste) per il telefono. Disclaimer "Attività non reale", `noindex` salvo
-`NEXT_PUBLIC_INDICIZZA=1`. Progetto Vercel `apex-demo-tempo-perso` (root directory `tempo-perso`), online su apex-demo-tempo-perso.vercel.app.
+`NEXT_PUBLIC_INDICIZZA=1`. Progetto Vercel `apex-demo-tempo-perso` (root directory `tempo-perso`), online su apex-demo-tempo-perso.vercel.app, nel portfolio (slug `tempo`).
