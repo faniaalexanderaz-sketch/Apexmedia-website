@@ -2,7 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { categories, type CategoryId, type PortfolioItem } from "@/data/portfolio";
+import {
+  categories,
+  type CategoryId,
+  type PortfolioItem,
+} from "@/data/portfolio";
 import { ArrowIcon, ExternalIcon } from "@/components/ui/Icons";
 
 /*
@@ -12,7 +16,14 @@ import { ArrowIcon, ExternalIcon } from "@/components/ui/Icons";
  */
 
 /** Colori pieni delle schede, a rotazione come nelle grafiche: mai due uguali vicini. */
-const FONDI = ["bg-lime", "bg-arancio", "bg-rosa", "bg-prato", "bg-sole", "bg-elettrico"];
+const FONDI = [
+  "bg-lime",
+  "bg-arancio",
+  "bg-rosa",
+  "bg-prato",
+  "bg-sole",
+  "bg-elettrico",
+];
 
 /** Nomi corti per i filtri (sul telefono stanno in una riga che scorre). */
 const BREVE: Record<CategoryId, string> = {
@@ -45,6 +56,58 @@ function Scheda({
   onApri: () => void;
   indice: number;
 }) {
+  const intera = haPagina(item);
+  const box = useRef<HTMLSpanElement>(null);
+  // La pagina intera si carica quando la scheda si avvicina e scorre dentro lo schermo:
+  // con il mouse passandoci sopra, sul telefono quando la scheda è ben in vista.
+  const [carica, setCarica] = useState(false);
+  const [pronta, setPronta] = useState(false);
+  const [scorre, setScorre] = useState(false);
+  const mouse = useRef(false);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!intera || !el) return;
+    mouse.current = window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
+    const calma = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const vicino = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setCarica(true);
+          vicino.disconnect();
+        }
+      },
+      { rootMargin: "300px" },
+    );
+    vicino.observe(el);
+    let vista: IntersectionObserver | undefined;
+    if (!mouse.current && !calma) {
+      vista = new IntersectionObserver(([e]) => setScorre(e.isIntersecting), {
+        threshold: 0.85,
+      });
+      vista.observe(el);
+    }
+    return () => {
+      vicino.disconnect();
+      vista?.disconnect();
+    };
+  }, [intera]);
+
+  const { height: altezza } = item.shots.full;
+  // Quanto sale l'immagine (in % della sua altezza) per arrivare in fondo: lo schermo è 16:10
+  const corsa = intera
+    ? (1 - (item.shots.full.width * 10) / 16 / altezza) * 100
+    : 0;
+  const durata = Math.min(14, Math.max(4, altezza / 900));
+  const muovi = (on: boolean) => {
+    if (!intera || !mouse.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setCarica(true);
+    setScorre(on);
+  };
+
   return (
     <li
       id={item.slug}
@@ -60,6 +123,10 @@ function Scheda({
           data-track="click_portfolio"
           data-track-cliente={item.name}
           data-track-azione="anteprima"
+          onPointerEnter={() => muovi(true)}
+          onPointerLeave={() => muovi(false)}
+          onFocus={() => muovi(true)}
+          onBlur={() => muovi(false)}
         >
           <span className="block px-[7%] pb-[15%] pt-[13%]">
             <span className="pf-schermo block">
@@ -68,7 +135,10 @@ function Scheda({
                 <i />
                 <i />
               </span>
-              <span className="relative block aspect-[16/10] overflow-hidden bg-white">
+              <span
+                ref={box}
+                className="relative block aspect-[16/10] overflow-hidden bg-white"
+              >
                 <Image
                   src={item.shots.desktop.src}
                   alt={`Il sito ${item.name} su computer`}
@@ -76,6 +146,26 @@ function Scheda({
                   sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 85vw"
                   className="pf-foto object-cover object-top"
                 />
+                {intera && carica ? (
+                  <Image
+                    src={item.shots.full.src}
+                    width={item.shots.full.width}
+                    height={altezza}
+                    alt=""
+                    aria-hidden="true"
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 85vw"
+                    onLoad={() => setPronta(true)}
+                    className="pf-pagina"
+                    data-pronta={pronta || undefined}
+                    data-scorre={(pronta && scorre) || undefined}
+                    style={
+                      {
+                        "--corsa": `-${corsa.toFixed(2)}%`,
+                        "--durata": `${durata.toFixed(1)}s`,
+                      } as React.CSSProperties
+                    }
+                  />
+                ) : null}
               </span>
             </span>
           </span>
@@ -96,7 +186,15 @@ function Scheda({
             {isDemo(item) ? "Progetto demo" : "Sito online"}
           </span>
           <span className="pf-lente absolute right-3 top-3 grid size-9 place-content-center border-2 border-ink bg-ink text-crema">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              aria-hidden="true"
+            >
               <path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9" />
             </svg>
           </span>
@@ -106,7 +204,9 @@ function Scheda({
           <Titolo className="font-display text-[clamp(1.6rem,1.2rem+1vw,2.1rem)] leading-[0.95]">
             {item.name}
           </Titolo>
-          <p className="mt-2 text-[15px] leading-snug text-ink/70">{settore(item)}</p>
+          <p className="mt-2 text-[15px] leading-snug text-ink/70">
+            {settore(item)}
+          </p>
           <div className="mt-auto flex flex-wrap gap-3 pt-5">
             <button
               type="button"
@@ -174,7 +274,8 @@ function Visore({
   useEffect(() => {
     const tasti = (e: KeyboardEvent) => {
       if (e.key === "Escape") chiudi();
-      else if (e.key === "ArrowLeft") vai((indice - 1 + items.length) % items.length);
+      else if (e.key === "ArrowLeft")
+        vai((indice - 1 + items.length) % items.length);
       else if (e.key === "ArrowRight") vai((indice + 1) % items.length);
     };
     window.addEventListener("keydown", tasti);
@@ -196,7 +297,9 @@ function Visore({
     >
       <header className="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-crema/15 px-4 py-3 sm:px-6">
         <div className="min-w-0 flex-1">
-          <p className="truncate font-display text-[24px] leading-none sm:text-[28px]">{item.name}</p>
+          <p className="truncate font-display text-[24px] leading-none sm:text-[28px]">
+            {item.name}
+          </p>
           <p className="mt-1 truncate text-[13px] text-crema/60">
             {isDemo(item) ? "Progetto demo · " : "Sito online · "}
             {settore(item)}
@@ -209,12 +312,23 @@ function Visore({
           className="order-2 grid size-11 shrink-0 place-content-center border-2 border-crema/80 text-crema hover:bg-crema hover:text-ink sm:order-4"
           aria-label="Chiudi"
         >
-          <svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 18 18"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
             <path d="M3 3l12 12M15 3 3 15" />
           </svg>
         </button>
         <div className="order-3 flex w-full items-center gap-3 sm:w-auto">
-          <div className="flex border-2 border-crema/80" role="group" aria-label="Come vederlo">
+          <div
+            className="flex border-2 border-crema/80"
+            role="group"
+            aria-label="Come vederlo"
+          >
             {(
               [
                 ["pc", "Computer"],
@@ -247,7 +361,11 @@ function Visore({
         </div>
       </header>
 
-      <div ref={scorri} data-lenis-prevent className="flex-1 overflow-y-auto overscroll-contain">
+      <div
+        ref={scorri}
+        data-lenis-prevent
+        className="flex-1 overflow-y-auto overscroll-contain"
+      >
         {vista === "pc" ? (
           <div className="mx-auto w-full max-w-[1100px] px-3 py-5 sm:px-6 sm:py-8">
             <div className="overflow-hidden border-2 border-crema/25 bg-white">
@@ -255,7 +373,9 @@ function Visore({
                 <i className="size-2.5 rounded-full bg-ink/20" />
                 <i className="size-2.5 rounded-full bg-ink/20" />
                 <i className="size-2.5 rounded-full bg-ink/20" />
-                <span className="ml-3 truncate font-mono text-[11px] text-ink/60">{item.domain}</span>
+                <span className="ml-3 truncate font-mono text-[11px] text-ink/60">
+                  {item.domain}
+                </span>
               </div>
               {intera ? (
                 <Image
@@ -351,11 +471,13 @@ export function Lavori({
   const [attivo, setAttivo] = useState<CategoryId | "tutti">("tutti");
   const [aperto, setAperto] = useState<number | null>(null);
 
-  const visibili = attivo === "tutti" ? items : items.filter((p) => p.category === attivo);
+  const visibili =
+    attivo === "tutti" ? items : items.filter((p) => p.category === attivo);
   const gruppi = categories
     .map((c) => ({ ...c, n: items.filter((p) => p.category === c.id).length }))
     .filter((c) => c.n > 0);
-  const intro = attivo === "tutti" ? null : categories.find((c) => c.id === attivo)?.intro;
+  const intro =
+    attivo === "tutti" ? null : categories.find((c) => c.id === attivo)?.intro;
 
   return (
     <>
@@ -379,19 +501,28 @@ export function Lavori({
                   data-track-cliente={`filtro-${c.id}`}
                 >
                   {c.id === "tutti" ? "Tutti" : BREVE[c.id]}
-                  <span className="font-mono text-[11px] opacity-70">{c.n}</span>
+                  <span className="font-mono text-[11px] opacity-70">
+                    {c.n}
+                  </span>
                 </button>
               );
             })}
           </div>
-          <p className="mt-2 min-h-5 text-[14px] text-ink/65" aria-live="polite">
-            {intro ?? `${items.length} lavori: tocca una scheda per guardare il sito da vicino.`}
+          <p
+            className="mt-2 min-h-5 text-[14px] text-ink/65"
+            aria-live="polite"
+          >
+            {intro ??
+              `${items.length} lavori: tocca una scheda per guardare il sito da vicino.`}
           </p>
         </div>
       ) : null}
 
       {carosello ? (
-        <p className="mt-8 flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.1em] text-ink/60 sm:hidden" aria-hidden="true">
+        <p
+          className="mt-8 flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.1em] text-ink/60 sm:hidden"
+          aria-hidden="true"
+        >
           Scorri di lato <ArrowIcon size={14} /> {items.length} lavori
         </p>
       ) : null}
@@ -416,7 +547,12 @@ export function Lavori({
       </ul>
 
       {aperto !== null && visibili[aperto] ? (
-        <Visore items={visibili} indice={aperto} vai={setAperto} chiudi={() => setAperto(null)} />
+        <Visore
+          items={visibili}
+          indice={aperto}
+          vai={setAperto}
+          chiudi={() => setAperto(null)}
+        />
       ) : null}
     </>
   );

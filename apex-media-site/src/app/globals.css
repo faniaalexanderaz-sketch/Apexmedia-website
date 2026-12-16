@@ -537,6 +537,29 @@ details[open] > summary .plus-icon {
 .pf-foto {
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+/* Pagina intera che scorre dentro lo schermo della scheda (solo transform: fluida anche sul telefono) */
+.pf-pagina {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.3s ease,
+    transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  backface-visibility: hidden;
+}
+.pf-pagina[data-pronta] {
+  opacity: 1;
+}
+.pf-pagina[data-scorre] {
+  transform: translate3d(0, var(--corsa), 0);
+  transition:
+    opacity 0.3s ease,
+    transform var(--durata) cubic-bezier(0.45, 0.05, 0.4, 1) 0.15s;
+  will-change: transform;
+}
 .pf-schermo {
   border: 3px solid var(--ink);
   background: var(--ink);
