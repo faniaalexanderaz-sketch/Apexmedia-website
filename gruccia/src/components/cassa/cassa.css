@@ -1,0 +1,297 @@
+/* ---------- cassa: tre passi, a sinistra il modulo, a destra la borsa ---------- */
+.cassa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: clamp(40px, 8vw, 160px);
+  padding: calc(var(--barra) + 6vh) var(--margine) 60px;
+  min-height: 100svh;
+}
+.cassa > *,
+.scatola-pagina > * {
+  min-width: 0;
+}
+.cassa-sinistra {
+  max-width: 460px;
+  justify-self: end;
+  width: 100%;
+}
+.cassa-titolo {
+  margin: 0 0 26px;
+}
+.cassa-passi {
+  list-style: none;
+  margin: 0 0 34px;
+  padding: 0;
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+.cassa-passi li .etichetta {
+  color: var(--nero-2);
+}
+.cassa-passi li.ora .etichetta {
+  color: var(--nero);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 6px;
+}
+.cassa-corpo {
+  display: grid;
+  gap: 22px;
+}
+.cassa-corpo > p {
+  margin: 0;
+}
+.campo > .errore {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.campo [aria-invalid="true"] {
+  border-bottom-color: var(--nero);
+}
+.due {
+  display: grid;
+  grid-template-columns: 0.6fr 1fr;
+  gap: 18px;
+}
+.cassa-avanti {
+  display: grid;
+  gap: 12px;
+  padding-top: 12px;
+}
+.cassa-avanti p {
+  margin: 0;
+}
+.riepilogo-dati {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+}
+.riepilogo-dati > div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+}
+.riepilogo-dati dd {
+  margin: 0;
+}
+.cassa-destra {
+  align-self: start;
+  position: sticky;
+  top: calc(var(--barra) + 6vh);
+  max-width: 420px;
+  display: grid;
+  gap: 20px;
+}
+.cassa-righe {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cassa-righe li {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--nero-3);
+  align-items: start;
+}
+.cassa-righe img {
+  width: 64px;
+  height: 92px;
+  object-fit: cover;
+}
+.cassa-righe p {
+  margin: 0 0 2px;
+}
+.cassa-conto {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.cassa-conto > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.cassa-conto dd {
+  margin: 0;
+}
+.cassa-conto .totale {
+  border-top: 1px solid var(--nero);
+  padding-top: 12px;
+  margin-top: 6px;
+}
+.cassa-destra > p {
+  margin: 0;
+}
+.cassa-firma {
+  grid-column: 1 / -1;
+}
+.cassa-vuota {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: 18px;
+  grid-template-columns: 1fr;
+}
+.cassa-vuota > * {
+  margin: 0;
+}
+
+/* ---------- la scatola, vista dall'alto ---------- */
+.scatola-pagina {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 110px);
+  padding: calc(var(--barra) + 4vh) var(--margine) 6vh;
+  overflow: hidden;
+  position: relative;
+}
+.scatola-box {
+  position: relative;
+  width: min(100%, 820px);
+  justify-self: end;
+}
+.scatola {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2379 / 1883;
+}
+.scatola .fondo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* il piano interno della scatola, dove sta il capo piegato */
+.scatola .dentro {
+  position: absolute;
+  left: 7.2%;
+  right: 6.8%;
+  top: 8.4%;
+  bottom: 6.2%;
+  overflow: hidden;
+}
+.tessuto-dentro {
+  position: absolute;
+  inset: 3%;
+  overflow: hidden;
+}
+.tessuto-dentro img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.falda {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+}
+.falda-s {
+  left: 0;
+  background-position: 0 0;
+  transform-origin: 0 50%;
+}
+.falda-d {
+  right: 0;
+  background-position: 100% 0;
+  transform-origin: 100% 50%;
+}
+.scatola .coperchio {
+  position: absolute;
+  left: -1.2%;
+  top: -1.4%;
+  width: 102.4%;
+  height: 102.8%;
+  z-index: 3;
+}
+.biglietto-ordine {
+  position: absolute;
+  z-index: 4;
+  width: 44%;
+  left: 28%;
+  top: 30%;
+  visibility: hidden;
+  background: #fbf9f4;
+}
+.scatola-testo {
+  display: grid;
+  gap: 16px;
+  max-width: 420px;
+  visibility: hidden;
+}
+.scatola-testo > * {
+  margin: 0;
+}
+.scatola-testo ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 2px;
+}
+.scatola-azioni {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+@media (max-width: 760px) {
+  .cassa {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding: calc(var(--barra) + 18px) 18px 30px;
+  }
+  .cassa-sinistra {
+    justify-self: stretch;
+    max-width: none;
+  }
+  .cassa-destra {
+    position: static;
+    max-width: none;
+    order: -1;
+    grid-row: 1;
+  }
+  .cassa-sinistra {
+    grid-row: 2;
+  }
+  .cassa-titolo {
+    display: none;
+  }
+  .riepilogo-dati > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .scatola-pagina {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 26px;
+    padding: calc(var(--barra) + 14px) 14px 40px;
+  }
+  .scatola-box {
+    justify-self: stretch;
+  }
+  .biglietto-ordine {
+    width: 64%;
+    left: 18%;
+    top: 22%;
+    padding: 12px 14px 10px;
+  }
+}
+
+@media (max-width: 760px) {
+  .cassa-passi {
+    gap: 14px;
+  }
+  .cassa-passi .etichetta,
+  .cassa-passi .azione {
+    letter-spacing: 0.12em;
+  }
+}

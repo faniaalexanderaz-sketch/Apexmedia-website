@@ -1,0 +1,275 @@
+/* ---------- su appuntamento: a sinistra la boutique, a destra l'agenda ---------- */
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 7vw, 140px);
+  padding: 0 var(--margine);
+}
+.app-foto {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  padding: var(--barra) 0 28px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 10px;
+}
+.app-cornice {
+  position: relative;
+  overflow: hidden;
+  border: 5px solid var(--ottone);
+  background: #2a2622;
+}
+.app-cornice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(15, 15, 14, 0.38);
+  pointer-events: none;
+}
+.app-cornice img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-size: cover;
+  visibility: hidden;
+}
+.app-cornice img.su {
+  visibility: visible;
+  z-index: 1;
+}
+.app-didascalia {
+  margin: 0;
+  text-align: center;
+}
+.app-testo {
+  max-width: 500px;
+  padding: calc(var(--barra) + 10vh) 0 40px;
+  display: grid;
+  gap: 26px;
+  align-content: start;
+}
+.app-testo > p {
+  margin: 0;
+}
+.app-titolo {
+  margin: 0;
+}
+.blocco {
+  border: 0;
+  margin: 0;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--nero-3);
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.blocco legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 4px;
+}
+.servizi {
+  display: grid;
+}
+.servizio {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  padding: 14px 0 14px 22px;
+  border-bottom: 1px solid var(--nero-3);
+  position: relative;
+  color: var(--nero-2);
+  transition: color 0.5s var(--morbido);
+}
+.servizio .t-m {
+  color: var(--nero);
+  opacity: 0.55;
+  transition: opacity 0.5s var(--morbido);
+}
+.servizio::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 30px;
+  width: 10px;
+  height: 1px;
+  background: var(--nero);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.7s var(--sipario);
+}
+.servizio:hover .t-m,
+.servizio.scelto .t-m {
+  opacity: 1;
+}
+.servizio.scelto {
+  color: var(--nero);
+}
+.servizio.scelto::before {
+  transform: scaleX(1);
+}
+.dettaglio-servizio {
+  margin: 0;
+  padding: 0 0 0 22px;
+  display: grid;
+  gap: 4px;
+}
+.in-prova {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.in-prova li {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--nero-3);
+}
+.in-prova img {
+  width: 48px;
+  height: 68px;
+  object-fit: cover;
+}
+.giorni {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(var(--margine) * -1) 0 0;
+}
+.giorni::-webkit-scrollbar {
+  display: none;
+}
+.giorno {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 50px;
+  padding: 6px 0 10px;
+  position: relative;
+  color: var(--nero-2);
+}
+.giorno .etichetta {
+  font-size: 10px;
+}
+.giorno.scelto {
+  color: var(--nero);
+}
+.giorno::after {
+  content: "";
+  position: absolute;
+  left: 30%;
+  right: 30%;
+  bottom: 0;
+  height: 1px;
+  background: var(--nero);
+  transform: scaleX(0);
+  transition: transform 0.6s var(--sipario);
+}
+.giorno.scelto::after {
+  transform: scaleX(1);
+}
+.ore {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+}
+.ora {
+  font-size: 15px;
+  padding: 6px 0;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.8s var(--sipario);
+}
+.ora:hover:not(:disabled),
+.ora.scelto {
+  background-size: 100% 1px;
+}
+.ora:disabled {
+  color: var(--tortora);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  cursor: default;
+}
+.app-dati {
+  gap: 18px;
+}
+.app-conferma {
+  display: grid;
+  gap: 12px;
+}
+.app-conferma p {
+  margin: 0;
+}
+.avviso:empty {
+  display: none;
+}
+
+/* l'invito */
+.invito-box {
+  display: grid;
+  gap: 28px;
+}
+.invito {
+  background: #fbf9f4;
+  border: 1px solid var(--nero-3);
+  outline: 1px solid var(--nero-3);
+  outline-offset: -10px;
+  padding: 54px 36px 40px;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+}
+.invito p {
+  margin: 0;
+}
+.invito-testa {
+  letter-spacing: 0.6em;
+  margin: 0 -0.6em 14px 0 !important;
+}
+.invito-nome {
+  margin: 4px 0 !important;
+}
+.invito-quando {
+  margin: 14px 0 6px !important;
+}
+.invito-azioni {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.invito-azioni p {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .app {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0;
+  }
+  .app-foto {
+    position: relative;
+    height: 46svh;
+    padding: var(--barra) 12px 0;
+  }
+  .app-didascalia {
+    display: none;
+  }
+  .app-testo {
+    padding: 30px 18px 40px;
+    max-width: none;
+  }
+  .giorni {
+    margin-right: -18px;
+  }
+  .invito {
+    padding: 40px 22px 30px;
+  }
+}

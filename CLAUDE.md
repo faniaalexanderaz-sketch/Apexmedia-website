@@ -474,3 +474,16 @@ prima di toccarlo. Dati SOLO in `tempo-perso/data/`. Font SOLO Gilda Display e S
 #B9A27A, acciaio #8D9096, nero #121314, avorio #F1ECE2. Foto Higgsfield (prompt in `CREDITS.md`), ogni immagine ha
 una versione `-m` (e `-xs` per le teste) per il telefono. Disclaimer "Attività non reale", `noindex` salvo
 `NEXT_PUBLIC_INDICIZZA=1`. Progetto Vercel `apex-demo-tempo-perso` (root directory `tempo-perso`), online su apex-demo-tempo-perso.vercel.app, nel portfolio (slug `tempo`).
+
+## GRUCCIA – Maison (`gruccia/`)
+
+Demo per il portfolio: boutique di lusso inventata in Corso Roma 112 ad Alessandria (linea d'atelier da sette
+laboratori inventati, 18 capi 290–2.800 €, shopping privato e sartoria). Il sito è uno SPECCHIO DA CAMERINO A
+TRE ANTE (profilo, davanti, spalle): lo scroll cambia capo con tendina sfalsata, l'anta sotto il cursore si
+allarga con la lente del tessuto, al clic le ante si chiudono e si apre la scheda. Cassa in 3 passi con
+apertura della scatola in 2D, appuntamenti con invito e .ics. Next.js 16 + GSAP + Lenis, niente database
+(localStorage `gruccia-demo`). Leggi `gruccia/README.md` prima di toccarlo. Dati SOLO in `gruccia/data/`,
+test con `npm test`. Font SOLO Bellefair e Schibsted Grotesk. Colori SOLO avorio #F4F1EA, nero #0F0F0E,
+tortora #A39B90, ottone #8A7550 solo per le cornici. Foto Higgsfield (un trittico per capo diviso in tre,
+prompt in `CREDITS.md`). Disclaimer "Attività e collezione non reali", `noindex`. Progetto Vercel
+`apex-demo-gruccia` (root directory `gruccia`).

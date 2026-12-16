@@ -1,0 +1,435 @@
+/* ---------- scheda prodotto: una pagina di rivista ---------- */
+.scheda {
+  padding-top: var(--barra);
+}
+.scheda-alto {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 120px);
+  padding: 0 var(--margine);
+  align-items: start;
+}
+
+/* trittico: le tre ante, ferme mentre il testo scorre */
+.trittico-box {
+  position: sticky;
+  top: calc(var(--barra) + 4px);
+}
+.trittico {
+  display: flex;
+  gap: 10px;
+  height: calc(100svh - var(--barra) - 52px);
+  min-height: 460px;
+  perspective: 2000px;
+}
+.trittico .anta {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transform-style: preserve-3d;
+}
+.trittico .anta[data-a="0"] {
+  transform-origin: 100% 50%;
+  transform: rotateY(4deg);
+}
+.trittico .anta[data-a="2"] {
+  transform-origin: 0% 50%;
+  transform: rotateY(-4deg);
+}
+.cornice {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border: 5px solid var(--ottone);
+  background: #e8e3d9;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.cornice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(15, 15, 14, 0.38);
+  pointer-events: none;
+}
+.cornice img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-size: cover;
+}
+.trittico figcaption {
+  text-align: center;
+}
+.viste-scheda {
+  display: none;
+}
+
+/* testo */
+.scheda-testo {
+  padding: 14vh 0 10vh;
+  max-width: 440px;
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+.scheda-testo > * {
+  margin: 0;
+}
+.scheda-nome {
+  font-size: clamp(56px, 6.4vw, 112px);
+  line-height: 0.9;
+  letter-spacing: -0.012em;
+  margin: 4px 0 0;
+}
+.scheda-nome .lettera {
+  display: inline-block;
+}
+.scheda-prezzo {
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+.scheda-scelta {
+  display: grid;
+  gap: 14px;
+  padding: 18px 0;
+  border-top: 1px solid var(--nero-3);
+  border-bottom: 1px solid var(--nero-3);
+}
+.scheda-scelta p {
+  margin: 0;
+}
+.riga-scelta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 32px;
+}
+.riga-scelta > .etichetta {
+  width: 72px;
+  flex: none;
+}
+.tessera {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  background-color: #d8d2c6;
+  outline: 1px solid var(--nero);
+  outline-offset: 3px;
+}
+.taglie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+}
+.taglie button {
+  position: relative;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0 4px;
+  font-size: 14px;
+  color: var(--nero-2);
+  transition: color 0.4s var(--morbido);
+}
+.taglie button::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 4px;
+  height: 1px;
+  background: var(--nero);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.7s var(--sipario);
+}
+.taglie button:hover {
+  color: var(--nero);
+}
+.taglie button.scelta-taglia {
+  color: var(--nero);
+}
+.taglie button.scelta-taglia::after {
+  transform: scaleX(1);
+}
+.misure-riga {
+  padding-left: 88px;
+}
+
+/* trova la tua taglia */
+.trova {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.trova-corpo {
+  width: 100%;
+  display: grid;
+  gap: 16px;
+  padding: 4px 0 6px;
+}
+.trova-corpo[hidden] {
+  display: none;
+}
+.trova-campi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.trova-esito p {
+  margin: 0 0 4px;
+}
+.trova-esito .t-s {
+  margin-right: 14px;
+}
+
+.scheda-azioni {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+.scheda-azioni p {
+  margin: 0;
+}
+.avviso:empty {
+  display: none;
+}
+
+.scheda-dati {
+  display: grid;
+  gap: 16px;
+  padding-top: 8px;
+}
+.scheda-dati > div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+}
+.scheda-dati dd {
+  margin: 0;
+  max-width: 52ch;
+}
+.scheda-dati dt {
+  padding-top: 2px;
+}
+
+.misure summary {
+  list-style: none;
+  cursor: pointer;
+}
+.misure summary::-webkit-details-marker {
+  display: none;
+}
+.misure[open] summary {
+  background-size: 100% 1px;
+}
+.misure-scorri {
+  overflow-x: auto;
+  margin: 14px 0 8px;
+}
+.misure table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+.misure th,
+.misure td {
+  text-align: left;
+  font-weight: 400;
+  padding: 7px 10px 7px 0;
+  border-bottom: 1px solid var(--nero-3);
+  white-space: nowrap;
+}
+.misure thead th {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--nero-2);
+}
+.misure .scelta-riga th,
+.misure .scelta-riga td {
+  border-bottom-color: var(--nero);
+  font-weight: 500;
+}
+.disclaimer {
+  padding-top: 10px;
+}
+
+/* tre dettagli da vicino */
+.dettagli {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 12vh var(--margine) 0;
+}
+.dettaglio {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+.dettaglio-foto {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #e8e3d9;
+}
+.dettaglio-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.zoom-box {
+  position: absolute;
+  inset: 0;
+}
+.dettaglio figcaption {
+  display: grid;
+  gap: 4px;
+  max-width: 52ch;
+}
+
+/* il capo successivo */
+.prossimo {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 18vh var(--margine) 16vh;
+  text-align: center;
+}
+.prossimo-nome {
+  white-space: nowrap;
+  font-size: clamp(56px, 11.5vw, 200px);
+}
+.prossimo-riga {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.prossimo .freccia {
+  transition: transform 0.9s var(--sipario);
+}
+.prossimo:hover .freccia {
+  transform: translateX(10px);
+}
+
+.scheda-piede {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  padding: 22px var(--margine) 22px calc(var(--margine) + 160px);
+  border-top: 1px solid var(--nero-3);
+}
+.scheda-piede p {
+  margin: 0;
+}
+.cta-fissa {
+  display: none;
+}
+
+@media (max-width: 1100px) and (min-width: 761px) {
+  .scheda-alto {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  .trittico .anta[data-a="0"],
+  .trittico .anta[data-a="2"] {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .scheda-alto {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0;
+  }
+  .trittico-box {
+    position: relative;
+    top: 0;
+  }
+  .trittico {
+    height: calc(100svh - var(--barra) - 96px);
+    min-height: 420px;
+    padding: 0 12px;
+    gap: 0;
+  }
+  .trittico .anta {
+    display: none;
+    transform: none !important;
+  }
+  .trittico[data-vista="0"] .anta[data-a="0"],
+  .trittico[data-vista="1"] .anta[data-a="1"],
+  .trittico[data-vista="2"] .anta[data-a="2"] {
+    display: flex;
+  }
+  .trittico figcaption {
+    display: none;
+  }
+  .viste-scheda {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    padding: 14px 0 0;
+  }
+  .scheda-testo {
+    padding: 34px 18px 40px;
+    max-width: none;
+  }
+  .scheda-nome {
+    font-size: clamp(52px, 15vw, 72px);
+  }
+  .misure-riga {
+    padding-left: 0;
+  }
+  .scheda-dati > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .dettagli {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding: 30px 12px 0;
+  }
+  .prossimo {
+    padding: 14vh 12px 12vh;
+  }
+  .prossimo-nome {
+    white-space: normal;
+    font-size: clamp(52px, 16vw, 80px);
+  }
+  .scheda-piede {
+    padding: 22px 18px calc(96px + env(safe-area-inset-bottom));
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cta-fissa {
+    display: block;
+    position: fixed;
+    z-index: 25;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0 0 env(safe-area-inset-bottom);
+    background: var(--nero);
+    transform: translate3d(0, 105%, 0);
+    transition: transform 0.9s var(--sipario);
+  }
+  .cta-fissa.su {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-fissa {
+    transition: none;
+  }
+}
