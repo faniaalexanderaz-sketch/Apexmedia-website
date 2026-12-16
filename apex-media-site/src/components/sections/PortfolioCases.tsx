@@ -103,6 +103,10 @@ export function PortfolioCases({ as: Heading = "h2" }: { as?: "h1" | "h2" }) {
               if (fullImg) {
                 // Tailwind rende [hidden] !important: va tolto l’attributo, non basta display
                 fullImg.removeAttribute("hidden");
+                // Altezza dalle misure note dell’immagine: la corsa è giusta anche prima che finisca di caricare
+                const ratio =
+                  Number(fullImg.getAttribute("height")) /
+                  Number(fullImg.getAttribute("width") || 1);
                 gsap.fromTo(
                   fullImg,
                   { y: 0 },
@@ -110,14 +114,15 @@ export function PortfolioCases({ as: Heading = "h2" }: { as?: "h1" | "h2" }) {
                     y: () =>
                       -Math.max(
                         0,
-                        fullImg.offsetHeight - viewport.offsetHeight,
+                        viewport.offsetWidth * ratio - viewport.offsetHeight,
                       ),
                     ease: EASE.scrub,
+                    force3D: true,
                     scrollTrigger: {
                       trigger: c,
                       start: "top 85%",
                       end: "bottom 15%",
-                      scrub: 0.6,
+                      scrub: 1,
                       invalidateOnRefresh: true,
                     },
                   },
