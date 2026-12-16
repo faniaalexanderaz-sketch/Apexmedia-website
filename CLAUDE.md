@@ -405,4 +405,4 @@ inventati. Carrello, desideri, avvisami, cassa finta (spedizione 8 €, gratis s
 Vite + GSAP, niente database (localStorage `solco-demo`). Leggi `solco/README.md` prima di toccarlo. Contenuti
 SOLO in `src/data.js`. Font SOLO Darker Grotesque e Space Mono. Colori: cartone #C9B79C, nero vinile #111110,
 bianco busta #EFEBE3, un solo arancio #D9622B (testo nero sopra). Foto Higgsfield in `public/assets/img/`
-(`CREDITS.md`). Disclaimer "Attività non reale", `noindex`. Progetto Vercel `solco` (root directory `solco`).
+(`CREDITS.md`). Disclaimer "Attività non reale", `noindex`. Progetto Vercel `solco` (root directory `solco`, senza collegamento GitHub), online su solco-vinili.vercel.app.
