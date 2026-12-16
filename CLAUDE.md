@@ -386,12 +386,13 @@ calcoli solo dove servono, risoluzione max 1.5, niente letture di layout dopo le
 
 ## Autoscuola Marengo (`marengo/`)
 
-Demo per il portfolio, rifatta a dicembre 2026: autoscuola inventata ad Alessandria (Spalto Marengo 52). "Si
-guida": strada 3D al tramonto (three.js in lazy, `src/world.js`), lo scroll fa avanzare l'auto, i cartelli
-stradali sono le sezioni, il quiz è un incrocio con bivi Vero/Falso, l'iscrizione è all'"Arrivo"; "Salta
-l'esperienza" apre il libretto statico (anche fallback). Contenuti SOLO in `src/data.js`. Font Overpass +
-Overpass Mono. Leggi `marengo/README.md`. Progetto Vercel `apex-demo-marengo` (root `marengo`, senza
-collegamento GitHub), dominio autoscuola-marengo.vercel.app.
+Demo per il portfolio, rifatta a dicembre 2026: autoscuola inventata ad Alessandria (Spalto Marengo 52). Dal
+16/12/2026 la home (`index.html`, `src/home.js`, `src/home.css`) è un sito "segnaletica" semplice: logo a cartello,
+segnali SVG originali (`src/segnali.js`), patenti come cartelli blu, cippi delle tappe, pannello a messaggio variabile,
+quiz e iscrizione. Alex non vuole che il sito parta in strada: la strada 3D (three.js, `strada.html`, `src/world.js`)
+resta solo come extra linkato dal footer. Contenuti SOLO in `src/data.js`. Font Overpass + Overpass Mono. Leggi
+`marengo/README.md`. Progetto Vercel `apex-demo-marengo` (root `marengo`, senza collegamento GitHub), dominio
+autoscuola-marengo.vercel.app.
 
 ## Solco (`solco/`)
 
