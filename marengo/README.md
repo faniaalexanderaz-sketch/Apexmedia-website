@@ -1,6 +1,16 @@
 # Autoscuola Marengo · demo Apex Media
 
-Autoscuola inventata ad Alessandria (Spalto Marengo 52). Il sito è **si guida**: una strada low-poly al
+Autoscuola inventata ad Alessandria (Spalto Marengo 52).
+
+**Home (`index.html`, dal 16/12/2026)**: sito "segnaletica", semplice e diretto. Logo originale a cartello
+(M bianca su blu con la mezzeria gialla), segnali SVG che oscillano intorno alla foto della lezione, nastro giallo con
+i segnali, patenti come cartelli blu di indicazione, cippi chilometrici per le 7 tappe, pannello a messaggio
+variabile con l'argomento di teoria di oggi, quiz su fondo d'asfalto, mappa, cartelli a freccia all'"Arrivo".
+File: `src/home.js`, `src/home.css`, segnali e logo in `src/segnali.js`. Usa gli stessi `data.js`, `quiz.js`,
+`iscrizione.js` della strada. Alex non voleva che il sito partisse in strada: la strada 3D resta solo come
+extra, linkata dal footer.
+
+**La strada 3D (`strada.html`)**: una strada low-poly al
 tramonto in prima persona (three.js), percorsa con lo scroll. I cartelli stradali sono le sezioni:
 Patenti, Strada per la patente, Orari, Istruttori, Genitori, Dove siamo, Quiz all'incrocio, Arrivo
 (iscrizione). Il DOM è solo cruscotto e pannelli. Demo realizzata da Apex Media, attività non reale, `noindex`.

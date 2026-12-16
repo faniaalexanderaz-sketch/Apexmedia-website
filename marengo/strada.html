@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Autoscuola Marengo · Patenti ad Alessandria (demo)</title>
+<meta name="description" content="Autoscuola Marengo, Spalto Marengo 52, Alessandria. Patente B, moto, AM e recupero punti. Il sito si guida: scorri e l'auto avanza tra i cartelli. Demo realizzata da Apex Media.">
+<meta name="claude:search" content="Sito dimostrativo di un'autoscuola inventata ad Alessandria: si guida in prima persona su una strada 3D al tramonto tra pioppi e campi, i cartelli stradali sono le sezioni e si aprono in pannelli, il quiz vero/falso è un incrocio dove si sceglie la strada, l'iscrizione è all'arrivo. Three.js, scroll come acceleratore, portfolio di una web agency.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1D2846">
+<link rel="preload" href="assets/fonts/overpass-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/overpass-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/overpass-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+
+<a class="skip" href="#libretto" data-libretto>Salta l'esperienza: tutti i contenuti, iscrizione e contatti</a>
+
+<!-- Loader: il quadro si accende -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-in">
+    <svg class="ld-key" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#3A3E48" stroke-width="3"/><g fill="#E9E4DA"><rect x="34" y="10" width="12" height="34" rx="4"/><circle cx="40" cy="54" r="13"/></g><circle cx="40" cy="54" r="5" fill="#16171A"/></svg>
+    <svg class="ld-gauge" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="52" fill="#121318" stroke="#2C303A" stroke-width="3"/>
+      <g stroke="#E9E4DA" stroke-width="2.4" stroke-linecap="round">
+        <path d="M60 14v8M98 32l-6 5M106 72l-8-2M22 32l6 5M14 72l8-2M88 102l-5-6M32 102l5-6"/>
+      </g>
+      <path class="ld-needle" d="M60 60 L60 18" stroke="#F2A46B" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="60" cy="60" r="6" fill="#E9E4DA"/>
+    </svg>
+    <svg class="ld-gauge" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="52" fill="#121318" stroke="#2C303A" stroke-width="3"/>
+      <g stroke="#E9E4DA" stroke-width="2.4" stroke-linecap="round"><path d="M60 14v8M98 32l-6 5M106 72l-8-2M22 32l6 5M14 72l8-2"/></g>
+      <path class="ld-needle" d="M60 60 L60 22" stroke="#D9A6A4" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="60" cy="60" r="6" fill="#E9E4DA"/>
+    </svg>
+    <p class="ld-spie"><i style="--c:#C8102E"></i><i style="--c:#F6C400"></i><i style="--c:#2FD36B" class="keep"></i><i style="--c:#4C8DFF"></i><i style="--c:#F2A46B"></i></p>
+    <p class="ld-word">Autoscuola Marengo</p>
+  </div>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="road" tabindex="-1" aria-label="La strada dell'Autoscuola Marengo. Scorri, trascina in su o usa le frecce per guidare; i cartelli si aprono quando ti avvicini. Il navigatore porta a ogni cartello. Per leggere tutto senza guidare usa Salta l'esperienza.">
+  <div class="hud" id="hud">
+    <div class="hud-top">
+      <button type="button" class="brand" id="brand" aria-label="Autoscuola Marengo, torna alla partenza"><span class="br-1">Autoscuola</span><span class="br-2">Marengo</span><span class="br-3">Alessandria</span></button>
+      <div class="hud-tr">
+        <a class="plate plate-w" href="./">Torna al sito</a>
+        <button type="button" class="plate plate-w" id="soundBtn" aria-pressed="false" title="Motore e freccia sintetizzati">Suono <span>spento</span></button>
+        <button type="button" class="plate plate-y" id="skipBtn" data-libretto aria-controls="libretto" aria-expanded="false">Salta l'esperienza</button>
+      </div>
+    </div>
+
+    <nav class="route" id="route" aria-label="Tappe della strada"></nav>
+
+    <div class="intro" id="intro">
+      <div class="intro-sign">
+        <p class="intro-k">Autoscuola Marengo · Alessandria</p>
+        <h1>Si guida.</h1>
+        <p class="intro-t">Scorri o trascina in su: l'auto parte. I cartelli lungo la strada si aprono quando ti avvicini.</p>
+        <svg class="intro-arrow" viewBox="0 0 60 80" aria-hidden="true"><path d="M30 76V16M8 36 30 8l22 28" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <p class="intro-keys" aria-hidden="true"><span><kbd>↓</kbd><kbd>↑</kbd> avanti e indietro</span><span><kbd>Spazio</kbd> prossimo cartello</span></p>
+    </div>
+
+    <div class="dash" id="dash">
+      <div class="dash-shape"></div>
+      <div class="wheel-wrap">
+        <div class="gauge">
+          <svg viewBox="0 0 140 84" aria-hidden="true">
+            <path d="M14 78a56 56 0 0 1 112 0" fill="none" stroke="#2E323C" stroke-width="7" stroke-linecap="round"/>
+            <g stroke="#E9E4DA" stroke-width="2" stroke-linecap="round" opacity=".85"><path d="M70 24v7M42 32l4 6M98 32l-4 6M24 52l6 3M116 52l-6 3"/></g>
+            <g transform="translate(70 78)"><path id="needle" d="M0 0 L0 -50" stroke="#F2A46B" stroke-width="3" stroke-linecap="round"/></g>
+            <circle cx="70" cy="78" r="5" fill="#E9E4DA"/>
+          </svg>
+          <p class="kmh"><b id="kmh">0</b><span>km/h</span></p>
+        </div>
+        <svg class="wheel" id="wheel" viewBox="-100 -100 200 200" aria-hidden="true">
+          <circle r="86" fill="none" stroke="#17181C" stroke-width="17"/>
+          <circle r="86" fill="none" stroke="#2C2F37" stroke-width="3" stroke-dasharray="3 9" opacity=".7"/>
+          <path d="M-6 -95h12v18h-12z" fill="#F2A46B"/>
+          <path d="M-80 -6 C-50 -10 -30 -24 0 -24 C30 -24 50 -10 80 -6 L80 12 C50 12 30 2 0 2 C-30 2 -50 12 -80 12Z" fill="#1E2026"/>
+          <path d="M-16 10 L16 10 L12 80 L-12 80Z" fill="#1E2026"/>
+          <circle r="27" fill="#24262D" stroke="#33363F" stroke-width="2"/>
+          <path d="M-10 6V-6l10 8 10-8V6" fill="none" stroke="#D9A6A4" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <nav class="navi" id="navi" aria-label="Navigatore: vai a un cartello">
+        <p class="navi-k">Navigatore</p>
+        <div class="navi-map"><svg id="naviMap" viewBox="0 0 240 132" aria-hidden="true"></svg><div class="navi-btns" id="naviBtns"></div></div>
+        <p class="navi-next" id="nextSign"></p>
+        <p class="navi-st" id="naviSt"></p>
+      </nav>
+      <button type="button" class="pedal" id="pedal" aria-label="Acceleratore: tieni premuto per guidare, tocca per andare al prossimo cartello"><span class="pd-k">Tieni premuto</span><span class="pd-t">Avanti</span></button>
+    </div>
+  </div>
+
+  <section class="cartello" id="cartello" aria-labelledby="cTitle" hidden>
+    <div class="c-bg"></div>
+    <div class="c-face"><img alt=""></div>
+    <div class="c-body">
+      <header class="c-head">
+        <img class="c-sign" alt="" width="56" height="56">
+        <div class="c-ht"><p class="c-kick" id="cKick"></p><h2 id="cTitle" tabindex="-1"></h2></div>
+        <button type="button" class="c-x" aria-label="Chiudi il cartello"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+      </header>
+      <div class="c-content" id="cContent"></div>
+      <footer class="c-foot">
+        <button type="button" class="c-nav" id="cPrev"><small>← Indietro</small><span></span></button>
+        <button type="button" class="c-nav c-next" id="cNext"><small>Prossimo cartello →</small><span></span></button>
+      </footer>
+    </div>
+  </section>
+
+  <div class="quizhud" id="quizHud" hidden></div>
+  <p class="sr" aria-live="polite" id="live"></p>
+</main>
+
+<div class="libro" id="libretto" role="dialog" aria-modal="true" aria-labelledby="lbT" hidden></div>
+<div class="cursor" id="cursor" aria-hidden="true"><i></i></div>
+
+<noscript><p class="nojs">Autoscuola Marengo, Spalto Marengo 52, Alessandria. Telefono 0131 000 000 (numero demo). Per vedere il sito serve JavaScript. Demo realizzata da Apex Media. Attività non reale.</p></noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
