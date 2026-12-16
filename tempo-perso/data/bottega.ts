@@ -10,7 +10,7 @@ export const BOTTEGA = {
   telefono: "0131 000 1962",
   telefonoLink: "+390131001962",
   email: "bottega@tempoperso.demo",
-  sito: "https://apex-demo-apex-demo-tempo-perso.vercel.app",
+  sito: "https://apex-demo-tempo-perso.vercel.app",
   lat: 44.9128,
   lng: 8.6153,
   orari: [
