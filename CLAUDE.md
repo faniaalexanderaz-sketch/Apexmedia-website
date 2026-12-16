@@ -473,3 +473,18 @@ prima di toccarlo. Dati SOLO in `tempo-perso/data/`. Font SOLO Gilda Display e S
 #B9A27A, acciaio #8D9096, nero #121314, avorio #F1ECE2. Foto Higgsfield (prompt in `CREDITS.md`), ogni immagine ha
 una versione `-m` (e `-xs` per le teste) per il telefono. Disclaimer "Attività non reale", `noindex` salvo
 `NEXT_PUBLIC_INDICIZZA=1`. Progetto Vercel `apex-demo-tempo-perso` (root directory `tempo-perso`), online su apex-demo-tempo-perso.vercel.app, nel portfolio (slug `tempo`).
+
+## Studio Legale Ferraris & Bianchi (`studio-ferraris/`)
+
+Demo per il portfolio: studio legale inventato ad Alessandria (Via Vochieri 32, dal 1999, 4 avvocati: Ferraris famiglia,
+Bianchi lavoro, Ghilardi condominio/locazioni/eredità, Cuttica recupero crediti). "L'indice del codice": la home è
+l'indice di un codice stampato (Art. 1–6, puntini, pagine), ogni sezione si apre come una norma con commi numerati e
+note a margine, indice ridotto fisso a sinistra con barra rossa sull'articolo attivo. "Di cosa hai bisogno?" (3
+domande → avvocato, documenti, 60 € per 45 minuti) e prenotazione con agende diverse per avvocato, .ics vero,
+localStorage `ferraris-bianchi-demo`. Next.js 16 + GSAP (ScrollTrigger, SplitText, Flip) + Lenis. Leggi
+`studio-ferraris/README.md` prima di toccarlo. Contenuti SOLO in `studio-ferraris/data/`, calcoli in `src/lib/` con test
+(`npm test`). Font SOLO Spectral (anche SC) e Albert Sans. Colori: carta #F5F2EA, inchiostro #1A1A1A, grigio nota
+#6E6A62, un solo rosso ceralacca #8E2A22 (articolo attivo e azioni). Niente pillole, ombre, angoli arrotondati,
+gradienti (eccetto la riga del badge Apex). Foto Higgsfield B/N con un solo preset (`scripts/immagini.mjs`, prompt in
+`CREDITS.md`). Vietati: promesse di risultato, recensioni, bilance, martelletti, colonne greche. Disclaimer "Studio
+non reale", `noindex` salvo `INDICIZZA=1`. Progetto Vercel `apex-demo-studio-ferraris` (root directory `studio-ferraris`).
