@@ -515,6 +515,155 @@ details[open] > summary .plus-icon {
   }
 }
 
+/* ---------- Portfolio a manifesti (components/portfolio/Lavori.tsx) ---------- */
+.pf-card {
+  box-shadow: 6px 6px 0 var(--ink);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pf-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 var(--ink);
+  }
+  .pf-anteprima:hover .pf-foto {
+    transform: scale(1.04);
+  }
+  .pf-anteprima:hover .pf-tel {
+    transform: rotate(0deg) translateY(-6px);
+  }
+}
+.pf-foto {
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* Pagina intera che scorre dentro lo schermo della scheda (solo transform: fluida anche sul telefono) */
+.pf-pagina {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.3s ease,
+    transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  backface-visibility: hidden;
+}
+.pf-pagina[data-pronta] {
+  opacity: 1;
+}
+.pf-pagina[data-scorre] {
+  transform: translate3d(0, var(--corsa), 0);
+  transition:
+    opacity 0.3s ease,
+    transform var(--durata) cubic-bezier(0.45, 0.05, 0.4, 1) 0.15s;
+  will-change: transform;
+}
+.pf-schermo {
+  border: 3px solid var(--ink);
+  background: var(--ink);
+  box-shadow: 0 18px 30px -18px rgb(11 13 20 / 0.55);
+}
+.pf-barra {
+  display: flex;
+  gap: 4px;
+  padding: 5px 7px;
+}
+.pf-barra i {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(244 239 230 / 0.45);
+}
+.pf-tel {
+  position: absolute;
+  right: 5%;
+  bottom: 5%;
+  width: 23%;
+  padding: 2.2%;
+  border-radius: 14% / 6.5%;
+  background: var(--ink);
+  transform: rotate(5deg);
+  box-shadow: 0 14px 24px -12px rgb(11 13 20 / 0.6);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.pf-tel-schermo {
+  position: relative;
+  display: block;
+  aspect-ratio: 640 / 1385;
+  overflow: hidden;
+  border-radius: 11% / 5%;
+  background: #fff;
+}
+.pf-tasto {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid var(--ink);
+  padding: 0 18px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+.pf-tasto:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.pf-tasto:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+.pf-visore .pf-tasto {
+  border-color: var(--crema);
+  box-shadow: none;
+}
+.pf-visore-tel {
+  width: min(340px, 78vw);
+  padding: 12px;
+  border-radius: 48px;
+  background: #1c1f29;
+  box-shadow: 0 0 0 2px rgb(244 239 230 / 0.15);
+}
+.pf-carosello {
+  scrollbar-width: none;
+}
+.pf-carosello > li {
+  flex: 0 0 min(84vw, 360px);
+  scroll-snap-align: center;
+}
+@media (min-width: 640px) {
+  .pf-carosello > li {
+    flex: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pf-scheda {
+    animation: pf-entra 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .pf-visore {
+    animation: pf-apri 0.25s ease both;
+  }
+}
+@keyframes pf-entra {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes pf-apri {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
 /* ---------- Hero: grafico che cresce + telefonini con i nostri siti (solo CSS) ---------- */
 .hv {
   position: relative;

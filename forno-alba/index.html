@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forno Alba · Panificio a legna ad Alessandria (demo)</title>
+<meta name="description" content="Forno Alba, panificio a legna in Via Trotti ad Alessandria: pane con lievito madre, focaccia al metro, dolci del sabato. Preordina il pane per domani e ritira senza fila. Demo realizzata da Apex Media.">
+<meta name="claude:search" content="Sito dimostrativo di un panificio artigianale inventato ad Alessandria: la pagina è una giornata del forno dalle 3 di notte alle 20, lo scroll è un orologio e la stessa foto del laboratorio cambia luce ora dopo ora (WebGL con dissolvenza a vapore), il sito parte dall'ora reale dell'utente, il menu è un quadrante, preordine del pane con cestino fisico (matter.js), codice e file .ics. Portfolio di una web agency.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14120F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314120F'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0z' fill='%23D9502B'/%3E%3Cpath d='M8 46h48' stroke='%23F3EEE4' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/sorts-mill-goudy-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/sorts-mill-goudy-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/commissioner-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body class="is-notte">
+
+<a class="skip" href="#preordina" data-preordina>Vai al preordine del pane</a>
+
+<!-- Il laboratorio: la stessa inquadratura, la luce cambia con l'ora -->
+<div class="cielo" aria-hidden="true">
+  <div class="cielo-fb" id="cieloFb"></div>
+  <canvas class="cielo-cv" id="cieloCv"></canvas>
+  <div class="scrim scrim-notte"></div>
+  <div class="scrim scrim-giorno"></div>
+</div>
+
+<div class="velo" aria-hidden="true"></div>
+<header class="testa">
+  <a class="marchio" href="#h03" data-vai="0" aria-label="Forno Alba, torna alle 3 di notte">
+    <svg viewBox="0 0 40 24" aria-hidden="true"><path class="m-sole" d="M6 20a14 14 0 0 1 28 0z"/><path class="m-linea" d="M2 22h36"/></svg>
+    <span>Forno <em>Alba</em></span>
+  </a>
+</header>
+
+<!-- L'orologio: mostra l'ora della scena, toccandolo si apre il quadrante -->
+<button class="orologio" id="orologio" type="button" aria-haspopup="dialog" aria-controls="quadrante" aria-label="Apri il quadrante e salta a un'ora della giornata">
+  <span class="cifre" id="cifre" aria-hidden="true"></span>
+  <span class="orologio-cap">Quadrante</span>
+</button>
+<p class="adesso" id="adesso" aria-live="polite"></p>
+
+<main id="giornata" class="giornata"></main>
+
+<button class="cta-fissa" id="ctaFissa" type="button" data-preordina>
+  <span>Preordina il pane</span><small id="ctaNota">per domani</small>
+</button>
+
+<p class="demo-badge"><a href="https://infoapex.eu" target="_blank" rel="noopener">Demo · Apex Media</a></p>
+
+<!-- Quadrante: il menu -->
+<div class="quadrante" id="quadrante" role="dialog" aria-modal="true" aria-label="Quadrante: scegli un'ora della giornata del forno" hidden>
+  <div class="q-in">
+    <div class="q-dial" id="qDial">
+      <svg class="q-svg" viewBox="0 0 400 400" aria-hidden="true" id="qSvg"></svg>
+      <ol class="q-ore" id="qOre"></ol>
+      <div class="q-centro">
+        <p class="q-adesso" id="qAdesso"></p>
+        <button class="btn btn-pieno" type="button" data-preordina>Preordina il pane</button>
+      </div>
+    </div>
+    <button class="q-chiudi" type="button" id="qChiudi" aria-label="Chiudi il quadrante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+</div>
+
+<!-- Preordine -->
+<div class="preordine" id="preordina" role="dialog" aria-modal="true" aria-labelledby="poTitolo" hidden>
+  <div class="po-in" id="poIn"></div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
