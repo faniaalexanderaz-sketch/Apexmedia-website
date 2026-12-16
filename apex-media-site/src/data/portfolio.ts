@@ -505,4 +505,18 @@ export const portfolio: PortfolioItem[] = [
       full: { src: "/work/nebbia-full.webp", width: 1200, height: 3000 },
     },
   },
+  {
+    slug: "gruccia",
+    category: "persona",
+    name: "GRUCCIA – Maison",
+    sector: "Progetto dimostrativo: boutique di lusso in Corso Roma ad Alessandria",
+    work: "Il sito è uno specchio da camerino a tre ante: ogni capo si vede di profilo, davanti e di spalle. Scheda con guida alla taglia, prova in boutique fino a 4 capi, cassa in 3 passi con la scatola che si apre e appuntamenti privati con invito",
+    url: "https://apex-demo-gruccia.vercel.app",
+    domain: "apex-demo-gruccia.vercel.app",
+    caption: "GRUCCIA — progetto dimostrativo di e-commerce di moda e appuntamenti privati",
+    shots: {
+      ...shot("gruccia"),
+      full: { src: "/work/gruccia-full.webp", width: 1200, height: 3000 },
+    },
+  },
 ];

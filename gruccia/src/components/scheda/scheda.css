@@ -303,10 +303,12 @@
   gap: 10px;
   padding: 18vh var(--margine) 16vh;
   text-align: center;
+  overflow: hidden;
 }
 .prossimo-nome {
   white-space: nowrap;
-  font-size: clamp(56px, 11.5vw, 200px);
+  max-width: 100%;
+  font-size: clamp(56px, 10vw, 180px);
 }
 .prossimo-riga {
   display: inline-flex;
