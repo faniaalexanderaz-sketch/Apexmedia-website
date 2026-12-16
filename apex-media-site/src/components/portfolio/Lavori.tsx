@@ -486,7 +486,7 @@ export function Lavori({
   return (
     <>
       {filtri ? (
-        <div className="pf-filtri sticky top-[var(--nav-h)] z-20 -mx-5 mt-10 bg-[var(--paper)] px-5 py-3 sm:-mx-8 sm:px-8 lg:-mx-12 lg:mt-12 lg:px-12">
+        <div className="pf-filtri -mx-5 mt-10 px-5 py-3 sm:mx-0 sm:px-0 lg:mt-12">
           <div
             className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]"
             role="group"
