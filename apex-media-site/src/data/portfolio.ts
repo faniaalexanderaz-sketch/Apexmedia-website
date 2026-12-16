@@ -19,7 +19,7 @@ export const categories: { id: CategoryId; label: string; intro: string }[] = [
     id: "persona",
     label: "Bellezza, sport e tempo libero",
     intro:
-      "Barberie, parrucchieri, palestre, tatuaggi ed esperienze: agenda e prenotazioni.",
+      "Barberie, parrucchieri, palestre, tatuaggi, dischi ed esperienze: agenda, prenotazioni e shop.",
   },
   {
     id: "salute",
@@ -433,6 +433,20 @@ export const portfolio: PortfolioItem[] = [
     shots: {
       ...shot("marengo"),
       full: { src: "/work/marengo-full.webp", width: 1200, height: 4540 },
+    },
+  },
+  {
+    slug: "solco",
+    category: "persona",
+    name: "Solco",
+    sector: "Progetto dimostrativo: negozio di dischi usati e ristampe ad Alessandria",
+    work: "E-commerce senza griglia: si fruga nella cassetta sfogliando i dischi, il disco esce dalla busta e suona sul giradischi; condizioni Goldmine, lista desideri, avvisami e carrello con spedizione gratis sopra 70 €",
+    url: "https://solco-vinili.vercel.app",
+    domain: "solco-vinili.vercel.app",
+    caption: "Solco — progetto dimostrativo di e-commerce di vinili",
+    shots: {
+      ...shot("solco"),
+      full: { src: "/work/solco-full.webp", width: 1200, height: 3000 },
     },
   },
 ];
