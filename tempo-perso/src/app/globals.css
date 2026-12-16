@@ -1,0 +1,103 @@
+:root {
+  --ottone: #b9a27a;
+  --acciaio: #8d9096;
+  --nero: #121314;
+  --avorio: #f1ece2;
+  --nero-2: #1b1c1e; /* nero quadrante schiarito: stesso tono, solo più luce */
+  --riga: rgba(241, 236, 226, 0.14);
+  --riga-scura: rgba(18, 19, 20, 0.16);
+  --molla: cubic-bezier(0.22, 0.8, 0.18, 1);
+  --scatto: cubic-bezier(0.7, 0, 0.2, 1);
+  --f-titolo: var(--font-gilda), "Times New Roman", serif;
+  --f-mono: var(--font-mono), ui-monospace, monospace;
+  --barra: 0px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--nero); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  background: var(--nero);
+  color: var(--avorio);
+  font-family: var(--f-titolo);
+  font-size: 17px;
+  line-height: 1.55;
+  font-kerning: normal;
+  font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+::selection { background: var(--ottone); color: var(--nero); }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; background: none; border: 0; }
+button { cursor: pointer; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 1.5px solid var(--ottone); outline-offset: 3px; }
+
+.mono { font-family: var(--f-mono); font-size: 11px; line-height: 1.45; letter-spacing: 0.12em; text-transform: uppercase; font-feature-settings: "tnum"; }
+.mono-m { font-family: var(--f-mono); font-size: 13px; line-height: 1.5; letter-spacing: 0.02em; font-feature-settings: "tnum"; }
+.cifre { font-family: var(--f-mono); font-feature-settings: "tnum"; }
+.t-xxl { font-size: clamp(64px, 14vw, 236px); line-height: 0.84; letter-spacing: -0.025em; font-weight: 400; }
+.t-xl { font-size: clamp(50px, 8.4vw, 138px); line-height: 0.88; letter-spacing: -0.02em; font-weight: 400; }
+.t-l { font-size: clamp(36px, 4.8vw, 76px); line-height: 0.95; letter-spacing: -0.015em; font-weight: 400; }
+.t-m { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.05; letter-spacing: -0.01em; font-weight: 400; }
+.corpo { font-size: 17px; line-height: 1.58; max-width: 34em; hyphens: manual; }
+.corpo-s { font-size: 15px; line-height: 1.55; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ottone { color: var(--ottone); }
+.acciaio { color: var(--acciaio); }
+
+/* Link testuale: sottolineatura a filo che si carica */
+.filo { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; transition: background-size 0.6s var(--molla); }
+.filo:hover { background-size: 0% 1px; background-position: 100% 100%; }
+
+/* Bottone "corona": rettangolo con taglio, mai a pillola */
+.corona-btn {
+  display: inline-flex; align-items: center; gap: 14px; min-height: 52px; padding: 0 22px;
+  font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+  background: var(--ottone); color: var(--nero); border-radius: 2px;
+  transition: transform 0.5s var(--molla), background 0.4s var(--molla);
+}
+.corona-btn:hover { transform: translateY(-2px); background: var(--avorio); }
+.corona-btn[disabled] { opacity: 0.4; pointer-events: none; }
+.corona-btn.vuoto { background: transparent; color: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
+.corona-btn.vuoto:hover { background: currentColor; }
+.corona-btn.vuoto:hover > * { color: var(--nero); }
+.corona-btn .tacche { display: inline-block; width: 18px; height: 10px; background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 4px); opacity: 0.8; }
+
+/* Superfici */
+.avorio-page { background: var(--avorio); color: var(--nero); }
+.avorio-page ::selection { background: var(--nero); color: var(--avorio); }
+.avorio-page .acciaio { color: color-mix(in srgb, var(--acciaio) 42%, var(--nero)); }
+.avorio-page :is(.r-preventivo, .k-totale) .acciaio { color: var(--acciaio); }
+.grana::after {
+  content: ""; position: fixed; inset: -50%; pointer-events: none; z-index: 90; opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Campi dei moduli */
+.campo { display: grid; gap: 6px; }
+.campo > span { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+.campo input, .campo textarea, .campo select {
+  min-height: 48px; padding: 10px 0; border-bottom: 1px solid currentColor; font-size: 18px; border-radius: 0;
+}
+.campo textarea { min-height: 90px; resize: vertical; }
+.campo input:focus, .campo textarea:focus { outline: none; border-bottom-color: var(--ottone); box-shadow: 0 1px 0 var(--ottone); }
+.errore { font-family: var(--f-mono); font-size: 12px; }
+
+/* Scelta (radio grandi) */
+.scelta { display: grid; gap: 0; }
+.scelta label { display: grid; grid-template-columns: 26px 1fr auto; gap: 14px; align-items: baseline; padding: 18px 0; border-top: 1px solid currentColor; border-color: inherit; cursor: pointer; }
+.scelta label:last-child { border-bottom: 1px solid; }
+.scelta input { appearance: none; width: 16px; height: 16px; border: 1px solid currentColor; border-radius: 50%; position: relative; top: 2px; }
+.scelta input:checked { background: radial-gradient(circle, currentColor 0 4px, transparent 5px); }
+.scelta input[type="checkbox"] { border-radius: 2px; }
+.scelta input[type="checkbox"]:checked { background: currentColor; box-shadow: inset 0 0 0 3px var(--avorio); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+@media (hover: hover) and (pointer: fine) {
+  html.cursore-lente, html.cursore-lente a, html.cursore-lente button, html.cursore-lente label { cursor: none; }
+}

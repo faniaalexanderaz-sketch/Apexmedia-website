@@ -34,5 +34,5 @@ Foto: vedi `CREDITS.md`.
 `npm install`, `npm run dev`, `npm run build` (Vite, uscita in `dist/`), `npx vite preview --port 4180`.
 
 ## Vercel
-Progetto `forno-alba`, root directory `forno-alba`, framework Vite. Deploy automatici spenti (`vercel.json`):
+Progetto `forno-alba`, root directory `forno-alba`, framework Vite, online su forno-alba-panificio.vercel.app. Deploy automatici spenti (`vercel.json`):
 si pubblica con `create_deployment`.

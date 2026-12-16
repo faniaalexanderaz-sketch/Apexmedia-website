@@ -393,6 +393,20 @@ l'esperienza" apre il libretto statico (anche fallback). Contenuti SOLO in `src/
 Overpass Mono. Leggi `marengo/README.md`. Progetto Vercel `apex-demo-marengo` (root `marengo`, senza
 collegamento GitHub), dominio autoscuola-marengo.vercel.app.
 
+## Solco (`solco/`)
+
+Demo per il portfolio: negozio di dischi usati e ristampe inventato ad Alessandria (Via Faà di Bruno 27, 1.200
+dischi, 84 online in 6 cassette-genere). "Frugare nella cassetta": niente griglia, una cassetta di legno in CSS 3D
+di 3/4; i dischi si sfogliano trascinando (InertiaPlugin), con la rotella o le frecce e si appoggiano al bordo
+mostrando il retro; di lato si cambia cassetta con rimbalzo. Il disco si "tira fuori": busta in primo piano,
+vinile che esce e gira sul giradischi SVG, puntina che si appoggia, estratto finto generato con Web Audio
+(`src/audio.js`, mai musica reale). Copertine originali disegnate su canvas (`src/covers.js`), artisti e titoli
+inventati. Carrello, desideri, avvisami, cassa finta (spedizione 8 €, gratis sopra 70 €, ritiro in negozio).
+Vite + GSAP, niente database (localStorage `solco-demo`). Leggi `solco/README.md` prima di toccarlo. Contenuti
+SOLO in `src/data.js`. Font SOLO Darker Grotesque e Space Mono. Colori: cartone #C9B79C, nero vinile #111110,
+bianco busta #EFEBE3, un solo arancio #D9622B (testo nero sopra). Foto Higgsfield in `public/assets/img/`
+(`CREDITS.md`). Disclaimer "Attività non reale", `noindex`. Progetto Vercel `solco` (root directory `solco`, senza collegamento GitHub), online su solco-vinili.vercel.app.
+
 ## Nebbia · Profumi d'Alessandria (`nebbia/`)
 
 Demo per il portfolio: casa di profumi inventata ad Alessandria (Via San Lorenzo 21), sei profumi (Prima Nebbia,
@@ -418,4 +432,44 @@ titoli (`src/farina.js`). Preordine del pane con cestino fisico (matter.js), cod
 colomba solo il sabato in stagione. Vite + GSAP + Lenis. Contenuti SOLO in `src/data.js`. Font SOLO Sorts Mill Goudy
 e Commissioner. Colori: farina #F3EEE4, crosta #8A5A32, notte #14120F, brace #D9502B solo nelle scene notturne.
 Foto Higgsfield (prompt in `CREDITS.md`). Leggi `forno-alba/README.md`. Progetto Vercel `forno-alba` (root
-`forno-alba`). Disclaimer "Attività non reale", `noindex`.
+`forno-alba`, senza collegamento GitHub), dominio forno-alba-panificio.vercel.app. Disclaimer "Attività non reale", `noindex`.
+
+## Palazzo Gaia (`palazzo-gaia/`)
+
+Demo per il portfolio: boutique hotel inventato ad Alessandria (Via Plana 21, palazzo del 1871, 12 camere). "Si sale
+con l'ascensore": il sito è il palazzo in sezione, lo scroll fa salire una cabina a gabbia (quadrante con lancetta,
+cancello a soffietto su canvas, pulsantiera d'ottone come menu; motore in `Ascensore.tsx`, GSAP + Lenis). Piani T/1/2/3/M;
+ogni camera si visita in 3 inquadrature in dissolvenza (`Visita.tsx`), pagine `/camere/[slug]`. Motore di prenotazione
+`/prenota` (`components/ricevimento/`): calendario coi prezzi per notte, tariffe Flessibile / Non rimborsabile −12%, extra,
+tassa di soggiorno a parte, conferma con codice e .ics; la disponibilità cambia davvero (zustand + localStorage
+`palazzo-gaia-demo`). Contenuti SOLO in `palazzo-gaia/data/`, calcoli in `src/lib/prezzi.ts` e `disponibilita.ts` con test
+(`npm test`). Font SOLO Libre Caslon Display (corsivo dei nomi: Libre Caslon Text Italic) e Jost. Colori: intonaco #EFE7DA,
+ferro #23211F, ottone #A88A55 (testo #7A6236), un solo accento verde persiana #44594A. Foto tutte Higgsfield (prompt in
+`CREDITS.md`). Leggi `palazzo-gaia/README.md` prima di toccarlo. Disclaimer "Attività non reale", `noindex` salvo
+`INDICIZZA=1`. Progetto Vercel `apex-demo-palazzo-gaia` (root directory `palazzo-gaia`).
+
+## Cinema Moderno (`cinema-moderno/`)
+
+Demo per il portfolio: sala d'essai inventata ad Alessandria (Via Trotti 27, 180 poltrone, dal 1938).
+"Sei seduto in sala": si apre dall'ultima fila, le luci si spengono, tutto il sito sta DENTRO lo schermo;
+ogni sezione è un "rullo" (otturatore, grana, sfarfallio in uno shader WebGL, `Proiettore.tsx`), menu =
+programma di sala di carta, "La sala" = luci accese. Prenotazione: pianta 12×15 con corridoio e 4 posti
+carrozzina, "vista dal posto", biglietto con QR finto e .ics, tessera socio cineforum. Next.js 16 + GSAP,
+CSS puro, niente Lenis, niente database (localStorage). Leggi `cinema-moderno/README.md` prima di toccarlo.
+Contenuti SOLO in `cinema-moderno/data/`, test con `npm test`. Font SOLO Antonio e Azeret Mono. Colori:
+nero #0B0A09, velluto #4A0F14 solo poltrone e dettagli, bianco schermo #F2EFE8, grigio #6F6A63.
+Film e locandine inventati; immagini Higgsfield (`CREDITS.md`). Disclaimer "Attività non reale",
+`noindex`. Progetto Vercel `apex-demo-cinema-moderno` (root directory `cinema-moderno`).
+
+## Tempo Perso (`tempo-perso/`)
+
+Demo per il portfolio: orologeria di famiglia inventata ad Alessandria (Via San Lorenzo 27, famiglia Rossetti dal
+1962) con cinque orologi meccanici in vendita (Nebbia, Tanaro, Bormida, Cittadella, Marengo, 890–2.400 €) e
+revisione. "Dentro il movimento": la home è un palco fisso, lo scroll è la corona e la camera entra nel movimento
+ruota dopo ruota (livelli e fermate in `src/components/home/scena.ts`, rapporti veri in `src/lib/treno.ts` con test).
+Next.js 16 + GSAP + Lenis, three.js solo per la vista 360° (lazy). Niente database: carrello, ordine e revisione in
+localStorage, .ics veri, codici TP-XXXX / TP-R-XXXX, pratica di esempio TP-R-0418. Leggi `tempo-perso/README.md`
+prima di toccarlo. Dati SOLO in `tempo-perso/data/`. Font SOLO Gilda Display e Sometype Mono. Colori SOLO ottone
+#B9A27A, acciaio #8D9096, nero #121314, avorio #F1ECE2. Foto Higgsfield (prompt in `CREDITS.md`), ogni immagine ha
+una versione `-m` (e `-xs` per le teste) per il telefono. Disclaimer "Attività non reale", `noindex` salvo
+`NEXT_PUBLIC_INDICIZZA=1`. Progetto Vercel `apex-demo-tempo-perso` (root directory `tempo-perso`), online su apex-demo-tempo-perso.vercel.app, nel portfolio (slug `tempo`).

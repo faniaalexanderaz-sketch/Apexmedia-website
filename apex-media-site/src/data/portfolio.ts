@@ -19,7 +19,7 @@ export const categories: { id: CategoryId; label: string; intro: string }[] = [
     id: "persona",
     label: "Bellezza, sport e tempo libero",
     intro:
-      "Barberie, parrucchieri, profumerie, palestre, tatuaggi ed esperienze: agenda, prenotazioni e shop.",
+      "Barberie, parrucchieri, profumerie, palestre, tatuaggi, hotel, dischi ed esperienze: agenda, prenotazioni e shop.",
   },
   {
     id: "salute",
@@ -31,7 +31,7 @@ export const categories: { id: CategoryId; label: string; intro: string }[] = [
     id: "servizi",
     label: "Servizi e professioni",
     intro:
-      "Officine, autoscuole, agenzie e banche: preventivi, iscrizioni e gestionali.",
+      "Officine, autoscuole, botteghe artigiane, agenzie e banche: preventivi, riparazioni, iscrizioni e gestionali.",
   },
 ];
 
@@ -384,8 +384,8 @@ export const portfolio: PortfolioItem[] = [
     name: "Forno Alba",
     sector: "Progetto dimostrativo: panificio a legna ad Alessandria",
     work: "Il sito è una giornata del forno: lo scroll va dalle 3 di notte alle 20 e la luce del laboratorio cambia ora dopo ora; preordine del pane con cestino che si riempie, codice di ritiro e promemoria",
-    url: "https://forno-alba.vercel.app",
-    domain: "forno-alba.vercel.app",
+    url: "https://forno-alba-panificio.vercel.app",
+    domain: "forno-alba-panificio.vercel.app",
     caption: "Forno Alba — progetto dimostrativo con preordine del pane",
     shots: {
       ...shot("alba"),
@@ -433,6 +433,62 @@ export const portfolio: PortfolioItem[] = [
     shots: {
       ...shot("marengo"),
       full: { src: "/work/marengo-full.webp", width: 1200, height: 4540 },
+    },
+  },
+  {
+    slug: "gaia",
+    category: "persona",
+    name: "Palazzo Gaia",
+    sector: "Progetto dimostrativo: boutique hotel con 12 camere ad Alessandria",
+    work: "Si sale con l’ascensore del palazzo: lo scroll porta di piano in piano, ogni camera si visita in tre foto e la prenotazione diretta mostra il prezzo notte per notte, le tariffe e la tassa di soggiorno",
+    url: "https://palazzo-gaia.vercel.app",
+    domain: "palazzo-gaia.vercel.app",
+    caption: "Palazzo Gaia — progetto dimostrativo con prenotazione diretta delle camere",
+    shots: {
+      ...shot("gaia"),
+      full: { src: "/work/gaia-full.webp", width: 1200, height: 3420 },
+    },
+  },
+  {
+    slug: "cinema",
+    category: "persona",
+    name: "Cinema Moderno",
+    sector: "Progetto dimostrativo: cinema d’essai ad Alessandria",
+    work: "Sei seduto in sala: le luci si spengono e il sito parte sullo schermo, il programma è una pellicola da trascinare e i biglietti si scelgono dalla pianta dei posti, con la vista dello schermo dal proprio posto",
+    url: "https://cinema-moderno.vercel.app",
+    domain: "cinema-moderno.vercel.app",
+    caption: "Cinema Moderno — progetto dimostrativo con scelta del posto e biglietti",
+    shots: {
+      ...shot("cinema"),
+      full: { src: "/work/cinema-full.webp", width: 1200, height: 5250 },
+    },
+  },
+  {
+    slug: "tempo",
+    category: "servizi",
+    name: "Tempo Perso",
+    sector: "Progetto dimostrativo: orologeria di famiglia ad Alessandria",
+    work: "Si entra dentro il movimento: lo scroll carica l’orologio e la camera passa di ruota in ruota; negozio con vista 360°, cinturino e incisione dal vivo, e revisione con preventivo e stato della riparazione",
+    url: "https://apex-demo-tempo-perso.vercel.app",
+    domain: "apex-demo-tempo-perso.vercel.app",
+    caption: "Tempo Perso — progetto dimostrativo con negozio e revisione",
+    shots: {
+      ...shot("tempo"),
+      full: { src: "/work/tempo-full.webp", width: 1200, height: 5250 },
+    },
+  },
+  {
+    slug: "solco",
+    category: "persona",
+    name: "Solco",
+    sector: "Progetto dimostrativo: negozio di dischi usati e ristampe ad Alessandria",
+    work: "E-commerce senza griglia: si fruga nella cassetta sfogliando i dischi, il disco esce dalla busta e suona sul giradischi; condizioni Goldmine, lista desideri, avvisami e carrello con spedizione gratis sopra 70 €",
+    url: "https://solco-vinili.vercel.app",
+    domain: "solco-vinili.vercel.app",
+    caption: "Solco — progetto dimostrativo di e-commerce di vinili",
+    shots: {
+      ...shot("solco"),
+      full: { src: "/work/solco-full.webp", width: 1200, height: 3000 },
     },
   },
   {

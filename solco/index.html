@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solco · dischi usati e ristampe ad Alessandria (demo)</title>
+<meta name="description" content="Solco, negozio di dischi usati e ristampe ad Alessandria: 1.200 vinili scelti uno per uno. Fruga nelle cassette, ascolta un estratto, compra con spedizione in scatola rinforzata o ritiro in negozio. Demo realizzata da Apex Media.">
+<meta name="claude:search" content="Sito dimostrativo di un negozio di vinili usati inventato ad Alessandria: niente griglia di prodotti, al centro una cassetta di legno in 3D dove si sfogliano i dischi trascinando o con la rotella, le cassette sono i generi e si cambiano di lato, il disco si tira fuori e gira su un giradischi disegnato, estratto audio generato con Web Audio, condizioni Goldmine, lista dei desideri, avvisami, carrello e cassa finta. Portfolio di una web agency.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111110">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23111110'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23D9622B'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/darker-grotesque-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/space-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/space-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<a class="skip" href="#elenco" data-open-elenco>Salta la cassetta: tutti i dischi in elenco</a>
+
+<header class="top">
+  <a class="logo" href="#" id="logo" aria-label="Solco, torna alla prima cassetta"><span class="logo-w">Solco</span><span class="logo-s mono">dischi usati e ristampe · Alessandria</span></a>
+  <nav class="top-nav" aria-label="Negozio">
+    <button class="tb tb-snd" type="button" id="soundBtn" aria-pressed="true"><span class="snd-ico" aria-hidden="true"></span><span class="tb-t">Suono</span></button>
+    <button class="tb" type="button" data-open-elenco>Elenco</button>
+    <button class="tb hide-s" type="button" data-open-negozio>Negozio</button>
+    <button class="tb tb-ic" type="button" id="wishBtn" aria-label="Lista dei desideri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b id="wishN">0</b></button>
+    <button class="tb tb-cart" type="button" id="cartBtn" aria-label="Carrello"><span class="tb-t">Carrello</span><b id="cartN">0</b></button>
+  </nav>
+</header>
+
+<h1 class="vh">Solco, dischi usati e ristampe ad Alessandria</h1>
+
+<main class="stage" id="stage" aria-label="Le cassette dei dischi. Trascina in giù o usa la rotella per sfogliare, trascina di lato per cambiare cassetta. Frecce su e giù per sfogliare, destra e sinistra per cambiare cassetta, Invio per tirare fuori il disco.">
+  <div class="bg" aria-hidden="true"><img src="assets/img/negozio-s.webp" srcset="assets/img/negozio-s.webp 800w, assets/img/negozio-l.webp 1344w" sizes="100vw" alt="" decoding="async" fetchpriority="high"></div>
+  <p class="big-genre" id="bigGenre" aria-hidden="true">Italiana</p>
+  <div class="track" id="track"></div>
+
+  <section class="now no-drag" id="now" aria-live="polite" aria-atomic="true"></section>
+
+  <div class="flip no-drag" aria-label="Sfoglia">
+    <button class="ui-btn sq" type="button" id="flipUp" aria-label="Disco precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+    <span class="flip-n mono" id="flipN">01/14</span>
+    <button class="ui-btn sq" type="button" id="flipDown" aria-label="Disco successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+  </div>
+
+  <p class="hint" id="hint" aria-hidden="true"><span class="hint-hand"></span><span class="hint-t">Trascina verso di te per sfogliare · di lato per cambiare cassetta</span></p>
+</main>
+
+<nav class="genres no-drag" aria-label="Le cassette">
+  <button class="ui-btn sq" type="button" id="gPrev" aria-label="Cassetta precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <ol class="g-list" id="gList"></ol>
+  <button class="ui-btn sq" type="button" id="gNext" aria-label="Cassetta successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+
+<p class="demo-badge mono">Attività non reale · demo Apex Media</p>
+
+<!-- Il disco tirato fuori -->
+<div class="disco" id="disco" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
+  <div class="d-bg"><img src="assets/img/buste-s.webp" srcset="assets/img/buste-s.webp 800w, assets/img/buste-l.webp 1024w" sizes="60vw" alt="" decoding="async" loading="lazy"></div>
+  <div class="d-deck" aria-hidden="true">
+    <div class="tt">
+      <svg viewBox="0 0 125 100" class="tt-svg">
+        <defs>
+          <linearGradient id="plinth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2825"/><stop offset="1" stop-color="#191816"/></linearGradient>
+          <radialGradient id="mat" cx=".5" cy=".5" r=".5"><stop offset=".2" stop-color="#2b2a27"/><stop offset="1" stop-color="#1a1917"/></radialGradient>
+        </defs>
+        <rect x="1" y="1" width="123" height="98" rx="4" fill="url(#plinth)" stroke="#3b3934" stroke-width=".6"/>
+        <rect x="2.4" y="2.4" width="120.2" height="95.2" rx="3" fill="none" stroke="rgba(239,235,227,.05)" stroke-width=".5"/>
+        <circle cx="55" cy="50" r="45.5" fill="#0d0d0c"/>
+        <circle id="platter" cx="55" cy="50" r="43" fill="url(#mat)"/>
+        <g fill="none" stroke="rgba(239,235,227,.06)" stroke-width=".3"><circle cx="55" cy="50" r="38"/><circle cx="55" cy="50" r="30"/><circle cx="55" cy="50" r="22"/></g>
+        <circle cx="55" cy="50" r="1.4" fill="#C9B79C"/>
+        <!-- comandi -->
+        <circle cx="14" cy="91" r="3.2" fill="#2f2d29" stroke="#46433d" stroke-width=".5"/><circle cx="14" cy="91" r=".9" fill="#D9622B"/>
+        <rect x="102" y="86" width="9" height="4" rx="1" fill="#2f2d29" stroke="#46433d" stroke-width=".4"/>
+        <rect x="113" y="86" width="9" height="4" rx="1" fill="#2f2d29" stroke="#46433d" stroke-width=".4"/>
+        <text x="106.5" y="94.6" font-size="2.6" fill="#8a857b" text-anchor="middle" font-family="Space Mono, monospace">33</text>
+        <text x="117.5" y="94.6" font-size="2.6" fill="#8a857b" text-anchor="middle" font-family="Space Mono, monospace">45</text>
+        <circle cx="106" cy="18" r="7.5" fill="#24221f" stroke="#46433d" stroke-width=".5"/>
+        <rect x="113" y="53" width="5" height="8" rx="1.2" fill="#24221f" stroke="#46433d" stroke-width=".4"/>
+      </svg>
+    </div>
+    <div class="tt tt-top">
+      <svg viewBox="0 0 125 100" class="tt-svg">
+        <g id="arm">
+          <circle cx="106" cy="18" r="4.4" fill="#C9B79C" stroke="#8f826d" stroke-width=".5"/>
+          <rect x="103.6" y="6" width="4.8" height="7" rx="1.4" fill="#8f826d"/>
+          <path d="M106 18 L109 64 Q109.6 72 106 79" fill="none" stroke="#EFEBE3" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M106 18 L109 64 Q109.6 72 106 79" fill="none" stroke="rgba(17,17,16,.35)" stroke-width=".4" stroke-linecap="round" transform="translate(.5 .2)"/>
+          <g id="armHead"><rect x="101.6" y="78" width="7" height="9.5" rx="1" fill="#D9622B" transform="rotate(18 105 82)"/>
+          <rect x="99.6" y="85.6" width="2.4" height="2.4" fill="#111110" transform="rotate(18 105 82)"/></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="d-sleeve" id="dSleeve"><img alt=""></div>
+  <div class="d-vinyl" id="dVinyl"></div>
+  <article class="d-info" id="dInfo"></article>
+</div>
+
+<!-- Carrello e desideri -->
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle" hidden>
+  <div class="dr-panel" id="drPanel">
+    <div class="dr-head"><h2 id="drTitle">Il tuo carrello</h2><button class="ui-btn" type="button" data-dr="close">Chiudi</button></div>
+    <div class="dr-body" id="drBody"></div>
+  </div>
+</div>
+
+<!-- Elenco e negozio -->
+<div class="elenco" id="elenco" role="dialog" aria-modal="true" aria-labelledby="elTitle" hidden></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="cursor" id="cursor" aria-hidden="true">
+  <svg viewBox="0 0 64 64"><g class="cur-g">
+    <path class="cur-arm" d="M62 2 L36 24"/>
+    <rect class="cur-head" x="22" y="20" width="18" height="24" rx="2.5" transform="rotate(40 31 32)"/>
+    <rect class="cur-cart" x="25" y="34" width="10" height="8" rx="1" transform="rotate(40 31 32)"/>
+    <path class="cur-cant" d="M20 42 L6 56"/>
+    <circle class="cur-tip" cx="4" cy="58" r="2"/>
+  </g></svg>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

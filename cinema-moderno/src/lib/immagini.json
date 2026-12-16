@@ -1,0 +1,160 @@
+{
+ "biglietto": {
+  "w": 928,
+  "h": 1152,
+  "sizes": [
+   640,
+   928
+  ],
+  "alpha": false,
+  "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JYwAAW+0l7IJmQTsgAP7wvrN4YOFkRagDtSRY5k8EMJfe1hHcecDnvXgoYv8kUP4rqd/0aoWPuuuleoJLjY9KUjifwAAA"
+ },
+ "bobine": {
+  "w": 1376,
+  "h": 768,
+  "sizes": [
+   640,
+   1280,
+   1376
+  ],
+  "alpha": false,
+  "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoQAAkAA4BaJbACdIExE6zdnhvgAP7tHw5TLnwmqx/QjfiwDe/T7rb9Z45mvte5h/TOBZ9FZxAsfzcfbM4QwDlluI0NC6oAAAA="
+ },
+ "cabina": {
+  "w": 1376,
+  "h": 768,
+  "sizes": [
+   640,
+   1280,
+   1376
+  ],
+  "alpha": false,
+  "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAQCdASoQAAkAA4BaJZQAAkcCPgAA/vSUpFl1m/55G8lJqveTeCSFV4tSFIvvFMLSpPS3t4T9SEh73Fvz3pFG367IAA=="
+ },
+ "fascio": {
+  "w": 1376,
+  "h": 768,
+  "sizes": [
+   640,
+   1280,
+   1376
+  ],
+  "alpha": false,
+  "blur": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACQAQCdASoQAAkAA4BaJZwAAiHInpAA/vhWT7ulkNulz5yPdBHyBdmqyXt0HkxP+wwAAA=="
+ },
+ "foyer": {
+  "w": 1376,
+  "h": 768,
+  "sizes": [
+   640,
+   1280,
+   1376
+  ],
+  "alpha": false,
+  "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoQAAkAA4BaJYgCdAEQJlFefIAA/t39QFBCwYHTn8nsAUXfKquur6pX/y9UYDOJFX47AQT6ECooCKZ62nIe4BIuauuvHIMAAAA="
+ },
+ "mani": {
+  "w": 928,
+  "h": 1152,
+  "sizes": [
+   640,
+   928
+  ],
+  "alpha": true,
+  "blur": "data:image/webp;base64,UklGRj4BAABXRUJQVlA4WAoAAAAQAAAADwAAEwAAQUxQSIUAAAABgFvbtqpqnfuwyN0jzZ0GPCKDFhgUYqU4pHRAahVAyHd31wIiYgL4tzVN1GdEgaDkA9HRWCxbfISqHT89PPX1CCDYB5f3d3e3T0W0dwK7p9V+93SdRAEazfOntsvTn4C80zs9XGaIRxDe6dydbeuYdbyrSJ3NTQgfC4UoOj4riPB5JfxaAFZQOCCSAAAAMAQAnQEqEAAUAD7tYqlNqaWkIjAIATAdiWwAs44gDeHiITDCYtPya7KcAD2VCsOIACirE5zV47jNMTJniF99Fds/aFPb080TT2xd/8Z8B7MY7L/puvVVu5Hi0TTQVLNDQArJAPeIK0JPneb+CrLZoZa4EAZb37Oz//sY+/Puo9+XUf+J3ujYPdqtzLUFlssAAAA="
+ },
+ "p-faro": {
+  "w": 848,
+  "h": 1264,
+  "sizes": [
+   640,
+   848
+  ],
+  "alpha": false,
+  "blur": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JZQCw7CHEJzsmZeumhEliAP672Ye6xoPM4ETf/rqMExxd85E+sjcsWviDk43rhwUxzA3t3WABzxU7Jc92YerJRUSJYkmSks72W4gOSAAAAA=="
+ },
+ "p-mare": {
+  "w": 848,
+  "h": 1264,
+  "sizes": [
+   640,
+   848
+  ],
+  "alpha": false,
+  "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JaQAATAdGHZFFIp2aZSUOAADMEszuXt5LqXJU8ICD5+Qo/Fb01CLyWYSIjW3Qywh68EMTTKU5KyXyqjJqwEnrxm7hF8lS5AIm6otLGBLljr/KA4bxs53kS0yk+qieUD85gGDLmcWb4IMCAAA="
+ },
+ "p-palazzo": {
+  "w": 848,
+  "h": 1264,
+  "sizes": [
+   640,
+   848
+  ],
+  "alpha": false,
+  "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACQAwCdASoQABgAPu1iqU2ppaQiMAgBMB2JZwAAhAkWVp37SMDwAP7vwtUmYN7Cnnyz5FiwccjARsIKkdNBaFGpGU8wDSfS52e/ePs7/DIDRA/V8Zv85eZecjiyb3BAAAA="
+ },
+ "p-profilo": {
+  "w": 848,
+  "h": 1264,
+  "sizes": [
+   640,
+   848
+  ],
+  "alpha": false,
+  "blur": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAADwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JQAB8ukGet51wtWkPQMzYAP7RftxYo2Mrrp4Hj4/ijzOU3qx287/JacO0Zjqg/jDVCdQgu3g2FZ+/Rv9A2u2m80SuslhmPOhZ6N8psCg4JI20a5fOXvt+ZV3pkHfrIvSDUxE8NLt0IO9hXJaR0hNQahWp/8cBYcba6JnJ+gAf2N3l1wAAAA=="
+ },
+ "p-tram": {
+  "w": 848,
+  "h": 1264,
+  "sizes": [
+   640,
+   848
+  ],
+  "alpha": false,
+  "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAwCdASoQABgAPu1kqk2ppaQiMAgBMB2JZQC7ACHVHtaP1ob+fD4AAP7w0JVDbFAX2xpOLoWP6JJ88YEmzuuTRnuLBMnw1B97pUQqk+vDklhJ080WCv9NWQAAAA=="
+ },
+ "poltrone-fronte": {
+  "w": 2752,
+  "h": 383,
+  "sizes": [
+   640,
+   1280,
+   2400
+  ],
+  "alpha": true,
+  "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4WAoAAAAQAAAADwAAAQAAQUxQSCEAAAAAmsi/ylQAAgABABC4y8XLrtD//f7/VgADAwBJ//7+/+QAVlA4IDoAAACwAQCdASoQAAIAA4BaJQBOgB4X95oAAP7xes0S7K/0MBp28bccwZj3j+mfxy2Gzg/pmBQh4rcVKAAA"
+ },
+ "pubblico": {
+  "w": 1376,
+  "h": 768,
+  "sizes": [
+   640,
+   1280,
+   1376
+  ],
+  "alpha": false,
+  "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoQAAkAA4BaJZQCdAEJVYMoAAD+iniKF3XvuDSeXVPmTEFEPTeWPEputS6EgGkDHwEAAA=="
+ },
+ "sala-accesa": {
+  "w": 2752,
+  "h": 1536,
+  "sizes": [
+   640,
+   1280,
+   2400
+  ],
+  "alpha": false,
+  "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAQCdASoQAAkAA4BaJQBOgCBjVOQgAP7lv63N+6mCYGH2LucxmRI01+mNSqCoOWa/EBtnLo4fN2/d9zDQPMhZE+rIbQPIPaTKPAAA"
+ },
+ "sala-spenta": {
+  "w": 2752,
+  "h": 1536,
+  "sizes": [
+   640,
+   1280,
+   2400
+  ],
+  "alpha": false,
+  "blur": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADQAQCdASoQAAkAA4BaJZwAAn/hyrIvAAD++FZPivLFXAkB8msD28i11asIKAAA"
+ }
+}

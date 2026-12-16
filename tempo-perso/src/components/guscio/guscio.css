@@ -1,0 +1,57 @@
+.m-bottone { position: fixed; top: 16px; left: 16px; z-index: 70; display: flex; align-items: center; gap: 12px; padding: 0; border-radius: 30px 4px 4px 30px; }
+.m-bottone svg { filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35)); transition: transform 0.6s var(--molla); }
+.m-bottone:hover svg { transform: rotate(-12deg); }
+.m-etichetta { background: var(--nero); color: var(--avorio); padding: 6px 9px; border-radius: 2px; }
+.m-pannello { position: fixed; inset: 0; z-index: 65; background: var(--nero); color: var(--avorio); display: grid; place-items: center; overflow: hidden; }
+.m-pannello::before { content: ""; position: absolute; inset: 0; background: url(/img/foto/movimento-sfocato.webp) center / cover; opacity: 0.18; }
+.m-quadrante { position: relative; width: min(78vh, 92vw); aspect-ratio: 1; }
+.m-svg { width: 100%; height: 100%; }
+.m-voci { list-style: none; position: absolute; inset: 0; }
+.m-voce { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); text-align: center; }
+.m-voce a { display: grid; justify-items: center; gap: 4px; padding: 10px 12px; }
+.m-testo { font-size: clamp(19px, 2.4vmin, 30px); line-height: 1; white-space: nowrap; transition: color 0.4s var(--molla); }
+.m-voce a:hover .m-testo, .m-voce a:focus-visible .m-testo { color: var(--ottone); }
+.m-centro { position: absolute; left: 50%; top: 61%; transform: translateX(-50%); padding: 10px; color: var(--acciaio); }
+.m-centro:hover { color: var(--avorio); }
+.m-info { position: absolute; bottom: 22px; display: grid; gap: 4px; }
+.m-info-sx { left: 24px; }
+.m-info-dx { right: 24px; text-align: right; justify-items: end; }
+@media (max-width: 700px) {
+  .m-quadrante { width: 96vw; margin-top: -8vh; }
+  .m-testo { font-size: 17px; white-space: normal; max-width: 7.5em; }
+  .m-info-sx { left: 16px; bottom: 16px; font-size: 9.5px; }
+  .m-info-dx { display: none; }
+}
+
+.scorciatoie { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: flex; gap: 2px; }
+.scorciatoie a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 11px; background: var(--nero); color: var(--avorio); border-radius: 2px; transition: background 0.4s var(--molla), color 0.4s var(--molla); }
+.scorciatoie a:hover { background: var(--ottone); color: var(--nero); }
+.scorciatoie kbd { font-family: var(--f-mono); font-size: 10px; color: var(--acciaio); border: 1px solid rgba(141, 144, 150, 0.5); padding: 0 4px; border-radius: 2px; }
+.scorciatoie a:hover kbd { color: var(--nero); border-color: var(--nero); }
+.badge-demo { position: fixed; top: 22px; right: 16px; z-index: 60; background: var(--nero); color: var(--avorio); padding: 7px 9px; border-radius: 2px; }
+.badge-demo:hover { color: var(--ottone); }
+@media (max-width: 700px) {
+  :root { --barra: 52px; }
+  .scorciatoie { left: 0; right: 0; bottom: 0; gap: 0; background: var(--nero); border-top: 1px solid var(--riga); padding-bottom: env(safe-area-inset-bottom); }
+  .scorciatoie a { flex: 1; justify-content: center; min-height: 52px; padding: 0 4px; font-size: 10px; }
+  .scorciatoie kbd { display: none; }
+  .badge-demo { top: 26px; right: 12px; font-size: 9.5px; padding: 6px 7px; }
+  .m-bottone { top: 12px; left: 12px; }
+}
+
+/* cursore a lente da orologiaio */
+.lente-cursore { visibility: hidden; position: fixed; left: 0; top: 0; z-index: 100; width: 38px; height: 38px; margin: -19px 0 0 -19px; pointer-events: none; border-radius: 50%; opacity: 0; transition: opacity 0.3s; }
+.lente-cursore .vetro { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--ottone); box-shadow: inset 0 0 0 3px rgba(18, 19, 20, 0.55), inset 0 0 0 4px rgba(141, 144, 150, 0.8), 0 2px 10px rgba(0, 0, 0, 0.3); background: radial-gradient(circle at 34% 30%, rgba(241, 236, 226, 0.22), rgba(241, 236, 226, 0.02) 55%); transition: transform 0.45s var(--molla); }
+.lente-cursore .punto { position: absolute; left: 50%; top: 50%; width: 3px; height: 3px; margin: -1.5px; border-radius: 50%; background: var(--ottone); }
+.lente-cursore.sopra .vetro { transform: scale(1.55); }
+html.cursore-lente .lente-cursore { opacity: 1; }
+
+/* iride: transizione tra pagine */
+.iride { position: fixed; inset: 0; z-index: 80; background: var(--nero); pointer-events: none; clip-path: circle(0px at 50% 50%); display: grid; place-items: center; }
+.iride svg { width: 64px; height: 64px; opacity: 0.9; }
+
+/* loader prima visita */
+.carica { position: fixed; inset: 0; z-index: 95; background: var(--nero); display: none; place-items: center; }
+html.primo .carica { display: grid; }
+.carica-in { display: grid; justify-items: center; gap: 22px; }
+.carica-nome { font-size: clamp(34px, 6vw, 64px); line-height: 1; letter-spacing: -0.01em; }
