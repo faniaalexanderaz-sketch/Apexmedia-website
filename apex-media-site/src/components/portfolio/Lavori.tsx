@@ -41,7 +41,7 @@ const settore = (p: PortfolioItem) => {
 };
 const haPagina = (p: PortfolioItem) => p.shots.full.height > 0;
 /** Siti a esperienza: la "pagina intera" è una sequenza di momenti, non una pagina che scorre. */
-const INTERATTIVI = new Set(["ago", "colata", "stanza17", "diottria", "marengo", "alba", "solco"]);
+const INTERATTIVI = new Set(["ago", "colata", "stanza17", "diottria", "marengo", "alba", "cinema", "solco"]);
 
 type Livello = "h2" | "h3";
 

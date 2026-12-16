@@ -431,3 +431,30 @@ colomba solo il sabato in stagione. Vite + GSAP + Lenis. Contenuti SOLO in `src/
 e Commissioner. Colori: farina #F3EEE4, crosta #8A5A32, notte #14120F, brace #D9502B solo nelle scene notturne.
 Foto Higgsfield (prompt in `CREDITS.md`). Leggi `forno-alba/README.md`. Progetto Vercel `forno-alba` (root
 `forno-alba`, senza collegamento GitHub), dominio forno-alba-panificio.vercel.app. Disclaimer "Attività non reale", `noindex`.
+
+## Palazzo Gaia (`palazzo-gaia/`)
+
+Demo per il portfolio: boutique hotel inventato ad Alessandria (Via Plana 21, palazzo del 1871, 12 camere). "Si sale
+con l'ascensore": il sito è il palazzo in sezione, lo scroll fa salire una cabina a gabbia (quadrante con lancetta,
+cancello a soffietto su canvas, pulsantiera d'ottone come menu; motore in `Ascensore.tsx`, GSAP + Lenis). Piani T/1/2/3/M;
+ogni camera si visita in 3 inquadrature in dissolvenza (`Visita.tsx`), pagine `/camere/[slug]`. Motore di prenotazione
+`/prenota` (`components/ricevimento/`): calendario coi prezzi per notte, tariffe Flessibile / Non rimborsabile −12%, extra,
+tassa di soggiorno a parte, conferma con codice e .ics; la disponibilità cambia davvero (zustand + localStorage
+`palazzo-gaia-demo`). Contenuti SOLO in `palazzo-gaia/data/`, calcoli in `src/lib/prezzi.ts` e `disponibilita.ts` con test
+(`npm test`). Font SOLO Libre Caslon Display (corsivo dei nomi: Libre Caslon Text Italic) e Jost. Colori: intonaco #EFE7DA,
+ferro #23211F, ottone #A88A55 (testo #7A6236), un solo accento verde persiana #44594A. Foto tutte Higgsfield (prompt in
+`CREDITS.md`). Leggi `palazzo-gaia/README.md` prima di toccarlo. Disclaimer "Attività non reale", `noindex` salvo
+`INDICIZZA=1`. Progetto Vercel `apex-demo-palazzo-gaia` (root directory `palazzo-gaia`).
+
+## Cinema Moderno (`cinema-moderno/`)
+
+Demo per il portfolio: sala d'essai inventata ad Alessandria (Via Trotti 27, 180 poltrone, dal 1938).
+"Sei seduto in sala": si apre dall'ultima fila, le luci si spengono, tutto il sito sta DENTRO lo schermo;
+ogni sezione è un "rullo" (otturatore, grana, sfarfallio in uno shader WebGL, `Proiettore.tsx`), menu =
+programma di sala di carta, "La sala" = luci accese. Prenotazione: pianta 12×15 con corridoio e 4 posti
+carrozzina, "vista dal posto", biglietto con QR finto e .ics, tessera socio cineforum. Next.js 16 + GSAP,
+CSS puro, niente Lenis, niente database (localStorage). Leggi `cinema-moderno/README.md` prima di toccarlo.
+Contenuti SOLO in `cinema-moderno/data/`, test con `npm test`. Font SOLO Antonio e Azeret Mono. Colori:
+nero #0B0A09, velluto #4A0F14 solo poltrone e dettagli, bianco schermo #F2EFE8, grigio #6F6A63.
+Film e locandine inventati; immagini Higgsfield (`CREDITS.md`). Disclaimer "Attività non reale",
+`noindex`. Progetto Vercel `apex-demo-cinema-moderno` (root directory `cinema-moderno`).
