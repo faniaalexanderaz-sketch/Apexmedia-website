@@ -515,6 +515,233 @@ details[open] > summary .plus-icon {
   }
 }
 
+/* ---------- Hero: grafico che cresce + telefonini con i nostri siti (solo CSS) ---------- */
+.hv {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+.hv-grafico {
+  position: absolute;
+  left: 0;
+  top: 2%;
+  width: 82%;
+  height: 50%;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(14px, 2.2vw, 24px);
+  background: var(--crema);
+  border: 3px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  color: var(--ink);
+}
+.hv-bollino {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border: 2px solid var(--ink);
+  background: var(--lime);
+  font-family: var(--font-display);
+  font-size: clamp(11px, 0.6rem + 0.5vw, 15px);
+  line-height: 1;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+}
+.hv-area {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 6%;
+  margin-top: 14px;
+  padding: 0 3%;
+  border-bottom: 2px solid var(--ink);
+}
+.hv-col {
+  flex: 1;
+  background: var(--elettrico);
+  transform-origin: bottom;
+}
+.hv-col:last-child {
+  background: var(--arancio);
+}
+.hv-linea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+}
+.hv-linea path {
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.hv-notifica {
+  position: absolute;
+  right: 0;
+  top: 36%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--ink);
+}
+.hv-tel {
+  position: absolute;
+  z-index: 2;
+  width: 30%;
+  aspect-ratio: 9 / 19;
+}
+.hv-tel-1 {
+  left: 3%;
+  bottom: 1%;
+  transform: rotate(-9deg);
+}
+.hv-tel-2 {
+  left: 34%;
+  bottom: 5%;
+  width: 33%;
+  z-index: 3;
+}
+.hv-tel-3 {
+  right: 1%;
+  bottom: 12%;
+  transform: rotate(8deg);
+}
+.hv-tel-corpo {
+  height: 100%;
+  padding: 5%;
+  border-radius: 13% / 6.2%;
+  background: var(--ink);
+  box-shadow: 0 22px 34px -16px rgb(11 13 20 / 0.45);
+}
+.hv-schermo {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 10% / 4.8%;
+  background: #fff;
+}
+.hv-secondo {
+  opacity: 0;
+}
+.hv-camera {
+  position: absolute;
+  top: 1.8%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--ink);
+  transform: translateX(-50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hv-col {
+    animation: hv-cresce 8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite both;
+  }
+  .hv-linea path {
+    animation: hv-disegna 8s cubic-bezier(0.5, 0, 0.2, 1) infinite both;
+  }
+  .hv-notifica {
+    animation: hv-notifica 8s ease infinite both;
+  }
+  .hv-tel-corpo {
+    animation: hv-galleggia 5s ease-in-out infinite alternate both;
+  }
+  .hv-tel-2 .hv-tel-corpo {
+    animation-delay: -1.6s;
+  }
+  .hv-tel-3 .hv-tel-corpo {
+    animation-delay: -3.2s;
+  }
+  .hv-secondo {
+    animation: hv-cambia 12s ease-in-out infinite both;
+  }
+  .hv-tel-2 .hv-secondo {
+    animation-delay: 4s;
+  }
+  .hv-tel-3 .hv-secondo {
+    animation-delay: 8s;
+  }
+  .hv-fermo,
+  .hv-fermo * {
+    animation-play-state: paused !important;
+  }
+}
+@keyframes hv-cresce {
+  0% {
+    transform: scaleY(0.08);
+  }
+  30%,
+  88% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes hv-disegna {
+  0%,
+  8% {
+    stroke-dashoffset: 1;
+  }
+  42%,
+  88% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes hv-notifica {
+  0%,
+  40% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.92);
+  }
+  46%,
+  84% {
+    opacity: 1;
+    transform: none;
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes hv-galleggia {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-12px);
+  }
+}
+@keyframes hv-cambia {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  48%,
+  88% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+
 /* ---------- Il test: ogni schermata entra da destra ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .test-entra {
