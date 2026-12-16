@@ -16,7 +16,7 @@ export function Movimento() {
   const corsa = useRef<HTMLElement>(null);
   const palco = useRef<HTMLDivElement>(null);
   const livelli = useRef<Record<string, HTMLDivElement | null>>({});
-  const ruote = useRef<Record<string, HTMLDivElement | null>>({});
+  const ombre = useRef<Record<string, HTMLImageElement | null>>({});
   const nitide = useRef<Record<string, HTMLImageElement | null>>({});
   const sfocate = useRef<Record<string, HTMLImageElement | null>>({});
   const pannelli = useRef<Record<string, HTMLDivElement | null>>({});
@@ -73,10 +73,18 @@ export function Movimento() {
       return fermate[fermate.length - 1].cam;
     };
 
-    const progresso = () => {
-      const r = track.getBoundingClientRect();
-      return Math.min(1, Math.max(0, -r.top / (r.height - vh)));
+    // posizione della corsa letta una volta sola (niente letture di layout a ogni fotogramma)
+    let inizioCorsa = 0, lunghezzaCorsa = 1;
+    const misuraCorsa = () => {
+      inizioCorsa = track.getBoundingClientRect().top + scrollY;
+      lunghezzaCorsa = Math.max(1, track.offsetHeight - vh);
     };
+    misuraCorsa();
+    const progresso = () => {
+      const y = stato.lenis ? stato.lenis.animatedScroll : scrollY;
+      return Math.min(1, Math.max(0, (y - inizioCorsa) / lunghezzaCorsa));
+    };
+    const ultimoV: Record<string, number> = {};
 
     // salti dal menu, dalla riserva e dalle scorciatoie
     const vaiA = (id: string, subito = false) => {
@@ -108,9 +116,11 @@ export function Movimento() {
       ultimo = ora;
       const p = progresso();
       const vel = Math.abs(stato.lenis?.velocity ?? 0);
-      spinta += (Math.min(vel * 5, 140) - spinta) * 0.08;
+      // lo scroll carica il movimento, ma con un tetto: oltre, le ruote "sfarfallano" a 60 fps
+      spinta += (Math.min(vel * 0.6, 7) - spinta) * (vel * 0.6 > spinta ? 0.06 : 0.03);
       T += dt * (1 + spinta);
-      Tb += dt * (1 + Math.min(spinta * 0.02, 1.2));
+      // il bilanciere si mostra al rallentatore: a 2,5 Hz veri su uno schermo a 60 fps sembra a scatti
+      Tb += dt * 0.3;
       const ang = angoli(T, Tb);
       const cam = camera(p);
 
@@ -118,37 +128,57 @@ export function Movimento() {
         const el = livelli.current[l.id];
         if (!el) continue;
         const dist = l.D - cam.z;
-        if (dist < 0.45) {
-          el.style.visibility = "hidden";
-          continue;
-        }
-        const s = (F * k) / dist;
+        const s = dist < 0.45 ? 0 : (F * k) / dist;
         const h = l.h ?? l.w;
-        const x = vw / 2 + (l.x - cam.x) * s - (l.w * s) / 2;
-        const y = vh / 2 + (l.y - cam.y) * s - (h * s) / 2;
-        // fuori dallo schermo: non disegnare
-        if (x > vw || y > vh || x + l.w * s < 0 || y + h * s < 0) {
-          el.style.visibility = "hidden";
+        const cx = vw / 2 + (l.x - cam.x) * s;
+        const cy = vh / 2 + (l.y - cam.y) * s;
+        const mw = (l.w * s) / 2, mh = (h * s) / 2;
+        let opLivello = 1;
+        if (l.id === "orologio") {
+          // si attraversa il quadrante: l'orologio si allarga e svanisce
+          const via = Math.min(1, Math.max(0, (p - 0.02) / 0.06));
+          opLivello = 1 - via * via;
+        }
+        // fuori dallo schermo o alle spalle della camera: non disegnare
+        const visibile = s > 0 && opLivello > 0.01 && cx - mw < vw && cy - mh < vh && cx + mw > 0 && cy + mh > 0;
+        if (!visibile) {
+          // display, non visibility: le immagini dentro hanno visibility propria e resterebbero disegnate
+          if (el.style.display !== "none") el.style.display = "none";
           continue;
         }
-        el.style.visibility = "visible";
-        el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(4)})`;
+        if (el.style.display !== "block") el.style.display = "block";
+        if (el.style.visibility !== "visible") el.style.visibility = "visible";
+
+        // ogni immagine è un livello a sé: la scheda video la sposta, scala e ruota senza ridisegnarla
+        const giro = l.ruota ? `rotate(${ang[l.ruota].toFixed(2)}deg)` : "";
+        const specchio = l.specchio ? " scaleX(-1)" : "";
+        const base = `translate3d(${(cx - l.w / 2).toFixed(1)}px,${(cy - h / 2).toFixed(1)}px,0) scale(${s.toFixed(4)})`;
+        const t = `${base} ${giro}${specchio}`;
+
         // profondità di campo: dissolvenza tra nitida e sfocata
         const b = Math.min(1, Math.pow(Math.abs(l.D - cam.D) / 1.5, 0.85));
         const n = nitide.current[l.id];
         const sf = sfocate.current[l.id];
+        const opN = sf ? 1 - b * 0.92 : 1;
+        const opS = l.id === "piastra" ? 0.35 + b * 0.65 : b;
+        if (n) {
+          n.style.transform = t;
+          n.style.opacity = (opN * opLivello).toFixed(3);
+          n.style.visibility = opN * opLivello < 0.02 ? "hidden" : "visible";
+        }
         if (sf) {
-          sf.style.opacity = (l.id === "piastra" ? 0.35 + b * 0.65 : b).toFixed(3);
-          if (n) n.style.opacity = (1 - b * 0.92).toFixed(3);
+          sf.style.transform = t;
+          sf.style.opacity = opS.toFixed(3);
+          // sopra la nitida quasi piena la sfocata non si vede: non disegnarla
+          sf.style.visibility = opS < 0.02 || (opN > 0.97 && l.id !== "piastra") ? "hidden" : "visible";
         }
-        if (l.id === "orologio") {
-          // si attraversa il quadrante: l'orologio si allarga e svanisce
-          const via = Math.min(1, Math.max(0, (p - 0.02) / 0.06));
-          el.style.opacity = (1 - via * via).toFixed(3);
-          if (via >= 1) el.style.visibility = "hidden";
+        const om = ombre.current[l.id];
+        if (om) {
+          const dx = (l.id === "orologio" ? 0.03 * 0.88 * l.w : 0.04 * 0.96 * l.w) * s;
+          const dy = (l.id === "orologio" ? 0.06 * 0.52 * h : 0.06 * 0.96 * l.w) * s;
+          om.style.transform = `translate3d(${(cx - l.w / 2 + dx).toFixed(1)}px,${(cy - h / 2 + dy).toFixed(1)}px,0) scale(${s.toFixed(4)})`;
+          if (l.id === "orologio") om.style.opacity = opLivello.toFixed(3);
         }
-        const r = ruote.current[l.id];
-        if (r && l.ruota) r.style.transform = `rotate(${ang[l.ruota].toFixed(2)}deg)${l.specchio ? " scaleX(-1)" : ""}`;
       }
 
       // testi dei capitoli: compaiono mentre la camera è ferma sulla loro ruota
@@ -158,9 +188,12 @@ export function Movimento() {
         const ampio = f.id === "intro" ? 0.04 : f.id === "insieme" ? 0.045 : 0.055;
         const d = p < f.p[0] ? f.p[0] - p : p > f.p[1] ? p - f.p[1] : 0;
         const v = f.id === "contatti" && p > f.p[0] ? 1 : Math.max(0, 1 - d / ampio);
-        pan.style.setProperty("--v", v.toFixed(3));
-        pan.style.visibility = v <= 0.001 ? "hidden" : "visible";
-        pan.toggleAttribute("inert", v < 0.6);
+        const vq = Math.round(v * 500) / 500;
+        if (ultimoV[f.id] === vq) continue;
+        ultimoV[f.id] = vq;
+        pan.style.setProperty("--v", String(vq));
+        pan.style.visibility = vq <= 0.001 ? "hidden" : "visible";
+        pan.toggleAttribute("inert", vq < 0.6);
       }
 
       // riserva di carica: quanto manca alla fine della pagina
@@ -176,11 +209,18 @@ export function Movimento() {
     gsap.ticker.add(fotogramma);
     fotogramma();
     palco.current!.classList.add("vivo");
-    const ridim = () => calcola();
+    const ridim = () => {
+      calcola();
+      misuraCorsa();
+    };
+    const rimisura = window.setTimeout(misuraCorsa, 1200);
+    window.addEventListener("load", misuraCorsa);
     window.addEventListener("resize", ridim);
     return () => {
       gsap.ticker.remove(fotogramma);
       window.removeEventListener("resize", ridim);
+      window.removeEventListener("load", misuraCorsa);
+      window.clearTimeout(rimisura);
       window.removeEventListener("tp:capitolo", suCapitolo);
       window.removeEventListener("hashchange", daHash);
     };
@@ -193,21 +233,30 @@ export function Movimento() {
       <section ref={corsa} className="corsa" aria-label="Dentro il movimento">
         <div ref={palco} className="palco">
           <div className="mondo" aria-hidden="true">
-            {LIVELLI.map((l) => (
-              <div
-                key={l.id}
-                ref={(el) => {
-                  livelli.current[l.id] = el;
-                }}
-                className={`livello liv-${l.id}`}
-                style={{ width: l.w, height: l.h ?? l.w }}
-              >
+            {LIVELLI.map((l) => {
+              const h = l.h ?? l.w;
+              const box = { width: l.w, height: h };
+              return (
                 <div
-                  className="ruota"
+                  key={l.id}
                   ref={(el) => {
-                    ruote.current[l.id] = el;
+                    livelli.current[l.id] = el;
                   }}
+                  className={`livello liv-${l.id}`}
                 >
+                  {(l.ombra || l.id === "orologio") && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      ref={(el) => {
+                        ombre.current[l.id] = el;
+                      }}
+                      className="ombra"
+                      src={l.id === "orologio" ? "/img/parti/ombra-orologio.webp" : "/img/parti/ombra-ruota.webp"}
+                      alt=""
+                      decoding="async"
+                      style={box}
+                    />
+                  )}
                   {l.sfocata && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -218,6 +267,7 @@ export function Movimento() {
                       src={l.sfocata}
                       alt=""
                       decoding="async"
+                      style={box}
                     />
                   )}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -232,10 +282,11 @@ export function Movimento() {
                     alt=""
                     decoding="async"
                     fetchPriority={l.id === "orologio" || l.id === "piastra" ? "high" : "auto"}
+                    style={box}
                   />
                 </div>
-              </div>
-            ))}
+              );
+            })}
             <div className="vignetta" />
           </div>
 

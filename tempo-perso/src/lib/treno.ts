@@ -38,7 +38,7 @@ export function angoli(t: number, tBilanciere = t) {
   const scatto = Math.min(1, frazione / 0.18); // lo scatto dura poco, poi riposo
   const mezzoDente = 360 / DENTI.scappamento.denti / 2;
   const scappamento = (passi + 1 - Math.pow(1 - scatto, 3)) * mezzoDente;
-  const ampiezza = 270;
+  const ampiezza = 240;
   const bilanciere = ampiezza * Math.sin(tBilanciere * FREQUENZA_HZ * Math.PI * 2);
   return {
     bariletto: gradi(g.bariletto),

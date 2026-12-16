@@ -1,17 +1,11 @@
 .corsa { position: relative; height: 1000svh; }
 .palco { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--nero); }
 .mondo { position: absolute; inset: 0; }
-.livello { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; visibility: hidden; contain: layout style; }
-.ruota { position: absolute; inset: 0; will-change: transform; }
-.ruota img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.liv-piastra .ruota img { object-fit: cover; }
-.liv-piastra .ruota { -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); }
-.liv-piastra .nitida { filter: brightness(0.72); }
-.liv-bariletto::before, .liv-centro::before, .liv-quarta::before, .liv-scappamento::before, .liv-bilanciere::before {
-  content: ""; position: absolute; inset: 2%; border-radius: 50%; transform: translate(4%, 6%);
-  background: radial-gradient(circle, rgba(0, 0, 0, 0.55) 40%, rgba(0, 0, 0, 0) 70%);
-}
-.liv-orologio::before { content: ""; position: absolute; left: 6%; right: 6%; top: 30%; bottom: 18%; transform: translate(3%, 6%); border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0)); }
+.livello { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+/* ogni immagine è un livello della scheda video: si sposta, scala e ruota senza essere ridisegnata */
+.livello img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 50% 50%; will-change: transform, opacity; backface-visibility: hidden; }
+.livello .ombra { will-change: transform; }
+.liv-piastra img { object-fit: cover; }
 .vignetta { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 50%, rgba(18, 19, 20, 0) 45%, rgba(18, 19, 20, 0.75) 100%); }
 
 .pannello { --v: 0; position: absolute; z-index: 5; opacity: min(1, calc(var(--v) * 1.4)); transform: translate3d(0, calc((1 - var(--v)) * 26px), 0); visibility: hidden; }
@@ -106,20 +100,23 @@
 .statico .mondo { position: absolute; inset: 0; opacity: 0.25; }
 .statico .livello { display: none; }
 .statico .liv-piastra { display: block; visibility: visible; width: 100% !important; height: 100% !important; }
+.statico .liv-piastra img { width: 100% !important; height: 100% !important; transform: none; }
+.statico .liv-piastra .sfocata { display: none; }
 .statico .pannello { position: relative; inset: auto; transform: none; opacity: 1; visibility: visible; width: auto; max-width: 640px; --v: 1; }
 .statico .riserva { display: none; }
 
 /* prima che parta il JS: orologio e titolo dell'apertura già al loro posto (stessa formula della camera) */
-.palco:not(.vivo) .liv-orologio {
+.palco:not(.vivo) .liv-orologio { visibility: visible; }
+.palco:not(.vivo) .liv-orologio .nitida {
   --lato: min(100vw, 100svh);
-  visibility: visible;
   width: calc(var(--lato) * 0.74) !important;
   height: calc(var(--lato) * 0.74 * 878 / 760) !important;
   transform: translate(calc(50vw + 19.5vw - var(--lato) * 0.37), calc(50svh + 3svh - var(--lato) * 0.74 * 439 / 760));
 }
+.palco:not(.vivo) .liv-orologio .ombra { display: none; }
 .palco:not(.vivo) .pannello.intro { --v: 1; visibility: visible; }
 @media (max-width: 759.98px), (max-aspect-ratio: 100/115) {
-  .palco:not(.vivo) .liv-orologio {
+  .palco:not(.vivo) .liv-orologio .nitida {
     --lato: 100vw;
     transform: translate(calc(50vw + 2vw - var(--lato) * 0.37), calc(50svh - 20svh - var(--lato) * 0.74 * 439 / 760));
   }

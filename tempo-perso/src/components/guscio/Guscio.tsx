@@ -30,7 +30,7 @@ export function Guscio({ children }: { children: React.ReactNode }) {
     stato.lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (t: number) => lenis.raf(t * 1000);
-    gsap.ticker.add(tick);
+    gsap.ticker.add(tick, false, true); // prima di tutto: chi legge lo scroll lo trova già aggiornato
     gsap.ticker.lagSmoothing(0);
     return () => {
       gsap.ticker.remove(tick);
