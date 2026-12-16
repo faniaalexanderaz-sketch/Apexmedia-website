@@ -392,3 +392,16 @@ stradali sono le sezioni, il quiz è un incrocio con bivi Vero/Falso, l'iscrizio
 l'esperienza" apre il libretto statico (anche fallback). Contenuti SOLO in `src/data.js`. Font Overpass +
 Overpass Mono. Leggi `marengo/README.md`. Progetto Vercel `apex-demo-marengo` (root `marengo`, senza
 collegamento GitHub), dominio autoscuola-marengo.vercel.app.
+
+## Tempo Perso (`tempo-perso/`)
+
+Demo per il portfolio: orologeria di famiglia inventata ad Alessandria (Via San Lorenzo 27, famiglia Rossetti dal
+1962) con cinque orologi meccanici in vendita (Nebbia, Tanaro, Bormida, Cittadella, Marengo, 890–2.400 €) e
+revisione. "Dentro il movimento": la home è un palco fisso, lo scroll è la corona e la camera entra nel movimento
+ruota dopo ruota (livelli e fermate in `src/components/home/scena.ts`, rapporti veri in `src/lib/treno.ts` con test).
+Next.js 16 + GSAP + Lenis, three.js solo per la vista 360° (lazy). Niente database: carrello, ordine e revisione in
+localStorage, .ics veri, codici TP-XXXX / TP-R-XXXX, pratica di esempio TP-R-0418. Leggi `tempo-perso/README.md`
+prima di toccarlo. Dati SOLO in `tempo-perso/data/`. Font SOLO Gilda Display e Sometype Mono. Colori SOLO ottone
+#B9A27A, acciaio #8D9096, nero #121314, avorio #F1ECE2. Foto Higgsfield (prompt in `CREDITS.md`), ogni immagine ha
+una versione `-m` (e `-xs` per le teste) per il telefono. Disclaimer "Attività non reale", `noindex` salvo
+`NEXT_PUBLIC_INDICIZZA=1`. Progetto Vercel `apex-demo-tempo-perso` (root directory `tempo-perso`).

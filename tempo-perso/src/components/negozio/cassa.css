@@ -1,0 +1,48 @@
+.cassa { min-height: 100svh; padding: 120px clamp(20px, 6vw, 110px) calc(90px + var(--barra)); }
+.k-testa { display: grid; gap: 16px; margin-bottom: 50px; max-width: 1000px; }
+.k-vuoto { display: grid; gap: 24px; }
+.azioni-k { display: flex; flex-wrap: wrap; gap: 10px; }
+.corona-btn.nero { background: var(--nero); color: var(--avorio); }
+.corona-btn.nero:hover { background: var(--ottone); color: var(--nero); }
+.k-griglia { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: clamp(30px, 5vw, 90px); align-items: start; }
+.k-righe { list-style: none; border-top: 1px solid var(--nero); }
+.k-riga { display: grid; grid-template-columns: 110px 1fr auto; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--riga-scura); align-items: center; }
+.k-riga img { width: 110px; height: 110px; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(18, 19, 20, 0.25)); }
+.k-riga > div { display: grid; gap: 4px; justify-items: start; }
+.k-grigio { color: rgba(18, 19, 20, 0.62); }
+.k-togli { margin-top: 6px; padding: 6px 0; }
+.k-prezzo { font-size: 22px; }
+.k-totale { position: sticky; top: 100px; display: grid; gap: 22px; padding: 26px; background: var(--nero); color: var(--avorio); }
+.k-totale .corona-btn { justify-content: center; background: var(--ottone); color: var(--nero); }
+.k-totale .k-grigio { color: var(--acciaio); }
+.k-totale dl { display: grid; gap: 10px; }
+.k-totale dl div { display: flex; justify-content: space-between; gap: 12px; }
+.k-tot { padding-top: 12px; border-top: 1px solid var(--riga); font-size: 16px; }
+
+/* passi della cassa e delle prenotazioni */
+.passi { list-style: none; display: flex; gap: 0; margin-bottom: 40px; border-top: 1px solid var(--nero); }
+.passi li { flex: 1; padding: 12px 10px 0 0; color: rgba(18, 19, 20, 0.66); }
+.passi li.on { color: var(--nero); box-shadow: inset 0 2px 0 var(--nero); }
+.passi li.fatto { color: var(--nero); }
+.modulo { display: grid; gap: 30px; max-width: 720px; }
+.modulo .campi { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 30px; }
+.modulo .campi .largo { grid-column: 1 / -1; }
+.giorni { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; }
+.giorni button, .fasce button { flex: none; min-width: 72px; min-height: 64px; padding: 8px; border: 1px solid var(--riga-scura); border-radius: 2px; display: grid; place-items: center; gap: 2px; transition: background 0.3s var(--molla), color 0.3s var(--molla); }
+.giorni button[aria-pressed="true"], .fasce button[aria-pressed="true"] { background: var(--nero); color: var(--avorio); border-color: var(--nero); }
+.fasce { display: flex; flex-wrap: wrap; gap: 6px; }
+.fasce button { min-height: 46px; min-width: 80px; }
+.fasce button:disabled { opacity: 0.35; text-decoration: line-through; cursor: not-allowed; }
+.avanti { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.indietro { padding: 10px 0; }
+.demo-nota { padding: 14px 16px; border: 1px dashed rgba(18, 19, 20, 0.45); }
+.conferma { display: grid; gap: 26px; max-width: 760px; }
+.codice { font-family: var(--f-mono); font-size: clamp(40px, 7vw, 84px); letter-spacing: 0.04em; line-height: 1; }
+@media (max-width: 860px) {
+  .k-griglia { grid-template-columns: 1fr; }
+  .k-riga { grid-template-columns: 74px 1fr; }
+  .k-riga img { width: 74px; height: 74px; }
+  .k-prezzo { grid-column: 2; }
+  .modulo .campi { grid-template-columns: 1fr; }
+  .passi { font-size: 9.5px; }
+}
