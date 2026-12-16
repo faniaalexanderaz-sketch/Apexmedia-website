@@ -404,4 +404,4 @@ localStorage, .ics veri, codici TP-XXXX / TP-R-XXXX, pratica di esempio TP-R-041
 prima di toccarlo. Dati SOLO in `tempo-perso/data/`. Font SOLO Gilda Display e Sometype Mono. Colori SOLO ottone
 #B9A27A, acciaio #8D9096, nero #121314, avorio #F1ECE2. Foto Higgsfield (prompt in `CREDITS.md`), ogni immagine ha
 una versione `-m` (e `-xs` per le teste) per il telefono. Disclaimer "Attività non reale", `noindex` salvo
-`NEXT_PUBLIC_INDICIZZA=1`. Progetto Vercel `apex-demo-tempo-perso` (root directory `tempo-perso`).
+`NEXT_PUBLIC_INDICIZZA=1`. Progetto Vercel `apex-demo-tempo-perso` (root directory `tempo-perso`), online su apex-demo-tempo-perso.vercel.app.
