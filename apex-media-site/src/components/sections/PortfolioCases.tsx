@@ -8,7 +8,14 @@ import { deviceEntrance, playWhenSeen } from "@/lib/inView";
 import { PhoneFrame } from "@/components/ui/PhoneFrame";
 import { Button } from "@/components/ui/Button";
 import { ExternalIcon } from "@/components/ui/Icons";
-import { portfolio } from "@/data/portfolio";
+import { categories, portfolio } from "@/data/portfolio";
+
+const groups = categories
+  .map((cat) => ({
+    cat,
+    items: portfolio.filter((p) => p.category === cat.id),
+  }))
+  .filter((g) => g.items.length > 0);
 import {
   deferSetup,
   gsap,
@@ -45,6 +52,8 @@ function Row({
 }
 
 export function PortfolioCases({ as: Heading = "h2" }: { as?: "h1" | "h2" }) {
+  const CatHeading = Heading === "h1" ? "h2" : "h3";
+  const ItemHeading = Heading === "h1" ? "h3" : "h4";
   const ref = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -225,96 +234,137 @@ export function PortfolioCases({ as: Heading = "h2" }: { as?: "h1" | "h2" }) {
           </div>
         </div>
 
-        <ol className="mt-12 lg:mt-16">
-          {portfolio.map((item, i) => {
-            const flip = i % 2 === 1;
-            return (
-              <li
-                key={item.slug}
-                id={item.slug}
-                className="scroll-mt-24 border-t border-ink/10 py-10 lg:py-16"
-                data-case={item.slug}
-              >
-                <article className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-                  <div
-                    className={`relative lg:col-span-7 ${flip ? "lg:order-2 lg:col-start-6" : "lg:col-start-1"}`}
-                    data-case-media
-                  >
-                    <div
-                      className={`relative pb-[26%] lg:pb-[22%] ${flip ? "pr-6 sm:pr-10 lg:pr-0" : "pl-6 sm:pl-10 lg:pl-0"}`}
-                    >
-                      {/* Si alternano monitor e tablet; il telefono accanto mostra il sito su mobile */}
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block"
-                        aria-label={`Apri ${item.domain} in una nuova scheda`}
-                        data-track="click_portfolio"
-                        data-track-cliente={item.name}
-                      >
-                        {flip ? (
-                          <DeviceTablet
-                            shot={item.shots.desktop}
-                            fullShot={item.shots.full}
-                            alt={`Home page del sito ${item.name} su un tablet`}
-                            sizes="(min-width: 1024px) 50vw, 88vw"
-                          />
-                        ) : (
-                          <DeviceMonitor
-                            shot={item.shots.desktop}
-                            fullShot={item.shots.full}
-                            alt={`Home page del sito ${item.name} su un monitor`}
-                            sizes="(min-width: 1024px) 55vw, 92vw"
-                          />
-                        )}
-                      </a>
-                      <PhoneFrame
-                        shot={item.shots.mobile}
-                        alt={`Home page del sito ${item.name} su smartphone`}
-                        sizes="(min-width: 1024px) 12vw, 24vw"
-                        className={`absolute bottom-0 w-[28%] lg:w-[24%] ${flip ? "right-0 lg:-right-8" : "left-0 lg:-left-8"}`}
-                      />
-                    </div>
-                  </div>
+        <nav
+          aria-label="Categorie del portfolio"
+          className="mt-10 flex flex-wrap gap-2 lg:mt-12"
+          data-work-head
+        >
+          {groups.map(({ cat, items }) => (
+            <a
+              key={cat.id}
+              href={`#cat-${cat.id}`}
+              className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-4 py-2 text-[14px] transition-colors hover:border-ink hover:bg-ink hover:text-white"
+              data-track="click_portfolio_categoria"
+              data-track-categoria={cat.label}
+            >
+              {cat.label}
+              <span className="font-mono text-[11px] opacity-60">
+                {items.length}
+              </span>
+            </a>
+          ))}
+        </nav>
 
-                  <div
-                    className={`lg:col-span-5 ${flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-8"}`}
-                    data-case-text
+        {groups.map(({ cat, items }) => (
+          <section
+            key={cat.id}
+            id={`cat-${cat.id}`}
+            aria-labelledby={`cat-${cat.id}-titolo`}
+            className="mt-14 scroll-mt-24 lg:mt-20"
+          >
+            <div className="flex flex-col gap-2 border-t-2 border-ink pt-5 md:flex-row md:items-baseline md:justify-between md:gap-8">
+              <CatHeading
+                id={`cat-${cat.id}-titolo`}
+                className="h-display text-[clamp(1.6rem,1rem+1.8vw,2.5rem)]"
+              >
+                {cat.label}
+              </CatHeading>
+              <p className="text-body text-ink/70 md:max-w-[46ch] md:text-right">
+                {cat.intro}
+              </p>
+            </div>
+            <ol>
+              {items.map((item, i) => {
+                const flip = i % 2 === 1;
+                return (
+                  <li
+                    key={item.slug}
+                    id={item.slug}
+                    className="scroll-mt-24 border-t border-ink/10 py-10 lg:py-16"
+                    data-case={item.slug}
                   >
-                    <p className="font-mono text-[11px] tracking-label text-blu-deep">
-                      {String(i + 1).padStart(2, "0")}/
-                      {String(portfolio.length).padStart(2, "0")}
-                    </p>
-                    <h3
-                      className="h-display mt-3 text-[clamp(2rem,1rem+3vw,3.5rem)]"
-                      data-case-name
-                    >
-                      {item.name}
-                    </h3>
-                    <dl className="mt-8 border-t border-ink/10" data-sheet>
-                      <Row label="Settore">{item.sector}</Row>
-                      <Row label="Cosa abbiamo fatto">{item.work}</Row>
-                      <Row label="Sito">
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="u-link inline-flex items-center gap-1.5 font-mono text-[14px] text-ink hover:text-viola"
-                          data-track="click_portfolio"
-                          data-track-cliente={item.name}
+                    <article className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+                      <div
+                        className={`relative lg:col-span-7 ${flip ? "lg:order-2 lg:col-start-6" : "lg:col-start-1"}`}
+                        data-case-media
+                      >
+                        <div
+                          className={`relative pb-[26%] lg:pb-[22%] ${flip ? "pr-6 sm:pr-10 lg:pr-0" : "pl-6 sm:pl-10 lg:pl-0"}`}
                         >
-                          {item.domain}
-                          <ExternalIcon />
-                        </a>
-                      </Row>
-                    </dl>
-                  </div>
-                </article>
-              </li>
-            );
-          })}
-        </ol>
+                          {/* Si alternano monitor e tablet; il telefono accanto mostra il sito su mobile */}
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block"
+                            aria-label={`Apri ${item.domain} in una nuova scheda`}
+                            data-track="click_portfolio"
+                            data-track-cliente={item.name}
+                          >
+                            {flip ? (
+                              <DeviceTablet
+                                shot={item.shots.desktop}
+                                fullShot={item.shots.full}
+                                alt={`Home page del sito ${item.name} su un tablet`}
+                                sizes="(min-width: 1024px) 50vw, 88vw"
+                              />
+                            ) : (
+                              <DeviceMonitor
+                                shot={item.shots.desktop}
+                                fullShot={item.shots.full}
+                                alt={`Home page del sito ${item.name} su un monitor`}
+                                sizes="(min-width: 1024px) 55vw, 92vw"
+                              />
+                            )}
+                          </a>
+                          <PhoneFrame
+                            shot={item.shots.mobile}
+                            alt={`Home page del sito ${item.name} su smartphone`}
+                            sizes="(min-width: 1024px) 12vw, 24vw"
+                            className={`absolute bottom-0 w-[28%] lg:w-[24%] ${flip ? "right-0 lg:-right-8" : "left-0 lg:-left-8"}`}
+                          />
+                        </div>
+                      </div>
+
+                      <div
+                        className={`lg:col-span-5 ${flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-8"}`}
+                        data-case-text
+                      >
+                        <p className="font-mono text-[11px] tracking-label text-blu-deep">
+                          {String(i + 1).padStart(2, "0")}/
+                          {String(items.length).padStart(2, "0")}
+                        </p>
+                        <ItemHeading
+                          className="h-display mt-3 text-[clamp(2rem,1rem+3vw,3.5rem)]"
+                          data-case-name
+                        >
+                          {item.name}
+                        </ItemHeading>
+                        <dl className="mt-8 border-t border-ink/10" data-sheet>
+                          <Row label="Settore">{item.sector}</Row>
+                          <Row label="Cosa abbiamo fatto">{item.work}</Row>
+                          <Row label="Sito">
+                            <a
+                              href={item.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="u-link inline-flex items-center gap-1.5 font-mono text-[14px] text-ink hover:text-viola"
+                              data-track="click_portfolio"
+                              data-track-cliente={item.name}
+                            >
+                              {item.domain}
+                              <ExternalIcon />
+                            </a>
+                          </Row>
+                        </dl>
+                      </div>
+                    </article>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        ))}
 
         <div className="border-t border-ink/10 pt-8" data-work-cta>
           <Button
