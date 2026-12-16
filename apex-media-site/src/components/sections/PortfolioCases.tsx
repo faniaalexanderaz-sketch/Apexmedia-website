@@ -243,7 +243,7 @@ export function PortfolioCases({ as: Heading = "h2" }: { as?: "h1" | "h2" }) {
             <a
               key={cat.id}
               href={`#cat-${cat.id}`}
-              className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-4 py-2 text-[14px] transition-colors hover:border-ink hover:bg-ink hover:text-white"
+              className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-4 py-2 text-[14px] transition-colors hover:border-ink hover:bg-ink hover:text-crema"
               data-track="click_portfolio_categoria"
               data-track-categoria={cat.label}
             >
@@ -343,20 +343,19 @@ export function PortfolioCases({ as: Heading = "h2" }: { as?: "h1" | "h2" }) {
                         <dl className="mt-8 border-t border-ink/10" data-sheet>
                           <Row label="Settore">{item.sector}</Row>
                           <Row label="Cosa abbiamo fatto">{item.work}</Row>
-                          <Row label="Sito">
-                            <a
-                              href={item.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="u-link inline-flex items-center gap-1.5 font-mono text-[14px] text-ink hover:text-viola"
-                              data-track="click_portfolio"
-                              data-track-cliente={item.name}
-                            >
-                              {item.domain}
-                              <ExternalIcon />
-                            </a>
-                          </Row>
                         </dl>
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-7 inline-flex min-h-14 items-center gap-3 border-2 border-ink bg-elettrico px-7 font-display text-[20px] leading-none text-crema shadow-[5px_5px_0_var(--ink)] transition-[transform,box-shadow] duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0_var(--ink)] active:translate-x-[5px] active:translate-y-[5px] active:shadow-none"
+                          data-track="click_portfolio"
+                          data-track-cliente={item.name}
+                          aria-label={`Visita il sito ${item.name} (si apre in una nuova scheda)`}
+                        >
+                          Visita il sito
+                          <ExternalIcon />
+                        </a>
                       </div>
                     </article>
                   </li>
