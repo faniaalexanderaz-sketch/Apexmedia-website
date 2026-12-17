@@ -102,3 +102,17 @@ def magnifier(w=300):
 
 def xmark(w=760, col=RED, th=70):
     return (flat(w, th, '', f'background:{col};border-radius:{th // 2}px'), flat(w, th, '', f'background:{col};border-radius:{th // 2}px'))
+
+# ---------------------------------------------------------------- 3D hero images (glossy clay renders, transparent PNG in assets/img)
+from PIL import Image as _Im
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+def IMG(name, w=520, depth=6, step=4, glow=None):
+    """a cut-out 3D render as a billboard with fake thickness (darker copies stacked backwards) and a soft drop shadow"""
+    iw, ih = _Im.open(_os.path.join(_HERE, '..', 'assets', 'img', name + '.png')).size
+    h = round(w * ih / iw)
+    g = f'drop-shadow(0 0 40px {glow}) ' if glow else ''
+    def lay(k):
+        f = f'filter:{g}drop-shadow(0 30px 40px rgba(0,0,0,0.55))' if k == 0 else 'filter:brightness(0.28)'
+        return f'<img src="assets/img/{name}.png" style="display:block;width:{w}px;height:{h}px;{f}">'
+    return layers(lay, n=depth, step=step)

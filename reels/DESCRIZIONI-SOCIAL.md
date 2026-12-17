@@ -3047,3 +3047,189 @@ Scrivi POST-IT e ti mando le frasi da scrivere sul biglietto.
 Fonte: Garner, Journal of Consumer Psychology, 2005. I biglietti del video (Marta, Luca) sono esempi.
 #marketing #psicologia #ecommerce #negozi #recensioni #imprenditori #apexmedia
 ```
+
+## 97. Germania 12%, Austria quasi 100%: decide la casella già spuntata (parola SCELTA) · 3D MOTION GRAPHICS
+
+Lo studio sulle scelte predefinite (Johnson e Goldstein, 2003). Hook: 12% contro quasi 100% già dal primo fotogramma. Il modulo per la donazione degli organi: in Germania devi mettere la crocetta per dire sì, in Austria sei già dentro e la crocetta serve per dire no. Le persone non scelgono: tengono quello che trovano già scelto. Poi l'uso nel lavoro (esempi): il barbiere che propone già "martedì alle 18, va bene?", il menù con il piatto consigliato già indicato. Limite: le caselle già spuntate per pagamenti extra sono vietate, la scelta predefinita deve essere nell'interesse del cliente. Voce maschile, immagini 3D, un taglio ogni 1-1,5 secondi. 55 s, loop. File: `apex-scelta/renders/apex-scelta-9x16.mp4`.
+
+Fonte: Johnson, E. J. e Goldstein, D. (2003). "Do Defaults Save Lives?". Science, 302(5649), 1338-1339. Nella figura 2 dello studio: Germania 12% di consenso, Austria 99,98%. Tra i Paesi con il "sì" predefinito e quelli con il "no" predefinito la differenza è di quasi 60 punti percentuali. Nota legale: nell'Unione europea il consenso a pagamenti extra non può essere dato con caselle già spuntate (Direttiva 2011/83/UE sui diritti dei consumatori, art. 22).
+
+**TikTok**
+```text
+Germania e Austria. Paesi vicini, stessa cultura. Donatori di organi: 12% contro quasi 100%. Cambia solo una casella sul modulo. Scrivi SCELTA e ti mando esempi per il tuo lavoro.
+#marketing #psicologia #vendite #apexmedia
+```
+
+**Instagram**
+```text
+Germania e Austria. Paesi vicini, stessa cultura.
+In Germania è donatore di organi il 12% delle persone. In Austria quasi il 100%.
+
+Com'è possibile? La differenza è nel modulo.
+In Germania devi mettere la crocetta per dire sì.
+In Austria sei già dentro: la crocetta serve per dire no.
+
+Lo hanno studiato Eric Johnson e Daniel Goldstein, pubblicato su Science nel 2003.
+Le persone non scelgono. Tengono quello che trovano già scelto.
+
+Come usarlo nel tuo lavoro:
+1. Quando un cliente prenota, proponi già un orario: "martedì alle 18, va bene?".
+2. Nel menù indica già il piatto consigliato.
+3. Rendi facile la scelta migliore: mettila come prima opzione.
+
+Attenzione: le caselle già spuntate per far pagare cose in più sono vietate. La scelta già pronta deve essere nell'interesse del cliente.
+
+Tu cosa fai trovare già scelto ai tuoi clienti? Scrivilo nei commenti.
+
+Scrivi SCELTA e ti mando esempi per il tuo lavoro.
+
+Fonte: Johnson e Goldstein, Science, 2003. Barbiere e menù del video sono esempi.
+#marketing #psicologia #vendite #negozi #ristoranti #imprenditori #apexmedia
+```
+
+## 98. Prima un adesivo, poi il cartello: dal 17% al 76% di sì (parola PASSO) · 3D MOTION GRAPHICS
+
+Lo studio del "piede nella porta" (Freedman e Fraser, 1966). Hook: il cartello enorme "Guida con prudenza" e 17% contro 76% già dal primo fotogramma. Chiesto subito, dice sì il 17%. A chi due settimane prima aveva accettato una cosa piccola (un adesivo di pochi centimetri), il 76%. Dopo un piccolo sì, dire sì è più facile. Poi l'uso su Instagram (esempio): non chiedere subito di comprare, prima una cosa piccola (salva il post, rispondi alla storia, vieni a provare), poi la richiesta grande. Voce maschile, immagini 3D, un taglio ogni 1-1,5 secondi. 55 s, loop. File: `apex-passo/renders/apex-passo-9x16.mp4`.
+
+Fonte: Freedman, J. L. e Fraser, S. C. (1966). "Compliance without pressure: The foot-in-the-door technique". Journal of Personality and Social Psychology, 4(2), 195-202. Palo Alto, California: il 16,7% accetta il cartello grande chiesto da solo, il 76% dopo aver accettato due settimane prima un piccolo adesivo sulla sicurezza stradale. Nota: studi successivi trovano un effetto in media più piccolo e non sempre presente (es. Gamian-Wilk e Dolinski, 2020); funziona meglio quando le due richieste sono sullo stesso tema.
+
+**TikTok**
+```text
+Un cartello enorme in giardino. Chiesto subito: sì il 17%. Chiesto dopo un piccolo adesivo: 76%. Il piede nella porta. Scrivi PASSO e ti mando la scaletta in 3 passi.
+#marketing #psicologia #instagram #apexmedia
+```
+
+**Instagram**
+```text
+Ti chiedo di piantare in giardino un cartello enorme e brutto: "Guida con prudenza". Accetti?
+Su 100 persone, dicono sì in 17.
+
+Ad altre persone, due settimane prima, chiedono una cosa piccola: un adesivo di pochi centimetri. Poi il cartello enorme.
+Dicono sì in 76.
+
+California, 1966. Gli psicologi Jonathan Freedman e Scott Fraser lo chiamano "il piede nella porta": dopo un piccolo sì, una persona dice sì più facilmente.
+
+Come usarlo nel tuo lavoro:
+1. Su Instagram non chiedere subito di comprare.
+2. Chiedi prima una cosa piccola: salva il post, rispondi alla storia, vieni a provare.
+3. Poi la richiesta grande è più facile. Stesso tema, un passo alla volta.
+
+Tu cosa chiedi per primo ai tuoi clienti? Scrivilo nei commenti.
+
+Scrivi PASSO e ti mando la scaletta in 3 passi.
+
+Fonte: Freedman e Fraser, Journal of Personality and Social Psychology, 1966. Gli studi successivi trovano un effetto più piccolo: è una spinta, non una garanzia. Il post del video è un esempio.
+#marketing #psicologia #instagram #socialmedia #vendite #imprenditori #apexmedia
+```
+
+## 99. Ricordiamo come finisce, non quanto dura (parola FINALE) · 3D MOTION GRAPHICS
+
+Lo studio dell'acqua gelata (Kahneman e colleghi, 1993). Hook: il secchio di acqua gelata e 60 contro 90 secondi già dal primo fotogramma. Prima prova: mano nell'acqua a 14 gradi per 60 secondi. Seconda prova: gli stessi 60 secondi più altri 30 con l'acqua un po' meno fredda. Dura di più e fa più male, eppure 22 persone su 32 scelgono di ripetere la seconda. Il cervello non fa la media: ricorda il momento più forte e come finisce. Poi l'uso nel locale (esempio): cena perfetta ma 20 minuti per il conto, ed è quello che ricordano. Cura la fine: conto subito, saluto sulla porta, un grazie il giorno dopo. Voce maschile, immagini 3D, un taglio ogni 1-1,5 secondi. 49 s, loop. File: `apex-finale/renders/apex-finale-9x16.mp4`.
+
+Fonte: Kahneman, D., Fredrickson, B. L., Schreiber, C. A. e Redelmeier, D. A. (1993). "When More Pain Is Preferred to Less: Adding a Better End". Psychological Science, 4(6), 401-405. 32 partecipanti, acqua a 14 °C per 60 s; nella prova lunga altri 30 s con l'acqua che sale a circa 15 °C. 22 su 32 scelgono di ripetere la prova lunga (calcolo dai dati dello studio: 17 su 21 tra chi sentiva il fastidio calare, più 5 degli altri 11). Kahneman ha ricevuto il Nobel per l'economia nel 2002.
+
+**TikTok**
+```text
+Mano nell'acqua gelata. 60 secondi, oppure 90 con la fine un po' meno fredda. 22 persone su 32 scelgono quella più lunga. Conta come finisce. Scrivi FINALE e ti mando 5 idee per chiudere in bellezza.
+#marketing #psicologia #ristoranti #apexmedia
+```
+
+**Instagram**
+```text
+Mano nell'acqua gelata.
+Prima prova: 60 secondi.
+Seconda prova: gli stessi 60 secondi, più altri 30 con l'acqua un po' meno fredda.
+
+Quale ripeteresti? La seconda dura di più e fa più male.
+Eppure 22 persone su 32 scelgono la seconda.
+
+Lo studio è di Daniel Kahneman e colleghi, 1993. Kahneman ha poi vinto il Nobel.
+Il cervello non fa la media. Ricorda il momento più forte e come finisce.
+
+Come usarlo nel tuo locale:
+1. La cena è perfetta, ma alla fine aspetti 20 minuti per il conto: ricordi quello.
+2. Porta il conto subito.
+3. Saluta sulla porta.
+4. Manda un grazie il giorno dopo.
+
+Come finisce l'esperienza da te? Scrivilo nei commenti.
+
+Scrivi FINALE e ti mando 5 idee per chiudere in bellezza.
+
+Fonte: Kahneman, Fredrickson, Schreiber e Redelmeier, Psychological Science, 1993. La cena del video è un esempio.
+#marketing #psicologia #ristoranti #esperienzacliente #negozi #imprenditori #apexmedia
+```
+
+## 100. Lo stesso biscotto sembra più buono se ne restano due (parola ULTIMI) · 3D MOTION GRAPHICS
+
+Lo studio dei barattoli di biscotti (Worchel e colleghi, 1975). Hook: due barattoli affiancati, 10 biscotti contro 2, già dal primo fotogramma. Il biscotto preso dal barattolo quasi vuoto sembra più buono. Stesso biscotto. E quando il barattolo passa da 10 a 2 davanti agli occhi, sembra ancora più buono. Quello che sta finendo lo vogliamo. Poi l'uso nel negozio (esempi): "torte, ne restano 4 oggi", "sabato, 3 posti liberi". Limite: deve essere vero, altrimenti il cliente se ne accorge e non ti crede più. Voce maschile, immagini 3D, un taglio ogni 1-1,5 secondi. 51 s, loop. File: `apex-ultimi/renders/apex-ultimi-9x16.mp4`.
+
+Fonte: Worchel, S., Lee, J. e Adewole, A. (1975). "Effects of supply and demand on ratings of object value". Journal of Personality and Social Psychology, 32(5), 906-914. I biscotti del barattolo con 2 sono giudicati più desiderabili di quelli del barattolo con 10; il passaggio da 10 a 2 alza ancora di più il giudizio.
+
+**TikTok**
+```text
+Due barattoli. Uno con 10 biscotti, uno con 2. Stesso biscotto, ma quello del barattolo quasi vuoto sembra più buono. Scrivi ULTIMI e ti mando frasi pronte.
+#marketing #psicologia #negozi #apexmedia
+```
+
+**Instagram**
+```text
+Due barattoli di biscotti. Uno pieno, con 10. Uno quasi vuoto, con 2.
+Le persone assaggiano: il biscotto del barattolo quasi vuoto sembra più buono.
+Stesso biscotto.
+
+Lo studio è dello psicologo Stephen Worchel, 1975.
+E c'è di più: quando il barattolo passava da 10 a 2 davanti ai loro occhi, i biscotti sembravano ancora più buoni.
+Quello che sta finendo, lo vogliamo.
+
+Come usarlo nel tuo lavoro:
+1. "Torte: ne restano 4 oggi."
+2. "Sabato: 3 posti liberi."
+3. Dillo nelle storie.
+
+Ma deve essere vero. Se dici "ultimi" e non è vero, il cliente se ne accorge e non ti crede più.
+
+Tu come comunichi i posti o i pezzi che restano? Scrivilo nei commenti.
+
+Scrivi ULTIMI e ti mando frasi pronte.
+
+Fonte: Worchel, Lee e Adewole, Journal of Personality and Social Psychology, 1975. Torte e posti del video sono esempi.
+#marketing #psicologia #negozi #pasticceria #vendite #imprenditori #apexmedia
+```
+
+## 101. Il primo prezzo che vedi decide quanto paghi (parola PREZZO) · 3D MOTION GRAPHICS
+
+Lo studio dell'ancoraggio (Ariely, Loewenstein e Prelec, 2003). Hook: la bottiglia di vino e 9 $ contro 28 $ già dal primo fotogramma. Al MIT di Boston 55 studenti scrivono le ultime due cifre del numero di previdenza sociale, poi fanno un'offerta per lo stesso vino: chi ha cifre basse offre circa 9 dollari, chi ha cifre alte circa 28. Tre volte tanto. Il primo numero che vedi diventa il metro. Poi l'uso nel listino (esempio): non partire dal servizio più economico, parti dal più alto, il completo a 120 €, e i 60 € sembrano giusti. Voce maschile, immagini 3D, un taglio ogni 1-1,5 secondi. 51 s, loop. File: `apex-prezzo/renders/apex-prezzo-9x16.mp4`.
+
+Fonte: Ariely, D., Loewenstein, G. e Prelec, D. (2003). "'Coherent Arbitrariness': Stable Demand Curves Without Stable Preferences". The Quarterly Journal of Economics, 118(1), 73-105, tabella I. 55 studenti MBA del MIT Sloan. Vino medio: 8,64 $ per chi aveva le cifre più basse (quintile inferiore) contro 27,91 $ per chi aveva le più alte (quintile superiore). Nello stesso studio, una tastiera senza fili: 16,09 $ contro 55,64 $.
+
+**TikTok**
+```text
+Pensa alle ultime due cifre del tuo numero di telefono. Ora: quanto pagheresti questo vino? Al MIT chi aveva cifre basse ha offerto 9 dollari, chi le aveva alte 28. Stesso vino. Scrivi PREZZO e ti mando come ordinare il listino.
+#marketing #psicologia #prezzi #apexmedia
+```
+
+**Instagram**
+```text
+Pensa alle ultime due cifre del tuo numero di telefono. Fatto?
+Ora: quanto pagheresti questa bottiglia di vino?
+
+Al MIT di Boston 55 studenti scrivono le ultime due cifre del loro numero di previdenza sociale. Poi fanno un'offerta per lo stesso vino.
+Chi ha cifre basse offre circa 9 dollari. Chi le ha alte circa 28.
+Stessa bottiglia. Tre volte tanto.
+
+Lo studio è di Dan Ariely e colleghi, 2003.
+Un numero a caso decide il prezzo. Si chiama effetto ancora: il primo numero che vedi diventa il metro.
+
+Come usarlo nel tuo listino:
+1. Non partire dal servizio più economico: fa sembrare caro tutto il resto.
+2. Fai il contrario: parti dal più alto, il servizio completo a 120 €.
+3. Così i 60 € sembrano giusti.
+
+Tu da quale prezzo parte il tuo listino? Scrivilo nei commenti.
+
+Scrivi PREZZO e ti mando come ordinare il tuo listino.
+
+Fonte: Ariely, Loewenstein e Prelec, The Quarterly Journal of Economics, 2003. Il listino del video è un esempio.
+#marketing #psicologia #prezzi #listino #vendite #imprenditori #apexmedia
+```
