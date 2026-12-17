@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import { Container } from "@/components/ui/Container";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { site } from "@/data/site";
@@ -113,29 +113,34 @@ export function Videocall() {
     vai(2);
   };
 
-  const invia = (ev: FormEvent<HTMLFormElement>) => {
-    ev.preventDefault();
-    if (nome.trim().length < 2) return setErrore("Scrivi il tuo nome.");
-    if (attivita.trim().length < 2)
+  // Messaggio già scritto per WhatsApp: il tasto finale è un link vero a wa.me
+  // (non window.open), così si apre anche dai browser dentro Instagram e Facebook.
+  const testo = [
+    `Ciao Apex, sono ${nome.trim()} di ${attivita.trim()}.`,
+    `Vorrei prenotare la videochiamata gratuita di ${DURATA}.`,
+    `Mi serve: ${brevi.join(", ")}.`,
+    `Quando: ${quando}.`,
+    `Come: ${nomeMezzo}.`,
+  ].join(" ");
+  const linkWhatsapp = `${site.whatsappUrl}?text=${encodeURIComponent(testo)}`;
+
+  const invia = (ev: MouseEvent<HTMLAnchorElement>) => {
+    if (nome.trim().length < 2) {
+      ev.preventDefault();
+      return setErrore("Scrivi il tuo nome.");
+    }
+    if (attivita.trim().length < 2) {
+      ev.preventDefault();
       return setErrore("Scrivi che attività hai.");
-    const testo = [
-      `Ciao Apex, sono ${nome.trim()} di ${attivita.trim()}.`,
-      `Vorrei prenotare la videochiamata gratuita di ${DURATA}.`,
-      `Mi serve: ${brevi.join(", ")}.`,
-      `Quando: ${quando}.`,
-      `Come: ${nomeMezzo}.`,
-    ].join(" ");
+    }
+    setErrore("");
     track("videochiamata_prenotata", {
       esigenze: esigenze.join(","),
       mezzo,
       orario,
     });
-    setInviata(true);
-    window.open(
-      `${site.whatsappUrl}?text=${encodeURIComponent(testo)}`,
-      "_blank",
-      "noopener",
-    );
+    // Il link si apre; la schermata "Fatto" arriva un attimo dopo, senza bloccare il tocco
+    window.setTimeout(() => setInviata(true), 300);
   };
 
   const passi = ["Di cosa hai bisogno", "Quando ti va bene", "Chi sei"];
@@ -210,14 +215,14 @@ export function Videocall() {
                   </p>
                   <div className="mt-6 flex flex-wrap gap-3">
                     <a
-                      href={site.whatsappUrl}
+                      href={linkWhatsapp}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="pf-tasto bg-prato text-ink"
                       data-track="click_whatsapp"
                       data-track-posizione="videochiamata-fatto"
                     >
-                      <WhatsAppIcon /> Apri WhatsApp
+                      <WhatsAppIcon /> Non si è aperto? Tocca qui
                     </a>
                     <button
                       type="button"
@@ -354,7 +359,7 @@ export function Videocall() {
                   </div>
                 </div>
               ) : (
-                <form onSubmit={invia} noValidate>
+                <div>
                   <h3
                     ref={titolo}
                     tabIndex={-1}
@@ -392,19 +397,23 @@ export function Videocall() {
                   </div>
                   <Errore testo={errore} />
                   <div className="mt-6 flex flex-wrap items-center gap-4">
-                    <button
-                      type="submit"
+                    <a
+                      href={linkWhatsapp}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={invia}
                       className="inline-flex min-h-16 items-center gap-3 border-2 border-ink bg-lime px-6 font-display text-[22px] uppercase leading-none text-ink shadow-[5px_5px_0_var(--ink)] transition-transform hover:-translate-y-0.5 sm:px-8 sm:text-[26px]"
                     >
-                      Prenota la videochiamata <span aria-hidden="true">→</span>
-                    </button>
+                      <WhatsAppIcon size={24} />
+                      Prenota su WhatsApp <span aria-hidden="true">→</span>
+                    </a>
                     <Indietro onClick={() => vai(1)} />
                   </div>
                   <p className="mt-4 text-[14px] text-ink/60">
                     Si apre WhatsApp con la richiesta già scritta. Nessun dato
                     viene salvato qui.
                   </p>
-                </form>
+                </div>
               )}
             </div>
           </div>
