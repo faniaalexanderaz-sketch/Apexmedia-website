@@ -3095,7 +3095,7 @@ Fonte: Freedman, J. L. e Fraser, S. C. (1966). "Compliance without pressure: The
 
 **TikTok**
 ```text
-Un cartello enorme in giardino. Chiesto subito: sì il 17%. Chiesto dopo un piccolo adesivo: 76%. Il piede nella porta. Scrivi PASSO e ti mando la scaletta in 3 passi.
+Un cartello enorme in giardino. Chiesto subito: sì il 17%. Chiesto dopo un piccolo adesivo: 76%. Il piede nella porta. Scrivi PASSO e ti mando la scaletta dei 3 sì.
 #marketing #psicologia #instagram #apexmedia
 ```
 
@@ -3116,7 +3116,7 @@ Come usarlo nel tuo lavoro:
 
 Tu cosa chiedi per primo ai tuoi clienti? Scrivilo nei commenti.
 
-Scrivi PASSO e ti mando la scaletta in 3 passi.
+Scrivi PASSO e ti mando la scaletta dei 3 sì.
 
 Fonte: Freedman e Fraser, Journal of Personality and Social Psychology, 1966. Gli studi successivi trovano un effetto più piccolo: è una spinta, non una garanzia. Il post del video è un esempio.
 #marketing #psicologia #instagram #socialmedia #vendite #imprenditori #apexmedia
