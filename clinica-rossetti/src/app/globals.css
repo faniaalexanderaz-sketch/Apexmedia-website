@@ -2251,3 +2251,73 @@ html[data-ingresso="fatto"] .ingresso {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Cursore discreto: solo mouse, mai nei campi di testo né nel calendario. */
+.cursore {
+  display: none;
+}
+html[data-cursore] .cursore {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  color: var(--grafite);
+}
+.cursore span {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: currentColor;
+  opacity: 0;
+  transform: scale(0.22);
+  transition:
+    transform 0.4s var(--posa),
+    background-color 0.25s ease,
+    opacity 0.2s ease;
+}
+.cursore[data-visibile="1"] span {
+  opacity: 1;
+}
+.cursore[data-stato="sopra"] span {
+  transform: scale(1);
+  background-color: transparent;
+}
+.cursore[data-stato="trascina"] span {
+  transform: scale(1.35);
+  background-color: transparent;
+  border-style: dashed;
+}
+.cursore[data-stato="spento"] span {
+  opacity: 0.35;
+}
+.cursore[data-premuto="1"] span {
+  transform: scale(0.18);
+}
+.cursore[data-stato="sopra"][data-premuto="1"] span,
+.cursore[data-stato="trascina"][data-premuto="1"] span {
+  transform: scale(0.82);
+}
+.cursore[data-stato="nascosto"] span {
+  opacity: 0;
+}
+html[data-cursore] *,
+html[data-cursore] canvas {
+  cursor: none !important;
+}
+html[data-cursore] :is(input:not([type="radio"]):not([type="checkbox"]), textarea) {
+  cursor: text !important;
+}
+html[data-cursore] :is(select, dialog, dialog *) {
+  cursor: auto !important;
+}
+html[data-cursore] dialog :is(button, a[href], label) {
+  cursor: pointer !important;
+}

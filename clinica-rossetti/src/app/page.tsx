@@ -1,4 +1,5 @@
 import { Calendario } from "@/components/Calendario";
+import { Cursore } from "@/components/Cursore";
 import { Guscio } from "@/components/Guscio";
 import { Ingresso } from "@/components/Ingresso";
 import { LineaDelTempo } from "@/components/LineaDelTempo";
@@ -20,6 +21,7 @@ export default function Pagina() {
         <Prenota />
       </Guscio>
       <Calendario />
+      <Cursore />
     </StatoProvider>
   );
 }
