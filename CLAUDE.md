@@ -488,3 +488,19 @@ in `gruccia/data/` (home in `natale.ts`), test con `npm test`. Font SOLO Bellefa
 rosso #9A1A1F (testo avorio sopra), avorio #F4F1EA, nero #0F0F0E, tortora #A39B90, ottone #8A7550 solo cornici.
 Foto Higgsfield (prompt in `CREDITS.md`, Natale in `foto/natale-*`). Disclaimer "Attività e collezione non
 reali", `noindex`. Progetto Vercel `apex-demo-gruccia` (root directory `gruccia`), nel portfolio (slug `gruccia`).
+
+## Ghilardi Viaggi (`ghilardi-viaggi/`)
+
+Demo per il portfolio: agenzia di viaggi inventata ad Alessandria (piazza Garibaldi 31, dal 1986; consulenti Laura
+Ghilardi, Stefano Ricci, Martina Bosio). "Il sito è il passaporto": copertina in tela bordeaux con il nome in oro che si
+apre (R3F, scena in `src/components/scena/`), 18 pagine HTML posate sopra la carta 3D (`src/lib/misure.ts`), doppia
+pagina sul computer e pagina singola con swipe e frecce sul telefono, 8 linguette come indice, 8 destinazioni come
+timbri che aprono il viaggio nella pagina accanto, preventivo in 5 passi + contatti, appuntamento con .ics, lista nozze
+a quote. Macchina del libro in `src/lib/libro.ts`; durante il volo la scena usa le istantanee in
+`public/istantanee/` (rifarle con `node scripts/istantanee.cjs` dopo ogni modifica visibile a una pagina).
+Fallback statico (`?statico=1`, niente WebGL, movimento ridotto) e pagine in colonna con zoom forte. Niente database:
+localStorage `ghilardi-viaggi-demo`. Leggi `ghilardi-viaggi/README.md` prima di toccarlo. Contenuti SOLO in
+`ghilardi-viaggi/data/`, test con `npm test`. Font SOLO Petrona, Cutive Mono e Stardos Stencil (solo timbri).
+Colori: carta #EFEBE2, blu #1F3557, bordeaux #5C1F24, oro #B49654, feltro #0F131A. Foto solo Pexels con un preset
+unico (`CREDITS.md`). Disclaimer "Sito dimostrativo realizzato da Apex Media. Attività, persone e prodotti non reali.",
+`noindex`. Progetto Vercel `apex-demo-ghilardi-viaggi` (root directory `ghilardi-viaggi`).

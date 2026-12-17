@@ -1,0 +1,382 @@
+{
+ "giappone-paesaggio": {
+  "w": 2400,
+  "h": 1603,
+  "sfoc": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAwCdASoUAA0APu1iqk2ppaQiMAgBMB2JYwDE2CGI6wArglpWrUAA/NDrBGW3pRLwzuuk1paUWkWVG+0RqDmqRjW4AP7EgziMbZFecwUB03wB/8Eti+g6ywikrWtEdI4yRTKTvBAAAA==",
+  "alt": "Tetti di Kyoto visti da un tempio con padiglione rosso, colline sullo sfondo e cielo velato",
+  "luogo": "Kyoto, Giappone",
+  "autore": "Satoshi Hirayama",
+  "autoreUrl": "https://www.pexels.com/@satoshi/",
+  "fonte": "https://www.pexels.com/photo/7570844/"
+ },
+ "giappone-dettaglio": {
+  "w": 2400,
+  "h": 3600,
+  "sfoc": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAAAwBQCdASoUAB4APu1qrFEppaQiqAqpMB2JZQC/ODSpUF9gM9iIaUAHq3ps6/HYI2LAYAD+7UVKZdYri11W786AcJN2+eLQQw+yTrtTJhjYpskp3mvtGJX45sT72dfjSGRAaP3QmhxMYTIw2KFSsNTO77p7d4dQoncqVaPlbHH3/poQcUG3CqFwnfd6f+8rWFyPhjgcJImxzo0KAxYLbNZLkwXrToPiO/y4wO1rgAA=",
+  "alt": "Angolo del tetto di un tempio giapponese visto dal basso: travi in legno e tegole scure",
+  "luogo": null,
+  "autore": "JUNLIN ZOU",
+  "autoreUrl": "https://www.pexels.com/@fangyuanzhiwai/",
+  "fonte": "https://www.pexels.com/photo/30689148/"
+ },
+ "giappone-cibo": {
+  "w": 2400,
+  "h": 3600,
+  "sfoc": "data:image/webp;base64,UklGRg4BAABXRUJQVlA4IAIBAAAwBgCdASoUAB4APu1iqE2ppaOiMAgBMB2JYgCo+AoZ4Hu3QeFZskyVXQVMhJQne45c7k/gAOZnIzIAAP6/m2+nIBv65a8jSJ+Zmt52R5JhQtKnPTb9mp/8Fwlkqqkf1AoDbsLXa9Tlp9ufi3PZoxPx1kInwo3weYHA3DY2IxRQFj2PMQu/TwVAGSWBpzKs2tXOj8CD/B8vPhzeUcUHQ5E6IZ/vohmcifRJXK3ZVeCX7T3q38TP5E3D4H2H0UOVawqcEvJZ9wSArq/jPNwXAmjNtOW62Mr/shUdQJ8aki/dCYvgoqYIm2Z8RQ24Yx44n5t+8ZCgpD0l4Qz0dboq26/3eAA=",
+  "alt": "Mastelli di verdure fermentate su un banco di mercato a Kyoto, con cartellini dei prezzi",
+  "luogo": "Kyoto, Giappone",
+  "autore": "Eva Bronzini",
+  "autoreUrl": "https://www.pexels.com/@eva-bronzini/",
+  "fonte": "https://www.pexels.com/photo/5780313/"
+ },
+ "giappone-persone": {
+  "w": 2400,
+  "h": 1600,
+  "sfoc": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JQBYdgoZ60taLYM4IcYQAAMtJBtIetaRRa/D2nNsWWsekJrZnB7YhAhk/iF1cs/SQIT0EOyxF7/IqQDbSItIWuIw7blFPFyFZnAcGbaY9ln/1EWxNZ34pWcEQEOAAAAA=",
+  "alt": "Due donne in kimono di spalle camminano lungo una via di Kyoto tra case di legno",
+  "luogo": "Kyoto, Giappone",
+  "autore": "Ryutaro Tsukata",
+  "autoreUrl": "https://www.pexels.com/@ryutaro/",
+  "fonte": "https://www.pexels.com/photo/5745824/"
+ },
+ "islanda-paesaggio": {
+  "w": 2400,
+  "h": 1600,
+  "sfoc": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoUAA0APu1iqk2ppaQiMAgBMB2JZwAAXAT/HYock7hqk4cAAP61gwpP2zxsiLBQuZtS2wQYLNexYaajlLlld6s7UW1jf8+/wYIJvSq6JBSB4AAA",
+  "alt": "Strada asfaltata vuota che sale verso un pendio verde coperto dalla nebbia, in Islanda",
+  "luogo": "Islanda",
+  "autore": "Mads Thomsen",
+  "autoreUrl": "https://www.pexels.com/@madsdonald/",
+  "fonte": "https://www.pexels.com/photo/2739013/"
+ },
+ "islanda-dettaglio": {
+  "w": 2400,
+  "h": 3600,
+  "sfoc": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAADQBACdASoUAB4APu1mq0+ppSOiMBgIATAdiWkAABr7Za/MSXGmDoNKHyw6W8jvBAD+e83JYhVKHayLJx/76kMAvmNf13sSQp5x4KhZLZXP9WTYj7pDEqc0UpBPqUNS4iDtzW/vvhY7OeIjQqz5GwEi16PNxQsKZFC0AmNZ+kg0jkqeItLLZxpw3VaS27/X/p83UBBL+vigTmnHjOjtzSdE4zLL2TkkmUbRf4AA",
+  "alt": "Colonne di basalto grigio sopra la sabbia nera di una spiaggia islandese",
+  "luogo": "Islanda",
+  "autore": "Laura Paredis",
+  "autoreUrl": "https://www.pexels.com/@laura-paredis-1047081/",
+  "fonte": "https://www.pexels.com/photo/20458518/"
+ },
+ "islanda-cibo": {
+  "w": 2400,
+  "h": 1600,
+  "sfoc": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JZwCw7CHot9WpSTcyVcmgAP7nZxtiriFPzqd7c8RSV0t3NAhOxFXsf7bAbbdFLxMHp8ff9pYXcPRC07cxYQBFDQAwe7gtU7PisMLrpT52JrAA",
+  "alt": "Moka su un fornello da campeggio appoggiato a una roccia, con una tazza smaltata accanto",
+  "luogo": null,
+  "autore": "Taryn Elliott",
+  "autoreUrl": "https://www.pexels.com/@taryn-elliott/",
+  "fonte": "https://www.pexels.com/photo/8052670/"
+ },
+ "islanda-persone": {
+  "w": 2400,
+  "h": 1601,
+  "sfoc": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAwCdASoUAA0APu1mqk4ppaOiMAgBMB2JZwDKAB0zL/v9xC8GQAD+7Z4zCUmXTXzkhHB3n7xYJyxh0KY7y3WQ1iwkJqeqydDt4jLDjMGCLMAA",
+  "alt": "Una persona con giacca rossa, lontana, su una spiaggia di sabbia nera sotto la nebbia",
+  "luogo": null,
+  "autore": "ArtHouse Studio",
+  "autoreUrl": "https://www.pexels.com/@arthousestudio/",
+  "fonte": "https://www.pexels.com/photo/4641110/"
+ },
+ "puglia-paesaggio": {
+  "w": 2400,
+  "h": 1600,
+  "sfoc": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACwAwCdASoUAA0APu1iqk4ppaQiMAgBMB2JYwC7AB6JDO0IwMRagAD+5+xOxTvqizm1WYY7OG7PRG7m7+NIMGLiK1SgR0GmqKguyrzIxdZUUq6Xymr++dW2ngFcxJ3O+2ePnuvPwcK3zKWOpj5lKI1gsm1V9T9KgAA=",
+  "alt": "I Sassi di Matera con il campanile della cattedrale sotto un cielo velato",
+  "luogo": "Matera, Italia",
+  "autore": "AXP Photography",
+  "autoreUrl": "https://www.pexels.com/@axp-photography-500641970/",
+  "fonte": "https://www.pexels.com/photo/30417077/"
+ },
+ "puglia-dettaglio": {
+  "w": 2400,
+  "h": 3267,
+  "sfoc": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAABwBQCdASoUABsAPu1kqk+ppSOiMBgIATAdiWcAxNswiND9kjn0Fj/NjcEDTiIN4t249OGIAP6N+htet2P46PDnVE6cFfec4jQ1PbfV9WvhwKgg39my115dk/hUQzee8xF+3qbxMs5S1IYMQsQHuJQP43jZcIVivuwnESlMjXU/0TUbD4VL0SE0BM9SlbB/k4tjNgphzKt8I/cXrc+J+TxBRbXrtZuKI969hH9OkXJN3PBqAXAjS/IQW/OAAA==",
+  "alt": "Vecchia porta di legno a due ante in una facciata con intonaco scrostato",
+  "luogo": null,
+  "autore": "Abdus Samad Mahkri",
+  "autoreUrl": "https://www.pexels.com/@abdus-samad-mahkri-1624305361/",
+  "fonte": "https://www.pexels.com/photo/35562444/"
+ },
+ "puglia-cibo": {
+  "w": 2400,
+  "h": 1600,
+  "sfoc": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAwBACdASoUAA0APu1iqU2ppaOiMAgBMB2JYwCdAYu4ma+GoDvvWsPFzyAAyvMxhVlUPtmCCoZ6WvmyYR0yQQBnknA2uUNHc4jwS9jXLGzSSfKWYYWp5om6bn/lAG8mpW/Et09Lih4IpQTx/tDHe0rSIL52zT1LaIXFasDsL8TGfkOu8CJY1FFdvaSO1pPhRKZ8lHKnJfULCcgA",
+  "alt": "Cavatelli di pasta fresca stesi ad asciugare su un piano infarinato, ripresi da vicino",
+  "luogo": null,
+  "autore": "Anna Guerrero",
+  "autoreUrl": "https://www.pexels.com/@anna-guerrero-788383/",
+  "fonte": "https://www.pexels.com/photo/2998955/"
+ },
+ "puglia-persone": {
+  "w": 2400,
+  "h": 1601,
+  "sfoc": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JYwAAVJAmqkBXnlch6mAA4gN+8PxKYX+H2xvtHDcB7FAJ8qTR8iFHylmOU5AwcI9ZNvL4MgEMxOSKOLTDP26yFG/yqe4rNC0hc+jTB8bEufmpKhPtbw6aAAA=",
+  "alt": "Bagnanti visti dall'alto sulla spiaggia di Lama Monachile, tra le scogliere di Polignano a Mare",
+  "luogo": "Polignano a Mare, Puglia, Italia",
+  "autore": "Josh Withers",
+  "autoreUrl": "https://www.pexels.com/@hellojoshwithers/",
+  "fonte": "https://www.pexels.com/photo/17697727/"
+ },
+ "fiordi-paesaggio": {
+  "w": 2400,
+  "h": 1600,
+  "sfoc": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JZwDDO3gAm2jjlcA2+ziM4AD4sHWMVxmO+v9FCxuOrY9YXc6RKXud9kGp5e5zqYx4B5KR7tvHSm1uk/RZjR2qI4SmutEAAAA=",
+  "alt": "Fiordo norvegese tra versanti boscosi, con nuvole basse sulle cime",
+  "luogo": "Norvegia",
+  "autore": "Zachary Baltimore",
+  "autoreUrl": "https://www.pexels.com/@zachary-baltimore-2152307015/",
+  "fonte": "https://www.pexels.com/photo/32129229/"
+ },
+ "fiordi-dettaglio": {
+  "w": 2400,
+  "h": 1602,
+  "sfoc": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQBACdASoUAA0APu1iqU2ppaQiMAgBMB2JZwDImCFsFkKqzjQ3FFokgAD+sUhloT7jnUHNVebxK4y31YMJjx+VmBuJSk5IuNka5kJ1epoNACpt8BwCCiZYXGSrxstnjQi6jAAA",
+  "alt": "Cima d'ormeggio annodata a una galloccia sul ponte bianco di un'imbarcazione",
+  "luogo": null,
+  "autore": "Gunnar Ridderström",
+  "autoreUrl": "https://www.pexels.com/@gunnar-ridderstrom-2700496/",
+  "fonte": "https://www.pexels.com/photo/4253990/"
+ },
+ "fiordi-cibo": {
+  "w": 2400,
+  "h": 1920,
+  "sfoc": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACQAwCdASoUABAAPu1iqU2ppaOiMAgBMB2JQBYdgu4AS1vNkl1YAP7c5tKY1RGVLI94LCRNPJzLmfEqavvGXwFlHKCydSUWFGbFb5OuB/3wNbCBt+JaD1RPBKb3Exb2bFrnXVfuT/wLIjFEJ2zXppd7jeqwwLbdFyJnc4WzkQ4y4yt0BgAAAA==",
+  "alt": "Girelle alla cannella in una scatola di cartone, riprese da vicino",
+  "luogo": null,
+  "autore": "Federica Gioia",
+  "autoreUrl": "https://www.pexels.com/@fedigioia/",
+  "fonte": "https://www.pexels.com/photo/17430536/"
+ },
+ "fiordi-persone": {
+  "w": 2400,
+  "h": 1600,
+  "sfoc": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACQAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JZwAAYfbFnVEAemRAAP7qqMA/HEWmIMSLEM+f+MRc9zRuHSlT+Ur+/ql+0lIltiVe+uxq/Z9GNeAqgC1975w/a1HbAAAA",
+  "alt": "Una persona, piccola nell'inquadratura, su una lastra di roccia sopra un fiordo, cielo coperto",
+  "luogo": "Norvegia",
+  "autore": "alleksana",
+  "autoreUrl": "https://www.pexels.com/@alleksana/",
+  "fonte": "https://www.pexels.com/photo/3922906/"
+ },
+ "marocco-paesaggio": {
+  "w": 2400,
+  "h": 1800,
+  "sfoc": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JQBWCP/wHAKfQ820AlkuAAP5VOD2Gl2/qY8viCtJllvydC2/ohhKXU7pkofpgQGJpW01z50OD0nSsTTG7zsJJW7UmNXLta28Lw2uKGuZAAA==",
+  "alt": "Valle coltivata tra le montagne dell'Atlante, in Marocco, sotto un cielo con nuvole",
+  "luogo": "Monti dell'Atlante, Marocco",
+  "autore": "Mohamed Khettouch",
+  "autoreUrl": "https://www.pexels.com/@medkhettouch/",
+  "fonte": "https://www.pexels.com/photo/37672167/"
+ },
+ "marocco-dettaglio": {
+  "w": 2400,
+  "h": 1600,
+  "sfoc": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JYgCdMoRwABcTxP3g8ALRQAD+cSPVlSyYlw20COXthwECU+7S4h5Z3NJF+ZTcp2DjsrIc+VaUdm/dR0c8Qib1yaYmQAAA",
+  "alt": "Particolare di una porta in legno con borchie e due battenti in ferro",
+  "luogo": null,
+  "autore": "Julia Volk",
+  "autoreUrl": "https://www.pexels.com/@julia-volk/",
+  "fonte": "https://www.pexels.com/photo/6397612/"
+ },
+ "marocco-cibo": {
+  "w": 2400,
+  "h": 1594,
+  "sfoc": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoUAA0APu1iqU2ppaQiMAgBMB2JaACpBf/gJuvTpi0c2hYyiAAA9l8E/ONdSM9vrxRBWVNnn5nPKaiDTqdiveVCwzh+rIIR6IxXkg5XCSrQNgDEpmvhyLkErel0C7qBHDY9mXgVqtMy+MSiI1GtOC/P7m+otx+ouhFv11k8oQJrQexYxGNHgAAA",
+  "alt": "Coni di spezie in secchi di latta su un banco del mercato di Marrakech",
+  "luogo": "Marrakech, Marocco",
+  "autore": "Piotr Arnoldes",
+  "autoreUrl": "https://www.pexels.com/@piotr-arnoldes-7862031/",
+  "fonte": "https://www.pexels.com/photo/6441186/"
+ },
+ "marocco-persone": {
+  "w": 2400,
+  "h": 3200,
+  "sfoc": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACQBACdASoUABsAPu1kq06ppaOiKA1RMB2JYx8AAABhHx8aCxfB4giaA7uxFQAA+XsU5Om5hm1Hd94sfH+kN9tOZT5/eYlXeSl88f3+SYYDle3fbhlnRBDc8sls4dR1ckfq387pjk8o+yRyPRiWeKV/ZsIohzdrdemnQFIAAAA=",
+  "alt": "Una persona di spalle in sella a un asino carico di ceste attraversa un passaggio in terra battuta",
+  "luogo": "Fès, Marocco",
+  "autore": "Francisco Paulo Chaimsohn",
+  "autoreUrl": "https://www.pexels.com/@francisco-paulo-chaimsohn-201797210/",
+  "fonte": "https://www.pexels.com/photo/11596775/"
+ },
+ "peru-paesaggio": {
+  "w": 2400,
+  "h": 1800,
+  "sfoc": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JZQDImCKqu/6EtWsfnjKhIAD+sioXq+beddpX7F+w5n6jIWbDlB5uKDg7pw6xD+jP83P5cUqDyoAA",
+  "alt": "Machu Picchu sotto un cielo coperto, con muri in pietra in primo piano e nuvole sulle cime",
+  "luogo": "Machu Picchu, Perù",
+  "autore": "Kaushik Mahadevan",
+  "autoreUrl": "https://www.pexels.com/@kaushik21/",
+  "fonte": "https://www.pexels.com/photo/19623203/"
+ },
+ "peru-dettaglio": {
+  "w": 2400,
+  "h": 3000,
+  "sfoc": "data:image/webp;base64,UklGRgQBAABXRUJQVlA4IPgAAACQBQCdASoUABkAPu1mqk+ppaOiMBgIATAdiWYAsQyT4LoJzMRri0rNex9sieOUuElmMOKxsADfsH89coY+yuAQNwtYdlAk2exLZlTrouS4AIXdYwkrNU+FfYr/23XJx4ER0EyAMxHYZCjD8XZZTdhcqFJEYmV7fpN2aYu5q5m2UVIWdaaLmyGR3NE68quYrqWhm6gl8kXhL5HxvclJ75dmoqWmnY3MtyUH9HrKR/4ZCWyxSpa0s4FKjVFZK9UdRt36gL65M4rYpWtTn4nj2F7/J5gmD0veFE+Cm+XHFgWuA1/Qd0XcRhNSdIkUo3u6w/KtX5qEjMZAAA==",
+  "alt": "Gomitoli di lana tinta e materie coloranti in cesti di vimini su un tessuto andino, a Cusco",
+  "luogo": "Cusco, Perù",
+  "autore": "Susan Flores",
+  "autoreUrl": "https://www.pexels.com/@susan-flores-232226967/",
+  "fonte": "https://www.pexels.com/photo/33027862/"
+ },
+ "peru-cibo": {
+  "w": 2400,
+  "h": 1636,
+  "sfoc": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADQBACdASoUAA4APu1iqU2ppaOiMAgBMB2JZgCdMoM20D95Fw+/v/ko3wdlIqyI8AD+n8VglpOTvFu1Rnnhl9j+eEu1uc1jss8seKIZ4eDCOWt6Y+wwiqm1dDqGq7c2nosuzeUCRYoiZMM3UOiwBv2yWSj3oeJnJgS1DUXz03pYk1w1nxXJd/f23BX26+04aTi40b+1D4Kn8QAA",
+  "alt": "Tuberi andini, fave e un sacco di cereali rossi disposti su tessuti colorati a Tuti, in Perù",
+  "luogo": "Tuti, Arequipa, Perù",
+  "autore": "Ernesto Rosas",
+  "autoreUrl": "https://www.pexels.com/@ernestorosas/",
+  "fonte": "https://www.pexels.com/photo/32407761/"
+ },
+ "peru-persone": {
+  "w": 2400,
+  "h": 3602,
+  "sfoc": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAwBQCdASoUAB4APu1mqk+ppSOiMBgIATAdiWMAygA0b2gigSQfQ1zq+SvzQeJmAXTPwAD+827i0YGrHrhfHJ8Nk2REC2gChutESaBYTfPlkAm83mfQTVvrsG2zHObZyGU+vS1nQUY1FVgs1y106cXXRGbAz7WQU82gOoS8VFWNbRbEO66JsgPAYmL/zljWTHvNPZF4v6BrkLXqpmEzVFNlJKFDO+XmhWwmuAAA",
+  "alt": "Donna di spalle con cappello e mantello a righe, seduta su una piazza di Cusco",
+  "luogo": "Cusco, Perù",
+  "autore": "Marco Alhelm",
+  "autoreUrl": "https://www.pexels.com/@marco-alhelm-1479977387/",
+  "fonte": "https://www.pexels.com/photo/27065670/"
+ },
+ "namibia-paesaggio": {
+  "w": 2400,
+  "h": 1600,
+  "sfoc": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JZQCsACFli5/iwu6AAPpcYulNJ7cZEayzVfIqMNqXI+98M2hnPZ4Ymgb4i9+afZSV2UWAAAA=",
+  "alt": "Dune del deserto del Namib illuminate di taglio sotto un cielo di nuvole scure",
+  "luogo": "Regione di Hardap, Namibia",
+  "autore": "Francesco Ungaro",
+  "autoreUrl": "https://www.pexels.com/@francesco-ungaro/",
+  "fonte": "https://www.pexels.com/photo/39131984/"
+ },
+ "namibia-dettaglio": {
+  "w": 2400,
+  "h": 1600,
+  "sfoc": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQBACdASoUAA0APu1iqU2ppaQiMAgBMB2JZQC7MoAC/EtR5/4i9gkzEADOFXUE48UZ6uuhVsFZ/NMdP3pI3P2cDqgujf/g7PeYLmZOD3vKOKz/Eh5urvPidO4LvoMeG/gAAA==",
+  "alt": "Stanze invase dalla sabbia in una casa abbandonata di Kolmanskop, viste attraverso le porte",
+  "luogo": "Kolmanskop, Namibia",
+  "autore": "Edoardo Tommasini",
+  "autoreUrl": "https://www.pexels.com/@edotommo99/",
+  "fonte": "https://www.pexels.com/photo/32459079/"
+ },
+ "namibia-cibo": {
+  "w": 2400,
+  "h": 3600,
+  "sfoc": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAABQBQCdASoUAB4APu1iqE2ppaOiMAgBMB2JQBWGWYS5QquIeAfXFbttDlsmMsWekz9HOsAAyth0ORUYPb5GInDE+uCJltj/UjB0r/R5OFxQQPQXFpxDpsyMvcTIRrnSEPIDLUow9L+Jp+A3lv+xwT073PxHM1FtkekTqMpBj4K38jLTYb1vukxvUGAxp2WcBiEQTQIJR/1kPZXzcuK6PwGi3tHQs70Npy7hHd/3lTLqrEXzCSDQ2mvMaVQbQgeVwpSAzXGY2knCR0ob7nvgAA==",
+  "alt": "Padella di ghisa con uova e salsicce sulla brace di un fuoco da campo",
+  "luogo": null,
+  "autore": "Kate Andreeshcheva",
+  "autoreUrl": "https://www.pexels.com/@kate-andreeshcheva-35129697/",
+  "fonte": "https://www.pexels.com/photo/30537298/"
+ },
+ "namibia-persone": {
+  "w": 1680,
+  "h": 1275,
+  "sfoc": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACQAwCdASoUAA8APu1iqU2ppaQiMAgBMB2JYwCw7BD1AE9yrqogAN1mZ8sAv4u5VNsk6cM2PckA1qNMwAA=",
+  "alt": "Un fuoristrada fermo su una pista bianca nel deserto, con alcune persone in piedi in lontananza",
+  "luogo": null,
+  "autore": "Martine Mars",
+  "autoreUrl": "https://www.pexels.com/@martine-mars-737731682/",
+  "fonte": "https://www.pexels.com/photo/19400187/"
+ },
+ "srilanka-paesaggio": {
+  "w": 2400,
+  "h": 1591,
+  "sfoc": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JQAAKQAfZbcxAAP7XLiBThVc4ouhpYNbRgh3AY8YM+qXi1mcKIg0YV/fANxC/1NfynyX4JMmJYMSIjyWuPhFh4JmoS9gaaGEUAAAA",
+  "alt": "Piantagione di tè a terrazze su una collina dello Sri Lanka, con foschia sullo sfondo",
+  "luogo": "Sri Lanka",
+  "autore": "Jacob Riesel",
+  "autoreUrl": "https://www.pexels.com/@jacob-riesel-82256039/",
+  "fonte": "https://www.pexels.com/photo/38974691/"
+ },
+ "srilanka-dettaglio": {
+  "w": 2400,
+  "h": 3200,
+  "sfoc": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAACQBQCdASoUABsAPu1mqk2ppaQiMAgBMB2JQBZwMaGbfoC53McJ7hycCE9R6I3LWI4POf7zwAD+8NR3b+1z85kCzmT9q848/X5VTalny0cU/Aiux313P81y4Z0WRo5BCfyh6iB8QESP3xoPolpkV1rUeKpS765oDMI58Vno3KwBL5IKrqTGANHNM8HaSUBipkoFF35H8mVhX6OOzMkOsZ+RGg++emf9IasJyfMZxIqLcwDPLhX7MFuYkvuk3BaCfABTaWUUI8DbNuoJYHOnF8+gnwr+FBJwPLUAAA==",
+  "alt": "Mani che tengono foglie di tè appena raccolte",
+  "luogo": "Sri Lanka",
+  "autore": "Marina Zvada",
+  "autoreUrl": "https://www.pexels.com/@marina-zvada-844583049/",
+  "fonte": "https://www.pexels.com/photo/35579249/"
+ },
+ "srilanka-cibo": {
+  "w": 2400,
+  "h": 1800,
+  "sfoc": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAQBQCdASoUAA8APu1iqU2ppaOiMAgBMB2JaACdMoR4PoCYAd64tEY12R8eCoV9W2UAAP133IBB/xmE47h1CImJsW4zla1/T2OVSCIRVjCV8wGAb6Ll+t4833RWWDhKcf/CatFxr1iGWjWbxi/f+OIWZuhZHiJDv+NfuUgPptu/F2ySSH0lQZ+DtsHmSFTagvzDkvNRGF/mppASdPL+1KyWQAA=",
+  "alt": "Riso con curry servito su una foglia di banano, con una mano che prende il cibo",
+  "luogo": null,
+  "autore": "Rich Vijay",
+  "autoreUrl": "https://www.pexels.com/@rich-vijay-149575413/",
+  "fonte": "https://www.pexels.com/photo/11638817/"
+ },
+ "srilanka-persone": {
+  "w": 2400,
+  "h": 3607,
+  "sfoc": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABwAwCdASoUAB4APu1kqU2ppaOiMAgBMB2JZQDG9CHENx6ntMAA/c53Qq5R5syBcszBJ7CL6p4iz0bkUzGxmCqkyTr1+m0P1nbCAmEgTBgAAA==",
+  "alt": "Due persone camminano in lontananza su una lingua di sabbia, con acqua bassa e chiara davanti",
+  "luogo": "Maldive",
+  "autore": "Asad Photo Maldives",
+  "autoreUrl": "https://www.pexels.com/@asadphoto/",
+  "fonte": "https://www.pexels.com/photo/1020340/"
+ },
+ "agenzia-vetrina": {
+  "w": 1872,
+  "h": 2376,
+  "sfoc": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBQCdASoUABkAPu1sq1EppaOiqAqpMB2JbACdMt8BqgOB/+F5pzCEb8XEvlIi1hJ4iLlIAAD97TCMELSKatXGk8saK1Ey9JWRjbAgH2jcXEWfubjbp22WsL9y3ujSU473cu71C80mdIoevLDJbAN4pqzFEb3Gu1bGcdHqK8cr0QJktRZ7I2RSX7v+q3CTPGI8VPSHWOGl4slBMWviBqouZT/zA9cAAAA=",
+  "alt": "Portone verde-azzurro con cornice in pietra su una facciata rosa a livello strada",
+  "luogo": "San Daniele del Friuli, Italia",
+  "autore": "Regina Tommasi",
+  "autoreUrl": "https://www.pexels.com/@shots2go/",
+  "fonte": "https://www.pexels.com/photo/36499545/"
+ },
+ "agenzia-scrivania": {
+  "w": 2400,
+  "h": 1600,
+  "sfoc": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JYwCw7CB4qk9gV7KpqNeAAP7ytDFkpld6jhHVOEqgLK8gK5qEnFVZqEgcVP9E48Pd19eLR9rHjnFAvTIHCG7ErxMjOFMHd1dPvZLhf34mV2jAREFjZCjHRWDs18+ElfJUfBf0bK19rZ4AAyA9E29AAAA=",
+  "alt": "Carte geografiche aperte su una scrivania di legno con bussola, lente, matite e una tazza di tè",
+  "luogo": null,
+  "autore": "cottonbro studio",
+  "autoreUrl": "https://www.pexels.com/@cottonbro/",
+  "fonte": "https://www.pexels.com/photo/5302808/"
+ },
+ "agenzia-consulente": {
+  "w": 2400,
+  "h": 1408,
+  "sfoc": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoUAAwAPu1iqU2ppaOiMAgBMB2JZQAAXok6kQ8w70oealQAAP7KkRS+081ij8yBDx22BYfJ9GdSIF4az3RH6T2smNJHYmFNIxytE+VHIeC1dGGtjXO+4R4wyHz56MFTGgfqqgJX8DwOMXoWP9RFBvEAAAA=",
+  "alt": "Donna seduta a un tavolo di legno annota un fascicolo con un pennarello verde, volto fuori campo",
+  "luogo": null,
+  "autore": "Ron Lach",
+  "autoreUrl": "https://www.pexels.com/@ron-lach/",
+  "fonte": "https://www.pexels.com/photo/7968063/"
+ },
+ "agenzia-colloquio": {
+  "w": 2400,
+  "h": 3200,
+  "sfoc": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAQBQCdASoUABsAPu1mqk2ppaQiMAgBMB2JZwC7ABZ08A/XFijyzGOXsUFDcA2y/zJAAP5i7S4s2XsVgZDRxcDTIbUqrJ1tDisIjkziyPUDjJxPIZZnQXqiHcus4ZBXKQBd3kXgZ8lnaTBZBQskPyaMVjuGcJdkUhSGYyR3hfkLrFP+rIYtgHCRAsoRim6BMiDO6cnkh9cDvgpQUC8xJ3Aw4TAAAA==",
+  "alt": "Due poltroncine arancioni e un tavolino tra due finestre in una stanza con pavimento di cemento",
+  "luogo": null,
+  "autore": "Luk Sauvage",
+  "autoreUrl": "https://www.pexels.com/@tempssauvage/",
+  "fonte": "https://www.pexels.com/photo/36962663/"
+ },
+ "agenzia-valigia": {
+  "w": 2400,
+  "h": 3600,
+  "sfoc": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADQBACdASoUAB4APu1orVCppaQiqAqpMB2JYwC06A3OqIFLZJU9DmQY6LImyOS3QAD9snouC1mFyLC+Byzx/hyv8sza0mdllE7/pfhadSjvua35eNnfPxi7jRerXd8xglyNxHxTZAif5c+OHpr4BFHRucqIt4FKDZd6lD4GJAKaBTxzozB1CXDtecjKAUIP2PakbmNaIGF5s+4dKzGBQAAA",
+  "alt": "Vecchia valigia di cuoio marrone appoggiata a una parete bianca su un tappeto rosso",
+  "luogo": null,
+  "autore": "Erik Mclean",
+  "autoreUrl": "https://www.pexels.com/@introspectivedsgn/",
+  "fonte": "https://www.pexels.com/photo/9258347/"
+ },
+ "agenzia-biglietti": {
+  "w": 2400,
+  "h": 1600,
+  "sfoc": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQBACdASoUAA0APu1iqU2ppaQiMAgBMB2JZQDG9Yqq5gZJ30S3SdHf2+IAAP7CnfXaIU+r/MmT6mlU2P1LTVukL+O9PNkzWgVhGaRZ5b7z8B9/7fNK5c7iG4kX+SpUhPEN9oAA",
+  "alt": "Etichette da bagaglio in cartoncino e strisce di carta bianca su fondo nero, viste dall'alto",
+  "luogo": null,
+  "autore": "PNW Production",
+  "autoreUrl": "https://www.pexels.com/@pnw-prod/",
+  "fonte": "https://www.pexels.com/photo/8250868/"
+ }
+}
