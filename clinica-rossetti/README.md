@@ -34,6 +34,13 @@ prenotazione, riappare nella conferma e segna sul righello l'età attuale dell'a
 | Calendario vaccinale | `Calendario.tsx` | Scadenze calcolate dalla data di nascita |
 
 `Guscio.tsx` tiene header, fascia bassa (badge Apex, indice delle viste, audio), Lenis e la navigazione.
+`Cursore.tsx`: cursore discreto solo con mouse (punto che diventa anello sui cliccabili, prende il colore del
+testo; nei campi e nel calendario resta quello di sistema).
+
+Prestazioni (Lighthouse mobile ≥ 90): il pin della linea del tempo e le entrate delle viste si costruiscono al
+primo gesto (`alPrimoGesto` in `src/lib/moto.ts`) o subito quando si salta a una vista (`preparaTutto`);
+Draggable e Inertia si caricano solo per la medaglietta statica; sotto la scelta dell'audio la pagina non si
+disegna. Niente `Suspense` attorno alle viste: con una scheda salvata davano un errore di idratazione.
 `Stato.tsx` è lo stato condiviso, salvato in `localStorage` (chiave `clinica-rossetti-demo`). Nessun database,
 nessuna chiamata di rete: **nessun dato viene inviato, nessun pagamento**.
 
@@ -67,10 +74,13 @@ codice `ROS-XXXXXX`), `ics.ts`.
 ## Medaglietta 3D
 
 `src/components/medaglietta/Scena.tsx` (React Three Fiber, caricata in lazy): piastrina estrusa con smusso,
-anello, passante. Materiale PBR con texture disegnate su canvas (`incisione.ts`): satinatura, micrograffi e
+anello a D appeso a un chiodo d'acciaio nella parete (l'ombra cade sulla parete). Materiale PBR con texture disegnate su canvas (`incisione.ts`): satinatura, micrograffi e
 incisione del testo come colore + ruvidità + normal map, ricalcolate solo nella fascia di righe che cambia.
 Ambiente fatto di pannelli luminosi, senza file HDR. `frameloop="demand"`: si ridisegna solo quando si muove.
 Trascinando gira attorno all'anello con inerzia e oscilla; quando si ferma suona il tintinnio.
+
+Il 3D parte al primo gesto (prima visita) o quando la medaglietta entra nello schermo; fuori schermo la scena si
+smonta e al rientro la ripresa statica copre il riquadro finché il 3D non ha ridisegnato.
 
 Senza WebGL, con poca memoria o con "riduci movimento" si vedono le riprese statiche
 (`public/medaglietta/{cane,gatto}-00…11.webp`) con il testo in SVG sopra. Per rifarle: `scripts/riprese/`.
