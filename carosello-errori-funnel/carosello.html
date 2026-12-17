@@ -2,74 +2,119 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<title>Apex Media · Carosello errori funnel</title>
+<title>Apex Media · Carosello errori funnel (v2)</title>
 <style>
-  @font-face { font-family: "Space Grotesk"; font-weight: 500; src: url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Space Grotesk"; font-weight: 600; src: url(fonts/space-grotesk-latin-600-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Funnel Display"; font-weight: 700; src: url(fonts/funnel-display-latin-700-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Funnel Display"; font-weight: 800; src: url(fonts/funnel-display-latin-800-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Funnel Sans"; font-weight: 400; src: url(fonts/funnel-sans-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Funnel Sans"; font-weight: 600; src: url(fonts/funnel-sans-latin-600-normal.woff2) format("woff2"); }
 
+  :root { --nero: #070A12; --viola: #5B2EFF; --blu: #2F6BFF; --giallo: #FFD84D;
+          --tri: linear-gradient(90deg, #5B2EFF 0%, #2F6BFF 50%, #FFD84D 100%); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { background: #222; }
 
   .slide {
     position: relative; width: 1080px; height: 1350px; overflow: hidden;
-    background: #070A12; color: #fff; margin-bottom: 40px;
-    font-family: "Plus Jakarta Sans", sans-serif;
+    background: var(--nero); color: #fff; margin-bottom: 40px;
+    font-family: "Funnel Sans", sans-serif;
   }
   .slide > img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-
-  /* gradiente dal basso: 85% in fondo, 0% a metà foto, così il logo luminoso resta pulito */
-  .slide::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
+  .velo { position: absolute; inset: 0; pointer-events: none;
     background:
       linear-gradient(to top,
-        rgba(7,10,18,.85) 0%, rgba(7,10,18,.80) 22%, rgba(7,10,18,.55) 36%,
-        rgba(7,10,18,.20) 48%, rgba(7,10,18,0) 58%),
-      /* velo leggero solo sulla fascia dell'intestazione (soffitti bianchi) */
-      linear-gradient(to bottom, rgba(7,10,18,.55) 0, rgba(7,10,18,0) 200px);
+        rgba(7,10,18,.88) 0%, rgba(7,10,18,.84) 26%, rgba(7,10,18,.6) 40%,
+        rgba(7,10,18,.2) 52%, rgba(7,10,18,0) 60%),
+      linear-gradient(to bottom, rgba(7,10,18,.6) 0, rgba(7,10,18,0) 230px);
   }
 
-  .top {
-    position: absolute; z-index: 2; top: 72px; left: 88px; right: 88px;
-    display: flex; justify-content: space-between; align-items: center;
-    font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 22px;
-    letter-spacing: .12em;
-  }
-  .top .num { font-variant-numeric: tabular-nums; color: rgba(255,255,255,.85); }
+  /* intestazione + barra di avanzamento */
+  .top { position: absolute; z-index: 2; top: 64px; left: 88px; right: 88px; }
+  .top .riga { display: flex; justify-content: space-between; align-items: baseline;
+    font-family: "Funnel Display", sans-serif; font-weight: 700; font-size: 22px; letter-spacing: .12em; }
+  .top .num { font-variant-numeric: tabular-nums; }
+  .top .num b { color: var(--giallo); font-weight: 700; }
+  .barra { display: flex; gap: 8px; margin-top: 20px; }
+  .barra i { flex: 1; height: 4px; background: rgba(255,255,255,.28); }
+  .barra i.fatto { background: rgba(255,255,255,.9); }
+  .barra i.ora { background: var(--giallo); }
 
-  .blocco { position: absolute; z-index: 2; left: 88px; right: 88px; bottom: 132px; }
-  .linea { width: 120px; height: 4px; margin-bottom: 36px;
-    background: linear-gradient(90deg, #5B2EFF 0%, #2F6BFF 50%, #FFD84D 100%); }
+  .blocco { position: absolute; z-index: 2; left: 88px; right: 88px; bottom: 150px; }
+
   h1 {
-    font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 76px;
-    line-height: 1.05; letter-spacing: -0.02em; max-width: 880px;
+    font-family: "Funnel Display", sans-serif; font-weight: 800; font-size: 92px;
+    line-height: .98; letter-spacing: -0.022em;
   }
-  p {
-    margin-top: 32px; font-size: 34px; line-height: 1.4; color: rgba(255,255,255,.85);
-    max-width: 860px;
+  h1 em, .serif {
+    font-style: normal; font-family: inherit; font-weight: 800; color: var(--nero);
+    background: var(--giallo); padding: .02em .14em .08em; margin: 14px 0 0 -.04em;
+    display: inline-block; line-height: .98;
+    box-decoration-break: clone; -webkit-box-decoration-break: clone; white-space: nowrap;
   }
-  .cta {
-    display: inline-block; margin-top: 48px; background: #FFD84D; color: #070A12;
-    font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 32px;
-    letter-spacing: -0.005em; padding: 26px 36px; border-radius: 4px;
-  }
-  .scorri {
-    position: absolute; z-index: 2; right: 88px; bottom: 60px;
-    font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 40px;
-    color: rgba(255,255,255,.6); line-height: 1;
-  }
+  p { margin-top: 30px; font-size: 34px; line-height: 1.38; color: rgba(255,255,255,.86); max-width: 860px; }
 
-  /* inquadrature per foto */
-  #s3 img.bg { object-position: 96% 50%; }   /* sala riunioni: logo intero a destra */
-  #s5 .blocco { bottom: 110px; }
-  /* slide 5: blocco più alto (CTA), il gradiente sale di conseguenza ma si ferma sotto il logo */
-  #s5::after {
+  /* etichetta errore: numero enorme a contorno + scritta */
+  .errore { display: flex; align-items: flex-end; gap: 22px; margin-bottom: 18px; }
+  .errore .n {
+    font-family: "Funnel Display", sans-serif; font-weight: 800; font-size: 230px; line-height: .74;
+    letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 3px #fff;
+  }
+  .errore .lab {
+    font-family: "Funnel Display", sans-serif; font-weight: 700; font-size: 24px; letter-spacing: .16em;
+    text-transform: uppercase; padding-bottom: 6px;
+  }
+  .errore .lab::before { content: ""; display: block; width: 120px; height: 4px; background: var(--tri); margin-bottom: 16px; }
+
+  /* cover */
+  .bollino {
+    display: inline-block; background: var(--giallo); color: var(--nero);
+    font-family: "Funnel Display", sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -0.01em;
+    padding: 14px 24px 16px; transform: rotate(-3deg); margin-bottom: 34px;
+  }
+  .cover h1 { font-size: 100px; }
+  #s1 .velo { background:
+      linear-gradient(to top, rgba(7,10,18,.9) 0%, rgba(7,10,18,.86) 30%, rgba(7,10,18,.62) 44%,
+        rgba(7,10,18,.2) 54%, rgba(7,10,18,0) 62%),
+      linear-gradient(to bottom, rgba(7,10,18,.6) 0, rgba(7,10,18,0) 230px); }
+
+  /* invito a scorrere */
+  .scorri {
+    position: absolute; z-index: 2; right: 88px; bottom: 56px;
+    display: flex; align-items: center; gap: 18px;
+    font-family: "Funnel Display", sans-serif; font-weight: 700; font-size: 20px; letter-spacing: .16em;
+    text-transform: uppercase; color: rgba(255,255,255,.6);
+  }
+  .scorri span.cerchio { width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(255,255,255,.6);
+    display: grid; place-items: center; font-size: 30px; letter-spacing: 0; color: #fff; }
+
+  /* slide 5: il titolo diventa il percorso */
+  .percorso { list-style: none; position: relative; padding-left: 64px; }
+  .percorso::before { content: ""; position: absolute; left: 13px; top: 30px; bottom: 34px; width: 4px;
+    background: linear-gradient(180deg, #5B2EFF 0%, #2F6BFF 55%, #FFD84D 100%); }
+  .percorso li { position: relative; font-family: "Funnel Display", sans-serif; font-weight: 800; font-size: 84px;
+    line-height: 1.02; letter-spacing: -0.022em; }
+  .percorso li::before { content: ""; position: absolute; left: -64px; top: 30px; width: 30px; height: 30px;
+    border-radius: 50%; background: var(--nero); border: 4px solid #fff; }
+  .percorso li:nth-child(1)::before { border-color: #5B2EFF; }
+  .percorso li:nth-child(2)::before { border-color: #3F55FF; }
+  .percorso li:nth-child(3)::before { border-color: #2F6BFF; }
+  .percorso li:nth-child(4)::before { border-color: var(--giallo); background: var(--giallo); }
+  .percorso li .serif { margin: 10px 0 0 -.14em; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 22px; margin-top: 44px; background: var(--giallo); color: var(--nero);
+    font-family: "Funnel Display", sans-serif; font-weight: 800; font-size: 32px; letter-spacing: -0.01em;
+    padding: 26px 34px;
+  }
+  .cta b { font-size: 36px; line-height: 1; margin-top: -4px; }
+
+  /* inquadrature */
+  #s3 img.bg { object-position: 96% 50%; }
+  #s5 .blocco { bottom: 96px; }
+  #s5 .velo {
     background:
-      linear-gradient(to top,
-        rgba(7,10,18,.85) 0%, rgba(7,10,18,.82) 28%, rgba(7,10,18,.62) 38%,
-        rgba(7,10,18,.22) 45%, rgba(7,10,18,0) 50%),
-      linear-gradient(to bottom, rgba(7,10,18,.55) 0, rgba(7,10,18,0) 200px);
+      linear-gradient(90deg, rgba(7,10,18,.78) 0%, rgba(7,10,18,.5) 45%, rgba(7,10,18,0) 64%),
+      linear-gradient(to top, rgba(7,10,18,.88) 0%, rgba(7,10,18,.75) 22%, rgba(7,10,18,0) 40%),
+      linear-gradient(to bottom, rgba(7,10,18,.6) 0, rgba(7,10,18,0) 230px);
   }
 </style>
 </head>
@@ -77,56 +122,70 @@
 
 <section class="slide" id="s1">
   <img class="bg" src="foto/postazione-dashboard.png" alt="">
-  <div class="top"><span>APEX MEDIA</span><span class="num">01/05</span></div>
-  <div class="blocco">
-    <div class="linea"></div>
-    <h1>Paghi le campagne, ma i clienti non arrivano.</h1>
+  <div class="velo"></div>
+  <div class="top"><div class="riga"><span>APEX MEDIA</span><span class="num"><b>01</b>/05</span></div>
+    <div class="barra"><i class="ora"></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="blocco cover">
+    <div class="bollino">3 errori dopo il clic</div>
+    <h1>Paghi le campagne,<br>ma i clienti<br><em>non arrivano.</em></h1>
     <p>Quasi sempre il problema non è la pubblicità. È quello che succede dopo il clic.</p>
   </div>
-  <div class="scorri">→</div>
+  <div class="scorri">Scorri <span class="cerchio">→</span></div>
 </section>
 
 <section class="slide" id="s2">
   <img class="bg" src="foto/lavagna-funnel.png" alt="">
-  <div class="top"><span>APEX MEDIA</span><span class="num">02/05</span></div>
+  <div class="velo"></div>
+  <div class="top"><div class="riga"><span>APEX MEDIA</span><span class="num"><b>02</b>/05</span></div>
+    <div class="barra"><i class="fatto"></i><i class="ora"></i><i></i><i></i><i></i></div></div>
   <div class="blocco">
-    <div class="linea"></div>
-    <h1>Errore 1: mandi il traffico sulla home.</h1>
+    <div class="errore"><span class="n">1</span><span class="lab">Errore</span></div>
+    <h1>Mandi il traffico <em>sulla home.</em></h1>
     <p>Chi clicca un annuncio cerca una risposta precisa. Una pagina generica lo fa uscire in pochi secondi.</p>
   </div>
-  <div class="scorri">→</div>
+  <div class="scorri">Scorri <span class="cerchio">→</span></div>
 </section>
 
 <section class="slide" id="s3">
   <img class="bg" src="foto/sala-riunioni.jpg" alt="">
-  <div class="top"><span>APEX MEDIA</span><span class="num">03/05</span></div>
+  <div class="velo"></div>
+  <div class="top"><div class="riga"><span>APEX MEDIA</span><span class="num"><b>03</b>/05</span></div>
+    <div class="barra"><i class="fatto"></i><i class="fatto"></i><i class="ora"></i><i></i><i></i></div></div>
   <div class="blocco">
-    <div class="linea"></div>
-    <h1>Errore 2: contattarti è troppo complicato.</h1>
+    <div class="errore"><span class="n">2</span><span class="lab">Errore</span></div>
+    <h1>Contattarti è <em>troppo complicato.</em></h1>
     <p>Un modulo breve o un pulsante WhatsApp visibile subito. Ogni passaggio in più è un cliente perso.</p>
   </div>
-  <div class="scorri">→</div>
+  <div class="scorri">Scorri <span class="cerchio">→</span></div>
 </section>
 
 <section class="slide" id="s4">
   <img class="bg" src="foto/open-space.jpg" alt="">
-  <div class="top"><span>APEX MEDIA</span><span class="num">04/05</span></div>
+  <div class="velo"></div>
+  <div class="top"><div class="riga"><span>APEX MEDIA</span><span class="num"><b>04</b>/05</span></div>
+    <div class="barra"><i class="fatto"></i><i class="fatto"></i><i class="fatto"></i><i class="ora"></i><i></i></div></div>
   <div class="blocco">
-    <div class="linea"></div>
-    <h1>Errore 3: nessuno misura cosa porta clienti.</h1>
+    <div class="errore"><span class="n">3</span><span class="lab">Errore</span></div>
+    <h1>Nessuno misura <em>cosa porta clienti.</em></h1>
     <p>Senza tracciare le conversioni, le campagne si ottimizzano sui clic e non sulle vendite.</p>
   </div>
-  <div class="scorri">→</div>
+  <div class="scorri">Scorri <span class="cerchio">→</span></div>
 </section>
 
 <section class="slide" id="s5">
   <img class="bg" src="foto/angolo-riprese.png" alt="">
-  <div class="top"><span>APEX MEDIA</span><span class="num">05/05</span></div>
+  <div class="velo"></div>
+  <div class="top"><div class="riga"><span>APEX MEDIA</span><span class="num"><b>05</b>/05</span></div>
+    <div class="barra"><i class="fatto"></i><i class="fatto"></i><i class="fatto"></i><i class="fatto"></i><i class="ora"></i></div></div>
   <div class="blocco">
-    <div class="linea"></div>
-    <h1>Annuncio, pagina, contatto, cliente.</h1>
+    <ul class="percorso">
+      <li>Annuncio,</li>
+      <li>pagina,</li>
+      <li>contatto,</li>
+      <li><span class="serif">cliente.</span></li>
+    </ul>
     <p>Costruiamo il percorso completo e lo misuriamo ogni settimana.</p>
-    <div class="cta">Scrivici in DM per analizzare il tuo funnel</div>
+    <div class="cta">Scrivici in DM per analizzare il tuo funnel <b>→</b></div>
   </div>
 </section>
 
