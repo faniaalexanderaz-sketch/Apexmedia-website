@@ -9,7 +9,7 @@ italiani, shopping privato su appuntamento e sartoria. E-commerce e appuntamenti
 
 Alex ha scartato lo "specchio a tre ante" (lento, foto poco leggibili). Ora è una **maison di lusso a Natale**:
 campagna a tutto schermo (cappotto rosso sotto i portici con le luci), idee regalo su fondo rosso, collezione
-in griglia con filtri, vetrina di sera, confezione regalo, shopping privato e piede rosso col marchio grande.
+in griglia con filtri, lookbook dei cappotti (`Lookbook.tsx`: foto in formati diversi 2:3, 1:1, 3:2 sfalsate sopra la scritta GRUCCIA rossa ferma sullo sfondo, parallasse solo CSS con `animation-timeline: view()`; voci in `LOOKBOOK` di `natale.ts`), vetrina di sera, confezione regalo, shopping privato e piede rosso col marchio grande.
 Alex aveva chiesto di copiare Gucci: NON si fa (marchio vero). Stessa categoria di sito, tutto originale:
 niente loghi, monogrammi, righe verde-rosso-verde o altri segni di maison reali.
 
@@ -43,7 +43,7 @@ localStorage (`gruccia-demo`, `src/lib/borsa.ts`). Test: `npm test`.
 
 80 WebP in `public/img/` generate con Higgsfield e passate dal preset unico. Prompt e lavorazione in
 `CREDITS.md`. Per rifarle: `scripts/taglia_trittici.py` (divide il trittico di ogni capo in tre lastre) e
-`scripts/preset.py <raw> public/img src/lib/manifesto.json`. Le 10 foto di Natale (`foto/natale-*`) passano
+`scripts/preset.py <raw> public/img src/lib/manifesto.json`. Le 12 foto di Natale (con `natale-trio` 21:9 e `natale-bormida` per il lookbook) (`foto/natale-*`) passano
 da `scripts/natale.py <cartella_png> public/img src/lib/manifesto.json` (senza grana, colori pieni; rifà anche `og.jpg`).
 
 ## Pubblicazione

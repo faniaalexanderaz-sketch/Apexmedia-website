@@ -54,3 +54,29 @@ export const NATALE = {
     alt: "Il salottino di prova con la tenda di velluto rosso, l'albero decorato e i cappotti appesi",
   },
 };
+
+/** Il lookbook dei cappotti: foto in formati diversi che scorrono sopra il marchio fermo. */
+export type FormatoLook = "panorama" | "verticale" | "orizzontale" | "dettaglio";
+export type VoceLook = {
+  img: string;
+  formato: FormatoLook;
+  /** Colonne su 12 (desktop): inizio e fine. */
+  da: number;
+  a: number;
+  /** Spinta verso il basso, in vh, per sfalsare le foto. */
+  giu?: number;
+  slug?: string;
+  titolo: string;
+  nota: string;
+  alt: string;
+};
+
+export const LOOKBOOK: VoceLook[] = [
+  { img: "foto/natale-trio", formato: "panorama", da: 1, a: 13, titolo: "I cappotti", nota: "Inverno 2026 · cuciti a mano a Casale Monferrato", alt: "Tre modelli in cappotto cammello, tabacco e rosso in una piazza innevata con le luci di Natale" },
+  { img: "foto/campagna-2", formato: "verticale", da: 2, a: 7, slug: "cappotto-marengo", titolo: "Cappotto Marengo", nota: "Lana e cashmere, 680 g/m²", alt: "Un uomo in cappotto cammello lungo in una piazza nella nebbia" },
+  { img: "foto/macro-cappotto-marengo", formato: "dettaglio", da: 8, a: 12, giu: 22, slug: "cappotto-marengo", titolo: "Bottoni in corno", nota: "Sei bottoni, due da allacciare", alt: "Il bottone in corno del cappotto cammello, da vicino" },
+  { img: "foto/natale-bormida", formato: "verticale", da: 7, a: 12, slug: "cappotto-bormida", titolo: "Cappotto Bormida", nota: "Lana cotta antracite, colletto da alzare", alt: "Un uomo in cappotto antracite con il bavero alzato sotto i portici mentre nevica" },
+  { img: "foto/campagna-4", formato: "verticale", da: 1, a: 6, giu: -30, slug: "cappotto-orba", titolo: "Cappotto Orba", nota: "Doppiopetto corto, bottoni d'ottone", alt: "Una donna in cappotto corto blu notte con una borsa di pelle cuoio" },
+  { img: "foto/campagna-1", formato: "orizzontale", da: 3, a: 12, slug: "cappotto-scrivia", titolo: "Cappotto Scrivia", nota: "Vestaglia con cintura, color tabacco", alt: "Una figura in cappotto lungo cammina sotto i portici nella nebbia" },
+  { img: "foto/campagna-6", formato: "verticale", da: 2, a: 7, slug: "abito-cittadella", titolo: "Abito Cittadella", nota: "Grigio fumo, sotto il cappotto", alt: "Un uomo in abito scuro si sistema il polsino vicino a una finestra" },
+];

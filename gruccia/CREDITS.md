@@ -319,3 +319,11 @@ Formato 16:9. Prompt: Close-up of elegant hands tying a wide deep red silk ribbo
 ### `foto/natale-uscita`
 
 Formato 3:4. Prompt: Luxury Christmas fashion campaign photograph: a woman in a black tailored wool coat with a red cashmere stole wrapped around her shoulders, holding several ivory gift boxes with red ribbons, walking out of a lit boutique door into a snowy old Italian street at evening, warm light, joyful elegant mood, medium format film look. No text, no logos, no brand marks.
+
+### `foto/natale-trio`
+
+Formato 21:9. Prompt: Ultra-wide cinematic luxury fashion campaign photograph: three elegant models standing apart in a snowy old northern Italian piazza at night in December, one in a long camel double-breasted cashmere overcoat, one in a belted tobacco brown wrap coat, one in a deep scarlet red coat, warm Christmas light garlands strung between stone arcades, soft falling snow, wet stone reflections, medium format film look, rich reds and warm golds, calm empty space in the center for a title. No text, no logos, no brand marks.
+
+### `foto/natale-bormida`
+
+Formato 3:4. Prompt: Luxury menswear campaign portrait: a man in a long dark charcoal anthracite wool overcoat with the collar turned up, black leather gloves, standing under a stone arcade at night while snow falls, a single warm street lamp lighting his profile, shallow depth of field, medium format film look, deep shadows, warm gold highlights. No text, no logos, no brand marks.

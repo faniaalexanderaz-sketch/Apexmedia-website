@@ -8,6 +8,7 @@ import { NATALE, FILTRI, type FiltroId } from "@data/natale";
 import { foto, fotoCapo } from "@/lib/foto";
 import { Freccia } from "@/components/Freccia";
 import { Badge } from "@/components/guscio/Badge";
+import { Lookbook } from "./Lookbook";
 import "./home.css";
 
 const passa: Record<FiltroId, (c: Capo) => boolean> = {
@@ -132,6 +133,8 @@ export function Home() {
           })}
         </ul>
       </section>
+
+      <Lookbook />
 
       {/* la collezione */}
       <section id="collezione" ref={griglia} className="h-collezione" aria-labelledby="h-coll-titolo">

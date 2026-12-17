@@ -547,3 +547,201 @@
     padding-bottom: 56px;
   }
 }
+
+/* ---------- lookbook dei cappotti: il marchio fermo, le foto che ci scorrono sopra ---------- */
+.lookbook {
+  position: relative;
+  background: var(--nero);
+  color: var(--avorio);
+  padding-bottom: clamp(80px, 14vh, 160px);
+}
+.lb-marchio {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+.lb-marchio span {
+  font-family: var(--f-titolo);
+  font-size: 19.5vw;
+  line-height: 0.8;
+  letter-spacing: 0.06em;
+  margin-right: -0.06em;
+  color: var(--rosso);
+  white-space: nowrap;
+}
+.lb-apertura {
+  position: relative;
+  z-index: 1;
+  height: min(92svh, 50vw);
+  min-height: 520px;
+  overflow: hidden;
+}
+.lb-apertura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lb-apertura::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 15, 14, 0.85), rgba(15, 15, 14, 0) 50%);
+}
+.lb-apertura-testo {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: clamp(40px, 8vh, 96px);
+  text-align: center;
+}
+.lb-titolo {
+  font-family: var(--f-titolo);
+  font-weight: 400;
+  font-size: clamp(64px, 11vw, 190px);
+  line-height: 0.9;
+  margin: 0;
+}
+.lb-griglia {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(12px, 2vw, 32px);
+  row-gap: clamp(80px, 16vh, 200px);
+  padding: clamp(96px, 18vh, 220px) var(--margine) 0;
+}
+.lb-voce {
+  grid-column: var(--da) / var(--a);
+  margin: 0;
+  transform: translateY(var(--giu));
+}
+.lb-link {
+  display: block;
+}
+.lb-foto {
+  position: relative;
+  overflow: hidden;
+  background: #1c1a18;
+}
+.lb-verticale .lb-foto {
+  aspect-ratio: 2 / 3;
+}
+.lb-orizzontale .lb-foto {
+  aspect-ratio: 3 / 2;
+}
+.lb-dettaglio .lb-foto {
+  aspect-ratio: 1 / 1;
+}
+.lb-foto img {
+  position: absolute;
+  inset: -8% 0;
+  width: 100%;
+  height: 116%;
+  object-fit: cover;
+  transition: transform 1.2s var(--morbido);
+}
+.lb-link:hover .lb-foto img {
+  transform: scale(1.03);
+}
+/* parallasse leggera, solo CSS e solo dove il browser la fa da sé */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lb-foto img {
+      animation: lb-scivola linear both;
+      animation-timeline: view();
+    }
+    .lb-apertura img {
+      animation: lb-allarga linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes lb-scivola {
+  from {
+    translate: 0 -6%;
+  }
+  to {
+    translate: 0 6%;
+  }
+}
+@keyframes lb-allarga {
+  to {
+    scale: 1.12;
+  }
+}
+.lb-didascalia {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  padding-top: 16px;
+}
+.lb-nome {
+  font-family: var(--f-titolo);
+  font-size: clamp(24px, 2.2vw, 34px);
+  line-height: 1.05;
+}
+.lb-nota {
+  grid-column: 1;
+  font-size: 13px;
+  color: var(--avorio-2);
+}
+.lb-prezzo {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.lb-fine {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding-top: clamp(64px, 12vh, 140px);
+}
+@media (max-width: 760px) {
+  .lb-marchio span {
+    font-size: 19vw;
+  }
+  .lb-apertura {
+    height: 78svh;
+    min-height: 0;
+  }
+  .lb-griglia {
+    grid-template-columns: 1fr;
+    row-gap: 72px;
+    padding-top: 72px;
+  }
+  .lb-voce {
+    grid-column: 1;
+    transform: none;
+  }
+  .lb-verticale:nth-child(odd) {
+    width: 86%;
+  }
+  .lb-verticale:nth-child(even) {
+    width: 86%;
+    justify-self: end;
+  }
+  .lb-dettaglio {
+    width: 70%;
+    justify-self: center;
+  }
+  .lb-orizzontale {
+    margin: 0 calc(var(--margine) * -1);
+  }
+  .lb-orizzontale .lb-didascalia {
+    padding-left: var(--margine);
+    padding-right: var(--margine);
+  }
+}

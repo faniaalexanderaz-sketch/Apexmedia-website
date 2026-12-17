@@ -13,6 +13,7 @@ for f in sorted(glob.glob(os.path.join(RAW, "*.png"))):
     man[rel] = [im.width, im.height, "data:image/webp;base64," + base64.b64encode(b.getvalue()).decode()]
     print(rel, im.size, os.path.getsize(os.path.join(OUT, rel + ".webp"))//1024, "KB")
 json.dump(man, open(MAN, "w"), separators=(",", ":"))
+if not os.path.exists(os.path.join(RAW, "hero.png")): sys.exit(0)
 og = Image.open(os.path.join(RAW, "hero.png")).convert("RGB")
 w, h = og.size; ch = round(w * 630 / 1200); og = og.crop((0, (h-ch)//2, w, (h-ch)//2+ch)).resize((1200, 630), Image.LANCZOS)
 og.save(os.path.join(OUT, "..", "og.jpg"), quality=86)
