@@ -139,12 +139,12 @@ export function Nav() {
               <InstagramIcon />
             </a>
             <Button
-              href="/#contatti"
+              href="/#videochiamata"
               size="sm"
               data-track="click_cta"
               data-track-posizione="nav"
             >
-              Prenota la call
+              Prenota la videocall
             </Button>
             <button
               ref={toggleRef}

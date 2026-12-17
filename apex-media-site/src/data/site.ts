@@ -29,4 +29,5 @@ export const navLinks = [
   { label: "Metodo", href: "/#metodo" },
   { label: "Il test", href: "/#test" },
   { label: "FAQ", href: "/#faq" },
+  { label: "Videocall", href: "/#videochiamata" },
 ] as const;

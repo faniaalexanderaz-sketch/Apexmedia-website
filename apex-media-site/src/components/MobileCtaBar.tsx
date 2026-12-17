@@ -5,9 +5,14 @@ import { WhatsAppIcon } from "@/components/ui/Icons";
 import { site } from "@/data/site";
 import { useDopoHero } from "@/lib/useDopoHero";
 
-/** Barra fissa in basso su mobile: porta al test. Appare dopo l’hero, sparisce su test, contatti e footer. */
+/** Barra fissa in basso su mobile: porta alla prenotazione della videochiamata. Appare dopo l’hero, sparisce su test, contatti e footer. */
 export function MobileCtaBar() {
-  const show = useDopoHero(["#test", "#contatti", "[data-footer]"]);
+  const show = useDopoHero([
+    "#videochiamata",
+    "#test",
+    "#contatti",
+    "[data-footer]",
+  ]);
 
   return (
     <div
@@ -18,12 +23,12 @@ export function MobileCtaBar() {
     >
       <div className="flex items-center gap-3">
         <Button
-          href="#test"
+          href="#videochiamata"
           className="flex-1"
           data-track="click_cta"
-          data-track-posizione="barra-mobile-test"
+          data-track-posizione="barra-mobile-videochiamata"
         >
-          Fai il test: quale pacchetto?
+          Prenota la videochiamata gratis
         </Button>
         <a
           href={site.whatsappUrl}

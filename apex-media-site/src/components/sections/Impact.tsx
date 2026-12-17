@@ -7,7 +7,7 @@ import { deferSetup, gsap, useGSAP, MEDIA, enterAt } from "@/lib/gsap";
 /** I tre riquadri crema, uguali alla grafica "Portiamo clienti, non like". */
 const PROVE = [
   { grande: "4 anni", piccolo: "di esperienza" },
-  { grande: "Gratis", piccolo: "analisi iniziale", href: "#contatti" },
+  { grande: "Gratis", piccolo: "videochiamata iniziale", href: "#videochiamata" },
   { grande: "Google & Meta", piccolo: "partner certificati" },
 ];
 

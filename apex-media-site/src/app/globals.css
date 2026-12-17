@@ -1081,3 +1081,36 @@ details[open] > summary .plus-icon {
   background: #05060a;
   transform: translateX(-50%);
 }
+
+/* ---------- Videochiamata in home (components/sections/Videocall.tsx) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .vc-punto {
+    animation: vc-lampeggia 1.4s ease-in-out infinite;
+  }
+  .vc-parla {
+    animation: vc-parla 1.8s ease-in-out infinite;
+  }
+  .vc-voce {
+    animation: vc-entra 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+@keyframes vc-lampeggia {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes vc-parla {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(216 245 31 / 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgb(216 245 31 / 0);
+  }
+}
+@keyframes vc-entra {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}

@@ -12,6 +12,8 @@ import { Test } from "@/components/sections/Test";
 import { Team } from "@/components/sections/Team";
 import { Faq } from "@/components/sections/Faq";
 import { Contact } from "@/components/sections/Contact";
+import { Videocall } from "@/components/sections/Videocall";
+import { CtaVideochiamata } from "@/components/CtaVideochiamata";
 import { Footer } from "@/components/sections/Footer";
 import { MobileCtaBar } from "@/components/MobileCtaBar";
 import { BottoneTest } from "@/components/BottoneTest";
@@ -31,6 +33,9 @@ export default function Home() {
       <main className="pt-[calc(var(--nav-h)+4px)]">
         <Hero />
         <TrustStrip />
+        <Suspense>
+          <Videocall />
+        </Suspense>
         {/* Ogni sezione sotto la piega è un confine di Suspense: React la idrata in un task separato,
             così il browser può dipingere l’hero prima di finire tutto il JavaScript */}
         <Suspense>
@@ -48,16 +53,28 @@ export default function Home() {
         <Suspense>
           <Work />
         </Suspense>
+        <CtaVideochiamata
+          testo="Ti piace? Ne parliamo in 20 minuti."
+          posizione="striscia-lavori"
+        />
         <Suspense>
           <Servizi numero="02" />
         </Suspense>
         <Suspense>
           <Method numero="03" />
         </Suspense>
+        <CtaVideochiamata
+          testo="Il primo passo è una videochiamata. Gratis."
+          posizione="striscia-metodo"
+        />
         <Suspense>
           <Team />
           <Faq numero={showTeam ? "05" : "04"} />
         </Suspense>
+        <CtaVideochiamata
+          testo="Hai altre domande? Fammele in videochiamata."
+          posizione="striscia-faq"
+        />
         <Suspense>
           <Contact numero={showTeam ? "06" : "05"} />
         </Suspense>

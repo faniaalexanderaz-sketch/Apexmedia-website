@@ -163,12 +163,12 @@ export function Hero() {
               >
                 <Magnetic>
                   <Button
-                    href="#contatti"
+                    href="#videochiamata"
                     className="min-h-14 px-8 text-[17px]"
                     data-track="click_cta"
                     data-track-posizione="hero"
                   >
-                    Prenota la call gratuita
+                    Prenota la videochiamata gratuita
                   </Button>
                 </Magnetic>
                 <Button

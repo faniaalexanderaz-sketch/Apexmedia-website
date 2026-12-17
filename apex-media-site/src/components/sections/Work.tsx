@@ -47,13 +47,13 @@ export function Work() {
             <ArrowIcon />
           </Button>
           <Button
-            href="#contatti"
+            href="#videochiamata"
             variant="link"
             className="text-[17px] md:text-lg"
             data-track="click_cta"
             data-track-posizione="lavori"
           >
-            Vuoi un lavoro così per la tua attività? Prenota la call
+            Vuoi un lavoro così per la tua attività? Prenota la videochiamata
           </Button>
         </div>
       </Container>

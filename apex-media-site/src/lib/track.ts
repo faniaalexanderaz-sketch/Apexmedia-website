@@ -21,7 +21,8 @@ export type EventName =
   | "click_pacchetto"
   | "click_cta"
   | "test_iniziato"
-  | "test_completato";
+  | "test_completato"
+  | "videochiamata_prenotata";
 
 /**
  * Un solo punto d’ingresso: Vercel Analytics sempre (senza cookie);

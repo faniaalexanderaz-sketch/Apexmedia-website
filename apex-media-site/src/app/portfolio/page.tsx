@@ -28,8 +28,8 @@ export default function PortfolioPage() {
               </h2>
               <p className="text-body mt-3 text-ink/75">Prima call gratuita, {site.responseTime.toLowerCase()}.</p>
             </div>
-            <Button href="/#contatti" data-track="click_cta" data-track-posizione="portfolio">
-              Prenota la call gratuita
+            <Button href="/#videochiamata" data-track="click_cta" data-track-posizione="portfolio">
+              Prenota la videochiamata gratuita
             </Button>
           </Container>
         </section>
