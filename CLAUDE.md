@@ -478,9 +478,9 @@ una versione `-m` (e `-xs` per le teste) per il telefono. Disclaimer "Attività 
 ## GRUCCIA – Maison (`gruccia/`)
 
 Demo per il portfolio: boutique di lusso inventata in Corso Roma 112 ad Alessandria (linea d'atelier da sette
-laboratori inventati, 18 capi 290–2.800 €, shopping privato e sartoria). Rifatta il 17/12/2026: Alex ha scartato
+laboratori inventati, 18 capi 690–9.800 €, shopping privato e sartoria). Rifatta il 17/12/2026: Alex ha scartato
 lo specchio a tre ante (lento, foto poco leggibili) e voleva "una copia di Gucci": NON si copiano maison vere.
-Ora è una maison a Natale, tutta originale: campagna a tutto schermo, idee regalo su fondo rosso, griglia con
+Ora è una maison a Natale, tutta originale: campagna a tutto schermo con GRUCCIA enorme e "Boutique di lusso", idee regalo su fondo rosso, griglia con
 filtri, vetrina, confezione regalo, shopping privato. Scorrimento nativo (niente Lenis, niente cursore finto),
 GSAP solo in scheda, cassa e appuntamento. Cassa in 3 passi con apertura della scatola, appuntamenti con .ics.
 Next.js 16, niente database (localStorage `gruccia-demo`). Leggi `gruccia/README.md` prima di toccarlo. Dati SOLO

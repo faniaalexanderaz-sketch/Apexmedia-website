@@ -36,7 +36,7 @@ const schema = {
   description: "Sito dimostrativo realizzato da Apex Media: attività non reale.",
   url: MAISON.sito,
   image: `${MAISON.sito}/og.jpg`,
-  priceRange: "290 € – 2.800 €",
+  priceRange: "690 € – 9.800 €",
   address: { "@type": "PostalAddress", streetAddress: MAISON.via, postalCode: MAISON.cap, addressLocality: MAISON.citta, addressRegion: MAISON.provincia, addressCountry: "IT" },
   geo: { "@type": "GeoCoordinates", latitude: MAISON.lat, longitude: MAISON.lng },
   openingHoursSpecification: [

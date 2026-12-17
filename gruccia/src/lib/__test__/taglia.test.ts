@@ -3,11 +3,11 @@ import { COLLEZIONE, tabellaMisure, trovaCapo, euro } from "@data/collezione";
 import { consigliaTaglia, pettoStimato } from "@/lib/taglia";
 
 describe("collezione", () => {
-  it("ha 18 capi con prezzi tra 290 e 2.800 €", () => {
+  it("ha 18 capi con prezzi tra 690 e 9.800 €", () => {
     expect(COLLEZIONE).toHaveLength(18);
     for (const c of COLLEZIONE) {
-      expect(c.prezzo).toBeGreaterThanOrEqual(290);
-      expect(c.prezzo).toBeLessThanOrEqual(2800);
+      expect(c.prezzo).toBeGreaterThanOrEqual(690);
+      expect(c.prezzo).toBeLessThanOrEqual(9800);
       expect(c.dettagli).toHaveLength(3);
       expect(c.base).toBeLessThan(c.taglie.length);
     }

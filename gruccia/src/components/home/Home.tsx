@@ -16,7 +16,7 @@ const passa: Record<FiltroId, (c: Capo) => boolean> = {
   lui: (c) => c.genere === "uomo",
   maglia: (c) => c.genere === "maglia",
   pelle: (c) => c.genere === "borsa",
-  sotto500: (c) => c.prezzo < 500,
+  sotto1500: (c) => c.prezzo < 1500,
 };
 
 /** Foto con dissolvenza all'ingresso: nessuna libreria, solo IntersectionObserver e una transizione CSS. */
@@ -58,6 +58,8 @@ function Hero() {
         <h1 id="h-hero-titolo" className="h-hero-titolo">
           {NATALE.hero.titolo}
         </h1>
+        <p className="h-hero-sotto">{NATALE.hero.sottotitolo}</p>
+        <p className="h-hero-stagione">{NATALE.hero.stagione}</p>
         <div className="h-azioni">
           <a href="#regali" className="h-bottone h-bottone-chiaro">
             {NATALE.hero.cta}

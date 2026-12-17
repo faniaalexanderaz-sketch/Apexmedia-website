@@ -8,7 +8,7 @@ import { foto } from "@/lib/foto";
 import { negozio } from "@/lib/borsa";
 
 const VOCI = [
-  { href: "/#regali", nome: "Idee regalo", nota: "Per lei, per lui, sotto i 500 €", img: "foto/natale-regali" },
+  { href: "/#regali", nome: "Idee regalo", nota: "Per lei, per lui, sotto i 1.500 €", img: "foto/natale-regali" },
   { href: "/#collezione", nome: "La collezione", nota: "18 capi, Autunno–Inverno 2026", img: "foto/natale-uscita" },
   { href: "/su-appuntamento", nome: "Su appuntamento", nota: "Shopping privato, prove, sartoria", img: "foto/natale-salotto" },
   { href: "/#boutique", nome: "La boutique", nota: "Corso Roma 112, Alessandria", img: "foto/natale-vetrina" },

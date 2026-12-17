@@ -23,6 +23,13 @@
   color: var(--avorio);
   border-color: transparent;
 }
+.barra .marchio {
+  transition: opacity 0.35s;
+}
+.barra-sopra .marchio {
+  opacity: 0;
+  pointer-events: none;
+}
 .barra-destra {
   justify-self: end;
   display: flex;

@@ -1,6 +1,6 @@
 // I testi della home di Natale (attività NON reale: demo Apex Media). Foto in public/img/foto/natale-*.
 
-export type FiltroId = "tutto" | "lei" | "lui" | "maglia" | "pelle" | "sotto500";
+export type FiltroId = "tutto" | "lei" | "lui" | "maglia" | "pelle" | "sotto1500";
 
 export const FILTRI: { id: FiltroId; nome: string }[] = [
   { id: "tutto", nome: "Tutto" },
@@ -8,13 +8,15 @@ export const FILTRI: { id: FiltroId; nome: string }[] = [
   { id: "lui", nome: "Per lui" },
   { id: "maglia", nome: "Cashmere e maglia" },
   { id: "pelle", nome: "Pelletteria" },
-  { id: "sotto500", nome: "Sotto i 500 €" },
+  { id: "sotto1500", nome: "Sotto i 1.500 €" },
 ];
 
 export const NATALE = {
   hero: {
-    occhiello: "Natale 2026 · Corso Roma, Alessandria",
-    titolo: "Le feste in rosso",
+    occhiello: "Boutique di lusso · Alessandria · dal 1987",
+    titolo: "GRUCCIA",
+    sottotitolo: "Maison · Alta sartoria · Pelletteria",
+    stagione: "Collezione di Natale 2026",
     cta: "Scoprite le idee regalo",
     alt: "Una donna in cappotto rosso cammina sotto i portici illuminati per Natale, con la neve che scende",
   },
@@ -25,7 +27,7 @@ export const NATALE = {
       { filtro: "lei", nome: "Per lei", nota: "Cappotti, sartoriale, camicie", img: "foto/natale-donna", alt: "Una donna in dolcevita di cashmere avorio seduta vicino al camino acceso" },
       { filtro: "lui", nome: "Per lui", nota: "Cappotti, giacche, camicie", img: "foto/natale-uomo", alt: "Un uomo in cappotto blu e sciarpa rossa in piazza, con l'albero di Natale illuminato dietro" },
       { filtro: "pelle", nome: "Pelletteria", nota: "Borse in vitello cucite a sella", img: "foto/natale-borsa", alt: "Una borsa rossa in vitello appoggiata sulla neve accanto a una lanterna" },
-      { filtro: "sotto500", nome: "Sotto i 500 €", nota: "Camicie, maglie, pantaloni", img: "foto/natale-regali", alt: "Scatole regalo avorio con nastri rossi, una sciarpa di cashmere e guanti di pelle" },
+      { filtro: "sotto1500", nome: "Sotto i 1.500 €", nota: "Camicie, pantaloni, gonne", img: "foto/natale-regali", alt: "Scatole regalo avorio con nastri rossi, una sciarpa di cashmere e guanti di pelle" },
     ] as { filtro: FiltroId; nome: string; nota: string; img: string; alt: string }[],
   },
   coppia: [

@@ -38,7 +38,7 @@ export const SERVIZI: Servizio[] = [
     id: "misura",
     nome: "Su misura",
     durata: 90,
-    prezzo: "Giacca da 2.200 €, cappotto da 2.900 €",
+    prezzo: "Giacca da 6.500 €, cappotto da 9.500 €",
     riga: "Giacche e cappotti: prima prova e due prove successive.",
     dettaglio: ["Prima visita: misure e scelta del tessuto tra 300 mazzette.", "Due prove a tre e sei settimane. Consegna in otto settimane."],
   },
