@@ -488,3 +488,20 @@ in `gruccia/data/` (home in `natale.ts`), test con `npm test`. Font SOLO Bellefa
 rosso #9A1A1F (testo avorio sopra), avorio #F4F1EA, nero #0F0F0E, tortora #A39B90, ottone #8A7550 solo cornici.
 Foto Higgsfield (prompt in `CREDITS.md`, Natale in `foto/natale-*`). Disclaimer "Attività e collezione non
 reali", `noindex`. Progetto Vercel `apex-demo-gruccia` (root directory `gruccia`), nel portfolio (slug `gruccia`).
+
+## Clinica Veterinaria Rossetti (`clinica-rossetti/`)
+
+Demo per il portfolio: clinica veterinaria inventata ad Alessandria (Corso Acqui 118, dal 1994, 3 veterinari e 2
+assistenti). "Le età della vita": linea del tempo orizzontale pinnata (Primi mesi → Età anziana, in fondo Pronto
+soccorso in rosso), righello d'acciaio con gli anni, interruttore Cane / Gatto nell'header con tendina verticale.
+Unico oggetto 3D e unico con l'ombra: la medaglietta in acciaio (R3F, texture e incisione generate su canvas in
+`src/components/medaglietta/`), che è la scheda dell'animale: si incide mentre si scrive, precompila la
+prenotazione in 6 passi (codice `ROS-XXXXXX`, .ics vero) e segna l'età sul righello. Ripiego statico in
+`public/medaglietta/` (si rifà con `scripts/riprese/`). Quattro suoni sintetizzati (Web Audio), scelta audio
+all'ingresso. Next.js 16 + GSAP + Lenis, CSS puro, niente database (localStorage `clinica-rossetti-demo`). Leggi
+`clinica-rossetti/README.md` prima di toccarlo. Contenuti SOLO in `clinica-rossetti/data/`, test con `npm test`.
+Font SOLO Rubik, Lexend e Kalam (Kalam solo per la nota del veterinario). Colori: crema #F3EEE4, salvia #4F6B57,
+grafite #2B2A27, acciaio #9AA0A3, rosso scuro #8E2F24 solo pronto soccorso. Testi seri: ogni frase un fatto,
+niente punti esclamativi. Foto: si preparano con `scripts/immagini.mjs` da `originali/`, prompt in `CREDITS.md`.
+Disclaimer "Attività non reale", `noindex` salvo `NEXT_PUBLIC_INDICIZZA=1`. Progetto Vercel
+`apex-demo-clinica-rossetti` (root directory `clinica-rossetti`).

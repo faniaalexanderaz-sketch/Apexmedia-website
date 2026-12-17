@@ -1,0 +1,35 @@
+"use client";
+import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
+const Scena = dynamic(() => import("@/components/medaglietta/Scena"), { ssr: false });
+
+export default function Prova() {
+  const [q, setQ] = useState<URLSearchParams | null>(null);
+  useEffect(() => setQ(new URLSearchParams(location.search)), []);
+  if (!q) return null;
+  if (q.get("og"))
+    return (
+      <div style={{ width: 1200, height: 630, background: "#F3EEE4", display: "grid", gridTemplateColumns: "1fr 470px", alignItems: "center", padding: "0 0 0 72px", overflow: "hidden" }}>
+        <div>
+          <p style={{ font: "600 20px var(--f-testi)", letterSpacing: "0.07em", textTransform: "uppercase", color: "#4F6B57", margin: "0 0 22px" }}>Alessandria, dal 1994</p>
+          <p style={{ font: "800 92px/0.95 var(--f-titoli)", letterSpacing: "-0.025em", color: "#2B2A27", margin: 0 }}>Clinica Veterinaria Rossetti</p>
+          <p style={{ font: "300 28px/1.4 var(--f-testi)", color: "#2B2A27", margin: "30px 0 0", maxWidth: 600 }}>Visite su appuntamento, vaccinazioni, ecografie e pronto soccorso. Prenotazione online.</p>
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/medaglietta/cane-06.webp" alt="" width={560} height={560} style={{ marginLeft: -60, marginTop: 40 }} onLoad={() => document.body.setAttribute("data-pronta", "1")} />
+      </div>
+    );
+  const forma = q.get("forma") === "gatto" ? "gatto" : "cane";
+  const ang = q.get("ang");
+  const dati = q.get("vuota")
+    ? { nome: "", riga1: "", riga2: "", chip: "" }
+    : forma === "cane"
+      ? { nome: "ARGO", riga1: "CANE · NATO IL 14.03.2022", riga2: "PESO 31,5 KG", chip: "MICROCHIP 380260004518273" }
+      : { nome: "MINA", riga1: "GATTO · 02.05.2019", riga2: "4,6 KG", chip: "380260007731402" };
+  return (
+    <div style={{ width: "100vw", height: "100vh" }} id="palco">
+      {q.get("vuota") && <style>{"html,body{background:transparent!important}"}</style>}
+      <Scena forma={forma} dati={dati} retro={false} immediata={q.get("subito") === "1"} angoloFisso={ang !== null ? Number(ang) : undefined} onPronta={() => document.body.setAttribute("data-pronta", "1")} />
+    </div>
+  );
+}
