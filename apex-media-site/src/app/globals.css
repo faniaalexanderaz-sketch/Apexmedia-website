@@ -1114,3 +1114,36 @@ details[open] > summary .plus-icon {
     transform: translateX(-8px);
   }
 }
+
+/* ---------- Fascia dei clienti sotto l'hero (components/sections/LoghiClienti.tsx) ---------- */
+.loghi-finestra {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.loghi-nastro {
+  animation: loghi-scorri 38s linear infinite;
+}
+.loghi-finestra:hover .loghi-nastro {
+  animation-play-state: paused;
+}
+@keyframes loghi-scorri {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loghi-nastro {
+    animation: none;
+    width: auto;
+    justify-content: center;
+  }
+  .loghi-nastro > ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .loghi-nastro > ul[aria-hidden="true"] {
+    display: none;
+  }
+}
+.loghi-serif {
+  font-family: Georgia, "Times New Roman", serif;
+}
