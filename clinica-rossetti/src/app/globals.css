@@ -557,6 +557,10 @@ h3:focus {
 html[data-ingresso="fatto"] .ingresso {
   display: none;
 }
+/* Al primo accesso la scelta dell'audio copre tutto: la pagina sotto non si disegna finché non si sceglie. */
+html:not([data-ingresso]) #contenuto {
+  visibility: hidden;
+}
 .ingresso-dentro {
   display: grid;
   gap: 18px;

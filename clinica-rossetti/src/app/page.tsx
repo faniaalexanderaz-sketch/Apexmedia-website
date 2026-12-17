@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { preload } from "react-dom";
 import { Calendario } from "@/components/Calendario";
 import { Cursore } from "@/components/Cursore";
 import { Guscio } from "@/components/Guscio";
@@ -10,17 +12,31 @@ import { VistaVeterinari } from "@/components/VistaVeterinari";
 import { Prenota } from "@/components/prenota/Prenota";
 
 export default function Pagina() {
+  // La medaglietta statica è il primo elemento grande: parte prima degli script.
+  preload("/medaglietta/cane-00.webp", { as: "image", fetchPriority: "high" });
   return (
     <StatoProvider>
       <Ingresso />
       <Guscio>
-        <VistaScheda />
-        <LineaDelTempo />
-        <VistaClinica />
-        <VistaVeterinari />
-        <Prenota />
+        <Suspense>
+          <VistaScheda />
+        </Suspense>
+        <Suspense>
+          <LineaDelTempo />
+        </Suspense>
+        <Suspense>
+          <VistaClinica />
+        </Suspense>
+        <Suspense>
+          <VistaVeterinari />
+        </Suspense>
+        <Suspense>
+          <Prenota />
+        </Suspense>
       </Guscio>
-      <Calendario />
+      <Suspense>
+        <Calendario />
+      </Suspense>
       <Cursore />
     </StatoProvider>
   );

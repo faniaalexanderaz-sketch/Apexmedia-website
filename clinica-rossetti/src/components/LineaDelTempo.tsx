@@ -5,7 +5,7 @@ import { CLINICA, REPERIBILITA, URGENZE } from "@data/clinica";
 import { TAPPE, type Riga, type Specie, type Tappa } from "@data/tappe";
 import { fruscio } from "@/lib/audio";
 import { posizioneRighello } from "@/lib/eta";
-import { ScrollTrigger, gsap, motoRidotto, prendiLenis, registra } from "@/lib/moto";
+import { ScrollTrigger, gsap, motoRidotto, prendiLenis, quandoLibero, registra } from "@/lib/moto";
 import { Foto } from "./Foto";
 import { useStato } from "./Stato";
 
@@ -202,70 +202,77 @@ export function LineaDelTempo() {
     // Schermi troppo bassi per contenere una tappa: le tappe restano una sotto l'altra.
     const basso = window.innerHeight < (window.innerWidth < 820 ? 600 : 560);
     if (!sez || !p || !n || motoRidotto() || basso) return;
-    setFissa(true);
-    sez.dataset.fissa = "1";
-    const pannelli = gsap.utils.toArray<HTMLElement>(".tappa", p);
-    const viste = new Set<number>();
-    const ctx = gsap.context(() => {
-      const lungo = () => p.scrollWidth - window.innerWidth;
-      const unita = () => parseFloat(getComputedStyle(n).getPropertyValue("--u")) || 300;
-      const righello = (pr: number) => gsap.set(n, { x: window.innerWidth / 2 - (pr + 0.5) * unita() });
-      const segna = (i: number) => {
-        if (viste.has(i) || !pannelli[i]) return;
-        viste.add(i);
-        pannelli[i].dataset.vista = "1";
-      };
-      const tween = gsap.to(p, { x: () => -lungo(), ease: "none" });
-      let agganciando = false;
-      const st = ScrollTrigger.create({
-        id: "eta",
-        animation: tween,
-        trigger: sez,
-        start: "top top",
-        end: () => `+=${lungo() * (window.innerWidth < 820 ? 1.6 : 1)}`,
-        pin: true,
-        scrub: true,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        onRefresh: (self) => righello(self.progress * (N - 1)),
-        onUpdate: (self) => {
-          const pr = self.progress * (N - 1);
-          righello(pr);
-          const i = Math.round(pr);
-          segna(i);
-          if (i !== corrente.current) {
-            corrente.current = i;
-            setIndice(i);
-            fruscio();
+    let ctx: gsap.Context | null = null;
+    // Si monta quando il browser è libero: il primo caricamento non paga il calcolo del pin.
+    const annulla = quandoLibero(() => {
+      setFissa(true);
+      sez.dataset.fissa = "1";
+      const pannelli = gsap.utils.toArray<HTMLElement>(".tappa", p);
+      const viste = new Set<number>();
+      ctx = gsap.context(() => {
+        const lungo = () => p.scrollWidth - window.innerWidth;
+        const unita = () => parseFloat(getComputedStyle(n).getPropertyValue("--u")) || 300;
+        const righello = (pr: number) => gsap.set(n, { x: window.innerWidth / 2 - (pr + 0.5) * unita() });
+        const segna = (i: number) => {
+          if (viste.has(i) || !pannelli[i]) return;
+          viste.add(i);
+          pannelli[i].dataset.vista = "1";
+        };
+        const tween = gsap.to(p, { x: () => -lungo(), ease: "none" });
+        let agganciando = false;
+        const st = ScrollTrigger.create({
+          id: "eta",
+          animation: tween,
+          trigger: sez,
+          start: "top top",
+          end: () => `+=${lungo() * (window.innerWidth < 820 ? 1.6 : 1)}`,
+          pin: true,
+          scrub: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onRefresh: (self) => righello(self.progress * (N - 1)),
+          onUpdate: (self) => {
+            const pr = self.progress * (N - 1);
+            righello(pr);
+            const i = Math.round(pr);
+            segna(i);
+            if (i !== corrente.current) {
+              corrente.current = i;
+              setIndice(i);
+              fruscio();
+            }
+          },
+        });
+        ScrollTrigger.create({ trigger: sez, start: "top 55%", onEnter: () => segna(0) });
+        pannelli.forEach((pan, i) => {
+          const foto = pan.querySelectorAll(".tappa-foto");
+          if (!foto.length || i === 0) return;
+          gsap.fromTo(foto, { scale: 0.9 }, { scale: 1, ease: "none", scrollTrigger: { trigger: pan, containerAnimation: tween, start: "left right", end: "left left", scrub: true } });
+        });
+        // Aggancio: quando lo scroll si ferma tra due tappe, si posa sulla più vicina.
+        const aggancia = () => {
+          if (agganciando || !st.isActive) return;
+          const y = window.scrollY;
+          const passo = (st.end - st.start) / (N - 1);
+          const meta = st.start + Math.round((y - st.start) / passo) * passo;
+          if (Math.abs(meta - y) < 3 || y <= st.start + 2 || y >= st.end - 2) return;
+          agganciando = true;
+          const lenis = prendiLenis();
+          if (lenis) lenis.scrollTo(meta, { duration: 0.6, onComplete: () => (agganciando = false) });
+          else {
+            window.scrollTo({ top: meta, behavior: "smooth" });
+            setTimeout(() => (agganciando = false), 600);
           }
-        },
-      });
-      ScrollTrigger.create({ trigger: sez, start: "top 55%", onEnter: () => segna(0) });
-      pannelli.forEach((pan, i) => {
-        const foto = pan.querySelectorAll(".tappa-foto");
-        if (!foto.length || i === 0) return;
-        gsap.fromTo(foto, { scale: 0.9 }, { scale: 1, ease: "none", scrollTrigger: { trigger: pan, containerAnimation: tween, start: "left right", end: "left left", scrub: true } });
-      });
-      // Aggancio: quando lo scroll si ferma tra due tappe, si posa sulla più vicina.
-      const aggancia = () => {
-        if (agganciando || !st.isActive) return;
-        const y = window.scrollY;
-        const passo = (st.end - st.start) / (N - 1);
-        const meta = st.start + Math.round((y - st.start) / passo) * passo;
-        if (Math.abs(meta - y) < 3 || y <= st.start + 2 || y >= st.end - 2) return;
-        agganciando = true;
-        const lenis = prendiLenis();
-        if (lenis) lenis.scrollTo(meta, { duration: 0.6, onComplete: () => (agganciando = false) });
-        else {
-          window.scrollTo({ top: meta, behavior: "smooth" });
-          setTimeout(() => (agganciando = false), 600);
-        }
-      };
-      ScrollTrigger.addEventListener("scrollEnd", aggancia);
-      return () => ScrollTrigger.removeEventListener("scrollEnd", aggancia);
-    }, sez);
+        };
+        ScrollTrigger.addEventListener("scrollEnd", aggancia);
+        return () => ScrollTrigger.removeEventListener("scrollEnd", aggancia);
+      }, sez);
+      // Il pin aggiunge altezza: le entrate delle viste sotto vanno ricalcolate.
+      ScrollTrigger.refresh();
+    }, 900);
     return () => {
-      ctx.revert();
+      annulla();
+      ctx?.revert();
       delete sez.dataset.fissa;
     };
   }, []);

@@ -6,7 +6,7 @@ import { CLINICA } from "@data/clinica";
 import type { Specie } from "@data/tappe";
 import { clicLaser, tintinnio } from "@/lib/audio";
 import { dataDa, dataPunti } from "@/lib/eta";
-import { Draggable, gsap, motoRidotto, registra } from "@/lib/moto";
+import { caricaTrascina, gsap, motoRidotto, registra } from "@/lib/moto";
 import type { Dati } from "./medaglietta/incisione";
 import type { Scheda } from "./Stato";
 
@@ -75,7 +75,6 @@ export function Medaglietta({ specie, dati, immediata, attesa = "vista", compatt
     const el = riquadro.current;
     if (!el) return;
     if (!puoTreD()) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setModo("statica");
       return;
     }
@@ -116,22 +115,28 @@ export function Medaglietta({ specie, dati, immediata, attesa = "vista", compatt
       const n = Math.round(stato.x / 46);
       setQuadro(((n % QUADRI) + QUADRI) % QUADRI);
     };
-    const [d] = Draggable.create(document.createElement("div"), {
-      trigger: el,
-      type: "x",
-      inertia: !motoRidotto(),
-      onDrag() {
-        stato.x = this.x;
-        applica();
-      },
-      onThrowUpdate() {
-        stato.x = this.x;
-        applica();
-      },
-      snap: { x: (v: number) => Math.round(v / (46 * 6)) * 46 * 6 },
+    let d: { kill: () => void } | null = null;
+    let via = false;
+    caricaTrascina().then((Draggable) => {
+      if (via) return;
+      [d] = Draggable.create(document.createElement("div"), {
+        trigger: el,
+        type: "x",
+        inertia: !motoRidotto(),
+        onDrag() {
+          stato.x = this.x;
+          applica();
+        },
+        onThrowUpdate() {
+          stato.x = this.x;
+          applica();
+        },
+        snap: { x: (v: number) => Math.round(v / (46 * 6)) * 46 * 6 },
+      });
     });
     return () => {
-      d.kill();
+      via = true;
+      d?.kill();
     };
   }, [modo]);
 
@@ -153,7 +158,7 @@ export function Medaglietta({ specie, dati, immediata, attesa = "vista", compatt
         {(modo !== "3d" || !pronta) && (
           <div className="medaglietta-statica" data-specie={specie}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/medaglietta/${specie}-${String(modo === "statica" ? quadro : 0).padStart(2, "0")}.webp`} alt="" width={900} height={900} draggable={false} decoding="async" />
+            <img src={`/medaglietta/${specie}-${String(modo === "statica" ? quadro : 0).padStart(2, "0")}.webp`} alt="" width={900} height={900} draggable={false} decoding="async" fetchPriority={compatta || immediata ? "auto" : "high"} />
             {(modo !== "statica" || fronteStatico) && (
               <svg className="medaglietta-testo" viewBox="0 0 900 900" aria-hidden="true">
                 {specie === "cane" ? (

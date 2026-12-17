@@ -386,11 +386,21 @@ function Medaglietta({ forma, dati, retro, onFaccia, onFermo, onCarattere, immed
   const yForo = -(2 * R_ANELLO) + TUBO + 0.05;
   return (
     <group scale={scala} position={[0, viewport.height / 2 - 0.92 * scala, 0]}>
-      {/* Passante del collare e anello a D: fermi */}
-      <mesh position={[0, 1.62, -0.03]}>
-        <boxGeometry args={[0.46, 2.3, 0.07]} />
-        <meshStandardMaterial color="#2b2a27" roughness={0.94} metalness={0} />
-      </mesh>
+      {/* Chiodo d'acciaio nella parete e anello a D: fermi */}
+      <group position={[0, 0.493, 0]}>
+        <mesh position={[0, 0, -0.41]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.11, 0.11, 0.02, 40]} />
+          <meshStandardMaterial color="#b9bec1" metalness={1} roughness={0.38} />
+        </mesh>
+        <mesh position={[0, 0, -0.15]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+          <cylinderGeometry args={[0.042, 0.042, 0.52, 24]} />
+          <meshStandardMaterial color="#c9cdd0" metalness={1} roughness={0.28} />
+        </mesh>
+        <mesh position={[0, 0, 0.12]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+          <cylinderGeometry args={[0.072, 0.072, 0.03, 32]} />
+          <meshStandardMaterial color="#c9cdd0" metalness={1} roughness={0.26} />
+        </mesh>
+      </group>
       <mesh position={[0, 0.24, 0]} scale={[1, 1.12, 1]} castShadow>
         <torusGeometry args={[0.3, 0.034, 14, 56]} />
         <meshStandardMaterial color="#c9cdd0" metalness={1} roughness={0.24} />

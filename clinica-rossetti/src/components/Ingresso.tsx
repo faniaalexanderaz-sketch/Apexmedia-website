@@ -28,8 +28,8 @@ export function Ingresso() {
     el.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true });
     if (motoRidotto()) return;
     const ctx = gsap.context(() => {
-      const nome = el.querySelector(".ingresso-nome")!;
-      const diviso = new SplitText(nome, { type: "words,chars", wordsClass: "parola", charsClass: "lettera" });
+      const nome = el.querySelector(".ingresso-nome-segni")!;
+      const diviso = new SplitText(nome, { type: "words,chars", wordsClass: "parola", charsClass: "lettera", aria: "none" });
       gsap.from(diviso.chars, { yPercent: 110, duration: 0.7, stagger: 0.018, ease: "posa" });
       gsap.from(el.querySelectorAll(".ingresso-dopo"), { opacity: 0, y: 10, duration: 0.5, delay: 0.75, stagger: 0.08 });
     }, el);
@@ -38,6 +38,8 @@ export function Ingresso() {
 
   const scegli = (si: boolean) => {
     const el = radice.current;
+    // La pagina sotto torna visibile mentre la tenda dell'ingresso sale.
+    document.documentElement.dataset.ingresso ||= "uscita";
     scegliAudio(si);
     document.getElementById("contenuto")?.removeAttribute("inert");
     prendiLenis()?.start();
@@ -55,7 +57,10 @@ export function Ingresso() {
     <div className="ingresso" ref={radice} role="dialog" aria-modal="true" aria-labelledby="ingresso-nome">
       <div className="ingresso-dentro">
         <p className="ingresso-nome" id="ingresso-nome">
-          Clinica Veterinaria Rossetti
+          <span className="visuallyhidden">Clinica Veterinaria Rossetti</span>
+          <span className="ingresso-nome-segni" aria-hidden="true">
+            Clinica Veterinaria Rossetti
+          </span>
         </p>
         <p className="ingresso-dopo ingresso-luogo">Alessandria, dal 1994</p>
         <div className="ingresso-dopo ingresso-scelta">

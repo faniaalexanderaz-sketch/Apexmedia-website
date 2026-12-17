@@ -2,10 +2,6 @@
 
 import gsap from "gsap";
 import { CustomEase } from "gsap/CustomEase";
-import { Draggable } from "gsap/Draggable";
-import { Flip } from "gsap/Flip";
-import { InertiaPlugin } from "gsap/InertiaPlugin";
-import { Observer } from "gsap/Observer";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import type Lenis from "lenis";
@@ -16,7 +12,7 @@ let registrato = false;
 export function registra() {
   if (registrato || typeof window === "undefined") return;
   registrato = true;
-  gsap.registerPlugin(ScrollTrigger, SplitText, Flip, Observer, Draggable, InertiaPlugin, CustomEase);
+  gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase);
   CustomEase.create("tenda", "0.7,0,0.18,1");
   CustomEase.create("posa", "0.16,0.84,0.24,1");
   gsap.defaults({ ease: "posa", duration: 0.7 });
@@ -37,4 +33,22 @@ export function scorriA(y: number, immediato = false) {
   else window.scrollTo({ top: y, behavior: "auto" });
 }
 
-export { gsap, ScrollTrigger, SplitText, Flip, Observer, Draggable };
+/** Esegue fn quando il browser è libero (al più dopo `entro` ms): il primo caricamento resta leggero. */
+export function quandoLibero(fn: () => void, entro = 700): () => void {
+  const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+  if (w.requestIdleCallback) {
+    const id = w.requestIdleCallback(fn, { timeout: entro });
+    return () => w.cancelIdleCallback?.(id);
+  }
+  const id = window.setTimeout(fn, 120);
+  return () => window.clearTimeout(id);
+}
+
+/** Trascinamento con inerzia: serve solo alla medaglietta statica, si carica quando serve. */
+export async function caricaTrascina() {
+  const [{ Draggable }, { InertiaPlugin }] = await Promise.all([import("gsap/Draggable"), import("gsap/InertiaPlugin")]);
+  gsap.registerPlugin(Draggable, InertiaPlugin);
+  return Draggable;
+}
+
+export { gsap, ScrollTrigger, SplitText };
