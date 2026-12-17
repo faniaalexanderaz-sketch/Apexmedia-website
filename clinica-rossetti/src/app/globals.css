@@ -560,6 +560,7 @@ html[data-ingresso="fatto"] .ingresso {
 /* Al primo accesso la scelta dell'audio copre tutto: la pagina sotto non si disegna finché non si sceglie. */
 html:not([data-ingresso]) #contenuto {
   visibility: hidden;
+  content-visibility: hidden;
 }
 .ingresso-dentro {
   display: grid;
