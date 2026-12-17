@@ -1,9 +1,11 @@
-/* GRUCCIA · Maison — token e base. Palette quasi monocroma: il colore lo portano i tessuti. */
+/* GRUCCIA · Maison — token e base. Avorio e nero, con il rosso di Natale. */
 :root {
   --avorio: #f4f1ea;
   --nero: #0f0f0e;
   --tortora: #a39b90;
-  --ottone: #8a7550; /* SOLO cornici dello specchio */
+  --ottone: #8a7550; /* solo cornici e piccoli dettagli */
+  --rosso: #9a1a1f; /* Natale: fondi, bottoni, filtro attivo (testo avorio sopra) */
+  --rosso-scuro: #741216;
   --nero-2: rgba(15, 15, 14, 0.66); /* testo secondario: nero velato, non un altro colore */
   --nero-3: rgba(15, 15, 14, 0.14); /* filetti */
   --avorio-2: rgba(244, 241, 234, 0.72);
@@ -169,17 +171,17 @@ button {
   width: 100%;
   min-height: 60px;
   padding: 0 22px;
-  background: var(--nero);
+  background: var(--rosso);
   color: var(--avorio);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: letter-spacing 0.9s var(--sipario);
+  transition: background-color 0.3s;
 }
 .fascia:hover {
-  letter-spacing: 0.27em;
+  background: var(--rosso-scuro);
 }
 .fascia:disabled {
   opacity: 0.45;

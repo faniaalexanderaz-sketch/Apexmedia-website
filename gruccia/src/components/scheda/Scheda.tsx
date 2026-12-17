@@ -3,11 +3,9 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { LABORATORI, euro, tabellaMisure, trovaCapo, type Capo } from "@data/collezione";
 import { MAISON } from "@data/maison";
-import { foto, fotoCapo, VISTE, NOME_VISTA } from "@/lib/foto";
+import { foto, fotoCapo, srcset, VISTE, NOME_VISTA } from "@/lib/foto";
 import { negozio, useNegozio, MAX_PROVA } from "@/lib/borsa";
-import { useLenis } from "@/lib/lenis";
 import { registra, gsap, SplitText, ScrollTrigger, ridotto, telefono } from "@/lib/moto";
-import { srcset } from "@/components/specchio/Specchio";
 import { Freccia } from "@/components/Freccia";
 import { Badge } from "@/components/guscio/Badge";
 import { TrovaTaglia } from "./TrovaTaglia";
@@ -37,7 +35,6 @@ export function Scheda({ slug, dopo }: { slug: string; dopo: string }) {
   const tabella = tabellaMisure(c);
   const riga = taglia ? tabella.find((t) => t.taglia === taglia) : null;
   const inProva = stato.prova.some((r) => r.slug === c.slug);
-  useLenis();
 
   // ---------- ingresso: le ante, chiuse nello specchio, si riaprono qui ----------
   useEffect(() => {
@@ -328,7 +325,7 @@ export function Scheda({ slug, dopo }: { slug: string; dopo: string }) {
 
       <footer className="scheda-piede">
         <Link href="/#collezione" className="azione">
-          <Freccia verso="sinistra" /> Torna allo specchio
+          <Freccia verso="sinistra" /> Torna alla collezione
         </Link>
         <p className="piccolo secondario">
           {MAISON.via}, {MAISON.citta} · {MAISON.notaDemo}

@@ -77,9 +77,9 @@ export function Cassa() {
     return (
       <main className="cassa cassa-vuota">
         <h1 className="t-xl">La borsa è vuota.</h1>
-        <p className="corpo secondario">Scegliete un capo dallo specchio: la taglia si sceglie nella sua scheda.</p>
+        <p className="corpo secondario">Scegliete un capo dalla collezione: la taglia si sceglie nella sua scheda.</p>
         <Link href="/#collezione" className="azione sottolineata">
-          Torna allo specchio <Freccia />
+          Torna alla collezione <Freccia />
         </Link>
       </main>
     );

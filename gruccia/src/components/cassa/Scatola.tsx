@@ -90,7 +90,7 @@ export function Scatola({ numero, righe, totale, biglietto, nome, ritiro }: { nu
         <p className="piccolo secondario">{MAISON.notaDemo} Nessuna email è stata inviata.</p>
         <div className="scatola-azioni">
           <Link href="/#collezione" className="azione sottolineata">
-            Torna allo specchio <Freccia />
+            Torna alla collezione <Freccia />
           </Link>
           <Link href="/su-appuntamento?servizio=modifiche" className="azione">
             Un orlo da sistemare? Su appuntamento

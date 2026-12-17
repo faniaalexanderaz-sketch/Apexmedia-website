@@ -1,0 +1,510 @@
+/* GRUCCIA · home di Natale. Scorrimento nativo, niente librerie: solo transizioni CSS. */
+.home {
+  background: var(--avorio);
+}
+.home .etichetta {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin: 0 0 18px;
+}
+.h-titolo {
+  font-family: var(--f-titolo);
+  font-weight: 400;
+  font-size: clamp(36px, 4.6vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.h-sotto {
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 46ch;
+  margin: 18px 0 0;
+}
+
+/* ---------- bottoni ---------- */
+.h-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+.h-bottone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 28px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.h-bottone-chiaro {
+  background: var(--avorio);
+  color: var(--nero);
+}
+.h-bottone-chiaro:hover {
+  background: var(--rosso);
+  color: var(--avorio);
+}
+.h-bottone-vuoto {
+  border: 1px solid currentColor;
+}
+.h-bottone-vuoto:hover {
+  background: var(--avorio);
+  color: var(--nero);
+  border-color: var(--avorio);
+}
+.h-bottone-rosso {
+  background: var(--rosso);
+  color: var(--avorio);
+  margin-top: 30px;
+}
+.h-bottone-rosso:hover {
+  background: var(--rosso-scuro);
+}
+.h-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ---------- ingresso delle foto ---------- */
+[data-entra] img {
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.9s var(--morbido), transform 1.6s var(--morbido);
+}
+[data-entra].dentro img {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-entra] img {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- campagna a tutto schermo ---------- */
+.h-hero {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  color: var(--avorio);
+  background: #1a0d0c;
+}
+.h-hero-foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  animation: h-respiro 2.4s var(--morbido) both;
+}
+@keyframes h-respiro {
+  from {
+    transform: scale(1.06);
+    opacity: 0.4;
+  }
+}
+.h-hero-velo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 6, 6, 0.78) 0%, rgba(20, 6, 6, 0.25) 42%, rgba(20, 6, 6, 0) 62%), linear-gradient(to bottom, rgba(20, 6, 6, 0.45), rgba(20, 6, 6, 0) 22%);
+}
+.h-hero-testo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 var(--margine) clamp(40px, 8vh, 88px);
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  animation: h-sale 1.4s 0.3s var(--morbido) both;
+}
+@keyframes h-sale {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.h-hero-titolo {
+  font-family: var(--f-titolo);
+  font-weight: 400;
+  font-size: clamp(54px, 9.5vw, 156px);
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+.h-hero .h-azioni {
+  justify-content: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .h-hero-foto,
+  .h-hero-testo {
+    animation: none;
+  }
+}
+
+/* ---------- idee regalo: fondo rosso ---------- */
+.h-rosso {
+  background: var(--rosso);
+  color: var(--avorio);
+  padding: clamp(72px, 11vh, 128px) var(--margine);
+}
+.h-testata {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  margin-bottom: clamp(40px, 6vh, 64px);
+}
+.h-tessere {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 20px);
+}
+.h-tessera {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  color: inherit;
+}
+.h-tessera-foto {
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--rosso-scuro);
+  margin-bottom: 12px;
+}
+.h-tessera-foto img,
+.h-coppia-voce img,
+.h-confezione-foto img,
+.h-privato-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.h-tessera:hover img,
+.h-coppia-voce:hover img {
+  transform: scale(1.03);
+  transition: transform 1.2s var(--morbido);
+}
+.h-tessera-nome {
+  font-family: var(--f-titolo);
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.1;
+}
+.h-tessera-nota {
+  font-size: 13px;
+  color: var(--avorio-2);
+}
+
+/* ---------- collezione ---------- */
+#regali,
+#boutique {
+  scroll-margin-top: var(--barra);
+}
+.h-collezione {
+  padding: clamp(72px, 11vh, 128px) var(--margine) clamp(56px, 8vh, 96px);
+  scroll-margin-top: var(--barra);
+}
+.h-coll-alto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.h-filtri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.h-filtri button {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--nero-3);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+.h-filtri button:hover {
+  border-color: var(--nero);
+}
+.h-filtri button[aria-pressed="true"] {
+  background: var(--rosso);
+  border-color: var(--rosso);
+  color: var(--avorio);
+}
+.h-conta {
+  font-size: 12px;
+  color: var(--nero-2);
+  margin: 28px 0 16px;
+}
+.h-griglia {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px clamp(10px, 1.4vw, 20px);
+}
+.h-capo-link {
+  display: grid;
+  gap: 14px;
+}
+.h-capo-foto {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #ebe5da;
+}
+.h-capo-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.h-capo-retro {
+  opacity: 0;
+  transition: opacity 0.5s var(--morbido);
+}
+@media (hover: hover) {
+  .h-capo-link:hover .h-capo-retro {
+    opacity: 1;
+  }
+}
+.h-capo-testo {
+  display: grid;
+  gap: 3px;
+}
+.h-capo-nome {
+  font-family: var(--f-titolo);
+  font-size: 21px;
+  line-height: 1.15;
+}
+.h-capo-riga {
+  font-size: 12px;
+  color: var(--nero-2);
+}
+.h-capo-prezzo {
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* ---------- due campagne ---------- */
+.h-coppia {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.h-coppia-voce {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  color: var(--avorio);
+  text-align: left;
+  background: #1a0d0c;
+}
+.h-coppia-voce img {
+  position: absolute;
+  inset: 0;
+}
+.h-coppia-voce::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 6, 6, 0.7), rgba(20, 6, 6, 0) 45%);
+}
+.h-coppia-testo {
+  position: absolute;
+  z-index: 1;
+  left: var(--margine);
+  right: var(--margine);
+  bottom: clamp(28px, 5vh, 56px);
+  display: grid;
+  gap: 14px;
+}
+.h-coppia-titolo {
+  font-family: var(--f-titolo);
+  font-size: clamp(34px, 3.6vw, 56px);
+  line-height: 1;
+}
+
+/* ---------- confezione e shopping privato ---------- */
+.h-confezione,
+.h-privato {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 96px);
+  padding: clamp(72px, 11vh, 128px) var(--margine);
+}
+.h-privato {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+}
+.h-confezione-foto,
+.h-privato-foto {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #ebe5da;
+}
+.h-servizi {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: grid;
+}
+.h-servizi li {
+  display: grid;
+  gap: 4px;
+  padding: 18px 0;
+  border-top: 1px solid var(--nero-3);
+}
+.h-servizio-titolo {
+  font-size: 14px;
+  font-weight: 500;
+}
+.h-servizio-testo {
+  font-size: 13px;
+  color: var(--nero-2);
+}
+
+/* ---------- vetrina di sera ---------- */
+.h-vetrina {
+  position: relative;
+  min-height: 92svh;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  color: var(--avorio);
+  background: #1a0d0c;
+}
+.h-vetrina-foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.h-vetrina-velo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(20, 6, 6, 0.82), rgba(20, 6, 6, 0.2) 60%, rgba(20, 6, 6, 0));
+}
+.h-vetrina-testo {
+  position: relative;
+  padding: 0 var(--margine) clamp(48px, 10vh, 112px);
+  max-width: 640px;
+}
+
+/* ---------- piede rosso ---------- */
+.h-piede {
+  background: var(--rosso);
+  color: var(--avorio);
+  padding: clamp(56px, 9vh, 96px) var(--margine) 40px;
+}
+.h-piede-marchio {
+  font-family: var(--f-titolo);
+  font-size: clamp(64px, 17vw, 300px);
+  line-height: 0.8;
+  letter-spacing: 0.04em;
+  margin: 0 0 clamp(40px, 7vh, 72px);
+  text-align: center;
+}
+.h-piede-colonne {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  font-size: 13px;
+}
+.h-piede-colonne p {
+  margin: 0 0 6px;
+}
+.h-piede-colonne a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.h-piede-nota {
+  margin: 48px 0 0;
+  padding: 20px 0 0 150px;
+  border-top: 1px solid rgba(244, 241, 234, 0.25);
+  font-size: 12px;
+  color: var(--avorio-2);
+}
+
+/* ---------- tablet e telefono ---------- */
+@media (max-width: 1024px) {
+  .h-griglia {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .h-tessere,
+  .h-griglia {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .h-griglia {
+    gap: 28px 10px;
+  }
+  .h-capo-nome {
+    font-size: 17px;
+  }
+  .h-coll-alto {
+    display: grid;
+  }
+  .h-filtri {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 calc(var(--margine) * -1);
+    padding: 0 var(--margine);
+    scrollbar-width: none;
+  }
+  .h-filtri button {
+    flex: none;
+  }
+  .h-coppia {
+    grid-template-columns: 1fr;
+  }
+  .h-confezione,
+  .h-privato {
+    grid-template-columns: 1fr;
+  }
+  .h-privato-foto {
+    order: -1;
+  }
+  .h-vetrina-velo {
+    background: linear-gradient(to top, rgba(20, 6, 6, 0.85), rgba(20, 6, 6, 0.2) 65%);
+  }
+  .h-hero .h-azioni,
+  .h-vetrina .h-azioni {
+    display: grid;
+    width: 100%;
+  }
+  .h-piede-colonne {
+    grid-template-columns: 1fr;
+  }
+  .h-piede-nota {
+    padding-left: 0;
+    padding-bottom: 56px;
+  }
+}

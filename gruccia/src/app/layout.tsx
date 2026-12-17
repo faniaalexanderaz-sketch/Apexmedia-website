@@ -16,12 +16,12 @@ export const metadata: Metadata = {
   title: { default: "GRUCCIA · Maison · Alessandria", template: "%s · GRUCCIA" },
   description: descrizione,
   openGraph: {
-    title: "GRUCCIA · Autunno–Inverno 2026",
+    title: "GRUCCIA · Natale 2026",
     description: `${descrizione} (Sito dimostrativo di Apex Media, attività non reale.)`,
     locale: "it_IT",
     type: "website",
     siteName: "GRUCCIA",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Un cappotto cammello sotto i portici, nella nebbia del mattino" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Una donna in cappotto rosso sotto i portici illuminati per Natale" }],
   },
   twitter: { card: "summary_large_image" },
   robots: process.env.NEXT_PUBLIC_INDICIZZA === "1" ? { index: true, follow: true } : { index: false, follow: true },
@@ -55,14 +55,10 @@ const schema = {
   },
 };
 
-// Il sipario d'apertura solo alla prima visita: la classe va messa prima del primo disegno.
-const primaVisita = `try{if(!localStorage.getItem('gruccia:visto')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&location.pathname==='/')document.documentElement.classList.add('primo')}catch(e){}`;
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="it" className={`${bellefair.variable} ${schibsted.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: primaVisita }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       </head>
       <body>

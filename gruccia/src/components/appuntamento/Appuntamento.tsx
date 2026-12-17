@@ -9,7 +9,6 @@ import { negozio, useNegozio, MAX_PROVA } from "@/lib/borsa";
 import { prossimiGiorni, giornoBreve, giornoLungo, isoGiorno, daIso, conOra } from "@/lib/giorni";
 import { scaricaIcs, codice } from "@/lib/ics";
 import { registra, gsap, ridotto } from "@/lib/moto";
-import { useLenis } from "@/lib/lenis";
 import { Freccia } from "@/components/Freccia";
 import { Badge } from "@/components/guscio/Badge";
 import "./appuntamento.css";
@@ -36,7 +35,6 @@ export function Appuntamento() {
   const radice = useRef<HTMLElement>(null);
   const s = SERVIZI.find((x) => x.id === servizio)!;
   const g = giorno ? daIso(giorno) : null;
-  useLenis();
 
   // giorni calcolati nel browser (la data di oggi), e la scelta arrivata dallo specchio
   useEffect(() => {
@@ -169,7 +167,7 @@ export function Appuntamento() {
                 )}
                 {prova.length < MAX_PROVA && (
                   <Link href="/#collezione" className="azione">
-                    Scegli dallo specchio <Freccia />
+                    Scegli dalla collezione <Freccia />
                   </Link>
                 )}
               </fieldset>
@@ -285,7 +283,7 @@ function Invito({ f }: { f: Fatto }) {
           Scrivi a {MAISON.consulente} su WhatsApp <Freccia />
         </a>
         <Link href="/#collezione" className="azione">
-          Torna allo specchio
+          Torna alla collezione
         </Link>
         <p className="piccolo secondario">{MAISON.notaDemo}</p>
       </div>

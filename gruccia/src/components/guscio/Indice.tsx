@@ -8,10 +8,10 @@ import { foto } from "@/lib/foto";
 import { negozio } from "@/lib/borsa";
 
 const VOCI = [
-  { href: "/#collezione", nome: "La collezione", nota: "18 capi, Autunno–Inverno 2026", img: "foto/campagna-1" },
-  { href: "/#atelier", nome: "L'atelier", nota: "Sette laboratori, a un giorno di strada", img: "foto/atelier-taglio" },
-  { href: "/su-appuntamento", nome: "Su appuntamento", nota: "Shopping privato, prove, sartoria", img: "foto/boutique-sera" },
-  { href: "/#maison", nome: "Maison", nota: "Corso Roma, dal 1987", img: "foto/vetrina-1987" },
+  { href: "/#regali", nome: "Idee regalo", nota: "Per lei, per lui, sotto i 500 €", img: "foto/natale-regali" },
+  { href: "/#collezione", nome: "La collezione", nota: "18 capi, Autunno–Inverno 2026", img: "foto/natale-uscita" },
+  { href: "/su-appuntamento", nome: "Su appuntamento", nota: "Shopping privato, prove, sartoria", img: "foto/natale-salotto" },
+  { href: "/#boutique", nome: "La boutique", nota: "Corso Roma 112, Alessandria", img: "foto/natale-vetrina" },
 ];
 
 /** Il velo avorio dell'indice: scende dall'alto come una tenda di seta (maschera con bordo morbido). */
@@ -56,14 +56,7 @@ export function Indice({ aperto, chiudi }: { aperto: boolean; chiudi: () => void
     <div id="indice" ref={velo} className="indice" role="dialog" aria-modal="true" aria-label="Indice" aria-hidden={!aperto} inert={!aperto}>
       <nav className="indice-voci">
         {VOCI.map((v, i) => (
-          <Link key={v.href} href={v.href} className="indice-voce" onMouseEnter={() => setSopra(i)} onFocus={() => setSopra(i)} onClick={(e) => {
-            chiudi();
-            // già sullo specchio: si cambia capitolo con la tendina, senza ricaricare
-            if (location.pathname === "/" && v.href.startsWith("/#")) {
-              e.preventDefault();
-              window.dispatchEvent(new CustomEvent("gruccia:vai", { detail: v.href.slice(2) }));
-            }
-          }}>
+          <Link key={v.href} href={v.href} className="indice-voce" onMouseEnter={() => setSopra(i)} onFocus={() => setSopra(i)} onClick={chiudi}>
             <span className="t-xl">{v.nome}</span>
             <span className="etichetta secondario">{v.nota}</span>
           </Link>

@@ -510,7 +510,7 @@ export const portfolio: PortfolioItem[] = [
     category: "persona",
     name: "GRUCCIA – Maison",
     sector: "Progetto dimostrativo: boutique di lusso in Corso Roma ad Alessandria",
-    work: "Il sito è uno specchio da camerino a tre ante: ogni capo si vede di profilo, davanti e di spalle. Scheda con guida alla taglia, prova in boutique fino a 4 capi, cassa in 3 passi con la scatola che si apre e appuntamenti privati con invito",
+    work: "E-commerce di moda in versione Natale: campagna a tutto schermo, idee regalo per lei, per lui e sotto i 500 €, collezione con filtri, scheda con guida alla taglia e prova in boutique, cassa in 3 passi con la scatola che si apre e shopping privato su appuntamento",
     url: "https://apex-demo-gruccia.vercel.app",
     domain: "apex-demo-gruccia.vercel.app",
     caption: "GRUCCIA — progetto dimostrativo di e-commerce di moda e appuntamenti privati",

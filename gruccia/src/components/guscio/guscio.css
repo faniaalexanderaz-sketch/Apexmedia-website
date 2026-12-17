@@ -13,8 +13,21 @@
   padding-top: env(safe-area-inset-top);
   pointer-events: none;
 }
-html:not(.su-specchio) .barra {
+.barra {
   background: var(--avorio);
+  border-bottom: 1px solid var(--nero-3);
+  transition: background-color 0.35s, color 0.35s, border-color 0.35s;
+}
+.barra-sopra {
+  background: transparent;
+  color: var(--avorio);
+  border-color: transparent;
+}
+.barra-destra {
+  justify-self: end;
+  display: flex;
+  gap: clamp(16px, 2.4vw, 36px);
+  align-items: center;
 }
 .barra > * {
   pointer-events: auto;
@@ -26,11 +39,12 @@ html:not(.su-specchio) .barra {
   justify-self: start;
 }
 .marchio {
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.62em;
-  margin-right: -0.62em; /* compensa la spaziatura dell'ultima lettera */
-  padding: 10px 0;
+  font-family: var(--f-titolo);
+  font-size: clamp(22px, 2.2vw, 30px);
+  letter-spacing: 0.34em;
+  margin-right: -0.34em; /* compensa la spaziatura dell'ultima lettera */
+  padding: 6px 0;
+  line-height: 1;
 }
 
 /* ---------- indice: velo avorio, tenda di seta ---------- */
@@ -381,7 +395,7 @@ html.con-cursore .cursore.vivo {
     padding: 0 18px calc(18px + env(safe-area-inset-bottom));
   }
   /* sul telefono la firma fissa sta solo sullo specchio (spazio riservato); altrove è in fondo alla pagina */
-  html:not(.su-specchio) .badge-apex:not(.in-linea) {
+  .badge-apex:not(.in-linea) {
     display: none;
   }
   .badge-apex.in-linea {
@@ -390,5 +404,19 @@ html.con-cursore .cursore.vivo {
   }
   .badge-carta {
     width: min(280px, calc(100vw - 24px));
+  }
+}
+
+.barra .barra-voce {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .barra .barra-appuntamento {
+    display: none;
+  }
+  .barra .marchio {
+    font-size: 19px;
+    letter-spacing: 0.26em;
+    margin-right: -0.26em;
   }
 }

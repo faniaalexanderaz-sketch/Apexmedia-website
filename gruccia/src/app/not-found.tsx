@@ -15,7 +15,7 @@ export default function NonTrovato() {
         <h1 className="t-xl">Questo capo è già stato venduto.</h1>
         <p className="corpo secondario">O forse non è mai stato in vetrina. Sulla gruccia è rimasto solo il cartellino.</p>
         <Link href="/#collezione" className="azione sottolineata">
-          Torna allo specchio <Freccia />
+          Torna alla collezione <Freccia />
         </Link>
       </div>
     </main>

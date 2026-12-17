@@ -275,3 +275,47 @@ Higgsfield · gpt_image_2 · 4K · 4:3
 Higgsfield · gpt_image_2 · 4K · 4:3
 
 > Real product photograph shot straight from directly above (orthographic top-down view), medium format film, fine grain, soft window light from the left, no text, no logo, natural desaturated colors, non-generated look. A sheet of thin ivory tissue paper folded into a flat rectangle about 38 x 28 cm with two flaps closing in the middle and overlapping slightly, soft real creases and translucency, perfectly centred and squared to the frame, on a plain dark charcoal seamless paper background.
+
+## Natale (17/12/2026)
+
+Higgsfield `gpt_image_2`, 4K, qualità low. Lavorazione: `scripts/natale.py` (lato lungo 2400, nitidezza leggera, niente grana).
+
+### `foto/natale-hero`
+
+Formato 16:9. Prompt: Luxury fashion house Christmas campaign photograph, editorial, shot on medium format film. A tall elegant woman in a long tailored scarlet red double-faced cashmere coat walks toward camera under the stone arcades of an old northern Italian city at blue hour in December. Warm Christmas light garlands hang across the street, soft falling snow, wet cobblestones reflecting lights, shallow depth of field. Rich deep reds, warm golds, ivory. Composition leaves calm negative space in the upper center. No text, no logos, no brand marks, no visible labels.
+
+### `foto/natale-hero-m`
+
+Formato 9:16. Prompt: Luxury fashion house Christmas campaign photograph, vertical, editorial, medium format film look. An elegant woman in a long tailored scarlet red cashmere coat stands under the stone arcades of an old northern Italian city at blue hour in December, Christmas light garlands overhead, gentle falling snow, reflections on wet stone, full body, calm space at the top of the frame. Deep reds, warm gold light, ivory. No text, no logos, no brand marks.
+
+### `foto/natale-regali`
+
+Formato 3:4. Prompt: Luxury Christmas gift still life photograph: ivory gift boxes tied with wide deep red silk ribbons, a folded camel cashmere scarf, black leather gloves and a small structured burgundy calfskin handbag, fir branches and a few red berries, arranged on deep red velvet, warm soft side light, high-end fashion catalogue. No text, no logos, no brand marks, no hardware with letters.
+
+### `foto/natale-uomo`
+
+Formato 3:4. Prompt: Menswear luxury Christmas campaign photograph: a man in his thirties in a dark navy tailored wool overcoat over a charcoal suit and a deep red cashmere scarf, standing in a snowy old Italian piazza at night, a tall decorated Christmas tree with warm lights blurred behind him, editorial, medium format film look, rich reds and warm gold bokeh. No text, no logos, no brand marks.
+
+### `foto/natale-donna`
+
+Formato 3:4. Prompt: Womenswear luxury Christmas campaign photograph: a woman in an ivory cashmere turtleneck sweater and wide black wool trousers sits on a velvet armchair in an elegant old Italian apartment, a lit fireplace and a decorated Christmas tree with red ornaments in soft focus behind her, warm candlelight, editorial, medium format film look. No text, no logos, no brand marks.
+
+### `foto/natale-vetrina`
+
+Formato 16:9. Prompt: Elegant small luxury fashion boutique storefront on an old northern Italian street at night in December, large arched shop window dressed for Christmas with red velvet drapes, a mannequin in a red coat, ivory gift boxes and fir garlands, warm light spilling on light snow on the pavement, stone facade with pine garland and small warm lights. Photographic, cinematic. No text, no signs with letters, no logos.
+
+### `foto/natale-salotto`
+
+Formato 16:9. Prompt: Interior of a refined luxury fashion boutique decorated for Christmas: a private fitting salon with a deep red velvet curtain, a tall fir tree with ivory and red ornaments, an antique gilded mirror, a rail with a few coats in camel, red and black, gift boxes on a marble table, warm evening light, herringbone wooden floor. Photographic, editorial interior. No people, no text, no logos.
+
+### `foto/natale-borsa`
+
+Formato 3:4. Prompt: Luxury leather goods Christmas photograph: a structured deep red calfskin top-handle handbag with plain gold-tone hardware resting on fresh snow next to fir branches and a lit candle lantern, soft warm light, shallow depth of field, high-end fashion catalogue. No text, no logos, no monograms, no engraved letters.
+
+### `foto/natale-fiocco`
+
+Formato 16:9. Prompt: Close-up of elegant hands tying a wide deep red silk ribbon around an ivory luxury gift box on a dark walnut boutique counter, tissue paper, a sprig of fir, warm Christmas lights bokeh behind, editorial photograph, rich reds and gold. No text, no logos, no cards with writing.
+
+### `foto/natale-uscita`
+
+Formato 3:4. Prompt: Luxury Christmas fashion campaign photograph: a woman in a black tailored wool coat with a red cashmere stole wrapped around her shoulders, holding several ivory gift boxes with red ribbons, walking out of a lit boutique door into a snowy old Italian street at evening, warm light, joyful elegant mood, medium format film look. No text, no logos, no brand marks.

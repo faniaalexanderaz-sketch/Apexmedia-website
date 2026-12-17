@@ -478,12 +478,13 @@ una versione `-m` (e `-xs` per le teste) per il telefono. Disclaimer "Attività 
 ## GRUCCIA – Maison (`gruccia/`)
 
 Demo per il portfolio: boutique di lusso inventata in Corso Roma 112 ad Alessandria (linea d'atelier da sette
-laboratori inventati, 18 capi 290–2.800 €, shopping privato e sartoria). Il sito è uno SPECCHIO DA CAMERINO A
-TRE ANTE (profilo, davanti, spalle): lo scroll cambia capo con tendina sfalsata, l'anta sotto il cursore si
-allarga con la lente del tessuto, al clic le ante si chiudono e si apre la scheda. Cassa in 3 passi con
-apertura della scatola in 2D, appuntamenti con invito e .ics. Next.js 16 + GSAP + Lenis, niente database
-(localStorage `gruccia-demo`). Leggi `gruccia/README.md` prima di toccarlo. Dati SOLO in `gruccia/data/`,
-test con `npm test`. Font SOLO Bellefair e Schibsted Grotesk. Colori SOLO avorio #F4F1EA, nero #0F0F0E,
-tortora #A39B90, ottone #8A7550 solo per le cornici. Foto Higgsfield (un trittico per capo diviso in tre,
-prompt in `CREDITS.md`). Disclaimer "Attività e collezione non reali", `noindex`. Progetto Vercel
-`apex-demo-gruccia` (root directory `gruccia`).
+laboratori inventati, 18 capi 290–2.800 €, shopping privato e sartoria). Rifatta il 17/12/2026: Alex ha scartato
+lo specchio a tre ante (lento, foto poco leggibili) e voleva "una copia di Gucci": NON si copiano maison vere.
+Ora è una maison a Natale, tutta originale: campagna a tutto schermo, idee regalo su fondo rosso, griglia con
+filtri, vetrina, confezione regalo, shopping privato. Scorrimento nativo (niente Lenis, niente cursore finto),
+GSAP solo in scheda, cassa e appuntamento. Cassa in 3 passi con apertura della scatola, appuntamenti con .ics.
+Next.js 16, niente database (localStorage `gruccia-demo`). Leggi `gruccia/README.md` prima di toccarlo. Dati SOLO
+in `gruccia/data/` (home in `natale.ts`), test con `npm test`. Font SOLO Bellefair e Schibsted Grotesk. Colori:
+rosso #9A1A1F (testo avorio sopra), avorio #F4F1EA, nero #0F0F0E, tortora #A39B90, ottone #8A7550 solo cornici.
+Foto Higgsfield (prompt in `CREDITS.md`, Natale in `foto/natale-*`). Disclaimer "Attività e collezione non
+reali", `noindex`. Progetto Vercel `apex-demo-gruccia` (root directory `gruccia`), nel portfolio (slug `gruccia`).

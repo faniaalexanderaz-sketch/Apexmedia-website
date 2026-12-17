@@ -51,7 +51,7 @@ export function Borsa() {
         {righe.length === 0 ? (
           <div className="borsa-vuota">
             <p className="t-m">La borsa è vuota.</p>
-            <p className="corpo secondario">Scegliete un capo dallo specchio, oppure riservatene fino a quattro da provare in boutique.</p>
+            <p className="corpo secondario">Scegliete un capo dalla collezione, oppure riservatene fino a quattro da provare in boutique.</p>
             <Link href="/#collezione" className="azione sottolineata" onClick={() => negozio.apri(false)}>
               Torna alla collezione <Freccia />
             </Link>

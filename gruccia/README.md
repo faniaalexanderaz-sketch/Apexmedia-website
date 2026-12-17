@@ -5,43 +5,46 @@ d'atelier (cappotti, sartoriale uomo e donna, cashmere, camicie, pelletteria) fa
 italiani, shopping privato su appuntamento e sartoria. E-commerce e appuntamenti finti ma completi.
 **Attività e collezione non reali.** Nessun dato inviato, nessun pagamento.
 
-## L'idea
+## L'idea (rifatta il 17/12/2026)
 
-Tutto il sito vive dentro uno **specchio da camerino a tre ante**: al centro il capo DAVANTI, a sinistra il
-PROFILO, a destra le SPALLE. Lo scroll cambia capo nelle tre ante con una tendina verticale sfalsata
-(centro → sinistra → destra, 0,1 s). Passando sopra un'anta questa si allarga (Flip) e compare la lente del
-tessuto; al clic le ante laterali si chiudono come uno specchio vero e si apre la scheda, dove si riaprono.
-Dopo i 18 capi lo specchio diventa "L'atelier", "Su appuntamento" (calendario al centro) e "Maison" (tre date,
-una per anta). Sul telefono un'anta sola: scorri in verticale per il capo, in orizzontale per la vista.
+Alex ha scartato lo "specchio a tre ante" (lento, foto poco leggibili). Ora è una **maison di lusso a Natale**:
+campagna a tutto schermo (cappotto rosso sotto i portici con le luci), idee regalo su fondo rosso, collezione
+in griglia con filtri, vetrina di sera, confezione regalo, shopping privato e piede rosso col marchio grande.
+Alex aveva chiesto di copiare Gucci: NON si fa (marchio vero). Stessa categoria di sito, tutto originale:
+niente loghi, monogrammi, righe verde-rosso-verde o altri segni di maison reali.
+
+Scorrimento NATIVO: niente Lenis, niente Observer, niente cursore personalizzato. Le foto entrano con una
+dissolvenza CSS (`data-entra` + IntersectionObserver in `Home.tsx`).
 
 ## Pagine
 
-- `/` lo specchio (`src/components/specchio/`), passi in `src/lib/passi.ts`, link diretti `/#atelier`, `/#appuntamento`, `/#maison`, `/#<slug>`
-- `/capi/[slug]` scheda come pagina di rivista: trittico, taglie, Trova la tua taglia, borsa, Prenota la prova (max 4), misure per taglia, 3 dettagli da vicino, capo successivo
+- `/` home (`src/components/home/`), testi in `data/natale.ts`, ancore `/#regali`, `/#collezione`, `/#boutique`
+- `/capi/[slug]` scheda: trittico profilo/davanti/spalle, taglie, Trova la tua taglia, borsa, Prenota la prova (max 4), misure per taglia, 3 dettagli da vicino, capo successivo
 - `/cassa` 3 passi (consegna, confezione con biglietto, riepilogo); la conferma è l'apertura della scatola (`Scatola.tsx`: coperchio, velina in due falde, biglietto con numero GR-XXXX)
 - `/su-appuntamento` shopping privato, prova, modifiche, su misura; riga di giorni, ore come parole, invito con .ics e WhatsApp precompilato (senza numero)
 - 404 "Questo capo è già stato venduto"
 
 ## Dati
 
-Tutto in `data/`: `collezione.ts` (18 capi, laboratori, misure), `maison.ts`, `servizi.ts`. Borsa e prove in
+Tutto in `data/`: `collezione.ts` (18 capi, laboratori, misure), `natale.ts` (home), `maison.ts`, `servizi.ts`. Borsa e prove in
 localStorage (`gruccia-demo`, `src/lib/borsa.ts`). Test: `npm test`.
 
 ## Stile (non cambiare)
 
 - Font SOLO Bellefair (titoli, nomi dei capi) e Schibsted Grotesk (testi, UI).
-- Colori SOLO avorio #F4F1EA, nero #0F0F0E, tortora #A39B90, ottone brunito #8A7550 (solo cornici dello specchio).
-  Unica eccezione: la firma Apex Media (badge in basso a sinistra).
-- Niente angoli arrondati, ombre, icone (tranne la freccia a mano `Freccia.tsx`), gradienti, badge, stelline.
+- Colori: rosso #9A1A1F (scuro #741216) per fondi, bottoni e filtro attivo, sempre con testo avorio sopra;
+  avorio #F4F1EA, nero #0F0F0E, tortora #A39B90, ottone #8A7550 solo cornici del trittico nella scheda.
+- Niente angoli arrotondati, ombre, icone (tranne la freccia a mano `Freccia.tsx`), badge, stelline. Gradienti solo come velo scuro sulle foto.
 - Niente cifre tabellari: in Schibsted rendono larghi punti e virgole.
-- Motion: GSAP (CustomEase "sipario", Flip, Observer, SplitText, ScrollTrigger) + Lenis sulle pagine che scorrono.
+- Motion: home solo CSS; GSAP solo in scheda, cassa e appuntamento (ingressi, niente scroll-jacking).
   Tutto ha il fallback con `prefers-reduced-motion`.
 
 ## Immagini
 
 80 WebP in `public/img/` generate con Higgsfield e passate dal preset unico. Prompt e lavorazione in
 `CREDITS.md`. Per rifarle: `scripts/taglia_trittici.py` (divide il trittico di ogni capo in tre lastre) e
-`scripts/preset.py <raw> public/img src/lib/manifesto.json`.
+`scripts/preset.py <raw> public/img src/lib/manifesto.json`. Le 10 foto di Natale (`foto/natale-*`) passano
+da `scripts/natale.py <cartella_png> public/img src/lib/manifesto.json` (senza grana, colori pieni; rifà anche `og.jpg`).
 
 ## Pubblicazione
 

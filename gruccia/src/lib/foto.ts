@@ -16,3 +16,11 @@ export type Vista = (typeof VISTE)[number];
 export const NOME_VISTA: Record<Vista, string> = { profilo: "Profilo", fronte: "Davanti", spalle: "Spalle" };
 
 export const fotoCapo = (slug: string, v: Vista) => foto(`capi/${slug}-${v}`);
+
+/** srcset diretto da /_next/image, per le <img> che non passano da next/image. */
+export function srcset(src: string, w: number) {
+  return [640, 1280, 1920]
+    .filter((x) => x <= w + 1)
+    .map((x) => `/_next/image?url=${encodeURIComponent(src)}&w=${x}&q=80 ${x}w`)
+    .join(", ");
+}

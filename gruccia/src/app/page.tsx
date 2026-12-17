@@ -1,5 +1,5 @@
-import { Specchio } from "@/components/specchio/Specchio";
+import { Home } from "@/components/home/Home";
 
-export default function Home() {
-  return <Specchio />;
+export default function Pagina() {
+  return <Home />;
 }
