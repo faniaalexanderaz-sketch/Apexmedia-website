@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { preload } from "react-dom";
 import { Calendario } from "@/components/Calendario";
 import { Cursore } from "@/components/Cursore";
@@ -18,25 +17,13 @@ export default function Pagina() {
     <StatoProvider>
       <Ingresso />
       <Guscio>
-        <Suspense>
-          <VistaScheda />
-        </Suspense>
-        <Suspense>
-          <LineaDelTempo />
-        </Suspense>
-        <Suspense>
-          <VistaClinica />
-        </Suspense>
-        <Suspense>
-          <VistaVeterinari />
-        </Suspense>
-        <Suspense>
-          <Prenota />
-        </Suspense>
+        <VistaScheda />
+        <LineaDelTempo />
+        <VistaClinica />
+        <VistaVeterinari />
+        <Prenota />
       </Guscio>
-      <Suspense>
-        <Calendario />
-      </Suspense>
+      <Calendario />
       <Cursore />
     </StatoProvider>
   );

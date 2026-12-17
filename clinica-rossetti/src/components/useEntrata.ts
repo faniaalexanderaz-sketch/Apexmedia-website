@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ScrollTrigger, SplitText, gsap, motoRidotto, quandoLibero, registra } from "@/lib/moto";
+import { ScrollTrigger, SplitText, alPrimoGesto, gsap, motoRidotto, registra } from "@/lib/moto";
 
 /**
  * Entrata delle viste, una volta sola:
@@ -15,7 +15,7 @@ export function useEntrata<T extends HTMLElement>() {
     const el = radice.current;
     if (!el || motoRidotto()) return;
     let ctx: gsap.Context | null = null;
-    const annulla = quandoLibero(() => {
+    const annulla = alPrimoGesto(() => {
       registra();
       ctx = gsap.context(() => {
         el.querySelectorAll<HTMLElement>('[data-entra="righe"]').forEach((t) => {
@@ -33,7 +33,7 @@ export function useEntrata<T extends HTMLElement>() {
           ScrollTrigger.create({ trigger: t, start: "top 85%", once: true, onEnter: () => gsap.from(t.children, { opacity: 0, x: 18, duration: 0.5, stagger: 0.07, clearProps: "opacity,transform" }) });
         });
       }, el);
-    }, 1200);
+    });
     return () => {
       annulla();
       ctx?.revert();

@@ -5,7 +5,7 @@ import { CLINICA, REPERIBILITA, URGENZE } from "@data/clinica";
 import { TAPPE, type Riga, type Specie, type Tappa } from "@data/tappe";
 import { fruscio } from "@/lib/audio";
 import { posizioneRighello } from "@/lib/eta";
-import { ScrollTrigger, gsap, motoRidotto, prendiLenis, quandoLibero, registra } from "@/lib/moto";
+import { ScrollTrigger, alPrimoGesto, gsap, motoRidotto, prendiLenis, registraPreparazione, registra } from "@/lib/moto";
 import { Foto } from "./Foto";
 import { useStato } from "./Stato";
 
@@ -203,8 +203,9 @@ export function LineaDelTempo() {
     const basso = window.innerHeight < (window.innerWidth < 820 ? 600 : 560);
     if (!sez || !p || !n || motoRidotto() || basso) return;
     let ctx: gsap.Context | null = null;
-    // Si monta quando il browser è libero: il primo caricamento non paga il calcolo del pin.
-    const annulla = quandoLibero(() => {
+    // Il pin si monta al primo gesto (o quando si salta a una tappa): il primo caricamento non lo paga.
+    const monta = () => {
+      if (ctx) return;
       setFissa(true);
       sez.dataset.fissa = "1";
       const pannelli = gsap.utils.toArray<HTMLElement>(".tappa", p);
@@ -269,9 +270,12 @@ export function LineaDelTempo() {
       }, sez);
       // Il pin aggiunge altezza: le entrate delle viste sotto vanno ricalcolate.
       ScrollTrigger.refresh();
-    }, 900);
+    };
+    const annulla = alPrimoGesto(monta);
+    const togli = registraPreparazione(monta);
     return () => {
       annulla();
+      togli();
       ctx?.revert();
       delete sez.dataset.fissa;
     };

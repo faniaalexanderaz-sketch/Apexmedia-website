@@ -63,6 +63,8 @@ export function Medaglietta({ specie, dati, immediata, attesa = "vista", compatt
   const riquadro = useRef<HTMLDivElement>(null);
   const [modo, setModo] = useState<"attesa" | "3d" | "statica">("attesa");
   const [pronta, setPronta] = useState(false);
+  // La scena montata adesso ha già disegnato: finché è falso si vede la ripresa statica.
+  const [disegnata, setDisegnata] = useState(false);
   const [retro, setRetro] = useState(false);
   const [inVista, setInVista] = useState(false);
   const [rientro, setRientro] = useState(false);
@@ -98,7 +100,10 @@ export function Medaglietta({ specie, dati, immediata, attesa = "vista", compatt
     const oss = new IntersectionObserver(([v]) => {
       setInVista(v.isIntersecting);
       // Uscita dallo schermo a incisione fatta: al rientro la piastrina è già incisa, senza suoni.
-      if (!v.isIntersecting && prontaRef.current) setRientro(true);
+      if (!v.isIntersecting && prontaRef.current) {
+        setRientro(true);
+        setDisegnata(false);
+      }
     }, { rootMargin: "120px" });
     oss.observe(el);
     return () => oss.disconnect();
@@ -155,7 +160,7 @@ export function Medaglietta({ specie, dati, immediata, attesa = "vista", compatt
   return (
     <div className={`medaglietta ${compatta ? "medaglietta--compatta" : ""}`}>
       <div className="medaglietta-riquadro" ref={riquadro} role="img" aria-label={descrizione} data-modo={modo}>
-        {(modo !== "3d" || !pronta) && (
+        {(modo !== "3d" || !disegnata) && (
           <div className="medaglietta-statica" data-specie={specie}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`/medaglietta/${specie}-${String(modo === "statica" ? quadro : 0).padStart(2, "0")}.webp`} alt="" width={900} height={900} draggable={false} decoding="async" fetchPriority={compatta || immediata ? "auto" : "high"} />
@@ -183,7 +188,7 @@ export function Medaglietta({ specie, dati, immediata, attesa = "vista", compatt
           </div>
         )}
         {modo === "3d" && (
-          <div className="medaglietta-3d" data-pronta={pronta}>
+          <div className="medaglietta-3d" data-pronta={disegnata}>
             {(inVista || !pronta) && (
               <Scena
                 forma={specie}
@@ -198,6 +203,7 @@ export function Medaglietta({ specie, dati, immediata, attesa = "vista", compatt
                 onPronta={() => {
                   prontaRef.current = true;
                   setPronta(true);
+                  setDisegnata(true);
                 }}
               />
             )}

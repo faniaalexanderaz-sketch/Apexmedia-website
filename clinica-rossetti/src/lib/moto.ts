@@ -51,4 +51,35 @@ export async function caricaTrascina() {
   return Draggable;
 }
 
+/**
+ * Lavoro rimandato al primo gesto (scroll, tocco, tasto): finché nessuno si muove la pagina non lo paga.
+ * Poi parte appena il browser è libero.
+ */
+export function alPrimoGesto(fn: () => void): () => void {
+  const eventi = ["scroll", "wheel", "touchstart", "pointerdown", "keydown"] as const;
+  let annullaLibero: (() => void) | null = null;
+  const via = () => eventi.forEach((e) => window.removeEventListener(e, parti, true));
+  const parti = (e: Event) => {
+    // La scelta dell'audio non conta: la tenda dell'ingresso deve salire fluida.
+    if (e.target instanceof Element && e.target.closest(".ingresso")) return;
+    via();
+    annullaLibero = quandoLibero(fn, 300);
+  };
+  eventi.forEach((e) => window.addEventListener(e, parti, { capture: true, passive: true }));
+  return () => {
+    via();
+    annullaLibero?.();
+  };
+}
+
+/** Preparazioni da fare subito quando si salta a una vista (es. il pin della linea del tempo). */
+const preparatori = new Set<() => void>();
+export function registraPreparazione(fn: () => void): () => void {
+  preparatori.add(fn);
+  return () => preparatori.delete(fn);
+}
+export function preparaTutto() {
+  preparatori.forEach((fn) => fn());
+}
+
 export { gsap, ScrollTrigger, SplitText };

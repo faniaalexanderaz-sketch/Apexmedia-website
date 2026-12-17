@@ -3,7 +3,7 @@
 import Lenis from "lenis";
 import { useEffect, useRef, useState } from "react";
 import { CLINICA } from "@data/clinica";
-import { ScrollTrigger, gsap, impostaLenis, motoRidotto, prendiLenis, registra } from "@/lib/moto";
+import { ScrollTrigger, gsap, impostaLenis, motoRidotto, prendiLenis, preparaTutto, registra } from "@/lib/moto";
 import { Apex } from "./Apex";
 import { useStato } from "./Stato";
 
@@ -64,6 +64,7 @@ export function Guscio({ children }: { children: React.ReactNode }) {
       t?.focus({ preventScroll: true });
     };
     registraNavigazione((id) => {
+      preparaTutto();
       const meta = metaDi(id);
       if (!meta) return;
       const distanza = Math.abs(meta.y - window.scrollY);
@@ -100,7 +101,9 @@ export function Guscio({ children }: { children: React.ReactNode }) {
       const el = document.getElementById(v.id);
       if (el) oss.observe(el);
     }
-    const rinfresca = () => ScrollTrigger.refresh();
+    const rinfresca = () => {
+      if (ScrollTrigger.getAll().length) ScrollTrigger.refresh();
+    };
     document.fonts.ready.then(rinfresca);
     window.addEventListener("load", rinfresca);
     return () => {

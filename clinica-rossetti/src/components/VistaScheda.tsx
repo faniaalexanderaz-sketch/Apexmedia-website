@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { CLINICA, ORARI } from "@data/clinica";
 import { TAPPE } from "@data/tappe";
 import { dataDa, etaDi, isoDi } from "@/lib/eta";
+import { scorriA } from "@/lib/moto";
 import { Medaglietta, datiIncisi } from "./Medaglietta";
 import { useStato } from "./Stato";
 
@@ -38,6 +39,15 @@ export function VistaScheda() {
     }
     salvaScheda();
     setSalvata(true);
+    // Sul telefono il modulo sta sotto la medaglietta: dopo il salvataggio si torna a guardarla incisa.
+    const riquadro = document.querySelector<HTMLElement>("#scheda .medaglietta-riquadro");
+    if (riquadro && window.matchMedia("(max-width: 820px)").matches) {
+      const attivo = document.activeElement;
+      if (attivo instanceof HTMLInputElement) attivo.blur();
+      const r = riquadro.getBoundingClientRect();
+      const testa = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--testa")) || 0;
+      if (r.top < testa || r.bottom > window.innerHeight) scorriA(Math.max(0, r.top + window.scrollY - testa - 12));
+    }
   };
 
   const modificata = scheda && (scheda.nome !== bozza.nome.trim() || scheda.nascita !== bozza.nascita || scheda.peso !== bozza.peso || scheda.microchip !== bozza.microchip);
