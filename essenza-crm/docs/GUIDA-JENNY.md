@@ -1,0 +1,75 @@
+# 客户管理系统使用指南
+
+Guida rapida per Jenny. Sotto ogni passaggio in cinese c'è la traduzione italiana.
+
+网址 · Indirizzo: **https://essenza-crm.vercel.app**
+
+---
+
+## 在 Mac 上安装 · Installare sul Mac
+
+**1. 用 Safari 打开上面的网址。**
+Apri l'indirizzo qui sopra con Safari.
+
+**2. 输入邮箱和密码，点“登录”。**
+Scrivi email e password, poi tocca "Accedi".
+
+**3. 点屏幕上方菜单“文件”，选择“添加到程序坞…”，再点“添加”。**
+Nel menu in alto scegli "File" → "Aggiungi al Dock…", poi "Aggiungi".
+
+**4. 程序坞里会出现绿色的 E 图标。以后点它就可以打开系统。**
+Nel Dock compare l'icona verde con la E. Da ora apri il gestionale da lì.
+
+**5. 打开后，点左边的“设置” → “我的账户” → “在这台设备上添加”，然后把手指放在 Touch ID 上。**
+Dentro l'app: "Impostazioni" a sinistra → "Il mio profilo" → "Aggiungi su questo dispositivo", poi appoggia il dito sul Touch ID.
+
+**6. 下次登录时，点“用 Touch ID / Face ID 登录”，放上手指就可以了，不用输入密码。**
+La prossima volta tocca "Entra con Touch ID / Face ID" e appoggia il dito: niente password.
+
+---
+
+## 在 iPhone 上安装 · Installare sull'iPhone
+
+**1. 用 Safari 打开上面的网址。**
+Apri l'indirizzo con Safari (non con altre app).
+
+**2. 输入邮箱和密码登录。如果 Mac 和 iPhone 用同一个 Apple ID，也可以直接点“用 Touch ID / Face ID 登录”。**
+Entra con email e password. Se Mac e iPhone hanno lo stesso ID Apple, puoi già toccare "Entra con Touch ID / Face ID".
+
+**3. 点屏幕下方的“分享”按钮（方框加向上的箭头）。**
+Tocca il tasto "Condividi" in basso (il quadrato con la freccia verso l'alto).
+
+**4. 往下滑，选择“添加到主屏幕”，再点右上角的“添加”。**
+Scorri e scegli "Aggiungi alla schermata Home", poi "Aggiungi" in alto a destra.
+
+**5. 主屏幕上会出现 Essenza 图标。以后从这里打开。**
+Sulla schermata Home compare l'icona Essenza. Da ora apri l'app da lì.
+
+**6. 如果还不能用面容登录：右上角“设置”图标 → “我的账户” → “在这台设备上添加”，然后看手机确认 Face ID。**
+Se il Face ID non funziona ancora: icona "Impostazioni" in alto a destra → "Il mio profilo" → "Aggiungi su questo dispositivo", poi guarda il telefono per il Face ID.
+
+---
+
+## 每天常用 · Le cose di ogni giorno
+
+**找客户：在首页搜索框输入名字的 3 个字母，或电话的 4 个数字。Mac 上也可以按 ⌘K。**
+Trovare un cliente: nella Home scrivi 3 lettere del nome o 4 cifre del telefono. Sul Mac anche con ⌘K.
+
+**登记来访：点“登记来访”（Mac 上按 ⌘R），选客户、选项目，点“保存来访”。然后可以给积分卡盖章。**
+Registrare una visita: "Registra visita" (sul Mac ⌘R), scegli cliente e trattamento, "Salva la visita". Poi puoi mettere il timbro sulla tessera.
+
+**新客户：点“新客户”（Mac 上按 ⌘N）。**
+Nuovo cliente: "Nuovo cliente" (sul Mac ⌘N).
+
+**发 WhatsApp：首页“需要联系”和“生日”旁边的绿色按钮。消息是意大利文，中文翻译在“消息预览”里。**
+Mandare un WhatsApp: i tasti verdi accanto a "Da ricontattare" e "Compleanni". Il messaggio è in italiano, la traduzione cinese è in "Anteprima del messaggio".
+
+**换语言：左下角（手机在“设置”里）可以选“中 + IT”、“中文”或“IT”。**
+Cambiare lingua: in basso a sinistra (sul telefono in "Impostazioni") scegli "中 + IT", "中文" o "IT".
+
+---
+
+## 需要帮助 · Se serve aiuto
+
+**忘记密码或者换了手机，请联系 Alex（Apex Media）。**
+Password dimenticata o telefono nuovo: scrivi ad Alex (Apex Media).

@@ -504,3 +504,15 @@ localStorage `ghilardi-viaggi-demo`. Leggi `ghilardi-viaggi/README.md` prima di 
 Colori: carta #EFEBE2, blu #1F3557, bordeaux #5C1F24, oro #B49654, feltro #0F131A. Foto solo Pexels con un preset
 unico (`CREDITS.md`). Disclaimer "Sito dimostrativo realizzato da Apex Media. Attività, persone e prodotti non reali.",
 `noindex`. Progetto Vercel `apex-demo-ghilardi-viaggi` (root directory `ghilardi-viaggi`).
+
+## Essenza CRM (`essenza-crm/`)
+
+Gestionale clienti per un cliente vero: Essenza d'Oriente, centro benessere ad Alessandria (titolare Jenny, legge
+solo il cinese). PWA bilingue cinese semplificato + italiano (modalità 中+IT, 中文, IT per utente). Next.js 15 +
+Tailwind 4 + Drizzle su Neon (Frankfurt) + Better Auth con passkey + Vercel Blob + next-intl. Leggi
+`essenza-crm/README.md` prima di toccarlo. Testi SOLO in `messages/zh-CN.json` e `messages/it-IT.json` (stesse
+chiavi, controllo con `npm run check:i18n`). Senza `DATABASE_URL` gira in modalità demo (PGlite in memoria, dati
+di prova); i dati di prova non vanno MAI in produzione. Colori: pino #1F3D2E, crema #F7F4EE, inchiostro #1C1B19,
+ottone #A8874F. Vietati: gradienti viola-blu, glassmorfismo, emoji, frasi da marketing. Messaggi WhatsApp solo
+link wa.me, sempre in italiano, promozioni solo con consenso. Test: `npm run build && npm run test:e2e`.
+Progetto Vercel `essenza-crm` (root directory `essenza-crm`, regione fra1).
