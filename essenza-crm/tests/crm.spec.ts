@@ -9,7 +9,7 @@ const firstName = "Prova";
 const lastName = `Test${unique}`;
 
 async function asAdmin(page: Page) {
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "networkidle" });
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 }
 
@@ -46,7 +46,7 @@ test.describe("lavoro quotidiano", () => {
     await sheet.getByRole("button", { name: /^Salva/ }).click();
     await expect(page.getByText(new RegExp(`${firstName} ${lastName} aggiunt`))).toBeVisible();
 
-    await page.goto("/");
+    await page.goto("/", { waitUntil: "networkidle" });
     await page.getByRole("button", { name: /Registra visita/ }).first().click();
     const visit = page.getByRole("dialog");
     await visit.getByLabel("Scrivi nome o telefono").fill(lastName);

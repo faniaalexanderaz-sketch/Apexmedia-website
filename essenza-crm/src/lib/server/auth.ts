@@ -4,7 +4,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { passkey } from "@better-auth/passkey";
 import { eq } from "drizzle-orm";
-import { getDb, schema, type Db } from "@/db";
+import { getDb, isDemo, schema, type Db } from "@/db";
 
 /* Accesso: passkey (Touch ID / Face ID) oppure email e password.
    Le registrazioni libere sono chiuse: gli utenti li crea l'admin da Impostazioni → Utenti. */
@@ -53,7 +53,13 @@ function build(db: Db) {
       },
     }),
     emailAndPassword: { enabled: true, disableSignUp: true, minPasswordLength: 10 },
-    session: { expiresIn: THIRTY_DAYS, updateAge: 60 * 60 * 24 },
+    session: {
+      expiresIn: THIRTY_DAYS,
+      updateAge: 60 * 60 * 24,
+      // Modalità demo su Vercel: ogni funzione ha il suo database in memoria, quindi la sessione
+      // viaggia firmata nel cookie. Con il database vero la sessione si controlla sempre nel database.
+      cookieCache: { enabled: isDemo(), maxAge: THIRTY_DAYS },
+    },
     user: {
       additionalFields: {
         role: { type: "string", required: false, defaultValue: "operatrice", input: false },

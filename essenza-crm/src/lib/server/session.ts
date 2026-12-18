@@ -2,6 +2,8 @@ import "server-only";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
+import { eq } from "drizzle-orm";
+import { getDb, isDemo, schema } from "@/db";
 import type { LangMode, Role } from "@/lib/enums";
 import { getAuth } from "./auth";
 
@@ -25,7 +27,13 @@ export const currentUser = cache(async (): Promise<SessionUser | null> => {
   const auth = await getAuth();
   const s = await auth.api.getSession({ headers: await headers() });
   if (!s?.user) return null;
-  const u = s.user as typeof s.user & { role?: string; langMode?: string; theme?: string; active?: boolean };
+  let u = s.user as typeof s.user & { role?: string; langMode?: string; theme?: string; active?: boolean };
+  if (isDemo()) {
+    // la sessione arriva dal cookie: lingua, tema e ruolo aggiornati si leggono dal database locale
+    const db = await getDb();
+    const [fresh] = await db.select().from(schema.users).where(eq(schema.users.id, u.id));
+    if (fresh) u = { ...u, ...fresh };
+  }
   if (u.active === false) return null;
   return {
     id: u.id,
