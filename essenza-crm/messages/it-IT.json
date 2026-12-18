@@ -15,6 +15,25 @@
     "wrongCredentials": "Email o password non corretti",
     "wrongPassword": "La password attuale non è corretta"
   },
+  "birthdays": {
+    "add": "Aggiungi compleanno",
+    "addHint": "Scegli il cliente e metti la data di nascita. Dopo il salvataggio puoi aggiungerne subito un altro.",
+    "count": "{n, plural, one {# compleanno} other {# compleanni}}",
+    "daysAgo": "{n, plural, one {era ieri} other {# giorni fa}}",
+    "emptyMonth": "Nessun compleanno in questo mese.",
+    "emptyUpcoming": "Nessun compleanno nei prossimi 30 giorni.",
+    "inDays": "{n, plural, one {è domani} other {tra # giorni}}",
+    "lastVisit": "ultima",
+    "missing": "{n, plural, one {# cliente non ha} other {# clienti non hanno}} ancora la data di nascita.",
+    "pickClient": "Scegli il cliente",
+    "saved": "Compleanno di {name} salvato",
+    "subtitle": "Prepara il regalo in anticipo e manda gli auguri il giorno giusto.",
+    "title": "Compleanni e regali",
+    "today": "Compleanno oggi",
+    "turns": "compie {n} anni",
+    "upcoming": "In arrivo",
+    "when": "Quando"
+  },
   "calendar": {
     "allStaff": "Tutte le operatrici",
     "emptyDay": "Nessuna visita registrata in questo giorno.",
@@ -84,6 +103,7 @@
   "clients": {
     "absentFor": "Non vengono da",
     "archivedTitle": "Clienti archiviati",
+    "birthHint": "Con la data compare nei promemoria dei compleanni",
     "birthdayThisMonth": "Compleanno questo mese",
     "col": {
       "lastVisit": "Ultima visita",
@@ -101,6 +121,7 @@
     "filters": "Filtri",
     "healthHint": "Dati sanitari: si salvano solo con il consenso",
     "healthNoConsent": "Manca il consenso ai dati sanitari",
+    "importFile": "Importa file",
     "moreInfo": "Altre informazioni",
     "moreThanDays": "Più di {n} giorni",
     "neverVisited": "Mai venuto",
@@ -111,13 +132,23 @@
     "phoneExists": "Questo numero è già di {name}",
     "phoneHint": "Senza prefisso si usa +39",
     "preferencesPlaceholder": "Pressione, olio preferito, musica, temperatura",
+    "quick": {
+      "last": "Ultima visita",
+      "name": "A–Z",
+      "newest": "Ultimi arrivati",
+      "oldest": "Primi arrivati",
+      "visits": "Più visite"
+    },
     "resetFilters": "Azzera i filtri",
     "searchPlaceholder": "Nome, telefono, email, note, tag",
     "showActive": "Vedi clienti attivi",
     "showArchived": "Vedi archiviati",
+    "since": "Cliente dal {date}",
     "sort": {
       "last": "Ultima visita",
       "name": "Nome",
+      "newest": "Ultimi arrivati",
+      "oldest": "Primi arrivati",
       "spent": "Spesa totale",
       "visits": "Numero di visite"
     },
@@ -173,7 +204,7 @@
     "ignore": "Ignora",
     "import": "Importa clienti",
     "importAnother": "Importa un altro file",
-    "importHint": "Da un file Excel o CSV. I clienti con lo stesso telefono non vengono importati due volte.",
+    "importHint": "Da un file Excel o CSV: le colonne si riconoscono da sole. L'ordine di arrivo resta: con la colonna \"Cliente dal\" segue le date, altrimenti l'ordine del file (prima riga = la più vecchia). Stesso telefono: niente doppioni, e se manca il compleanno lo prende dal file.",
     "importN": "Importa {n} righe",
     "importing": "Importazione…",
     "kind": {
@@ -184,6 +215,7 @@
     "mapHint": "Controlla a cosa corrisponde ogni colonna. Quelle che non servono: \"Ignora\".",
     "reading": "Lettura del file…",
     "rowsFound": "{n} righe",
+    "summaryBirthdays": "Aggiunto il compleanno a {n} clienti già presenti",
     "summaryCreated": "Creati {n} clienti",
     "summaryDuplicates": "{n} righe già presenti, saltate",
     "summaryErrors": "{n} righe non importate"
@@ -242,6 +274,7 @@
   },
   "fields": {
     "birthDate": "Data di nascita",
+    "client": "Cliente",
     "dateTime": "Data e ora",
     "email": "Email",
     "firstName": "Nome",
@@ -275,8 +308,31 @@
     "uploaded": "Caricato",
     "uploading": "Caricamento…"
   },
+  "gift": {
+    "note": "Nota regalo",
+    "notePlaceholder": "Che regalo hai preparato?",
+    "status": {
+      "consegnato": "Consegnato",
+      "da_fare": "Da preparare",
+      "pronto": "Pronto"
+    },
+    "title": "Regalo di compleanno {year}",
+    "toast": {
+      "consegnato": "Regalo per {name} consegnato",
+      "da_fare": "Regalo per {name}: da preparare",
+      "pronto": "Regalo per {name} pronto"
+    }
+  },
+  "guide": {
+    "contents": "Indice",
+    "help": "Altri dubbi? Scrivi ad Alex (Apex Media).",
+    "looksLike": "Il tasto:",
+    "subtitle": "Come si usa ogni funzione, passo per passo. I tasti sono disegnati come nell'app.",
+    "title": "Guida all'uso"
+  },
   "home": {
     "birthdays": {
+      "all": "Vedi tutti",
       "empty": "Nessun compleanno questa settimana.",
       "title": "Compleanni nei prossimi 7 giorni",
       "today": "Oggi"
@@ -285,6 +341,7 @@
       "empty": "Nessun buono in scadenza.",
       "title": "Buoni in scadenza entro 30 giorni"
     },
+    "guideHint": "Dubbi? Leggi la guida",
     "kpi": {
       "newClients": "Nuovi clienti",
       "returning": "Clienti tornati",
@@ -316,6 +373,7 @@
       "marketingConsent": "Consenso promozioni",
       "notes": "Note",
       "phone": "Telefono",
+      "since": "Cliente dal",
       "source": "Provenienza",
       "tags": "Etichette"
     },
@@ -385,12 +443,17 @@
     "toNext": "{n, plural, one {Manca # timbro al premio} other {Mancano # timbri al premio}}"
   },
   "nav": {
+    "birthdays": "Compleanni e regali",
     "clients": "Clienti",
+    "guide": "Guida",
     "home": "Home",
     "main": "Navigazione principale",
+    "more": "Altro",
     "settings": "Impostazioni",
     "short": {
+      "birthdays": "Compleanni",
       "clients": "Clienti",
+      "guide": "Guida",
       "home": "Home",
       "stats": "Statistiche",
       "visits": "Visite",
@@ -463,6 +526,20 @@
       "system": "Come il dispositivo"
     },
     "themeTitle": "Aspetto"
+  },
+  "quick": {
+    "birthday": "Aggiungi compleanno",
+    "birthdayHint": "A un cliente che c'è già",
+    "button": "Aggiungi",
+    "client": "Nuovo cliente",
+    "clientHint": "Chi viene per la prima volta",
+    "import": "Importa file clienti",
+    "importHint": "Excel o CSV, tutti in una volta",
+    "title": "Cosa vuoi aggiungere?",
+    "visit": "Registra visita",
+    "visitHint": "Dopo un trattamento",
+    "voucher": "Nuovo buono regalo",
+    "voucherHint": "Quando vendi un buono"
   },
   "roles": {
     "admin": "Admin",

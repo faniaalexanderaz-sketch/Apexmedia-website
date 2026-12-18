@@ -1,5 +1,5 @@
 "use client";
-import { ChevronRight, Plus, Search, SlidersHorizontal, X } from "lucide-react";
+import { ChevronRight, FileSpreadsheet, Plus, Search, SlidersHorizontal, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -7,7 +7,7 @@ import { useLang } from "@/components/i18n/LangProvider";
 import { T } from "@/components/i18n/T";
 import { CallButton, WaButton } from "@/components/common/Contact";
 import { useApp } from "@/components/shell/AppContext";
-import { Button } from "@/components/ui/Button";
+import { Button, LinkButtonClass } from "@/components/ui/Button";
 import { controlClass } from "@/components/ui/Field";
 import { useDebounced } from "@/components/ui/useDebounced";
 import { SOURCES } from "@/lib/enums";
@@ -16,7 +16,7 @@ import { formatPhone } from "@/lib/phone";
 import { searchTerms } from "@/lib/search";
 import type { ClientRow } from "@/lib/server/queries";
 
-type Sort = "name" | "last" | "spent" | "visits";
+type Sort = "name" | "last" | "spent" | "visits" | "newest" | "oldest";
 
 function FilterSelect({ label, value, onChange, children }: { label: string; value: string; onChange: (v: string) => void; children: React.ReactNode }) {
   const { tb } = useLang();
@@ -65,6 +65,8 @@ export function ClientsView({ rows, tags, archived }: { rows: ClientRow[]; tags:
       last: (a, b) => (b.lastVisit ?? "").localeCompare(a.lastVisit ?? ""),
       spent: (a, b) => b.totalCents - a.totalCents,
       visits: (a, b) => b.visitCount - a.visitCount,
+      newest: (a, b) => String(b.createdAt).localeCompare(String(a.createdAt)),
+      oldest: (a, b) => String(a.createdAt).localeCompare(String(b.createdAt)),
     };
     return out.sort(by[sort]);
   }, [rows, dq, source, tag, staffId, marketing, bday, absent, sort, month]);
@@ -84,7 +86,17 @@ export function ClientsView({ rows, tags, archived }: { rows: ClientRow[]; tags:
     { v: "last", k: "clients.sort.last" },
     ...(canSeeMoney ? [{ v: "spent" as Sort, k: "clients.sort.spent" }] : []),
     { v: "visits", k: "clients.sort.visits" },
+    { v: "newest", k: "clients.sort.newest" },
+    { v: "oldest", k: "clients.sort.oldest" },
   ];
+  const quickSorts: { v: Sort; k: string }[] = [
+    { v: "name", k: "clients.quick.name" },
+    { v: "last", k: "clients.quick.last" },
+    { v: "newest", k: "clients.quick.newest" },
+    { v: "oldest", k: "clients.quick.oldest" },
+    { v: "visits", k: "clients.quick.visits" },
+  ];
+  const showSince = sort === "newest" || sort === "oldest";
 
   return (
     <div>
@@ -95,7 +107,13 @@ export function ClientsView({ rows, tags, archived }: { rows: ClientRow[]; tags:
             <T k="clients.countShown" v={{ n: filtered.length, total: rows.length }} variant="inline" />
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          {canSeeMoney && !archived ? (
+            <Link href="/impostazioni?sez=dati" className={LinkButtonClass("secondary", "md")}>
+              <FileSpreadsheet size={18} strokeWidth={1.5} aria-hidden="true" />
+              <T k="clients.importFile" />
+            </Link>
+          ) : null}
           <Button variant="quiet" size="sm" onClick={() => router.push(archived ? "/clienti" : "/clienti?archiviati=1")}>
             <T k={archived ? "clients.showActive" : "clients.showArchived"} variant="compact" />
           </Button>
@@ -115,6 +133,20 @@ export function ClientsView({ rows, tags, archived }: { rows: ClientRow[]; tags:
             <span className="hidden sm:inline"><T k="clients.filters" variant="compact" /></span>
             {activeFilters ? <span className="num">{activeFilters}</span> : null}
           </Button>
+        </div>
+        <div role="radiogroup" aria-label={tb("clients.sortBy")} className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0">
+          {quickSorts.map((o) => (
+            <button
+              key={o.v}
+              type="button"
+              role="radio"
+              aria-checked={sort === o.v}
+              onClick={() => setSort(o.v)}
+              className={`min-h-9 shrink-0 whitespace-nowrap rounded-full border px-3.5 text-[13.5px] transition-colors ${sort === o.v ? "on-pine border-pine bg-pine font-medium text-on-pine" : "border-line-strong bg-surface text-ink-2 hover:border-ink-2 hover:text-ink"}`}
+            >
+              <T k={o.k} variant="compact" />
+            </button>
+          ))}
         </div>
         {showFilters ? (
           <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-7">
@@ -198,6 +230,7 @@ export function ClientsView({ rows, tags, archived }: { rows: ClientRow[]; tags:
                     <Link href={`/clienti/${r.id}`} className="block py-1.5 font-medium">
                       {r.lastName} {r.firstName}
                       {r.tags.length ? <span className="ml-2 text-[12px] font-normal text-it">{r.tags.slice(0, 2).join(" · ")}</span> : null}
+                      {showSince ? <span className="num ml-2 text-[12px] font-normal text-it"><T k="clients.since" v={{ date: fmtDate(r.createdAt, mode) }} variant="compact" /></span> : null}
                     </Link>
                   </td>
                   <td className="num py-1.5 pr-3 text-ink-2">{formatPhone(r.phoneE164)}</td>
@@ -209,7 +242,7 @@ export function ClientsView({ rows, tags, archived }: { rows: ClientRow[]; tags:
                     <div className="flex items-center justify-end">
                       <CallButton phone={r.phoneE164} />
                       <WaButton phone={r.phoneE164} variant="icon" />
-                      <Link href={`/clienti/${r.id}`} className="inline-flex size-11 items-center justify-center rounded-md text-ink-2 hover:bg-sunk hover:text-ink" aria-label={tb("clients.open")}>
+                      <Link href={`/clienti/${r.id}`} className="inline-flex size-11 items-center justify-center rounded-full text-ink-2 hover:bg-sunk hover:text-ink" aria-label={tb("clients.open")}>
                         <ChevronRight size={18} strokeWidth={1.5} />
                       </Link>
                     </div>
@@ -232,6 +265,7 @@ export function ClientsView({ rows, tags, archived }: { rows: ClientRow[]; tags:
                     {canSeeMoney ? <> · {fmtMoney(r.totalCents, mode, { decimals: false })}</> : null}
                     {r.stamps ? <span className={r.stamps >= 7 ? "text-brass-ink" : ""}> · {r.stamps}/12</span> : null}
                   </span>
+                  {showSince ? <span className="num block text-[12.5px] text-it"><T k="clients.since" v={{ date: fmtDate(r.createdAt, mode) }} variant="compact" /></span> : null}
                 </Link>
                 <CallButton phone={r.phoneE164} />
                 <WaButton phone={r.phoneE164} variant="icon" />

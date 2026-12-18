@@ -66,7 +66,7 @@ const STATUS_STYLE: Record<string, string> = {
 export function StatusBadge({ status }: { status: string }) {
   if (status === "completata") return null;
   return (
-    <span className={`inline-flex shrink-0 items-center rounded px-1.5 py-0.5 text-[12px] font-medium ${STATUS_STYLE[status] ?? ""}`}>
+    <span className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[12px] font-medium ${STATUS_STYLE[status] ?? ""}`}>
       <T k={`enum.status.${status}`} variant="compact" />
     </span>
   );

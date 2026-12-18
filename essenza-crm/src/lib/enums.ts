@@ -6,6 +6,8 @@ export const VISIT_STATUSES = ["completata", "no_show", "annullata"] as const;
 export const CATEGORIES = ["massaggio", "riflessologia", "viso", "corpo", "coppia", "altro"] as const;
 export const ROLES = ["admin", "titolare", "operatrice"] as const;
 export const LANG_MODES = ["dual", "zh", "it"] as const;
+/** regalo di compleanno: da preparare, pronto, consegnato */
+export const GIFT_STATUSES = ["da_fare", "pronto", "consegnato"] as const;
 
 export type Source = (typeof SOURCES)[number];
 export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
@@ -13,6 +15,7 @@ export type VisitStatus = (typeof VISIT_STATUSES)[number];
 export type Category = (typeof CATEGORIES)[number];
 export type Role = (typeof ROLES)[number];
 export type LangMode = (typeof LANG_MODES)[number];
+export type GiftStatus = (typeof GIFT_STATUSES)[number];
 
 /** Carta fedeltà: 12 caselle, premi al 7° e al 12° timbro. */
 export const LOYALTY_SIZE = 12;

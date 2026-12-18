@@ -515,4 +515,6 @@ chiavi, controllo con `npm run check:i18n`). Senza `DATABASE_URL` gira in modali
 di prova); i dati di prova non vanno MAI in produzione. Colori: pino #1F3D2E, crema #F7F4EE, inchiostro #1C1B19,
 ottone #A8874F. Vietati: gradienti viola-blu, glassmorfismo, emoji, frasi da marketing. Messaggi WhatsApp solo
 link wa.me, sempre in italiano, promozioni solo con consenso. Test: `npm run build && npm run test:e2e`.
-Progetto Vercel `essenza-crm` (root directory `essenza-crm`, regione fra1).
+Progetto Vercel `essenza-crm` (root directory `essenza-crm`, regione fra1), online su essenza-crm-eight.vercel.app.
+Tasti a pillola (`rounded-full`) ovunque; tasto "+" unico per aggiungere (`shell/QuickAdd.tsx`); pagina
+`/compleanni` con regalo per anno (tabella `birthday_gifts`); guida in app `/guida` con testi in `src/content/guida.ts`.

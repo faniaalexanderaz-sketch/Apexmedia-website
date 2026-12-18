@@ -82,7 +82,7 @@ export function Sheet({ open, onClose, title, children, footer, width = 520 }: {
               <h2 className="text-[19px] font-semibold tracking-tight">
                 <T k={title} />
               </h2>
-              <button type="button" onClick={onClose} className="inline-flex size-11 items-center justify-center rounded-md text-ink-2 hover:bg-sunk hover:text-ink" aria-label={tb("common.close")} title={tb("common.close")}>
+              <button type="button" onClick={onClose} className="inline-flex size-11 items-center justify-center rounded-full text-ink-2 hover:bg-sunk hover:text-ink" aria-label={tb("common.close")} title={tb("common.close")}>
                 <X size={20} strokeWidth={1.5} />
               </button>
             </header>

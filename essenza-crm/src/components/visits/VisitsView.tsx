@@ -68,14 +68,14 @@ export function VisitsView({ rows, view, date, from, to, today, staffId }: { row
 
       {/* Barra: vista, date, operatrice */}
       <div className="flex flex-wrap items-center gap-3">
-        <div role="tablist" aria-label={tb("calendar.view")} className="inline-flex rounded-md border border-line bg-sunk/60 p-0.5">
+        <div role="tablist" aria-label={tb("calendar.view")} className="inline-flex rounded-full border border-line bg-sunk/60 p-1">
           {(["giorno", "settimana", "mese"] as const).map((v) => (
             <button
               key={v}
               role="tab"
               aria-selected={view === v}
               onClick={() => go({ vista: v })}
-              className={`min-h-10 rounded-[5px] px-3.5 text-[14px] ${view === v ? "bg-surface font-medium shadow-[0_0_0_1px_var(--line)]" : "text-ink-2 hover:text-ink"}`}
+              className={`min-h-10 rounded-full px-3.5 text-[14px] ${view === v ? "bg-surface font-medium shadow-[0_0_0_1px_var(--line)]" : "text-ink-2 hover:text-ink"}`}
             >
               <T k={`calendar.${v}`} variant="compact" />
             </button>
@@ -179,7 +179,7 @@ function DayList({ rows, onOpen }: { rows: VisitRow[]; onOpen: (r: VisitRow) => 
               ) : (
                 <StatusBadge status={r.status} />
               )}
-              <button type="button" onClick={() => onOpen(r)} className="min-h-9 rounded px-2 text-[13px] text-ink-2 hover:bg-sunk hover:text-ink">
+              <button type="button" onClick={() => onOpen(r)} className="min-h-9 rounded-full px-3 text-[13px] text-ink-2 hover:bg-sunk hover:text-ink">
                 <T k="common.edit" variant="compact" />
               </button>
             </div>

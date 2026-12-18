@@ -78,7 +78,7 @@ function StaffSheet({ s, onClose }: { s: St | null; onClose: () => void }) {
         <Field label="settings.color">
           <div role="radiogroup" className="flex flex-wrap gap-2">
             {COLORS.map((c) => (
-              <button key={c} type="button" role="radio" aria-checked={f.color === c} aria-label={c} onClick={() => setF({ ...f, color: c })} className={`size-11 rounded-md border-2 ${f.color === c ? "border-ink" : "border-transparent"}`}>
+              <button key={c} type="button" role="radio" aria-checked={f.color === c} aria-label={c} onClick={() => setF({ ...f, color: c })} className={`size-11 rounded-full border-2 ${f.color === c ? "border-ink" : "border-transparent"}`}>
                 <span className="m-auto block size-7 rounded-full" style={{ background: c }} />
               </button>
             ))}

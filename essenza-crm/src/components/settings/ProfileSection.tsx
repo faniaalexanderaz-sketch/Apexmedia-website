@@ -102,9 +102,9 @@ export function ProfileSection({ passkeys }: { passkeys: PasskeyRow[] }) {
 
       <section aria-labelledby="p-theme">
         <SectionTitle k="profile.themeTitle" id="p-theme" />
-        <div role="radiogroup" aria-labelledby="p-theme" className="inline-flex rounded-md border border-line bg-sunk/60 p-0.5">
+        <div role="radiogroup" aria-labelledby="p-theme" className="inline-flex rounded-full border border-line bg-sunk/60 p-1">
           {(["light", "dark", "system"] as const).map((t) => (
-            <button key={t} type="button" role="radio" aria-checked={theme === t} onClick={() => pickTheme(t)} className={`min-h-10 rounded-[5px] px-4 text-[14px] ${theme === t ? "bg-surface font-medium shadow-[0_0_0_1px_var(--line)]" : "text-ink-2"}`}>
+            <button key={t} type="button" role="radio" aria-checked={theme === t} onClick={() => pickTheme(t)} className={`min-h-10 rounded-full px-4 text-[14px] ${theme === t ? "bg-surface font-medium shadow-[0_0_0_1px_var(--line)]" : "text-ink-2"}`}>
               <T k={`profile.theme.${t}`} variant="compact" />
             </button>
           ))}

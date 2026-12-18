@@ -28,12 +28,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 6 }}
               transition={{ duration: 0.18 }}
-              className="pointer-events-auto flex max-w-sm items-center gap-3 rounded-md border border-line bg-ink px-4 py-3 text-paper"
+              className="pointer-events-auto flex max-w-sm items-center gap-3 rounded-2xl border border-line bg-ink px-4 py-3 text-paper"
             >
               {t.tone === "ok" ? <Check size={18} strokeWidth={1.5} className="shrink-0 text-[#9cc7ab]" /> : <CircleAlert size={18} strokeWidth={1.5} className="shrink-0 text-[#e39a8a]" />}
               <span className="min-w-0 text-[14px] [&_.bi-it]:!text-paper/70"><T k={t.k} v={t.v} /></span>
               {t.action ? (
-                <button className="ml-2 shrink-0 rounded px-2 py-1 text-[13px] font-medium text-[#d4b884] hover:bg-white/10" onClick={() => { t.action?.run(); setList((l) => l.filter((x) => x.id !== t.id)); }}>
+                <button className="ml-2 shrink-0 rounded-full px-3 py-1 text-[13px] font-medium text-[#d4b884] hover:bg-white/10" onClick={() => { t.action?.run(); setList((l) => l.filter((x) => x.id !== t.id)); }}>
                   <T k={t.action.k} variant="compact" />
                 </button>
               ) : null}

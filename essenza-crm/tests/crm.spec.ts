@@ -79,6 +79,30 @@ test.describe("lavoro quotidiano", () => {
     await page.getByRole("radio", { name: /^Usati/ }).click();
     await expect(page.getByText(code).first()).toBeVisible();
   });
+
+  test("compleanni: aggiungere la data dal tasto + e segnare il regalo", async ({ page }) => {
+    await asAdmin(page);
+    // dal tasto "+": aggiungi compleanno al cliente creato nel primo test
+    await page.getByRole("button", { name: /^Aggiungi$/ }).first().click();
+    await page.getByRole("button", { name: /Aggiungi compleanno/ }).click();
+    const sheet = page.getByRole("dialog", { name: "Aggiungi compleanno" });
+    await sheet.getByRole("textbox").first().fill(lastName);
+    await sheet.getByRole("button", { name: new RegExp(lastName) }).first().click();
+    const d = new Date(Date.now() + 2 * 86_400_000);
+    const iso = `1990-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    await sheet.locator('input[type="date"]').fill(iso);
+    await sheet.getByRole("button", { name: "Salva" }).click();
+    await expect(page.getByText(new RegExp(`Compleanno di ${firstName} ${lastName} salvato`))).toBeVisible();
+    await sheet.getByRole("button", { name: "Fatto" }).click();
+
+    await page.goto("/compleanni", { waitUntil: "networkidle" });
+    const card = page.locator("li").filter({ hasText: lastName });
+    await expect(card).toBeVisible();
+    await card.getByRole("radio", { name: "Pronto" }).click();
+    await expect(page.getByText(`Regalo per ${firstName} pronto`)).toBeVisible();
+    await page.reload({ waitUntil: "networkidle" });
+    await expect(page.locator("li").filter({ hasText: lastName }).getByRole("radio", { name: "Pronto" })).toHaveAttribute("aria-checked", "true");
+  });
 });
 
 test.describe("lingua", () => {

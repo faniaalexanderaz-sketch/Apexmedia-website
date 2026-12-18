@@ -6,7 +6,7 @@
 import { hashPassword } from "better-auth/crypto";
 import { ensureBaseData } from "./base-data";
 import type { Db } from "./index";
-import { accounts, clients, giftVouchers, loyaltyCards, packages, staff, treatments, users, visits } from "./schema";
+import { accounts, birthdayGifts, clients, giftVouchers, loyaltyCards, packages, staff, treatments, users, visits } from "./schema";
 import { normalizePhone } from "@/lib/phone";
 import { buildSearchText } from "@/lib/search";
 
@@ -225,4 +225,11 @@ export async function seed(db: Db) {
     };
   });
   await db.insert(giftVouchers).values(vouchers);
+
+  // Regali di compleanno: i primi clienti compiono gli anni nei prossimi giorni
+  const yearOf = (i: number) => new Date(now.getTime() + (i * 2 + 1) * DAY).getFullYear();
+  await db.insert(birthdayGifts).values([
+    { clientId: inserted[0].id, year: yearOf(0), status: "pronto", note: "Campioncino di olio al gelsomino" },
+    { clientId: inserted[1].id, year: yearOf(1), status: "da_fare", note: null },
+  ]);
 }

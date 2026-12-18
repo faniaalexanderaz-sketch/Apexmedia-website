@@ -8,7 +8,7 @@ export function Chip({ active, onClick, children, className = "" }: { active: bo
       role="radio"
       aria-checked={active}
       onClick={onClick}
-      className={`min-h-11 rounded-md border px-3 py-2 text-left text-[14px] transition-colors duration-150 ${active ? "on-pine border-pine bg-pine text-on-pine" : "border-line-strong bg-surface text-ink hover:border-ink-2"} ${className}`}
+      className={`min-h-11 rounded-full border px-4 py-2 text-center text-[14px] transition-colors duration-150 ${active ? "on-pine border-pine bg-pine text-on-pine" : "border-line-strong bg-surface text-ink hover:border-ink-2"} ${className}`}
     >
       {children}
     </button>

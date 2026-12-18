@@ -30,9 +30,9 @@ export function ClientPicker({ label, value, onChange, optional }: { label: stri
   return (
     <Field label={label} hint={optional ? "common.optional" : undefined}>
       {value ? (
-        <div className="flex items-center justify-between gap-2 rounded-md border border-line bg-surface px-3 py-2">
+        <div className="flex items-center justify-between gap-2 rounded-full border border-line bg-surface px-4 py-2">
           <span className="truncate font-medium">{value.name}</span>
-          <button type="button" onClick={() => onChange(null)} className="inline-flex size-9 items-center justify-center rounded text-ink-2 hover:bg-sunk" aria-label={tb("common.remove")}>
+          <button type="button" onClick={() => onChange(null)} className="inline-flex size-9 items-center justify-center rounded-full text-ink-2 hover:bg-sunk" aria-label={tb("common.remove")}>
             <X size={16} strokeWidth={1.5} />
           </button>
         </div>

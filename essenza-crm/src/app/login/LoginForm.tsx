@@ -92,7 +92,7 @@ function Inner({ demo }: { demo: Demo }) {
                 <li key={u.email}>
                   <button
                     type="button"
-                    className="flex min-h-11 w-full items-center justify-between gap-3 rounded-md border border-line bg-surface px-3 text-left text-[14px] hover:border-line-strong"
+                    className="flex min-h-11 w-full items-center justify-between gap-3 rounded-full border border-line bg-surface px-4 text-left text-[14px] hover:border-line-strong"
                     onClick={() => withPassword(undefined, { email: u.email, password: demo.password })}
                     disabled={pending}
                   >

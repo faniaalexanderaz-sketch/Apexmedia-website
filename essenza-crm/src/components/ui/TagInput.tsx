@@ -16,9 +16,9 @@ export function TagInput({ value, onChange, id }: { value: string[]; onChange: (
   return (
     <div className={`${controlClass} flex flex-wrap items-center gap-1.5 !py-1.5`}>
       {value.map((t) => (
-        <span key={t} className="inline-flex items-center gap-1 rounded bg-sunk px-2 py-1 text-[13px]">
+        <span key={t} className="inline-flex items-center gap-1 rounded-full bg-sunk px-3 py-1 text-[13px]">
           {t}
-          <button type="button" onClick={() => onChange(value.filter((x) => x !== t))} className="-mr-1 inline-flex size-6 items-center justify-center rounded text-ink-2 hover:text-ink" aria-label={`${tb("common.remove")}: ${t}`}>
+          <button type="button" onClick={() => onChange(value.filter((x) => x !== t))} className="-mr-1 inline-flex size-6 items-center justify-center rounded-full text-ink-2 hover:text-ink" aria-label={`${tb("common.remove")}: ${t}`}>
             <X size={13} strokeWidth={1.5} />
           </button>
         </span>

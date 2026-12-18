@@ -100,9 +100,9 @@ export function VoucherSheet({ open, onClose, buyer }: { open: boolean; onClose:
         </div>
       ) : (
         <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); save(); }}>
-          <div role="radiogroup" className="inline-flex rounded-md border border-line bg-sunk/60 p-0.5">
+          <div role="radiogroup" className="inline-flex rounded-full border border-line bg-sunk/60 p-1">
             {(["value", "desc"] as const).map((k) => (
-              <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)} className={`min-h-10 rounded-[5px] px-3 text-[14px] ${kind === k ? "bg-surface shadow-[0_0_0_1px_var(--line)]" : "text-ink-2"}`}>
+              <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)} className={`min-h-10 rounded-full px-3 text-[14px] ${kind === k ? "bg-surface shadow-[0_0_0_1px_var(--line)]" : "text-ink-2"}`}>
                 <T k={k === "value" ? "vouchers.byValue" : "vouchers.byDescription"} variant="inline" />
               </button>
             ))}

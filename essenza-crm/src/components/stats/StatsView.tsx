@@ -40,7 +40,7 @@ export function StatsView({ data, period, from, to, today }: { data: Data; perio
         <div className="flex flex-wrap items-center gap-2">
           <div role="radiogroup" aria-label={tb("stats.period")} className="flex flex-wrap gap-1">
             {(["mese", "mese-scorso", "3mesi", "anno", "12mesi"] as const).map((p) => (
-              <button key={p} type="button" role="radio" aria-checked={period === p} onClick={() => router.push(p === "mese" ? pathname : `${pathname}?periodo=${p}`)} className={`min-h-10 rounded-md border px-3 text-[13.5px] ${period === p ? "border-pine bg-pine-soft text-pine-ink" : "border-line text-ink-2 hover:border-ink-2"}`}>
+              <button key={p} type="button" role="radio" aria-checked={period === p} onClick={() => router.push(p === "mese" ? pathname : `${pathname}?periodo=${p}`)} className={`min-h-10 rounded-full border px-4 text-[13.5px] ${period === p ? "border-pine bg-pine-soft text-pine-ink" : "border-line text-ink-2 hover:border-ink-2"}`}>
                 <T k={`stats.p.${p}`} variant="compact" />
               </button>
             ))}

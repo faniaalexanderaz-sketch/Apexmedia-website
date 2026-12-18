@@ -1,5 +1,5 @@
 "use client";
-import { ChartColumn, Gift, House, LogOut, Search, Settings, UsersRound, CalendarDays } from "lucide-react";
+import { BookOpen, Cake, ChartColumn, Gift, House, LogOut, Menu, Plus, Search, Settings, UsersRound, CalendarDays } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
@@ -12,6 +12,9 @@ import type { RefData } from "@/lib/server/queries";
 import type { SessionUser } from "@/lib/server/session";
 import { ClientFormSheet } from "@/components/clients/ClientFormSheet";
 import { VisitSheet } from "@/components/visits/VisitSheet";
+import { VoucherSheet } from "@/components/vouchers/VoucherSheet";
+import { AddBirthdaySheet } from "@/components/birthdays/AddBirthdaySheet";
+import { MoreSheet, QuickAddSheet, type QuickAction } from "./QuickAdd";
 import { AppContext, type AppCtx } from "./AppContext";
 import { LangSwitch } from "./LangSwitch";
 import { SearchPalette } from "./SearchPalette";
@@ -22,9 +25,14 @@ const NAV: NavItem[] = [
   { href: "/", k: "nav.home", short: "nav.short.home", icon: House },
   { href: "/clienti", k: "nav.clients", short: "nav.short.clients", icon: UsersRound },
   { href: "/visite", k: "nav.visits", short: "nav.short.visits", icon: CalendarDays },
+  { href: "/compleanni", k: "nav.birthdays", short: "nav.short.birthdays", icon: Cake },
   { href: "/buoni", k: "nav.vouchers", short: "nav.short.vouchers", icon: Gift },
   { href: "/statistiche", k: "nav.stats", short: "nav.short.stats", icon: ChartColumn, money: true },
+  { href: "/guida", k: "nav.guide", short: "nav.short.guide", icon: BookOpen },
 ];
+/** Barra in basso sul telefono: 2 voci, il tasto +, 2 voci */
+const TAB_LEFT = ["/", "/clienti"];
+const TAB_RIGHT = ["/compleanni"];
 
 export function AppShell({ user, refData, demo, children }: { user: SessionUser; refData: RefData; demo: boolean; children: ReactNode }) {
   return (
@@ -51,6 +59,9 @@ function Shell({ user, refData, demo, children }: { user: SessionUser; refData: 
   const [visit, setVisit] = useState<{ open: boolean; clientId?: string; status?: "completata" | "no_show"; key: number }>({ open: false, key: 0 });
   const [newClient, setNewClient] = useState<{ open: boolean; phone?: string; name?: string; onCreated?: (id: string, name: string) => void; key: number }>({ open: false, key: 0 });
   const [search, setSearch] = useState(false);
+  const [quick, setQuick] = useState(false);
+  const [more, setMore] = useState(false);
+  const [extra, setExtra] = useState<{ kind: "birthday" | "voucher" | null; key: number }>({ kind: null, key: 0 });
   const [searchQ, setSearchQ] = useState("");
   const canSeeMoney = user.role !== "operatrice";
   const nav = NAV.filter((n) => !n.money || canSeeMoney);
@@ -84,6 +95,12 @@ function Shell({ user, refData, demo, children }: { user: SessionUser; refData: 
 
   const ctx = useMemo<AppCtx>(() => ({ user, ref: refData, demo, canSeeMoney, openVisit, openNewClient, openSearch }), [user, refData, demo, canSeeMoney, openVisit, openNewClient, openSearch]);
 
+  const pick = (a: QuickAction) => {
+    if (a === "visit") openVisit();
+    else if (a === "client") openNewClient();
+    else setExtra((x) => ({ kind: a, key: x.key + 1 }));
+  };
+
   const logout = async () => {
     await authClient.signOut();
     router.replace("/login");
@@ -105,7 +122,13 @@ function Shell({ user, refData, demo, children }: { user: SessionUser; refData: 
               <span lang="zh-CN" className="mt-0.5 block text-[12px] tracking-[0.2em] text-brass-ink">东方之心养生馆</span>
             </Link>
           </div>
-          <nav className="flex-1 px-3" aria-label={tb("nav.main")}>
+          <div className="px-3 pb-3">
+            <button type="button" onClick={() => setQuick(true)} className="on-pine flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-pine px-4 text-on-pine transition-colors hover:bg-[color-mix(in_srgb,var(--pine)_88%,white)]">
+              <Plus size={19} strokeWidth={1.8} aria-hidden="true" />
+              <T k="quick.button" className="text-[15px] font-medium" />
+            </button>
+          </div>
+          <nav className="flex-1 overflow-y-auto px-3" aria-label={tb("nav.main")}>
             <ul className="space-y-0.5">
               {nav.map((n) => {
                 const active = isActive(path, n.href);
@@ -115,11 +138,10 @@ function Shell({ user, refData, demo, children }: { user: SessionUser; refData: 
                     <Link
                       href={n.href}
                       aria-current={active ? "page" : undefined}
-                      className={`group relative flex min-h-12 items-center gap-3 rounded-md px-3 py-2 transition-colors duration-150 ${active ? "bg-pine-soft text-pine-ink" : "text-ink-2 hover:bg-sunk hover:text-ink"}`}
+                      className={`group relative flex min-h-12 items-center gap-3 rounded-full px-4 py-2 transition-colors duration-150 ${active ? "bg-pine-soft text-pine-ink" : "text-ink-2 hover:bg-sunk hover:text-ink"}`}
                     >
-                      {active ? <span className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-pine-ink" aria-hidden="true" /> : null}
-                      <Icon size={19} strokeWidth={1.5} aria-hidden="true" className="shrink-0" />
-                      <T k={n.k} className="text-[15px] font-medium" />
+                                            <Icon size={19} strokeWidth={1.5} aria-hidden="true" className="shrink-0" />
+                      <span className="flex min-w-0 flex-col items-start"><T k={n.k} className="text-[15px] font-medium" /></span>
                     </Link>
                   </li>
                 );
@@ -128,11 +150,11 @@ function Shell({ user, refData, demo, children }: { user: SessionUser; refData: 
             <button
               type="button"
               onClick={() => openSearch()}
-              className="mt-4 flex min-h-10 w-full items-center gap-3 rounded-md border border-line px-3 text-left text-[13px] text-ink-2 transition-colors hover:border-line-strong hover:text-ink"
+              className="mt-4 flex min-h-10 w-full items-center gap-3 rounded-full border border-line px-3 text-left text-[13px] text-ink-2 transition-colors hover:border-line-strong hover:text-ink"
             >
               <Search size={16} strokeWidth={1.5} aria-hidden="true" />
               <T k="search.short" variant="compact" className="flex-1" />
-              <kbd className="num rounded border border-line px-1.5 text-[11px] text-it">⌘K</kbd>
+              <kbd className="num rounded-full border border-line px-2 text-[11px] text-it">⌘K</kbd>
             </button>
           </nav>
           <div className="space-y-3 border-t border-line px-4 py-4">
@@ -141,12 +163,12 @@ function Shell({ user, refData, demo, children }: { user: SessionUser; refData: 
               <Link
                 href="/impostazioni"
                 aria-current={isActive(path, "/impostazioni") ? "page" : undefined}
-                className={`flex min-h-11 flex-1 items-center gap-2.5 rounded-md px-2 text-[14px] transition-colors ${isActive(path, "/impostazioni") ? "bg-pine-soft text-pine-ink" : "text-ink-2 hover:bg-sunk hover:text-ink"}`}
+                className={`flex min-h-11 flex-1 items-center gap-2.5 rounded-full px-3 text-[14px] transition-colors ${isActive(path, "/impostazioni") ? "bg-pine-soft text-pine-ink" : "text-ink-2 hover:bg-sunk hover:text-ink"}`}
               >
                 <Settings size={18} strokeWidth={1.5} aria-hidden="true" />
-                <T k="nav.settings" />
+                <span className="flex flex-col items-start"><T k="nav.settings" /></span>
               </Link>
-              <button type="button" onClick={logout} className="inline-flex size-11 items-center justify-center rounded-md text-ink-2 hover:bg-sunk hover:text-ink" aria-label={tb("auth.logout")} title={tb("auth.logout")}>
+              <button type="button" onClick={logout} className="inline-flex size-11 items-center justify-center rounded-full text-ink-2 hover:bg-sunk hover:text-ink" aria-label={tb("auth.logout")} title={tb("auth.logout")}>
                 <LogOut size={18} strokeWidth={1.5} />
               </button>
             </div>
@@ -163,10 +185,10 @@ function Shell({ user, refData, demo, children }: { user: SessionUser; refData: 
               <span className="block truncate text-[16px] font-semibold tracking-tight">Essenza d&apos;Oriente</span>
             </Link>
             <div className="flex items-center">
-              <button type="button" onClick={() => openSearch()} className="inline-flex size-11 items-center justify-center rounded-md text-ink-2" aria-label={tb("search.short")}>
+              <button type="button" onClick={() => openSearch()} className="inline-flex size-11 items-center justify-center rounded-full text-ink-2" aria-label={tb("search.short")}>
                 <Search size={20} strokeWidth={1.5} />
               </button>
-              <Link href="/impostazioni" className="inline-flex size-11 items-center justify-center rounded-md text-ink-2" aria-label={tb("nav.settings")}>
+              <Link href="/impostazioni" className="inline-flex size-11 items-center justify-center rounded-full text-ink-2" aria-label={tb("nav.settings")}>
                 <Settings size={20} strokeWidth={1.5} />
               </Link>
             </div>
@@ -183,26 +205,35 @@ function Shell({ user, refData, demo, children }: { user: SessionUser; refData: 
           {children}
         </main>
 
-        {/* Tab bar (iPhone) */}
+        {/* Tab bar (iPhone): Home, Clienti, +, Compleanni, Altro */}
         <nav className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper lg:hidden" aria-label={tb("nav.main")}>
-          <ul className="flex">
-            {nav.map((n) => {
-              const active = isActive(path, n.href);
-              const Icon = n.icon;
-              return (
-                <li key={n.href} className="flex-1">
-                  <Link href={n.href} aria-current={active ? "page" : undefined} className={`flex min-h-14 flex-col items-center justify-center gap-0.5 px-1 pt-1.5 ${active ? "text-pine-ink" : "text-ink-2"}`}>
-                    <Icon size={22} strokeWidth={active ? 1.9 : 1.5} aria-hidden="true" />
-                    <T k={n.short} variant="compact" className="max-w-full truncate text-[11px] font-medium leading-tight" />
-                  </Link>
-                </li>
-              );
-            })}
+          <ul className="flex items-stretch">
+            {TAB_LEFT.map((h) => <TabLink key={h} item={NAV.find((n) => n.href === h)!} active={isActive(path, h)} />)}
+            <li className="flex flex-1 items-center justify-center">
+              <button type="button" onClick={() => setQuick(true)} aria-label={tb("quick.button")} className="on-pine -mt-5 inline-flex size-14 items-center justify-center rounded-full border-4 border-paper bg-pine text-on-pine shadow-[0_4px_14px_rgba(31,61,46,0.28)]">
+                <Plus size={26} strokeWidth={2} />
+              </button>
+            </li>
+            {TAB_RIGHT.map((h) => <TabLink key={h} item={NAV.find((n) => n.href === h)!} active={isActive(path, h)} />)}
+            <li className="flex-1">
+              <button
+                type="button"
+                onClick={() => setMore(true)}
+                className={`flex min-h-14 w-full flex-col items-center justify-center gap-0.5 px-1 pt-1.5 ${["/visite", "/buoni", "/statistiche", "/guida", "/impostazioni"].some((h) => isActive(path, h)) ? "text-pine-ink" : "text-ink-2"}`}
+              >
+                <Menu size={22} strokeWidth={1.5} aria-hidden="true" />
+                <T k="nav.more" variant="compact" className="max-w-full truncate text-[11px] font-medium leading-tight" />
+              </button>
+            </li>
           </ul>
         </nav>
       </div>
 
       <SearchPalette open={search} initialQuery={searchQ} onClose={() => setSearch(false)} />
+      <QuickAddSheet open={quick} onClose={() => setQuick(false)} onPick={pick} canImport={canSeeMoney} />
+      <MoreSheet open={more} onClose={() => setMore(false)} canSeeMoney={canSeeMoney} onLogout={logout} />
+      {extra.kind === "birthday" ? <AddBirthdaySheet key={`b${extra.key}`} open onClose={() => setExtra((x) => ({ ...x, kind: null }))} /> : null}
+      {extra.kind === "voucher" ? <VoucherSheet key={`g${extra.key}`} open onClose={() => setExtra((x) => ({ ...x, kind: null }))} /> : null}
       <VisitSheet key={`v${visit.key}`} open={visit.open} initialClientId={visit.clientId} initialStatus={visit.status} onClose={() => setVisit((v) => ({ ...v, open: false }))} />
       <ClientFormSheet
         key={`c${newClient.key}`}
@@ -217,5 +248,17 @@ function Shell({ user, refData, demo, children }: { user: SessionUser; refData: 
         }}
       />
     </AppContext.Provider>
+  );
+}
+
+function TabLink({ item, active }: { item: NavItem; active: boolean }) {
+  const Icon = item.icon;
+  return (
+    <li className="flex-1">
+      <Link href={item.href} aria-current={active ? "page" : undefined} className={`flex min-h-14 flex-col items-center justify-center gap-0.5 px-1 pt-1.5 ${active ? "text-pine-ink" : "text-ink-2"}`}>
+        <Icon size={22} strokeWidth={active ? 1.9 : 1.5} aria-hidden="true" />
+        <T k={item.short} variant="compact" className="max-w-full truncate text-[11px] font-medium leading-tight" />
+      </Link>
+    </li>
   );
 }

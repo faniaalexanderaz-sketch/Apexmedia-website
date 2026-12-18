@@ -52,6 +52,15 @@ Se il Face ID non funziona ancora: icona "Impostazioni" in alto a destra → "Il
 
 ## 每天常用 · Le cose di ogni giorno
 
+**完整的使用指南在应用里面：左边菜单（手机上点“更多”）→“使用指南”。每个功能都有一步一步的说明。**
+La guida completa è dentro l'app: menu a sinistra (sul telefono "Altro") → "Guida". Ogni funzione spiegata passo per passo.
+
+**添加任何新东西：点中间的圆形 “+”（Mac 上左上角“+ 新增”）：登记来访、新客户、添加生日、新礼品卡、导入客户文件。**
+Aggiungere qualsiasi cosa: il "+" rotondo al centro (sul Mac "+ Aggiungi" in alto a sinistra): visita, nuovo cliente, compleanno, buono regalo, file clienti.
+
+**生日与礼物：“生日”页面显示接下来 30 天或每个月的生日。每位客户下面点“待准备 → 已准备 → 已送出”记录礼物。**
+Compleanni e regali: la pagina "Compleanni" mostra i prossimi 30 giorni o un mese. Sotto ogni cliente tocca "Da preparare → Pronto → Consegnato" per il regalo.
+
 **找客户：在首页搜索框输入名字的 3 个字母，或电话的 4 个数字。Mac 上也可以按 ⌘K。**
 Trovare un cliente: nella Home scrivi 3 lettere del nome o 4 cifre del telefono. Sul Mac anche con ⌘K.
 
@@ -64,8 +73,8 @@ Nuovo cliente: "Nuovo cliente" (sul Mac ⌘N).
 **发 WhatsApp：首页“需要联系”和“生日”旁边的绿色按钮。消息是意大利文，中文翻译在“消息预览”里。**
 Mandare un WhatsApp: i tasti verdi accanto a "Da ricontattare" e "Compleanni". Il messaggio è in italiano, la traduzione cinese è in "Anteprima del messaggio".
 
-**换语言：左下角（手机在“设置”里）可以选“中 + IT”、“中文”或“IT”。**
-Cambiare lingua: in basso a sinistra (sul telefono in "Impostazioni") scegli "中 + IT", "中文" o "IT".
+**换语言：左下角（手机在“更多 → 设置”里）可以选“中 + IT”、“中文”或“IT”。**
+Cambiare lingua: in basso a sinistra (sul telefono in "Altro → Impostazioni") scegli "中 + IT", "中文" o "IT".
 
 ---
 

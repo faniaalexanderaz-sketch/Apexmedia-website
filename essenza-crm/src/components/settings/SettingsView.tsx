@@ -30,14 +30,20 @@ export function SettingsView({ tab, tabs, passkeys, templates, users, backups, b
                   type="button"
                   aria-current={tab === t ? "page" : undefined}
                   onClick={() => router.push(t === "profilo" ? pathname : `${pathname}?sez=${t}`)}
-                  className={`flex min-h-11 w-full items-center whitespace-nowrap rounded-md px-3 text-left text-[14.5px] ${tab === t ? "bg-pine-soft font-medium text-pine-ink" : "text-ink-2 hover:bg-sunk hover:text-ink"}`}
+                  className={`flex min-h-11 w-full items-center whitespace-nowrap rounded-full px-4 text-left text-[14.5px] ${tab === t ? "bg-pine-soft font-medium text-pine-ink" : "text-ink-2 hover:bg-sunk hover:text-ink"}`}
                 >
                   <T k={`settings.tab.${t}`} variant="compact" />
                 </button>
               </li>
             ))}
             <li>
-              <Link href="/privacy" className="flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-[14.5px] text-ink-2 hover:bg-sunk hover:text-ink">
+              <Link href="/guida" className="flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[14.5px] text-ink-2 hover:bg-sunk hover:text-ink">
+                <T k="nav.guide" variant="compact" />
+                <ExternalLink size={13} strokeWidth={1.5} aria-hidden="true" />
+              </Link>
+            </li>
+            <li>
+              <Link href="/privacy" className="flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[14.5px] text-ink-2 hover:bg-sunk hover:text-ink">
                 <T k="settings.tab.privacy" variant="compact" />
                 <ExternalLink size={13} strokeWidth={1.5} aria-hidden="true" />
               </Link>

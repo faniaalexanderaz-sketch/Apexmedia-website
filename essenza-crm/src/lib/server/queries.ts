@@ -371,8 +371,10 @@ export async function homeData(recontactDays: number) {
   `);
   const birthdaysQ = db.execute(sql`
     SELECT c.id, c.first_name AS "firstName", c.last_name AS "lastName", c.phone_e164 AS "phoneE164", c.birth_date::text AS "birthDate",
-           c.birth_mmdd AS "mmdd", c.marketing_consent AS "marketingConsent"
-    FROM clients c WHERE c.archived_at IS NULL AND c.birth_mmdd IS NOT NULL AND ${birthdayCond}
+           c.birth_mmdd AS "mmdd", c.marketing_consent AS "marketingConsent", g.status AS "giftStatus"
+    FROM clients c LEFT JOIN birthday_gifts g ON g.client_id = c.id
+      AND g.year = CASE WHEN c.birth_mmdd >= ${today} THEN ${romeToday().y}::int ELSE ${romeToday().y + 1}::int END
+    WHERE c.archived_at IS NULL AND c.birth_mmdd IS NOT NULL AND ${birthdayCond}
     ORDER BY CASE WHEN c.birth_mmdd >= ${today} THEN 0 ELSE 1 END, c.birth_mmdd
   `);
   const expiringQ = db
@@ -419,7 +421,7 @@ export async function homeData(recontactDays: number) {
       returning: [rn.total ? Math.round((rn.returning / rn.total) * 100) : 0, rp.total ? Math.round((rp.returning / rp.total) * 100) : 0] as const,
     },
     recontact: rowsOf<{ id: string; firstName: string; lastName: string; phoneE164: string | null; marketingConsent: boolean; lastVisit: string; totalCents: number; visitCount: number }>(recontact).map(normalizeDates),
-    birthdays: rowsOf<{ id: string; firstName: string; lastName: string; phoneE164: string | null; birthDate: string; mmdd: number; marketingConsent: boolean }>(birthdays),
+    birthdays: rowsOf<{ id: string; firstName: string; lastName: string; phoneE164: string | null; birthDate: string; mmdd: number; marketingConsent: boolean; giftStatus: string | null }>(birthdays),
     expiring: expiring.map((v) => {
       const c = contacts.find((x) => x.id === (v.beneficiaryClientId ?? v.buyerClientId));
       return { ...v, contact: c ?? null };
@@ -558,4 +560,49 @@ export async function listUsers() {
   const rows = await db.select({ id: users.id, name: users.name, email: users.email, role: users.role, active: users.active, createdAt: users.createdAt }).from(users).orderBy(asc(users.createdAt));
   const pk = rowsOf<{ userId: string; n: number }>(await db.execute(sql`SELECT user_id AS "userId", COUNT(*)::int AS n FROM passkeys GROUP BY user_id`));
   return rows.map((u) => ({ ...u, passkeys: pk.find((p) => p.userId === u.id)?.n ?? 0 }));
+}
+
+/* ---------- Compleanni e regali ---------- */
+
+export type BirthdayRow = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  phoneE164: string | null;
+  birthDate: string;
+  mmdd: number;
+  marketingConsent: boolean;
+  lastVisit: string | null;
+  visitCount: number;
+  /** regalo del compleanno nell'anno indicato e in quello dopo */
+  giftStatus: string | null;
+  giftNote: string | null;
+  giftStatusNext: string | null;
+  giftNoteNext: string | null;
+};
+
+/** Tutti i clienti con il compleanno, con lo stato del regalo dell'anno indicato. */
+export async function birthdaysForYear(year: number): Promise<BirthdayRow[]> {
+  if (!Number.isInteger(year)) return [];
+  const db = await getDb();
+  const res = await db.execute(sql`
+    SELECT c.id, c.first_name AS "firstName", c.last_name AS "lastName", c.phone_e164 AS "phoneE164",
+           c.birth_date::text AS "birthDate", c.birth_mmdd AS "mmdd", c.marketing_consent AS "marketingConsent",
+           v.last_visit AS "lastVisit", COALESCE(v.n, 0)::int AS "visitCount",
+           g.status AS "giftStatus", g.note AS "giftNote", g1.status AS "giftStatusNext", g1.note AS "giftNoteNext"
+    FROM clients c
+    LEFT JOIN (SELECT client_id, MAX(date_time) AS last_visit, COUNT(*) AS n FROM visits WHERE status = 'completata' GROUP BY client_id) v ON v.client_id = c.id
+    LEFT JOIN birthday_gifts g ON g.client_id = c.id AND g.year = ${year}::int
+    LEFT JOIN birthday_gifts g1 ON g1.client_id = c.id AND g1.year = ${year + 1}::int
+    WHERE c.archived_at IS NULL AND c.birth_mmdd IS NOT NULL
+    ORDER BY c.birth_mmdd, c.first_name
+  `);
+  return rowsOf<BirthdayRow & { lastVisit: Date | string | null }>(res).map((r) => ({ ...r, lastVisit: r.lastVisit ? new Date(r.lastVisit).toISOString() : null }));
+}
+
+/** Quanti clienti attivi non hanno ancora la data di nascita. */
+export async function clientsWithoutBirthday(): Promise<number> {
+  const db = await getDb();
+  const r = rowsOf<{ n: number }>(await db.execute(sql`SELECT COUNT(*)::int AS n FROM clients WHERE archived_at IS NULL AND birth_mmdd IS NULL`));
+  return r[0]?.n ?? 0;
 }

@@ -119,29 +119,27 @@ export function ClientFormSheet({ open, onClose, onSaved, client, initialPhone, 
         </div>
         <Input label="fields.phone" type="tel" inputMode="tel" value={f.phone} onChange={(e) => set("phone", e.target.value)} error={errors.phone} hint="clients.phoneHint" autoComplete="off" />
         {dup ? (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-warn/40 bg-warn-soft px-3 py-2.5 text-[14px] text-warn" role="alert">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-warn/40 bg-warn-soft px-4 py-2.5 text-[14px] text-warn" role="alert">
             <T k="clients.phoneExists" v={{ name: dup.name }} variant="inline" />
             <Link href={`/clienti/${dup.id}`} onClick={onClose} className="font-medium underline underline-offset-2">
               <T k="clients.openExisting" variant="compact" />
             </Link>
           </div>
         ) : null}
-        <div className="divide-y divide-line rounded-md border border-line bg-surface px-3">
+        <Input label="fields.birthDate" type="date" value={f.birthDate} onChange={(e) => set("birthDate", e.target.value)} error={errors.birthDate} max={new Date().toISOString().slice(0, 10)} hint="clients.birthHint" className="!w-[11rem]" />
+        <div className="divide-y divide-line rounded-2xl border border-line bg-surface px-4">
           <Switch checked={f.privacyConsent} onChange={(v) => set("privacyConsent", v)} label={<T k="consents.privacy" />} />
           <Switch checked={f.marketingConsent} onChange={(v) => set("marketingConsent", v)} label={<T k="consents.marketing" />} />
         </div>
 
-        <button type="button" onClick={() => setMore((m) => !m)} aria-expanded={more} className="flex min-h-11 w-full items-center justify-between rounded-md text-[14px] font-medium text-ink-2 hover:text-ink">
+        <button type="button" onClick={() => setMore((m) => !m)} aria-expanded={more} className="flex min-h-11 w-full items-center justify-between rounded-full px-1 text-[14px] font-medium text-ink-2 hover:text-ink">
           <T k="clients.moreInfo" variant="inline" />
           <ChevronDown size={18} strokeWidth={1.5} className={`transition-transform duration-200 ${more ? "rotate-180" : ""}`} aria-hidden="true" />
         </button>
 
         {more ? (
           <div className="space-y-4">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <Input label="fields.email" type="email" inputMode="email" value={f.email} onChange={(e) => set("email", e.target.value)} error={errors.email} autoComplete="off" autoCapitalize="none" />
-              <Input label="fields.birthDate" type="date" value={f.birthDate} onChange={(e) => set("birthDate", e.target.value)} error={errors.birthDate} max={new Date().toISOString().slice(0, 10)} />
-            </div>
+            <Input label="fields.email" type="email" inputMode="email" value={f.email} onChange={(e) => set("email", e.target.value)} error={errors.email} autoComplete="off" autoCapitalize="none" />
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Select label="fields.source" value={f.source} onChange={(e) => set("source", e.target.value as NonNullable<ClientInput["source"]>)} error={errors.source}>
                 <option value="">—</option>
@@ -161,7 +159,7 @@ export function ClientFormSheet({ open, onClose, onSaved, client, initialPhone, 
             </Field>
             <Textarea label="fields.preferences" value={f.preferences} onChange={(e) => set("preferences", e.target.value)} placeholder={tb("clients.preferencesPlaceholder")} error={errors.preferences} rows={2} />
             <Textarea label="fields.notes" value={f.notes} onChange={(e) => set("notes", e.target.value)} error={errors.notes} rows={2} />
-            <div className="rounded-md border border-line bg-surface px-3">
+            <div className="rounded-2xl border border-line bg-surface px-4">
               <Switch checked={f.healthConsent} onChange={(v) => set("healthConsent", v)} label={<T k="consents.health" />} />
               {f.healthConsent ? (
                 <div className="pb-3">

@@ -15,6 +15,25 @@
     "wrongCredentials": "邮箱或密码不正确",
     "wrongPassword": "当前密码不正确"
   },
+  "birthdays": {
+    "add": "添加生日",
+    "addHint": "选择客户，填上生日。保存后可以接着添加下一位。",
+    "count": "{n} 个生日",
+    "daysAgo": "已过 {n} 天",
+    "emptyMonth": "这个月没有客户过生日。",
+    "emptyUpcoming": "接下来 30 天没有客户过生日。",
+    "inDays": "还有 {n} 天",
+    "lastVisit": "上次",
+    "missing": "还有 {n} 位客户没有生日日期。",
+    "pickClient": "请选择客户",
+    "saved": "已保存 {name} 的生日",
+    "subtitle": "提前准备小礼物，生日当天发祝福。",
+    "title": "生日与礼物",
+    "today": "今天生日",
+    "turns": "满 {n} 岁",
+    "upcoming": "即将到来",
+    "when": "什么时候"
+  },
   "calendar": {
     "allStaff": "所有技师",
     "emptyDay": "这一天没有登记来访。",
@@ -84,6 +103,7 @@
   "clients": {
     "absentFor": "多久没来",
     "archivedTitle": "已归档客户",
+    "birthHint": "填上生日，就会出现在生日提醒里",
     "birthdayThisMonth": "本月生日",
     "col": {
       "lastVisit": "最近来访",
@@ -101,6 +121,7 @@
     "filters": "筛选",
     "healthHint": "健康数据，只有同意后才会保存",
     "healthNoConsent": "客户未同意记录健康信息",
+    "importFile": "导入客户文件",
     "moreInfo": "更多信息",
     "moreThanDays": "超过 {n} 天",
     "neverVisited": "还没来过",
@@ -111,13 +132,23 @@
     "phoneExists": "这个号码已属于 {name}",
     "phoneHint": "没有国家代码时默认 +39",
     "preferencesPlaceholder": "按摩力度、喜欢的精油、音乐、温度",
+    "quick": {
+      "last": "最近来访",
+      "name": "A–Z",
+      "newest": "新客户在前",
+      "oldest": "老客户在前",
+      "visits": "来访最多"
+    },
     "resetFilters": "清除筛选",
     "searchPlaceholder": "姓名、电话、邮箱、备注、标签",
     "showActive": "查看当前客户",
     "showArchived": "查看已归档",
+    "since": "{date} 成为客户",
     "sort": {
       "last": "最近来访",
       "name": "姓名",
+      "newest": "新客户在前",
+      "oldest": "老客户在前",
       "spent": "消费总额",
       "visits": "来访次数"
     },
@@ -173,7 +204,7 @@
     "ignore": "忽略",
     "import": "导入客户",
     "importAnother": "导入另一个文件",
-    "importHint": "从 Excel 或 CSV 文件导入。电话号码相同的客户不会重复导入。",
+    "importHint": "从 Excel 或 CSV 文件导入。系统会自动认出每一列。先来后到会保留：有“客户开始日期”就按日期，没有就按文件顺序（第一行最早）。电话一样的客户不会重复，没有生日的会从文件补上。",
     "importN": "导入 {n} 行",
     "importing": "正在导入…",
     "kind": {
@@ -184,6 +215,7 @@
     "mapHint": "检查每一列对应的内容。不需要的列选择“忽略”。",
     "reading": "正在读取…",
     "rowsFound": "共 {n} 行",
+    "summaryBirthdays": "已给 {n} 位老客户补上生日",
     "summaryCreated": "已创建 {n} 位客户",
     "summaryDuplicates": "{n} 行已存在，跳过",
     "summaryErrors": "{n} 行无法导入"
@@ -242,6 +274,7 @@
   },
   "fields": {
     "birthDate": "生日",
+    "client": "客户",
     "dateTime": "日期和时间",
     "email": "邮箱",
     "firstName": "名",
@@ -275,8 +308,31 @@
     "uploaded": "已上传",
     "uploading": "正在上传…"
   },
+  "gift": {
+    "note": "礼物备注",
+    "notePlaceholder": "准备了什么礼物？",
+    "status": {
+      "consegnato": "已送出",
+      "da_fare": "待准备",
+      "pronto": "已准备"
+    },
+    "title": "{year} 年生日礼物",
+    "toast": {
+      "consegnato": "{name} 的礼物已送出",
+      "da_fare": "{name} 的礼物：待准备",
+      "pronto": "{name} 的礼物已准备好"
+    }
+  },
+  "guide": {
+    "contents": "目录",
+    "help": "还有问题？请联系 Alex（Apex Media）。",
+    "looksLike": "按钮：",
+    "subtitle": "每个功能怎么用，一步一步说明。按钮的样子和应用里一样。",
+    "title": "使用指南"
+  },
   "home": {
     "birthdays": {
+      "all": "查看全部",
       "empty": "这周没有客户过生日。",
       "title": "7 天内生日",
       "today": "今天生日"
@@ -285,6 +341,7 @@
       "empty": "没有即将到期的礼品卡。",
       "title": "30 天内到期的礼品卡"
     },
+    "guideHint": "不会用？看使用指南",
     "kpi": {
       "newClients": "新客户",
       "returning": "回头客比例",
@@ -316,6 +373,7 @@
       "marketingConsent": "同意接收推广",
       "notes": "备注",
       "phone": "电话",
+      "since": "客户开始日期",
       "source": "来源",
       "tags": "标签"
     },
@@ -385,12 +443,17 @@
     "toNext": "还差 {n} 个章到奖励"
   },
   "nav": {
+    "birthdays": "生日与礼物",
     "clients": "客户",
+    "guide": "使用指南",
     "home": "首页",
     "main": "主导航",
+    "more": "更多",
     "settings": "设置",
     "short": {
+      "birthdays": "生日",
       "clients": "客户",
+      "guide": "指南",
       "home": "首页",
       "stats": "统计",
       "visits": "来访",
@@ -463,6 +526,20 @@
       "system": "跟随系统"
     },
     "themeTitle": "外观"
+  },
+  "quick": {
+    "birthday": "添加生日",
+    "birthdayHint": "给已有的客户加上生日",
+    "button": "新增",
+    "client": "新客户",
+    "clientHint": "第一次来的客户",
+    "import": "导入客户文件",
+    "importHint": "Excel 或 CSV，一次全部导入",
+    "title": "要添加什么？",
+    "visit": "登记来访",
+    "visitHint": "客户做完项目后",
+    "voucher": "新礼品卡",
+    "voucherHint": "卖出一张礼品卡"
   },
   "roles": {
     "admin": "管理员",

@@ -51,7 +51,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
                     {state.typeToConfirm ? (
                       <label className="mt-4 block text-[13px] text-ink-2">
                         <T k="common.typeToConfirm" v={{ word: state.typeToConfirm }} variant="inline" />
-                        <input className="mt-1.5 w-full rounded-md border border-line-strong bg-surface px-3 py-2.5" value={typed} onChange={(e) => setTyped(e.target.value)} autoFocus />
+                        <input className="mt-1.5 w-full rounded-xl border border-line-strong bg-surface px-3 py-2.5" value={typed} onChange={(e) => setTyped(e.target.value)} autoFocus />
                       </label>
                     ) : null}
                     <div className="mt-5 flex flex-wrap justify-end gap-2">

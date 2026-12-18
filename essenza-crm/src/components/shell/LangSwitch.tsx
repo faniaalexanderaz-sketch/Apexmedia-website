@@ -12,7 +12,7 @@ const OPTIONS: { m: LangMode; label: string; title: string }[] = [
 export function LangSwitch({ className = "" }: { className?: string }) {
   const { mode, setMode } = useLang();
   return (
-    <div role="radiogroup" aria-label="语言 · Lingua" className={`inline-flex rounded-md border border-line bg-sunk/60 p-0.5 ${className}`}>
+    <div role="radiogroup" aria-label="语言 · Lingua" className={`inline-flex rounded-full border border-line bg-sunk/60 p-1 ${className}`}>
       {OPTIONS.map((o) => (
         <button
           key={o.m}
@@ -21,7 +21,7 @@ export function LangSwitch({ className = "" }: { className?: string }) {
           aria-checked={mode === o.m}
           title={o.title}
           onClick={() => setMode(o.m)}
-          className={`num min-h-8 flex-1 whitespace-nowrap rounded-[5px] px-2.5 text-[12.5px] font-medium transition-colors duration-150 ${mode === o.m ? "bg-surface text-ink shadow-[0_0_0_1px_var(--line)]" : "text-ink-2 hover:text-ink"}`}
+          className={`num min-h-8 flex-1 whitespace-nowrap rounded-full px-2.5 text-[12.5px] font-medium transition-colors duration-150 ${mode === o.m ? "bg-surface text-ink shadow-[0_0_0_1px_var(--line)]" : "text-ink-2 hover:text-ink"}`}
         >
           {o.label}
         </button>

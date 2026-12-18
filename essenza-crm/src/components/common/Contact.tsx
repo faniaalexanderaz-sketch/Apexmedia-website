@@ -36,7 +36,7 @@ export function WaButton({
   const preview = template ? `${text}${mode !== "it" && template.bodyZh ? `\n\n${fillTemplate(template.bodyZh, vars ?? {})}` : ""}` : undefined;
   if (variant === "icon") {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={preview ?? label} className="inline-flex size-11 shrink-0 items-center justify-center rounded-md text-ok hover:bg-ok-soft">
+      <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={preview ?? label} className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ok hover:bg-ok-soft">
         <MessageCircle size={19} strokeWidth={1.5} />
       </a>
     );
@@ -47,7 +47,7 @@ export function WaButton({
       target="_blank"
       rel="noopener noreferrer"
       title={preview}
-      className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-md border border-ok/30 bg-ok-soft px-2.5 py-1.5 text-[13px] font-medium text-ok transition-colors hover:border-ok/60"
+      className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-ok/30 bg-ok-soft px-3.5 py-1.5 text-[13px] font-medium text-ok transition-colors hover:border-ok/60"
     >
       <MessageCircle size={16} strokeWidth={1.6} aria-hidden="true" />
       {template ? (
@@ -70,7 +70,7 @@ export function CallButton({ phone }: { phone: string | null }) {
   const { tb } = useLang();
   if (!phone) return null;
   return (
-    <a href={`tel:${phone}`} aria-label={tb("common.call")} title={tb("common.call")} className="inline-flex size-11 shrink-0 items-center justify-center rounded-md text-ink-2 hover:bg-sunk hover:text-ink">
+    <a href={`tel:${phone}`} aria-label={tb("common.call")} title={tb("common.call")} className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink-2 hover:bg-sunk hover:text-ink">
       <Phone size={18} strokeWidth={1.5} />
     </a>
   );

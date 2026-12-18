@@ -50,7 +50,7 @@ function ExportBlock() {
 }
 
 type Preview = { headers: string[]; sample: string[][]; total: number; mapping: Mapping };
-type Summary = { created: number; duplicates: { row: number; name: string; reason: string }[]; errors: { row: number; name: string; reason: string }[] };
+type Summary = { created: number; updated: number; duplicates: { row: number; name: string; reason: string }[]; errors: { row: number; name: string; reason: string }[] };
 
 function ImportBlock() {
   const { tb, mode } = useLang();
@@ -105,7 +105,7 @@ function ImportBlock() {
     start(async () => {
       const r = await runImport(fd, mapping);
       if (!r.ok) return toast(r.error, { tone: "bad" });
-      setSummary({ created: r.created, duplicates: r.duplicates, errors: r.errors });
+      setSummary({ created: r.created, updated: r.updated, duplicates: r.duplicates, errors: r.errors });
       setPreview(null);
       setFile(null);
       if (input.current) input.current.value = "";
@@ -152,7 +152,7 @@ function ImportBlock() {
                         value={fieldFor(i)}
                         onChange={(e) => setCol(i, e.target.value as ImportField | "")}
                         aria-label={`${tb("data.columnFor")} ${h || i + 1}`}
-                        className={`h-10 w-full rounded-md border bg-paper px-2 text-[16px] ${fieldFor(i) ? "border-pine text-ink" : "border-line text-ink-2"}`}
+                        className={`h-10 w-full rounded-full border bg-paper px-3 text-[16px] ${fieldFor(i) ? "border-pine text-ink" : "border-line text-ink-2"}`}
                       >
                         <option value="">{tb("data.ignore")}</option>
                         {IMPORT_FIELDS.map((f) => (
@@ -187,6 +187,7 @@ function ImportBlock() {
       {summary ? (
         <div className="mt-4 space-y-3 rounded-lg border border-line bg-surface p-4" role="status">
           <p className="text-[15px] font-medium"><T k="data.summaryCreated" v={{ n: fmtNumber(summary.created, mode) }} /></p>
+          {summary.updated ? <p className="text-[14px] text-ok"><T k="data.summaryBirthdays" v={{ n: fmtNumber(summary.updated, mode) }} /></p> : null}
           <SkippedList title="data.summaryDuplicates" items={summary.duplicates} />
           <SkippedList title="data.summaryErrors" items={summary.errors} />
           <Button size="sm" variant="ghost" icon={<RotateCcw size={15} strokeWidth={1.5} />} onClick={reset}><T k="data.importAnother" variant="inline" /></Button>

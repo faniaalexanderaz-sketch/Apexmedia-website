@@ -62,17 +62,17 @@ export function VouchersView({ tab, today, vouchers, cards, packages, template, 
           <T k="vouchers.new" />
         </Button>
       </header>
-      <div role="tablist" aria-label={tb("nav.vouchers")} className="flex gap-1 border-b border-line">
+      <div role="tablist" aria-label={tb("nav.vouchers")} className="flex flex-wrap gap-2">
         {tabs.map((t) => (
           <button
             key={t.k}
             role="tab"
             aria-selected={tab === t.k}
             onClick={() => router.push(t.k === "buoni" ? pathname : `${pathname}?tab=${t.k}`)}
-            className={`-mb-px flex min-h-11 items-center gap-2 border-b-2 px-3 text-[15px] ${tab === t.k ? "border-pine font-medium text-ink" : "border-transparent text-ink-2 hover:text-ink"}`}
+            className={`flex min-h-11 items-center gap-2 rounded-full border px-4 text-[15px] transition-colors ${tab === t.k ? "on-pine border-pine bg-pine font-medium text-on-pine" : "border-line-strong bg-surface text-ink-2 hover:border-ink-2 hover:text-ink"}`}
           >
             <T k={t.label} variant="compact" />
-            {t.n ? <span className={`num rounded px-1.5 text-[12px] ${t.k === "fedelta" ? "bg-brass-soft text-brass-ink" : "bg-sunk text-ink-2"}`}>{t.n}</span> : null}
+            {t.n ? <span className={`num rounded-full px-2 text-[12px] ${tab === t.k ? "bg-white/20 text-on-pine" : t.k === "fedelta" ? "bg-brass-soft text-brass-ink" : "bg-sunk text-ink-2"}`}>{t.n}</span> : null}
           </button>
         ))}
       </div>
@@ -141,7 +141,7 @@ function VoucherList({ vouchers, today, template, initialQuery }: { vouchers: Vo
         </label>
         <div role="radiogroup" aria-label={tb("clients.filters")} className="flex flex-wrap gap-1">
           {(["valid", "expiring", "used", "expired", "all"] as const).map((f) => (
-            <button key={f} type="button" role="radio" aria-checked={filter === f} onClick={() => setFilter(f)} className={`min-h-10 rounded-md border px-3 text-[13.5px] ${filter === f ? "border-pine bg-pine-soft text-pine-ink" : "border-line text-ink-2 hover:border-ink-2"}`}>
+            <button key={f} type="button" role="radio" aria-checked={filter === f} onClick={() => setFilter(f)} className={`min-h-10 rounded-full border px-4 text-[13.5px] ${filter === f ? "border-pine bg-pine-soft text-pine-ink" : "border-line text-ink-2 hover:border-ink-2"}`}>
               <T k={`vouchers.filter.${f}`} variant="compact" />
             </button>
           ))}

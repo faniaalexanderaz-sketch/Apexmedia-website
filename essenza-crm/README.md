@@ -19,6 +19,9 @@ Vercel Blob (allegati e backup) · Framer Motion · next-intl.
 | --- | --- |
 | Testi dell'interfaccia | `messages/zh-CN.json` e `messages/it-IT.json` (stesse chiavi, una riga per testo) |
 | Pagina privacy | `src/content/privacy.ts` |
+| Guida all'uso dentro l'app (`/guida`) | `src/content/guida.ts` (cinese + italiano, un passo per riga) |
+| Compleanni e regali (`/compleanni`) | `src/components/birthdays/`, tabella `birthday_gifts`, azioni in `src/lib/actions/birthdays.ts` |
+| Tasto "+" (aggiungi tutto) e menu "Altro" del telefono | `src/components/shell/QuickAdd.tsx` |
 | Listino di partenza, modelli WhatsApp | `src/db/base-data.ts` (poi si cambiano da Impostazioni) |
 | Tabelle | `src/db/schema.ts`, migrazioni in `drizzle/` |
 | Azioni (salvataggi, con controllo dei ruoli) | `src/lib/actions/` |

@@ -1,6 +1,6 @@
 "use client";
 import { motion, useReducedMotion } from "framer-motion";
-import { CalendarPlus, UserPlus } from "lucide-react";
+import { BookOpen, CalendarPlus, Gift, UserPlus } from "lucide-react";
 import Link from "next/link";
 import { useLang } from "@/components/i18n/LangProvider";
 import { Bi, T } from "@/components/i18n/T";
@@ -62,6 +62,10 @@ export function HomeView({ data, templates, recontactDays }: { data: Data; templ
             <kbd className="num ml-auto hidden text-[12px] font-normal opacity-70 md:inline">⌘R</kbd>
           </Button>
         </div>
+        <Link href="/guida" className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-full border border-line bg-surface py-1 pl-1.5 pr-4 text-[13.5px] text-ink-2 transition-colors hover:border-line-strong hover:text-ink">
+          <span className="inline-flex size-7 items-center justify-center rounded-full bg-brass-soft text-brass-ink" aria-hidden="true"><BookOpen size={15} strokeWidth={1.6} /></span>
+          <T k="home.guideHint" variant="inline" />
+        </Link>
       </div>
 
       {/* Numeri del mese */}
@@ -116,7 +120,11 @@ export function HomeView({ data, templates, recontactDays }: { data: Data; templ
         <div className="space-y-8">
           {/* Compleanni */}
           <section aria-labelledby="birthdays">
-            <SectionTitle id="birthdays" k="home.birthdays.title" count={data.birthdays.length} />
+            <SectionTitle id="birthdays" k="home.birthdays.title" count={data.birthdays.length}>
+              <Link href="/compleanni" className="inline-flex min-h-9 items-center rounded-full px-3 text-[13px] font-medium text-pine-ink hover:bg-pine-soft">
+                <T k="home.birthdays.all" variant="compact" />
+              </Link>
+            </SectionTitle>
             {data.birthdays.length ? (
               <ul className="divide-y divide-line">
                 {data.birthdays.map((c) => {
@@ -127,6 +135,12 @@ export function HomeView({ data, templates, recontactDays }: { data: Data; templ
                         <span className="block truncate font-medium">{c.firstName} {c.lastName}</span>
                         <span className={`num block text-[13px] ${today ? "font-medium text-brass-ink" : "text-ink-2"}`}>
                           {today ? <T k="home.birthdays.today" variant="compact" /> : fmtDayMonth(c.birthDate, mode)}
+                          {c.giftStatus ? (
+                            <span className={`ml-2 inline-flex items-center gap-1 rounded-full px-2 py-px text-[11.5px] font-medium ${c.giftStatus === "consegnato" ? "bg-ok-soft text-ok" : c.giftStatus === "pronto" ? "bg-brass-soft text-brass-ink" : "bg-warn-soft text-warn"}`}>
+                              <Gift size={11} strokeWidth={1.8} aria-hidden="true" />
+                              <T k={`gift.status.${c.giftStatus}`} variant="compact" />
+                            </span>
+                          ) : null}
                         </span>
                       </Link>
                       <WaButton phone={c.phoneE164} template={tpl("compleanno")} vars={{ nome: c.firstName, centro }} marketingConsent={c.marketingConsent} />

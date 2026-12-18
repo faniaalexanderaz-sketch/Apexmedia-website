@@ -209,12 +209,12 @@ export function VisitSheet({ open, onClose, initialClientId, initialStatus }: { 
         <section>
           <h3 className="eyebrow mb-2"><T k="visits.step.client" variant="inline" /></h3>
           {client ? (
-            <div className="flex items-center justify-between gap-3 rounded-md border border-line bg-surface px-3 py-2.5">
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-4 py-2.5">
               <div className="min-w-0">
                 <p className="truncate font-medium">{client.name}</p>
                 {client.phone ? <p className="num text-[13px] text-ink-2">{formatPhone(client.phone)}</p> : null}
               </div>
-              <button type="button" onClick={() => { setClient(null); setPkgs([]); setQ(""); }} className="inline-flex min-h-10 items-center gap-1 rounded-md px-2 text-[13px] text-ink-2 hover:bg-sunk hover:text-ink">
+              <button type="button" onClick={() => { setClient(null); setPkgs([]); setQ(""); }} className="inline-flex min-h-10 items-center gap-1 rounded-full px-3 text-[13px] text-ink-2 hover:bg-sunk hover:text-ink">
                 <X size={15} strokeWidth={1.5} aria-hidden="true" />
                 <T k="common.change" variant="compact" />
               </button>
@@ -262,7 +262,7 @@ export function VisitSheet({ open, onClose, initialClientId, initialStatus }: { 
                       onCreated: (id, name) => void chooseClient(id, name),
                     })
                   }
-                  className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-md px-2 text-[14px] font-medium text-pine-ink hover:bg-pine-soft"
+                  className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-[14px] font-medium text-pine-ink hover:bg-pine-soft"
                 >
                   <Plus size={17} strokeWidth={1.5} aria-hidden="true" />
                   <T k="visits.createClient" variant="inline" />

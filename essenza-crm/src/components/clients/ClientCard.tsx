@@ -137,7 +137,7 @@ export function ClientCard({ data, templates, log, uploads }: { data: Data; temp
             {c.tags.length ? (
               <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={tb("fields.tags")}>
                 {c.tags.map((t) => (
-                  <li key={t} className="rounded border border-line px-2 py-0.5 text-[12.5px] text-ink-2">{t}</li>
+                  <li key={t} className="rounded-full border border-line px-2.5 py-0.5 text-[12.5px] text-ink-2">{t}</li>
                 ))}
               </ul>
             ) : null}

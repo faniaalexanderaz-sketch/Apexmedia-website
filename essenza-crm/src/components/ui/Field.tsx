@@ -3,7 +3,7 @@ import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type Selec
 import { T } from "@/components/i18n/T";
 
 const control =
-  "w-full rounded-md border border-line-strong bg-surface px-3 py-2.5 text-ink placeholder:text-it/80 transition-colors duration-150 hover:border-ink-2/60 focus:border-pine-ink focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-pine/15 disabled:opacity-60 aria-[invalid=true]:border-bad";
+  "w-full rounded-xl border border-line-strong bg-surface px-3 py-2.5 text-ink placeholder:text-it/80 transition-colors duration-150 hover:border-ink-2/60 focus:border-pine-ink focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-pine/15 disabled:opacity-60 aria-[invalid=true]:border-bad";
 
 export function Field({ label, hint, error, children, htmlFor, className = "" }: { label?: string; hint?: string; error?: string | null; children: ReactNode; htmlFor?: string; className?: string }) {
   return (

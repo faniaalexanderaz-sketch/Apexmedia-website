@@ -195,7 +195,7 @@ export function SearchBox({ initialQuery = "", onDone, autoFocus = false, inline
         {inline ? <kbd className="num pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 rounded border border-line px-1.5 text-[12px] text-it md:block">⌘K</kbd> : null}
         {!inline ? (
           <>
-            <button type="button" onClick={onEscape} className="shrink-0 rounded px-2 py-1 text-[13px] text-ink-2 hover:bg-sunk sm:hidden">
+            <button type="button" onClick={onEscape} className="shrink-0 rounded-full px-3 py-1 text-[13px] text-ink-2 hover:bg-sunk sm:hidden">
               <T k="common.cancel" variant="compact" />
             </button>
             <kbd className="hidden shrink-0 rounded border border-line px-1.5 text-[11px] text-it sm:block">esc</kbd>

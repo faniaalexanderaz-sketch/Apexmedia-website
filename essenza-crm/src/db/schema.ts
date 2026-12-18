@@ -294,6 +294,21 @@ export const activityLog = pgTable(
   (t) => [index("activity_entity_idx").on(t.entity, t.entityId), index("activity_created_idx").on(t.createdAt)],
 );
 
+/** Regalo di compleanno: uno per cliente e per anno (da preparare → pronto → consegnato). */
+export const birthdayGifts = pgTable(
+  "birthday_gifts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    clientId: uuid("client_id").notNull().references(() => clients.id, { onDelete: "cascade" }),
+    year: smallint("year").notNull(),
+    /** da_fare · pronto · consegnato */
+    status: text("status").notNull().default("da_fare"),
+    note: text("note"),
+    updatedAt: ts("updated_at").notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("birthday_gifts_client_year_idx").on(t.clientId, t.year)],
+);
+
 export type Client = typeof clients.$inferSelect;
 export type Visit = typeof visits.$inferSelect;
 export type Treatment = typeof treatments.$inferSelect;

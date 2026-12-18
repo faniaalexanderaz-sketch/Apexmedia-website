@@ -34,7 +34,7 @@ export function InlineText({ label, value, onSave, placeholder, emptyKey }: { la
       <div className="mb-1.5 flex items-center justify-between gap-2">
         <h3 className="text-[13px] font-medium text-ink-2"><T k={label} variant="inline" /></h3>
         {!editing ? (
-          <button type="button" onClick={() => { setDraft(shown); setEditing(true); }} className="inline-flex min-h-9 items-center gap-1 rounded px-2 text-[12.5px] text-ink-2 hover:bg-sunk hover:text-ink" aria-label={`${tb("common.edit")}: ${tb(label)}`}>
+          <button type="button" onClick={() => { setDraft(shown); setEditing(true); }} className="inline-flex min-h-9 items-center gap-1 rounded-full px-2.5 text-[12.5px] text-ink-2 hover:bg-sunk hover:text-ink" aria-label={`${tb("common.edit")}: ${tb(label)}`}>
             <Pencil size={14} strokeWidth={1.5} aria-hidden="true" />
             <T k="common.edit" variant="compact" />
           </button>
