@@ -449,6 +449,9 @@ export async function listVouchers(q?: string) {
       redeemedAt: giftVouchers.redeemedAt,
       redeemedVisitId: giftVouchers.redeemedVisitId,
       notes: giftVouchers.notes,
+      // a chi scrivere per il promemoria di scadenza: chi lo riceve se è cliente, altrimenti chi l'ha comprato
+      contactPhone: sql<string | null>`COALESCE((SELECT phone_e164 FROM clients WHERE clients.id = ${giftVouchers.beneficiaryClientId}), (SELECT phone_e164 FROM clients WHERE clients.id = ${giftVouchers.buyerClientId}))`,
+      contactFirstName: sql<string | null>`COALESCE((SELECT first_name FROM clients WHERE clients.id = ${giftVouchers.beneficiaryClientId}), (SELECT first_name FROM clients WHERE clients.id = ${giftVouchers.buyerClientId}))`,
     })
     .from(giftVouchers)
     .where(code ? sql`${giftVouchers.code} LIKE ${"%" + code + "%"} OR lower(${giftVouchers.beneficiaryName}) LIKE ${"%" + (q ?? "").toLowerCase() + "%"}` : undefined)
@@ -466,6 +469,17 @@ export async function activeLoyaltyCards() {
     .orderBy(desc(loyaltyCards.stamps), asc(clients.lastName));
 }
 
+/** Pacchetti con sedute ancora da usare, di tutti i clienti */
+export async function openPackages() {
+  const db = await getDb();
+  return db
+    .select({ id: packages.id, clientId: packages.clientId, name: packages.name, sessionsTotal: packages.sessionsTotal, sessionsUsed: packages.sessionsUsed, expiresAt: packages.expiresAt, purchasedAt: packages.purchasedAt, firstName: clients.firstName, lastName: clients.lastName })
+    .from(packages)
+    .innerJoin(clients, eq(clients.id, packages.clientId))
+    .where(and(sql`${packages.sessionsUsed} < ${packages.sessionsTotal}`, isNull(clients.archivedAt)))
+    .orderBy(asc(packages.expiresAt), asc(clients.lastName));
+}
+
 export async function activePackagesForClient(clientId: string) {
   const db = await getDb();
   return db
@@ -480,7 +494,7 @@ export async function statsData(from: Date, to: Date) {
   const db = await getDb();
   const F = from.toISOString();
   const TT = to.toISOString();
-  const [byMonth, byTreatment, bySource, noShow, top, retention] = await Promise.all([
+  const [byMonth, byTreatment, bySource, noShow, top, retention, totals] = await Promise.all([
     db.execute(sql`
       SELECT to_char(date_trunc('month', date_time AT TIME ZONE 'Europe/Rome'), 'YYYY-MM') AS month,
              COALESCE(SUM(price_paid_cents), 0)::int AS cents, COUNT(*)::int AS visits
@@ -520,7 +534,12 @@ export async function statsData(from: Date, to: Date) {
       FROM first f
       WHERE f.first_at >= ${F} AND f.first_at < ${TT} AND f.first_at <= now() - interval '60 days'
     `),
+    db.execute(sql`
+      SELECT COALESCE(SUM(price_paid_cents), 0)::int AS cents, COUNT(*)::int AS visits, COUNT(DISTINCT client_id)::int AS clients
+      FROM visits WHERE status = 'completata' AND date_time >= ${F} AND date_time < ${TT}
+    `),
   ]);
+  const tt = rowsOf<{ cents: number; visits: number; clients: number }>(totals)[0];
   const ns = rowsOf<{ noShow: number; total: number }>(noShow)[0];
   const rt = rowsOf<{ total: number; returned: number }>(retention)[0];
   return {
@@ -530,6 +549,7 @@ export async function statsData(from: Date, to: Date) {
     noShow: { count: ns.noShow, total: ns.total, pct: ns.total ? Math.round((ns.noShow / ns.total) * 1000) / 10 : 0 },
     retention: { total: rt.total, returned: rt.returned, pct: rt.total ? Math.round((rt.returned / rt.total) * 100) : 0 },
     top: rowsOf<{ id: string; firstName: string; lastName: string; cents: number; n: number }>(top),
+    totals: { cents: tt.cents, visits: tt.visits, clients: tt.clients, avgCents: tt.visits ? Math.round(tt.cents / tt.visits) : 0 },
   };
 }
 

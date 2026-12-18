@@ -100,3 +100,23 @@ export function fromLocalInput(s: string): Date {
 export function daysBetween(a: Date, b: Date): number {
   return Math.floor((b.getTime() - a.getTime()) / 86_400_000);
 }
+
+/** 2026年12月 · dicembre 2026 */
+export function fmtMonthYear(d: Date | string | null | undefined, mode: LangMode): string {
+  const x = toDate(d);
+  if (!x) return "";
+  if (isIt(mode)) return new Intl.DateTimeFormat("it-IT", { month: "long", year: "numeric", timeZone: TZ }).format(x);
+  return new Intl.DateTimeFormat("zh-CN", { month: "numeric", year: "numeric", timeZone: TZ }).formatToParts(x).reduce((s, p) => {
+    if (p.type === "year") return s + p.value + "年";
+    if (p.type === "month") return s + p.value + "月";
+    return s;
+  }, "");
+}
+
+/** 12月18日 周五 · ven 18/12 */
+export function fmtDayLabel(d: Date | string | null | undefined, mode: LangMode): string {
+  const x = toDate(d);
+  if (!x) return "";
+  if (isIt(mode)) return new Intl.DateTimeFormat("it-IT", { weekday: "short", day: "numeric", month: "numeric", timeZone: TZ }).format(x);
+  return `${fmtDayMonth(x, mode)} ${new Intl.DateTimeFormat("zh-CN", { weekday: "short", timeZone: TZ }).format(x)}`;
+}

@@ -15,6 +15,28 @@
     "wrongCredentials": "邮箱或密码不正确",
     "wrongPassword": "当前密码不正确"
   },
+  "calendar": {
+    "allStaff": "所有技师",
+    "emptyDay": "这一天没有登记来访。",
+    "free": "没有来访",
+    "giorno": "日",
+    "mese": "月",
+    "next": "下一个",
+    "prev": "上一个",
+    "settimana": "周",
+    "today": "今天",
+    "view": "视图",
+    "visitsDone": "已完成来访",
+    "wd": {
+      "0": "一",
+      "1": "二",
+      "2": "三",
+      "3": "四",
+      "4": "五",
+      "5": "六",
+      "6": "日"
+    }
+  },
   "client": {
     "archive": "归档",
     "archiveConfirm": "归档这位客户？",
@@ -281,6 +303,10 @@
     "addStampQuestion": "给 {name} 的积分卡盖一个章？",
     "cardAria": "积分卡：{n} / {total}",
     "completedCards": "已集满 {n} 张",
+    "due12": "已集满，该送奖励",
+    "due7": "该送第 7 格奖励",
+    "listHint": "按章数排序。金色表示该送奖励了。",
+    "noneActive": "还没有客户在集章。",
     "notYet": "还没有到奖励格",
     "nothingToRemove": "没有可撤销的章",
     "progress": "{n} / {total}",
@@ -293,7 +319,8 @@
     "skipStamp": "这次不盖",
     "stamped": "已盖章，第 {n} 格",
     "tapHint": "点下一个空格可以手动盖章。第 7 格和第 12 格有奖励。",
-    "title": "积分卡"
+    "title": "积分卡",
+    "toNext": "还差 {n} 个章到奖励"
   },
   "nav": {
     "clients": "客户",
@@ -325,8 +352,10 @@
     "name": "套餐名称",
     "namePlaceholder": "例如：5 次足底反射疗法",
     "new": "新套餐",
+    "noExpiry": "不过期",
     "none": "没有套餐。",
     "noneActive": "这位客户没有可用的套餐",
+    "noneOpen": "没有未用完的套餐。",
     "price": "已付金额（€）",
     "purchasedAt": "购买日期",
     "section": "套餐",
@@ -349,6 +378,36 @@
   },
   "settings": {
     "recontactRange": "请输入 7 到 365 之间的天数"
+  },
+  "stats": {
+    "apply": "查看",
+    "avgTicket": "平均每次",
+    "bySource": "新客户来源",
+    "byTreatment": "各项目来访次数",
+    "currentMonthNote": "金色是本月（还没结束）。",
+    "from": "开始日期",
+    "newClients": "新客户",
+    "noData": "这个时间段没有数据。",
+    "noNewClients": "这个时间段没有新客户。",
+    "noShowOf": "{total} 次预约中 {n} 次未到",
+    "noShowRate": "未到比例",
+    "p": {
+      "12mesi": "近 12 个月",
+      "3mesi": "近 3 个月",
+      "anno": "今年",
+      "mese": "本月",
+      "mese-scorso": "上个月"
+    },
+    "period": "时间段",
+    "returnOf": "{total} 位新客户中 {n} 位回来了",
+    "returnRate": "60 天内回头",
+    "returnTooEarly": "需要第一次来访满 60 天后才能计算",
+    "revenue": "收入",
+    "revenue12": "近 12 个月收入",
+    "to": "结束日期",
+    "top": "消费最多的 20 位客户",
+    "uniqueClients": "来过的客户",
+    "visits": "来访"
   },
   "templates": {
     "unknownVariable": "有不认识的变量，只能用 nome、trattamento、data、centro、codice"
@@ -398,15 +457,33 @@
     "codeRequired": "请输入 8 位代码",
     "create": "生成礼品卡",
     "created": "礼品卡已生成",
+    "deleteConfirm": "删除这张礼品卡？",
+    "deleted": "礼品卡已删除",
     "description": "包含内容",
     "descriptionPlaceholder": "例如：2 次精油按摩",
+    "empty": "还没有礼品卡。点“新建礼品卡”生成第一张。",
     "expired": "这张礼品卡已过期",
     "expiresAt": "到期日期",
     "expiryBeforeIssue": "到期日不能早于发放日",
+    "filter": {
+      "all": "全部",
+      "expired": "已过期",
+      "expiring": "30 天内到期",
+      "used": "已使用",
+      "valid": "有效"
+    },
     "issuedAt": "发放日期",
+    "issuedOn": "{date} 发放",
     "linkedToVisit": "这张礼品卡已用于一次来访，请先删除那次来访",
+    "markUsed": "标记为已使用",
+    "markValid": "恢复为未使用",
+    "markedUsed": "已标记为已使用",
+    "markedValid": "已恢复为未使用",
     "new": "新建礼品卡",
+    "noBuyer": "未记录购买人",
+    "noMatch": "没有符合条件的礼品卡。",
     "notFound": "找不到这个代码",
+    "searchPlaceholder": "代码或姓名",
     "state": {
       "expired": "已过期",
       "used": "已使用",
@@ -415,6 +492,12 @@
     "status": {
       "used": "已使用"
     },
+    "tab": {
+      "loyalty": "积分卡",
+      "packages": "套餐",
+      "vouchers": "礼品卡"
+    },
+    "usedInVisit": "已在来访中使用",
     "valid": "礼品卡有效",
     "value": "金额（€）",
     "valueOrDescription": "请填写金额或包含内容"

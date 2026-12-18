@@ -15,6 +15,28 @@
     "wrongCredentials": "Email o password non corretti",
     "wrongPassword": "La password attuale non è corretta"
   },
+  "calendar": {
+    "allStaff": "Tutte le operatrici",
+    "emptyDay": "Nessuna visita registrata in questo giorno.",
+    "free": "Nessuna visita",
+    "giorno": "Giorno",
+    "mese": "Mese",
+    "next": "Successivo",
+    "prev": "Precedente",
+    "settimana": "Settimana",
+    "today": "Oggi",
+    "view": "Vista",
+    "visitsDone": "Visite fatte",
+    "wd": {
+      "0": "Lun",
+      "1": "Mar",
+      "2": "Mer",
+      "3": "Gio",
+      "4": "Ven",
+      "5": "Sab",
+      "6": "Dom"
+    }
+  },
   "client": {
     "archive": "Archivia",
     "archiveConfirm": "Archiviare il cliente?",
@@ -281,6 +303,10 @@
     "addStampQuestion": "Aggiungere un timbro alla carta di {name}?",
     "cardAria": "Carta fedeltà: {n} su {total}",
     "completedCards": "{n, plural, one {# carta completata} other {# carte completate}}",
+    "due12": "Carta piena: premio da consegnare",
+    "due7": "Premio del 7° da consegnare",
+    "listHint": "Ordinate per numero di timbri. In oro chi ha un premio da ricevere.",
+    "noneActive": "Nessuna carta fedeltà in corso.",
     "notYet": "Il premio non è ancora raggiunto",
     "nothingToRemove": "Nessun timbro da togliere",
     "progress": "{n} su {total}",
@@ -293,7 +319,8 @@
     "skipStamp": "Non ora",
     "stamped": "Timbro aggiunto: {n} su 12",
     "tapHint": "Tocca la prima casella vuota per aggiungere un timbro a mano. Premi al 7° e al 12° timbro.",
-    "title": "Carta fedeltà"
+    "title": "Carta fedeltà",
+    "toNext": "{n, plural, one {Manca # timbro al premio} other {Mancano # timbri al premio}}"
   },
   "nav": {
     "clients": "Clienti",
@@ -325,8 +352,10 @@
     "name": "Nome del pacchetto",
     "namePlaceholder": "Es. 5 riflessologie plantari",
     "new": "Nuovo pacchetto",
+    "noExpiry": "Senza scadenza",
     "none": "Nessun pacchetto.",
     "noneActive": "Nessun pacchetto attivo per questo cliente",
+    "noneOpen": "Nessun pacchetto con sedute da usare.",
     "price": "Prezzo pagato (€)",
     "purchasedAt": "Data di acquisto",
     "section": "Pacchetti",
@@ -349,6 +378,36 @@
   },
   "settings": {
     "recontactRange": "Indica un numero di giorni tra 7 e 365"
+  },
+  "stats": {
+    "apply": "Mostra",
+    "avgTicket": "Scontrino medio",
+    "bySource": "Da dove arrivano i nuovi clienti",
+    "byTreatment": "Visite per trattamento",
+    "currentMonthNote": "In oro il mese in corso, non ancora concluso.",
+    "from": "Dal",
+    "newClients": "Nuovi clienti",
+    "noData": "Nessun dato in questo periodo.",
+    "noNewClients": "Nessun nuovo cliente in questo periodo.",
+    "noShowOf": "{n} su {total} appuntamenti",
+    "noShowRate": "Tasso di no-show",
+    "p": {
+      "12mesi": "Ultimi 12 mesi",
+      "3mesi": "Ultimi 3 mesi",
+      "anno": "Quest'anno",
+      "mese": "Questo mese",
+      "mese-scorso": "Mese scorso"
+    },
+    "period": "Periodo",
+    "returnOf": "{n} su {total} nuovi clienti",
+    "returnRate": "Tornati entro 60 giorni",
+    "returnTooEarly": "Si calcola 60 giorni dopo la prima visita",
+    "revenue": "Incasso",
+    "revenue12": "Incasso degli ultimi 12 mesi",
+    "to": "Al",
+    "top": "I 20 clienti che spendono di più",
+    "uniqueClients": "Clienti venuti",
+    "visits": "Visite"
   },
   "templates": {
     "unknownVariable": "Variabile sconosciuta: usa solo nome, trattamento, data, centro, codice"
@@ -398,15 +457,33 @@
     "codeRequired": "Scrivi il codice di 8 caratteri",
     "create": "Crea il buono",
     "created": "Buono creato",
+    "deleteConfirm": "Eliminare il buono?",
+    "deleted": "Buono eliminato",
     "description": "Cosa comprende",
     "descriptionPlaceholder": "Es. 2 massaggi agli oli essenziali",
+    "empty": "Ancora nessun buono. Crea il primo con “Nuovo buono regalo”.",
     "expired": "Questo buono è scaduto",
     "expiresAt": "Scadenza",
     "expiryBeforeIssue": "La scadenza non può essere prima dell'emissione",
+    "filter": {
+      "all": "Tutti",
+      "expired": "Scaduti",
+      "expiring": "In scadenza",
+      "used": "Usati",
+      "valid": "Validi"
+    },
     "issuedAt": "Data di emissione",
+    "issuedOn": "Emesso il {date}",
     "linkedToVisit": "Il buono è legato a una visita: elimina prima la visita",
+    "markUsed": "Segna come usato",
+    "markValid": "Segna come non usato",
+    "markedUsed": "Buono segnato come usato",
+    "markedValid": "Buono di nuovo valido",
     "new": "Nuovo buono regalo",
+    "noBuyer": "Acquirente non indicato",
+    "noMatch": "Nessun buono corrisponde.",
     "notFound": "Codice non trovato",
+    "searchPlaceholder": "Codice o nome",
     "state": {
       "expired": "Scaduto",
       "used": "Usato",
@@ -415,6 +492,12 @@
     "status": {
       "used": "Usato"
     },
+    "tab": {
+      "loyalty": "Carte fedeltà",
+      "packages": "Pacchetti",
+      "vouchers": "Buoni regalo"
+    },
+    "usedInVisit": "Usato in una visita",
     "valid": "Buono valido",
     "value": "Valore (€)",
     "valueOrDescription": "Indica un valore o cosa comprende"
