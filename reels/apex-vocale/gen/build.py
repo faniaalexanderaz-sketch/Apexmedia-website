@@ -140,7 +140,7 @@ A(f'tl.fromTo("#glow", {{ x: -120, scale: 0.9 }}, {{ x: 140, scale: 1.15, durati
 # hook: phone big in the centre, two kinetic titles, then the browser lands at 3.05
 A('tl.fromTo("#phone", { x: 284, y: -560, scale: 1.18, rotationY: 0, rotationZ: 0 }, { x: 284, y: -540, scale: 1.18, duration: 3.0, ease: "none" }, 0);')
 A('tl.to("#phone", { x: 0, y: 0, scale: 1, rotationY: 16, rotationZ: -3, duration: 0.5, ease: "expo.inOut" }, 3.0);')
-A('slam("#h1", 0.0); out("#h1", 1.45); slam("#h2", 1.55); out("#h2", 2.95);')
+A('tl.fromTo("#h1", { opacity: 1, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 0); shake("#h1", 0.05, 10); out("#h1", 1.45); slam("#h2", 1.55); out("#h2", 2.95);')
 A('tl.fromTo("#browser", { opacity: 0, y: 260, rotationX: 40, scale: 0.7 }, { opacity: 1, y: 0, rotationX: 8, scale: 1, duration: 0.55, ease: "expo.out" }, 3.05);')
 A(f'tl.fromTo("#browser", {{ rotationY: -7 }}, {{ rotationY: 7, duration: {END - 3.6:.2f}, ease: "sine.inOut" }}, 3.6);')
 A('tl.fromTo("#badge", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.5);')
@@ -161,6 +161,7 @@ A('slam("#on", 40.45); tl.fromTo("#browser", { scale: 1 }, { scale: 0.9, duratio
 for k, c in enumerate(CAP):
     if not c[1]: continue
     t1 = CAP[k + 1][0] if k + 1 < len(CAP) else END
+    if c[0] == 0.0: A(f'tl.fromTo("#cap{k}", {{ opacity: 1 }}, {{ opacity: 1, duration: 0.01 }}, 0); tl.to("#cap{k}", {{ opacity: 0, duration: 0.08 }}, {t1 - 0.08:.2f});'); continue
     A(f'tl.fromTo("#cap{k}", {{ opacity: 0, y: 24, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }}, {c[0]}); tl.to("#cap{k}", {{ opacity: 0, duration: 0.08 }}, {t1 - 0.08:.2f});')
 # ending: dim everything, the question, hard cut back to the hook
 A('tl.to("#dim", { opacity: 0.72, duration: 0.25 }, 47.65); tl.to("#browser", { scale: 0.86, duration: 2.4, ease: "sine.out" }, 47.65);')
