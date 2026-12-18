@@ -156,6 +156,38 @@
     "marketingShort": "Con consenso marketing",
     "privacy": "Consenso privacy"
   },
+  "data": {
+    "backup": "Backup",
+    "backupDone": "Backup fatto",
+    "backupDownload": "Scarica tutti i dati",
+    "backupHint": "Ogni notte una copia di tutti i dati, conservata 30 giorni.",
+    "backupNoBlob": "Lo spazio di archivio (Vercel Blob) non è ancora collegato: il backup automatico è spento. Puoi comunque scaricarlo a mano.",
+    "backupNone": "Ancora nessun backup.",
+    "backupNow": "Fai il backup adesso",
+    "backupRunning": "Backup in corso…",
+    "chooseFile": "Scegli il file",
+    "columnFor": "Contenuto della colonna",
+    "export": "Esporta",
+    "exportHint": "Scarica un file Excel o CSV, con le intestazioni in italiano e cinese.",
+    "fileTypes": ".xlsx o .csv, massimo 5 MB",
+    "ignore": "Ignora",
+    "import": "Importa clienti",
+    "importAnother": "Importa un altro file",
+    "importHint": "Da un file Excel o CSV. I clienti con lo stesso telefono non vengono importati due volte.",
+    "importN": "Importa {n} righe",
+    "importing": "Importazione…",
+    "kind": {
+      "buoni": "Buoni regalo",
+      "clienti": "Clienti",
+      "visite": "Visite"
+    },
+    "mapHint": "Controlla a cosa corrisponde ogni colonna. Quelle che non servono: \"Ignora\".",
+    "reading": "Lettura del file…",
+    "rowsFound": "{n} righe",
+    "summaryCreated": "Creati {n} clienti",
+    "summaryDuplicates": "{n} righe già presenti, saltate",
+    "summaryErrors": "{n} righe non importate"
+  },
   "enum": {
     "category": {
       "altro": "Altro",
@@ -202,6 +234,11 @@
     "required": "Campo obbligatorio",
     "tooLong": "Testo troppo lungo",
     "tooShort": "Testo troppo corto"
+  },
+  "export": {
+    "archived": "Archiviato",
+    "createdAt": "Creato il",
+    "redeemedAt": "Usato il"
   },
   "fields": {
     "birthDate": "Data di nascita",
@@ -266,6 +303,31 @@
       "subtitle": "Assenti da più di {days} giorni, per spesa",
       "title": "Da ricontattare"
     }
+  },
+  "import": {
+    "badType": "Servono file .xlsx o .csv",
+    "empty": "Il file è vuoto",
+    "field": {
+      "birthDate": "Data di nascita",
+      "email": "Email",
+      "firstName": "Nome",
+      "fullName": "Nome e cognome (una colonna)",
+      "lastName": "Cognome",
+      "marketingConsent": "Consenso promozioni",
+      "notes": "Note",
+      "phone": "Telefono",
+      "source": "Provenienza",
+      "tags": "Etichette"
+    },
+    "needName": "Scegli almeno una colonna con il nome",
+    "noFile": "Scegli un file",
+    "reason": {
+      "badPhone": "Telefono non valido",
+      "dupInFile": "Ripetuto nel file",
+      "dupOf": "Già presente: {name}",
+      "noName": "Manca il nome"
+    },
+    "tooBig": "File troppo grande (massimo 5 MB)"
   },
   "log": {
     "action": {
@@ -365,6 +427,43 @@
     "usage": "{used} sedute usate su {total}",
     "useOne": "Scala una seduta"
   },
+  "profile": {
+    "changePassword": "Cambia password",
+    "currentPassword": "Password attuale",
+    "lang": {
+      "dual": "Cinese + italiano",
+      "dualHint": "Cinese in evidenza, italiano piccolo sotto",
+      "it": "Solo italiano",
+      "itHint": "Tutto in italiano",
+      "zh": "Solo cinese",
+      "zhHint": "Tutto in cinese"
+    },
+    "languageTitle": "Lingua",
+    "newPassword": "Nuova password",
+    "othersSignedOut": "Altri dispositivi scollegati",
+    "passkeyAdd": "Aggiungi su questo dispositivo",
+    "passkeyAdded": "Aggiunto",
+    "passkeyFailed": "Non è stato aggiunto, riprova",
+    "passkeyRemoveBody": "Da quel dispositivo servirà di nuovo la password.",
+    "passkeyRemoveConfirm": "Rimuovere questo accesso?",
+    "passkeyRemoved": "Rimosso",
+    "passkeys": "Accesso con Touch ID o Face ID",
+    "passkeysHint": "Aggiungilo su questo dispositivo e la prossima volta entri senza password. Va fatto una volta per dispositivo.",
+    "password": "Password",
+    "passwordChanged": "Password cambiata",
+    "passwordHint": "Almeno 10 caratteri",
+    "passwordMismatch": "Le due password non coincidono",
+    "repeatPassword": "Ripeti la nuova password",
+    "sessions": "Dispositivi collegati",
+    "sessionsHint": "Se perdi il telefono o il computer, puoi scollegare tutti gli altri dispositivi.",
+    "signOutOthers": "Scollega gli altri dispositivi",
+    "theme": {
+      "dark": "Scuro",
+      "light": "Chiaro",
+      "system": "Come il dispositivo"
+    },
+    "themeTitle": "Aspetto"
+  },
   "roles": {
     "admin": "Admin",
     "operatrice": "Operatrice",
@@ -377,7 +476,46 @@
     "short": "Cerca"
   },
   "settings": {
-    "recontactRange": "Indica un numero di giorni tra 7 e 365"
+    "activeInList": "Visibile nelle scelte",
+    "category": "Categoria",
+    "color": "Colore",
+    "duration": "Durata (minuti)",
+    "inactive": "Disattivato",
+    "moveDown": "Sposta giù",
+    "moveUp": "Sposta su",
+    "nameIt": "Nome in italiano",
+    "nameZh": "Nome in cinese",
+    "price": "Prezzo €",
+    "recontact": "Clienti da ricontattare",
+    "recontactDays": "Giorni senza visite",
+    "recontactHint": "Chi non viene da più giorni di così compare in Home.",
+    "recontactRange": "Indica un numero di giorni tra 7 e 365",
+    "staff": "Operatrici",
+    "staffActive": "In servizio",
+    "staffEdit": "Modifica operatrice",
+    "staffHint": "Il colore serve nel calendario delle visite. Chi è disattivata non compare nelle scelte, lo storico resta.",
+    "staffName": "Nome",
+    "staffNew": "Nuova operatrice",
+    "tab": {
+      "dati": "Dati",
+      "listino": "Listino",
+      "messaggi": "Messaggi",
+      "operatrici": "Operatrici",
+      "privacy": "Privacy",
+      "profilo": "Il mio profilo",
+      "utenti": "Utenti"
+    },
+    "templateIt": "Italiano (quello che riceve il cliente)",
+    "templatePromo": "Messaggio promozionale (solo a chi ha dato il consenso)",
+    "templateZh": "Traduzione in cinese",
+    "templateZhHint": "Si vede solo nel gestionale, non viene inviata",
+    "templates": "Modelli dei messaggi WhatsApp",
+    "templatesHint": "Il cliente riceve il testo in italiano. Il cinese è solo la traduzione da leggere. Puoi usare queste variabili:",
+    "treatmentEdit": "Modifica trattamento",
+    "treatmentNew": "Nuovo trattamento",
+    "treatments": "Listino trattamenti",
+    "treatmentsHint": "Il prezzo è quello proposto: alla visita si può cambiare. I trattamenti disattivati non compaiono nelle scelte, lo storico resta.",
+    "users": "Utenti"
   },
   "stats": {
     "apply": "Mostra",
@@ -413,8 +551,21 @@
     "unknownVariable": "Variabile sconosciuta: usa solo nome, trattamento, data, centro, codice"
   },
   "users": {
+    "active": "Può accedere",
     "cannotDemoteSelf": "Non puoi disattivare te stesso o togliere il tuo ruolo admin",
-    "emailTaken": "Email già usata"
+    "created": "Utente creato",
+    "disabled": "Disattivato",
+    "edit": "Modifica utente",
+    "emailTaken": "Email già usata",
+    "hint": "Ognuno entra con il proprio account. Dopo il primo accesso si aggiunge Touch ID o Face ID da \"Il mio profilo\".",
+    "name": "Nome",
+    "new": "Nuovo utente",
+    "newPassword": "Nuova password",
+    "newPasswordHint": "Lascia vuoto per non cambiarla",
+    "passkeysCount": "{n} accessi con Touch ID o Face ID",
+    "password": "Password",
+    "roleHint": "Titolare: tutto tranne gli utenti. Operatrice: agenda, schede e visite, niente incassi ed export.",
+    "roleLabel": "Ruolo"
   },
   "visits": {
     "chooseClient": "Scegli prima il cliente",

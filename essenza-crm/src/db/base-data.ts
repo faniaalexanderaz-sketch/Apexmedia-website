@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import type { Db } from "./index";
-import { messageTemplates, settings, treatments } from "./schema";
+import { accounts, messageTemplates, settings, treatments, users } from "./schema";
 
 /* Dati di partenza che servono anche in produzione (non sono dati di prova):
    modelli WhatsApp, impostazioni e il listino del sito essenzadoriente.it.
@@ -73,4 +73,21 @@ export async function ensureBaseData(db: Db) {
   if (n === 0) {
     await db.insert(treatments).values(SITE_TREATMENTS.map((t, i) => ({ ...t, sortOrder: i * 10 })));
   }
+  await ensureFirstAdmin(db);
+}
+
+/** Primo accesso in produzione: se non c'è nessun utente, crea l'admin
+    da ADMIN_EMAIL e ADMIN_PASSWORD (variabili su Vercel). Dopo il primo
+    accesso la password si cambia da "Il mio profilo" e le variabili si possono togliere. */
+async function ensureFirstAdmin(db: Db) {
+  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const password = process.env.ADMIN_PASSWORD;
+  if (!email || !password) return;
+  const [{ n }] = await db.select({ n: sql<number>`count(*)::int` }).from(users);
+  if (n > 0) return;
+  if (password.length < 10) throw new Error("ADMIN_PASSWORD deve avere almeno 10 caratteri");
+  const { hashPassword } = await import("better-auth/crypto");
+  const id = crypto.randomUUID();
+  await db.insert(users).values({ id, name: process.env.ADMIN_NAME || "Alex · Apex Media", email, role: "admin", emailVerified: true, langMode: "it" });
+  await db.insert(accounts).values({ id: crypto.randomUUID(), accountId: id, providerId: "credential", userId: id, password: await hashPassword(password) });
 }

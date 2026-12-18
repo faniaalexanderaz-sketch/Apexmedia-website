@@ -26,8 +26,13 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@electric-sql/pglite"],
   poweredByHeader: false,
   devIndicators: false,
+  // importazione clienti: file CSV/Excel fino a 5 MB passano da una server action
+  experimental: { serverActions: { bodySizeLimit: "6mb" } },
   async headers() {
-    return [{ source: "/(.*)", headers: security }];
+    return [
+      { source: "/(.*)", headers: security },
+      { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }, { key: "Service-Worker-Allowed", value: "/" }] },
+    ];
   },
 };
 

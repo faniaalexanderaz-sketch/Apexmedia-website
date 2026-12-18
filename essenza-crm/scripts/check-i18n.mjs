@@ -55,7 +55,7 @@ const patterns = [
   /\b(?:title|body|confirm|label|error|k):\s*["']([^"'$]+)["']/g,
   /\b(?:fail|fieldFail)\(\s*(?:["'][^"']+["'],\s*)?["']([^"'$]+)["']/g,
   // qualsiasi stringa che inizia con un gruppo di chiavi noto (anche dentro i ternari)
-  /["'`]((?:nav|common|clients?|visits|vouchers|packages|loyalty|home|fields|enum|errors|settings|users|stats|import|export|files|whatsapp|login|templates|log|backup|search|privacy|lang|calendar|pwa|kpi)\.[A-Za-z0-9_.]+)["'`]/g,
+  /["'`]((?:nav|auth|profile|theme|data|common|clients?|visits|vouchers|packages|loyalty|home|fields|enum|errors|settings|users|stats|import|export|files|whatsapp|login|templates|log|backup|search|privacy|lang|calendar|pwa|kpi)\.[A-Za-z0-9_.]+)["'`]/g,
   /z\.[^;]*?["']((?:errors|clients|visits|vouchers|packages|loyalty|settings|users|import|files)\.[A-Za-z0-9_.]+)["']/g,
 ];
 const used = new Map();

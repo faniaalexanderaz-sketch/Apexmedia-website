@@ -71,8 +71,8 @@ export function HomeView({ data, templates, recontactDays }: { data: Data; templ
           <span className="text-[12px] text-it"><T k="home.kpi.vsPrev" variant="compact" /></span>
         </div>
         <dl className={`grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line ${kpis.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
-          {kpis.map((x) => (
-            <div key={x.k} className="bg-surface px-4 py-4">
+          {kpis.map((x, i) => (
+            <div key={x.k} className={`bg-surface px-4 py-4 ${kpis.length % 2 === 1 && i === kpis.length - 1 ? "col-span-2 md:col-span-1" : ""}`}>
               <dt className="text-[13px] text-ink-2"><T k={x.k} /></dt>
               <dd className="mt-2 flex flex-wrap items-baseline gap-x-2">
                 <span className="text-[28px] font-semibold leading-none tracking-tight">

@@ -156,6 +156,38 @@
     "marketingShort": "有营销同意",
     "privacy": "已同意隐私条款"
   },
+  "data": {
+    "backup": "备份",
+    "backupDone": "备份完成",
+    "backupDownload": "下载全部数据",
+    "backupHint": "每天夜里自动备份全部数据，保留 30 天。",
+    "backupNoBlob": "还没有连接存储空间（Vercel Blob），自动备份没有开启。现在可以手动下载。",
+    "backupNone": "还没有备份。",
+    "backupNow": "现在备份",
+    "backupRunning": "正在备份…",
+    "chooseFile": "选择文件",
+    "columnFor": "这一列的内容",
+    "export": "导出",
+    "exportHint": "下载 Excel 或 CSV 文件，列名是意大利文和中文。",
+    "fileTypes": ".xlsx 或 .csv，最大 5 MB",
+    "ignore": "忽略",
+    "import": "导入客户",
+    "importAnother": "导入另一个文件",
+    "importHint": "从 Excel 或 CSV 文件导入。电话号码相同的客户不会重复导入。",
+    "importN": "导入 {n} 行",
+    "importing": "正在导入…",
+    "kind": {
+      "buoni": "礼品卡",
+      "clienti": "客户",
+      "visite": "来访"
+    },
+    "mapHint": "检查每一列对应的内容。不需要的列选择“忽略”。",
+    "reading": "正在读取…",
+    "rowsFound": "共 {n} 行",
+    "summaryCreated": "已创建 {n} 位客户",
+    "summaryDuplicates": "{n} 行已存在，跳过",
+    "summaryErrors": "{n} 行无法导入"
+  },
   "enum": {
     "category": {
       "altro": "其他",
@@ -202,6 +234,11 @@
     "required": "必填",
     "tooLong": "内容太长",
     "tooShort": "内容太短"
+  },
+  "export": {
+    "archived": "已归档",
+    "createdAt": "创建日期",
+    "redeemedAt": "使用日期"
   },
   "fields": {
     "birthDate": "生日",
@@ -266,6 +303,31 @@
       "subtitle": "超过 {days} 天没来，按消费排序",
       "title": "需要联系"
     }
+  },
+  "import": {
+    "badType": "只能用 .xlsx 或 .csv 文件",
+    "empty": "文件里没有数据",
+    "field": {
+      "birthDate": "生日",
+      "email": "邮箱",
+      "firstName": "名",
+      "fullName": "姓名（一列）",
+      "lastName": "姓",
+      "marketingConsent": "同意接收推广",
+      "notes": "备注",
+      "phone": "电话",
+      "source": "来源",
+      "tags": "标签"
+    },
+    "needName": "至少要选择一列名字",
+    "noFile": "请选择文件",
+    "reason": {
+      "badPhone": "电话号码不对",
+      "dupInFile": "文件里重复",
+      "dupOf": "已有客户：{name}",
+      "noName": "没有名字"
+    },
+    "tooBig": "文件太大（最大 5 MB）"
   },
   "log": {
     "action": {
@@ -365,6 +427,43 @@
     "usage": "已用 {used} / {total} 次",
     "useOne": "用掉一次"
   },
+  "profile": {
+    "changePassword": "修改密码",
+    "currentPassword": "现在的密码",
+    "lang": {
+      "dual": "中文 + 意大利文",
+      "dualHint": "中文为主，意大利文小字在下面",
+      "it": "只显示意大利文",
+      "itHint": "界面全部是意大利文",
+      "zh": "只显示中文",
+      "zhHint": "界面全部是中文"
+    },
+    "languageTitle": "显示语言",
+    "newPassword": "新密码",
+    "othersSignedOut": "其他设备已退出",
+    "passkeyAdd": "在这台设备上添加",
+    "passkeyAdded": "已添加",
+    "passkeyFailed": "没有添加成功，请再试一次",
+    "passkeyRemoveBody": "这台设备以后需要用密码登录。",
+    "passkeyRemoveConfirm": "删除这个登录方式？",
+    "passkeyRemoved": "已删除",
+    "passkeys": "指纹或面容登录",
+    "passkeysHint": "在这台设备上添加后，下次不用输入密码。每台设备添加一次。",
+    "password": "密码",
+    "passwordChanged": "密码已修改",
+    "passwordHint": "至少 10 个字符",
+    "passwordMismatch": "两次输入的密码不一样",
+    "repeatPassword": "再输入一次新密码",
+    "sessions": "登录的设备",
+    "sessionsHint": "如果丢了手机或电脑，可以让其他设备全部退出登录。",
+    "signOutOthers": "退出其他设备",
+    "theme": {
+      "dark": "深色",
+      "light": "浅色",
+      "system": "跟随系统"
+    },
+    "themeTitle": "外观"
+  },
   "roles": {
     "admin": "管理员",
     "operatrice": "技师",
@@ -377,7 +476,46 @@
     "short": "搜索"
   },
   "settings": {
-    "recontactRange": "请输入 7 到 365 之间的天数"
+    "activeInList": "在选择中显示",
+    "category": "类别",
+    "color": "颜色",
+    "duration": "时长（分钟）",
+    "inactive": "已停用",
+    "moveDown": "下移",
+    "moveUp": "上移",
+    "nameIt": "意大利文名称",
+    "nameZh": "中文名称",
+    "price": "价格 €",
+    "recontact": "需要联系的客户",
+    "recontactDays": "多少天没来",
+    "recontactHint": "超过这个天数没来的客户会显示在首页。",
+    "recontactRange": "请输入 7 到 365 之间的天数",
+    "staff": "技师",
+    "staffActive": "在职",
+    "staffEdit": "修改技师",
+    "staffHint": "颜色用于来访日历。停用后不会出现在选择里，旧记录不受影响。",
+    "staffName": "名字",
+    "staffNew": "新技师",
+    "tab": {
+      "dati": "数据",
+      "listino": "项目价目表",
+      "messaggi": "消息模板",
+      "operatrici": "技师",
+      "privacy": "隐私说明",
+      "profilo": "我的账户",
+      "utenti": "用户"
+    },
+    "templateIt": "意大利文（客户收到的）",
+    "templatePromo": "推广消息（只发给同意接收的客户）",
+    "templateZh": "中文翻译",
+    "templateZhHint": "只在系统里显示，不会发给客户",
+    "templates": "WhatsApp 消息模板",
+    "templatesHint": "客户收到的是意大利文。中文只是给你看的翻译。可以使用下面的变量：",
+    "treatmentEdit": "修改项目",
+    "treatmentNew": "新项目",
+    "treatments": "项目价目表",
+    "treatmentsHint": "价格只是建议价，登记来访时可以修改。停用的项目不会出现在选择里，旧记录不受影响。",
+    "users": "用户"
   },
   "stats": {
     "apply": "查看",
@@ -413,8 +551,21 @@
     "unknownVariable": "有不认识的变量，只能用 nome、trattamento、data、centro、codice"
   },
   "users": {
+    "active": "可以登录",
     "cannotDemoteSelf": "不能停用自己或取消自己的管理员身份",
-    "emailTaken": "这个邮箱已被使用"
+    "created": "用户已创建",
+    "disabled": "已停用",
+    "edit": "修改用户",
+    "emailTaken": "这个邮箱已被使用",
+    "hint": "每个人用自己的账户登录。登录后可以在“我的账户”里添加指纹或面容登录。",
+    "name": "名字",
+    "new": "新用户",
+    "newPassword": "新密码",
+    "newPasswordHint": "不改就留空",
+    "passkeysCount": "{n} 个指纹或面容登录",
+    "password": "密码",
+    "roleHint": "老板：全部功能，除了用户管理。技师：日历、客户卡和来访，看不到收入和导出。",
+    "roleLabel": "角色"
   },
   "visits": {
     "chooseClient": "请先选择客户",
