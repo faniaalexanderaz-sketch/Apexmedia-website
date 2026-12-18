@@ -61,7 +61,7 @@ password `essenza-demo-2026`.
 | --- | --- | --- |
 | `DATABASE_URL` | si crea da sola | collegando Neon dal Marketplace (regione **Frankfurt, eu-central-1**) |
 | `BETTER_AUTH_SECRET` | stringa casuale di 32+ caratteri | obbligatoria con il database |
-| `BETTER_AUTH_URL` | `https://<dominio di produzione>` | es. `https://essenza-crm.vercel.app` |
+| `BETTER_AUTH_URL` | `https://<dominio di produzione>` | es. `https://essenza-crm-eight.vercel.app` |
 | `PASSKEY_RP_ID` | `<dominio di produzione>` senza https | le passkey valgono solo su questo dominio: se cambia, vanno rifatte |
 | `BLOB_READ_WRITE_TOKEN` | si crea da sola | collegando un Blob store al progetto |
 | `CRON_SECRET` | stringa casuale | protegge il backup notturno (`/api/backup`, ore 3:17 italiane) |

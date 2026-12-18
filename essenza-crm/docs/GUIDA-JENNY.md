@@ -2,7 +2,7 @@
 
 Guida rapida per Jenny. Sotto ogni passaggio in cinese c'è la traduzione italiana.
 
-网址 · Indirizzo: **https://essenza-crm.vercel.app**
+网址 · Indirizzo: **https://essenza-crm-eight.vercel.app**
 
 ---
 
