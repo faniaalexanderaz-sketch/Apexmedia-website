@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Apex Media · Carosello "Quanto ti costa un cliente?"</title>
+<style>
+  @font-face { font-family: "Funnel Display"; font-weight: 700; src: url(fonts/funnel-display-latin-700-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Funnel Display"; font-weight: 800; src: url(fonts/funnel-display-latin-800-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Funnel Sans"; font-weight: 400; src: url(fonts/funnel-sans-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Funnel Sans"; font-weight: 600; src: url(fonts/funnel-sans-latin-600-normal.woff2) format("woff2"); }
+
+  :root { --nero: #070A12; --giallo: #FFD84D; --tri: linear-gradient(90deg, #5B2EFF 0%, #2F6BFF 50%, #FFD84D 100%); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #222; }
+
+  .slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--nero);
+    color: #fff; margin-bottom: 40px; font-family: "Funnel Sans", sans-serif; }
+  .slide > img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .velo { position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(to top, rgba(7,10,18,.9) 0%, rgba(7,10,18,.86) 30%, rgba(7,10,18,.62) 42%,
+        rgba(7,10,18,.22) 52%, rgba(7,10,18,0) 60%),
+      linear-gradient(to bottom, rgba(7,10,18,.55) 0, rgba(7,10,18,0) 220px); }
+
+  .marchio { position: absolute; z-index: 3; top: 64px; left: 88px;
+    font-family: "Funnel Display", sans-serif; font-weight: 700; font-size: 22px; letter-spacing: .12em; }
+
+  .blocco { position: absolute; z-index: 3; left: 88px; right: 88px; bottom: 112px; }
+  h1 { font-family: "Funnel Display", sans-serif; font-weight: 800; font-size: 92px; line-height: .98; letter-spacing: -0.022em; }
+  h1 em { font-style: normal; color: var(--nero); background: var(--giallo); display: inline-block;
+    padding: .02em .14em .08em; margin: 14px 0 0 -.04em; line-height: .98; white-space: nowrap; }
+  p { margin-top: 30px; font-size: 34px; line-height: 1.38; color: rgba(255,255,255,.86); max-width: 880px; }
+
+  .bollino { display: inline-block; background: var(--giallo); color: var(--nero);
+    font-family: "Funnel Display", sans-serif; font-weight: 800; font-size: 30px;
+    padding: 14px 24px 16px; transform: rotate(-3deg); margin-bottom: 34px; }
+
+  .controllo { display: flex; align-items: flex-end; gap: 22px; margin-bottom: 18px; }
+  .controllo .n { font-family: "Funnel Display", sans-serif; font-weight: 800; font-size: 230px; line-height: .74;
+    letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 3px #fff; }
+  .controllo .lab { font-family: "Funnel Display", sans-serif; font-weight: 700; font-size: 24px; letter-spacing: .16em;
+    text-transform: uppercase; padding-bottom: 6px; }
+  .controllo .lab::before { content: ""; display: block; width: 120px; height: 4px; background: var(--tri); margin-bottom: 16px; }
+
+  /* moduli disegnati */
+  .modulo { position: absolute; z-index: 2; width: 440px; background: #fff; color: var(--nero);
+    border-radius: 10px; padding: 30px 30px 32px; box-shadow: 0 28px 70px rgba(0,0,0,.38), 0 2px 6px rgba(0,0,0,.15);
+    transform: rotate(-2deg); }
+  .modulo h4 { font-family: "Funnel Display", sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .campo { border: 1.5px solid #D4D7DF; border-radius: 6px; height: 56px; display: flex; align-items: center;
+    padding: 0 18px; font-size: 21px; color: #8A8F9C; margin-top: 12px; }
+  .campo.pieno { color: var(--nero); border-color: #9AA0AD; }
+  .campo.via { color: #6E7381; border-style: dashed; border-color: #C9CCD4; text-decoration: line-through; text-decoration-thickness: 2px;
+    text-decoration-color: var(--nero); }
+  .compatto .campo { height: 46px; font-size: 19px; margin-top: 8px; }
+  .invia { position: relative; margin-top: 16px; height: 58px; border-radius: 6px; background: var(--nero); color: #fff;
+    display: grid; place-items: center; font-family: "Funnel Display", sans-serif; font-weight: 700; font-size: 22px; }
+  .tocco { position: absolute; right: -16px; bottom: -22px; width: 50px; height: 50px; border-radius: 50%;
+    border: 4px solid var(--giallo); background: rgba(255,216,77,.35); }
+  .conta { margin-top: 18px; display: flex; justify-content: space-between; font-family: "Funnel Display", sans-serif;
+    font-weight: 700; font-size: 20px; }
+  .conta b { background: var(--giallo); padding: 2px 10px; }
+
+  .ok { display: flex; gap: 20px; align-items: center; }
+  .ok .spunta { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--nero); color: var(--giallo);
+    display: grid; place-items: center; font-family: "Funnel Display", sans-serif; font-weight: 800; font-size: 34px; }
+  .ok h4 { margin: 0; }
+  .ok small { display: block; font-size: 21px; color: #4A5060; margin-top: 4px; }
+  .riga { margin-top: 22px; padding-top: 18px; border-top: 1.5px solid #E4E6EB; display: flex; align-items: center;
+    gap: 12px; font-size: 20px; color: #4A5060; }
+  .riga i { width: 12px; height: 12px; border-radius: 50%; background: #2F6BFF; flex: none; }
+
+  .cta { display: inline-flex; align-items: center; gap: 22px; margin-top: 44px; background: var(--giallo); color: var(--nero);
+    font-family: "Funnel Display", sans-serif; font-weight: 800; font-size: 32px; padding: 26px 34px; }
+  .cta b { font-size: 36px; line-height: 1; margin-top: -4px; }
+
+  /* per slide */
+  #s1 .velo { background:
+      linear-gradient(to top, rgba(7,10,18,.92) 0%, rgba(7,10,18,.86) 28%, rgba(7,10,18,.5) 40%, rgba(7,10,18,0) 50%),
+      linear-gradient(to bottom, rgba(7,10,18,.5) 0, rgba(7,10,18,0) 200px); }
+  #s2 img.bg { top: -250px; height: calc(100% + 250px); }
+  #s3 img.bg { top: -150px; height: calc(100% + 150px); }
+  #s4 img.bg { top: -160px; height: calc(100% + 160px); }
+  #s5 img.bg { top: -60px; height: calc(100% + 60px); }
+</style>
+</head>
+<body>
+
+<section class="slide" id="s1">
+  <img class="bg" src="foto/lavagna-costo.jpg" alt="">
+  <div class="velo"></div>
+  <div class="marchio">APEX MEDIA</div>
+  <div class="blocco">
+    <div class="bollino">Il conto che pochi fanno</div>
+    <h1>Quanto ti costa<br><em>un cliente?</em></h1>
+    <p>Non un clic, non un like: un cliente che paga. Si calcola in 3 passi.</p>
+  </div>
+</section>
+
+<section class="slide" id="s2">
+  <img class="bg" src="foto/portatile-campagna.jpg" alt="">
+  <div class="velo"></div>
+  <div class="marchio">APEX MEDIA</div>
+  <div class="blocco">
+    <div class="controllo"><span class="n">1</span><span class="lab">Passo</span></div>
+    <h1>Guarda quanto<br><em>hai speso.</em></h1>
+    <p>Il totale del mese, tutte le campagne insieme. Nel nostro esempio: 300 €.</p>
+  </div>
+</section>
+
+<section class="slide" id="s3">
+  <img class="bg" src="foto/quaderno-richieste.jpg" alt="">
+  <div class="velo"></div>
+  <div class="marchio">APEX MEDIA</div>
+  <div class="blocco">
+    <div class="controllo"><span class="n">2</span><span class="lab">Passo</span></div>
+    <h1>Conta i clienti,<br><em>non i contatti.</em></h1>
+    <p>60 persone ti hanno scritto, solo 6 hanno comprato. Per il conto valgono quei 6.</p>
+  </div>
+</section>
+
+<section class="slide" id="s4">
+  <img class="bg" src="foto/lavagna-calcolo.jpg" alt="">
+  <div class="velo"></div>
+  <div class="marchio">APEX MEDIA</div>
+  <div class="blocco">
+    <div class="controllo"><span class="n">3</span><span class="lab">Passo</span></div>
+    <h1>Dividi.<br><em>Ecco il numero.</em></h1>
+    <p>300 € diviso 6 clienti: ognuno ti è costato 50 €. Guardalo ogni mese.</p>
+  </div>
+</section>
+
+<section class="slide" id="s5">
+  <img class="bg" src="foto/studio-frontale.jpg" alt="">
+  <div class="velo"></div>
+  <div class="marchio">APEX MEDIA</div>
+  <div class="blocco">
+    <h1>Costa 50 €,<br><em>ne rende 200?</em></h1>
+    <p>Allora conviene spendere di più. Se rende meno, sistema prima pagina e risposte.</p>
+    <div class="cta">Scrivi CONTI in DM: lo calcoliamo sui tuoi numeri <b>→</b></div>
+  </div>
+</section>
+
+</body>
+</html>
