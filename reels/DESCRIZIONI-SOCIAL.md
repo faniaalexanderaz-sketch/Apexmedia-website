@@ -3233,3 +3233,189 @@ Scrivi PREZZO e ti mando come ordinare il tuo listino.
 Fonte: Ariely, Loewenstein e Prelec, The Quarterly Journal of Economics, 2003. Il listino del video è un esempio.
 #marketing #psicologia #prezzi #listino #vendite #imprenditori #apexmedia
 ```
+
+## 102. Più piatti metti nel menù, meno ne vendi (parola MOTION) · NERO 3D, SCRITTE CINETICHE
+
+Stile nuovo: sfondo nero 3D, scritte grandi che entrano una riga alla volta, un taglio ogni secondo circa, microsuoni su ogni taglio. Hook: il menù lunghissimo e "60 piatti" dal primo fotogramma. Dopo 4 secondi la chiamata MOTION, come nei video che andavano meglio. Lo studio delle marmellate: 24 gusti, compra il 3%; 6 gusti, compra il 30%. Poi l'esempio del menù da 60 a 20 piatti. Chiusura: "Non devi offrire tutto. Devi aiutare a scegliere." 44 s, loop sull'inquadratura iniziale. File: `apex-menu/renders/apex-menu-9x16.mp4`.
+
+Fonte: Iyengar, S. S. e Lepper, M. R. (2000). "When Choice is Demotivating: Can One Desire Too Much of a Good Thing?". Journal of Personality and Social Psychology, 79(6), 995-1006. Supermercato in California: con 24 marmellate si ferma il 60% dei passanti ma compra il 3% di chi si ferma; con 6 marmellate si ferma il 40% e compra il 30%. Nota: studi successivi mostrano che l'effetto non si ripete sempre (Scheibehenne e colleghi, 2010); funziona di più quando le opzioni sono difficili da confrontare. Il menù da 60 e 20 piatti del video è un esempio.
+
+**TikTok**
+```text
+24 marmellate: compra il 3%. 6 marmellate: compra il 30%. Dieci volte tanto. Ora guarda il tuo menù. Se vuoi sapere come creo questi video, scrivi MOTION nei commenti.
+#ristorante #marketing #ristorazione #apexmedia
+```
+
+**Instagram**
+```text
+Più piatti metti nel menù, meno ne vendi.
+
+California, 2000. In un supermercato mettono un banco di marmellate.
+Un giorno con 24 gusti: si fermano in tanti, ma compra solo il 3%.
+Un giorno con 6 gusti: compra il 30%.
+Dieci volte tanto. Troppa scelta blocca.
+
+Ora pensa al tuo menù con 60 piatti. Il cliente legge, si confonde e ordina il solito.
+Con 20 piatti:
+1. sceglie prima;
+2. il tavolo si libera prima;
+3. in cucina sprechi meno;
+4. e quei 20 li fai meglio.
+
+Non devi offrire tutto. Devi aiutare a scegliere.
+
+Quanti piatti ha il tuo menù? Scrivilo nei commenti.
+Se vuoi sapere come creo questi video, scrivi MOTION.
+
+Fonte: Iyengar e Lepper, Journal of Personality and Social Psychology, 2000. Il menù del video è un esempio.
+#ristorante #ristorazione #menu #marketing #pizzeria #imprenditori #apexmedia
+```
+
+## 103. Risponde dopo 5 minuti e prende la cliente (parola MOTION) · NERO 3D, SCRITTE CINETICHE
+
+Hook: due estetiste ricevono lo stesso messaggio, una risponde dopo 5 minuti e l'altra la sera; "indovina chi prende la cliente" resta aperto fino al trofeo. Chiamata MOTION dopo 10 secondi. I dati della Harvard Business Review: entro un'ora, quasi 7 volte meglio; dopo un giorno, più di 60 volte peggio. Poi cosa fare: risposte pronte, messaggio automatico, notifiche accese. Chiusura: "Il cliente non sceglie il migliore. Sceglie il primo che gli risponde bene." 52 s, loop. File: `apex-risposta/renders/apex-risposta-9x16.mp4`.
+
+Fonte: Oldroyd, J. B., McElheran, K. e Elkington, D. (2011). "The Short Life of Online Sales Leads". Harvard Business Review, marzo 2011. Analisi di 2.241 aziende statunitensi: chi prova a ricontattare il contatto entro un'ora ha quasi 7 volte più probabilità di avere una conversazione utile con chi decide rispetto a chi aspetta un'ora in più, e più di 60 volte rispetto a chi aspetta 24 ore o più. Le due estetiste del video sono un esempio.
+
+**TikTok**
+```text
+Stesso messaggio, due estetiste. Una risponde dopo 5 minuti, l'altra la sera. Chi risponde entro un'ora ha quasi 7 volte più probabilità di parlare davvero con il cliente. Se vuoi sapere come creo questi video, scrivi MOTION.
+#estetista #marketing #whatsapp #apexmedia
+```
+
+**Instagram**
+```text
+Due estetiste, stessa città, stesso messaggio: "Quanto costa una pulizia del viso?"
+Una risponde dopo 5 minuti. L'altra la sera.
+Indovina chi prende la cliente.
+
+Nel 2011 la Harvard Business Review analizza più di 2.000 aziende americane.
+Chi risponde entro un'ora ha quasi 7 volte più probabilità di parlare davvero con il cliente, rispetto a chi risponde un'ora dopo.
+Chi aspetta un giorno intero: più di 60 volte meno.
+
+Perché chi ti scrive, intanto, scrive anche agli altri.
+
+Cosa fare:
+1. Prepara le risposte alle domande di sempre: prezzi, orari, come prenotare.
+2. Metti un messaggio automatico: "Ti rispondo entro 10 minuti".
+3. Tieni le notifiche accese.
+
+Il cliente non sceglie il migliore. Sceglie il primo che gli risponde bene.
+
+Tu in quanto tempo rispondi? Scrivilo nei commenti.
+Se vuoi sapere come creo questi video, scrivi MOTION.
+
+Fonte: Oldroyd, McElheran ed Elkington, Harvard Business Review, 2011.
+#estetista #centroestetico #parrucchiere #whatsapp #marketing #imprenditori #apexmedia
+```
+
+## 104. 5 stelle perfette vendono meno di 4,7 (parola MOTION) · NERO 3D, SCRITTE CINETICHE
+
+Hook: "5,0" contro "4,7" e "vende meno" dal primo fotogramma; "non è un errore, è uno studio" lascia la domanda aperta. Chiamata MOTION dopo 6 secondi. Lo studio della Northwestern: la voglia di comprare sale fino a 4,7 stelle e poi scende verso il 5. Con 5 recensioni, +270% rispetto a nessuna. Poi cosa fare: rispondere con calma alla recensione da 3 stelle, chiedere la recensione subito con un QR sul bancone. Chiusura: "Non devi essere perfetto. Devi sembrare vero." 53 s, loop. File: `apex-stelle/renders/apex-stelle-9x16.mp4`.
+
+Fonte: Spiegel Research Center, Northwestern University (2017). "How Online Reviews Influence Sales". La probabilità di acquisto raggiunge il massimo con valutazioni tra 4,0 e 4,7 stelle e poi cala avvicinandosi a 5,0; un prodotto con 5 recensioni ha una probabilità di acquisto più alta del 270% rispetto a uno senza recensioni. I dati riguardano acquisti online; il negozio del video è un esempio.
+
+**TikTok**
+```text
+Un negozio con 5 stelle perfette vende meno di uno con 4,7. Non è un errore, è uno studio della Northwestern University. Se vuoi sapere come creo questi video, scrivi MOTION.
+#recensioni #marketing #negozi #apexmedia
+```
+
+**Instagram**
+```text
+Un negozio con 5 stelle perfette vende meno di uno con 4,7.
+Non è un errore. È uno studio.
+
+Northwestern University, 2017. Studiano come le recensioni cambiano gli acquisti online.
+La probabilità di comprare sale fino a 4,7 stelle. Poi, verso il 5 pieno, scende.
+Perché un 5 perfetto sembra finto. Qualche critica rende credibile tutto il resto.
+
+E c'è di più: un prodotto con 5 recensioni ha il 270% di probabilità in più di essere comprato rispetto a uno senza.
+
+Cosa fare:
+1. Non avere paura della recensione da 3 stelle.
+2. Rispondi con calma e gentilezza: chi legge guarda come rispondi.
+3. Chiedi la recensione a ogni cliente contento, subito, con un QR sul bancone.
+
+Non devi essere perfetto. Devi sembrare vero.
+
+Quante recensioni hai su Google? Scrivilo nei commenti.
+Se vuoi sapere come creo questi video, scrivi MOTION.
+
+Fonte: Spiegel Research Center, Northwestern University, 2017.
+#recensioni #google #negozi #ristorante #marketing #imprenditori #apexmedia
+```
+
+## 105. Tre appuntamenti saltati a settimana: più di 5.000 € l'anno (parola MOTION) · NERO 3D, SCRITTE CINETICHE
+
+Hook: la poltrona vuota, l'agenda con gli appuntamenti cancellati e "+5.000 € l'anno" nei primi 4 secondi. Chiamata MOTION dopo 5 secondi. Il conto fatto a schermo (esempio): 3 × 35 € = 105 € a settimana, × 48 settimane = 5.040 €. Poi le 3 soluzioni: messaggio il giorno prima, piccola caparra, lista d'attesa. Chiusura: "Non ti servono più clienti. Ti serve che arrivino quelli che hai già." 48 s, loop. File: `apex-buchi/renders/apex-buchi-9x16.mp4`.
+
+Nota: è un esempio di calcolo, non uno studio. Prezzo medio, numero di assenze e settimane lavorate sono ipotesi; il conto è giusto (3 × 35 = 105; 105 × 48 = 5.040). Chi chiede una caparra deve scriverlo chiaramente al momento della prenotazione.
+
+**TikTok**
+```text
+Tre appuntamenti saltati a settimana. Sembra poco. A 35 euro l'uno sono più di 5.000 euro l'anno. Ecco 3 modi per evitarlo. Se vuoi sapere come creo questi video, scrivi MOTION.
+#parrucchiere #estetista #marketing #apexmedia
+```
+
+**Instagram**
+```text
+Tre appuntamenti saltati a settimana. Sembra poco.
+Sono più di 5.000 euro l'anno.
+
+Prendi un parrucchiere. Un appuntamento vale in media 35 euro.
+3 clienti a settimana non si presentano: 3 × 35 = 105 euro.
+Per 48 settimane: 5.040 euro. Persi.
+E quella poltrona era bloccata: non potevi darla a nessun altro.
+
+Come si risolve:
+1. Un messaggio il giorno prima: "Confermi? Rispondi sì".
+2. Una piccola caparra quando prenota. Chi disdice in tempo la recupera, chi non si presenta no.
+3. Una lista d'attesa. Se qualcuno disdice, scrivi subito al primo della lista.
+
+Non ti servono più clienti. Ti serve che arrivino quelli che hai già.
+
+Quanti appuntamenti ti saltano a settimana? Scrivilo nei commenti.
+Se vuoi sapere come creo questi video, scrivi MOTION.
+
+I numeri del video sono un esempio di calcolo.
+#parrucchiere #barbiere #estetista #appuntamenti #marketing #imprenditori #apexmedia
+```
+
+## 106. Il bar non guadagna sul caffè: guadagna su una domanda (parola MOTION) · NERO 3D, SCRITTE CINETICHE
+
+Hook: la tazzina e "il bar non guadagna sul caffè, guadagna su una domanda di 4 secondi"; la domanda resta un mistero fino alla scena del cornetto. Chiamata MOTION dopo 5 secondi. Il conto fatto a schermo (esempio): 200 caffè a 1,20 € = 240 €; 2 clienti su 10 prendono il cornetto: 40 × 1,50 € = 60 € in più al giorno, più di 1.500 € al mese. Poi lo stesso trucco dal parrucchiere e in pizzeria. Chiusura: "Non devi trovare nuovi clienti. Devi fare una domanda in più a quelli che hai." 50 s, loop. File: `apex-cassa/renders/apex-cassa-9x16.mp4`.
+
+Nota: è un esempio di calcolo, non uno studio. Il 20% di sì è un'ipotesi; il conto è giusto (40 × 1,50 = 60; 60 × 26 giorni = 1.560).
+
+**TikTok**
+```text
+200 caffè al giorno: 240 euro. Una domanda in più alla cassa, "ci mettiamo anche un cornetto?", e sono 60 euro in più al giorno. Stessi clienti. Se vuoi sapere come creo questi video, scrivi MOTION.
+#bar #marketing #ristorazione #apexmedia
+```
+
+**Instagram**
+```text
+Il bar sotto casa non guadagna sul caffè. Guadagna su una domanda di quattro secondi.
+
+Prendi un bar. 200 caffè al giorno a 1,20 euro: 240 euro.
+Ora, a ogni caffè, il barista chiede: "Ci mettiamo anche un cornetto?"
+Se dicono sì 2 clienti su 10, sono 40 cornetti. A 1,50 euro: 60 euro in più al giorno.
+In un mese, più di 1.500 euro.
+Stessi clienti, stessa porta, zero pubblicità.
+
+Il cliente più facile da convincere è quello che sta già pagando.
+
+Funziona ovunque:
+1. Dal parrucchiere: "Vuoi anche la maschera?"
+2. In pizzeria: "Una birra artigianale con questa pizza?"
+3. Una domanda sola, sempre la stessa, a tutti.
+
+Non devi trovare nuovi clienti. Devi fare una domanda in più a quelli che hai.
+
+Tu cosa chiedi alla cassa? Scrivilo nei commenti.
+Se vuoi sapere come creo questi video, scrivi MOTION.
+
+I numeri del video sono un esempio di calcolo.
+#bar #caffetteria #pizzeria #parrucchiere #vendite #marketing #apexmedia
+```
