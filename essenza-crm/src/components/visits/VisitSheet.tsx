@@ -18,22 +18,9 @@ import { checkVoucher } from "@/lib/actions/vouchers";
 import { PAYMENT_METHODS, VISIT_STATUSES, type PaymentMethod, type VisitStatus } from "@/lib/enums";
 import { fmtDate, fmtMoney, parseMoney, toLocalInput } from "@/lib/format";
 import { formatPhone } from "@/lib/phone";
+import { Chip } from "@/components/ui/Chip";
 
 type Picked = { id: string; name: string; phone: string | null };
-
-function Chip({ active, onClick, children, className = "" }: { active: boolean; onClick: () => void; children: React.ReactNode; className?: string }) {
-  return (
-    <button
-      type="button"
-      role="radio"
-      aria-checked={active}
-      onClick={onClick}
-      className={`min-h-11 rounded-md border px-3 py-2 text-left text-[14px] transition-colors duration-150 ${active ? "on-pine border-pine bg-pine text-on-pine" : "border-line-strong bg-surface text-ink hover:border-ink-2"} ${className}`}
-    >
-      {children}
-    </button>
-  );
-}
 
 export function VisitSheet({ open, onClose, initialClientId, initialStatus }: { open: boolean; onClose: () => void; initialClientId?: string; initialStatus?: "completata" | "no_show" }) {
   const { ref, openNewClient } = useApp();
