@@ -1,0 +1,872 @@
+[
+  {
+    "text": "Il",
+    "start": 0.01,
+    "end": 0.08,
+    "id": "w0"
+  },
+  {
+    "text": "bar",
+    "start": 0.15,
+    "end": 0.29,
+    "id": "w1"
+  },
+  {
+    "text": "sotto",
+    "start": 0.37,
+    "end": 0.67,
+    "id": "w2"
+  },
+  {
+    "text": "casa",
+    "start": 0.67,
+    "end": 0.93,
+    "id": "w3"
+  },
+  {
+    "text": "non",
+    "start": 0.94,
+    "end": 1.14,
+    "id": "w4"
+  },
+  {
+    "text": "guadagna",
+    "start": 1.14,
+    "end": 1.66,
+    "id": "w5"
+  },
+  {
+    "text": "sul",
+    "start": 1.66,
+    "end": 1.83,
+    "id": "w6"
+  },
+  {
+    "text": "caffè,",
+    "start": 1.95,
+    "end": 2.37,
+    "id": "w7"
+  },
+  {
+    "text": "guadagna",
+    "start": 2.4,
+    "end": 2.77,
+    "id": "w8"
+  },
+  {
+    "text": "su",
+    "start": 2.78,
+    "end": 2.88,
+    "id": "w9"
+  },
+  {
+    "text": "una",
+    "start": 2.88,
+    "end": 3.03,
+    "id": "w10"
+  },
+  {
+    "text": "domanda",
+    "start": 3.03,
+    "end": 3.4,
+    "id": "w11"
+  },
+  {
+    "text": "di",
+    "start": 3.4,
+    "end": 3.48,
+    "id": "w12"
+  },
+  {
+    "text": "4",
+    "start": 3.48,
+    "end": 3.84,
+    "id": "w13"
+  },
+  {
+    "text": "secondi.",
+    "start": 3.84,
+    "end": 4.64,
+    "id": "w14"
+  },
+  {
+    "text": "Se",
+    "start": 4.65,
+    "end": 4.72,
+    "id": "w15"
+  },
+  {
+    "text": "vuoi",
+    "start": 4.79,
+    "end": 5.03,
+    "id": "w16"
+  },
+  {
+    "text": "sapere",
+    "start": 5.03,
+    "end": 5.4,
+    "id": "w17"
+  },
+  {
+    "text": "come",
+    "start": 5.46,
+    "end": 5.7,
+    "id": "w18"
+  },
+  {
+    "text": "creo",
+    "start": 5.7,
+    "end": 5.96,
+    "id": "w19"
+  },
+  {
+    "text": "questi",
+    "start": 5.96,
+    "end": 6.31,
+    "id": "w20"
+  },
+  {
+    "text": "video,",
+    "start": 6.39,
+    "end": 6.75,
+    "id": "w21"
+  },
+  {
+    "text": "scrivi",
+    "start": 7.01,
+    "end": 7.22,
+    "id": "w22"
+  },
+  {
+    "text": "motion",
+    "start": 7.22,
+    "end": 7.62,
+    "id": "w23"
+  },
+  {
+    "text": "nei",
+    "start": 7.62,
+    "end": 7.82,
+    "id": "w24"
+  },
+  {
+    "text": "commenti.",
+    "start": 7.82,
+    "end": 8.46,
+    "id": "w25"
+  },
+  {
+    "text": "Prendi",
+    "start": 8.47,
+    "end": 8.88,
+    "id": "w26"
+  },
+  {
+    "text": "un",
+    "start": 8.97,
+    "end": 9.1,
+    "id": "w27"
+  },
+  {
+    "text": "bar,",
+    "start": 9.1,
+    "end": 9.39,
+    "id": "w28"
+  },
+  {
+    "text": "200",
+    "start": 9.4,
+    "end": 9.95,
+    "id": "w29"
+  },
+  {
+    "text": "caffè",
+    "start": 9.95,
+    "end": 10.25,
+    "id": "w30"
+  },
+  {
+    "text": "al",
+    "start": 10.25,
+    "end": 10.29,
+    "id": "w31"
+  },
+  {
+    "text": "giorno,",
+    "start": 10.37,
+    "end": 10.88,
+    "id": "w32"
+  },
+  {
+    "text": "a",
+    "start": 10.88,
+    "end": 10.95,
+    "id": "w33"
+  },
+  {
+    "text": "un",
+    "start": 10.98,
+    "end": 11.16,
+    "id": "w34"
+  },
+  {
+    "text": "euro",
+    "start": 11.16,
+    "end": 11.54,
+    "id": "w35"
+  },
+  {
+    "text": "e",
+    "start": 11.54,
+    "end": 11.63,
+    "id": "w36"
+  },
+  {
+    "text": "venti,",
+    "start": 11.63,
+    "end": 12.29,
+    "id": "w37"
+  },
+  {
+    "text": "240",
+    "start": 12.29,
+    "end": 13.15,
+    "id": "w38"
+  },
+  {
+    "text": "euro.",
+    "start": 13.15,
+    "end": 13.56,
+    "id": "w39"
+  },
+  {
+    "text": "Ora,",
+    "start": 13.56,
+    "end": 13.96,
+    "id": "w40"
+  },
+  {
+    "text": "a",
+    "start": 13.96,
+    "end": 13.98,
+    "id": "w41"
+  },
+  {
+    "text": "ogni",
+    "start": 14.07,
+    "end": 14.33,
+    "id": "w42"
+  },
+  {
+    "text": "caffè",
+    "start": 14.38,
+    "end": 14.76,
+    "id": "w43"
+  },
+  {
+    "text": "il",
+    "start": 14.76,
+    "end": 14.92,
+    "id": "w44"
+  },
+  {
+    "text": "barista",
+    "start": 14.92,
+    "end": 15.39,
+    "id": "w45"
+  },
+  {
+    "text": "chiede,",
+    "start": 15.5,
+    "end": 16.04,
+    "id": "w46"
+  },
+  {
+    "text": "ci",
+    "start": 16.08,
+    "end": 16.18,
+    "id": "w47"
+  },
+  {
+    "text": "mettiamo",
+    "start": 16.18,
+    "end": 16.57,
+    "id": "w48"
+  },
+  {
+    "text": "anche",
+    "start": 16.57,
+    "end": 16.82,
+    "id": "w49"
+  },
+  {
+    "text": "un",
+    "start": 16.82,
+    "end": 16.92,
+    "id": "w50"
+  },
+  {
+    "text": "cornetto?",
+    "start": 16.92,
+    "end": 17.46,
+    "id": "w51"
+  },
+  {
+    "text": "Se",
+    "start": 17.49,
+    "end": 17.56,
+    "id": "w52"
+  },
+  {
+    "text": "dicono",
+    "start": 17.63,
+    "end": 18.04,
+    "id": "w53"
+  },
+  {
+    "text": "sì,",
+    "start": 18.11,
+    "end": 18.39,
+    "id": "w54"
+  },
+  {
+    "text": "due",
+    "start": 18.39,
+    "end": 18.62,
+    "id": "w55"
+  },
+  {
+    "text": "clienti",
+    "start": 18.62,
+    "end": 19.15,
+    "id": "w56"
+  },
+  {
+    "text": "su",
+    "start": 19.15,
+    "end": 19.3,
+    "id": "w57"
+  },
+  {
+    "text": "10",
+    "start": 19.3,
+    "end": 19.59,
+    "id": "w58"
+  },
+  {
+    "text": "sono",
+    "start": 19.86,
+    "end": 20.07,
+    "id": "w59"
+  },
+  {
+    "text": "40",
+    "start": 20.07,
+    "end": 20.53,
+    "id": "w60"
+  },
+  {
+    "text": "cornetti,",
+    "start": 20.53,
+    "end": 21.36,
+    "id": "w61"
+  },
+  {
+    "text": "a",
+    "start": 21.36,
+    "end": 21.43,
+    "id": "w62"
+  },
+  {
+    "text": "un",
+    "start": 21.43,
+    "end": 21.58,
+    "id": "w63"
+  },
+  {
+    "text": "euro",
+    "start": 21.58,
+    "end": 21.86,
+    "id": "w64"
+  },
+  {
+    "text": "e",
+    "start": 21.86,
+    "end": 21.91,
+    "id": "w65"
+  },
+  {
+    "text": "50,",
+    "start": 22.15,
+    "end": 22.56,
+    "id": "w66"
+  },
+  {
+    "text": "60",
+    "start": 22.56,
+    "end": 23.05,
+    "id": "w67"
+  },
+  {
+    "text": "euro",
+    "start": 23.05,
+    "end": 23.3,
+    "id": "w68"
+  },
+  {
+    "text": "in",
+    "start": 23.43,
+    "end": 23.54,
+    "id": "w69"
+  },
+  {
+    "text": "più",
+    "start": 23.54,
+    "end": 23.8,
+    "id": "w70"
+  },
+  {
+    "text": "al",
+    "start": 23.8,
+    "end": 23.84,
+    "id": "w71"
+  },
+  {
+    "text": "giorno,",
+    "start": 24.01,
+    "end": 24.54,
+    "id": "w72"
+  },
+  {
+    "text": "in",
+    "start": 24.55,
+    "end": 24.62,
+    "id": "w73"
+  },
+  {
+    "text": "un",
+    "start": 24.69,
+    "end": 24.83,
+    "id": "w74"
+  },
+  {
+    "text": "mese",
+    "start": 24.91,
+    "end": 25.1,
+    "id": "w75"
+  },
+  {
+    "text": "più",
+    "start": 25.17,
+    "end": 25.3,
+    "id": "w76"
+  },
+  {
+    "text": "di",
+    "start": 25.36,
+    "end": 25.5,
+    "id": "w77"
+  },
+  {
+    "text": "1500",
+    "start": 25.5,
+    "end": 26.34,
+    "id": "w78"
+  },
+  {
+    "text": "euro.",
+    "start": 26.46,
+    "end": 26.93,
+    "id": "w79"
+  },
+  {
+    "text": "Stessi",
+    "start": 26.94,
+    "end": 27.37,
+    "id": "w80"
+  },
+  {
+    "text": "clienti,",
+    "start": 27.37,
+    "end": 28.02,
+    "id": "w81"
+  },
+  {
+    "text": "stessa",
+    "start": 28.11,
+    "end": 28.49,
+    "id": "w82"
+  },
+  {
+    "text": "porta,",
+    "start": 28.49,
+    "end": 28.95,
+    "id": "w83"
+  },
+  {
+    "text": "zero",
+    "start": 29.21,
+    "end": 29.31,
+    "id": "w84"
+  },
+  {
+    "text": "pubblicità.",
+    "start": 29.33,
+    "end": 30.36,
+    "id": "w85"
+  },
+  {
+    "text": "Il",
+    "start": 30.41,
+    "end": 30.48,
+    "id": "w86"
+  },
+  {
+    "text": "cliente",
+    "start": 30.55,
+    "end": 30.95,
+    "id": "w87"
+  },
+  {
+    "text": "più",
+    "start": 30.95,
+    "end": 31.13,
+    "id": "w88"
+  },
+  {
+    "text": "facile",
+    "start": 31.13,
+    "end": 31.49,
+    "id": "w89"
+  },
+  {
+    "text": "da",
+    "start": 31.5,
+    "end": 31.61,
+    "id": "w90"
+  },
+  {
+    "text": "convincere",
+    "start": 31.61,
+    "end": 32.23,
+    "id": "w91"
+  },
+  {
+    "text": "è",
+    "start": 32.23,
+    "end": 32.3,
+    "id": "w92"
+  },
+  {
+    "text": "quello",
+    "start": 32.3,
+    "end": 32.51,
+    "id": "w93"
+  },
+  {
+    "text": "che",
+    "start": 32.78,
+    "end": 32.84,
+    "id": "w94"
+  },
+  {
+    "text": "sta",
+    "start": 32.84,
+    "end": 33.02,
+    "id": "w95"
+  },
+  {
+    "text": "già",
+    "start": 33.02,
+    "end": 33.17,
+    "id": "w96"
+  },
+  {
+    "text": "pagando,",
+    "start": 33.22,
+    "end": 33.86,
+    "id": "w97"
+  },
+  {
+    "text": "funziona",
+    "start": 33.86,
+    "end": 34.42,
+    "id": "w98"
+  },
+  {
+    "text": "ovunque.",
+    "start": 34.42,
+    "end": 35,
+    "id": "w99"
+  },
+  {
+    "text": "Dal",
+    "start": 35.01,
+    "end": 35.16,
+    "id": "w100"
+  },
+  {
+    "text": "parrucchiere,",
+    "start": 35.16,
+    "end": 35.87,
+    "id": "w101"
+  },
+  {
+    "text": "vuoi",
+    "start": 35.87,
+    "end": 36.07,
+    "id": "w102"
+  },
+  {
+    "text": "anche",
+    "start": 36.07,
+    "end": 36.33,
+    "id": "w103"
+  },
+  {
+    "text": "la",
+    "start": 36.33,
+    "end": 36.42,
+    "id": "w104"
+  },
+  {
+    "text": "maschera?",
+    "start": 36.42,
+    "end": 37.08,
+    "id": "w105"
+  },
+  {
+    "text": "In",
+    "start": 37.08,
+    "end": 37.11,
+    "id": "w106"
+  },
+  {
+    "text": "pizzeria,",
+    "start": 37.32,
+    "end": 38.06,
+    "id": "w107"
+  },
+  {
+    "text": "una",
+    "start": 38.06,
+    "end": 38.2,
+    "id": "w108"
+  },
+  {
+    "text": "birra",
+    "start": 38.2,
+    "end": 38.43,
+    "id": "w109"
+  },
+  {
+    "text": "artigianale",
+    "start": 38.43,
+    "end": 38.94,
+    "id": "w110"
+  },
+  {
+    "text": "con",
+    "start": 38.94,
+    "end": 39.03,
+    "id": "w111"
+  },
+  {
+    "text": "questa",
+    "start": 39.09,
+    "end": 39.37,
+    "id": "w112"
+  },
+  {
+    "text": "pizza?",
+    "start": 39.66,
+    "end": 39.94,
+    "id": "w113"
+  },
+  {
+    "text": "Una",
+    "start": 39.96,
+    "end": 40.18,
+    "id": "w114"
+  },
+  {
+    "text": "domanda",
+    "start": 40.18,
+    "end": 40.7,
+    "id": "w115"
+  },
+  {
+    "text": "sola,",
+    "start": 40.7,
+    "end": 41.15,
+    "id": "w116"
+  },
+  {
+    "text": "sempre",
+    "start": 41.15,
+    "end": 41.6,
+    "id": "w117"
+  },
+  {
+    "text": "la",
+    "start": 41.6,
+    "end": 41.75,
+    "id": "w118"
+  },
+  {
+    "text": "stessa,",
+    "start": 41.75,
+    "end": 42.34,
+    "id": "w119"
+  },
+  {
+    "text": "a",
+    "start": 42.36,
+    "end": 42.42,
+    "id": "w120"
+  },
+  {
+    "text": "tutti.",
+    "start": 42.42,
+    "end": 43.08,
+    "id": "w121"
+  },
+  {
+    "text": "Non",
+    "start": 43.08,
+    "end": 43.27,
+    "id": "w122"
+  },
+  {
+    "text": "devi",
+    "start": 43.27,
+    "end": 43.5,
+    "id": "w123"
+  },
+  {
+    "text": "trovare",
+    "start": 43.59,
+    "end": 43.95,
+    "id": "w124"
+  },
+  {
+    "text": "nuovi",
+    "start": 43.95,
+    "end": 44.26,
+    "id": "w125"
+  },
+  {
+    "text": "clienti,",
+    "start": 44.26,
+    "end": 44.78,
+    "id": "w126"
+  },
+  {
+    "text": "devi",
+    "start": 44.83,
+    "end": 45.06,
+    "id": "w127"
+  },
+  {
+    "text": "fare",
+    "start": 45.06,
+    "end": 45.2,
+    "id": "w128"
+  },
+  {
+    "text": "una",
+    "start": 45.44,
+    "end": 45.5,
+    "id": "w129"
+  },
+  {
+    "text": "domanda",
+    "start": 45.5,
+    "end": 45.85,
+    "id": "w130"
+  },
+  {
+    "text": "in",
+    "start": 45.94,
+    "end": 46.06,
+    "id": "w131"
+  },
+  {
+    "text": "più",
+    "start": 46.06,
+    "end": 46.25,
+    "id": "w132"
+  },
+  {
+    "text": "a",
+    "start": 46.25,
+    "end": 46.31,
+    "id": "w133"
+  },
+  {
+    "text": "quelli",
+    "start": 46.31,
+    "end": 46.56,
+    "id": "w134"
+  },
+  {
+    "text": "che",
+    "start": 46.7,
+    "end": 46.77,
+    "id": "w135"
+  },
+  {
+    "text": "hai.",
+    "start": 46.89,
+    "end": 47.31,
+    "id": "w136"
+  },
+  {
+    "text": "Tu",
+    "start": 47.33,
+    "end": 47.4,
+    "id": "w137"
+  },
+  {
+    "text": "cosa",
+    "start": 47.47,
+    "end": 47.61,
+    "id": "w138"
+  },
+  {
+    "text": "chiedi",
+    "start": 47.69,
+    "end": 48.04,
+    "id": "w139"
+  },
+  {
+    "text": "alla",
+    "start": 48.04,
+    "end": 48.28,
+    "id": "w140"
+  },
+  {
+    "text": "cassa?",
+    "start": 48.28,
+    "end": 48.8,
+    "id": "w141"
+  },
+  {
+    "text": "Scrivilo",
+    "start": 48.8,
+    "end": 49.3,
+    "id": "w142"
+  },
+  {
+    "text": "nei",
+    "start": 49.3,
+    "end": 49.43,
+    "id": "w143"
+  },
+  {
+    "text": "commenti.",
+    "start": 49.7,
+    "end": 50.04,
+    "id": "w144"
+  }
+]
