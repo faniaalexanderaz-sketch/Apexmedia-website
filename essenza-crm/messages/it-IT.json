@@ -1,0 +1,298 @@
+{
+  "_come_modificare": "Come modificare un testo: trova la chiave (es. home.recontact.title) e cambia solo il testo tra virgolette, non la chiave. Le parti tra graffe come {name} sono variabili: lasciale. Le chiavi devono essere le stesse in zh-CN.json e it-IT.json: controlla con npm run check:i18n.",
+  "auth": {
+    "demoHint": "Visibili solo nell'anteprima, non esistono in produzione",
+    "demoTitle": "Account di prova",
+    "logout": "Esci",
+    "or": "oppure con email e password",
+    "passkeyFailed": "Accesso con passkey non riuscito: riprova o usa la password",
+    "password": "Password",
+    "signIn": "Accedi",
+    "signingIn": "Accesso in corso…",
+    "title": "Accedi",
+    "tooMany": "Troppi tentativi: riprova tra un minuto",
+    "withPasskey": "Entra con Touch ID / Face ID",
+    "wrongCredentials": "Email o password non corretti",
+    "wrongPassword": "La password attuale non è corretta"
+  },
+  "clients": {
+    "absentFor": "Non vengono da",
+    "archivedTitle": "Clienti archiviati",
+    "birthdayThisMonth": "Compleanno questo mese",
+    "col": {
+      "lastVisit": "Ultima visita",
+      "name": "Nome",
+      "phone": "Telefono",
+      "spent": "Spesa",
+      "stamps": "Timbri",
+      "visits": "Visite"
+    },
+    "countShown": "{n} di {total} clienti",
+    "created": "{name} aggiunto",
+    "duplicatePhone": "Numero già presente",
+    "edit": "Modifica cliente",
+    "empty": "Ancora nessun cliente. Aggiungi il primo.",
+    "filters": "Filtri",
+    "healthHint": "Dati sanitari: si salvano solo con il consenso",
+    "healthNoConsent": "Manca il consenso ai dati sanitari",
+    "moreInfo": "Altre informazioni",
+    "moreThanDays": "Più di {n} giorni",
+    "neverVisited": "Mai venuto",
+    "new": "Nuovo cliente",
+    "noMatch": "Nessun cliente corrisponde alla ricerca.",
+    "open": "Apri la scheda",
+    "openExisting": "Apri la scheda",
+    "phoneExists": "Questo numero è già di {name}",
+    "phoneHint": "Senza prefisso si usa +39",
+    "preferencesPlaceholder": "Pressione, olio preferito, musica, temperatura",
+    "resetFilters": "Azzera i filtri",
+    "searchPlaceholder": "Nome, telefono, email, note, tag",
+    "showActive": "Vedi clienti attivi",
+    "showArchived": "Vedi archiviati",
+    "sort": {
+      "last": "Ultima visita",
+      "name": "Nome",
+      "spent": "Spesa totale",
+      "visits": "Numero di visite"
+    },
+    "sortBy": "Ordina per",
+    "tagsPlaceholder": "Scrivi e premi Invio",
+    "visitsN": "{n, plural, one {# visita} other {# visite}}"
+  },
+  "common": {
+    "actions": "Azioni",
+    "all": "Tutti",
+    "call": "Chiama",
+    "cancel": "Annulla",
+    "change": "Cambia",
+    "close": "Chiudi",
+    "confirm": "Conferma",
+    "copied": "Copiato",
+    "copy": "Copia il codice",
+    "demoBanner": "Modalità demo: dati di prova, si azzerano al riavvio",
+    "done": "Fatto",
+    "edit": "Modifica",
+    "optional": "Facoltativo",
+    "remove": "Rimuovi",
+    "save": "Salva",
+    "saved": "Salvato",
+    "saving": "Salvataggio…",
+    "seeAll": "Vedi tutti",
+    "showMore": "Mostra altri {n}",
+    "skipToContent": "Vai al contenuto",
+    "typeToConfirm": "Scrivi {word} per confermare"
+  },
+  "consents": {
+    "health": "Consenso ai dati sanitari",
+    "marketing": "Consenso ai messaggi promozionali",
+    "marketingShort": "Con consenso marketing",
+    "privacy": "Consenso privacy"
+  },
+  "enum": {
+    "category": {
+      "altro": "Altro",
+      "coppia": "Coppia",
+      "corpo": "Corpo",
+      "massaggio": "Massaggio",
+      "riflessologia": "Riflessologia",
+      "viso": "Viso"
+    },
+    "payment": {
+      "buono": "Buono regalo",
+      "carta": "Carta",
+      "contanti": "Contanti",
+      "pacchetto": "Pacchetto",
+      "treatwell": "Treatwell online"
+    },
+    "source": {
+      "altro": "Altro",
+      "facebook": "Facebook",
+      "google": "Google",
+      "instagram": "Instagram",
+      "passaggio": "Passaggio davanti al centro",
+      "passaparola": "Passaparola",
+      "tiktok": "TikTok",
+      "treatwell": "Treatwell"
+    },
+    "status": {
+      "annullata": "Annullata",
+      "completata": "Completata",
+      "no_show": "No-show"
+    }
+  },
+  "errors": {
+    "amount": "Importo non valido",
+    "checkFields": "Controlla i campi in rosso",
+    "date": "Data non valida",
+    "email": "Email non valida",
+    "forbidden": "Non hai i permessi per questa azione",
+    "generic": "Qualcosa non ha funzionato, riprova",
+    "invalid": "Valore non valido",
+    "notFound": "Elemento non trovato",
+    "passwordShort": "La password deve avere almeno 10 caratteri",
+    "phone": "Numero di telefono non valido",
+    "required": "Campo obbligatorio",
+    "tooLong": "Testo troppo lungo",
+    "tooShort": "Testo troppo corto"
+  },
+  "fields": {
+    "birthDate": "Data di nascita",
+    "dateTime": "Data e ora",
+    "email": "Email",
+    "firstName": "Nome",
+    "healthNotes": "Avvertenze e controindicazioni",
+    "lastName": "Cognome",
+    "notes": "Note",
+    "payment": "Metodo di pagamento",
+    "phone": "Telefono",
+    "preferences": "Preferenze",
+    "preferredStaff": "Operatrice preferita",
+    "pricePaid": "Importo incassato (€)",
+    "source": "Fonte",
+    "staff": "Operatrice",
+    "status": "Esito",
+    "tags": "Tag",
+    "treatment": "Trattamento"
+  },
+  "home": {
+    "birthdays": {
+      "empty": "Nessun compleanno questa settimana.",
+      "title": "Compleanni nei prossimi 7 giorni",
+      "today": "Oggi"
+    },
+    "expiring": {
+      "empty": "Nessun buono in scadenza.",
+      "title": "Buoni in scadenza entro 30 giorni"
+    },
+    "kpi": {
+      "newClients": "Nuovi clienti",
+      "returning": "Clienti tornati",
+      "revenue": "Incasso",
+      "title": "Questo mese",
+      "visits": "Visite",
+      "vsPrev": "rispetto allo stesso periodo del mese scorso"
+    },
+    "latest": {
+      "empty": "Ancora nessuna visita registrata.",
+      "title": "Ultime 10 visite"
+    },
+    "recontact": {
+      "daysAgo": "{n} giorni fa",
+      "empty": "Tutti i clienti sono venuti di recente.",
+      "subtitle": "Assenti da più di {days} giorni, per spesa",
+      "title": "Da ricontattare"
+    }
+  },
+  "loyalty": {
+    "addStamp": "Aggiungi timbro",
+    "addStampQuestion": "Aggiungere un timbro alla carta di {name}?",
+    "cardAria": "Carta fedeltà: {n} su {total}",
+    "notYet": "Il premio non è ancora raggiunto",
+    "nothingToRemove": "Nessun timbro da togliere",
+    "rewardCell": "Casella {n}: premio",
+    "skipStamp": "Non ora",
+    "stamped": "Timbro aggiunto: {n} su 12"
+  },
+  "nav": {
+    "clients": "Clienti",
+    "home": "Home",
+    "main": "Navigazione principale",
+    "settings": "Impostazioni",
+    "short": {
+      "clients": "Clienti",
+      "home": "Home",
+      "stats": "Statistiche",
+      "visits": "Visite",
+      "vouchers": "Buoni"
+    },
+    "stats": "Statistiche",
+    "visits": "Visite",
+    "vouchers": "Buoni e fedeltà"
+  },
+  "packages": {
+    "choose": "Scegli il pacchetto",
+    "empty": "Il pacchetto è esaurito",
+    "left": "{n} sedute rimaste",
+    "noneActive": "Nessun pacchetto attivo per questo cliente",
+    "title": "Pacchetto"
+  },
+  "roles": {
+    "admin": "Admin",
+    "operatrice": "Operatrice",
+    "titolare": "Titolare"
+  },
+  "search": {
+    "createWith": "Nuovo cliente «{q}»",
+    "noResults": "Nessun risultato",
+    "placeholder": "Cerca clienti, telefoni o codici dei buoni",
+    "short": "Cerca"
+  },
+  "settings": {
+    "recontactRange": "Indica un numero di giorni tra 7 e 365"
+  },
+  "templates": {
+    "unknownVariable": "Variabile sconosciuta: usa solo nome, trattamento, data, centro, codice"
+  },
+  "users": {
+    "cannotDemoteSelf": "Non puoi disattivare te stesso o togliere il tuo ruolo admin",
+    "emailTaken": "Email già usata"
+  },
+  "visits": {
+    "chooseClient": "Scegli prima il cliente",
+    "chooseTreatment": "Scegli il trattamento",
+    "createClient": "Crea questo cliente",
+    "futureDate": "La data non può essere nel futuro",
+    "listPrice": "Prezzo di listino",
+    "noShowSaved": "No-show registrato",
+    "register": "Registra visita",
+    "save": "Salva la visita",
+    "saveNoShow": "Segna il no-show",
+    "saved": "Visita registrata",
+    "searchClient": "Scrivi nome o telefono",
+    "step": {
+      "client": "1 · Cliente",
+      "treatment": "2 · Trattamento"
+    }
+  },
+  "vouchers": {
+    "alreadyUsed": "Questo buono è già stato usato",
+    "beneficiaryClient": "Chi lo riceve (se è già cliente)",
+    "beneficiaryHint": "Se chi lo riceve non è ancora cliente",
+    "beneficiaryName": "Nome di chi lo riceve",
+    "buyer": "Chi lo acquista",
+    "byDescription": "Per trattamenti",
+    "byValue": "Per importo",
+    "cannotDeleteUsed": "Un buono già usato non si può eliminare",
+    "check": {
+      "expired": "Buono scaduto",
+      "notFound": "Codice non trovato",
+      "used": "Buono già usato"
+    },
+    "code": "Codice del buono",
+    "codeRequired": "Scrivi il codice di 8 caratteri",
+    "create": "Crea il buono",
+    "created": "Buono creato",
+    "description": "Cosa comprende",
+    "descriptionPlaceholder": "Es. 2 massaggi agli oli essenziali",
+    "expired": "Questo buono è scaduto",
+    "expiresAt": "Scadenza",
+    "expiryBeforeIssue": "La scadenza non può essere prima dell'emissione",
+    "issuedAt": "Data di emissione",
+    "linkedToVisit": "Il buono è legato a una visita: elimina prima la visita",
+    "new": "Nuovo buono regalo",
+    "notFound": "Codice non trovato",
+    "status": {
+      "used": "Usato"
+    },
+    "valid": "Buono valido",
+    "value": "Valore (€)",
+    "valueOrDescription": "Indica un valore o cosa comprende"
+  },
+  "whatsapp": {
+    "noConsent": "Senza consenso",
+    "noConsentHint": "Il cliente non ha dato il consenso ai messaggi promozionali",
+    "open": "Apri WhatsApp",
+    "preview": "Anteprima del messaggio",
+    "short": "WhatsApp"
+  }
+}

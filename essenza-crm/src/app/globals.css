@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+/* =============================================================
+   Design token di Essenza d'Oriente.
+   Verde profondo, carta calda, quasi-nero caldo, un solo ottone.
+   ============================================================= */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunk: var(--sunk);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-it: var(--it);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-pine: var(--pine);
+  --color-pine-ink: var(--pine-ink);
+  --color-pine-soft: var(--pine-soft);
+  --color-on-pine: var(--on-pine);
+  --color-brass: var(--brass);
+  --color-brass-ink: var(--brass-ink);
+  --color-brass-soft: var(--brass-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+:root {
+  --paper: #f7f4ee;
+  --surface: #fffdf9;
+  --sunk: #efeae1;
+  --ink: #1c1b19;
+  --ink-2: #4f4b44;
+  /* italiano secondario: grigio caldo, contrasto AA sulla carta */
+  --it: #6e695f;
+  --line: #e4ded3;
+  --line-strong: #cfc7b9;
+  --pine: #1f3d2e;
+  --pine-ink: #1f3d2e;
+  --pine-soft: #e3ebe5;
+  --on-pine: #f7f4ee;
+  --brass: #a8874f;
+  --brass-ink: #7d6235;
+  --brass-soft: #f1e8d8;
+  --ok: #2f6b47;
+  --ok-soft: #e2eee6;
+  --warn: #8f5b0e;
+  --warn-soft: #f6ead3;
+  --bad: #9b3a2a;
+  --bad-soft: #f5e1dc;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #141917;
+  --surface: #1b211e;
+  --sunk: #111513;
+  --ink: #ece7dd;
+  --ink-2: #c4bdb0;
+  --it: #9d968a;
+  --line: #2a322e;
+  --line-strong: #3a443f;
+  --pine: #2f5a43;
+  --pine-ink: #9cc7ab;
+  --pine-soft: #1f2d26;
+  --on-pine: #f2efe8;
+  --brass: #c2a36b;
+  --brass-ink: #d4b884;
+  --brass-soft: #2c2619;
+  --ok: #8cc4a0;
+  --ok-soft: #1b2a21;
+  --warn: #e0b36a;
+  --warn-soft: #2d2415;
+  --bad: #e39a8a;
+  --bad-soft: #301c18;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "kern";
+  }
+  :focus-visible {
+    outline: 2px solid var(--pine-ink);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--pine-soft);
+  }
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  input,
+  select,
+  textarea {
+    /* niente zoom sugli input di iPhone */
+    font-size: 16px;
+  }
+  @media (min-width: 768px) {
+    input,
+    select,
+    textarea {
+      font-size: 15px;
+    }
+  }
+}
+
+/* Cifre tabulari su importi e date */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* ---------- Doppia lingua ----------
+   Il cinese è il testo principale; l'italiano è più piccolo (78%) e in grigio caldo. */
+.bi {
+  display: inline-flex;
+  min-width: 0;
+}
+.bi-stack {
+  flex-direction: column;
+  align-items: inherit;
+  line-height: 1.2;
+}
+.bi-stack > .bi-it {
+  font-size: 0.78em;
+  font-weight: 400;
+  color: var(--it);
+  letter-spacing: 0.005em;
+  margin-top: 0.12em;
+  line-height: 1.25;
+}
+.bi-inline {
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0;
+}
+.bi-inline > .bi-it {
+  font-size: 0.8em;
+  font-weight: 400;
+  color: var(--it);
+}
+/* Su fondo verde l'italiano resta leggibile */
+.on-pine .bi-it,
+.on-pine .bi-stack > .bi-it,
+.on-pine .bi-inline > .bi-it {
+  color: color-mix(in srgb, var(--on-pine) 72%, transparent);
+}
+.bi-zh {
+  min-width: 0;
+}
+/* Testi lunghi non escono dai contenitori */
+.bi-zh,
+.bi-it {
+  overflow-wrap: anywhere;
+}
+.truncate .bi-zh,
+.truncate .bi-it {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Etichetta piccola maiuscola per le sezioni */
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.hairline {
+  border-color: var(--line);
+}
+
+/* Scheletro di caricamento */
+.skeleton {
+  background: linear-gradient(90deg, var(--sunk) 0%, var(--line) 50%, var(--sunk) 100%);
+  background-size: 200% 100%;
+  animation: skeleton 1.2s ease-in-out infinite;
+  border-radius: 6px;
+}
+@keyframes skeleton {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* Safe area di iPhone */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Scrollbar sobria */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  aside,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+}

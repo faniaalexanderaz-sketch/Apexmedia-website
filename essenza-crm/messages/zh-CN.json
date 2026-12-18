@@ -1,0 +1,298 @@
+{
+  "_come_modificare": "如何修改文字：找到对应的键（例如 home.recontact.title），只改引号里的文字，不要改键名。{name} 这样的花括号是变量，要保留。改完后运行 npm run check:i18n 检查两种语言是否一致。",
+  "auth": {
+    "demoHint": "仅在预览版中显示，正式版没有这些账号",
+    "demoTitle": "演示账号",
+    "logout": "退出登录",
+    "or": "或使用邮箱和密码",
+    "passkeyFailed": "通行密钥登录未完成，请重试或使用密码",
+    "password": "密码",
+    "signIn": "登录",
+    "signingIn": "正在登录…",
+    "title": "登录",
+    "tooMany": "尝试次数过多，请一分钟后再试",
+    "withPasskey": "用 Touch ID / Face ID 登录",
+    "wrongCredentials": "邮箱或密码不正确",
+    "wrongPassword": "当前密码不正确"
+  },
+  "clients": {
+    "absentFor": "多久没来",
+    "archivedTitle": "已归档客户",
+    "birthdayThisMonth": "本月生日",
+    "col": {
+      "lastVisit": "最近来访",
+      "name": "姓名",
+      "phone": "电话",
+      "spent": "消费",
+      "stamps": "积分",
+      "visits": "次数"
+    },
+    "countShown": "显示 {n} / 共 {total} 位",
+    "created": "已添加 {name}",
+    "duplicatePhone": "这个号码已存在",
+    "edit": "编辑客户",
+    "empty": "还没有客户。先添加第一位吧。",
+    "filters": "筛选",
+    "healthHint": "健康数据，只有同意后才会保存",
+    "healthNoConsent": "客户未同意记录健康信息",
+    "moreInfo": "更多信息",
+    "moreThanDays": "超过 {n} 天",
+    "neverVisited": "还没来过",
+    "new": "新客户",
+    "noMatch": "没有符合条件的客户。",
+    "open": "打开客户档案",
+    "openExisting": "打开档案",
+    "phoneExists": "这个号码已属于 {name}",
+    "phoneHint": "没有国家代码时默认 +39",
+    "preferencesPlaceholder": "按摩力度、喜欢的精油、音乐、温度",
+    "resetFilters": "清除筛选",
+    "searchPlaceholder": "姓名、电话、邮箱、备注、标签",
+    "showActive": "查看当前客户",
+    "showArchived": "查看已归档",
+    "sort": {
+      "last": "最近来访",
+      "name": "姓名",
+      "spent": "消费总额",
+      "visits": "来访次数"
+    },
+    "sortBy": "排序",
+    "tagsPlaceholder": "输入后按回车",
+    "visitsN": "{n} 次"
+  },
+  "common": {
+    "actions": "操作",
+    "all": "全部",
+    "call": "拨打电话",
+    "cancel": "取消",
+    "change": "更换",
+    "close": "关闭",
+    "confirm": "确认",
+    "copied": "已复制",
+    "copy": "复制代码",
+    "demoBanner": "演示模式：这些是测试数据，重启后会重置",
+    "done": "完成",
+    "edit": "编辑",
+    "optional": "可不填",
+    "remove": "移除",
+    "save": "保存",
+    "saved": "已保存",
+    "saving": "正在保存…",
+    "seeAll": "查看全部",
+    "showMore": "再显示 {n} 位",
+    "skipToContent": "跳到主要内容",
+    "typeToConfirm": "请输入 {word} 以确认"
+  },
+  "consents": {
+    "health": "同意记录健康信息",
+    "marketing": "同意接收优惠信息",
+    "marketingShort": "有营销同意",
+    "privacy": "已同意隐私条款"
+  },
+  "enum": {
+    "category": {
+      "altro": "其他",
+      "coppia": "双人",
+      "corpo": "身体",
+      "massaggio": "按摩",
+      "riflessologia": "足疗",
+      "viso": "面部"
+    },
+    "payment": {
+      "buono": "礼品卡",
+      "carta": "刷卡",
+      "contanti": "现金",
+      "pacchetto": "套餐",
+      "treatwell": "Treatwell 线上"
+    },
+    "source": {
+      "altro": "其他",
+      "facebook": "Facebook",
+      "google": "谷歌",
+      "instagram": "Instagram",
+      "passaggio": "路过店门口",
+      "passaparola": "朋友介绍",
+      "tiktok": "抖音海外版 TikTok",
+      "treatwell": "Treatwell"
+    },
+    "status": {
+      "annullata": "已取消",
+      "completata": "已完成",
+      "no_show": "未到"
+    }
+  },
+  "errors": {
+    "amount": "金额不正确",
+    "checkFields": "请检查标红的字段",
+    "date": "日期不正确",
+    "email": "邮箱格式不正确",
+    "forbidden": "没有权限执行此操作",
+    "generic": "出了点问题，请重试",
+    "invalid": "格式不正确",
+    "notFound": "找不到该记录",
+    "passwordShort": "密码至少 10 个字符",
+    "phone": "电话号码不正确",
+    "required": "必填",
+    "tooLong": "内容太长",
+    "tooShort": "内容太短"
+  },
+  "fields": {
+    "birthDate": "生日",
+    "dateTime": "日期和时间",
+    "email": "邮箱",
+    "firstName": "名",
+    "healthNotes": "健康提示与禁忌",
+    "lastName": "姓",
+    "notes": "备注",
+    "payment": "付款方式",
+    "phone": "电话",
+    "preferences": "偏好",
+    "preferredStaff": "常选技师",
+    "pricePaid": "实收金额（€）",
+    "source": "来源",
+    "staff": "技师",
+    "status": "结果",
+    "tags": "标签",
+    "treatment": "项目"
+  },
+  "home": {
+    "birthdays": {
+      "empty": "这周没有客户过生日。",
+      "title": "7 天内生日",
+      "today": "今天生日"
+    },
+    "expiring": {
+      "empty": "没有即将到期的礼品卡。",
+      "title": "30 天内到期的礼品卡"
+    },
+    "kpi": {
+      "newClients": "新客户",
+      "returning": "回头客比例",
+      "revenue": "收入",
+      "title": "本月数据",
+      "visits": "来访",
+      "vsPrev": "与上月同期相比"
+    },
+    "latest": {
+      "empty": "还没有来访记录。",
+      "title": "最近 10 次来访"
+    },
+    "recontact": {
+      "daysAgo": "{n} 天前来过",
+      "empty": "所有客户最近都来过。",
+      "subtitle": "超过 {days} 天没来，按消费排序",
+      "title": "需要联系"
+    }
+  },
+  "loyalty": {
+    "addStamp": "盖章 +1",
+    "addStampQuestion": "给 {name} 的积分卡盖一个章？",
+    "cardAria": "积分卡：{n} / {total}",
+    "notYet": "还没有到奖励格",
+    "nothingToRemove": "没有可撤销的章",
+    "rewardCell": "第 {n} 格：奖励",
+    "skipStamp": "这次不盖",
+    "stamped": "已盖章，第 {n} 格"
+  },
+  "nav": {
+    "clients": "客户",
+    "home": "首页",
+    "main": "主导航",
+    "settings": "设置",
+    "short": {
+      "clients": "客户",
+      "home": "首页",
+      "stats": "统计",
+      "visits": "来访",
+      "vouchers": "礼品卡"
+    },
+    "stats": "统计",
+    "visits": "来访",
+    "vouchers": "礼品卡与积分"
+  },
+  "packages": {
+    "choose": "请选择套餐",
+    "empty": "这个套餐已经用完",
+    "left": "剩 {n} 次",
+    "noneActive": "这位客户没有可用的套餐",
+    "title": "套餐"
+  },
+  "roles": {
+    "admin": "管理员",
+    "operatrice": "技师",
+    "titolare": "店主"
+  },
+  "search": {
+    "createWith": "新建客户「{q}」",
+    "noResults": "没有找到结果",
+    "placeholder": "搜索客户、电话或礼品卡代码",
+    "short": "搜索"
+  },
+  "settings": {
+    "recontactRange": "请输入 7 到 365 之间的天数"
+  },
+  "templates": {
+    "unknownVariable": "有不认识的变量，只能用 nome、trattamento、data、centro、codice"
+  },
+  "users": {
+    "cannotDemoteSelf": "不能停用自己或取消自己的管理员身份",
+    "emailTaken": "这个邮箱已被使用"
+  },
+  "visits": {
+    "chooseClient": "请先选择客户",
+    "chooseTreatment": "请选择项目",
+    "createClient": "新建这位客户",
+    "futureDate": "日期不能是未来",
+    "listPrice": "价目表价格",
+    "noShowSaved": "已记录未到",
+    "register": "登记来访",
+    "save": "保存来访",
+    "saveNoShow": "记录未到",
+    "saved": "来访已登记",
+    "searchClient": "输入姓名或电话",
+    "step": {
+      "client": "1 · 客户",
+      "treatment": "2 · 项目"
+    }
+  },
+  "vouchers": {
+    "alreadyUsed": "这张礼品卡已经用过",
+    "beneficiaryClient": "收礼人（已是客户）",
+    "beneficiaryHint": "收礼人还不是客户时填写",
+    "beneficiaryName": "收礼人姓名",
+    "buyer": "购买人",
+    "byDescription": "按项目",
+    "byValue": "按金额",
+    "cannotDeleteUsed": "已使用的礼品卡不能删除",
+    "check": {
+      "expired": "这张礼品卡已过期",
+      "notFound": "找不到这个代码",
+      "used": "这张礼品卡已经用过"
+    },
+    "code": "礼品卡代码",
+    "codeRequired": "请输入 8 位代码",
+    "create": "生成礼品卡",
+    "created": "礼品卡已生成",
+    "description": "包含内容",
+    "descriptionPlaceholder": "例如：2 次精油按摩",
+    "expired": "这张礼品卡已过期",
+    "expiresAt": "到期日期",
+    "expiryBeforeIssue": "到期日不能早于发放日",
+    "issuedAt": "发放日期",
+    "linkedToVisit": "这张礼品卡已用于一次来访，请先删除那次来访",
+    "new": "新建礼品卡",
+    "notFound": "找不到这个代码",
+    "status": {
+      "used": "已使用"
+    },
+    "valid": "礼品卡有效",
+    "value": "金额（€）",
+    "valueOrDescription": "请填写金额或包含内容"
+  },
+  "whatsapp": {
+    "noConsent": "无营销同意",
+    "noConsentHint": "客户没有同意接收优惠信息，不能发送此消息",
+    "open": "打开 WhatsApp",
+    "preview": "消息预览",
+    "short": "WhatsApp"
+  }
+}
