@@ -1,0 +1,11 @@
+KEYS = [('stessa', 'stessa'), ('messaggio', 'messaggio'), ('quanto', 'quanto'), ('pulizia', 'pulizia'), ('una', 'una'), ('cinque', '5'),
+        ('laltra', "l'altra"), ('sera', 'sera'), ('indovina', 'indovina'), ('cliente0', 'cliente'), ('se', 'se'), ('video', 'video'),
+        ('scrivi', 'scrivi'), ('motion', 'motion'), ('commenti0', 'commenti'), ('nel', 'nel'), ('anno', '2011'), ('harvard', 'harvard'),
+        ('analizza', 'analizza'), ('duemila', '2'), ('americane', 'americane'), ('chi', 'chi'), ('entro', 'entro'), ('quasi', 'quasi'),
+        ('sette', '7'), ('probabilita', 'probabilità'), ('parlare', 'parlare'), ('cliente1', 'cliente'), ('rispetto', 'rispetto'),
+        ('dopo', 'dopo'), ('echi', 'echi'), ('giorno', 'giorno'), ('piu', 'più'), ('sessanta', '60'), ('meno', 'meno'), ('perche', 'perché'),
+        ('scrive1', 'scrive'), ('scrive2', 'scrive'), ('altri', 'altri'), ('eil', 'eil'), ('primo', 'primo'), ('bene', 'bene'), ('vince', 'vince'),
+        ('quindi', 'quindi'), ('prepara', 'prepara'), ('risposte', 'risposte'), ('domande', 'domande'), ('prezzi', 'prezzi'), ('orari', 'orari'),
+        ('come', 'come'), ('metti', 'metti'), ('automatico', 'automatico'), ('ti', 'ti'), ('entro2', 'entro'), ('dieci', '10'), ('tieni', 'tieni'),
+        ('notifiche', 'notifiche'), ('ilc', 'il'), ('non', 'non'), ('migliore', 'migliore'), ('sceglie2', 'sceglie'), ('primo2', 'primo'),
+        ('risponde3', 'risponde'), ('tu', 'tu'), ('tempo', 'tempo'), ('scrivilo', 'scrivilo')]

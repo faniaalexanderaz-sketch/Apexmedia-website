@@ -4,8 +4,8 @@ UB = "'Unbounded'"; SER = "'Instrument Serif'"; SF = "'SF Pro Display'"
 RED = '#e63946'; YEL = '#ffd60a'; GRN = '#30d158'; INK = '#111'; GOLD = '#e9c46a'; CREAM = '#f6ecdc'; PLUM = '#2a1640'
 
 CSS3 = '''
-    .view { position: absolute; inset: 0; perspective: 1500px; perspective-origin: 50% 35.4%; overflow: hidden; }
-    .world { position: absolute; left: 540px; top: 680px; width: 0; height: 0; transform-style: preserve-3d; }
+    .view { position: absolute; inset: 0; perspective: 1500px; perspective-origin: 50% 52%; overflow: hidden; transform: scale(1.5); transform-origin: 540px 1000px; }
+    .world { position: absolute; left: 540px; top: 1000px; width: 0; height: 0; transform-style: preserve-3d; }
     .g3 { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
     .fc { position: absolute; left: 0; top: 0; backface-visibility: hidden; overflow: hidden; }
     .ex { position: absolute; left: 0; top: 0; white-space: nowrap; backface-visibility: hidden; }
