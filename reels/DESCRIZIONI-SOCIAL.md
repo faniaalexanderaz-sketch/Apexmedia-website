@@ -3453,3 +3453,37 @@ Vuoi sapere quanto costa un sito così per la tua attività? Scrivi SITO nei com
 
 #sitoweb #ecommerce #fioreria #negozio #webdesign #marketing #apexmedia
 ```
+
+## 108. La titolare mi manda un vocale, io le faccio il sito (parola SITO) · VOCALE WHATSAPP, SITO REALE BAGNARINO COWORKING
+
+Formato: il vocale WhatsApp della titolare di un coworking scorre sul telefono in basso. Sopra, nel browser, il sito vero di Bagnarino Coworking (Alessandria), registrato dal repository, mostra ogni richiesta mentre viene detta: prezzo da 25 euro al giorno in apertura, calendario con i posti liberi, prenotazione senza pagamento online, listino (giornata, carnet da 10, mese), foto dello spazio e servizi inclusi, Bagnarino Card con l'undicesima giornata in regalo, indirizzo e WhatsApp. Secondo vocale: arriva una prenotazione dal sito, "e adesso quanto mi costa?". Finale con la voce di Apex: "Scrivi SITO nei commenti e ti dico quanto può costare il tuo." 99 s. File: `apex-vocale-cowork/renders/apex-vocale-cowork-9x16.mp4`.
+
+Nota: la titolare e il vocale sono una ricostruzione (voce generata). Il sito, i prezzi e le funzioni mostrate sono reali. Le prenotazioni a schermo (Giulia, codice BGN) sono dimostrative, fatte sul sito in locale.
+
+**TikTok**
+```text
+La titolare di un coworking mi manda un vocale con tutto quello che vuole. Io le faccio il sito. Prezzo chiaro, posti liberi in tempo reale, prenotazione dal calendario, pagamento in sede, foto vere e card fedeltà. Vuoi sapere quanto costa un sito così per la tua attività? Scrivi SITO nei commenti e ti dico quanto può costare il tuo.
+#sitoweb #coworking #prenotazioni #webdesign #apexmedia
+```
+
+**Instagram**
+```text
+La titolare mi manda un vocale. Io le faccio il sito.
+
+Per il suo coworking mi ha chiesto:
+1. Che si capisca subito cos'è, dov'è e quanto costa.
+2. I posti liberi di oggi, visibili a tutti.
+3. La prenotazione dal calendario, senza pagare online.
+4. I prezzi chiari: giornata, carnet, mese.
+5. Le foto vere dello spazio.
+6. Una tessera fedeltà: ogni dieci giornate, l'undicesima in regalo.
+7. La mappa e WhatsApp per chi vuole passare a vederlo.
+
+Il sito che vedi nel video è quello vero: Bagnarino Coworking, Alessandria.
+
+Un sito che lavora per te prende le prenotazioni anche mentre sei impegnata con i clienti.
+
+Vuoi sapere quanto costa un sito così per la tua attività? Scrivi SITO nei commenti e ti dico quanto può costare il tuo.
+
+#sitoweb #coworking #prenotazionionline #piccoleimprese #webdesign #marketing #apexmedia
+```
