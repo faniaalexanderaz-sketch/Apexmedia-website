@@ -13,7 +13,7 @@ import { saveRecontactDays, saveTemplate } from "@/lib/actions/settings";
 
 export type TemplateRow = { id: string; key: string; bodyIt: string; bodyZh: string; labelZh: string; labelIt: string; isPromo: boolean; updatedAt: string };
 
-const EXAMPLE = { nome: "Giulia", trattamento: "Massaggio Spa", data: "18/12/2026", centro: "Essenza d'Oriente", codice: "K7MP Q2XA" };
+const EXAMPLE = { nome: "Giulia", trattamento: "Massaggio Spa", data: "18/12/2026", ora: "15:30", centro: "Essenza d'Oriente", codice: "K7MP Q2XA", pacchetto: "10 massaggi", sedute: "2" };
 
 export function TemplatesSection({ templates }: { templates: TemplateRow[] }) {
   const { ref } = useApp();
@@ -48,7 +48,7 @@ export function TemplatesSection({ templates }: { templates: TemplateRow[] }) {
       <section aria-labelledby="s-tpl">
         <SectionTitle k="settings.templates" id="s-tpl" />
         <p className="mb-2 text-[14px] text-ink-2"><T k="settings.templatesHint" /></p>
-        <p className="mb-5 font-mono text-[13px] text-ink-2">{"{nome} {trattamento} {data} {centro} {codice}"}</p>
+        <p className="mb-5 font-mono text-[13px] text-ink-2">{"{nome} {trattamento} {data} {ora} {centro} {codice} {pacchetto} {sedute}"}</p>
         <div className="space-y-6">
           {templates.map((t) => (
             <TemplateForm key={t.id} t={t} />

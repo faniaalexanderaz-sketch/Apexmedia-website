@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, desc, eq, gte, inArray, isNull, lt, or, sql, type SQL } from "drizzle-orm";
+import { and, asc, desc, eq, gte, isNull, lt, or, sql, type SQL } from "drizzle-orm";
 import { getDb, type Db } from "@/db";
 import {
   activityLog,
@@ -16,7 +16,7 @@ import {
   visits,
 } from "@/db/schema";
 import { searchTerms } from "@/lib/search";
-import { addDays, isoDay, monthStart, romeToday } from "./dates";
+import { addDays, dayStart, isoDay, monthStart, romeToday } from "./dates";
 
 /* Tutte le letture dal database passano da qui. */
 
@@ -32,6 +32,8 @@ export type RefData = {
   staff: { id: string; name: string; color: string; active: boolean; sortOrder: number }[];
   recontactDays: number;
   centerName: string;
+  /** modelli dei messaggi WhatsApp (per i tasti "Manda su WhatsApp" ovunque) */
+  templates: { key: string; bodyIt: string; bodyZh: string; labelZh: string; labelIt: string; isPromo: boolean }[];
 };
 
 export async function getSetting<T>(db: Db, key: string, fallback: T): Promise<T> {
@@ -41,17 +43,19 @@ export async function getSetting<T>(db: Db, key: string, fallback: T): Promise<T
 
 export async function getRefData(): Promise<RefData> {
   const db = await getDb();
-  const [tr, st, recontactDays, centerName] = await Promise.all([
+  const [tr, st, recontactDays, centerName, tpl] = await Promise.all([
     db.select().from(treatments).orderBy(asc(treatments.sortOrder), asc(treatments.nameIt)),
     db.select().from(staff).orderBy(asc(staff.sortOrder), asc(staff.name)),
     getSetting(db, "recontact_days", 45),
     getSetting(db, "center_name", "Essenza d'Oriente"),
+    db.select().from(messageTemplates).orderBy(asc(messageTemplates.key)),
   ]);
   return {
     treatments: tr.map(({ createdAt: _c, ...t }) => t),
     staff: st.map(({ createdAt: _c, ...s }) => s),
     recontactDays: Number(recontactDays) || 45,
     centerName: String(centerName),
+    templates: tpl.map(({ key, bodyIt, bodyZh, labelZh, labelIt, isPromo }) => ({ key, bodyIt, bodyZh, labelZh, labelIt, isPromo })),
   };
 }
 
@@ -324,7 +328,7 @@ export async function latestVisits(n = 10): Promise<VisitRow[]> {
 
 /* ---------- Home ---------- */
 
-export async function homeData(recontactDays: number) {
+export async function homeData() {
   const db = await getDb();
   const now = new Date();
   const m0 = monthStart(0);
@@ -332,11 +336,6 @@ export async function homeData(recontactDays: number) {
   // stesso periodo del mese scorso (dal 1° allo stesso giorno)
   const elapsed = now.getTime() - m0.getTime();
   const m1Same = new Date(Math.min(m1.getTime() + elapsed, m0.getTime()));
-  const { m, d } = romeToday();
-  const today = m * 100 + d;
-  const in7 = addDays(now, 7);
-  const end = (in7.getMonth() + 1) * 100 + in7.getDate();
-  const birthdayCond = end >= today ? sql`c.birth_mmdd BETWEEN ${today} AND ${end}` : sql`(c.birth_mmdd >= ${today} OR c.birth_mmdd <= ${end})`;
 
   const kpiQ = db.execute(sql`
     SELECT
@@ -360,58 +359,12 @@ export async function homeData(recontactDays: number) {
              ))::int AS returning
       FROM visits v WHERE v.status = 'completata' AND v.date_time >= ${from.toISOString()} AND v.date_time < ${to.toISOString()}
     `);
-  const recontactQ = db.execute(sql`
-    SELECT c.id, c.first_name AS "firstName", c.last_name AS "lastName", c.phone_e164 AS "phoneE164", c.marketing_consent AS "marketingConsent",
-           v.last_visit AS "lastVisit", v.total::int AS "totalCents", v.n::int AS "visitCount"
-    FROM clients c
-    JOIN (SELECT client_id, MAX(date_time) AS last_visit, SUM(price_paid_cents) AS total, COUNT(*) AS n FROM visits WHERE status = 'completata' GROUP BY client_id) v ON v.client_id = c.id
-    WHERE c.archived_at IS NULL AND v.last_visit < ${addDays(now, -recontactDays).toISOString()}
-    ORDER BY v.total DESC
-    LIMIT 12
-  `);
-  const birthdaysQ = db.execute(sql`
-    SELECT c.id, c.first_name AS "firstName", c.last_name AS "lastName", c.phone_e164 AS "phoneE164", c.birth_date::text AS "birthDate",
-           c.birth_mmdd AS "mmdd", c.marketing_consent AS "marketingConsent", g.status AS "giftStatus"
-    FROM clients c LEFT JOIN birthday_gifts g ON g.client_id = c.id
-      AND g.year = CASE WHEN c.birth_mmdd >= ${today} THEN ${romeToday().y}::int ELSE ${romeToday().y + 1}::int END
-    WHERE c.archived_at IS NULL AND c.birth_mmdd IS NOT NULL AND ${birthdayCond}
-    ORDER BY CASE WHEN c.birth_mmdd >= ${today} THEN 0 ELSE 1 END, c.birth_mmdd
-  `);
-  const expiringQ = db
-    .select({
-      id: giftVouchers.id,
-      code: giftVouchers.code,
-      valueCents: giftVouchers.valueCents,
-      description: giftVouchers.description,
-      expiresAt: giftVouchers.expiresAt,
-      beneficiaryName: giftVouchers.beneficiaryName,
-      beneficiaryClientId: giftVouchers.beneficiaryClientId,
-      buyerClientId: giftVouchers.buyerClientId,
-    })
-    .from(giftVouchers)
-    .where(and(isNull(giftVouchers.redeemedAt), gte(giftVouchers.expiresAt, isoDay(now)), lt(giftVouchers.expiresAt, isoDay(addDays(now, 31)))))
-    .orderBy(asc(giftVouchers.expiresAt));
 
-  const [kpi, nc, retNow, retPrev, recontact, birthdays, expiring, latest] = await Promise.all([
-    kpiQ,
-    newClientsQ,
-    returningQ(m0, addDays(now, 1)),
-    returningQ(m1, m1Same),
-    recontactQ,
-    birthdaysQ,
-    expiringQ,
-    latestVisits(10),
-  ]);
+  const [kpi, nc, retNow, retPrev, latest] = await Promise.all([kpiQ, newClientsQ, returningQ(m0, addDays(now, 1)), returningQ(m1, m1Same), latestVisits(8)]);
   const k = rowsOf<{ visitsNow: number; visitsPrev: number; revenueNow: number; revenuePrev: number }>(kpi)[0];
   const n = rowsOf<{ now: number; prev: number }>(nc)[0];
   const rn = rowsOf<{ total: number; returning: number }>(retNow)[0];
   const rp = rowsOf<{ total: number; returning: number }>(retPrev)[0];
-
-  // contatti per i buoni in scadenza
-  const ids = [...new Set(expiring.flatMap((v) => [v.beneficiaryClientId, v.buyerClientId]).filter(Boolean) as string[])];
-  const contacts = ids.length
-    ? await db.select({ id: clients.id, firstName: clients.firstName, lastName: clients.lastName, phoneE164: clients.phoneE164 }).from(clients).where(inArray(clients.id, ids))
-    : [];
 
   return {
     kpi: {
@@ -420,12 +373,6 @@ export async function homeData(recontactDays: number) {
       revenue: [k.revenueNow, k.revenuePrev] as const,
       returning: [rn.total ? Math.round((rn.returning / rn.total) * 100) : 0, rp.total ? Math.round((rp.returning / rp.total) * 100) : 0] as const,
     },
-    recontact: rowsOf<{ id: string; firstName: string; lastName: string; phoneE164: string | null; marketingConsent: boolean; lastVisit: string; totalCents: number; visitCount: number }>(recontact).map(normalizeDates),
-    birthdays: rowsOf<{ id: string; firstName: string; lastName: string; phoneE164: string | null; birthDate: string; mmdd: number; marketingConsent: boolean; giftStatus: string | null }>(birthdays),
-    expiring: expiring.map((v) => {
-      const c = contacts.find((x) => x.id === (v.beneficiaryClientId ?? v.buyerClientId));
-      return { ...v, contact: c ?? null };
-    }),
     latest,
   };
 }
@@ -605,4 +552,205 @@ export async function clientsWithoutBirthday(): Promise<number> {
   const db = await getDb();
   const r = rowsOf<{ n: number }>(await db.execute(sql`SELECT COUNT(*)::int AS n FROM clients WHERE archived_at IS NULL AND birth_mmdd IS NULL`));
   return r[0]?.n ?? 0;
+}
+
+/* ---------- Appuntamenti ---------- */
+
+export type AppointmentRow = {
+  id: string;
+  clientId: string;
+  firstName: string;
+  lastName: string;
+  phoneE164: string | null;
+  marketingConsent: boolean;
+  startsAt: string;
+  durationMin: number;
+  treatmentId: string | null;
+  staffId: string | null;
+  status: string;
+  notes: string | null;
+  reminderSentAt: string | null;
+  visitId: string | null;
+};
+
+export async function appointmentsBetween(from: Date, to: Date, opts: { clientId?: string; withCancelled?: boolean } = {}): Promise<AppointmentRow[]> {
+  const db = await getDb();
+  const r = await db.execute(sql`
+    SELECT a.id, a.client_id AS "clientId", c.first_name AS "firstName", c.last_name AS "lastName", c.phone_e164 AS "phoneE164",
+           c.marketing_consent AS "marketingConsent", a.starts_at AS "startsAt", a.duration_min AS "durationMin",
+           a.treatment_id AS "treatmentId", a.staff_id AS "staffId", a.status, a.notes, a.reminder_sent_at AS "reminderSentAt", a.visit_id AS "visitId"
+    FROM appointments a JOIN clients c ON c.id = a.client_id
+    WHERE a.starts_at >= ${from.toISOString()} AND a.starts_at < ${to.toISOString()}
+      ${opts.clientId ? sql`AND a.client_id = ${opts.clientId}` : sql``}
+      ${opts.withCancelled ? sql`` : sql`AND a.status <> 'annullato'`}
+    ORDER BY a.starts_at
+    LIMIT 1000
+  `);
+  return rowsOf<AppointmentRow>(r).map((x) => ({
+    ...x,
+    startsAt: new Date(x.startsAt).toISOString(),
+    reminderSentAt: x.reminderSentAt ? new Date(x.reminderSentAt).toISOString() : null,
+  }));
+}
+
+/** Prossimi appuntamenti di un cliente (scheda cliente) */
+export async function nextAppointmentsForClient(clientId: string) {
+  const { y, m, d } = romeToday();
+  const from = dayStart(`${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`);
+  return appointmentsBetween(from, addDays(from, 366), { clientId });
+}
+
+/* ---------- Messaggi WhatsApp pronti ---------- */
+
+export type MsgRow = {
+  clientId: string;
+  firstName: string;
+  lastName: string;
+  phoneE164: string | null;
+  marketingConsent: boolean;
+  /** a cosa si riferisce il messaggio (per "già mandato") */
+  ref: string;
+  sent: boolean;
+  /** dati per il testo e per la riga */
+  date?: string | null;
+  time?: string | null;
+  code?: string | null;
+  pkg?: string | null;
+  left?: number | null;
+  days?: number | null;
+  visits?: number | null;
+  treatmentId?: string | null;
+};
+
+export type MsgList = { key: string; template: string; rows: MsgRow[] };
+
+/** Le liste della pagina Messaggi: chi scrivere oggi e con quale messaggio. */
+export async function messagesData(recontactDays: number): Promise<MsgList[]> {
+  const db = await getDb();
+  const { y, m, d } = romeToday();
+  const todayIso = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+  const t0 = dayStart(todayIso);
+  const t1 = addDays(t0, 1);
+  const t2 = addDays(t0, 2);
+  const todayMmdd = m * 100 + d;
+  const in7 = addDays(t0, 7);
+  const endMmdd = Number(isoDay(in7).slice(5, 7)) * 100 + Number(isoDay(in7).slice(8, 10));
+  const bCond = endMmdd >= todayMmdd ? sql`c.birth_mmdd BETWEEN ${todayMmdd} AND ${endMmdd}` : sql`(c.birth_mmdd >= ${todayMmdd} OR c.birth_mmdd <= ${endMmdd})`;
+  const C = sql`c.id AS "clientId", c.first_name AS "firstName", c.last_name AS "lastName", c.phone_e164 AS "phoneE164", c.marketing_consent AS "marketingConsent"`;
+  const in30 = isoDay(addDays(t0, 30));
+
+  const [log, tomorrow, birthdays, vouchers, pkgExp, pkgLow, visitStats, thanks] = await Promise.all([
+    db.execute(sql`SELECT client_id AS "clientId", template_key AS "key", ref FROM message_log WHERE sent_at >= ${addDays(t0, -400).toISOString()}`),
+    db.execute(sql`
+      SELECT ${C}, a.id AS ref, a.starts_at AS "startsAt", a.treatment_id AS "treatmentId", a.reminder_sent_at AS "reminderSentAt"
+      FROM appointments a JOIN clients c ON c.id = a.client_id
+      WHERE a.status = 'prenotato' AND a.starts_at >= ${t1.toISOString()} AND a.starts_at < ${t2.toISOString()} AND c.archived_at IS NULL
+      ORDER BY a.starts_at`),
+    db.execute(sql`
+      SELECT ${C}, c.birth_date::text AS "birthDate", c.birth_mmdd AS mmdd
+      FROM clients c WHERE c.archived_at IS NULL AND c.birth_mmdd IS NOT NULL AND ${bCond}
+      ORDER BY CASE WHEN c.birth_mmdd >= ${todayMmdd} THEN 0 ELSE 1 END, c.birth_mmdd`),
+    db.execute(sql`
+      SELECT ${C}, v.id AS ref, v.code, v.expires_at::text AS "date"
+      FROM gift_vouchers v JOIN clients c ON c.id = COALESCE(v.beneficiary_client_id, v.buyer_client_id)
+      WHERE v.redeemed_at IS NULL AND v.expires_at >= ${todayIso} AND v.expires_at <= ${in30} AND c.archived_at IS NULL
+      ORDER BY v.expires_at`),
+    db.execute(sql`
+      SELECT ${C}, p.id AS ref, p.name AS pkg, p.expires_at::text AS "date", (p.sessions_total - p.sessions_used)::int AS "left"
+      FROM packages p JOIN clients c ON c.id = p.client_id
+      WHERE p.sessions_used < p.sessions_total AND p.expires_at >= ${todayIso} AND p.expires_at <= ${in30} AND c.archived_at IS NULL
+      ORDER BY p.expires_at`),
+    db.execute(sql`
+      SELECT ${C}, p.id AS ref, p.name AS pkg, p.expires_at::text AS "date", (p.sessions_total - p.sessions_used)::int AS "left"
+      FROM packages p JOIN clients c ON c.id = p.client_id
+      WHERE p.sessions_used < p.sessions_total AND p.sessions_total - p.sessions_used <= 2 AND p.sessions_total >= 3
+        AND (p.expires_at IS NULL OR p.expires_at > ${in30}) AND c.archived_at IS NULL
+      ORDER BY (p.sessions_total - p.sessions_used), c.first_name`),
+    // ultima visita, numero di visite e intervallo medio fra una visita e l'altra
+    db.execute(sql`
+      SELECT ${C}, s.last_visit AS "lastVisit", s.n::int AS visits,
+             CASE WHEN s.n > 1 THEN EXTRACT(EPOCH FROM (s.last_visit - s.first_visit)) / 86400 / (s.n - 1) ELSE NULL END AS "avgGap"
+      FROM clients c
+      JOIN (SELECT client_id, MAX(date_time) AS last_visit, MIN(date_time) AS first_visit, COUNT(*) AS n FROM visits WHERE status = 'completata' GROUP BY client_id) s ON s.client_id = c.id
+      WHERE c.archived_at IS NULL AND s.last_visit < ${addDays(t0, -21).toISOString()}
+        AND NOT EXISTS (SELECT 1 FROM appointments a WHERE a.client_id = c.id AND a.status = 'prenotato' AND a.starts_at >= ${t0.toISOString()})
+      ORDER BY s.n DESC, s.last_visit DESC
+      LIMIT 400`),
+    db.execute(sql`
+      SELECT ${C}, v.id AS ref, v.date_time AS "dateTime", v.treatment_id AS "treatmentId"
+      FROM visits v JOIN clients c ON c.id = v.client_id
+      WHERE v.status = 'completata' AND v.date_time >= ${addDays(t0, -1).toISOString()} AND v.date_time < ${t1.toISOString()} AND c.archived_at IS NULL
+      ORDER BY v.date_time DESC`),
+  ]);
+
+  const sentSet = new Set(rowsOf<{ clientId: string; key: string; ref: string | null }>(log).map((l) => `${l.clientId}|${l.key}|${l.ref ?? ""}`));
+  const was = (clientId: string, key: string, ref: string) => sentSet.has(`${clientId}|${key}|${ref}`);
+  type Base = { clientId: string; firstName: string; lastName: string; phoneE164: string | null; marketingConsent: boolean };
+  const base = (r: Base) => ({ clientId: r.clientId, firstName: r.firstName, lastName: r.lastName, phoneE164: r.phoneE164, marketingConsent: r.marketingConsent });
+  const fmtRomeTime = (x: string | Date) => new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" }).format(new Date(x));
+  const daysAgo = (x: string | Date) => Math.floor((t0.getTime() - new Date(x).getTime()) / 86_400_000) + 1;
+
+  const lists: MsgList[] = [];
+
+  lists.push({
+    key: "promemoria",
+    template: "promemoria",
+    rows: rowsOf<Base & { ref: string; startsAt: string; treatmentId: string | null; reminderSentAt: string | null }>(tomorrow).map((r) => ({
+      ...base(r),
+      ref: r.ref,
+      sent: !!r.reminderSentAt || was(r.clientId, "promemoria", r.ref),
+      date: isoDay(new Date(r.startsAt)),
+      time: fmtRomeTime(r.startsAt),
+      treatmentId: r.treatmentId,
+    })),
+  });
+
+  lists.push({
+    key: "compleanno",
+    template: "compleanno",
+    rows: rowsOf<Base & { birthDate: string; mmdd: number }>(birthdays).map((r) => {
+      const year = r.mmdd >= todayMmdd ? y : y + 1;
+      return { ...base(r), ref: String(year), sent: was(r.clientId, "compleanno", String(year)), date: `${year}-${String(Math.floor(r.mmdd / 100)).padStart(2, "0")}-${String(r.mmdd % 100).padStart(2, "0")}`, days: r.mmdd === todayMmdd ? 0 : null };
+    }),
+  });
+
+  // clienti a rischio: venivano spesso (3+ visite) e ora sono in ritardo rispetto al loro solito
+  // da richiamare: non vengono da più di N giorni (impostazione), tutti gli altri
+  const stats = rowsOf<Base & { lastVisit: string; visits: number; avgGap: number | string | null }>(visitStats);
+  const risk: MsgRow[] = [];
+  const recall: MsgRow[] = [];
+  for (const r of stats) {
+    const days = daysAgo(r.lastVisit);
+    const gap = r.avgGap === null ? null : Number(r.avgGap);
+    const ref = isoDay(new Date(r.lastVisit));
+    if (r.visits >= 3 && gap !== null && days > Math.max(21, gap * 2)) {
+      risk.push({ ...base(r), ref, sent: was(r.clientId, "ci_manchi", ref) || was(r.clientId, "richiamo", ref), days, visits: r.visits, date: ref });
+    } else if (days > recontactDays) {
+      recall.push({ ...base(r), ref, sent: was(r.clientId, "richiamo", ref) || was(r.clientId, "ci_manchi", ref), days, visits: r.visits, date: ref });
+    }
+  }
+  lists.push({ key: "rischio", template: "ci_manchi", rows: risk.slice(0, 60) });
+  lists.push({ key: "richiamo", template: "richiamo", rows: recall.slice(0, 60) });
+
+  lists.push({
+    key: "pacchetto_finito",
+    template: "pacchetto_finito",
+    rows: rowsOf<Base & { ref: string; pkg: string; date: string | null; left: number }>(pkgLow).map((r) => ({ ...base(r), ref: r.ref, sent: was(r.clientId, "pacchetto_finito", r.ref), pkg: r.pkg, left: r.left, date: r.date })),
+  });
+  lists.push({
+    key: "pacchetto_scadenza",
+    template: "pacchetto_scadenza",
+    rows: rowsOf<Base & { ref: string; pkg: string; date: string; left: number }>(pkgExp).map((r) => ({ ...base(r), ref: r.ref, sent: was(r.clientId, "pacchetto_scadenza", r.ref), pkg: r.pkg, left: r.left, date: r.date })),
+  });
+  lists.push({
+    key: "buono_scadenza",
+    template: "buono_scadenza",
+    rows: rowsOf<Base & { ref: string; code: string; date: string }>(vouchers).map((r) => ({ ...base(r), ref: r.ref, sent: was(r.clientId, "buono_scadenza", r.ref), code: r.code, date: r.date })),
+  });
+  lists.push({
+    key: "grazie",
+    template: "grazie",
+    rows: rowsOf<Base & { ref: string; dateTime: string; treatmentId: string | null }>(thanks).map((r) => ({ ...base(r), ref: r.ref, sent: was(r.clientId, "grazie", r.ref), date: isoDay(new Date(r.dateTime)), time: fmtRomeTime(r.dateTime), treatmentId: r.treatmentId })),
+  });
+  return lists;
 }

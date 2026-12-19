@@ -13,7 +13,7 @@ const PREFIX = "backup/";
 
 export async function buildBackup() {
   const db = await getDb();
-  const [users, accounts, passkeys, staff, treatments, clients, visits, packages, giftVouchers, loyaltyCards, messageTemplates, settings, attachments, activityLog, birthdayGifts] = await Promise.all([
+  const [users, accounts, passkeys, staff, treatments, clients, visits, packages, giftVouchers, loyaltyCards, messageTemplates, settings, attachments, activityLog, birthdayGifts, appointments, messageLog] = await Promise.all([
     db.select().from(s.users),
     db.select().from(s.accounts),
     db.select().from(s.passkeys),
@@ -29,12 +29,14 @@ export async function buildBackup() {
     db.select().from(s.attachments),
     db.select().from(s.activityLog),
     db.select().from(s.birthdayGifts),
+    db.select().from(s.appointments),
+    db.select().from(s.messageLog),
   ]);
   return {
     format: "essenza-crm-backup",
     version: 1,
     createdAt: new Date().toISOString(),
-    tables: { users, accounts, passkeys, staff, treatments, clients, visits, packages, giftVouchers, loyaltyCards, messageTemplates, settings, attachments, activityLog, birthdayGifts },
+    tables: { users, accounts, passkeys, staff, treatments, clients, visits, packages, giftVouchers, loyaltyCards, messageTemplates, settings, attachments, activityLog, birthdayGifts, appointments, messageLog },
   };
 }
 

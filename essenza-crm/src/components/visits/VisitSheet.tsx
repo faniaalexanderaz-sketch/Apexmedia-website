@@ -22,7 +22,20 @@ import { Chip } from "@/components/ui/Chip";
 
 type Picked = { id: string; name: string; phone: string | null };
 
-export function VisitSheet({ open, onClose, initialClientId, initialStatus }: { open: boolean; onClose: () => void; initialClientId?: string; initialStatus?: "completata" | "no_show" }) {
+export function VisitSheet({
+  open,
+  onClose,
+  initialClientId,
+  initialStatus,
+  appointment,
+}: {
+  open: boolean;
+  onClose: () => void;
+  initialClientId?: string;
+  initialStatus?: "completata" | "no_show";
+  /** la cliente arriva da un appuntamento: trattamento e operatrice già scelti */
+  appointment?: { id: string; treatmentId: string | null; staffId: string | null };
+}) {
   const { ref, openNewClient } = useApp();
   const { tb, mode } = useLang();
   const toast = useToast();
@@ -67,7 +80,9 @@ export function VisitSheet({ open, onClose, initialClientId, initialStatus }: { 
     if (b) {
       setClient({ id, name: `${b.firstName} ${b.lastName}`.trim(), phone: b.phoneE164 });
       if (b.preferredStaffId && ref.staff.some((s) => s.id === b.preferredStaffId && s.active)) setStaffId(b.preferredStaffId);
-      if (b.lastTreatmentId && ref.treatments.some((t) => t.id === b.lastTreatmentId && t.active) && !treatmentId) pickTreatment(b.lastTreatmentId);
+      if (appointment?.staffId && ref.staff.some((s) => s.id === appointment.staffId)) setStaffId(appointment.staffId);
+      if (appointment?.treatmentId && ref.treatments.some((t) => t.id === appointment.treatmentId)) pickTreatment(appointment.treatmentId);
+      else if (b.lastTreatmentId && ref.treatments.some((t) => t.id === b.lastTreatmentId && t.active) && !treatmentId) pickTreatment(b.lastTreatmentId);
     }
     setPkgs(p);
     if (p.length === 1) setPackageId(p[0].id);
@@ -132,6 +147,7 @@ export function VisitSheet({ open, onClose, initialClientId, initialStatus }: { 
         notes,
         voucherCode: pay === "buono" ? code : undefined,
         packageId: pay === "pacchetto" ? packageId : undefined,
+        appointmentId: appointment?.id,
       });
       if (!res.ok) {
         setErrors("fields" in res && res.fields ? res.fields : {});

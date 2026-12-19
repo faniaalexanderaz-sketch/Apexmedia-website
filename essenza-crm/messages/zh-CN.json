@@ -1,5 +1,52 @@
 {
   "_come_modificare": "如何修改文字：找到对应的键（例如 home.recontact.title），只改引号里的文字，不要改键名。{name} 这样的花括号是变量，要保留。改完后运行 npm run check:i18n 检查两种语言是否一致。",
+  "appointments": {
+    "afterTomorrow": "后天",
+    "another": "再加一个",
+    "arrived": "客户到了",
+    "book": "预约",
+    "cancel": "取消预约",
+    "cancelConfirm": "取消 {name} 的预约？",
+    "cancelConfirmBody": "预约会从列表中消失。",
+    "cancelled": "预约已取消",
+    "edit": "修改预约",
+    "emptyDay": "这一天还没有预约。",
+    "emptyPast": "过去 30 天没有预约。",
+    "markedNoShow": "已记录：客户没有来",
+    "new": "新预约",
+    "newClient": "第一次来？先添加新客户",
+    "next": "接下来的预约",
+    "noShow": "客户没有来",
+    "noTreatment": "未选项目",
+    "otherDay": "其他日期",
+    "otherTime": "其他时间",
+    "pastTitle": "过去的预约",
+    "pickClient": "请选择客户",
+    "pickTime": "请选择时间",
+    "restore": "恢复预约",
+    "save": "保存预约",
+    "saved": "预约已保存",
+    "sendConfirmQuestion": "要在 WhatsApp 上发确认消息给客户吗？",
+    "status": {
+      "annullato": "已取消",
+      "arrivato": "已到店",
+      "non_venuto": "没有来",
+      "prenotato": "已预约"
+    },
+    "step": {
+      "day": "2. 哪一天？",
+      "staff": "5. 由谁做？",
+      "time": "3. 几点？",
+      "treatment": "4. 做什么项目？",
+      "who": "1. 谁来？"
+    },
+    "title": "预约",
+    "today": "今天",
+    "tomorrow": "明天",
+    "updated": "预约已修改",
+    "viewNext": "接下来",
+    "viewPast": "过去 30 天"
+  },
   "auth": {
     "demoHint": "仅在预览版中显示，正式版没有这些账号",
     "demoTitle": "演示账号",
@@ -171,6 +218,7 @@
     "demoBanner": "演示模式：这些是测试数据，重启后会重置",
     "done": "完成",
     "edit": "编辑",
+    "more": "更多",
     "optional": "可不填",
     "remove": "移除",
     "save": "保存",
@@ -352,13 +400,23 @@
     },
     "latest": {
       "empty": "还没有来访记录。",
-      "title": "最近 10 次来访"
+      "title": "最近来访"
     },
     "recontact": {
       "daysAgo": "{n} 天前来过",
       "empty": "所有客户最近都来过。",
       "subtitle": "超过 {days} 天没来，按消费排序",
       "title": "需要联系"
+    },
+    "today": {
+      "all": "全部预约",
+      "empty": "今天还没有预约。",
+      "title": "今天的预约"
+    },
+    "todo": {
+      "all": "全部消息",
+      "empty": "今天的消息都发完了。",
+      "title": "今天要发的消息"
     }
   },
   "import": {
@@ -403,6 +461,7 @@
       "update": "修改"
     },
     "entity": {
+      "appointment": "预约",
       "attachment": "附件",
       "backup": "备份",
       "client": "客户资料",
@@ -442,19 +501,101 @@
     "title": "积分卡",
     "toNext": "还差 {n} 个章到奖励"
   },
+  "messages": {
+    "allDone": "这一类都发完了。",
+    "emptyMessage": "空白消息（自己写）",
+    "expires": "{date} 到期",
+    "freeNote": "所有消息都用意大利语发送。推广消息只能发给同意接收的客户。",
+    "howItWorks": "点绿色按钮，WhatsApp 会打开，消息已经写好（意大利语）。您只需要按“发送”。发过的会变成灰色。",
+    "left": "还剩 {n} 次",
+    "list": {
+      "buono_scadenza": {
+        "empty": "没有快到期的礼品卡。",
+        "hint": "30 天内到期、还没用的礼品卡。",
+        "home": "礼品卡快到期",
+        "short": "礼品卡快到期",
+        "title": "礼品卡快到期了"
+      },
+      "compleanno": {
+        "empty": "这周没有客户过生日。",
+        "hint": "今天和接下来 7 天过生日的客户。",
+        "home": "生日祝福",
+        "short": "生日",
+        "title": "发生日祝福"
+      },
+      "grazie": {
+        "empty": "今天和昨天还没有登记来访。",
+        "hint": "今天和昨天来过的客户。一句感谢，客户更愿意再来。",
+        "home": "感谢光临",
+        "short": "感谢光临",
+        "title": "感谢今天和昨天来的客户"
+      },
+      "pacchetto_finito": {
+        "empty": "没有快用完的套餐。",
+        "hint": "只剩 1 或 2 次的套餐。问客户要不要续购。",
+        "home": "套餐快用完",
+        "short": "套餐快用完",
+        "title": "套餐快用完了"
+      },
+      "pacchetto_scadenza": {
+        "empty": "没有快到期的套餐。",
+        "hint": "30 天内到期、还有剩余次数的套餐。提醒客户来用完。",
+        "home": "套餐快到期",
+        "short": "套餐快到期",
+        "title": "套餐快到期了"
+      },
+      "promemoria": {
+        "empty": "明天没有预约。",
+        "hint": "明天有预约的客户。发个提醒，客户就不会忘记。",
+        "home": "提醒明天的预约",
+        "short": "明天的预约",
+        "title": "提醒明天的预约"
+      },
+      "richiamo": {
+        "empty": "所有客户最近都来过。",
+        "hint": "超过 {days} 天没有来的客户（天数可以在设置里改）。",
+        "home": "很久没来的客户",
+        "short": "很久没来",
+        "title": "很久没来的客户"
+      },
+      "rischio": {
+        "empty": "很好：老客户都按时来。",
+        "hint": "以前常来（3 次以上）的客户，现在比平时晚了很多还没来。发一条“想念您”的消息。",
+        "home": "老客户很久没来",
+        "short": "快流失的老客户",
+        "title": "老客户很久没来了"
+      },
+      "scrivi": {
+        "hint": "选择客户和消息，然后点绿色按钮。",
+        "short": "写给某位客户",
+        "title": "写给某位客户"
+      }
+    },
+    "noPhone": "没有电话号码",
+    "promoNote": "这是推广消息：只显示给同意接收的客户。",
+    "step": {
+      "which": "2. 发什么消息？",
+      "who": "1. 发给谁？"
+    },
+    "title": "WhatsApp 消息"
+  },
   "nav": {
+    "appointments": "预约",
     "birthdays": "生日与礼物",
     "clients": "客户",
     "guide": "使用指南",
     "home": "首页",
     "main": "主导航",
+    "messages": "WhatsApp 消息",
     "more": "更多",
     "settings": "设置",
     "short": {
+      "appointments": "预约",
       "birthdays": "生日",
       "clients": "客户",
       "guide": "指南",
       "home": "首页",
+      "messages": "消息",
       "stats": "统计",
       "visits": "来访",
       "vouchers": "礼品卡"
@@ -528,6 +669,8 @@
     "themeTitle": "外观"
   },
   "quick": {
+    "appointment": "新预约",
+    "appointmentHint": "客户打电话或发消息来约时间",
     "birthday": "添加生日",
     "birthdayHint": "给已有的客户加上生日",
     "button": "新增",
@@ -594,6 +737,10 @@
     "treatmentsHint": "价格只是建议价，登记来访时可以修改。停用的项目不会出现在选择里，旧记录不受影响。",
     "users": "用户"
   },
+  "setup": {
+    "noDbBody": "数据库还没有连接。Apex Media 正在完成设置，完成后就可以登录。",
+    "noDbTitle": "系统正在准备中"
+  },
   "stats": {
     "apply": "查看",
     "avgTicket": "平均每次",
@@ -625,7 +772,7 @@
     "visits": "来访"
   },
   "templates": {
-    "unknownVariable": "有不认识的变量，只能用 nome、trattamento、data、centro、codice"
+    "unknownVariable": "有不认识的变量，只能用 nome、trattamento、data、ora、centro、codice、pacchetto、sedute"
   },
   "users": {
     "active": "可以登录",
@@ -735,6 +882,8 @@
     "noConsentHint": "客户没有同意接收优惠信息，不能发送此消息",
     "open": "打开 WhatsApp",
     "preview": "消息预览",
+    "send": "用 WhatsApp 发送",
+    "sentAgain": "已发送 · 再发一次",
     "short": "WhatsApp"
   }
 }

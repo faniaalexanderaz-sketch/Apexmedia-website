@@ -21,8 +21,15 @@ export function databaseUrl(): string | undefined {
   return process.env.DATABASE_URL || process.env.POSTGRES_URL || undefined;
 }
 
+/** Sito di produzione (Vercel) senza database collegato: il gestionale non parte e
+    NON mostra mai i clienti di prova. Si sblocca collegando Neon (DATABASE_URL). */
+export function missingProductionDb(): boolean {
+  const env = process.env.VERCEL_ENV || process.env.VERCEL_TARGET_ENV;
+  return env === "production" && !databaseUrl();
+}
+
 export function isDemo(): boolean {
-  return !databaseUrl() && !process.env.DB_LOCAL_DIR;
+  return !databaseUrl() && !process.env.DB_LOCAL_DIR && !missingProductionDb();
 }
 
 async function pglite(dir?: string): Promise<Db> {
@@ -43,7 +50,11 @@ async function pglite(dir?: string): Promise<Db> {
   }
   const db = drizzle(client, { schema }) as unknown as Db;
   const { rows } = await client.query<{ n: number }>(`SELECT count(*)::int AS n FROM users`);
-  if (rows[0].n === 0) {
+  if (missingProductionDb()) {
+    // in produzione i dati di prova non entrano mai: solo listino e modelli dei messaggi
+    const { ensureBaseData } = await import("./base-data");
+    await ensureBaseData(db);
+  } else if (rows[0].n === 0) {
     const { seed } = await import("./seed");
     await seed(db);
   }

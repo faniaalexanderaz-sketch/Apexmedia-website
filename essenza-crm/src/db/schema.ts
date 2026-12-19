@@ -309,6 +309,45 @@ export const birthdayGifts = pgTable(
   (t) => [uniqueIndex("birthday_gifts_client_year_idx").on(t.clientId, t.year)],
 );
 
+/** Appuntamento prenotato (futuro). Quando la cliente arriva si registra la visita. */
+export const appointments = pgTable(
+  "appointments",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    clientId: uuid("client_id").notNull().references(() => clients.id, { onDelete: "cascade" }),
+    startsAt: ts("starts_at").notNull(),
+    durationMin: integer("duration_min").notNull().default(60),
+    treatmentId: uuid("treatment_id").references(() => treatments.id, { onDelete: "set null" }),
+    staffId: uuid("staff_id").references(() => staff.id, { onDelete: "set null" }),
+    /** prenotato · arrivato · annullato · non_venuto */
+    status: text("status").notNull().default("prenotato"),
+    notes: text("notes"),
+    /** quando è stato mandato il promemoria WhatsApp */
+    reminderSentAt: ts("reminder_sent_at"),
+    visitId: uuid("visit_id"),
+    createdBy: text("created_by").references(() => users.id, { onDelete: "set null" }),
+    createdAt: ts("created_at").notNull().defaultNow(),
+    updatedAt: ts("updated_at").notNull().defaultNow(),
+  },
+  (t) => [index("appointments_starts_idx").on(t.startsAt), index("appointments_client_idx").on(t.clientId)],
+);
+
+/** Messaggi WhatsApp aperti dal gestionale: servono a segnare "già mandato" nelle liste. */
+export const messageLog = pgTable(
+  "message_log",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    clientId: uuid("client_id").notNull().references(() => clients.id, { onDelete: "cascade" }),
+    /** chiave del modello (promemoria, compleanno, ci_manchi…) o "libero" */
+    templateKey: text("template_key").notNull(),
+    /** a cosa si riferisce (id appuntamento, pacchetto, buono, anno del compleanno…) */
+    ref: text("ref"),
+    userId: text("user_id").references(() => users.id, { onDelete: "set null" }),
+    sentAt: ts("sent_at").notNull().defaultNow(),
+  },
+  (t) => [index("message_log_client_idx").on(t.clientId, t.templateKey), index("message_log_sent_idx").on(t.sentAt)],
+);
+
 export type Client = typeof clients.$inferSelect;
 export type Visit = typeof visits.$inferSelect;
 export type Treatment = typeof treatments.$inferSelect;
@@ -318,3 +357,4 @@ export type Package = typeof packages.$inferSelect;
 export type LoyaltyCard = typeof loyaltyCards.$inferSelect;
 export type MessageTemplate = typeof messageTemplates.$inferSelect;
 export type User = typeof users.$inferSelect;
+export type Appointment = typeof appointments.$inferSelect;

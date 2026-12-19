@@ -6,7 +6,8 @@
 import { hashPassword } from "better-auth/crypto";
 import { ensureBaseData } from "./base-data";
 import type { Db } from "./index";
-import { accounts, birthdayGifts, clients, giftVouchers, loyaltyCards, packages, staff, treatments, users, visits } from "./schema";
+import { fromLocalInput } from "@/lib/format";
+import { accounts, appointments, birthdayGifts, clients, giftVouchers, loyaltyCards, packages, staff, treatments, users, visits } from "./schema";
 import { normalizePhone } from "@/lib/phone";
 import { buildSearchText } from "@/lib/search";
 
@@ -56,7 +57,7 @@ function rng(seed: number) {
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 
 export async function seed(db: Db) {
-  if (process.env.VERCEL_ENV === "production" && (process.env.DATABASE_URL || process.env.POSTGRES_URL)) {
+  if (process.env.VERCEL_ENV === "production" || process.env.VERCEL_TARGET_ENV === "production") {
     throw new Error("Seed bloccato: non si caricano dati di prova nel database di produzione.");
   }
   const r = rng(20261218);
@@ -232,4 +233,22 @@ export async function seed(db: Db) {
     { clientId: inserted[0].id, year: yearOf(0), status: "pronto", note: "Campioncino di olio al gelsomino" },
     { clientId: inserted[1].id, year: yearOf(1), status: "da_fare", note: null },
   ]);
+
+  // Appuntamenti: oggi, domani e dopodomani (ora di Roma)
+  const romeDay = (offset: number) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date(now.getTime() + offset * DAY));
+  const staffRows = await db.select().from(staff);
+  const plan: [number, string, number, number][] = [
+    [0, "10:00", 2, 0],
+    [0, "15:00", 7, 1],
+    [0, "17:30", 12, 4],
+    [1, "11:00", 3, 2],
+    [1, "16:00", 18, 0],
+    [2, "14:00", 25, 3],
+  ];
+  await db.insert(appointments).values(
+    plan.map(([d, time, ci, ti]) => {
+      const t = listino[ti % listino.length];
+      return { clientId: inserted[ci].id, startsAt: fromLocalInput(`${romeDay(d)}T${time}`), durationMin: t.durationMin, treatmentId: t.id, staffId: staffRows[ci % staffRows.length]?.id ?? null };
+    }),
+  );
 }

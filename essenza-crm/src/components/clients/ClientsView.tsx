@@ -134,7 +134,7 @@ export function ClientsView({ rows, tags, archived }: { rows: ClientRow[]; tags:
             {activeFilters ? <span className="num">{activeFilters}</span> : null}
           </Button>
         </div>
-        <div role="radiogroup" aria-label={tb("clients.sortBy")} className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0">
+        <div role="radiogroup" aria-label={tb("clients.sortBy")} className="relative -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0">
           {quickSorts.map((o) => (
             <button
               key={o.v}

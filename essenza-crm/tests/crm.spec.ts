@@ -7,6 +7,7 @@ const unique = Date.now().toString().slice(-6);
 const phone = `347 ${unique.slice(0, 3)} ${unique.slice(3)}0`;
 const firstName = "Prova";
 const lastName = `Test${unique}`;
+const SKIP = /^Non ora/;
 
 async function asAdmin(page: Page) {
   await page.goto("/", { waitUntil: "networkidle" });
@@ -102,6 +103,51 @@ test.describe("lavoro quotidiano", () => {
     await expect(page.getByText(`Regalo per ${firstName} pronto`)).toBeVisible();
     await page.reload({ waitUntil: "networkidle" });
     await expect(page.locator("li").filter({ hasText: lastName }).getByRole("radio", { name: "Pronto" })).toHaveAttribute("aria-checked", "true");
+  });
+
+  test("appuntamento: prenotare, promemoria WhatsApp, è arrivata", async ({ page, context }) => {
+    // WhatsApp si apre in una nuova scheda: qui la chiudiamo subito
+    context.on("page", (p) => void p.close());
+    await asAdmin(page);
+    await page.getByRole("button", { name: /^Aggiungi$/ }).first().click();
+    await page.getByRole("dialog").getByRole("button", { name: /Nuovo appuntamento/ }).click();
+    const sheet = page.getByRole("dialog", { name: "Nuovo appuntamento" });
+    await sheet.getByRole("textbox").first().fill(lastName);
+    await sheet.getByRole("button", { name: new RegExp(lastName) }).first().click();
+    await sheet.getByRole("radio", { name: "Domani", exact: true }).click();
+    await sheet.getByRole("radio", { name: "11:00" }).click();
+    await sheet.getByRole("button", { name: /Salva appuntamento/ }).click();
+    await expect(sheet.getByText("Appuntamento salvato")).toBeVisible();
+    await expect(sheet.getByRole("link", { name: /Manda su WhatsApp/ })).toHaveAttribute("href", /wa\.me\/39347.*conferm/);
+    await sheet.getByRole("button", { name: "Fatto" }).click();
+
+    // il giorno prima: nella pagina Messaggi c'è il promemoria da mandare
+    await page.goto("/messaggi?lista=promemoria", { waitUntil: "networkidle" });
+    const row = page.locator("li").filter({ hasText: lastName });
+    await expect(row).toBeVisible();
+    await row.getByRole("link", { name: /Manda su WhatsApp/ }).click();
+    await expect(row.getByRole("link", { name: /Mandato/ })).toBeVisible();
+    await page.reload({ waitUntil: "networkidle" });
+    await expect(page.locator("li").filter({ hasText: lastName }).getByRole("link", { name: /Mandato/ })).toBeVisible();
+
+    // spostato a oggi: "È arrivata" apre la visita già compilata
+    await page.goto("/appuntamenti", { waitUntil: "networkidle" });
+    const appt = page.locator("li").filter({ hasText: lastName });
+    await appt.getByRole("button", { name: "Altro" }).click();
+    await page.getByRole("button", { name: "Modifica appuntamento" }).click();
+    const edit = page.getByRole("dialog", { name: "Modifica appuntamento" });
+    await edit.getByRole("radio", { name: "Oggi", exact: true }).click();
+    await edit.getByRole("textbox", { name: "Altra ora" }).fill("09:00");
+    await edit.getByRole("radiogroup", { name: "Trattamento" }).getByRole("radio").first().click();
+    await edit.getByRole("button", { name: /Salva appuntamento/ }).click();
+    await expect(page.getByText("Appuntamento modificato")).toBeVisible();
+    await page.locator("li").filter({ hasText: lastName }).getByRole("button", { name: /È arrivata/ }).click();
+    const visit = page.getByRole("dialog", { name: "Registra visita" });
+    await visit.getByRole("button", { name: /Salva la visita/ }).click();
+    await expect(visit.getByText("Visita registrata")).toBeVisible();
+    await visit.getByRole("button", { name: SKIP }).first().click();
+    await page.goto("/appuntamenti", { waitUntil: "networkidle" });
+    await expect(page.locator("li").filter({ hasText: lastName }).getByText("È venuta")).toBeVisible();
   });
 });
 

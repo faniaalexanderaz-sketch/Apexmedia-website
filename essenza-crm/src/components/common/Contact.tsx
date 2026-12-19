@@ -1,5 +1,5 @@
 "use client";
-import { MessageCircle, Phone } from "lucide-react";
+import { Check, MessageCircle, Phone } from "lucide-react";
 import { useLang } from "@/components/i18n/LangProvider";
 import { T } from "@/components/i18n/T";
 import { fillTemplate, waLink, type TemplateVars } from "@/lib/whatsapp";
@@ -12,12 +12,18 @@ export function WaButton({
   vars,
   marketingConsent,
   variant = "full",
+  onSent,
+  sent,
 }: {
   phone: string | null;
   template?: TemplateLite | null;
   vars?: TemplateVars;
   marketingConsent?: boolean;
-  variant?: "full" | "icon";
+  variant?: "full" | "icon" | "big";
+  /** chiamato quando si apre WhatsApp (per segnare "già mandato") */
+  onSent?: () => void;
+  /** già mandato: il tasto diventa grigio con la spunta */
+  sent?: boolean;
 }) {
   const { tb, mode } = useLang();
   if (!phone) return null;
@@ -36,8 +42,23 @@ export function WaButton({
   const preview = template ? `${text}${mode !== "it" && template.bodyZh ? `\n\n${fillTemplate(template.bodyZh, vars ?? {})}` : ""}` : undefined;
   if (variant === "icon") {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={preview ?? label} className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ok hover:bg-ok-soft">
+      <a href={href} target="_blank" rel="noopener noreferrer" onClick={onSent} aria-label={label} title={preview ?? label} className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ok hover:bg-ok-soft">
         <MessageCircle size={19} strokeWidth={1.5} />
+      </a>
+    );
+  }
+  if (variant === "big") {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={onSent}
+        title={preview}
+        className={`inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full px-5 py-2 text-[15px] font-medium transition-colors ${sent ? "border border-line bg-sunk text-ink-2" : "on-ok bg-ok hover:opacity-90"}`}
+      >
+        {sent ? <Check size={18} strokeWidth={1.8} aria-hidden="true" /> : <MessageCircle size={18} strokeWidth={1.7} aria-hidden="true" />}
+        <T k={sent ? "whatsapp.sentAgain" : "whatsapp.send"} variant="compact" />
       </a>
     );
   }
@@ -46,10 +67,11 @@ export function WaButton({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={onSent}
       title={preview}
-      className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-ok/30 bg-ok-soft px-3.5 py-1.5 text-[13px] font-medium text-ok transition-colors hover:border-ok/60"
+      className={`inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors ${sent ? "border-line bg-sunk text-ink-2" : "border-ok/30 bg-ok-soft text-ok hover:border-ok/60"}`}
     >
-      <MessageCircle size={16} strokeWidth={1.6} aria-hidden="true" />
+      {sent ? <Check size={16} strokeWidth={1.7} aria-hidden="true" /> : <MessageCircle size={16} strokeWidth={1.6} aria-hidden="true" />}
       {template ? (
         mode === "dual" ? (
           <span className="bi bi-stack">

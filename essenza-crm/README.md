@@ -21,6 +21,8 @@ Vercel Blob (allegati e backup) · Framer Motion · next-intl.
 | Pagina privacy | `src/content/privacy.ts` |
 | Guida all'uso dentro l'app (`/guida`) | `src/content/guida.ts` (cinese + italiano, un passo per riga) |
 | Compleanni e regali (`/compleanni`) | `src/components/birthdays/`, tabella `birthday_gifts`, azioni in `src/lib/actions/birthdays.ts` |
+| Appuntamenti (`/appuntamenti`) | `src/components/appointments/`, tabella `appointments`, azioni in `src/lib/actions/appointments.ts`; "È arrivata" apre Registra visita con `appointmentId` |
+| Messaggi WhatsApp pronti (`/messaggi`) | `src/components/messages/MessagesView.tsx`, liste in `messagesData()` di `queries.ts`; "già mandato" dalla tabella `message_log` |
 | Tasto "+" (aggiungi tutto) e menu "Altro" del telefono | `src/components/shell/QuickAdd.tsx` |
 | Listino di partenza, modelli WhatsApp | `src/db/base-data.ts` (poi si cambiano da Impostazioni) |
 | Tabelle | `src/db/schema.ts`, migrazioni in `drizzle/` |
@@ -71,7 +73,10 @@ password `essenza-demo-2026`.
 | `ADMIN_EMAIL` | email di Alex | solo per il primo accesso: crea l'admin se non c'è nessun utente |
 | `ADMIN_PASSWORD` | almeno 10 caratteri | da cambiare dopo il primo accesso; poi le due variabili si possono togliere |
 
-Senza `DATABASE_URL` l'app gira in **modalità demo** (banner in alto, dati che si azzerano).
+Senza `DATABASE_URL` l'app gira in **modalità demo** (banner in alto, dati che si azzerano), ma SOLO in anteprima
+e in locale. In **produzione** (`VERCEL_ENV=production`) senza database l'app non parte: la pagina di accesso dice
+"database non collegato" e i dati di prova non vengono mai caricati. Con il database parte vuota: solo listino,
+modelli dei messaggi e il primo admin da `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
 
 ## Backup
 

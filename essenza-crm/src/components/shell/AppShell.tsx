@@ -1,5 +1,5 @@
 "use client";
-import { BookOpen, Cake, ChartColumn, Gift, House, LogOut, Menu, Plus, Search, Settings, UsersRound, CalendarDays } from "lucide-react";
+import { BookOpen, Cake, CalendarClock, ChartColumn, Gift, House, LogOut, Menu, MessageCircle, Plus, Search, Settings, UsersRound, CalendarDays } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
@@ -14,8 +14,9 @@ import { ClientFormSheet } from "@/components/clients/ClientFormSheet";
 import { VisitSheet } from "@/components/visits/VisitSheet";
 import { VoucherSheet } from "@/components/vouchers/VoucherSheet";
 import { AddBirthdaySheet } from "@/components/birthdays/AddBirthdaySheet";
+import { AppointmentSheet } from "@/components/appointments/AppointmentSheet";
 import { MoreSheet, QuickAddSheet, type QuickAction } from "./QuickAdd";
-import { AppContext, type AppCtx } from "./AppContext";
+import { AppContext, type AppCtx, type AppointmentLite } from "./AppContext";
 import { LangSwitch } from "./LangSwitch";
 import { SearchPalette } from "./SearchPalette";
 import { ServiceWorker } from "./ServiceWorker";
@@ -23,16 +24,19 @@ import { ServiceWorker } from "./ServiceWorker";
 type NavItem = { href: string; k: string; short: string; icon: typeof House; money?: boolean };
 const NAV: NavItem[] = [
   { href: "/", k: "nav.home", short: "nav.short.home", icon: House },
+  { href: "/appuntamenti", k: "nav.appointments", short: "nav.short.appointments", icon: CalendarClock },
   { href: "/clienti", k: "nav.clients", short: "nav.short.clients", icon: UsersRound },
-  { href: "/visite", k: "nav.visits", short: "nav.short.visits", icon: CalendarDays },
+  { href: "/messaggi", k: "nav.messages", short: "nav.short.messages", icon: MessageCircle },
   { href: "/compleanni", k: "nav.birthdays", short: "nav.short.birthdays", icon: Cake },
+  { href: "/visite", k: "nav.visits", short: "nav.short.visits", icon: CalendarDays },
   { href: "/buoni", k: "nav.vouchers", short: "nav.short.vouchers", icon: Gift },
   { href: "/statistiche", k: "nav.stats", short: "nav.short.stats", icon: ChartColumn, money: true },
   { href: "/guida", k: "nav.guide", short: "nav.short.guide", icon: BookOpen },
 ];
-/** Barra in basso sul telefono: 2 voci, il tasto +, 2 voci */
-const TAB_LEFT = ["/", "/clienti"];
-const TAB_RIGHT = ["/compleanni"];
+/** Barra in basso sul telefono: Home, Appuntamenti, il tasto +, Clienti, Altro */
+const TAB_LEFT = ["/", "/appuntamenti"];
+const TAB_RIGHT = ["/clienti"];
+const IN_MORE = ["/messaggi", "/compleanni", "/visite", "/buoni", "/statistiche", "/guida", "/impostazioni"];
 
 export function AppShell({ user, refData, demo, children }: { user: SessionUser; refData: RefData; demo: boolean; children: ReactNode }) {
   return (
@@ -56,7 +60,8 @@ function Shell({ user, refData, demo, children }: { user: SessionUser; refData: 
   const path = usePathname();
   const router = useRouter();
   const { tb } = useLang();
-  const [visit, setVisit] = useState<{ open: boolean; clientId?: string; status?: "completata" | "no_show"; key: number }>({ open: false, key: 0 });
+  const [visit, setVisit] = useState<{ open: boolean; clientId?: string; status?: "completata" | "no_show"; appointment?: { id: string; treatmentId: string | null; staffId: string | null }; key: number }>({ open: false, key: 0 });
+  const [appt, setAppt] = useState<{ open: boolean; clientId?: string; appointment?: AppointmentLite; key: number }>({ open: false, key: 0 });
   const [newClient, setNewClient] = useState<{ open: boolean; phone?: string; name?: string; onCreated?: (id: string, name: string) => void; key: number }>({ open: false, key: 0 });
   const [search, setSearch] = useState(false);
   const [quick, setQuick] = useState(false);
@@ -66,7 +71,8 @@ function Shell({ user, refData, demo, children }: { user: SessionUser; refData: 
   const canSeeMoney = user.role !== "operatrice";
   const nav = NAV.filter((n) => !n.money || canSeeMoney);
 
-  const openVisit = useCallback<AppCtx["openVisit"]>((o) => setVisit((v) => ({ open: true, clientId: o?.clientId, status: o?.status, key: v.key + 1 })), []);
+  const openVisit = useCallback<AppCtx["openVisit"]>((o) => setVisit((v) => ({ open: true, clientId: o?.clientId, status: o?.status, appointment: o?.appointment, key: v.key + 1 })), []);
+  const openAppointment = useCallback<AppCtx["openAppointment"]>((o) => setAppt((v) => ({ open: true, clientId: o?.clientId, appointment: o?.appointment, key: v.key + 1 })), []);
   const openNewClient = useCallback<AppCtx["openNewClient"]>((o) => setNewClient((v) => ({ open: true, phone: o?.phone, name: o?.name, onCreated: o?.onCreated, key: v.key + 1 })), []);
   const openSearch = useCallback((q?: string) => {
     setSearchQ(q ?? "");
@@ -93,10 +99,14 @@ function Shell({ user, refData, demo, children }: { user: SessionUser; refData: 
     return () => window.removeEventListener("keydown", onKey);
   }, [openNewClient, openVisit, openSearch]);
 
-  const ctx = useMemo<AppCtx>(() => ({ user, ref: refData, demo, canSeeMoney, openVisit, openNewClient, openSearch }), [user, refData, demo, canSeeMoney, openVisit, openNewClient, openSearch]);
+  const ctx = useMemo<AppCtx>(
+    () => ({ user, ref: refData, demo, canSeeMoney, openVisit, openAppointment, openNewClient, openSearch }),
+    [user, refData, demo, canSeeMoney, openVisit, openAppointment, openNewClient, openSearch],
+  );
 
   const pick = (a: QuickAction) => {
-    if (a === "visit") openVisit();
+    if (a === "appointment") openAppointment();
+    else if (a === "visit") openVisit();
     else if (a === "client") openNewClient();
     else setExtra((x) => ({ kind: a, key: x.key + 1 }));
   };
@@ -205,7 +215,7 @@ function Shell({ user, refData, demo, children }: { user: SessionUser; refData: 
           {children}
         </main>
 
-        {/* Tab bar (iPhone): Home, Clienti, +, Compleanni, Altro */}
+        {/* Tab bar (iPhone): Home, Appuntamenti, +, Clienti, Altro */}
         <nav className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper lg:hidden" aria-label={tb("nav.main")}>
           <ul className="flex items-stretch">
             {TAB_LEFT.map((h) => <TabLink key={h} item={NAV.find((n) => n.href === h)!} active={isActive(path, h)} />)}
@@ -219,7 +229,7 @@ function Shell({ user, refData, demo, children }: { user: SessionUser; refData: 
               <button
                 type="button"
                 onClick={() => setMore(true)}
-                className={`flex min-h-14 w-full flex-col items-center justify-center gap-0.5 px-1 pt-1.5 ${["/visite", "/buoni", "/statistiche", "/guida", "/impostazioni"].some((h) => isActive(path, h)) ? "text-pine-ink" : "text-ink-2"}`}
+                className={`flex min-h-14 w-full flex-col items-center justify-center gap-0.5 px-1 pt-1.5 ${IN_MORE.some((h) => isActive(path, h)) ? "text-pine-ink" : "text-ink-2"}`}
               >
                 <Menu size={22} strokeWidth={1.5} aria-hidden="true" />
                 <T k="nav.more" variant="compact" className="max-w-full truncate text-[11px] font-medium leading-tight" />
@@ -234,7 +244,8 @@ function Shell({ user, refData, demo, children }: { user: SessionUser; refData: 
       <MoreSheet open={more} onClose={() => setMore(false)} canSeeMoney={canSeeMoney} onLogout={logout} />
       {extra.kind === "birthday" ? <AddBirthdaySheet key={`b${extra.key}`} open onClose={() => setExtra((x) => ({ ...x, kind: null }))} /> : null}
       {extra.kind === "voucher" ? <VoucherSheet key={`g${extra.key}`} open onClose={() => setExtra((x) => ({ ...x, kind: null }))} /> : null}
-      <VisitSheet key={`v${visit.key}`} open={visit.open} initialClientId={visit.clientId} initialStatus={visit.status} onClose={() => setVisit((v) => ({ ...v, open: false }))} />
+      <VisitSheet key={`v${visit.key}`} open={visit.open} initialClientId={visit.clientId} initialStatus={visit.status} appointment={visit.appointment} onClose={() => setVisit((v) => ({ ...v, open: false }))} />
+      {appt.key > 0 ? <AppointmentSheet key={`a${appt.key}`} open={appt.open} initialClientId={appt.clientId} appointment={appt.appointment} onClose={() => setAppt((v) => ({ ...v, open: false }))} /> : null}
       <ClientFormSheet
         key={`c${newClient.key}`}
         open={newClient.open}

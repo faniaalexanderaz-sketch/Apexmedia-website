@@ -38,7 +38,7 @@ export function ClientPicker({ label, value, onChange, optional }: { label: stri
         </div>
       ) : (
         <div>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tb("visits.searchClient")} className={controlClass} autoComplete="off" aria-label={tb(label)} />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tb("visits.searchClient")} className={controlClass} autoComplete="off" aria-label={tb(label || "fields.client")} />
           {res.length ? (
             <ul className="mt-1 divide-y divide-line rounded-md border border-line bg-surface">
               {res.map((c) => (

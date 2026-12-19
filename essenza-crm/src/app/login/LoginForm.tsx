@@ -12,11 +12,27 @@ import type { LangMode } from "@/lib/enums";
 
 type Demo = { users: { email: string; role: string; name: string }[]; password: string } | null;
 
-export function LoginForm({ initialLang, demo }: { initialLang: LangMode; demo: Demo }) {
+export function LoginForm({ initialLang, demo, noDatabase }: { initialLang: LangMode; demo: Demo; noDatabase?: boolean }) {
   return (
     <LangProvider initial={initialLang} persist={false}>
-      <Inner demo={demo} />
+      {noDatabase ? <NoDatabase /> : <Inner demo={demo} />}
     </LangProvider>
+  );
+}
+
+/** Produzione senza database: nessun accesso finché Apex Media non collega Neon. */
+function NoDatabase() {
+  return (
+    <main className="pt-safe pb-safe flex min-h-dvh items-center justify-center px-5 py-10">
+      <div className="w-full max-w-[420px]">
+        <h1 className="text-[26px] font-semibold tracking-tight">Essenza d&apos;Oriente</h1>
+        <p lang="zh-CN" className="mt-1 text-[13px] tracking-[0.25em] text-brass-ink">东方之心养生馆</p>
+        <div className="mt-8 rounded-2xl border border-line bg-surface p-5">
+          <h2 className="text-[17px] font-semibold"><T k="setup.noDbTitle" /></h2>
+          <p className="mt-2 text-[14.5px] text-ink-2"><T k="setup.noDbBody" /></p>
+        </div>
+      </div>
+    </main>
   );
 }
 

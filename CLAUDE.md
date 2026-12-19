@@ -518,3 +518,7 @@ link wa.me, sempre in italiano, promozioni solo con consenso. Test: `npm run bui
 Progetto Vercel `essenza-crm` (root directory `essenza-crm`, regione fra1), online su essenza-crm-eight.vercel.app.
 Tasti a pillola (`rounded-full`) ovunque; tasto "+" unico per aggiungere (`shell/QuickAdd.tsx`); pagina
 `/compleanni` con regalo per anno (tabella `birthday_gifts`); guida in app `/guida` con testi in `src/content/guida.ts`.
+Appuntamenti `/appuntamenti` (tabella `appointments`, "È arrivata" → Registra visita già compilata) e Messaggi WhatsApp
+pronti `/messaggi` (promemoria di domani, compleanni, clienti fedeli che non tornano, da richiamare, pacchetti quasi
+finiti/in scadenza, buoni, grazie; "già mandato" in `message_log`). Barra del telefono: Home, Appuntamenti, +, Clienti,
+Altro. In produzione senza database l'app NON parte (avviso "database non collegato"): mai dati di prova.

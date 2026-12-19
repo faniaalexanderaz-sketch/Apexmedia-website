@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ClientCard } from "@/components/clients/ClientCard";
 import { blobEnabled } from "@/lib/server/blob";
-import { getClientCard, getClientLog, getTemplates } from "@/lib/server/queries";
+import { getClientCard, getClientLog, getTemplates, nextAppointmentsForClient } from "@/lib/server/queries";
 import { requirePageUser } from "@/lib/server/session";
 
 export const metadata: Metadata = { title: "客户资料 · Scheda cliente" };
@@ -13,7 +13,7 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
   const user = await requirePageUser();
   const { id } = await params;
   if (!UUID.test(id)) notFound();
-  const [card, templates, log] = await Promise.all([getClientCard(id), getTemplates(), user.role === "admin" ? getClientLog(id) : Promise.resolve(null)]);
+  const [card, templates, log, appointments] = await Promise.all([getClientCard(id), getTemplates(), user.role === "admin" ? getClientLog(id) : Promise.resolve(null), nextAppointmentsForClient(id)]);
   if (!card) notFound();
   return (
     <ClientCard
@@ -21,6 +21,7 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
       templates={templates.map(({ id: _i, updatedAt: _u, ...t }) => t)}
       log={log?.map((l) => ({ ...l, createdAt: l.createdAt.toISOString() })) ?? null}
       uploads={blobEnabled()}
+      appointments={appointments}
     />
   );
 }

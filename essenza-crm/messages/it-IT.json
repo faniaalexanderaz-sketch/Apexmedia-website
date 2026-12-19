@@ -1,5 +1,52 @@
 {
   "_come_modificare": "Come modificare un testo: trova la chiave (es. home.recontact.title) e cambia solo il testo tra virgolette, non la chiave. Le parti tra graffe come {name} sono variabili: lasciale. Le chiavi devono essere le stesse in zh-CN.json e it-IT.json: controlla con npm run check:i18n.",
+  "appointments": {
+    "afterTomorrow": "Dopodomani",
+    "another": "Aggiungine un altro",
+    "arrived": "È arrivata",
+    "book": "Prenota",
+    "cancel": "Annulla appuntamento",
+    "cancelConfirm": "Annullare l'appuntamento di {name}?",
+    "cancelConfirmBody": "L'appuntamento sparisce dall'elenco.",
+    "cancelled": "Appuntamento annullato",
+    "edit": "Modifica appuntamento",
+    "emptyDay": "Nessun appuntamento in questo giorno.",
+    "emptyPast": "Nessun appuntamento negli ultimi 30 giorni.",
+    "markedNoShow": "Segnato: non è venuta",
+    "new": "Nuovo appuntamento",
+    "newClient": "Prima volta? Aggiungi il nuovo cliente",
+    "next": "Prossimi appuntamenti",
+    "noShow": "Non è venuta",
+    "noTreatment": "Trattamento da decidere",
+    "otherDay": "Altro giorno",
+    "otherTime": "Altra ora",
+    "pastTitle": "Appuntamenti passati",
+    "pickClient": "Scegli il cliente",
+    "pickTime": "Scegli l'ora",
+    "restore": "Rimetti in agenda",
+    "save": "Salva appuntamento",
+    "saved": "Appuntamento salvato",
+    "sendConfirmQuestion": "Vuoi mandare la conferma al cliente su WhatsApp?",
+    "status": {
+      "annullato": "Annullato",
+      "arrivato": "È venuta",
+      "non_venuto": "Non è venuta",
+      "prenotato": "Prenotato"
+    },
+    "step": {
+      "day": "2. Che giorno?",
+      "staff": "5. Con chi?",
+      "time": "3. A che ora?",
+      "treatment": "4. Che trattamento?",
+      "who": "1. Chi viene?"
+    },
+    "title": "Appuntamenti",
+    "today": "Oggi",
+    "tomorrow": "Domani",
+    "updated": "Appuntamento modificato",
+    "viewNext": "Prossimi",
+    "viewPast": "Ultimi 30 giorni"
+  },
   "auth": {
     "demoHint": "Visibili solo nell'anteprima, non esistono in produzione",
     "demoTitle": "Account di prova",
@@ -171,6 +218,7 @@
     "demoBanner": "Modalità demo: dati di prova, si azzerano al riavvio",
     "done": "Fatto",
     "edit": "Modifica",
+    "more": "Altro",
     "optional": "Facoltativo",
     "remove": "Rimuovi",
     "save": "Salva",
@@ -352,13 +400,23 @@
     },
     "latest": {
       "empty": "Ancora nessuna visita registrata.",
-      "title": "Ultime 10 visite"
+      "title": "Ultime visite"
     },
     "recontact": {
       "daysAgo": "{n} giorni fa",
       "empty": "Tutti i clienti sono venuti di recente.",
       "subtitle": "Assenti da più di {days} giorni, per spesa",
       "title": "Da ricontattare"
+    },
+    "today": {
+      "all": "Tutti gli appuntamenti",
+      "empty": "Oggi non ci sono appuntamenti.",
+      "title": "Appuntamenti di oggi"
+    },
+    "todo": {
+      "all": "Tutti i messaggi",
+      "empty": "Oggi hai mandato tutti i messaggi.",
+      "title": "Messaggi da mandare oggi"
     }
   },
   "import": {
@@ -403,6 +461,7 @@
       "update": "Modificato"
     },
     "entity": {
+      "appointment": "Appuntamento",
       "attachment": "Allegato",
       "backup": "Backup",
       "client": "Scheda cliente",
@@ -442,19 +501,101 @@
     "title": "Carta fedeltà",
     "toNext": "{n, plural, one {Manca # timbro al premio} other {Mancano # timbri al premio}}"
   },
+  "messages": {
+    "allDone": "Fatto: li hai mandati tutti.",
+    "emptyMessage": "Messaggio vuoto (lo scrivi tu)",
+    "expires": "scade il {date}",
+    "freeNote": "I messaggi partono sempre in italiano. Quelli promozionali solo a chi ha dato il consenso.",
+    "howItWorks": "Tocca il tasto verde: si apre WhatsApp con il messaggio già scritto in italiano. Tu premi solo Invia. Quelli già mandati diventano grigi.",
+    "left": "{n, plural, one {resta # seduta} other {restano # sedute}}",
+    "list": {
+      "buono_scadenza": {
+        "empty": "Nessun buono in scadenza.",
+        "hint": "Buoni non ancora usati che scadono entro 30 giorni.",
+        "home": "Buoni in scadenza",
+        "short": "Buoni in scadenza",
+        "title": "Buoni regalo in scadenza"
+      },
+      "compleanno": {
+        "empty": "Nessun compleanno questa settimana.",
+        "hint": "Clienti che compiono gli anni oggi e nei prossimi 7 giorni.",
+        "home": "Auguri di compleanno",
+        "short": "Compleanni",
+        "title": "Manda gli auguri"
+      },
+      "grazie": {
+        "empty": "Nessuna visita registrata oggi e ieri.",
+        "hint": "Clienti venuti oggi e ieri. Un grazie e tornano più volentieri.",
+        "home": "Grazie della visita",
+        "short": "Grazie della visita",
+        "title": "Ringrazia chi è venuto"
+      },
+      "pacchetto_finito": {
+        "empty": "Nessun pacchetto quasi finito.",
+        "hint": "Pacchetti con 1 o 2 sedute rimaste. Chiedi se vuole rinnovarlo.",
+        "home": "Pacchetti quasi finiti",
+        "short": "Pacchetti quasi finiti",
+        "title": "Pacchetti quasi finiti"
+      },
+      "pacchetto_scadenza": {
+        "empty": "Nessun pacchetto in scadenza.",
+        "hint": "Scadono entro 30 giorni e hanno ancora sedute. Ricorda al cliente di usarle.",
+        "home": "Pacchetti in scadenza",
+        "short": "Pacchetti in scadenza",
+        "title": "Pacchetti in scadenza"
+      },
+      "promemoria": {
+        "empty": "Domani non ci sono appuntamenti.",
+        "hint": "Clienti con appuntamento domani. Un promemoria e non se lo dimenticano.",
+        "home": "Promemoria per domani",
+        "short": "Appuntamenti di domani",
+        "title": "Ricorda l'appuntamento di domani"
+      },
+      "richiamo": {
+        "empty": "Tutti i clienti sono venuti di recente.",
+        "hint": "Non vengono da più di {days} giorni (i giorni si cambiano in Impostazioni).",
+        "home": "Clienti da richiamare",
+        "short": "Da tanto non vengono",
+        "title": "Clienti che non vengono da tanto"
+      },
+      "rischio": {
+        "empty": "Bene: i clienti fedeli vengono come sempre.",
+        "hint": "Venivano spesso (3 volte o più) e adesso sono in ritardo rispetto al solito. Manda un messaggio \"ci manca\".",
+        "home": "Clienti fedeli che non tornano",
+        "short": "Clienti che non tornano",
+        "title": "Clienti fedeli che non vengono più"
+      },
+      "scrivi": {
+        "hint": "Scegli il cliente e il messaggio, poi tocca il tasto verde.",
+        "short": "Scrivi a un cliente",
+        "title": "Scrivi a un cliente"
+      }
+    },
+    "noPhone": "Nessun numero di telefono",
+    "promoNote": "Messaggio promozionale: si manda solo a chi ha dato il consenso.",
+    "step": {
+      "which": "2. Quale messaggio?",
+      "who": "1. A chi scrivi?"
+    },
+    "title": "Messaggi WhatsApp"
+  },
   "nav": {
+    "appointments": "Appuntamenti",
     "birthdays": "Compleanni e regali",
     "clients": "Clienti",
     "guide": "Guida",
     "home": "Home",
     "main": "Navigazione principale",
+    "messages": "Messaggi WhatsApp",
     "more": "Altro",
     "settings": "Impostazioni",
     "short": {
+      "appointments": "Appuntam.",
       "birthdays": "Compleanni",
       "clients": "Clienti",
       "guide": "Guida",
       "home": "Home",
+      "messages": "Messaggi",
       "stats": "Statistiche",
       "visits": "Visite",
       "vouchers": "Buoni"
@@ -528,6 +669,8 @@
     "themeTitle": "Aspetto"
   },
   "quick": {
+    "appointment": "Nuovo appuntamento",
+    "appointmentHint": "Quando un cliente prenota",
     "birthday": "Aggiungi compleanno",
     "birthdayHint": "A un cliente che c'è già",
     "button": "Aggiungi",
@@ -594,6 +737,10 @@
     "treatmentsHint": "Il prezzo è quello proposto: alla visita si può cambiare. I trattamenti disattivati non compaiono nelle scelte, lo storico resta.",
     "users": "Utenti"
   },
+  "setup": {
+    "noDbBody": "Il database non è ancora collegato. Apex Media sta finendo la configurazione: poi potrai entrare.",
+    "noDbTitle": "Il gestionale si sta preparando"
+  },
   "stats": {
     "apply": "Mostra",
     "avgTicket": "Scontrino medio",
@@ -625,7 +772,7 @@
     "visits": "Visite"
   },
   "templates": {
-    "unknownVariable": "Variabile sconosciuta: usa solo nome, trattamento, data, centro, codice"
+    "unknownVariable": "Variabile sconosciuta: usa solo nome, trattamento, data, ora, centro, codice, pacchetto, sedute"
   },
   "users": {
     "active": "Può accedere",
@@ -735,6 +882,8 @@
     "noConsentHint": "Il cliente non ha dato il consenso ai messaggi promozionali",
     "open": "Apri WhatsApp",
     "preview": "Anteprima del messaggio",
+    "send": "Manda su WhatsApp",
+    "sentAgain": "Mandato · rimanda",
     "short": "WhatsApp"
   }
 }

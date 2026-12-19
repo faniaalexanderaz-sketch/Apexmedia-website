@@ -3,7 +3,7 @@ import { and, desc, eq, isNull, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getDb } from "@/db";
-import { clients, giftVouchers, loyaltyCards, packages, visits } from "@/db/schema";
+import { appointments, clients, giftVouchers, loyaltyCards, packages, visits } from "@/db/schema";
 import { PAYMENT_METHODS, VISIT_STATUSES } from "@/lib/enums";
 import { fromLocalInput } from "@/lib/format";
 import { isoDay } from "@/lib/server/dates";
@@ -26,6 +26,8 @@ const visitSchema = z.object({
   notes: z.string().trim().max(2000, "errors.tooLong").optional(),
   voucherCode: z.string().optional(),
   packageId: z.string().uuid().optional().or(z.literal("")),
+  /** appuntamento da cui arriva la cliente: diventa "arrivato" (o "non_venuto") */
+  appointmentId: z.string().uuid().optional().or(z.literal("")),
 });
 export type VisitInput = z.input<typeof visitSchema>;
 
@@ -75,6 +77,12 @@ export async function registerVisit(input: VisitInput): Promise<Result<{ id: str
           createdBy: u.id,
         })
         .returning({ id: visits.id });
+      if (d.appointmentId) {
+        await tx
+          .update(appointments)
+          .set({ status: d.status === "no_show" ? "non_venuto" : d.status === "annullata" ? "annullato" : "arrivato", visitId: row.id, updatedAt: new Date() })
+          .where(and(eq(appointments.id, d.appointmentId), eq(appointments.clientId, d.clientId)));
+      }
       if (voucherId) {
         await tx.update(giftVouchers).set({ redeemedAt: new Date(), redeemedVisitId: row.id }).where(eq(giftVouchers.id, voucherId));
         await logActivity(tx, u.id, "voucher", voucherId, "redeem", { clientId: d.clientId, visitId: row.id });

@@ -1,8 +1,9 @@
 "use client";
-import { Archive, ArchiveRestore, ArrowLeft, CalendarPlus, Gift, Minus, Pencil, Plus, Trash2, Undo2 } from "lucide-react";
+import { Archive, ArchiveRestore, ArrowLeft, CalendarClock, CalendarPlus, Gift, Minus, Pencil, Plus, Trash2, Undo2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
+import { AppointmentItem } from "@/components/appointments/AppointmentsView";
 import { Attachments } from "@/components/clients/Attachments";
 import { ClientFormSheet } from "@/components/clients/ClientFormSheet";
 import { SectionTitle, StatusBadge } from "@/components/common/Bits";
@@ -24,9 +25,9 @@ import { archiveClient, deleteClientForever, patchClientText } from "@/lib/actio
 import { addStamp, redeemReward, removeStamp } from "@/lib/actions/loyalty";
 import { adjustPackage, deletePackage } from "@/lib/actions/vouchers";
 import { LOYALTY_SIZE } from "@/lib/enums";
-import { daysBetween, fmtDate, fmtDateTime, fmtDayMonth, fmtMoney, todayISO } from "@/lib/format";
+import { daysBetween, fmtDate, fmtDateTime, fmtDayLabel, fmtDayMonth, fmtMoney, todayISO } from "@/lib/format";
 import { formatPhone } from "@/lib/phone";
-import type { getClientCard } from "@/lib/server/queries";
+import type { AppointmentRow, getClientCard } from "@/lib/server/queries";
 import { displayVoucherCode } from "@/lib/voucher-code";
 import { itDate } from "@/lib/whatsapp";
 
@@ -35,10 +36,10 @@ type LogRow = { id: string; action: string; entity: string; diff: unknown; creat
 
 const PAGE = 20;
 
-export function ClientCard({ data, templates, log, uploads }: { data: Data; templates: TemplateLite[]; log: LogRow[] | null; uploads: boolean }) {
+export function ClientCard({ data, templates, log, uploads, appointments }: { data: Data; templates: TemplateLite[]; log: LogRow[] | null; uploads: boolean; appointments: AppointmentRow[] }) {
   const { client: c, summary } = data;
   const { mode, tb } = useLang();
-  const { user, canSeeMoney, openVisit, ref } = useApp();
+  const { user, canSeeMoney, openVisit, openAppointment, ref } = useApp();
   const staffName = useStaffName();
   const toast = useToast();
   const confirm = useConfirm();
@@ -156,7 +157,10 @@ export function ClientCard({ data, templates, log, uploads }: { data: Data; temp
                 <Trash2 size={18} strokeWidth={1.5} />
               </IconButton>
             ) : null}
-            <Button variant="primary" onClick={() => openVisit({ clientId: c.id })} icon={<CalendarPlus size={18} strokeWidth={1.5} />} className="ml-1">
+            <Button variant="secondary" onClick={() => openAppointment({ clientId: c.id })} icon={<CalendarClock size={18} strokeWidth={1.5} />} className="ml-1">
+              <T k="appointments.book" />
+            </Button>
+            <Button variant="primary" onClick={() => openVisit({ clientId: c.id })} icon={<CalendarPlus size={18} strokeWidth={1.5} />}>
               <T k="visits.register" />
             </Button>
           </div>
@@ -178,6 +182,27 @@ export function ClientCard({ data, templates, log, uploads }: { data: Data; temp
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <div className="min-w-0 space-y-8">
+          {/* Prossimi appuntamenti */}
+          {appointments.length ? (
+            <section aria-labelledby="appt-title">
+              <SectionTitle k="appointments.next" count={appointments.length} id="appt-title" />
+              <div className="space-y-3">
+                {appointments.map((a) => {
+                  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date(a.startsAt));
+                  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
+                  return (
+                    <div key={a.id}>
+                      <p className="num mb-1 text-[13px] font-medium text-ink-2">{fmtDayLabel(a.startsAt, mode)}</p>
+                      <ul>
+                        <AppointmentItem a={a} isToday={day === today} isPast={day < today} />
+                      </ul>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          ) : null}
+
           {/* Carta fedeltà */}
           <section aria-labelledby="loyalty-title">
             <SectionTitle k="loyalty.title" id="loyalty-title">

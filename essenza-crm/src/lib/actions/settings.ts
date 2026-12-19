@@ -94,7 +94,7 @@ const templateSchema = z.object({
     .trim()
     .min(10, "errors.tooShort")
     .max(1000, "errors.tooLong")
-    .refine((s) => !/\{(?!nome\}|trattamento\}|data\}|centro\}|codice\})[^}]*\}/.test(s), "templates.unknownVariable"),
+    .refine((s) => !/\{(?!nome\}|trattamento\}|data\}|ora\}|centro\}|codice\}|pacchetto\}|sedute\})[^}]*\}/.test(s), "templates.unknownVariable"),
   bodyZh: z.string().trim().max(1000, "errors.tooLong"),
   isPromo: z.boolean(),
 });

@@ -58,6 +58,7 @@
   --brass-soft: #f1e8d8;
   --ok: #2f6b47;
   --ok-soft: #e2eee6;
+  --on-ok: #ffffff;
   --warn: #8f5b0e;
   --warn-soft: #f6ead3;
   --bad: #9b3a2a;
@@ -83,6 +84,7 @@
   --brass-soft: #2c2619;
   --ok: #8cc4a0;
   --ok-soft: #1b2a21;
+  --on-ok: #10241a;
   --warn: #e0b36a;
   --warn-soft: #2d2415;
   --bad: #e39a8a;
@@ -168,6 +170,15 @@
   font-size: 0.8em;
   font-weight: 400;
   color: var(--it);
+}
+/* Tasto WhatsApp pieno */
+.on-ok {
+  color: var(--on-ok);
+}
+.on-ok .bi-it,
+.on-ok .bi-stack > .bi-it,
+.on-ok .bi-inline > .bi-it {
+  color: color-mix(in srgb, var(--on-ok) 78%, transparent);
 }
 /* Su fondo verde l'italiano resta leggibile */
 .on-pine .bi-it,

@@ -1,17 +1,18 @@
 "use client";
-import { BookOpen, Cake, CalendarPlus, ChartColumn, ChevronRight, FileSpreadsheet, Gift, LogOut, Settings, Ticket, UserPlus, CalendarDays, type LucideIcon } from "lucide-react";
+import { BookOpen, Cake, CalendarClock, CalendarPlus, MessageCircle, ChartColumn, ChevronRight, FileSpreadsheet, Gift, LogOut, Settings, Ticket, UserPlus, CalendarDays, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { T } from "@/components/i18n/T";
 import { Sheet } from "@/components/ui/Sheet";
 
-export type QuickAction = "visit" | "client" | "birthday" | "voucher";
+export type QuickAction = "appointment" | "visit" | "client" | "birthday" | "voucher";
 
 type Item = { icon: LucideIcon; k: string; hint: string; tone?: "pine" | "brass" } & ({ action: QuickAction } | { href: string });
 
 /** "+ Aggiungi": tutte le cose nuove da un solo tasto. */
 export function QuickAddSheet({ open, onClose, onPick, canImport }: { open: boolean; onClose: () => void; onPick: (a: QuickAction) => void; canImport: boolean }) {
   const items: Item[] = [
-    { icon: CalendarPlus, k: "quick.visit", hint: "quick.visitHint", action: "visit", tone: "pine" },
+    { icon: CalendarClock, k: "quick.appointment", hint: "quick.appointmentHint", action: "appointment", tone: "pine" },
+    { icon: CalendarPlus, k: "quick.visit", hint: "quick.visitHint", action: "visit" },
     { icon: UserPlus, k: "quick.client", hint: "quick.clientHint", action: "client" },
     { icon: Cake, k: "quick.birthday", hint: "quick.birthdayHint", action: "birthday", tone: "brass" },
     { icon: Ticket, k: "quick.voucher", hint: "quick.voucherHint", action: "voucher" },
@@ -69,6 +70,8 @@ function BigPill({ item, onClose, onPick }: { item: Item; onClose: () => void; o
 /** Menu "Altro" sul telefono: le pagine che non stanno nella barra in basso. */
 export function MoreSheet({ open, onClose, canSeeMoney, onLogout }: { open: boolean; onClose: () => void; canSeeMoney: boolean; onLogout: () => void }) {
   const links: { href: string; k: string; icon: LucideIcon }[] = [
+    { href: "/messaggi", k: "nav.messages", icon: MessageCircle },
+    { href: "/compleanni", k: "nav.birthdays", icon: Cake },
     { href: "/visite", k: "nav.visits", icon: CalendarDays },
     { href: "/buoni", k: "nav.vouchers", icon: Gift },
     ...(canSeeMoney ? [{ href: "/statistiche", k: "nav.stats", icon: ChartColumn }] : []),
