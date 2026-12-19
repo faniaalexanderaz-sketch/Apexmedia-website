@@ -4,6 +4,7 @@ import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getDb, isDemo } from "@/db";
+import { GeminiError, readWithGemini } from "@/lib/server/gemini-vision";
 import { importTable, type ImportSummary } from "@/lib/server/import-core";
 import { logActivity } from "@/lib/server/log";
 import { guarded } from "./guard";
@@ -40,9 +41,24 @@ Read every client on the page and return them in order, top to bottom. For each 
 
 Skip headings, dates of the page, crossed-out lines and doodles. Never invent anything: if a digit or a letter can't be read, write what you can and put a ? where it is unclear. If the photo shows no client list, return an empty list.`;
 
+const GEMINI_SCHEMA = {
+  type: "OBJECT",
+  properties: {
+    clients: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        properties: { firstName: { type: "STRING" }, lastName: { type: "STRING" }, phone: { type: "STRING" }, birthDate: { type: "STRING" }, notes: { type: "STRING" } },
+        required: ["firstName", "lastName", "phone", "birthDate", "notes"],
+      },
+    },
+  },
+  required: ["clients"],
+};
+
 /** C'è la chiave dell'AI? Senza, la pagina spiega come attivarla. */
 export async function photoImportReady(): Promise<boolean> {
-  return Boolean(process.env.ANTHROPIC_API_KEY) || fakeAi();
+  return Boolean(process.env.ANTHROPIC_API_KEY || process.env.GEMINI_API_KEY) || fakeAi();
 }
 
 /* solo per i test automatici in modalità demo (mai in produzione): risposta finta al posto dell'AI */
@@ -62,41 +78,53 @@ export async function readNotebookPhoto(form: FormData): Promise<Result<{ rows: 
     const type = file.type === "image/png" ? "image/png" : file.type === "image/webp" ? "image/webp" : file.type === "image/jpeg" ? "image/jpeg" : null;
     if (!type) return fail("photo.badType");
     if (fakeAi()) return { ok: true as const, rows: FAKE };
-    if (!process.env.ANTHROPIC_API_KEY) return fail("photo.noKey");
     const data = Buffer.from(await file.arrayBuffer()).toString("base64");
-
-    const client = new Anthropic();
-    let res;
-    try {
-      res = await client.beta.messages.parse({
-        model: "claude-opus-5-5",
-        max_tokens: 16000,
-        thinking: { type: "adaptive" },
-        betas: ["server-side-fallback-2026-07-01"],
-        fallbacks: "default",
-        output_config: { format: betaZodOutputFormat(Schema) },
-        messages: [
-          {
-            role: "user",
-            content: [
-              { type: "image", source: { type: "base64", media_type: type, data } },
-              { type: "text", text: PROMPT },
-            ],
-          },
-        ],
-      });
-    } catch (e) {
-      if (e instanceof Anthropic.AuthenticationError) return fail("photo.noKey");
-      if (e instanceof Anthropic.RateLimitError) return fail("photo.busy");
-      if (e instanceof Anthropic.APIError) {
-        console.error("[foto quaderno]", e.status, e.message);
-        return fail("photo.aiError");
+    // prima Claude (i dati non servono ad addestrare), se manca la chiave Gemini gratuito
+    let found: z.infer<typeof Schema>["clients"];
+    if (process.env.ANTHROPIC_API_KEY) {
+      const client = new Anthropic();
+      let res;
+      try {
+        res = await client.beta.messages.parse({
+          model: "claude-opus-5-5",
+          max_tokens: 16000,
+          thinking: { type: "adaptive" },
+          betas: ["server-side-fallback-2026-07-01"],
+          fallbacks: "default",
+          output_config: { format: betaZodOutputFormat(Schema) },
+          messages: [
+            {
+              role: "user",
+              content: [
+                { type: "image", source: { type: "base64", media_type: type, data } },
+                { type: "text", text: PROMPT },
+              ],
+            },
+          ],
+        });
+      } catch (e) {
+        if (e instanceof Anthropic.AuthenticationError) return fail("photo.noKey");
+        if (e instanceof Anthropic.RateLimitError) return fail("photo.busy");
+        if (e instanceof Anthropic.APIError) {
+          console.error("[foto quaderno]", e.status, e.message);
+          return fail("photo.aiError");
+        }
+        throw e;
       }
-      throw e;
-    }
-    if (res.stop_reason === "refusal" || !res.parsed_output) return fail("photo.unreadable");
+      if (res.stop_reason === "refusal" || !res.parsed_output) return fail("photo.unreadable");
+      found = res.parsed_output.clients;
+    } else if (process.env.GEMINI_API_KEY) {
+      try {
+        const parsed = Schema.safeParse(await readWithGemini(PROMPT, type, data, GEMINI_SCHEMA));
+        if (!parsed.success) return fail("photo.unreadable");
+        found = parsed.data.clients;
+      } catch (e) {
+        if (e instanceof GeminiError) return fail(e.key);
+        throw e;
+      }
+    } else return fail("photo.noKey");
     const clean = (s: string, n: number) => s.replace(/\s+/g, " ").trim().slice(0, n);
-    const rows = res.parsed_output.clients
+    const rows = found
       .map((c) => ({
         firstName: clean(c.firstName, 60),
         lastName: clean(c.lastName, 80),
