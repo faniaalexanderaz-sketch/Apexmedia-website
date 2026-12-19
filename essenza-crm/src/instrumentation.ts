@@ -4,6 +4,7 @@
 export async function register() {
   if (process.env.NEXT_RUNTIME === "nodejs") {
     const { getDb } = await import("./db");
-    await getDb();
+    // se il database non risponde all'avvio non si blocca il server: riprova alla prima richiesta
+    await getDb().catch((e: unknown) => console.error("[avvio] database non raggiungibile", e));
   }
 }

@@ -23,7 +23,7 @@ const security = [
 ];
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["@electric-sql/pglite"],
+  serverExternalPackages: ["@electric-sql/pglite", "pg"],
   poweredByHeader: false,
   devIndicators: false,
   // importazione clienti: file CSV/Excel fino a 5 MB passano da una server action
