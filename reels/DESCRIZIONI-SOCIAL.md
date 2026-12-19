@@ -3422,13 +3422,13 @@ I numeri del video sono un esempio di calcolo.
 
 ## 107. Il cliente mi manda un vocale, io gli faccio il sito (parola SITO) · VOCALE WHATSAPP, SITO REALE ANTICA FIORERIA
 
-Formato: il vocale WhatsApp del titolare di una fioreria scorre sul telefono in basso. Sopra, nel browser, compare il sito vero di Antica Fioreria del Centro, registrato dal repository, che mostra ogni richiesta nel momento in cui viene detta: home con i fiori in grande, catalogo con i prezzi, filtri per occasione (anniversario, matrimonio, festa della mamma), pagina prodotto con foto e taglie, carrello, pagamento con carta o contrassegno, assistente virtuale, pulsante WhatsApp. Secondo vocale: "Mi è arrivato il primo ordine dal sito... e adesso quanto mi costa?". Nessuna chiamata parlata a metà video: la parola chiave è solo nella descrizione. 50 s, finale secco che torna al gancio. File: `apex-vocale/renders/apex-vocale-9x16.mp4`.
+Formato: il vocale WhatsApp del titolare di una fioreria scorre sul telefono in basso. Sopra, nel browser, compare il sito vero di Antica Fioreria del Centro, registrato dal repository, che mostra ogni richiesta nel momento in cui viene detta: home con i fiori in grande, catalogo con i prezzi, filtri per occasione (anniversario, matrimonio, festa della mamma), pagina prodotto con foto e taglie, carrello, pagamento con carta o contrassegno, assistente virtuale, pulsante WhatsApp. Secondo vocale: "Mi è arrivato il primo ordine dal sito... e adesso quanto mi costa?". Voce del cliente naturale, a velocità reale, con pause ed esitazioni. Nessuna chiamata a metà video; solo nel finale la voce di Apex dice: "Vuoi sapere quanto costa un sito così per la tua attività? Scrivi SITO nei commenti e ti dico quanto può costare il tuo." 66 s, finale secco che torna al gancio. File: `apex-vocale/renders/apex-vocale-9x16.mp4`.
 
 Nota: il cliente e il vocale sono una ricostruzione (voce generata). Il sito e le funzioni mostrate sono reali (anticafioreriadelcentro.it). Il prezzo dell'ordine a schermo è quello del catalogo; l'ordine #AFC-1042 è dimostrativo.
 
 **TikTok**
 ```text
-Il cliente mi manda un vocale con tutto quello che vuole. Io gli faccio il sito. Catalogo con i prezzi, occasioni, taglie, pagamento online o alla consegna, assistente e WhatsApp. Vuoi un sito così per la tua attività? Scrivi SITO nei commenti.
+Il cliente mi manda un vocale con tutto quello che vuole. Io gli faccio il sito. Catalogo con i prezzi, occasioni, taglie, pagamento online o alla consegna, assistente e WhatsApp. Vuoi sapere quanto costa un sito così per la tua attività? Scrivi SITO nei commenti e ti dico quanto può costare il tuo.
 #sitoweb #ecommerce #fioreria #webdesign #apexmedia
 ```
 
@@ -3449,7 +3449,7 @@ Il sito che vedi nel video è quello vero: Antica Fioreria del Centro.
 
 Un sito non deve essere bello e basta. Deve rispondere alle domande dei clienti e farli comprare anche quando il negozio è chiuso.
 
-Vuoi un sito così per la tua attività? Scrivi SITO nei commenti.
+Vuoi sapere quanto costa un sito così per la tua attività? Scrivi SITO nei commenti e ti dico quanto può costare il tuo.
 
 #sitoweb #ecommerce #fioreria #negozio #webdesign #marketing #apexmedia
 ```
