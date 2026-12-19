@@ -43,7 +43,7 @@ export async function buildBackup() {
 export type BackupInfo = { pathname: string; size: number; uploadedAt: string };
 
 export async function saveBackupToBlob(): Promise<BackupInfo> {
-  if (!blobEnabled()) throw new Error("BLOB_READ_WRITE_TOKEN mancante");
+  if (!blobEnabled()) throw new Error("Blob non collegato");
   const { put } = await import("@vercel/blob");
   const data = JSON.stringify(await buildBackup());
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");

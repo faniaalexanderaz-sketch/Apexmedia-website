@@ -1,4 +1,5 @@
 "use server";
+import { blobEnabled } from "@/lib/server/blob";
 import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { getDb } from "@/db";
@@ -12,7 +13,7 @@ export async function deleteAttachment(id: string): Promise<Result> {
     const db = await getDb();
     const [f] = await db.select().from(attachments).where(eq(attachments.id, id));
     if (!f) return fail("errors.notFound");
-    if (process.env.BLOB_READ_WRITE_TOKEN) {
+    if (blobEnabled()) {
       const { del } = await import("@vercel/blob");
       await del(f.pathname).catch(() => {});
     }

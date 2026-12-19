@@ -1,4 +1,5 @@
 "use server";
+import { blobEnabled } from "@/lib/server/blob";
 import { and, eq, ne } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -162,7 +163,7 @@ export async function deleteClientForever(id: string): Promise<Result> {
     const [prev] = await db.select().from(clients).where(eq(clients.id, id));
     if (!prev) return fail("errors.notFound");
     const files = await db.select().from(attachments).where(eq(attachments.clientId, id));
-    if (files.length && process.env.BLOB_READ_WRITE_TOKEN) {
+    if (files.length && blobEnabled()) {
       const { del } = await import("@vercel/blob");
       await del(files.map((f) => f.pathname)).catch(() => {});
     }

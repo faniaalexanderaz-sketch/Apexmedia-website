@@ -1,11 +1,12 @@
 import "server-only";
 
 /* Vercel Blob: allegati e backup sono file PRIVATI (access: "private").
-   Senza BLOB_READ_WRITE_TOKEN (es. in locale) gli allegati sono spenti e il backup
+   Su Vercel lo store collegato dà BLOB_STORE_ID (accesso con il token OIDC del progetto)
+   o, nei collegamenti vecchi, BLOB_READ_WRITE_TOKEN. Senza nessuno dei due (es. in locale) gli allegati sono spenti e il backup
    si può solo scaricare. */
 
 export function blobEnabled(): boolean {
-  return !!process.env.BLOB_READ_WRITE_TOKEN;
+  return !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 }
 
 export const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
