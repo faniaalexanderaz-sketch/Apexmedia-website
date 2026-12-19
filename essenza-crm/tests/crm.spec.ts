@@ -175,4 +175,22 @@ test.describe("lingua", () => {
     await page.reload();
     await expect(sw.getByRole("radio", { name: /中 \+ IT/ })).toHaveAttribute("aria-checked", "true");
   });
+
+  test("foto del quaderno: legge, si corregge, aggiunge tutti", async ({ page }) => {
+    await page.goto("/clienti/foto", { waitUntil: "networkidle" });
+    await expect(page.getByRole("heading", { level: 1, name: /Foto del quaderno/ })).toBeVisible();
+    // una piccola immagine vera: il telefono la rimpicciolisce e la manda (qui l'AI risponde finta)
+    const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64");
+    await page.locator('input[type="file"][multiple]').setInputFiles({ name: "pagina.png", mimeType: "image/png", buffer: png });
+    await expect(page.getByRole("heading", { name: /Ho trovato 2 clienti/ })).toBeVisible();
+    await expect(page.getByText("Da controllare")).toBeVisible();
+    // correggo il telefono illeggibile del secondo cliente
+    const tel = page.getByLabel("Telefono").nth(1);
+    await tel.fill(`348 ${unique}1`);
+    await page.getByLabel("Nome").first().fill(`Lucia${unique}`);
+    await page.getByRole("button", { name: /Aggiungi 2 clienti/ }).click();
+    await expect(page.getByText(/Creati 2 clienti/)).toBeVisible();
+    await page.goto(`/clienti?q=Lucia${unique}`, { waitUntil: "networkidle" });
+    await expect(page.getByText(`Lucia${unique}`).first()).toBeVisible();
+  });
 });

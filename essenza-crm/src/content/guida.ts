@@ -224,6 +224,22 @@ export const GUIDE: GuideSection[] = [
     ],
   },
   {
+    id: "foto",
+    icon: "import",
+    zh: "拍照导入本子上的客户",
+    it: "Clienti dal quaderno con una foto",
+    managers: true,
+    introZh: "客户写在本子上？拍一张照片，全部一起加进来。",
+    introIt: "I clienti sono scritti sul quaderno? Fai una foto e li aggiungi tutti insieme.",
+    steps: [
+      { zh: "点 “+” → “拍照导入客户”。", it: "Tocca \"+\" → \"Foto del quaderno\".", pill: { zh: "拍照导入客户", it: "Foto del quaderno", tone: "pine" } },
+      { zh: "点“拍照”，正对着本子拍，光线要好，整页都要拍进去。也可以从相册选几张照片。", it: "Tocca \"Fai la foto\": dritta sopra la pagina, con buona luce, tutta la pagina dentro. Puoi anche scegliere più foto dalla galleria." },
+      { zh: "等半分钟：系统会读出名字、电话和生日。", it: "Aspetta mezzo minuto: l'app legge nomi, telefoni e compleanni." },
+      { zh: "检查列表。写错的直接改；标着“请检查”的要特别看一下；不想加的取消勾选。", it: "Controlla l'elenco: correggi scrivendo sopra, guarda bene quelli con \"Da controllare\", togli la spunta a chi non vuoi." },
+      { zh: "点“加入”。电话一样的客户不会重复。照片不会保存。", it: "Tocca \"Aggiungi\". Chi ha lo stesso telefono non si doppia. La foto non viene salvata.", pill: { zh: "加入", it: "Aggiungi", tone: "pine" } },
+    ],
+  },
+  {
     id: "import",
     icon: "import",
     zh: "导入客户文件、导出和备份",

@@ -1,5 +1,5 @@
 "use client";
-import { BookOpen, Cake, CalendarClock, CalendarPlus, MessageCircle, ChartColumn, ChevronRight, FileSpreadsheet, Gift, LogOut, Settings, Ticket, UserPlus, CalendarDays, type LucideIcon } from "lucide-react";
+import { BookOpen, Cake, Camera, CalendarClock, CalendarPlus, MessageCircle, ChartColumn, ChevronRight, FileSpreadsheet, Gift, LogOut, Settings, Ticket, UserPlus, CalendarDays, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { T } from "@/components/i18n/T";
 import { Sheet } from "@/components/ui/Sheet";
@@ -17,6 +17,7 @@ export function QuickAddSheet({ open, onClose, onPick, canImport }: { open: bool
     { icon: Cake, k: "quick.birthday", hint: "quick.birthdayHint", action: "birthday", tone: "brass" },
     { icon: Ticket, k: "quick.voucher", hint: "quick.voucherHint", action: "voucher" },
   ];
+  if (canImport) items.push({ icon: Camera, k: "quick.photo", hint: "quick.photoHint", href: "/clienti/foto", tone: "pine" });
   if (canImport) items.push({ icon: FileSpreadsheet, k: "quick.import", hint: "quick.importHint", href: "/impostazioni?sez=dati" });
   return (
     <Sheet open={open} onClose={onClose} title="quick.title" width={460}>

@@ -1,5 +1,6 @@
 "use client";
-import { Download, FileUp, HardDriveDownload, RotateCcw, Upload } from "lucide-react";
+import { Camera, Download, FileUp, HardDriveDownload, RotateCcw, Upload } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import { SectionTitle } from "@/components/common/Bits";
@@ -117,6 +118,9 @@ function ImportBlock() {
     <section aria-labelledby="s-imp">
       <SectionTitle k="data.import" id="s-imp" />
       <p className="mb-4 text-[14px] text-ink-2"><T k="data.importHint" /></p>
+      <Link href="/clienti/foto" className={`${LinkButtonClass("secondary", "md")} mb-4`}>
+        <Camera size={16} strokeWidth={1.5} aria-hidden="true" /> <T k="photo.fromSettings" variant="inline" />
+      </Link>
 
       <input ref={input} type="file" accept=".csv,.xlsx,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" className="sr-only" id="import-file" onChange={(e) => choose(e.target.files?.[0] ?? null)} />
       {!preview ? (
@@ -197,7 +201,7 @@ function ImportBlock() {
   );
 }
 
-function SkippedList({ title, items }: { title: string; items: { row: number; name: string; reason: string }[] }) {
+export function SkippedList({ title, items }: { title: string; items: { row: number; name: string; reason: string }[] }) {
   const { tb } = useLang();
   if (!items.length) return null;
   return (
