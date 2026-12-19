@@ -1,674 +1,890 @@
 [
   {
     "text": "Ciao,",
-    "start": 0,
-    "end": 0.38,
+    "start": 0.04,
+    "end": 0.43,
     "id": "w0"
   },
   {
     "text": "senti,",
-    "start": 0.59,
-    "end": 0.95,
+    "start": 0.43,
+    "end": 0.93,
     "id": "w1"
   },
   {
     "text": "ti",
-    "start": 0.95,
-    "end": 1.29,
+    "start": 0.93,
+    "end": 1.06,
     "id": "w2"
   },
   {
     "text": "mando",
-    "start": 1.29,
-    "end": 1.56,
+    "start": 1.06,
+    "end": 1.43,
     "id": "w3"
   },
   {
     "text": "un",
-    "start": 1.56,
-    "end": 1.72,
+    "start": 1.44,
+    "end": 1.57,
     "id": "w4"
   },
   {
     "text": "vocale",
-    "start": 1.72,
-    "end": 2.24,
+    "start": 1.57,
+    "end": 1.99,
     "id": "w5"
   },
   {
     "text": "per",
-    "start": 2.24,
-    "end": 2.43,
+    "start": 2.01,
+    "end": 2.22,
     "id": "w6"
   },
   {
     "text": "il",
-    "start": 2.43,
-    "end": 2.56,
+    "start": 2.23,
+    "end": 2.37,
     "id": "w7"
   },
   {
     "text": "sito",
-    "start": 2.56,
-    "end": 2.81,
+    "start": 2.37,
+    "end": 2.64,
     "id": "w8"
   },
   {
     "text": "della",
-    "start": 2.81,
+    "start": 2.69,
     "end": 3.02,
     "id": "w9"
   },
   {
-    "text": "fioreria.",
-    "start": 3.12,
-    "end": 3.7,
+    "text": "fioreria,",
+    "start": 3.02,
+    "end": 3.78,
     "id": "w10"
   },
   {
-    "text": "Allora,",
-    "start": 4.01,
-    "end": 4.67,
+    "text": "così",
+    "start": 3.78,
+    "end": 3.98,
     "id": "w11"
   },
   {
-    "text": "appena",
-    "start": 4.67,
-    "end": 4.95,
+    "text": "non",
+    "start": 3.98,
+    "end": 4.13,
     "id": "w12"
   },
   {
-    "text": "si",
-    "start": 5.28,
-    "end": 5.31,
+    "text": "me",
+    "start": 4.13,
+    "end": 4.22,
     "id": "w13"
   },
   {
-    "text": "apre,",
-    "start": 5.43,
-    "end": 5.85,
+    "text": "lo",
+    "start": 4.27,
+    "end": 4.33,
     "id": "w14"
   },
   {
-    "text": "voglio",
-    "start": 5.85,
-    "end": 6.35,
+    "text": "scordo.",
+    "start": 4.33,
+    "end": 4.68,
     "id": "w15"
   },
   {
-    "text": "i",
-    "start": 6.35,
-    "end": 6.43,
+    "text": "Allora,",
+    "start": 4.72,
+    "end": 5.42,
     "id": "w16"
   },
   {
-    "text": "fiori",
-    "start": 6.43,
-    "end": 6.84,
+    "text": "appena",
+    "start": 5.42,
+    "end": 5.83,
     "id": "w17"
   },
   {
-    "text": "grandi,",
-    "start": 6.84,
-    "end": 7.55,
+    "text": "si",
+    "start": 6.12,
+    "end": 6.16,
     "id": "w18"
   },
   {
-    "text": "che",
-    "start": 7.55,
-    "end": 7.6,
+    "text": "apre",
+    "start": 6.16,
+    "end": 6.52,
     "id": "w19"
   },
   {
-    "text": "uno",
-    "start": 7.6,
-    "end": 7.86,
+    "text": "voglio",
+    "start": 6.52,
+    "end": 7.08,
     "id": "w20"
   },
   {
-    "text": "li",
-    "start": 7.87,
-    "end": 8,
+    "text": "i",
+    "start": 7.08,
+    "end": 7.14,
     "id": "w21"
   },
   {
-    "text": "vede",
-    "start": 8.05,
-    "end": 8.22,
+    "text": "fiori",
+    "start": 7.17,
+    "end": 7.63,
     "id": "w22"
   },
   {
-    "text": "e",
-    "start": 8.22,
-    "end": 8.27,
+    "text": "grandi,",
+    "start": 7.63,
+    "end": 8.44,
     "id": "w23"
   },
   {
-    "text": "se",
-    "start": 8.27,
-    "end": 8.37,
+    "text": "ma",
+    "start": 8.44,
+    "end": 8.57,
     "id": "w24"
   },
   {
-    "text": "ne",
-    "start": 8.37,
-    "end": 8.56,
+    "text": "grandi",
+    "start": 8.57,
+    "end": 8.96,
     "id": "w25"
   },
   {
-    "text": "innamora.",
-    "start": 8.56,
-    "end": 9.5,
+    "text": "proprio,",
+    "start": 8.96,
+    "end": 9.58,
     "id": "w26"
   },
   {
-    "text": "Poi,",
-    "start": 9.52,
-    "end": 9.81,
+    "text": "che",
+    "start": 9.58,
+    "end": 9.79,
     "id": "w27"
   },
   {
-    "text": "sotto,",
-    "start": 10.09,
-    "end": 10.36,
+    "text": "uno",
+    "start": 9.94,
+    "end": 10,
     "id": "w28"
   },
   {
-    "text": "tutte",
-    "start": 10.36,
-    "end": 10.45,
+    "text": "li",
+    "start": 10,
+    "end": 10.16,
     "id": "w29"
   },
   {
-    "text": "le",
-    "start": 10.79,
-    "end": 10.81,
+    "text": "vede",
+    "start": 10.16,
+    "end": 10.37,
     "id": "w30"
   },
   {
-    "text": "composizioni",
-    "start": 10.93,
-    "end": 11.74,
+    "text": "e",
+    "start": 10.52,
+    "end": 10.58,
     "id": "w31"
   },
   {
-    "text": "con",
-    "start": 11.74,
-    "end": 11.96,
+    "text": "se",
+    "start": 10.73,
+    "end": 10.8,
     "id": "w32"
   },
   {
-    "text": "i",
-    "start": 11.96,
-    "end": 11.99,
+    "text": "ne",
+    "start": 10.91,
+    "end": 11,
     "id": "w33"
   },
   {
-    "text": "prezzi,",
-    "start": 12.02,
-    "end": 12.7,
+    "text": "innamora.",
+    "start": 11.04,
+    "end": 12,
     "id": "w34"
   },
   {
-    "text": "così",
-    "start": 12.7,
-    "end": 12.94,
+    "text": "Poi",
+    "start": 12.04,
+    "end": 12.21,
     "id": "w35"
   },
   {
-    "text": "la",
-    "start": 12.94,
-    "end": 13.06,
+    "text": "sotto,",
+    "start": 12.21,
+    "end": 12.7,
     "id": "w36"
   },
   {
-    "text": "gente",
-    "start": 13.06,
-    "end": 13.1,
+    "text": "tutte",
+    "start": 12.7,
+    "end": 13.05,
     "id": "w37"
   },
   {
-    "text": "sceglie",
-    "start": 13.1,
-    "end": 13.78,
+    "text": "le",
+    "start": 13.05,
+    "end": 13.15,
     "id": "w38"
   },
   {
-    "text": "da",
-    "start": 13.78,
-    "end": 13.9,
+    "text": "composizioni",
+    "start": 13.44,
+    "end": 14.03,
     "id": "w39"
   },
   {
-    "text": "sola",
-    "start": 13.9,
-    "end": 14.16,
+    "text": "con",
+    "start": 14.03,
+    "end": 14.23,
     "id": "w40"
   },
   {
-    "text": "e",
-    "start": 14.16,
-    "end": 14.22,
+    "text": "i",
+    "start": 14.26,
+    "end": 14.31,
     "id": "w41"
   },
   {
-    "text": "non",
-    "start": 14.22,
-    "end": 14.41,
+    "text": "prezzi",
+    "start": 14.31,
+    "end": 14.73,
     "id": "w42"
   },
   {
-    "text": "mi",
-    "start": 14.41,
-    "end": 14.47,
+    "text": "eh,",
+    "start": 14.73,
+    "end": 14.95,
     "id": "w43"
   },
   {
-    "text": "chiama",
-    "start": 14.57,
-    "end": 14.92,
+    "text": "così",
+    "start": 15.01,
+    "end": 15.29,
     "id": "w44"
   },
   {
-    "text": "ogni",
-    "start": 14.92,
-    "end": 15.26,
+    "text": "la",
+    "start": 15.29,
+    "end": 15.43,
     "id": "w45"
   },
   {
-    "text": "5",
-    "start": 15.39,
-    "end": 15.6,
+    "text": "gente",
+    "start": 15.43,
+    "end": 15.78,
     "id": "w46"
   },
   {
-    "text": "minuti.",
-    "start": 15.6,
-    "end": 16.47,
+    "text": "sceglie",
+    "start": 15.78,
+    "end": 16.22,
     "id": "w47"
   },
   {
-    "text": "Dividile",
-    "start": 16.51,
-    "end": 16.91,
+    "text": "da",
+    "start": 16.27,
+    "end": 16.41,
     "id": "w48"
   },
   {
-    "text": "per",
-    "start": 17.09,
-    "end": 17.23,
+    "text": "sola",
+    "start": 16.41,
+    "end": 16.61,
     "id": "w49"
   },
   {
-    "text": "occasione,",
-    "start": 17.23,
-    "end": 17.97,
+    "text": "e",
+    "start": 16.61,
+    "end": 16.76,
     "id": "w50"
   },
   {
-    "text": "anniversario,",
-    "start": 17.97,
-    "end": 18.91,
+    "text": "non",
+    "start": 16.76,
+    "end": 17,
     "id": "w51"
   },
   {
-    "text": "matrimonio,",
-    "start": 18.91,
-    "end": 19.7,
+    "text": "mi",
+    "start": 17.04,
+    "end": 17.11,
     "id": "w52"
   },
   {
-    "text": "festa",
-    "start": 19.7,
-    "end": 20.04,
+    "text": "chiama",
+    "start": 17.11,
+    "end": 17.43,
     "id": "w53"
   },
   {
-    "text": "della",
-    "start": 20.04,
-    "end": 20.1,
+    "text": "ogni",
+    "start": 17.43,
+    "end": 17.65,
     "id": "w54"
   },
   {
-    "text": "mamma,",
-    "start": 20.58,
-    "end": 20.92,
+    "text": "cinque",
+    "start": 17.65,
+    "end": 17.97,
     "id": "w55"
   },
   {
-    "text": "uno",
-    "start": 21.05,
-    "end": 21.28,
+    "text": "minuti.",
+    "start": 17.97,
+    "end": 18.52,
     "id": "w56"
   },
   {
-    "text": "clicca",
-    "start": 21.41,
-    "end": 21.83,
+    "text": "Dividi",
+    "start": 18.56,
+    "end": 19.01,
     "id": "w57"
   },
   {
-    "text": "sul",
-    "start": 21.83,
-    "end": 22.05,
+    "text": "le",
+    "start": 19.01,
+    "end": 19.18,
     "id": "w58"
   },
   {
-    "text": "mazzo,",
-    "start": 22.11,
-    "end": 22.77,
+    "text": "per",
+    "start": 19.19,
+    "end": 19.44,
     "id": "w59"
   },
   {
-    "text": "vede",
-    "start": 22.85,
-    "end": 23,
+    "text": "occasione,",
+    "start": 19.44,
+    "end": 20.37,
     "id": "w60"
   },
   {
-    "text": "le",
-    "start": 23,
-    "end": 23.13,
+    "text": "anniversario,",
+    "start": 20.37,
+    "end": 21.54,
     "id": "w61"
   },
   {
-    "text": "foto,",
-    "start": 23.19,
-    "end": 23.76,
+    "text": "matrimonio,",
+    "start": 21.56,
+    "end": 22.56,
     "id": "w62"
   },
   {
-    "text": "sceglie",
-    "start": 23.78,
-    "end": 24.2,
+    "text": "festa",
+    "start": 22.56,
+    "end": 22.98,
     "id": "w63"
   },
   {
-    "text": "la",
-    "start": 24.2,
-    "end": 24.34,
+    "text": "della",
+    "start": 22.98,
+    "end": 23.14,
     "id": "w64"
   },
   {
-    "text": "grandezza",
-    "start": 24.34,
-    "end": 25,
+    "text": "mamma,",
+    "start": 23.14,
+    "end": 23.99,
     "id": "w65"
   },
   {
-    "text": "e",
-    "start": 25,
-    "end": 25.09,
+    "text": "uno",
+    "start": 23.99,
+    "end": 24.18,
     "id": "w66"
   },
   {
-    "text": "lo",
-    "start": 25.09,
-    "end": 25.27,
+    "text": "clicca",
+    "start": 24.27,
+    "end": 24.64,
     "id": "w67"
   },
   {
-    "text": "mette",
-    "start": 25.27,
-    "end": 25.63,
+    "text": "sul",
+    "start": 24.75,
+    "end": 25,
     "id": "w68"
   },
   {
-    "text": "nel",
-    "start": 25.74,
-    "end": 25.81,
+    "text": "mazzo,",
+    "start": 25,
+    "end": 25.6,
     "id": "w69"
   },
   {
-    "text": "carrello.",
-    "start": 26.14,
-    "end": 27,
+    "text": "vede",
+    "start": 25.6,
+    "end": 25.8,
     "id": "w70"
   },
   {
-    "text": "Anzi,",
-    "start": 27.01,
-    "end": 27.34,
+    "text": "le",
+    "start": 25.84,
+    "end": 25.92,
     "id": "w71"
   },
   {
-    "text": "sai",
-    "start": 27.59,
-    "end": 27.67,
+    "text": "foto,",
+    "start": 25.92,
+    "end": 26.27,
     "id": "w72"
   },
   {
-    "text": "che",
-    "start": 27.67,
-    "end": 27.89,
+    "text": "sceglie",
+    "start": 26.27,
+    "end": 26.7,
     "id": "w73"
   },
   {
-    "text": "c'è,",
-    "start": 27.89,
-    "end": 28.25,
+    "text": "la",
+    "start": 26.7,
+    "end": 26.82,
     "id": "w74"
   },
   {
-    "text": "fallo",
-    "start": 28.29,
-    "end": 28.62,
+    "text": "grandezza",
+    "start": 26.82,
+    "end": 27.36,
     "id": "w75"
   },
   {
-    "text": "pagare",
-    "start": 28.62,
-    "end": 29.06,
+    "text": "e",
+    "start": 27.36,
+    "end": 27.42,
     "id": "w76"
   },
   {
-    "text": "direttamente",
-    "start": 29.06,
-    "end": 29.96,
+    "text": "lo",
+    "start": 27.42,
+    "end": 27.54,
     "id": "w77"
   },
   {
-    "text": "dal",
-    "start": 29.96,
-    "end": 30.18,
+    "text": "mette",
+    "start": 27.54,
+    "end": 27.84,
     "id": "w78"
   },
   {
-    "text": "sito,",
-    "start": 30.18,
-    "end": 30.6,
+    "text": "nel",
+    "start": 27.84,
+    "end": 28.02,
     "id": "w79"
   },
   {
-    "text": "con",
-    "start": 30.6,
-    "end": 30.83,
+    "text": "carrello.",
+    "start": 28.02,
+    "end": 28.75,
     "id": "w80"
   },
   {
-    "text": "la",
-    "start": 30.83,
-    "end": 30.99,
+    "text": "Anzi,",
+    "start": 28.8,
+    "end": 29.21,
     "id": "w81"
   },
   {
-    "text": "carta",
-    "start": 31.12,
-    "end": 31.37,
+    "text": "sai",
+    "start": 29.21,
+    "end": 29.44,
     "id": "w82"
   },
   {
-    "text": "o",
-    "start": 31.37,
-    "end": 31.43,
+    "text": "che",
+    "start": 29.44,
+    "end": 29.67,
     "id": "w83"
   },
   {
-    "text": "alla",
-    "start": 31.43,
-    "end": 31.74,
+    "text": "c'è,",
+    "start": 29.67,
+    "end": 29.96,
     "id": "w84"
   },
   {
-    "text": "consegna.",
-    "start": 31.91,
-    "end": 32.5,
+    "text": "fallo",
+    "start": 30.2,
+    "end": 30.41,
     "id": "w85"
   },
   {
-    "text": "Ese",
-    "start": 32.52,
-    "end": 32.72,
+    "text": "pagare",
+    "start": 30.41,
+    "end": 30.87,
     "id": "w86"
   },
   {
-    "text": "uno",
-    "start": 32.72,
-    "end": 32.82,
+    "text": "direttamente",
+    "start": 30.87,
+    "end": 31.78,
     "id": "w87"
   },
   {
-    "text": "non",
-    "start": 33.09,
-    "end": 33.18,
+    "text": "dal",
+    "start": 31.8,
+    "end": 32.03,
     "id": "w88"
   },
   {
-    "text": "sa",
-    "start": 33.18,
-    "end": 33.27,
+    "text": "sito,",
+    "start": 32.03,
+    "end": 32.48,
     "id": "w89"
   },
   {
-    "text": "cosa",
-    "start": 33.33,
-    "end": 33.45,
+    "text": "con",
+    "start": 32.48,
+    "end": 32.71,
     "id": "w90"
   },
   {
-    "text": "regalare,",
-    "start": 33.78,
-    "end": 34.39,
+    "text": "la",
+    "start": 32.71,
+    "end": 32.86,
     "id": "w91"
   },
   {
-    "text": "mettimi",
-    "start": 34.39,
-    "end": 34.92,
+    "text": "carta",
+    "start": 32.86,
+    "end": 33.25,
     "id": "w92"
   },
   {
-    "text": "un",
-    "start": 34.92,
-    "end": 35.07,
+    "text": "o",
+    "start": 33.25,
+    "end": 33.32,
     "id": "w93"
   },
   {
-    "text": "assistente",
-    "start": 35.07,
-    "end": 35.82,
+    "text": "alla",
+    "start": 33.32,
+    "end": 33.38,
     "id": "w94"
   },
   {
-    "text": "che",
-    "start": 35.83,
-    "end": 36.06,
+    "text": "consegna,",
+    "start": 34.01,
+    "end": 34.43,
     "id": "w95"
   },
   {
-    "text": "gli",
-    "start": 36.06,
-    "end": 36.1,
+    "text": "come",
+    "start": 34.43,
+    "end": 34.79,
     "id": "w96"
   },
   {
-    "text": "consiglia",
-    "start": 36.62,
-    "end": 36.92,
+    "text": "preferisce",
+    "start": 34.79,
+    "end": 38.78,
     "id": "w97"
   },
   {
-    "text": "i",
-    "start": 36.92,
-    "end": 37.05,
+    "text": "e",
+    "start": 38.78,
+    "end": 38.82,
     "id": "w98"
   },
   {
-    "text": "fiori.",
-    "start": 37.05,
-    "end": 37.5,
+    "text": "poi,",
+    "start": 38.82,
+    "end": 38.97,
     "id": "w99"
   },
   {
-    "text": "È",
-    "start": 37.51,
-    "end": 37.56,
+    "text": "se",
+    "start": 38.97,
+    "end": 39.03,
     "id": "w100"
   },
   {
-    "text": "il",
-    "start": 37.56,
-    "end": 37.69,
+    "text": "uno",
+    "start": 39.03,
+    "end": 39.13,
     "id": "w101"
   },
   {
-    "text": "pulsante",
-    "start": 37.69,
-    "end": 38.23,
+    "text": "non",
+    "start": 39.13,
+    "end": 39.23,
     "id": "w102"
   },
   {
-    "text": "di",
-    "start": 38.23,
-    "end": 38.36,
+    "text": "sa",
+    "start": 39.23,
+    "end": 39.29,
     "id": "w103"
   },
   {
-    "text": "WhatsApp",
-    "start": 38.36,
-    "end": 38.81,
+    "text": "cosa",
+    "start": 39.29,
+    "end": 39.42,
     "id": "w104"
   },
   {
-    "text": "per",
-    "start": 38.93,
-    "end": 39.1,
+    "text": "regalare,",
+    "start": 39.42,
+    "end": 39.74,
     "id": "w105"
   },
   {
-    "text": "chi",
-    "start": 39.1,
-    "end": 39.29,
+    "text": "metti",
+    "start": 39.74,
+    "end": 39.9,
     "id": "w106"
   },
   {
-    "text": "vuole",
-    "start": 39.3,
-    "end": 39.63,
+    "text": "mi",
+    "start": 39.9,
+    "end": 39.94,
     "id": "w107"
   },
   {
-    "text": "scrivermi.",
-    "start": 39.63,
-    "end": 40.5,
+    "text": "un",
+    "start": 39.94,
+    "end": 40,
     "id": "w108"
   },
   {
-    "text": "Si",
-    "start": 40.51,
-    "end": 40.66,
+    "text": "assistente",
+    "start": 40.22,
+    "end": 40.35,
     "id": "w109"
   },
   {
-    "text": "può",
-    "start": 40.66,
-    "end": 40.82,
+    "text": "che",
+    "start": 40.35,
+    "end": 40.45,
     "id": "w110"
   },
   {
-    "text": "fare?",
-    "start": 41.09,
-    "end": 41.44,
+    "text": "gli",
+    "start": 40.45,
+    "end": 40.55,
     "id": "w111"
+  },
+  {
+    "text": "consiglia",
+    "start": 40.55,
+    "end": 40.85,
+    "id": "w112"
+  },
+  {
+    "text": "i",
+    "start": 40.85,
+    "end": 40.88,
+    "id": "w113"
+  },
+  {
+    "text": "fiori,",
+    "start": 40.88,
+    "end": 41.2,
+    "id": "w114"
+  },
+  {
+    "text": "e",
+    "start": 41.2,
+    "end": 41.24,
+    "id": "w115"
+  },
+  {
+    "text": "il",
+    "start": 41.28,
+    "end": 41.35,
+    "id": "w116"
+  },
+  {
+    "text": "pulsante",
+    "start": 41.35,
+    "end": 41.77,
+    "id": "w117"
+  },
+  {
+    "text": "di",
+    "start": 41.81,
+    "end": 41.92,
+    "id": "w118"
+  },
+  {
+    "text": "whatsapp",
+    "start": 41.92,
+    "end": 42.36,
+    "id": "w119"
+  },
+  {
+    "text": "per",
+    "start": 42.36,
+    "end": 42.44,
+    "id": "w120"
+  },
+  {
+    "text": "chi",
+    "start": 42.68,
+    "end": 42.72,
+    "id": "w121"
+  },
+  {
+    "text": "vuole",
+    "start": 42.72,
+    "end": 43,
+    "id": "w122"
+  },
+  {
+    "text": "scrivermi.",
+    "start": 43,
+    "end": 43.64,
+    "id": "w123"
+  },
+  {
+    "text": "Niente,",
+    "start": 43.68,
+    "end": 44.68,
+    "id": "w124"
+  },
+  {
+    "text": "si",
+    "start": 44.68,
+    "end": 44.84,
+    "id": "w125"
+  },
+  {
+    "text": "può",
+    "start": 45.08,
+    "end": 45.33,
+    "id": "w126"
+  },
+  {
+    "text": "fare,",
+    "start": 45.33,
+    "end": 46.1,
+    "id": "w127"
+  },
+  {
+    "text": "fammi",
+    "start": 46.13,
+    "end": 46.76,
+    "id": "w128"
+  },
+  {
+    "text": "sapere.",
+    "start": 46.76,
+    "end": 47.6,
+    "id": "w129"
+  },
+  {
+    "text": "Ehi,",
+    "start": 47.64,
+    "end": 48.22,
+    "id": "w130"
+  },
+  {
+    "text": "mi",
+    "start": 48.22,
+    "end": 48.42,
+    "id": "w131"
+  },
+  {
+    "text": "è",
+    "start": 48.47,
+    "end": 48.59,
+    "id": "w132"
+  },
+  {
+    "text": "arrivato",
+    "start": 48.59,
+    "end": 49.59,
+    "id": "w133"
+  },
+  {
+    "text": "il",
+    "start": 49.61,
+    "end": 49.83,
+    "id": "w134"
+  },
+  {
+    "text": "primo",
+    "start": 49.86,
+    "end": 50.48,
+    "id": "w135"
+  },
+  {
+    "text": "ordine",
+    "start": 50.48,
+    "end": 51.14,
+    "id": "w136"
+  },
+  {
+    "text": "dal",
+    "start": 51.28,
+    "end": 51.62,
+    "id": "w137"
+  },
+  {
+    "text": "sito,",
+    "start": 51.62,
+    "end": 52.22,
+    "id": "w138"
+  },
+  {
+    "text": "ma",
+    "start": 52.22,
+    "end": 52.62,
+    "id": "w139"
+  },
+  {
+    "text": "dai,",
+    "start": 52.86,
+    "end": 53.25,
+    "id": "w140"
+  },
+  {
+    "text": "bello",
+    "start": 53.25,
+    "end": 53.88,
+    "id": "w141"
+  },
+  {
+    "text": "bello,",
+    "start": 53.88,
+    "end": 55,
+    "id": "w142"
+  },
+  {
+    "text": "ma",
+    "start": 55,
+    "end": 55.16,
+    "id": "w143"
+  },
+  {
+    "text": "adesso,",
+    "start": 55.16,
+    "end": 55.78,
+    "id": "w144"
+  },
+  {
+    "text": "quanto",
+    "start": 55.78,
+    "end": 56.25,
+    "id": "w145"
+  },
+  {
+    "text": "mi",
+    "start": 56.25,
+    "end": 56.44,
+    "id": "w146"
+  },
+  {
+    "text": "costa?",
+    "start": 56.44,
+    "end": 56.96,
+    "id": "w147"
   }
 ]

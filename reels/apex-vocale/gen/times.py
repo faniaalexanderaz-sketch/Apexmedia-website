@@ -1,2 +1,2 @@
-# apex-vocale: the whole reel is one composition; END is the length of vo.mp3 plus a short tail
-T = {'END': 50.1}
+# apex-vocale: the whole reel is one composition; END = voice notes + Apex call-to-action + a short tail
+T = {'END': 66.3}
