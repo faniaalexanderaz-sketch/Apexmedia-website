@@ -7,7 +7,7 @@ import { hashPassword } from "better-auth/crypto";
 import { ensureBaseData } from "./base-data";
 import type { Db } from "./index";
 import { fromLocalInput } from "@/lib/format";
-import { accounts, appointments, birthdayGifts, clients, giftVouchers, loyaltyCards, packages, staff, treatments, users, visits } from "./schema";
+import { accounts, appointments, birthdayGifts, clients, giftVouchers, loyaltyCards, packages, staff, treatments, treatwellMonths, users, visits } from "./schema";
 import { normalizePhone } from "@/lib/phone";
 import { buildSearchText } from "@/lib/search";
 
@@ -251,4 +251,9 @@ export async function seed(db: Db) {
       return { clientId: inserted[ci].id, startsAt: fromLocalInput(`${romeDay(d)}T${time}`), durationMin: t.durationMin, treatmentId: t.id, staffId: staffRows[ci % staffRows.length]?.id ?? null };
     }),
   );
+  // storico Treatwell di prova (numeri inventati, solo demo)
+  await db.insert(treatwellMonths).values([
+    { month: "2026-05", totalCents: 42000, marketplaceCents: 18000, widgetCents: 24000, services: [{ name: "Pedicure", n: 6, cents: 21000 }, { name: "Massaggio Spa", n: 3, cents: 21000 }] },
+    { month: "2026-06", totalCents: 31500, marketplaceCents: 31500, services: [{ name: "Riflessologia Plantare", n: 5, cents: 17500 }, { name: "Massaggio Shiatsu", n: 2, cents: 14000 }] },
+  ]);
 }

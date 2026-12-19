@@ -348,6 +348,21 @@ export const messageLog = pgTable(
   (t) => [index("message_log_client_idx").on(t.clientId, t.templateKey), index("message_log_sent_idx").on(t.sentAt)],
 );
 
+/** Storico mensile dei report di Treatwell (solo le prenotazioni arrivate da lì, prima del gestionale).
+    Non sono visite di clienti: servono solo a vedere come andava Treatwell mese per mese. */
+export const treatwellMonths = pgTable("treatwell_months", {
+  /** mese nel formato 2026-07 */
+  month: text("month").primaryKey(),
+  totalCents: integer("total_cents").notNull().default(0),
+  /** servizi del report: nome com'è scritto su Treatwell, quante volte, incasso */
+  services: jsonb("services").$type<{ name: string; n: number; cents: number }[]>().notNull().default([]),
+  /** incasso per canale: Treatwell (marketplace), Widget Treatwell (sito/Instagram), vendite dirette */
+  marketplaceCents: integer("marketplace_cents").notNull().default(0),
+  widgetCents: integer("widget_cents").notNull().default(0),
+  directCents: integer("direct_cents").notNull().default(0),
+  updatedAt: ts("updated_at").notNull().defaultNow(),
+});
+
 export type Client = typeof clients.$inferSelect;
 export type Visit = typeof visits.$inferSelect;
 export type Treatment = typeof treatments.$inferSelect;

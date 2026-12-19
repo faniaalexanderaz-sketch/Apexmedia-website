@@ -803,6 +803,26 @@
   "templates": {
     "unknownVariable": "有不认识的变量，只能用 nome、trattamento、data、ora、centro、codice、pacchetto、sedute"
   },
+  "treatwell": {
+    "count": "{n} 次",
+    "direct": "Treatwell 直接销售",
+    "marketplace": "Treatwell 平台",
+    "note": "这里只有从 Treatwell 预约来的客人，是用本系统之前的数字。打电话或直接来店的客人不在这里：她们才是最多的，以后每次来访都在系统里“登记来访”，上面的统计会自动算出来。",
+    "services": "看项目",
+    "svc": {
+      "coppettazione": "拔罐",
+      "massaggio-con-oli-cervicale-schiena": "精油按摩（颈部、背部）",
+      "massaggio-gua-sha": "刮痧按摩",
+      "massaggio-shiatsu": "指压按摩",
+      "massaggio-spa": "SPA 按摩",
+      "pedicure": "修脚",
+      "pulizia-delle-orecchie": "采耳",
+      "riflessologia-plantare": "足底反射疗法"
+    },
+    "title": "Treatwell 历史记录",
+    "total": "{n} 个月 Treatwell 合计",
+    "widget": "Treatwell 小工具（网站 / Instagram）"
+  },
   "users": {
     "active": "可以登录",
     "cannotDemoteSelf": "不能停用自己或取消自己的管理员身份",

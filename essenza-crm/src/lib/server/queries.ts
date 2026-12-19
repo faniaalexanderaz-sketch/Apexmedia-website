@@ -12,6 +12,7 @@ import {
   settings,
   staff,
   treatments,
+  treatwellMonths,
   users,
   visits,
 } from "@/db/schema";
@@ -753,4 +754,10 @@ export async function messagesData(recontactDays: number): Promise<MsgList[]> {
     rows: rowsOf<Base & { ref: string; dateTime: string; treatmentId: string | null }>(thanks).map((r) => ({ ...base(r), ref: r.ref, sent: was(r.clientId, "grazie", r.ref), date: isoDay(new Date(r.dateTime)), time: fmtRomeTime(r.dateTime), treatmentId: r.treatmentId })),
   });
   return lists;
+}
+
+/** Storico dei report Treatwell, dal mese più recente. */
+export async function treatwellHistory() {
+  const db = await getDb();
+  return db.select().from(treatwellMonths).orderBy(desc(treatwellMonths.month));
 }

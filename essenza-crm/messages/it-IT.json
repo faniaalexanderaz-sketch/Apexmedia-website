@@ -803,6 +803,26 @@
   "templates": {
     "unknownVariable": "Variabile sconosciuta: usa solo nome, trattamento, data, ora, centro, codice, pacchetto, sedute"
   },
+  "treatwell": {
+    "count": "{n, plural, one {# volta} other {# volte}}",
+    "direct": "Vendite dirette",
+    "marketplace": "Treatwell",
+    "note": "Qui ci sono solo le prenotazioni arrivate da Treatwell, nei mesi prima del gestionale. Non ci sono le clienti che chiamano o passano al centro: sono la maggior parte e da adesso si registrano qui con «Registra visita», così finiscono nelle statistiche qui sopra.",
+    "services": "Vedi i trattamenti",
+    "svc": {
+      "coppettazione": "Coppettazione",
+      "massaggio-con-oli-cervicale-schiena": "Massaggio con Oli (Cervicale, Schiena)",
+      "massaggio-gua-sha": "Massaggio Gua Sha",
+      "massaggio-shiatsu": "Massaggio Shiatsu",
+      "massaggio-spa": "Massaggio Spa",
+      "pedicure": "Pedicure",
+      "pulizia-delle-orecchie": "Pulizia delle orecchie",
+      "riflessologia-plantare": "Riflessologia Plantare"
+    },
+    "title": "Storico Treatwell",
+    "total": "Totale Treatwell di {n} mesi",
+    "widget": "Widget Treatwell (sito / Instagram)"
+  },
   "users": {
     "active": "Può accedere",
     "cannotDemoteSelf": "Non puoi disattivare te stesso o togliere il tuo ruolo admin",
