@@ -94,10 +94,10 @@
   <div id="root" data-composition-id="b02" data-width="1080" data-height="1920">
     <div id="b02-st" class="st night" data-layout-allow-overlap>
 <div class="flr" id="b02-fl"></div><i class="pt" id="b02-p0" style="left:339px;top:1276px;width:8px;height:8px"></i><i class="pt" id="b02-p1" style="left:440px;top:1575px;width:6px;height:6px"></i><i class="pt" id="b02-p2" style="left:561px;top:728px;width:8px;height:8px"></i><i class="pt" id="b02-p3" style="left:249px;top:1590px;width:10px;height:10px"></i><i class="pt" id="b02-p4" style="left:227px;top:651px;width:10px;height:10px"></i><i class="pt" id="b02-p5" style="left:118px;top:1101px;width:10px;height:10px"></i><i class="pt" id="b02-p6" style="left:282px;top:606px;width:8px;height:8px"></i><i class="pt" id="b02-p7" style="left:37px;top:624px;width:10px;height:10px"></i><i class="pt" id="b02-p8" style="left:452px;top:1090px;width:8px;height:8px"></i><i class="pt" id="b02-p9" style="left:295px;top:1392px;width:10px;height:10px"></i><i class="pt" id="b02-p10" style="left:559px;top:1165px;width:10px;height:10px"></i><i class="pt" id="b02-p11" style="left:98px;top:1569px;width:8px;height:8px"></i><i class="pt" id="b02-p12" style="left:393px;top:1315px;width:8px;height:8px"></i><i class="pt" id="b02-p13" style="left:133px;top:274px;width:10px;height:10px"></i><i class="pt" id="b02-p14" style="left:155px;top:1601px;width:8px;height:8px"></i><i class="pt" id="b02-p15" style="left:741px;top:1542px;width:10px;height:10px"></i><i class="pt" id="b02-p16" style="left:49px;top:619px;width:10px;height:10px"></i><i class="pt" id="b02-p17" style="left:909px;top:1502px;width:14px;height:14px"></i><i class="pt" id="b02-p18" style="left:942px;top:624px;width:8px;height:8px"></i><i class="pt" id="b02-p19" style="left:368px;top:194px;width:8px;height:8px"></i><i class="pt" id="b02-p20" style="left:1047px;top:1049px;width:10px;height:10px"></i><i class="pt" id="b02-p21" style="left:146px;top:275px;width:8px;height:8px"></i><i class="pt" id="b02-p22" style="left:649px;top:1010px;width:8px;height:8px"></i><i class="pt" id="b02-p23" style="left:155px;top:984px;width:6px;height:6px"></i><i class="pt" id="b02-p24" style="left:517px;top:548px;width:8px;height:8px"></i><i class="pt" id="b02-p25" style="left:482px;top:1164px;width:14px;height:14px"></i><div class="vig"></div>
-<div class="sh" style="left:305px;top:1094px;width:470px"></div><div class="ob" id="b-o" style="left:260px;bottom:800px;width:560px;opacity:0;"><img src="assets/obj/office.png"></div>
-<div class="lab" id="b-m" style="left:0;right:0;margin:auto;width:max-content;top:400px;background:#FAF6EE;color:#1B2A3A;font-size:34px;transform:rotate(-3deg);opacity:0">MARCO</div>
-<div class="kw" id="b-k" style="top:1420px;opacity:0"><b style="background:#FAF6EE;font-size:110px;transform:rotate(-2deg)">UFFICIO</b></div>
-<div class="cap" style="top:auto;bottom:530px"><span id="b02-c0" style="opacity:0">Marco</span><span id="b02-c1" style="opacity:0">affitta</span><span id="b02-c2" style="opacity:0">un</span><span id="b02-c3" style="opacity:0">ufficio,</span></div>
+<div class="frm" id="b-v" style="left:90px;top:340px;width:900px;height:690px;opacity:0"><video id="b-v-v" class="clip" src="assets/video/sala.mp4" data-start="0" data-duration="2.05" data-media-start="0.00" muted playsinline></video></div>
+<div class="lab" id="b-l" style="left:0;right:0;margin:auto;width:max-content;top:236px;background:#FAF6EE;color:#1B2A3A;font-size:32px;transform:rotate(-2deg);opacity:0">CORSO LAMARMORA 46 · IN CENTRO</div>
+<div class="kw" id="b-k" style="top:1420px;opacity:0"><b style="background:#C9973B;font-size:88px;transform:rotate(-2deg)">SCRIVANIA PRONTA</b></div>
+<div class="cap" style="top:auto;bottom:530px"><span id="b02-c0" style="opacity:0">In</span><span id="b02-c1" style="opacity:0">centro</span><span id="b02-c2" style="opacity:0">c'è</span><span id="b02-c3" style="opacity:0">una</span><span id="b02-c4" style="opacity:0">scrivania</span><span id="b02-c5" style="opacity:0">pronta,</span></div>
     </div>
   </div>
   <script>
@@ -172,44 +172,46 @@
 
     const tl = gsap.timeline({ paused: true });
     enter(tl, "#b02-st", "N");
-    tl.fromTo("#b02-fl", { backgroundPosition: "0px 0px" }, { backgroundPosition: "0px 300px", duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p0", { y: 0, x: 0 }, { y: -78, x: -25, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p1", { y: 0, x: 0 }, { y: -104, x: 16, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p2", { y: 0, x: 0 }, { y: -102, x: 20, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p3", { y: 0, x: 0 }, { y: -106, x: 18, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p4", { y: 0, x: 0 }, { y: -90, x: 14, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p5", { y: 0, x: 0 }, { y: -94, x: 0, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p6", { y: 0, x: 0 }, { y: -116, x: 19, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p7", { y: 0, x: 0 }, { y: -96, x: -11, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p8", { y: 0, x: 0 }, { y: -74, x: -20, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p9", { y: 0, x: 0 }, { y: -46, x: -2, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p10", { y: 0, x: 0 }, { y: -96, x: -21, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p11", { y: 0, x: 0 }, { y: -91, x: -4, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p12", { y: 0, x: 0 }, { y: -66, x: 4, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p13", { y: 0, x: 0 }, { y: -58, x: 16, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p14", { y: 0, x: 0 }, { y: -63, x: -28, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p15", { y: 0, x: 0 }, { y: -116, x: 14, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p16", { y: 0, x: 0 }, { y: -117, x: 17, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p17", { y: 0, x: 0 }, { y: -94, x: -25, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p18", { y: 0, x: 0 }, { y: -60, x: 6, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p19", { y: 0, x: 0 }, { y: -44, x: -20, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p20", { y: 0, x: 0 }, { y: -75, x: -18, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p21", { y: 0, x: 0 }, { y: -99, x: 6, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p22", { y: 0, x: 0 }, { y: -87, x: -11, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p23", { y: 0, x: 0 }, { y: -102, x: -5, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p24", { y: 0, x: 0 }, { y: -73, x: -28, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b02-p25", { y: 0, x: 0 }, { y: -74, x: -17, duration: 1.26, ease: "none" }, 0);
-    tl.fromTo("#b-o", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.4)" }, 0.00);
-    tl.fromTo("#b-o img", { rotation: -3, y: 0 }, { rotation: 3, y: -14, duration: 1.26, ease: "sine.inOut" }, 0);
-    tl.fromTo("#b-m", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, 0.10);
-    tl.fromTo("#b-k", { opacity: 0, scale: 1.7, rotation: -5 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.18, ease: "power4.in" }, 0.77 - 0.1);
-    shake(tl, "#b-k", 0.77 - 0.1 + 0.18, 10);
+    tl.fromTo("#b02-fl", { backgroundPosition: "0px 0px" }, { backgroundPosition: "0px 300px", duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p0", { y: 0, x: 0 }, { y: -78, x: -25, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p1", { y: 0, x: 0 }, { y: -104, x: 16, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p2", { y: 0, x: 0 }, { y: -102, x: 20, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p3", { y: 0, x: 0 }, { y: -106, x: 18, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p4", { y: 0, x: 0 }, { y: -90, x: 14, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p5", { y: 0, x: 0 }, { y: -94, x: 0, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p6", { y: 0, x: 0 }, { y: -116, x: 19, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p7", { y: 0, x: 0 }, { y: -96, x: -11, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p8", { y: 0, x: 0 }, { y: -74, x: -20, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p9", { y: 0, x: 0 }, { y: -46, x: -2, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p10", { y: 0, x: 0 }, { y: -96, x: -21, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p11", { y: 0, x: 0 }, { y: -91, x: -4, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p12", { y: 0, x: 0 }, { y: -66, x: 4, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p13", { y: 0, x: 0 }, { y: -58, x: 16, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p14", { y: 0, x: 0 }, { y: -63, x: -28, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p15", { y: 0, x: 0 }, { y: -116, x: 14, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p16", { y: 0, x: 0 }, { y: -117, x: 17, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p17", { y: 0, x: 0 }, { y: -94, x: -25, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p18", { y: 0, x: 0 }, { y: -60, x: 6, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p19", { y: 0, x: 0 }, { y: -44, x: -20, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p20", { y: 0, x: 0 }, { y: -75, x: -18, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p21", { y: 0, x: 0 }, { y: -99, x: 6, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p22", { y: 0, x: 0 }, { y: -87, x: -11, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p23", { y: 0, x: 0 }, { y: -102, x: -5, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p24", { y: 0, x: 0 }, { y: -73, x: -28, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b02-p25", { y: 0, x: 0 }, { y: -74, x: -17, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b-v", { opacity: 0, scale: 0.55, rotation: -6 }, { opacity: 1, scale: 1, rotation: -1.5, duration: 0.55, ease: "elastic.out(1, 0.55)" }, 0.00);
+    tl.fromTo("#b-v-v", { scale: 1.0 }, { scale: 1.1, duration: 2.05, ease: "none" }, 0);
+    tl.fromTo("#b-l", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, 0.20);
+    tl.fromTo("#b-k", { opacity: 0, scale: 1.7, rotation: -5 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.18, ease: "power4.in" }, 1.03 - 0.1);
+    shake(tl, "#b-k", 1.03 - 0.1 + 0.18, 10);
     tl.fromTo("#b02-c0", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.00);
-    tl.fromTo("#b02-c1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.27);
-    tl.fromTo("#b02-c2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.74);
-    tl.fromTo("#b02-c3", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.77);
+    tl.fromTo("#b02-c1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.07);
+    tl.fromTo("#b02-c2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.50);
+    tl.fromTo("#b02-c3", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.71);
+    tl.fromTo("#b02-c4", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 1.03);
+    tl.fromTo("#b02-c5", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 1.47);
 
-    exit(tl, "#b02-st", "N", 1.09);
+    exit(tl, "#b02-st", "N", 1.88);
     window.__timelines["b02"] = tl;
   </script>
 </template>

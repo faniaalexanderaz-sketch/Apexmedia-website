@@ -3529,7 +3529,7 @@ Fonti dei dati a schermo:
 - Tuch A. N., Presslaber E. E., Stöcklin M., Opwis K., Bargas-Avila J. A., "The role of visual complexity and prototypicality regarding first impression of websites", International Journal of Human-Computer Studies, 70(11), 2012 (Google Research).
 - Durata di un battito di ciglia: 100-400 ms (Harvard BioNumbers).
 
-Nota: il sito del ristorante mostrato è un esempio costruito per il video, non un cliente reale.
+Nota: il sito del ristorante mostrato a metà video è un esempio costruito per il video, non un cliente reale. Sul finale ("quanto costa un sito così") il telefono mostra tre siti veri realizzati da Apex Media: Bagnarino Coworking, Antica Fioreria del Centro, Essenza d'Oriente (screenshot del 21/12/2026).
 
 **TikTok**
 ```text
@@ -3556,23 +3556,22 @@ Fonti: Lindgaard et al., Behaviour & Information Technology, 2006. Tuch et al., 
 #sitoweb #webdesign #marketingdigitale #piccoleimprese #apexmedia
 ```
 
-## 111. Bagnarino Coworking: Marco e Luca, stesso lavoro, costi diversi · REEL ANIMATO CLAY 3D (cliente Bagnarino)
+## 111. Bagnarino Coworking: lavori da casa ad Alessandria? Scrivania pronta da €10 · REEL BREVE DI CONVERSIONE (cliente Bagnarino)
 
-Dati verificati sul sito e sul listino Bagnarino: mezza giornata €10, giornata €20, carnet 10 ingressi €180 (valido 3 mesi), mese flessibile €240, postazione fissa €290 al mese, 4 postazioni, lunedì-venerdì su prenotazione, disdetta gratuita entro le 20:00 del giorno prima, ogni 10 giornate l'undicesima è in regalo, corso Lamarmora 46, Alessandria, dal 1983. Marco e Luca sono personaggi di esempio.
+Versione 2 (19 s): niente personaggi, solo il servizio. Struttura: hook sul problema (lavori da casa?), spazio vero, prezzo, cosa è incluso, prenotazione online con pagamento in sede, disdetta gratis, 4 posti, un solo invito all'azione.
+
+Dati verificati sul sito bagnarinocoworking.it il 21/12/2026: mezza giornata €10, giornata €20, wi-fi in fibra e stampante incluse, richiesta del posto online e pagamento in sede, disdetta gratuita entro le 20:00 del giorno prima, 4 postazioni, lunedì-venerdì su prenotazione, corso Lamarmora 46, Alessandria, dal 1983.
 
 **Instagram**
 ```text
 Coworking ad Alessandria da €10 la mezza giornata, in corso Lamarmora 46.
 
-Scrivania pronta, wi-fi in fibra, stampe e scansioni incluse. Si paga solo quando si lavora.
+Lavori da casa e ti serve un posto dove concentrarti? Qui trovi una scrivania pronta, wi-fi in fibra, stampe e scansioni incluse.
 
 Mezza giornata €10
-Giornata €20
-Carnet 10 ingressi €180, valido 3 mesi
-Mese flessibile €240
-Postazione fissa €290 al mese
+Giornata intera €20
 
-Dal lunedì al venerdì, su prenotazione. Disdetta gratuita entro le 20:00 del giorno prima. Ogni 10 giornate, l'undicesima è in regalo.
+Prenoti online e paghi in sede. Se cambi programma, la disdetta è gratuita entro le 20:00 del giorno prima. Le postazioni sono 4, dal lunedì al venerdì.
 
 Prenota dal link in bio.
 
