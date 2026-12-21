@@ -3555,3 +3555,26 @@ Fonti: Lindgaard et al., Behaviour & Information Technology, 2006. Tuch et al., 
 
 #sitoweb #webdesign #marketingdigitale #piccoleimprese #apexmedia
 ```
+
+## 111. Bagnarino Coworking: Marco e Luca, stesso lavoro, costi diversi · REEL ANIMATO CLAY 3D (cliente Bagnarino)
+
+Dati verificati sul sito e sul listino Bagnarino: mezza giornata €10, giornata €20, carnet 10 ingressi €180 (valido 3 mesi), mese flessibile €240, postazione fissa €290 al mese, 4 postazioni, lunedì-venerdì su prenotazione, disdetta gratuita entro le 20:00 del giorno prima, ogni 10 giornate l'undicesima è in regalo, corso Lamarmora 46, Alessandria, dal 1983. Marco e Luca sono personaggi di esempio.
+
+**Instagram**
+```text
+Coworking ad Alessandria da €10 la mezza giornata, in corso Lamarmora 46.
+
+Scrivania pronta, wi-fi in fibra, stampe e scansioni incluse. Si paga solo quando si lavora.
+
+Mezza giornata €10
+Giornata €20
+Carnet 10 ingressi €180, valido 3 mesi
+Mese flessibile €240
+Postazione fissa €290 al mese
+
+Dal lunedì al venerdì, su prenotazione. Disdetta gratuita entro le 20:00 del giorno prima. Ogni 10 giornate, l'undicesima è in regalo.
+
+Prenota dal link in bio.
+
+#coworkingalessandria #alessandria #coworking #freelance #smartworking
+```

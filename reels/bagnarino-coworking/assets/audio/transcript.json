@@ -1,0 +1,776 @@
+[
+  {
+    "text": "Due",
+    "start": 0.01,
+    "end": 0.21,
+    "id": "w0"
+  },
+  {
+    "text": "freelance",
+    "start": 0.21,
+    "end": 0.85,
+    "id": "w1"
+  },
+  {
+    "text": "ad",
+    "start": 0.85,
+    "end": 0.99,
+    "id": "w2"
+  },
+  {
+    "text": "Alessandria.",
+    "start": 0.99,
+    "end": 1.95,
+    "id": "w3"
+  },
+  {
+    "text": "Marco",
+    "start": 2.03,
+    "end": 2.18,
+    "id": "w4"
+  },
+  {
+    "text": "affitta",
+    "start": 2.3,
+    "end": 2.65,
+    "id": "w5"
+  },
+  {
+    "text": "un",
+    "start": 2.77,
+    "end": 2.8,
+    "id": "w6"
+  },
+  {
+    "text": "ufficio,",
+    "start": 2.8,
+    "end": 3.27,
+    "id": "w7"
+  },
+  {
+    "text": "contratto",
+    "start": 3.29,
+    "end": 3.76,
+    "id": "w8"
+  },
+  {
+    "text": "lungo,",
+    "start": 3.76,
+    "end": 4.07,
+    "id": "w9"
+  },
+  {
+    "text": "bollette,",
+    "start": 4.19,
+    "end": 4.83,
+    "id": "w10"
+  },
+  {
+    "text": "internet,",
+    "start": 5.03,
+    "end": 5.81,
+    "id": "w11"
+  },
+  {
+    "text": "stampante",
+    "start": 5.86,
+    "end": 6.38,
+    "id": "w12"
+  },
+  {
+    "text": "e",
+    "start": 6.38,
+    "end": 6.59,
+    "id": "w13"
+  },
+  {
+    "text": "il",
+    "start": 6.59,
+    "end": 6.72,
+    "id": "w14"
+  },
+  {
+    "text": "mese",
+    "start": 6.72,
+    "end": 6.92,
+    "id": "w15"
+  },
+  {
+    "text": "che",
+    "start": 6.92,
+    "end": 7.09,
+    "id": "w16"
+  },
+  {
+    "text": "lavora",
+    "start": 7.09,
+    "end": 7.43,
+    "id": "w17"
+  },
+  {
+    "text": "fuori",
+    "start": 7.43,
+    "end": 7.62,
+    "id": "w18"
+  },
+  {
+    "text": "paga",
+    "start": 7.8,
+    "end": 8,
+    "id": "w19"
+  },
+  {
+    "text": "lo",
+    "start": 8,
+    "end": 8.11,
+    "id": "w20"
+  },
+  {
+    "text": "stesso.",
+    "start": 8.15,
+    "end": 8.64,
+    "id": "w21"
+  },
+  {
+    "text": "Luca",
+    "start": 8.65,
+    "end": 8.88,
+    "id": "w22"
+  },
+  {
+    "text": "invece",
+    "start": 8.97,
+    "end": 9.33,
+    "id": "w23"
+  },
+  {
+    "text": "prenota",
+    "start": 9.34,
+    "end": 9.8,
+    "id": "w24"
+  },
+  {
+    "text": "da",
+    "start": 9.8,
+    "end": 9.95,
+    "id": "w25"
+  },
+  {
+    "text": "Bagnarino",
+    "start": 9.95,
+    "end": 10.55,
+    "id": "w26"
+  },
+  {
+    "text": "Co-Working.",
+    "start": 10.55,
+    "end": 11.49,
+    "id": "w27"
+  },
+  {
+    "text": "In",
+    "start": 11.53,
+    "end": 11.65,
+    "id": "w28"
+  },
+  {
+    "text": "centro,",
+    "start": 11.65,
+    "end": 12.15,
+    "id": "w29"
+  },
+  {
+    "text": "in",
+    "start": 12.25,
+    "end": 12.35,
+    "id": "w30"
+  },
+  {
+    "text": "corso",
+    "start": 12.35,
+    "end": 12.69,
+    "id": "w31"
+  },
+  {
+    "text": "la",
+    "start": 12.7,
+    "end": 12.71,
+    "id": "w32"
+  },
+  {
+    "text": "Marmora",
+    "start": 12.84,
+    "end": 13.2,
+    "id": "w33"
+  },
+  {
+    "text": "46,",
+    "start": 13.38,
+    "end": 13.86,
+    "id": "w34"
+  },
+  {
+    "text": "mezza",
+    "start": 13.94,
+    "end": 14.19,
+    "id": "w35"
+  },
+  {
+    "text": "giornata",
+    "start": 14.42,
+    "end": 14.72,
+    "id": "w36"
+  },
+  {
+    "text": "10",
+    "start": 14.72,
+    "end": 15.01,
+    "id": "w37"
+  },
+  {
+    "text": "euro,",
+    "start": 15.23,
+    "end": 15.56,
+    "id": "w38"
+  },
+  {
+    "text": "giornata",
+    "start": 15.56,
+    "end": 16.12,
+    "id": "w39"
+  },
+  {
+    "text": "intera",
+    "start": 16.12,
+    "end": 16.54,
+    "id": "w40"
+  },
+  {
+    "text": "20,",
+    "start": 16.54,
+    "end": 17.08,
+    "id": "w41"
+  },
+  {
+    "text": "scrivania",
+    "start": 17.08,
+    "end": 17.6,
+    "id": "w42"
+  },
+  {
+    "text": "pronta,",
+    "start": 17.6,
+    "end": 18,
+    "id": "w43"
+  },
+  {
+    "text": "Wi-Fi",
+    "start": 18.12,
+    "end": 18.43,
+    "id": "w44"
+  },
+  {
+    "text": "in",
+    "start": 18.43,
+    "end": 18.57,
+    "id": "w45"
+  },
+  {
+    "text": "fibra,",
+    "start": 18.57,
+    "end": 19.12,
+    "id": "w46"
+  },
+  {
+    "text": "stampe",
+    "start": 19.12,
+    "end": 19.57,
+    "id": "w47"
+  },
+  {
+    "text": "e",
+    "start": 19.61,
+    "end": 19.67,
+    "id": "w48"
+  },
+  {
+    "text": "scansioni",
+    "start": 19.67,
+    "end": 20.32,
+    "id": "w49"
+  },
+  {
+    "text": "incluse.",
+    "start": 20.39,
+    "end": 20.96,
+    "id": "w50"
+  },
+  {
+    "text": "Viene",
+    "start": 20.96,
+    "end": 21.2,
+    "id": "w51"
+  },
+  {
+    "text": "due",
+    "start": 21.29,
+    "end": 21.36,
+    "id": "w52"
+  },
+  {
+    "text": "volte",
+    "start": 21.36,
+    "end": 21.62,
+    "id": "w53"
+  },
+  {
+    "text": "a",
+    "start": 21.62,
+    "end": 21.67,
+    "id": "w54"
+  },
+  {
+    "text": "settimana?",
+    "start": 21.67,
+    "end": 22.32,
+    "id": "w55"
+  },
+  {
+    "text": "Carneda",
+    "start": 22.32,
+    "end": 22.79,
+    "id": "w56"
+  },
+  {
+    "text": "10",
+    "start": 22.79,
+    "end": 23.14,
+    "id": "w57"
+  },
+  {
+    "text": "ingressi,",
+    "start": 23.26,
+    "end": 23.82,
+    "id": "w58"
+  },
+  {
+    "text": "180",
+    "start": 23.86,
+    "end": 24.45,
+    "id": "w59"
+  },
+  {
+    "text": "euro.",
+    "start": 24.45,
+    "end": 24.96,
+    "id": "w60"
+  },
+  {
+    "text": "Quasi",
+    "start": 24.96,
+    "end": 25.24,
+    "id": "w61"
+  },
+  {
+    "text": "tutti",
+    "start": 25.24,
+    "end": 25.52,
+    "id": "w62"
+  },
+  {
+    "text": "i",
+    "start": 25.52,
+    "end": 25.7,
+    "id": "w63"
+  },
+  {
+    "text": "giorni?",
+    "start": 25.7,
+    "end": 26.12,
+    "id": "w64"
+  },
+  {
+    "text": "Mese",
+    "start": 26.12,
+    "end": 26.43,
+    "id": "w65"
+  },
+  {
+    "text": "flessibile,",
+    "start": 26.43,
+    "end": 27.35,
+    "id": "w66"
+  },
+  {
+    "text": "240",
+    "start": 27.55,
+    "end": 28.07,
+    "id": "w67"
+  },
+  {
+    "text": "euro.",
+    "start": 28.07,
+    "end": 28.44,
+    "id": "w68"
+  },
+  {
+    "text": "Vuole",
+    "start": 28.47,
+    "end": 28.68,
+    "id": "w69"
+  },
+  {
+    "text": "sempre",
+    "start": 28.77,
+    "end": 29.13,
+    "id": "w70"
+  },
+  {
+    "text": "la",
+    "start": 29.13,
+    "end": 29.25,
+    "id": "w71"
+  },
+  {
+    "text": "sua",
+    "start": 29.25,
+    "end": 29.44,
+    "id": "w72"
+  },
+  {
+    "text": "scrivania?",
+    "start": 29.44,
+    "end": 30.2,
+    "id": "w73"
+  },
+  {
+    "text": "Postazione",
+    "start": 30.24,
+    "end": 30.78,
+    "id": "w74"
+  },
+  {
+    "text": "fissa,",
+    "start": 30.87,
+    "end": 31.26,
+    "id": "w75"
+  },
+  {
+    "text": "290",
+    "start": 31.26,
+    "end": 31.81,
+    "id": "w76"
+  },
+  {
+    "text": "al",
+    "start": 31.84,
+    "end": 31.95,
+    "id": "w77"
+  },
+  {
+    "text": "mese.",
+    "start": 31.95,
+    "end": 32.47,
+    "id": "w78"
+  },
+  {
+    "text": "Se",
+    "start": 32.47,
+    "end": 32.51,
+    "id": "w79"
+  },
+  {
+    "text": "cambia",
+    "start": 32.63,
+    "end": 32.93,
+    "id": "w80"
+  },
+  {
+    "text": "programma,",
+    "start": 32.93,
+    "end": 33.56,
+    "id": "w81"
+  },
+  {
+    "text": "disdice",
+    "start": 33.56,
+    "end": 33.95,
+    "id": "w82"
+  },
+  {
+    "text": "gratis",
+    "start": 33.95,
+    "end": 34.24,
+    "id": "w83"
+  },
+  {
+    "text": "entro",
+    "start": 34.3,
+    "end": 34.57,
+    "id": "w84"
+  },
+  {
+    "text": "le",
+    "start": 34.57,
+    "end": 34.66,
+    "id": "w85"
+  },
+  {
+    "text": "venti",
+    "start": 34.67,
+    "end": 34.96,
+    "id": "w86"
+  },
+  {
+    "text": "del",
+    "start": 35.03,
+    "end": 35.13,
+    "id": "w87"
+  },
+  {
+    "text": "giorno",
+    "start": 35.13,
+    "end": 35.48,
+    "id": "w88"
+  },
+  {
+    "text": "prima.",
+    "start": 35.48,
+    "end": 35.88,
+    "id": "w89"
+  },
+  {
+    "text": "Eogni",
+    "start": 35.88,
+    "end": 36.12,
+    "id": "w90"
+  },
+  {
+    "text": "dieci",
+    "start": 36.21,
+    "end": 36.5,
+    "id": "w91"
+  },
+  {
+    "text": "giornate,",
+    "start": 36.5,
+    "end": 37.13,
+    "id": "w92"
+  },
+  {
+    "text": "l'undicesima",
+    "start": 37.13,
+    "end": 37.83,
+    "id": "w93"
+  },
+  {
+    "text": "è",
+    "start": 37.91,
+    "end": 37.94,
+    "id": "w94"
+  },
+  {
+    "text": "in",
+    "start": 37.94,
+    "end": 38.06,
+    "id": "w95"
+  },
+  {
+    "text": "regalo.",
+    "start": 38.06,
+    "end": 38.71,
+    "id": "w96"
+  },
+  {
+    "text": "Le",
+    "start": 38.71,
+    "end": 38.83,
+    "id": "w97"
+  },
+  {
+    "text": "postazioni",
+    "start": 38.83,
+    "end": 39.39,
+    "id": "w98"
+  },
+  {
+    "text": "sono",
+    "start": 39.49,
+    "end": 39.64,
+    "id": "w99"
+  },
+  {
+    "text": "quattro,",
+    "start": 39.64,
+    "end": 40.14,
+    "id": "w100"
+  },
+  {
+    "text": "dal",
+    "start": 40.14,
+    "end": 40.31,
+    "id": "w101"
+  },
+  {
+    "text": "lunedì",
+    "start": 40.31,
+    "end": 40.64,
+    "id": "w102"
+  },
+  {
+    "text": "al",
+    "start": 40.64,
+    "end": 40.72,
+    "id": "w103"
+  },
+  {
+    "text": "venerdì,",
+    "start": 40.91,
+    "end": 41.25,
+    "id": "w104"
+  },
+  {
+    "text": "su",
+    "start": 41.25,
+    "end": 41.36,
+    "id": "w105"
+  },
+  {
+    "text": "prenotazione.",
+    "start": 41.36,
+    "end": 42.26,
+    "id": "w106"
+  },
+  {
+    "text": "Marco",
+    "start": 42.41,
+    "end": 42.64,
+    "id": "w107"
+  },
+  {
+    "text": "paga",
+    "start": 42.73,
+    "end": 42.93,
+    "id": "w108"
+  },
+  {
+    "text": "l'ufficio",
+    "start": 42.93,
+    "end": 43.44,
+    "id": "w109"
+  },
+  {
+    "text": "anche",
+    "start": 43.44,
+    "end": 43.73,
+    "id": "w110"
+  },
+  {
+    "text": "quando",
+    "start": 43.73,
+    "end": 43.98,
+    "id": "w111"
+  },
+  {
+    "text": "non",
+    "start": 44.2,
+    "end": 44.27,
+    "id": "w112"
+  },
+  {
+    "text": "c'è.",
+    "start": 44.27,
+    "end": 44.58,
+    "id": "w113"
+  },
+  {
+    "text": "Luca",
+    "start": 44.7,
+    "end": 44.93,
+    "id": "w114"
+  },
+  {
+    "text": "paga",
+    "start": 44.93,
+    "end": 45.18,
+    "id": "w115"
+  },
+  {
+    "text": "solo",
+    "start": 45.18,
+    "end": 45.43,
+    "id": "w116"
+  },
+  {
+    "text": "i",
+    "start": 45.43,
+    "end": 45.46,
+    "id": "w117"
+  },
+  {
+    "text": "giorni",
+    "start": 45.68,
+    "end": 45.87,
+    "id": "w118"
+  },
+  {
+    "text": "che",
+    "start": 45.87,
+    "end": 46.06,
+    "id": "w119"
+  },
+  {
+    "text": "lavora.",
+    "start": 46.06,
+    "end": 46.68,
+    "id": "w120"
+  },
+  {
+    "text": "Prenota",
+    "start": 46.68,
+    "end": 47.12,
+    "id": "w121"
+  },
+  {
+    "text": "la",
+    "start": 47.14,
+    "end": 47.24,
+    "id": "w122"
+  },
+  {
+    "text": "tua",
+    "start": 47.24,
+    "end": 47.43,
+    "id": "w123"
+  },
+  {
+    "text": "postazione",
+    "start": 47.43,
+    "end": 47.95,
+    "id": "w124"
+  },
+  {
+    "text": "dal",
+    "start": 48.18,
+    "end": 48.21,
+    "id": "w125"
+  },
+  {
+    "text": "link",
+    "start": 48.26,
+    "end": 48.5,
+    "id": "w126"
+  },
+  {
+    "text": "in",
+    "start": 48.5,
+    "end": 48.61,
+    "id": "w127"
+  },
+  {
+    "text": "bio.",
+    "start": 48.61,
+    "end": 48.96,
+    "id": "w128"
+  }
+]
