@@ -1,3 +1,3 @@
-# cut points (seconds); no voice: the ad is carried by big text, music and a sound on every cut
-T = dict(start=0.0, ancora=0.55, regala=1.7, pace=2.25, buono=3.1, essenza=3.75, oli=4.7, tuina=5.7, spa=6.7, min=7.0,
-         incarto=7.8, riceve=9.1, quando=9.75, natale=10.6, oggi=11.3, wa=12.2, END=15.5)
+# voice moments (seconds), measured on assets/audio/vo.mp3 (whisper word starts)
+T = dict(start=0.0, cosa=0.84, regala=2.42, pace=3.5, ilbuono=4.15, essenza=5.3, massaggio=6.72, oli=7.6, tuina=8.95, spa=10.0, min=11.0,
+         lo=12.05, noi=13.0, chi=13.3, quando=14.5, natale=15.7, giorni=16.85, scrivici=17.5, whatsapp=18.2, per=19.95, essenza2=20.3, END=24.5)

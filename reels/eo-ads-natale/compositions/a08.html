@@ -61,10 +61,9 @@
   <div id="root" data-composition-id="a08" data-width="1080" data-height="1920">
     <div id="a08-st" class="st" data-layout-allow-overlap>
 <div id="a08-cam" class="cam" data-layout-allow-overlap>
-      <div class="vid" id="h-v-w" data-layout-allow-overlap><video id="h-v" class="clip" src="assets/video/voucherdesk.mp4" data-start="0" data-duration="1.50" data-media-start="0.8" muted playsinline></video></div><div class="shade "></div>
-      <div id="h-t1" class="tx t-x sh" style="top:240px;font-size:106px;color:#F4F2EC;" data-layout-allow-overlap>chi lo riceve</div>
-      <div id="h-t2" class="tx t-x sh" style="top:1260px;font-size:99px;color:#F4F2EC;" data-layout-allow-overlap>prenota il suo</div>
-      <div id="h-t3" class="tx t-di sh" style="top:1370px;font-size:190px;color:#EAD9A0;font-size:190px" data-layout-allow-overlap>momento</div>
+      <div class="vid" id="h-v-w" data-layout-allow-overlap><video id="h-v" class="clip" src="assets/video/n5wrap.mp4" data-start="0" data-duration="1.25" data-media-start="0.5" muted playsinline></video></div><div class="shade "></div>
+      <div id="h-t1" class="tx t-x sh" style="top:260px;font-size:106px;color:#F4F2EC;" data-layout-allow-overlap>lo incartiamo</div>
+      <div id="h-t2" class="tx t-di sh" style="top:420px;font-size:220px;color:#EAD9A0;font-size:220px" data-layout-allow-overlap>noi</div>
       <div class="flash" id="a08-fl"></div>
     </div>
     </div>
@@ -90,12 +89,11 @@
     const pop = (tl, sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(2.4)" }, t);
 
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#a08-cam", { scale: 1 }, { scale: 1.05, duration: 1.50, ease: "none" }, 0);
-    enter(tl, "#a08-st", "L");
-    tl.fromTo("#h-v-w", { scale: 1.16 }, { scale: 1.05, duration: 1.50, ease: "none" }, 0);
+    tl.fromTo("#a08-cam", { scale: 1 }, { scale: 1.05, duration: 1.25, ease: "none" }, 0);
+    enter(tl, "#a08-st", "D");
+    tl.fromTo("#h-v-w", { scale: 1.16 }, { scale: 1.05, duration: 1.25, ease: "none" }, 0);
     tl.fromTo("#h-t1", { scale: 2.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, 0.0);
-    tl.fromTo("#h-t2", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.65 - 0.1);
-    tl.fromTo("#h-t3", { scale: 2.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, 0.65 + 0.15);
+    tl.fromTo("#h-t2", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.95 - 0.05);
 
     window.__timelines["a08"] = tl;
   </script>

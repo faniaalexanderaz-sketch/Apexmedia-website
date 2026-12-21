@@ -61,9 +61,10 @@
   <div id="root" data-composition-id="a07" data-width="1080" data-height="1920">
     <div id="a07-st" class="st" data-layout-allow-overlap>
 <div id="a07-cam" class="cam" data-layout-allow-overlap>
-      <div class="vid" id="g-v-w" data-layout-allow-overlap><video id="g-v" class="clip" src="assets/video/giftbox.mp4" data-start="0" data-duration="1.30" data-media-start="0.3" muted playsinline></video></div><div class="shade "></div>
-      <div id="g-t1" class="tx t-x sh" style="top:260px;font-size:106px;color:#F4F2EC;" data-layout-allow-overlap>lo incartiamo</div>
-      <div id="g-t2" class="tx t-di sh" style="top:420px;font-size:220px;color:#EAD9A0;font-size:220px" data-layout-allow-overlap>noi</div>
+      <div class="vid" id="g-v-w" data-layout-allow-overlap><video id="g-v" class="clip" src="assets/video/n2room.mp4" data-start="0" data-duration="2.05" data-media-start="0.4" muted playsinline></video></div><div class="shade "></div>
+      <div id="g-t1" class="tx t-x sh" style="top:280px;font-size:154px;color:#F4F2EC;" data-layout-allow-overlap>massaggio</div>
+      <div id="g-t2" class="tx t-di sh" style="top:450px;font-size:200px;color:#EAD9A0;font-size:200px" data-layout-allow-overlap>spa</div>
+      <div class="chip" id="g-ch" style="left:380px;top:730px;background:#EAD9A0;font-size:64px">90 MIN</div>
       <div class="flash" id="a07-fl"></div>
     </div>
     </div>
@@ -89,12 +90,13 @@
     const pop = (tl, sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(2.4)" }, t);
 
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#a07-cam", { scale: 1 }, { scale: 1.05, duration: 1.30, ease: "none" }, 0);
+    tl.fromTo("#a07-cam", { scale: 1 }, { scale: 1.05, duration: 2.05, ease: "none" }, 0);
     tl.fromTo("#a07-st", { scale: 1.25 }, { scale: 1, duration: 0.32, ease: "expo.out" }, 0);
     tl.fromTo("#a07-fl", { opacity: 0.55 }, { opacity: 0, duration: 0.25, ease: "power2.out" }, 0);
-    tl.fromTo("#g-v-w", { scale: 1.16 }, { scale: 1.05, duration: 1.30, ease: "none" }, 0);
+    tl.fromTo("#g-v-w", { scale: 1.08 }, { scale: 1.2, duration: 2.05, ease: "none" }, 0);
     tl.fromTo("#g-t1", { scale: 2.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, 0.0);
     tl.fromTo("#g-t2", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.3);
+    pop(tl, "#g-ch", 1.00);
 
     window.__timelines["a07"] = tl;
   </script>

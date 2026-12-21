@@ -61,10 +61,9 @@
   <div id="root" data-composition-id="a06" data-width="1080" data-height="1920">
     <div id="a06-st" class="st" data-layout-allow-overlap>
 <div id="a06-cam" class="cam" data-layout-allow-overlap>
-      <div class="vid" id="a06-v-w" data-layout-allow-overlap><video id="a06-v" class="clip" src="assets/video/clip1.mp4" data-start="0" data-duration="1.10" data-media-start="10.0" muted playsinline></video></div><div class="shade "></div>
-      <div id="a06-t1" class="tx t-x sh" style="top:280px;font-size:154px;color:#F4F2EC;" data-layout-allow-overlap>massaggio</div>
-      <div id="a06-t2" class="tx t-di sh" style="top:450px;font-size:190px;color:#EAD9A0;font-size:190px" data-layout-allow-overlap>spa</div>
-      <div class="chip" id="a06-ch" style="left:380px;top:760px;background:#EAD9A0;font-size:64px">90 MIN</div>
+      <div class="vid" id="f-v-w" data-layout-allow-overlap><video id="f-v" class="clip" src="assets/video/clip2.mp4" data-start="0" data-duration="1.05" data-media-start="6.0" muted playsinline></video></div><div class="shade "></div>
+      <div id="f-t1" class="tx t-x sh" style="top:280px;font-size:190px;color:#F4F2EC;" data-layout-allow-overlap>tuina</div>
+      <div id="f-t2" class="tx t-di sh" style="top:460px;font-size:190px;color:#EAD9A0;font-size:190px" data-layout-allow-overlap>shiatsu</div>
       <div class="flash" id="a06-fl"></div>
     </div>
     </div>
@@ -90,12 +89,11 @@
     const pop = (tl, sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(2.4)" }, t);
 
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#a06-cam", { scale: 1 }, { scale: 1.05, duration: 1.10, ease: "none" }, 0);
-    enter(tl, "#a06-st", "U");
-    tl.fromTo("#a06-v-w", { scale: 1.16 }, { scale: 1.05, duration: 1.10, ease: "none" }, 0);
-    tl.fromTo("#a06-t1", { scale: 2.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, 0.0);
-    tl.fromTo("#a06-t2", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.2);
-    pop(tl, "#a06-ch", 0.30);
+    tl.fromTo("#a06-cam", { scale: 1 }, { scale: 1.05, duration: 1.05, ease: "none" }, 0);
+    enter(tl, "#a06-st", "R");
+    tl.fromTo("#f-v-w", { scale: 1.18 }, { scale: 1.06, duration: 1.05, ease: "none" }, 0);
+    tl.fromTo("#f-t1", { scale: 2.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, 0.0);
+    tl.fromTo("#f-t2", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.25);
 
     window.__timelines["a06"] = tl;
   </script>

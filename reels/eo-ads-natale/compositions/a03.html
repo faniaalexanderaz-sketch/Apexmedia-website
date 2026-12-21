@@ -59,10 +59,11 @@
 
   </style>
   <div id="root" data-composition-id="a03" data-width="1080" data-height="1920">
-    <div id="a03-st" class="st ink" data-layout-allow-overlap>
+    <div id="a03-st" class="st" data-layout-allow-overlap>
 <div id="a03-cam" class="cam" data-layout-allow-overlap>
-      <div id="c-t1" class="tx t-x" style="top:260px;font-size:92px;color:#EAD9A0;" data-layout-allow-overlap>il buono regalo</div>
-      <div id="c-vc" data-layout-allow-overlap style="position:absolute;left:110px;top:700px;width:860px;height:516px;border-radius:34px;background:linear-gradient(135deg,#2C5138,#1d3a27);box-shadow:0 40px 90px -30px rgba(0,0,0,0.7);overflow:hidden"><div style="position:absolute;left:550px;top:0;bottom:0;width:46px;background:linear-gradient(90deg,#9c7e2e,#B99A45,#e7cf86,#B99A45)"></div><div style="position:absolute;left:0;right:0;top:320px;height:40px;background:linear-gradient(180deg,#9c7e2e,#B99A45,#e7cf86,#B99A45)"></div><svg viewBox="0 0 200 120" width="220" height="132" style="position:absolute;left:463px;top:270px"><path d="M100 60 C60 0 10 20 30 60 C10 100 60 120 100 60 Z M100 60 C140 0 190 20 170 60 C190 100 140 120 100 60 Z" fill="#B99A45" stroke="#7d6420" stroke-width="4"/><circle cx="100" cy="60" r="16" fill="#e7cf86" stroke="#7d6420" stroke-width="4"/></svg><div style="position:absolute;left:56px;top:56px;font:600 30px/1 Jost;letter-spacing:0.22em;color:#D6E6C0">BUONO REGALO</div><div style="position:absolute;left:56px;top:110px;font:500 82px/1.02 Fraunces;letter-spacing:-0.02em;color:#F4F2EC">Essenza<br>d’Oriente</div><div style="position:absolute;left:56px;bottom:46px;font:italic 500 40px/1 Fraunces;color:#EAD9A0">Un momento tutto per te</div></div>
+      <div class="vid" id="c-v-w" data-layout-allow-overlap><video id="c-v" class="clip" src="assets/video/n1envelope.mp4" data-start="0" data-duration="1.15" data-media-start="0.6" muted playsinline></video></div><div class="shade "></div>
+      <div id="c-t1" class="tx t-x sh" style="top:250px;font-size:170px;color:#F4F2EC;" data-layout-allow-overlap>il buono</div>
+      <div id="c-t2" class="tx t-di sh" style="top:420px;font-size:200px;color:#EAD9A0;font-size:200px" data-layout-allow-overlap>regalo</div>
       <div class="flash" id="a03-fl"></div>
     </div>
     </div>
@@ -88,12 +89,13 @@
     const pop = (tl, sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(2.4)" }, t);
 
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#a03-cam", { scale: 1 }, { scale: 1.05, duration: 1.60, ease: "none" }, 0);
-    enter(tl, "#a03-st", "U");
+    tl.fromTo("#a03-cam", { scale: 1 }, { scale: 1.05, duration: 1.15, ease: "none" }, 0);
+    tl.fromTo("#a03-st", { scale: 1.25 }, { scale: 1, duration: 0.32, ease: "expo.out" }, 0);
+    tl.fromTo("#a03-fl", { opacity: 0.55 }, { opacity: 0, duration: 0.25, ease: "power2.out" }, 0);
+    tl.fromTo("#c-v-w", { scale: 1.2 }, { scale: 1.06, duration: 1.15, ease: "none" }, 0);
     tl.fromTo("#c-t1", { scale: 2.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, 0.0);
+    tl.fromTo("#c-t2", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.2);
 
-    tl.fromTo("#c-vc", { rotationY: -100, rotationX: 25, opacity: 0, transformPerspective: 1600 }, { rotationY: 0, rotationX: 0, opacity: 1, duration: 0.55, ease: "back.out(1.4)" }, 0.08);
-    tl.fromTo("#c-vc", { rotation: -2 }, { rotation: 2, duration: 0.45, yoyo: true, repeat: 2, ease: "sine.inOut", immediateRender: false }, 0.65);
     window.__timelines["a03"] = tl;
   </script>
 </template>

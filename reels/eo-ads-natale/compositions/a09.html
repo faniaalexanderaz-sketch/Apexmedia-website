@@ -56,15 +56,15 @@
     .lc-s.g { background: #B99A45; color: #142019; }
     .ph { position: absolute; border-radius: 80px; background: #0C140F; box-shadow: 0 50px 120px -30px rgba(0,0,0,0.8), inset 0 0 0 4px #2b3a30; }
     .ph-s { position: absolute; left: 22px; right: 22px; top: 22px; bottom: 22px; border-radius: 60px; background: #F4F2EC; overflow: hidden; }
-    #a09-st { background: #C0392B !important; }
 
   </style>
   <div id="root" data-composition-id="a09" data-width="1080" data-height="1920">
-    <div id="a09-st" class="st ink" data-layout-allow-overlap>
+    <div id="a09-st" class="st" data-layout-allow-overlap>
 <div id="a09-cam" class="cam" data-layout-allow-overlap>
-      <div id="i-t1" class="tx t-x" style="top:520px;font-size:220px;color:#F4F2EC;" data-layout-allow-overlap>natale</div>
-      <div id="i-t2" class="tx t-x" style="top:760px;font-size:77px;color:#EAD9A0;" data-layout-allow-overlap>è tra pochi giorni</div>
-      <div id="i-t3" class="tx t-x" style="top:1000px;font-size:106px;color:#EAD9A0;opacity:0" data-layout-allow-overlap>scrivici oggi</div>
+      <div class="vid" id="i-v-w" data-layout-allow-overlap><video id="i-v" class="clip" src="assets/video/n6open.mp4" data-start="0" data-duration="2.40" data-media-start="1.5" muted playsinline></video></div><div class="shade "></div>
+      <div id="i-t1" class="tx t-x sh" style="top:240px;font-size:106px;color:#F4F2EC;" data-layout-allow-overlap>chi lo riceve</div>
+      <div id="i-t2" class="tx t-x sh" style="top:1240px;font-size:110px;color:#F4F2EC;" data-layout-allow-overlap>sceglie</div>
+      <div id="i-t3" class="tx t-di sh" style="top:1360px;font-size:150px;color:#EAD9A0;font-size:150px" data-layout-allow-overlap>quando venire</div>
       <div class="flash" id="a09-fl"></div>
     </div>
     </div>
@@ -90,13 +90,12 @@
     const pop = (tl, sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(2.4)" }, t);
 
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#a09-cam", { scale: 1 }, { scale: 1.05, duration: 1.60, ease: "none" }, 0);
-    tl.fromTo("#a09-st", { scale: 1.25 }, { scale: 1, duration: 0.32, ease: "expo.out" }, 0);
-    tl.fromTo("#a09-fl", { opacity: 0.55 }, { opacity: 0, duration: 0.25, ease: "power2.out" }, 0);
+    tl.fromTo("#a09-cam", { scale: 1 }, { scale: 1.05, duration: 2.40, ease: "none" }, 0);
+    enter(tl, "#a09-st", "Z");
+    tl.fromTo("#i-v-w", { scale: 1.2 }, { scale: 1.06, duration: 2.40, ease: "none" }, 0);
     tl.fromTo("#i-t1", { scale: 2.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, 0.0);
-    tl.fromTo("#i-t2", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.2);
-    tl.fromTo("#i-t3", { scale: 2.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, 0.70);
-    tl.fromTo("#i-t3", { x: -14 }, { x: 0, duration: 0.3, ease: "elastic.out(1.2,0.3)", immediateRender: false }, 0.70 + 0.25);
+    tl.fromTo("#i-t2", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 1.20 - 0.4);
+    tl.fromTo("#i-t3", { scale: 2.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, 1.20);
 
     window.__timelines["a09"] = tl;
   </script>

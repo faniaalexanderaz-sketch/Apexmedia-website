@@ -3490,9 +3490,9 @@ Vuoi sapere quanto costa un sito così per la tua attività? Scrivi SITO nei com
 
 ---
 
-## 109. Essenza d'Oriente: spot ADS di Natale, il buono regalo dell'ultimo minuto (15 s, senza voce)
+## 109. Essenza d'Oriente: spot ADS di Natale, il buono regalo (24 s, voce femminile, clip nuove)
 
-Video per la cliente Essenza d'Oriente, pensato per le sponsorizzate Meta (Reels, Storie, Feed 9:16). Funziona anche senza audio: tutto è scritto a schermo, con musica e un suono su ogni stacco. Hook nel primo secondo: pacco regalo + "IL REGALO DI NATALE? ANCORA NIENTE?". Poi "regala un'ora di pace", buono regalo verde e oro che ruota, i 3 trattamenti (oli essenziali, Tuina Shiatsu, massaggio Spa 90 min), "lo incartiamo noi", "chi lo riceve prenota il suo momento", "Natale è tra pochi giorni, scrivici oggi", marchio, indirizzo e WhatsApp tenuti 3 secondi. Nessun prezzo, importo, scadenza od orario festivo. Testi importanti fuori dalle zone coperte dall'interfaccia di Instagram. File: `eo-ads-natale/renders/eo-ads-natale-9x16.mp4`.
+Video per la cliente Essenza d'Oriente, pensato per le sponsorizzate Meta (Reels, Storie, Feed 9:16). Voce femminile calda che legge lo spot, scritte grandi sincronizzate sulla voce, transizioni diverse a ogni stacco con un suono, neve e lucine. Otto clip natalizie nuove generate apposta (strada di Natale con la ragazza che non sa cosa regalare, pacchetto sotto l'albero, olio, massaggio, sala addobbata, pacchetto incartato, signora che apre il regalo, relax con tisana) più il massaggio Tuina reale del centro. Buono regalo verde e oro che ruota, 3 trattamenti, "lo incartiamo noi", "chi lo riceve sceglie quando venire", "Natale è tra pochi giorni", WhatsApp, finale con marchio e numero tenuto 4 secondi. Nessun prezzo, importo, scadenza od orario festivo. File: `eo-ads-natale/renders/eo-ads-natale-9x16.mp4`.
 
 **Testo principale dell'annuncio**
 ```text
