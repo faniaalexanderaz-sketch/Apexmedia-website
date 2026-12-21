@@ -24,6 +24,19 @@ p.t b{color:#FAF6EE;font-weight:600}
 .tag .v small{font-size:.55em;vertical-align:.55em;margin-right:2px}
 .tag .l{font-family:Plex;font-weight:500;font-size:19px;letter-spacing:.14em;color:#8A6420;margin-top:10px;text-transform:uppercase}
 .tag.parola .v{font-size:60px;font-style:italic}
+.foto.blur img{filter:blur(14px) brightness(.55);transform:scale(1.08)}
+.carta{position:absolute;left:50%;top:120px;width:700px;margin-left:-350px;background:#FAF6EE;border-radius:22px;padding:40px 46px 44px;box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(-2deg);z-index:2;color:#1B2A3A}
+.carta .top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #E3D9C6;padding-bottom:22px;margin-bottom:30px}
+.carta .top img{height:54px}
+.carta .top span{font-family:Plex;font-size:18px;letter-spacing:.16em;color:#8A6420}
+.carta .griglia{display:grid;grid-template-columns:repeat(5,1fr);gap:22px 18px}
+.carta .t{position:relative;width:96px;height:96px;border-radius:50%;border:2px dashed #BFB29B;display:flex;align-items:center;justify-content:center;font-family:Plex;font-size:22px;color:#A89C86;margin:auto}
+.carta .t.on{border:3px solid #B4302A;color:#B4302A;transform:rotate(-12deg)}
+.carta .t.on:after{content:"BAGNARINO";position:absolute;font-size:10px;letter-spacing:.1em;bottom:14px}
+.carta .t.on b{font-family:Fraunces;font-size:34px;font-style:italic;font-weight:500;margin-top:-18px}
+.carta .t.hl{box-shadow:0 0 0 8px rgba(201,151,59,.35)}
+.carta .t.premio{border-style:solid;border-color:#C9973B;color:#8A6420}
+.carta .nota{margin-top:30px;font-family:Hanken;font-size:22px;color:#5b6472;text-align:center}
 ul.lista{list-style:none;display:flex;flex-direction:column;gap:16px}
 ul.lista li{position:relative;padding-left:52px;font-size:31px;line-height:1.3;color:#F1EBE0}
 ul.lista li:before{content:"";position:absolute;left:4px;top:9px;width:22px;height:12px;border-left:3px solid #C9973B;border-bottom:3px solid #C9973B;transform:rotate(-45deg)}
@@ -36,19 +49,19 @@ ul.lista.num li:before{counter-increment:n;content:counter(n);border:2px solid #
 #s4 .foto img{top:0px;height:calc(100% + 0px)}
 #s5 .foto img{top:0px;height:calc(100% + 0px)}
 </style></head><body>
-<section class="s" id="s1"><div class="foto"><img src="foto/sala.jpg"></div><div class="tag parola"><div class="v">Da €12</div><div class="l">mezza giornata</div></div>
+<section class="s" id="s1"><div class="foto"><img src="foto/sala.jpg"></div><div class="tag parola"><div class="v">Da €10</div><div class="l">mezza giornata</div></div>
 <div class="blocco"><div class="eye">Listino · Coworking Alessandria</div><h1 style="font-size:78px">Postazione in affitto,<em>quanto costa davvero.</em></h1><div class="riga"></div><p class="t">4 formule a confronto, dal giorno singolo al mese. Scegli in base a quante volte vieni.</p></div>
 <div class="piede"><img class="logo" src="logo-chiaro.svg"></div></section>
-<section class="s" id="s2"><div class="foto"><img src="foto/giornata.jpg"></div><div class="tag"><div class="v"><small>€</small>25</div><div class="l">al giorno</div></div>
-<div class="blocco"><div class="eye">Se vieni 1–2 volte al mese</div><h1>Giornata singola,<em>senza vincoli.</em></h1><div class="riga"></div><p class="t">Mezza giornata (mattina o pomeriggio) <b>€12</b>. Scrivania, wi-fi in fibra, stampe e scansioni incluse.</p></div>
+<section class="s" id="s2"><div class="foto"><img src="foto/giornata.jpg"></div><div class="tag"><div class="v"><small>€</small>20</div><div class="l">al giorno</div></div>
+<div class="blocco"><div class="eye">Se vieni 1–2 volte al mese</div><h1>Giornata singola,<em>senza vincoli.</em></h1><div class="riga"></div><p class="t">Mezza giornata (mattina o pomeriggio) <b>€10</b>. Scrivania, wi-fi in fibra, stampe e scansioni incluse.</p></div>
 <div class="piede"><img class="logo" src="logo-chiaro.svg"></div></section>
-<section class="s" id="s3"><div class="foto"><img src="foto/carnet.jpg"></div><div class="tag"><div class="v"><small>€</small>200</div><div class="l">€20 al giorno</div></div>
-<div class="blocco"><div class="eye">Se vieni 1–2 volte a settimana</div><h1>Carnet 10 ingressi,<em>risparmi €50.</em></h1><div class="riga"></div><p class="t"><b>€20 al giorno</b> invece di €25. Dieci giornate da usare quando vuoi, valide 3 mesi dal primo ingresso.</p></div>
+<section class="s" id="s3"><div class="foto"><img src="foto/carnet.jpg"></div><div class="tag"><div class="v"><small>€</small>180</div><div class="l">€18 al giorno</div></div>
+<div class="blocco"><div class="eye">Se vieni 1–2 volte a settimana</div><h1>Carnet 10 ingressi,<em>risparmi €20.</em></h1><div class="riga"></div><p class="t"><b>€18 al giorno</b> invece di €20. Dieci giornate da usare quando vuoi, valide 3 mesi dal primo ingresso.</p></div>
 <div class="piede"><img class="logo" src="logo-chiaro.svg"></div></section>
-<section class="s" id="s4"><div class="foto"><img src="foto/mese-flessibile.jpg"></div><div class="tag"><div class="v"><small>€</small>270</div><div class="l">al mese</div></div>
-<div class="blocco"><div class="eye">Se vieni 3 o più giorni a settimana</div><h1>Mese flessibile,<em>il più conveniente.</em></h1><div class="riga"></div><p class="t"><b>Circa €13 al giorno.</b> Ogni giorno lavorativo su prenotazione, alla scrivania libera che preferisci.</p></div>
+<section class="s" id="s4"><div class="foto"><img src="foto/mese-flessibile.jpg"></div><div class="tag"><div class="v"><small>€</small>240</div><div class="l">al mese</div></div>
+<div class="blocco"><div class="eye">Se vieni 3 o più giorni a settimana</div><h1>Mese flessibile,<em>il più conveniente.</em></h1><div class="riga"></div><p class="t"><b>Circa €11 al giorno.</b> Ogni giorno lavorativo su prenotazione, alla scrivania libera che preferisci.</p></div>
 <div class="piede"><img class="logo" src="logo-chiaro.svg"></div></section>
-<section class="s" id="s5"><div class="foto"><img src="foto/postazione-fissa.jpg"></div><div class="tag"><div class="v"><small>€</small>320</div><div class="l">al mese</div></div>
-<div class="blocco"><div class="eye">Se vuoi sempre lo stesso posto</div><h1>Postazione fissa,<em>riservata a te.</em></h1><div class="riga"></div><p class="t">Stessa scrivania e cassettiera personale, circa €15 al giorno. Domande: WhatsApp <b>347 224 9457</b>.</p></div>
+<section class="s" id="s5"><div class="foto"><img src="foto/postazione-fissa.jpg"></div><div class="tag"><div class="v"><small>€</small>290</div><div class="l">al mese</div></div>
+<div class="blocco"><div class="eye">Se vuoi sempre lo stesso posto</div><h1>Postazione fissa,<em>riservata a te.</em></h1><div class="riga"></div><p class="t">Stessa scrivania e cassettiera personale, circa €14 al giorno. Domande: WhatsApp <b>347 224 9457</b>.</p></div>
 <div class="piede"><div class="cta">Prenota dal link in bio →</div><img class="logo" src="logo-chiaro.svg"></div></section>
 </body></html>

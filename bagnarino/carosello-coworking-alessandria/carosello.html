@@ -24,6 +24,19 @@ p.t b{color:#FAF6EE;font-weight:600}
 .tag .v small{font-size:.55em;vertical-align:.55em;margin-right:2px}
 .tag .l{font-family:Plex;font-weight:500;font-size:19px;letter-spacing:.14em;color:#8A6420;margin-top:10px;text-transform:uppercase}
 .tag.parola .v{font-size:60px;font-style:italic}
+.foto.blur img{filter:blur(14px) brightness(.55);transform:scale(1.08)}
+.carta{position:absolute;left:50%;top:120px;width:700px;margin-left:-350px;background:#FAF6EE;border-radius:22px;padding:40px 46px 44px;box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(-2deg);z-index:2;color:#1B2A3A}
+.carta .top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #E3D9C6;padding-bottom:22px;margin-bottom:30px}
+.carta .top img{height:54px}
+.carta .top span{font-family:Plex;font-size:18px;letter-spacing:.16em;color:#8A6420}
+.carta .griglia{display:grid;grid-template-columns:repeat(5,1fr);gap:22px 18px}
+.carta .t{position:relative;width:96px;height:96px;border-radius:50%;border:2px dashed #BFB29B;display:flex;align-items:center;justify-content:center;font-family:Plex;font-size:22px;color:#A89C86;margin:auto}
+.carta .t.on{border:3px solid #B4302A;color:#B4302A;transform:rotate(-12deg)}
+.carta .t.on:after{content:"BAGNARINO";position:absolute;font-size:10px;letter-spacing:.1em;bottom:14px}
+.carta .t.on b{font-family:Fraunces;font-size:34px;font-style:italic;font-weight:500;margin-top:-18px}
+.carta .t.hl{box-shadow:0 0 0 8px rgba(201,151,59,.35)}
+.carta .t.premio{border-style:solid;border-color:#C9973B;color:#8A6420}
+.carta .nota{margin-top:30px;font-family:Hanken;font-size:22px;color:#5b6472;text-align:center}
 ul.lista{list-style:none;display:flex;flex-direction:column;gap:16px}
 ul.lista li{position:relative;padding-left:52px;font-size:31px;line-height:1.3;color:#F1EBE0}
 ul.lista li:before{content:"";position:absolute;left:4px;top:9px;width:22px;height:12px;border-left:3px solid #C9973B;border-bottom:3px solid #C9973B;transform:rotate(-45deg)}
@@ -36,10 +49,10 @@ ul.lista.num li:before{counter-increment:n;content:counter(n);border:2px solid #
 #s4 .foto img{top:0px;height:calc(100% + 0px)}
 #s5 .foto img{top:0px;height:calc(100% + 0px)}
 </style></head><body>
-<section class="s" id="s1"><div class="foto"><img src="foto/postazione-finestra.jpg"></div><div class="tag parola"><div class="v">8 postazioni</div><div class="l">su prenotazione</div></div>
-<div class="blocco"><div class="eye">Corso Lamarmora 46 · Alessandria</div><h1 style="font-size:80px">Coworking ad Alessandria,<em>da €25 al giorno.</em></h1><div class="riga"></div><p class="t">Postazioni in centro, dal lunedì al venerdì su prenotazione. Mezza giornata a <b>€12</b>.</p></div>
+<section class="s" id="s1"><div class="foto"><img src="foto/postazione-finestra.jpg"></div><div class="tag parola"><div class="v">4 postazioni</div><div class="l">su prenotazione</div></div>
+<div class="blocco"><div class="eye">Corso Lamarmora 46 · Alessandria</div><h1 style="font-size:80px">Coworking ad Alessandria,<em>da €20 al giorno.</em></h1><div class="riga"></div><p class="t">Postazioni in centro, dal lunedì al venerdì su prenotazione. Mezza giornata a <b>€10</b>.</p></div>
 <div class="piede"><img class="logo" src="logo-chiaro.svg"></div></section>
-<section class="s" id="s2"><div class="foto"><img src="foto/stampe-incluse.jpg"></div><div class="tag"><div class="v"><small>€</small>25</div><div class="l">giornata intera</div></div>
+<section class="s" id="s2"><div class="foto"><img src="foto/stampe-incluse.jpg"></div><div class="tag"><div class="v"><small>€</small>20</div><div class="l">giornata intera</div></div>
 <div class="blocco"><div class="eye">Cosa è incluso</div><h1>Postazione pronta,<em>tutto compreso.</em></h1><div class="riga"></div><ul class="lista"><li>Scrivania pronta al tuo arrivo</li><li>Wi-fi in fibra</li><li>Stampe e scansioni Olivetti</li></ul></div>
 <div class="piede"><img class="logo" src="logo-chiaro.svg"></div></section>
 <section class="s" id="s3"><div class="foto"><img src="foto/videochiamata.jpg"></div>
@@ -48,7 +61,7 @@ ul.lista.num li:before{counter-increment:n;content:counter(n);border:2px solid #
 <section class="s" id="s4"><div class="foto"><img src="foto/prenotazione.jpg"></div><div class="tag parola"><div class="v">Disdici gratis</div><div class="l">entro le 20 del giorno prima</div></div>
 <div class="blocco"><div class="eye">Come si prenota</div><h1>Prenoti in<em>tre passaggi.</em></h1><div class="riga"></div><ul class="lista num"><li>Scegli giorno e fascia: mattina, pomeriggio o giornata</li><li>Marcella conferma il tuo posto</li><li>Arrivi e trovi la scrivania pronta</li></ul></div>
 <div class="piede"><img class="logo" src="logo-chiaro.svg"></div></section>
-<section class="s" id="s5"><div class="foto"><img src="foto/esterno.jpg"></div><div class="tag"><div class="v"><small>€</small>12</div><div class="l">mezza giornata</div></div>
+<section class="s" id="s5"><div class="foto"><img src="foto/esterno.jpg"></div><div class="tag"><div class="v"><small>€</small>10</div><div class="l">mezza giornata</div></div>
 <div class="blocco"><div class="eye">Bagnarino Coworking · dal 1983</div><h1 style="font-size:76px">Prenota la tua postazione<em>in centro ad Alessandria.</em></h1><div class="riga"></div><p class="t">Dal link in bio scegli giorno e fascia. Per domande: WhatsApp <b>347 224 9457</b>.</p></div>
 <div class="piede"><div class="cta">Prenota dal link in bio →</div><img class="logo" src="logo-chiaro.svg"></div></section>
 </body></html>
