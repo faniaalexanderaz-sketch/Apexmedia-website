@@ -273,9 +273,13 @@ S('t21', 'ha', 'vuoi', [VID('u', 'eye', 2.0, s=(1.3, 1.1), shade=0.55),
     BIG('u-t', 'MILLISECONDI', 930, '«msec» - 0.15', size=96), FLASH('u-f', '«h50» - 0.12', 0.7)],
     fx=[('bass-drop', 'h50', -0.17, 0.9), ('hit', 'msec', -0.15, 0.3)], tin='N')
 
+REALS = ''.join(f'<img id="v-r{k}" src="assets/img/site-{n}.jpg" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:{1 if k == 0 else 0}">' for k, n in enumerate(['bagnarino', 'fioreria', 'essenza']))
+REALS_JS = ''.join(f'    tl.fromTo("#v-r{k}", {{ opacity: 0, x: 460 }}, {{ opacity: 1, x: 0, duration: 0.22, ease: "power3.out" }}, {t});\n' for k, t in ((1, 1.05), (2, 2.0)))
 # ================================================================ CTA AND LOOP (47.48 - END)
 S('t22', 'vuoi', 'scrivi', [GRID('v'),
-    IPHONE('v-ph', 300, 180, 480, CLEAN('v'), 0.05, rot=-3),
+    IPHONE('v-ph', 300, 180, 480, REALS, 0.05, rot=-3),
+    RAW('', REALS_JS),
+    CHIP('v-a', 'SITI VERI · APEX MEDIA', 450, 92, 0.35, bg='#fff', size=34, rot=-2),
     CHIP('v-e', '€ ?', 700, 300, '«costa» - 0.1', bg=YEL, size=80, rot=6),
     SM('v-s', 'vuoi sapere', 1220, 0.1), BIG('v-t', 'QUANTO COSTA?', 1320, '«costa» - 0.12', size=92),
     SM('v-s2', 'un sito così per la tua attività', 1470, '«sito» - 2.2', size=64)],
