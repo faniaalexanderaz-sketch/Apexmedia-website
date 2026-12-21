@@ -1,28 +1,36 @@
-# Carosello "Quante volte vieni? Ecco la tua formula." (5 slide)
+# Carosello "Postazione in affitto ad Alessandria: quanto costa" (5 slide)
 
-Foto: sala vera rifatta da altre angolazioni con Higgsfield (riferimento: foto reali del sito).
-Prezzi tutti da `bagnarino-coworking/config.js` (listino confermato).
+Obiettivo: far scegliere la formula e prenotare. Ogni slide parte da quante volte vieni (chi legge si riconosce), poi prezzo e costo al giorno per confrontare.
+Prezzi da `bagnarino-coworking/config.js`. Aperto dal lunedì al venerdì.
 
-1. Quante volte vieni? *Ecco la tua formula.* (tag: Da €12, 4 formule)
-2. Ogni tanto: Giornata, *quando ti serve.* €25 al giorno, mezza a €12
-3. Una o due volte a settimana: Carnet 10 ingressi, *risparmi €50.* €200, €20 al giorno, valido 3 mesi
-4. Quasi ogni giorno: Mese flessibile, *la più conveniente.* €270, circa €13 al giorno
-5. Vuoi il tuo posto: Postazione fissa, *sempre la tua.* €320 al mese + "Prenota dal link in bio"
+1. Listino: Postazione in affitto, *quanto costa davvero.* (tag Da €12)
+2. 1-2 volte al mese: Giornata singola, *senza vincoli.* €25, mezza giornata €12
+3. 1-2 volte a settimana: Carnet 10 ingressi, *risparmi €50.* €200, €20 al giorno, valido 3 mesi
+4. 3 o più giorni a settimana: Mese flessibile, *il più conveniente.* €270, circa €13 al giorno
+5. Sempre lo stesso posto: Postazione fissa, *riservata a te.* €320 al mese + link in bio e WhatsApp
 
 ## Descrizione
 ```
-Quante volte a settimana lavori fuori casa? Scegli la formula in base a quello 👇
+Quanto costa una postazione in coworking ad Alessandria? Dipende da quante volte vieni.
 
-☕ Ogni tanto → Giornata €25 (mezza giornata €12)
-🗓️ 1-2 volte a settimana → Carnet 10 ingressi €200: €20 al giorno, risparmi €50, valido 3 mesi
-💼 Quasi ogni giorno → Mese flessibile €270: circa €13 al giorno, la più conveniente
-📌 Vuoi il tuo posto → Postazione fissa €320 al mese, con cassettiera personale
+📍 Bagnarino Coworking, corso Lamarmora 46. Dal lunedì al venerdì, su prenotazione.
 
-Wi-fi in fibra, stampe e scansioni Olivetti sempre incluse.
-Aperto tutti i giorni su prenotazione.
+🔹 1-2 volte al mese → Giornata €25 (mezza giornata €12)
+🔹 1-2 volte a settimana → Carnet 10 ingressi €200: €20 al giorno, risparmi €50, valido 3 mesi
+🔹 3 o più giorni a settimana → Mese flessibile €270: circa €13 al giorno
+🔹 Sempre lo stesso posto → Postazione fissa €320 al mese, con cassettiera personale
 
-Prenota dal link in bio o scrivi a Marcella su WhatsApp: 347 224 9457
-📍 Corso Lamarmora 46, Alessandria
+In ogni formula: scrivania, wi-fi in fibra, stampe e scansioni Olivetti.
 
-#Alessandria #coworkingAlessandria #BagnarinoCoworking #smartworking #lavorodaremoto #freelance
+👉 Prenota dal link in bio
+💬 Non sai quale scegliere? Scrivi a Marcella su WhatsApp: 347 224 9457
+
+#coworkingalessandria #alessandria #coworking #smartworking #ufficioalessandria
 ```
+
+## Testo alternativo (Impostazioni avanzate → Accessibilità)
+Listino del coworking Bagnarino ad Alessandria: giornata €25, carnet 10 ingressi €200, mese flessibile €270, postazione fissa €320.
+
+## Da fare quando pubblichi
+- Posizione: Bagnarino Coworking, Alessandria
+- Fissalo in alto sul profilo: è il post che risponde alla domanda "quanto costa"
