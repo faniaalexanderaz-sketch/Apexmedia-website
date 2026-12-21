@@ -3487,3 +3487,35 @@ Vuoi sapere quanto costa un sito così per la tua attività? Scrivi SITO nei com
 
 #sitoweb #coworking #prenotazionionline #piccoleimprese #webdesign #marketing #apexmedia
 ```
+
+---
+
+## 109. Essenza d'Oriente: spot ADS di Natale, il buono regalo dell'ultimo minuto (15 s, senza voce)
+
+Video per la cliente Essenza d'Oriente, pensato per le sponsorizzate Meta (Reels, Storie, Feed 9:16). Funziona anche senza audio: tutto è scritto a schermo, con musica e un suono su ogni stacco. Hook nel primo secondo: pacco regalo + "IL REGALO DI NATALE? ANCORA NIENTE?". Poi "regala un'ora di pace", buono regalo verde e oro che ruota, i 3 trattamenti (oli essenziali, Tuina Shiatsu, massaggio Spa 90 min), "lo incartiamo noi", "chi lo riceve prenota il suo momento", "Natale è tra pochi giorni, scrivici oggi", marchio, indirizzo e WhatsApp tenuti 3 secondi. Nessun prezzo, importo, scadenza od orario festivo. Testi importanti fuori dalle zone coperte dall'interfaccia di Instagram. File: `eo-ads-natale/renders/eo-ads-natale-9x16.mp4`.
+
+**Testo principale dell'annuncio**
+```text
+Il regalo di Natale non l'hai ancora trovato?
+Regala un'ora di pace: il buono regalo di Essenza d'Oriente.
+
+Massaggio con oli essenziali, Tuina Shiatsu o massaggio Spa da 90 minuti.
+Lo incartiamo noi, e chi lo riceve prenota quando vuole.
+
+Scrivici su WhatsApp al 331 715 3533 e lo prepariamo per te.
+Via San Lorenzo 46, Alessandria.
+
+Trattamenti olistici per il benessere, non prestazioni sanitarie.
+```
+
+**Titolo**
+```text
+Il buono regalo che piace a tutti
+```
+
+**Descrizione (sotto il titolo)**
+```text
+Scrivici su WhatsApp e lo prepariamo noi
+```
+
+**Pulsante consigliato:** Invia messaggio WhatsApp (obiettivo: Interazioni / Messaggi, località Alessandria e dintorni).
