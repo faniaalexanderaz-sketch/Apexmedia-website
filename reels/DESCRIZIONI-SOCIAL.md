@@ -3519,3 +3519,39 @@ Scrivici su WhatsApp e lo prepariamo noi
 ```
 
 **Pulsante consigliato:** Invia messaggio WhatsApp (obiettivo: Interazioni / Messaggi, località Alessandria e dintorni).
+
+## 110. 50 millisecondi: il cliente decide prima di un battito di ciglia (parola SITO) · PRIMO REEL STILE APEX 2027
+
+Formato: reel 9:16 di 56 s, voce maschile Apex (Callum), clip generate con Higgsfield (caffè che si rovescia, occhio, cronometro, laboratorio, divano, pollice sul telefono, ristorante di sera, neurone, tavolo che si svuota, goccia). Triplo gancio nei primi 3 secondi: immagine in movimento, voce ("Il tuo cliente decide se fidarsi di te prima di un battito di ciglia") e scritta a schermo. Sottotitoli a frase (riga in corsivo più parola chiave grande), un taglio ogni 1-2 secondi con transizione e micro-suono. Al centro, un sito di ristorante fatto male (foto scure, scritte minuscole, tutto ammassato) contro lo stesso ristorante fatto bene. Chiusura: "Scrivi SITO nei commenti e ti dico quanto può costare il tuo", poi "Perché ricorda:", che riparte dall'inizio. File: `apex-50ms/renders/apex-50ms-9x16.mp4`.
+
+Fonti dei dati a schermo:
+- Lindgaard G., Fernandes G., Dudek C., Brown J., "Attention web designers: You have 50 milliseconds to make a good first impression!", Behaviour & Information Technology, 25(2), 2006, pp. 115-126.
+- Tuch A. N., Presslaber E. E., Stöcklin M., Opwis K., Bargas-Avila J. A., "The role of visual complexity and prototypicality regarding first impression of websites", International Journal of Human-Computer Studies, 70(11), 2012 (Google Research).
+- Durata di un battito di ciglia: 100-400 ms (Harvard BioNumbers).
+
+Nota: il sito del ristorante mostrato è un esempio costruito per il video, non un cliente reale.
+
+**TikTok**
+```text
+Il tuo cliente decide se fidarsi di te in 50 millisecondi. Lo hanno misurato nel 2006, e nel 2012 Google ha scoperto cosa guarda il cervello: se il sito è semplice e se sembra quello che si aspetta. Vuoi sapere quanto costa un sito così per la tua attività? Scrivi SITO nei commenti e ti dico quanto può costare il tuo.
+#sitoweb #webdesign #marketing #piccoleimprese #apexmedia
+```
+
+**Instagram**
+```text
+50 millisecondi. È il tempo che un cliente impiega per decidere se il tuo sito gli piace.
+
+Nel 2006 un gruppo di ricercatori ha mostrato delle pagine web per 50 millisecondi. Il giudizio delle persone era quasi lo stesso che davano guardandole con calma.
+
+Nel 2012 una ricerca di Google ha individuato le due cose che il cervello valuta in quel momento:
+1. Se il sito è semplice.
+2. Se assomiglia a quello che si aspetta.
+
+Foto scure, scritte piccole e pagine affollate fanno perdere il cliente prima che legga una riga.
+
+Vuoi sapere quanto costa un sito così per la tua attività? Scrivi SITO nei commenti e ti dico quanto può costare il tuo.
+
+Fonti: Lindgaard et al., Behaviour & Information Technology, 2006. Tuch et al., International Journal of Human-Computer Studies, 2012.
+
+#sitoweb #webdesign #marketingdigitale #piccoleimprese #apexmedia
+```

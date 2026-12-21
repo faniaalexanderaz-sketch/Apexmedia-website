@@ -1,0 +1,902 @@
+[
+  {
+    "text": "Il",
+    "start": 0.1,
+    "end": 0.14,
+    "id": "w0"
+  },
+  {
+    "text": "tuo",
+    "start": 0.14,
+    "end": 0.36,
+    "id": "w1"
+  },
+  {
+    "text": "cliente",
+    "start": 0.36,
+    "end": 0.87,
+    "id": "w2"
+  },
+  {
+    "text": "decide",
+    "start": 0.87,
+    "end": 1.31,
+    "id": "w3"
+  },
+  {
+    "text": "se",
+    "start": 1.31,
+    "end": 1.45,
+    "id": "w4"
+  },
+  {
+    "text": "fidarsi",
+    "start": 1.45,
+    "end": 1.96,
+    "id": "w5"
+  },
+  {
+    "text": "di",
+    "start": 1.96,
+    "end": 2.07,
+    "id": "w6"
+  },
+  {
+    "text": "te",
+    "start": 2.15,
+    "end": 2.24,
+    "id": "w7"
+  },
+  {
+    "text": "prima",
+    "start": 2.24,
+    "end": 2.6,
+    "id": "w8"
+  },
+  {
+    "text": "di",
+    "start": 2.6,
+    "end": 2.74,
+    "id": "w9"
+  },
+  {
+    "text": "un",
+    "start": 2.74,
+    "end": 2.88,
+    "id": "w10"
+  },
+  {
+    "text": "battito",
+    "start": 2.88,
+    "end": 3.35,
+    "id": "w11"
+  },
+  {
+    "text": "di",
+    "start": 3.41,
+    "end": 3.52,
+    "id": "w12"
+  },
+  {
+    "text": "ciglia.",
+    "start": 3.52,
+    "end": 4.05,
+    "id": "w13"
+  },
+  {
+    "text": "50",
+    "start": 4.44,
+    "end": 4.78,
+    "id": "w14"
+  },
+  {
+    "text": "mili",
+    "start": 4.82,
+    "end": 5.28,
+    "id": "w15"
+  },
+  {
+    "text": "secondi.",
+    "start": 5.28,
+    "end": 5.94,
+    "id": "w16"
+  },
+  {
+    "text": "Enon",
+    "start": 6.16,
+    "end": 6.41,
+    "id": "w17"
+  },
+  {
+    "text": "è",
+    "start": 6.41,
+    "end": 6.47,
+    "id": "w18"
+  },
+  {
+    "text": "un",
+    "start": 6.55,
+    "end": 6.65,
+    "id": "w19"
+  },
+  {
+    "text": "modo",
+    "start": 6.65,
+    "end": 6.98,
+    "id": "w20"
+  },
+  {
+    "text": "di",
+    "start": 6.98,
+    "end": 7.12,
+    "id": "w21"
+  },
+  {
+    "text": "dire.",
+    "start": 7.16,
+    "end": 7.76,
+    "id": "w22"
+  },
+  {
+    "text": "L'hanno",
+    "start": 7.76,
+    "end": 8.25,
+    "id": "w23"
+  },
+  {
+    "text": "misurato.",
+    "start": 8.25,
+    "end": 9.06,
+    "id": "w24"
+  },
+  {
+    "text": "Nel",
+    "start": 9.06,
+    "end": 9.25,
+    "id": "w25"
+  },
+  {
+    "text": "2006",
+    "start": 9.25,
+    "end": 10.08,
+    "id": "w26"
+  },
+  {
+    "text": "alcuni",
+    "start": 10.08,
+    "end": 10.48,
+    "id": "w27"
+  },
+  {
+    "text": "ricercatori",
+    "start": 10.52,
+    "end": 11.28,
+    "id": "w28"
+  },
+  {
+    "text": "hanno",
+    "start": 11.28,
+    "end": 11.39,
+    "id": "w29"
+  },
+  {
+    "text": "mostrato",
+    "start": 11.39,
+    "end": 11.88,
+    "id": "w30"
+  },
+  {
+    "text": "delle",
+    "start": 11.98,
+    "end": 12.26,
+    "id": "w31"
+  },
+  {
+    "text": "pagine",
+    "start": 12.26,
+    "end": 12.65,
+    "id": "w32"
+  },
+  {
+    "text": "web",
+    "start": 12.73,
+    "end": 12.92,
+    "id": "w33"
+  },
+  {
+    "text": "per",
+    "start": 12.96,
+    "end": 13.17,
+    "id": "w34"
+  },
+  {
+    "text": "50",
+    "start": 13.17,
+    "end": 13.63,
+    "id": "w35"
+  },
+  {
+    "text": "mili",
+    "start": 13.63,
+    "end": 13.93,
+    "id": "w36"
+  },
+  {
+    "text": "secondi.",
+    "start": 13.93,
+    "end": 14.72,
+    "id": "w37"
+  },
+  {
+    "text": "Un",
+    "start": 14.72,
+    "end": 14.92,
+    "id": "w38"
+  },
+  {
+    "text": "lampo.",
+    "start": 14.96,
+    "end": 15.83,
+    "id": "w39"
+  },
+  {
+    "text": "Eppure",
+    "start": 15.83,
+    "end": 16.27,
+    "id": "w40"
+  },
+  {
+    "text": "le",
+    "start": 16.32,
+    "end": 16.41,
+    "id": "w41"
+  },
+  {
+    "text": "persone",
+    "start": 16.41,
+    "end": 16.87,
+    "id": "w42"
+  },
+  {
+    "text": "avevano",
+    "start": 16.96,
+    "end": 17.4,
+    "id": "w43"
+  },
+  {
+    "text": "già",
+    "start": 17.44,
+    "end": 17.68,
+    "id": "w44"
+  },
+  {
+    "text": "deciso",
+    "start": 17.68,
+    "end": 18.2,
+    "id": "w45"
+  },
+  {
+    "text": "se",
+    "start": 18.3,
+    "end": 18.32,
+    "id": "w46"
+  },
+  {
+    "text": "gli",
+    "start": 18.32,
+    "end": 18.43,
+    "id": "w47"
+  },
+  {
+    "text": "piacevano.",
+    "start": 18.5,
+    "end": 19.22,
+    "id": "w48"
+  },
+  {
+    "text": "Quasi",
+    "start": 19.22,
+    "end": 19.51,
+    "id": "w49"
+  },
+  {
+    "text": "lo",
+    "start": 19.51,
+    "end": 19.64,
+    "id": "w50"
+  },
+  {
+    "text": "stesso",
+    "start": 19.64,
+    "end": 20,
+    "id": "w51"
+  },
+  {
+    "text": "giudizio",
+    "start": 20.01,
+    "end": 20.47,
+    "id": "w52"
+  },
+  {
+    "text": "che",
+    "start": 20.65,
+    "end": 20.66,
+    "id": "w53"
+  },
+  {
+    "text": "davano",
+    "start": 20.66,
+    "end": 21.02,
+    "id": "w54"
+  },
+  {
+    "text": "guardandole",
+    "start": 21.02,
+    "end": 21.77,
+    "id": "w55"
+  },
+  {
+    "text": "con",
+    "start": 21.77,
+    "end": 22.01,
+    "id": "w56"
+  },
+  {
+    "text": "calma.",
+    "start": 22.01,
+    "end": 22.72,
+    "id": "w57"
+  },
+  {
+    "text": "Pensa",
+    "start": 22.82,
+    "end": 23.04,
+    "id": "w58"
+  },
+  {
+    "text": "a",
+    "start": 23.04,
+    "end": 23.1,
+    "id": "w59"
+  },
+  {
+    "text": "chi",
+    "start": 23.1,
+    "end": 23.29,
+    "id": "w60"
+  },
+  {
+    "text": "cerca",
+    "start": 23.29,
+    "end": 23.62,
+    "id": "w61"
+  },
+  {
+    "text": "un",
+    "start": 23.62,
+    "end": 23.75,
+    "id": "w62"
+  },
+  {
+    "text": "ristorante",
+    "start": 23.75,
+    "end": 24.4,
+    "id": "w63"
+  },
+  {
+    "text": "la",
+    "start": 24.4,
+    "end": 24.51,
+    "id": "w64"
+  },
+  {
+    "text": "sera.",
+    "start": 24.53,
+    "end": 24.99,
+    "id": "w65"
+  },
+  {
+    "text": "Apre",
+    "start": 25.17,
+    "end": 25.34,
+    "id": "w66"
+  },
+  {
+    "text": "il",
+    "start": 25.34,
+    "end": 25.49,
+    "id": "w67"
+  },
+  {
+    "text": "tuo",
+    "start": 25.49,
+    "end": 25.72,
+    "id": "w68"
+  },
+  {
+    "text": "sito.",
+    "start": 25.72,
+    "end": 26.3,
+    "id": "w69"
+  },
+  {
+    "text": "Fotoscure,",
+    "start": 26.3,
+    "end": 27.18,
+    "id": "w70"
+  },
+  {
+    "text": "scritte",
+    "start": 27.18,
+    "end": 27.71,
+    "id": "w71"
+  },
+  {
+    "text": "minuscole,",
+    "start": 27.8,
+    "end": 28.52,
+    "id": "w72"
+  },
+  {
+    "text": "tutto",
+    "start": 28.62,
+    "end": 28.84,
+    "id": "w73"
+  },
+  {
+    "text": "ammassato.",
+    "start": 28.84,
+    "end": 29.56,
+    "id": "w74"
+  },
+  {
+    "text": "Non",
+    "start": 29.6,
+    "end": 29.79,
+    "id": "w75"
+  },
+  {
+    "text": "legge",
+    "start": 29.79,
+    "end": 30.11,
+    "id": "w76"
+  },
+  {
+    "text": "una",
+    "start": 30.11,
+    "end": 30.3,
+    "id": "w77"
+  },
+  {
+    "text": "riga.",
+    "start": 30.3,
+    "end": 30.74,
+    "id": "w78"
+  },
+  {
+    "text": "Torna",
+    "start": 30.74,
+    "end": 31.06,
+    "id": "w79"
+  },
+  {
+    "text": "indietro.",
+    "start": 31.06,
+    "end": 31.87,
+    "id": "w80"
+  },
+  {
+    "text": "E'",
+    "start": 31.93,
+    "end": 32.03,
+    "id": "w81"
+  },
+  {
+    "text": "prenota",
+    "start": 32.03,
+    "end": 32.57,
+    "id": "w82"
+  },
+  {
+    "text": "da",
+    "start": 32.57,
+    "end": 32.96,
+    "id": "w83"
+  },
+  {
+    "text": "quello",
+    "start": 32.96,
+    "end": 33.11,
+    "id": "w84"
+  },
+  {
+    "text": "accanto.",
+    "start": 33.11,
+    "end": 33.51,
+    "id": "w85"
+  },
+  {
+    "text": "Nel",
+    "start": 33.65,
+    "end": 33.78,
+    "id": "w86"
+  },
+  {
+    "text": "2012",
+    "start": 33.78,
+    "end": 34.61,
+    "id": "w87"
+  },
+  {
+    "text": "Google",
+    "start": 34.61,
+    "end": 35.02,
+    "id": "w88"
+  },
+  {
+    "text": "ha",
+    "start": 35.02,
+    "end": 35.16,
+    "id": "w89"
+  },
+  {
+    "text": "scoperto",
+    "start": 35.16,
+    "end": 35.65,
+    "id": "w90"
+  },
+  {
+    "text": "cosa",
+    "start": 35.73,
+    "end": 35.85,
+    "id": "w91"
+  },
+  {
+    "text": "guarda",
+    "start": 36.03,
+    "end": 36.36,
+    "id": "w92"
+  },
+  {
+    "text": "il",
+    "start": 36.38,
+    "end": 36.51,
+    "id": "w93"
+  },
+  {
+    "text": "cervello",
+    "start": 36.51,
+    "end": 37.05,
+    "id": "w94"
+  },
+  {
+    "text": "in",
+    "start": 37.05,
+    "end": 37.16,
+    "id": "w95"
+  },
+  {
+    "text": "quel",
+    "start": 37.2,
+    "end": 37.46,
+    "id": "w96"
+  },
+  {
+    "text": "lampo.",
+    "start": 37.46,
+    "end": 38.12,
+    "id": "w97"
+  },
+  {
+    "text": "Due",
+    "start": 38.12,
+    "end": 38.72,
+    "id": "w98"
+  },
+  {
+    "text": "cose.",
+    "start": 38.72,
+    "end": 39.1,
+    "id": "w99"
+  },
+  {
+    "text": "Se",
+    "start": 39.14,
+    "end": 39.5,
+    "id": "w100"
+  },
+  {
+    "text": "il",
+    "start": 39.5,
+    "end": 39.8,
+    "id": "w101"
+  },
+  {
+    "text": "sito",
+    "start": 39.93,
+    "end": 40.12,
+    "id": "w102"
+  },
+  {
+    "text": "è",
+    "start": 40.12,
+    "end": 40.22,
+    "id": "w103"
+  },
+  {
+    "text": "semplice",
+    "start": 40.22,
+    "end": 40.72,
+    "id": "w104"
+  },
+  {
+    "text": "e",
+    "start": 40.72,
+    "end": 40.79,
+    "id": "w105"
+  },
+  {
+    "text": "se",
+    "start": 40.79,
+    "end": 40.89,
+    "id": "w106"
+  },
+  {
+    "text": "sembra",
+    "start": 40.97,
+    "end": 41.32,
+    "id": "w107"
+  },
+  {
+    "text": "quello",
+    "start": 41.32,
+    "end": 41.73,
+    "id": "w108"
+  },
+  {
+    "text": "che",
+    "start": 41.73,
+    "end": 41.92,
+    "id": "w109"
+  },
+  {
+    "text": "si",
+    "start": 41.93,
+    "end": 42.06,
+    "id": "w110"
+  },
+  {
+    "text": "aspetta.",
+    "start": 42.06,
+    "end": 42.84,
+    "id": "w111"
+  },
+  {
+    "text": "Il",
+    "start": 42.84,
+    "end": 43,
+    "id": "w112"
+  },
+  {
+    "text": "tuo",
+    "start": 43,
+    "end": 43.24,
+    "id": "w113"
+  },
+  {
+    "text": "sito",
+    "start": 43.24,
+    "end": 43.56,
+    "id": "w114"
+  },
+  {
+    "text": "non",
+    "start": 43.56,
+    "end": 43.8,
+    "id": "w115"
+  },
+  {
+    "text": "ha",
+    "start": 43.8,
+    "end": 43.96,
+    "id": "w116"
+  },
+  {
+    "text": "un",
+    "start": 43.96,
+    "end": 44.12,
+    "id": "w117"
+  },
+  {
+    "text": "minuto",
+    "start": 44.12,
+    "end": 44.64,
+    "id": "w118"
+  },
+  {
+    "text": "per",
+    "start": 44.64,
+    "end": 44.82,
+    "id": "w119"
+  },
+  {
+    "text": "convincere.",
+    "start": 44.94,
+    "end": 45.48,
+    "id": "w120"
+  },
+  {
+    "text": "A",
+    "start": 45.48,
+    "end": 45.58,
+    "id": "w121"
+  },
+  {
+    "text": "50",
+    "start": 45.58,
+    "end": 46.14,
+    "id": "w122"
+  },
+  {
+    "text": "mili",
+    "start": 46.14,
+    "end": 46.51,
+    "id": "w123"
+  },
+  {
+    "text": "secondi.",
+    "start": 46.51,
+    "end": 47.47,
+    "id": "w124"
+  },
+  {
+    "text": "Vuoi",
+    "start": 47.48,
+    "end": 47.74,
+    "id": "w125"
+  },
+  {
+    "text": "sapere",
+    "start": 47.74,
+    "end": 48.14,
+    "id": "w126"
+  },
+  {
+    "text": "quanto",
+    "start": 48.14,
+    "end": 48.52,
+    "id": "w127"
+  },
+  {
+    "text": "costa",
+    "start": 48.56,
+    "end": 48.84,
+    "id": "w128"
+  },
+  {
+    "text": "un",
+    "start": 48.89,
+    "end": 49.01,
+    "id": "w129"
+  },
+  {
+    "text": "sito",
+    "start": 49.01,
+    "end": 49.27,
+    "id": "w130"
+  },
+  {
+    "text": "così",
+    "start": 49.27,
+    "end": 49.52,
+    "id": "w131"
+  },
+  {
+    "text": "per",
+    "start": 49.52,
+    "end": 49.92,
+    "id": "w132"
+  },
+  {
+    "text": "la",
+    "start": 49.92,
+    "end": 49.96,
+    "id": "w133"
+  },
+  {
+    "text": "tua",
+    "start": 49.96,
+    "end": 50.12,
+    "id": "w134"
+  },
+  {
+    "text": "attività?",
+    "start": 50.12,
+    "end": 50.36,
+    "id": "w135"
+  },
+  {
+    "text": "Scrivi",
+    "start": 50.44,
+    "end": 50.85,
+    "id": "w136"
+  },
+  {
+    "text": "sito",
+    "start": 50.85,
+    "end": 51.14,
+    "id": "w137"
+  },
+  {
+    "text": "nei",
+    "start": 51.21,
+    "end": 51.4,
+    "id": "w138"
+  },
+  {
+    "text": "commenti",
+    "start": 51.44,
+    "end": 52.1,
+    "id": "w139"
+  },
+  {
+    "text": "e",
+    "start": 52.1,
+    "end": 52.17,
+    "id": "w140"
+  },
+  {
+    "text": "ti",
+    "start": 52.18,
+    "end": 52.33,
+    "id": "w141"
+  },
+  {
+    "text": "dico",
+    "start": 52.34,
+    "end": 52.63,
+    "id": "w142"
+  },
+  {
+    "text": "quanto",
+    "start": 52.81,
+    "end": 53.16,
+    "id": "w143"
+  },
+  {
+    "text": "può",
+    "start": 53.17,
+    "end": 53.4,
+    "id": "w144"
+  },
+  {
+    "text": "costare",
+    "start": 53.44,
+    "end": 54,
+    "id": "w145"
+  },
+  {
+    "text": "il",
+    "start": 54,
+    "end": 54.15,
+    "id": "w146"
+  },
+  {
+    "text": "tuo.",
+    "start": 54.15,
+    "end": 54.41,
+    "id": "w147"
+  },
+  {
+    "text": "Perché",
+    "start": 54.8,
+    "end": 55.29,
+    "id": "w148"
+  },
+  {
+    "text": "ricorda?",
+    "start": 55.29,
+    "end": 55.92,
+    "id": "w149"
+  }
+]
