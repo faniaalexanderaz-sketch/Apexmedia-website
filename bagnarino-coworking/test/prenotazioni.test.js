@@ -34,14 +34,16 @@ function cliente(extra) {
 }
 const ctx = { adesso: ADESSO };
 
-test('disponibilità: aperto tutti i giorni, sabato, domenica e festivi compresi', async () => {
+test('disponibilità: dal lunedì al venerdì, sabato e domenica chiusi, festivi aperti', async () => {
   await nuovoDb();
   const r = await P.disponibilita('2026-11-02', 14, 'giornata', ADESSO);
   assert.equal(r.postazioni, 8);
   assert.equal(r.giorni['2026-11-03'], 8);      // martedì
-  assert.equal(r.giorni['2026-11-07'], 8);      // sabato
-  assert.equal(r.giorni['2026-11-08'], 8);      // domenica
-  assert.deepEqual(r.fasce['2026-11-08'], { mattina: 8, pomeriggio: 8, giornata: 8, nd: [] });
+  assert.equal(r.giorni['2026-11-06'], 8);      // venerdì
+  assert.equal(r.giorni['2026-11-07'], 0);      // sabato: chiuso
+  assert.equal(r.giorni['2026-11-08'], 0);      // domenica: chiuso
+  assert.deepEqual(r.fasce['2026-11-08'], { mattina: 0, pomeriggio: 0, giornata: 0, nd: ['mattina', 'pomeriggio', 'giornata'] });
+  await assert.rejects(P.prenota(cliente({ data: '2026-11-07' }), ctx), e => e.codice === 'DATA');
   const dic = await P.disponibilita('2026-12-07', 3, 'giornata', new Date('2026-12-01T08:00:00Z'));
   assert.equal(dic.giorni['2026-12-08'], 8);    // Immacolata: aperta finché la titolare non la chiude
   assert.equal(dic.giorni['2026-12-09'], 8);
@@ -96,8 +98,8 @@ test('mese fisso: stessa scrivania per tutti i giorni di apertura del mese', asy
   const occ = (await pg.query('SELECT DISTINCT postazione_id FROM occupazioni WHERE prenotazione_id = $1', [p.id])).rows;
   assert.equal(occ.length, 1);
   const giorni = (await pg.query('SELECT COUNT(DISTINCT data)::int AS n, COUNT(*)::int AS righe FROM occupazioni WHERE prenotazione_id = $1', [p.id])).rows[0];
-  assert.equal(giorni.n, 30);     /* tutti i giorni dal 3/11 al 2/12 */
-  assert.equal(giorni.righe, 60); /* mattina e pomeriggio di ognuno */
+  assert.equal(giorni.n, 22);     /* i giorni dal lunedì al venerdì dal 3/11 al 2/12 */
+  assert.equal(giorni.righe, 44); /* mattina e pomeriggio di ognuno */
   const r = await P.disponibilita('2026-11-03', 1, 'mese_fisso', ADESSO);
   assert.equal(r.giorni['2026-11-03'], 7);
 });

@@ -84,20 +84,20 @@ test('fasce: la stessa scrivania può servire una persona la mattina e un’altr
 
 test('chiusure della titolare: giorno intero, solo mattina, solo pomeriggio', async () => {
   const pg = await nuovoDb();
-  await pg.query("INSERT INTO chiusure (data, motivo, fascia) VALUES ('2026-11-05', 'Chiuso', 'giorno'), ('2026-11-06', 'Chiuso', 'mattina'), ('2026-11-07', 'Chiuso', 'pomeriggio')");
-  const r = await P.disponibilita('2026-11-05', 3, 'giornata', ADESSO);
-  assert.deepEqual(r.fasce['2026-11-05'], { mattina: 0, pomeriggio: 0, giornata: 0, nd: ['mattina', 'pomeriggio', 'giornata'] });
-  assert.deepEqual(r.fasce['2026-11-06'], { mattina: 0, pomeriggio: 8, giornata: 0, nd: ['mattina', 'giornata'] });
-  assert.deepEqual(r.fasce['2026-11-07'], { mattina: 8, pomeriggio: 0, giornata: 0, nd: ['pomeriggio', 'giornata'] });
-  await assert.rejects(P.prenota(cliente({ data: '2026-11-05', fascia: 'pomeriggio' }), ctx), e => e.codice === 'DATA');
-  await assert.rejects(P.prenota(cliente({ data: '2026-11-06', fascia: 'mattina' }), ctx), e => e.codice === 'DATA');
-  await assert.rejects(P.prenota(cliente({ data: '2026-11-06', fascia: 'giornata' }), ctx), e => e.codice === 'DATA');
-  const ok = await P.prenota(cliente({ data: '2026-11-06', fascia: 'pomeriggio' }), ctx);
+  await pg.query("INSERT INTO chiusure (data, motivo, fascia) VALUES ('2026-11-04', 'Chiuso', 'giorno'), ('2026-11-05', 'Chiuso', 'mattina'), ('2026-11-06', 'Chiuso', 'pomeriggio')");
+  const r = await P.disponibilita('2026-11-04', 3, 'giornata', ADESSO);
+  assert.deepEqual(r.fasce['2026-11-04'], { mattina: 0, pomeriggio: 0, giornata: 0, nd: ['mattina', 'pomeriggio', 'giornata'] });
+  assert.deepEqual(r.fasce['2026-11-05'], { mattina: 0, pomeriggio: 8, giornata: 0, nd: ['mattina', 'giornata'] });
+  assert.deepEqual(r.fasce['2026-11-06'], { mattina: 8, pomeriggio: 0, giornata: 0, nd: ['pomeriggio', 'giornata'] });
+  await assert.rejects(P.prenota(cliente({ data: '2026-11-04', fascia: 'pomeriggio' }), ctx), e => e.codice === 'DATA');
+  await assert.rejects(P.prenota(cliente({ data: '2026-11-05', fascia: 'mattina' }), ctx), e => e.codice === 'DATA');
+  await assert.rejects(P.prenota(cliente({ data: '2026-11-05', fascia: 'giornata' }), ctx), e => e.codice === 'DATA');
+  const ok = await P.prenota(cliente({ data: '2026-11-05', fascia: 'pomeriggio' }), ctx);
   assert.equal(ok.stato, 'in_attesa');
   /* un mese non occupa i giorni chiusi per intero, ma parte lo stesso */
   const mese = await P.prenota(cliente({ pacchetto: 'mese_flessibile', data: '2026-11-03' }), ctx);
   const giorni = (await pg.query('SELECT COUNT(DISTINCT data)::int AS n FROM occupazioni WHERE prenotazione_id = $1', [mese.id])).rows[0].n;
-  assert.equal(giorni, 29);
+  assert.equal(giorni, 21);   /* giorni dal lunedì al venerdì dal 3/11 al 2/12, meno il 4/11 chiuso */
 });
 
 test('richieste per oggi: ogni fascia si chiude a una certa ora, mai mostrata sul sito', async () => {
@@ -378,7 +378,7 @@ test('passaggio dal database precedente: le prenotazioni esistenti restano valid
   /* gli orari fissi salvati in passato non tornano nelle impostazioni */
   const cfg = await impostazioni();
   assert.equal(cfg.orari, undefined);
-  assert.equal(cfg.apertura.testo, 'Aperto tutti i giorni su prenotazione');
+  assert.equal(cfg.apertura.testo, 'Aperto dal lunedì al venerdì, su prenotazione');
   /* rifare il passaggio non cambia niente */
   await db.migra(adattatore(pg));
   assert.equal((await pg.query('SELECT COUNT(*)::int AS n FROM occupazioni WHERE prenotazione_id = 1')).rows[0].n, 3);

@@ -7,8 +7,8 @@ installabile per la titolare, misurazione per le campagne.
 HTML + CSS + JavaScript vanilla, **nessun framework e nessun build step**.
 Funzioni serverless Vercel in `api/`, database Neon Postgres, email Resend, notifiche Web Push.
 
-**Come funziona il coworking:** non ha orari fissi. È aperto tutti i giorni, sabato e domenica
-compresi, **solo su prenotazione**. Dal sito il cliente manda una *richiesta* (giorno + fascia:
+**Come funziona il coworking:** non ha orari fissi. È aperto **dal lunedì al venerdì, solo su
+prenotazione** (sabato e domenica chiuso, `giorniChiusiSettimana` in `config.js`). Dal sito il cliente manda una *richiesta* (giorno + fascia:
 mattina, pomeriggio o giornata intera). La titolare, Marcella, risponde *Conferma* o
 *Non disponibile*: il posto è del cliente solo dopo la conferma. I giorni e le mezze giornate
 in cui deve chiudere li segna lei dall'app.
@@ -73,7 +73,7 @@ Solo il sito statico, in modalità dimostrativa: `npx serve bagnarino-coworking`
 | File | A cosa serve |
 |---|---|
 | `config.js` | **Valori di partenza**: azienda, contatti, fasce, prezzo della mezza giornata, postazioni, listino, fidelity, avviso, foto, testi WhatsApp, codici GA4/Meta. Lo leggono sia il sito sia le API |
-| `index.html` | Home: apertura, prenota, negozio, listino, **come funziona** (aperto tutti i giorni su prenotazione), spazio, Bagnarino Card, per chi è, dove siamo, FAQ, chiusura |
+| `index.html` | Home: apertura, prenota, negozio, listino, **come funziona** (dal lunedì al venerdì, su prenotazione), spazio, Bagnarino Card, per chi è, dove siamo, FAQ, chiusura |
 | `prenota.html` + `prenota.js` | Richiesta in 3 passi: formula → giorno e fascia → dati. Schermata finale "Richiesta ricevuta" |
 | `prenotazione.html` + `gestisci.js` | "La mia prenotazione": stato (in attesa, confermata…) e annullamento con codice + email |
 | `card.html` + `tessera.js` | "La mia Bagnarino Card": timbri, omaggi, carnet |
@@ -119,8 +119,9 @@ i comandi e i passaggi di `migra()`, che controllano da soli se sono già stati 
 
 - **Richiesta e conferma**: ogni prenotazione dal sito nasce `in_attesa`. Il posto viene tenuto da parte subito (niente doppie richieste sullo stesso posto) ma è del cliente solo quando la titolare conferma. "Non disponibile" libera il posto e restituisce l'eventuale ingresso del carnet. Le prenotazioni inserite a mano dalla titolare nascono già confermate.
 - **Fasce**: mattina, pomeriggio, giornata intera. La stessa scrivania può servire una persona la mattina e un'altra il pomeriggio. Mezza giornata: `prezzoMezzaGiornata` in `config.js` (€12).
-- **Aperto tutti i giorni**: sabato, domenica e festivi compresi. Un giorno o una mezza giornata non sono richiedibili solo se la titolare li ha chiusi dall'app (sul sito: "Non disponibile"). Per il giorno stesso ogni fascia smette di essere richiedibile a una certa ora (`fasce[].ultimaRichiestaOggi` in `config.js`), che sul sito non compare.
+- **Dal lunedì al venerdì**: sabato e domenica sono sempre chiusi (`giorniChiusiSettimana: [0, 6]` in `config.js`, applicato da `chiusura()` in `api/_calendario.js` e da `aperto()` in `main.js`). I festivi feriali sono aperti finché la titolare non li chiude. Un giorno o una mezza giornata feriale non sono richiedibili se la titolare li ha chiusi dall'app (sul sito: "Non disponibile"). Per il giorno stesso ogni fascia smette di essere richiedibile a una certa ora (`fasce[].ultimaRichiestaOggi` in `config.js`), che sul sito non compare.
 - **Giornata**: un posto per un giorno (o mezza giornata). **Carnet**: 10 ingressi, il primo nel giorno scelto, validi 3 mesi dal primo ingresso; ogni giornata intera successiva prenotata con la stessa email + cellulare scala un ingresso (costo €0).
+- **Prezzi**: quelli veri li cambia la titolare dall'app e arrivano da `/api/impostazioni` (sopra `config.js`, i cui prezzi sono solo valori di partenza). Le righe sotto i prezzi ("Mezza giornata a €…", "€… al giorno · risparmi €…", "Circa €… al giorno") le calcola `notaPacchetto()` in `main.js` dai prezzi correnti, così restano giuste a ogni cambio; nelle pagine si usano `data-prezzo` e `data-nota`. Titoli e descrizioni per Google in `index.html` e `prenota.html` hanno il prezzo scritto a mano: aggiornarli quando cambia.
 - **Mese flessibile**: un posto ogni giorno non chiuso per un mese (preferibilmente lo stesso). **Mese fisso**: la stessa scrivania per tutto il mese.
 - **Bagnarino Card**: ogni giornata intera pagata (singola o da carnet) segnata "È arrivata/o" vale un timbro; al 10° timbro una giornata in omaggio. Mezze giornate e abbonamenti mensili non raccolgono timbri.
 - **Annullamento**: una richiesta in attesa si ritira quando si vuole; una prenotazione confermata fino alle 20:00 del giorno prima (`config.js` → `disdetta.ora`). Dopo, solo la titolare.

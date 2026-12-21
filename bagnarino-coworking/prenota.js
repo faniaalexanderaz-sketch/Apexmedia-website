@@ -53,7 +53,7 @@
         (p.etichetta ? '<span class="opzione-etichetta">' + p.etichetta + '</span>' : '') +
         '<span class="opzione-spunta" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>' +
         '<span class="opzione-nome">' + p.nome + '</span>' +
-        '<span class="opzione-nota">' + p.nota + '</span>' +
+        '<span class="opzione-nota">' + B.notaPacchetto(p) + '</span>' +
         '<span class="opzione-prezzo">' + B.euro(p.prezzo) + '<small>' + p.unita + '</small></span>' +
         (p.perChi ? '<span class="opzione-per">' + p.perChi + '</span>' : '') +
       '</span></label>';
@@ -266,7 +266,7 @@
       testo = 'Primo ingresso <strong>' + B.data(d, 'lungo') + '</strong>. Gli altri ' + resto +
         ' li richiedi quando vuoi, entro il ' + aggiungiMesi(d, C.carnet.validitaMesi).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) + '.';
     } else {
-      testo = 'Dal <strong>' + B.data(d, 'lungo') + '</strong> al <strong>' + B.data(fineMese(s), 'lungo') + '</strong>, tutti i giorni su prenotazione.';
+      testo = 'Dal <strong>' + B.data(d, 'lungo') + '</strong> al <strong>' + B.data(fineMese(s), 'lungo') + '</strong>, dal lunedì al venerdì, su prenotazione.';
     }
     info.innerHTML = testo;
   }

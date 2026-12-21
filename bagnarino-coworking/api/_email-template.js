@@ -336,12 +336,12 @@ function grazieVisita(c, cfg, sito) {
 function ciManchi(c, cfg, sito, disiscrivi) {
   const pr = prossimoPremio(cfg, c.timbri);
   const corpo = titoloH('Ci manchi, ' + c.nome + '!') +
-    paragrafo('È da un po’ che non passi in corso Lamarmora. Siamo aperti tutti i giorni su prenotazione: scegli giorno e fascia, ti confermiamo a breve e paghi quando arrivi.') +
+    paragrafo('È da un po’ che non passi in corso Lamarmora. Siamo aperti dal lunedì al venerdì, su prenotazione: scegli giorno e fascia, ti confermiamo a breve e paghi quando arrivi.') +
     (pr ? paragrafo('Sulla tua Bagnarino Card hai <b>' + c.timbri + ' timbri</b>: ancora ' + (pr.timbri - c.timbri) + ' e sblocchi <b>' + h(pr.titolo.toLowerCase()) + '</b>.', true) : '') +
     bottone(sito + '/prenota?pacchetto=giornata', 'Richiedi il tuo posto') +
     bottone(waLink(cfg, 'Ciao, vorrei tornare al coworking. Quali giorni avete liberi?'), 'Scrivici su WhatsApp', true) +
     piccolo('Ricevi questa email perché hai accettato di ricevere novità dal coworking. <a href="' + h(disiscrivi) + '" style="color:' + MORBIDO + '">Non voglio più ricevere queste email</a>.');
-  return { oggetto: c.nome + ', la tua scrivania ti aspetta', html: layout({ foto: true, titolo: 'Ci manchi', anteprima: 'Aperto tutti i giorni su prenotazione', corpo, sito, cfg }) };
+  return { oggetto: c.nome + ', la tua scrivania ti aspetta', html: layout({ foto: true, titolo: 'Ci manchi', anteprima: 'Aperto dal lunedì al venerdì, su prenotazione', corpo, sito, cfg }) };
 }
 
 /* carnet con ingressi da usare, in scadenza */

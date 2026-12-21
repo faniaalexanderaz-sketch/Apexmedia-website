@@ -189,7 +189,10 @@ test('chiusure dall’app: giorno, mezza giornata, più giorni di fila, e chi av
   assert.equal(r.giorni, 4);
   cfg = await impostazioni();
   const mese = await G.calendario('2026-12', cfg, ADESSO);
-  assert.deepEqual(mese.giorni.filter(g => g.chiusura === 'giorno').map(g => g.data), ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27']);
+  /* sabato e domenica sono sempre chiusi: qui contano le chiusure della titolare nei giorni feriali */
+  const feriale = d => [0, 6].indexOf(new Date(d + 'T12:00:00Z').getUTCDay()) === -1;
+  assert.deepEqual(mese.giorni.filter(g => g.chiusura === 'giorno' && feriale(g.data)).map(g => g.data), ['2026-12-24', '2026-12-25']);
+  assert.equal(mese.giorni.find(g => g.data === '2026-12-05').chiusura, 'giorno');   /* sabato */
   assert.equal(mese.giorni.find(g => g.data === '2026-12-25').festa, true);
   assert.equal(mese.primoGiornoSettimana, 1);   /* il primo dicembre 2026 è martedì */
   /* errori detti con parole semplici */
@@ -212,7 +215,7 @@ test('Oggi e Prenotazioni: richieste in attesa, arrivi in ordine di orario, elen
   assert.deepEqual(o.inAttesa.map(p => [p.soloNome, p.quando, p.cosa, p.prezzo]), [['Attesa', 'venerdì 6 novembre, mattina', 'Mattina', '€12 da pagare in sede']]);
   /* i numeri sono già pronti per "Chiama" e "Scrivi su WhatsApp" */
   assert.deepEqual([o.inAttesa[0].telefonoLink, o.inAttesa[0].whatsapp], ['+393475556677', '393475556677']);
-  const no = await P.prenota(cliente({ data: '2026-11-07', nome: 'Rifiutata' }), { adesso: ADESSO });
+  const no = await P.prenota(cliente({ data: '2026-11-09', nome: 'Rifiutata' }), { adesso: ADESSO });
   await P.rispondi(no.id, 'non_disponibile');
   const elenco = await G.prenotazioni(cfg, ADESSO);
   assert.deepEqual(elenco.daConfermare.map(p => p.id), [attesa.id]);

@@ -2,7 +2,7 @@
 
 Una pagina sola, da tenere a portata di mano.
 
-Il coworking è **aperto tutti i giorni, su prenotazione**. Dal sito le persone mandano una **richiesta**: scelgono giorno e fascia (mattina, pomeriggio o giornata intera). Il posto è loro solo quando tu **confermi**.
+Il coworking è **aperto dal lunedì al venerdì, su prenotazione** (sabato e domenica chiuso). Dal sito le persone mandano una **richiesta**: scelgono giorno e fascia (mattina, pomeriggio o giornata intera). Il posto è loro solo quando tu **confermi**.
 
 ## L'app sul telefono
 - L'app si chiama **Bagnarino** e sta sulla schermata Home, come le altre app.

@@ -44,14 +44,22 @@ var BGN_CONFIG = {
     whatsapp: '393472249457'
   },
 
-  /* Il coworking non ha orari fissi: è aperto tutti i giorni, sabato
-     e domenica compresi, ma solo su prenotazione. Il cliente sceglie
+  /* Il coworking non ha orari fissi: è aperto dal lunedì al venerdì,
+     solo su prenotazione (sabato e domenica chiuso). Il cliente sceglie
      giorno e fascia, la titolare conferma: il posto è suo dopo la
      conferma. Questi sono i due testi usati in tutto il sito. */
   apertura: {
-    testo: 'Aperto tutti i giorni su prenotazione',
-    breve: 'Su prenotazione, tutti i giorni'
+    testo: 'Aperto dal lunedì al venerdì, su prenotazione',
+    breve: 'Dal lunedì al venerdì, su prenotazione'
   },
+
+  /* Giorni della settimana sempre chiusi (0 = domenica, 6 = sabato).
+     Il calendario del sito e il motore di prenotazione non li offrono. */
+  giorniChiusiSettimana: [0, 6],
+
+  /* Giorni lavorativi in un mese: serve solo a scrivere "circa €… al
+     giorno" sotto i prezzi mensili. */
+  giorniLavorativiMese: 21,
 
   /* Fasce prenotabili per la formula "Giornata".
      ultimaRichiestaOggi = ora (di Roma) dopo la quale quella fascia
@@ -118,7 +126,7 @@ var BGN_CONFIG = {
       unita: 'al mese',
       nota: 'Circa €13 al giorno',
       perChi: 'Per chi lavora in sede quasi ogni giorno',
-      include: ['Tutti i giorni, su prenotazione', 'Una scrivania libera a scelta', 'Stampe, scansioni e wi-fi inclusi'],
+      include: ['Dal lunedì al venerdì, su prenotazione', 'Una scrivania libera a scelta', 'Stampe, scansioni e wi-fi inclusi'],
       cta: 'Richiedi il tuo posto',
       tipoData: 'inizio',
       etichettaData: 'Da che giorno inizi?',

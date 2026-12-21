@@ -25,11 +25,27 @@
   }
 
   /* ---------- calendario ----------
-     Il coworking è aperto tutti i giorni su prenotazione. I giorni e le
-     mezze giornate chiusi dalla titolare arrivano con i posti liberi
+     Il coworking è aperto su prenotazione, tranne i giorni della settimana
+     in C.giorniChiusiSettimana (sabato e domenica). I giorni e le mezze
+     giornate chiusi dalla titolare arrivano con i posti liberi
      (/api/disponibilita); qui restano solo le chiusure fisse di config.js. */
   var FASCE = ['mattina', 'pomeriggio', 'giornata'];
-  function aperto(d) { return (C.chiusure || []).indexOf(iso(d)) === -1; }
+  function aperto(d) {
+    return (C.giorniChiusiSettimana || []).indexOf(d.getDay()) === -1 && (C.chiusure || []).indexOf(iso(d)) === -1;
+  }
+  /* la riga sotto il prezzo, calcolata dai prezzi correnti: così resta
+     giusta quando la titolare cambia un prezzo dall'app */
+  function notaPacchetto(p) {
+    var giornata = pacchetto('giornata');
+    if (p.id === 'giornata' && C.prezzoMezzaGiornata) return 'Mezza giornata a ' + euro(C.prezzoMezzaGiornata);
+    if (p.id === 'carnet') {
+      var n = (C.carnet && C.carnet.ingressi) || 10, alGiorno = Math.round(p.prezzo / n);
+      var risparmio = giornata ? giornata.prezzo * n - p.prezzo : 0;
+      return euro(alGiorno) + ' al giorno' + (risparmio > 0 ? ' · risparmi ' + euro(risparmio) : '');
+    }
+    if (p.id.indexOf('mese') === 0) return 'Circa ' + euro(Math.round(p.prezzo / (C.giorniLavorativiMese || 21))) + ' al giorno';
+    return p.nota || '';
+  }
   function fascia(id) {
     for (var i = 0; i < (C.fasce || []).length; i++) if (C.fasce[i].id === id) return C.fasce[i];
     return null;
@@ -166,7 +182,7 @@
 
   window.BGN = {
     cfg: C, $: $, $$: $$, euro: euro, iso: iso, daIso: daIso, pacchetto: pacchetto,
-    aperto: aperto, oggiPrenotabile: oggiPrenotabile, primoGiornoUtile: primoGiornoUtile,
+    aperto: aperto, notaPacchetto: notaPacchetto, oggiPrenotabile: oggiPrenotabile, primoGiornoUtile: primoGiornoUtile,
     fascia: fascia, prezzoFascia: prezzoFascia,
     data: data, relativa: relativa, testoWa: testoWa, linkWa: linkWa, traccia: traccia,
     origine: origine, chiamaApi: chiamaApi, disponibilita: disponibilita, consensoMisurazione: consensoMisurazione
@@ -186,6 +202,11 @@
   $$('[data-prezzo]').forEach(function (el) {
     var p = pacchetto(el.getAttribute('data-prezzo'));
     if (p) el.textContent = euro(p.prezzo);
+  });
+  /* righe sotto i prezzi: <span data-nota="carnet"> */
+  $$('[data-nota]').forEach(function (el) {
+    var p = pacchetto(el.getAttribute('data-nota'));
+    if (p) el.textContent = notaPacchetto(p);
   });
   /* blocchi legati a un dato non confermato */
   $$('[data-cfg-attivo]').forEach(function (el) {
@@ -258,7 +279,7 @@
         '<p class="prezzo-cifra"><span class="visually-hidden">' + euro(p.prezzo) + ' ' + p.unita + '</span><span class="prezzo-valuta" aria-hidden="true">€</span>' +
         '<span class="prezzo-valore" aria-hidden="true" data-cifra="' + p.prezzo + '">' + cifra + '</span>' +
         '<span class="prezzo-unita" aria-hidden="true">' + p.unita + '</span></p>' +
-        '<p class="prezzo-nota">' + p.nota + '</p>' +
+        '<p class="prezzo-nota">' + notaPacchetto(p) + '</p>' +
         '<ul class="prezzo-include">' + p.include.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
         (p.id.indexOf('mese') === 0 && C.vantaggiMese ? '<a class="prezzo-regalo" href="#card">' + C.vantaggiMese.breve + '</a>' : '') +
         '<a class="btn btn-largo ' + (p.evidenza ? 'btn-pieno btn-prezzo-top' : 'btn-prezzo') + '" href="/prenota?pacchetto=' + p.id + '" data-pos="prezzi-' + p.id + '">' + p.cta +

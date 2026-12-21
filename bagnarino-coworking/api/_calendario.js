@@ -1,9 +1,10 @@
 /* =============================================================
    BAGNARINO COWORKING — calendario lato server
    Il server gira in UTC: qui tutto è riportato all'ora italiana
-   (Europe/Rome). Il coworking è aperto tutti i giorni su
-   prenotazione: un giorno (o una mezza giornata) non è prenotabile
-   solo se la titolare l'ha chiuso dall'app di gestione.
+   (Europe/Rome). Il coworking è aperto su prenotazione nei giorni
+   della settimana non elencati in cfg.giorniChiusiSettimana (oggi
+   sabato e domenica chiusi); in più la titolare chiude giorni o mezze
+   giornate dall'app di gestione.
    Le date viaggiano come stringhe 'AAAA-MM-GG'.
    ============================================================= */
 const FUSO = 'Europe/Rome';
@@ -60,6 +61,7 @@ function nomeFascia(fascia, cfg) {
    cfg.chiusureTutte = giorni chiusi per intero (config.js + database),
    cfg.chiusureFasce = { data: 'mattina' | 'pomeriggio' } dal database */
 function chiusura(iso, cfg, chiusure) {
+  if ((cfg.giorniChiusiSettimana || []).indexOf(giornoSettimana(iso)) !== -1) return 'giorno';
   if ((chiusure || cfg.chiusureTutte || cfg.chiusure || []).indexOf(iso) !== -1) return 'giorno';
   return (cfg.chiusureFasce && cfg.chiusureFasce[iso]) || null;
 }
