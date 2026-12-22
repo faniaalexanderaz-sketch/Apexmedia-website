@@ -55,6 +55,7 @@ def ribbon(q):
 CW,CH=.13,.13*1900/1200; CARD=emp('card'); core=mat('core','#F4EDE1',.8); box('cc',(CW,.0011,CH),(0,0,0),core,.0004,2,par=CARD)
 pf=tex(mat('cf','#ffffff',.72),f'{E2}/front.png'); pb=tex(mat('cb','#ffffff',.72),f'{E2}/back.png')
 plane('pf',CW,CH,(0,-.0007,0),pf,(math.pi/2,0,0),CARD); plane('pb',CW,CH,(0,.0007,0),pb,(math.pi/2,0,math.pi),CARD)
+for M in (pf,green): M.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.12
 SX,SZ=-(920-600)/1200*CW,(950-560)/1900*CH; sm=tex(mat('st','#ffffff',.6),f'{E2}/stamp.png',True); R3=224/1200*CW; STP=plane('st',R3,R3,(SX,.0012,SZ),sm,(math.pi/2,0,math.pi),CARD)
 rad=math.radians
 def up(t):

@@ -24,32 +24,41 @@
       .ph video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
       .gr { position: absolute; left: 0; right: 0; bottom: 0; height: 1250px; background: linear-gradient(to top, rgba(18,36,27,1) 8%, rgba(18,36,27,.84) 40%, rgba(18,36,27,.4) 68%, rgba(18,36,27,0)); }
       .cr { color: #F4EDE1; }
+      .wt { padding-top: 0; } .wt .f, .hk .f { display: inline-block; white-space: nowrap; }
+      .sm { font: 600 44px/1.35 "Manrope"; letter-spacing: 0; }
+      .ring { position: absolute; width: 176px; height: 176px; margin: -88px; border-radius: 50%; border: 9px solid #B5653A; box-sizing: border-box; }
       .no { position: absolute; left: 0; right: 0; top: 1090px; text-align: center; font: 600 34px/1 "Manrope"; color: #D9C7A7; }
       #btn { position: absolute; left: 150px; top: 1390px; width: 780px; height: 132px; border-radius: 66px; background: #B5653A; color: #F4EDE1; font: 700 47px/132px "Manrope"; text-align: center; white-space: nowrap; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="17" data-width="1080" data-height="1920" data-motion-blur="on">
-      <div id="p0" class="ph"><div class="pl" id="p0-pl"><video id="p0-v" class="clip" src="assets/video/street.mp4" data-start="0" data-duration="1.6" data-media-start="0" muted playsinline></video></div><div class="gr"></div>
-        <div style="position:absolute;inset:0;background:rgba(18,36,27,.34)"></div>
-        <div class="c se cr" style="top:850px"><span class="r"><span id="h1" style="font-size:86px">Quest'anno non regalare</span></span><span class="r" style="margin-top:4px"><span id="h2" style="font-size:122px">un altro <span id="ogg">oggetto</span>.</span></span></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="38.8" data-width="1080" data-height="1920" data-motion-blur="on">
+      <div id="p0" class="ph"><div class="pl" id="p0-pl"><video id="p0-v" class="clip" src="assets/video/street.mp4" data-start="0" data-duration="3.8" data-media-start="0" muted playsinline></video></div><div class="gr"></div><div style="position:absolute;inset:0;background:rgba(18,36,27,.22)"></div>
+        <div class="c se cr" style="top:880px"><div id="ha"><span style="display:block;font-size:92px">Sei di</span><span id="ha2" style="display:block;font-size:178px;line-height:1">Alessandria?</span></div></div>
+        <div class="c se cr" style="top:910px"><span class="r"><span id="hb1" style="font-size:96px">Ti manca ancora</span></span><span class="r"><span id="hb2" style="font-size:102px">un regalo di Natale?</span></span></div></div>
+      <div id="p1" class="ph win"><div class="pl" id="p1-pl"><video id="p1-v" class="clip" src="assets/video/crowd.mp4" data-start="3.3" data-duration="3.0" data-media-start="0" muted playsinline></video></div><div class="gr"></div><div style="position:absolute;inset:0;background:rgba(18,36,27,.22)"></div>
+        <div class="c se cr" style="top:850px"><span class="r"><span id="h1" style="font-size:86px">Quest'anno non regalare</span></span><span class="r" style="margin-top:4px"><span id="h2" style="font-size:122px">un altro <span id="ogg">oggetto</span>.</span></span></div></div>
+      <video id="film" class="clip" src="assets/video/box.mp4" data-start="6.3" data-duration="8.45" data-media-start="0" data-track-index="2" muted playsinline></video>
+      <div id="s1b" class="sc clip" data-start="0" data-duration="6.5" data-track-index="3"><div id="bar"></div></div>
+      <div id="s2" class="sc clip" data-start="6.3" data-duration="8.4" data-track-index="4"><div class="c se" style="top:246px"><span class="r"><span id="t2" style="font-size:80px">Regala un'ora di benessere.</span></span></div>
+        <div class="c se" style="top:246px"><span class="r"><span id="t3" style="font-size:92px">L'importo lo scegli tu.</span></span></div></div>
+      <div id="s3" class="sc clip" data-start="11.8" data-duration="2.9" data-track-index="5">
+        <div class="se" style="position:absolute;left:660px;top:610px;font-size:132px"><span class="r"><span id="v1">50 €</span></span><span class="r"><span id="v2">100 €</span></span><span class="r" style="margin-top:6px"><span id="v3" style="font:600 44px/1.3 Manrope;letter-spacing:0">o quanto vuoi</span></span></div>
       </div>
-      <video id="film" class="clip" src="assets/video/box.mp4" data-start="1.5" data-duration="9.5" data-media-start="0" data-track-index="2" muted playsinline></video>
-      <div id="s1b" class="sc clip" data-start="0" data-duration="1.7" data-track-index="3"><div id="bar"></div></div>
-      <div id="s2" class="sc clip" data-start="1.5" data-duration="3.0" data-track-index="4"><div class="c" style="top:262px"><span class="r"><span id="t2" style="font:600 50px/1.2 Manrope">Il regalo di Natale</span></span></div></div>
-      <div id="s3" class="sc clip" data-start="4.5" data-duration="4.1" data-track-index="5">
-        <div class="se" style="position:absolute;left:660px;top:610px;font-size:132px"><span class="r"><span id="v1">50 €</span></span><span class="r"><span id="v2">100 €</span></span><span class="r" style="margin-top:6px"><span id="v3" style="font:600 40px/1.3 Manrope;letter-spacing:0">o l'importo<br>che vuoi tu</span></span></div>
-      </div>
-      <div id="s4" class="sc clip" data-start="8.6" data-duration="2.75" data-track-index="6">
-        <div class="c" style="top:246px"><span class="r se"><span id="b1" style="font-size:70px">Dietro, la tua raccolta timbri.</span></span><span class="r"><span id="b2" style="font:600 41px/1.3 Manrope">Al 7° e al 12° timbro, un regalo.</span></span></div>
-        <div id="hole" data-layout-allow-overflow></div>
-      </div>
-      <div id="w1" class="ph"><div class="pl" id="w1-pl"><video id="w1-v" class="clip" src="assets/video/oil.mp4" data-start="10.9" data-duration="1.5" data-media-start="0" muted playsinline></video></div><div class="gr"></div><div class="c se wt">Massaggio con<br>oli essenziali</div></div>
-      <div id="w2" class="ph win"><div class="pl" id="w2-pl"><video id="w2-v" class="clip" src="assets/video/massage.mp4" data-start="11.8" data-duration="1.5" data-media-start="0" muted playsinline></video></div><div class="gr"></div><div class="c se wt">Massaggio<br>decontratturante</div></div>
-      <div id="w3" class="ph win"><div class="pl" id="w3-pl"><video id="w3-v" class="clip" src="assets/video/feet.mp4" data-start="12.8" data-duration="1.5" data-media-start="0" muted playsinline></video></div><div class="gr"></div><div class="c se wt">Massaggio<br>plantare</div></div>
-      <div id="w4" class="ph win cr"><div class="pl" id="w4-pl"><video id="w4-v" class="clip" src="assets/video/tea.mp4" data-start="13.8" data-duration="3.2" data-media-start="0" muted playsinline></video></div><div class="gr"></div><div class="gr" style="height:1500px"></div>
+      <div id="w1" class="ph win"><div class="pl" id="w1-pl"><video id="w1-v" class="clip" src="assets/video/opencard.mp4" data-start="14.4" data-duration="2.8" data-media-start="0" muted playsinline></video></div><div class="gr"></div><div class="c se wt"><span class="r" style="padding-bottom:12px"><span class="f" style="font-size:100px">Chi lo riceve decide</span></span><span class="r" style="padding-bottom:12px"><span class="f" style="">quando venire.</span></span></div></div>
+      <div id="w2" class="ph win"><div class="pl" id="w2-pl"><video id="w2-v" class="clip" src="assets/video/relax.mp4" data-start="16.9" data-duration="2.8" data-media-start="0" muted playsinline></video></div><div class="gr"></div><div class="c se wt"><span class="r" style="padding-bottom:12px"><span class="f" style="font-size:96px">E finalmente</span></span><span class="r" style="padding-bottom:12px"><span class="f" style="font-size:132px">stacca la testa.</span></span></div></div>
+      <div id="w3" class="ph win"><div class="pl" id="w3-pl"><video id="w3-v" class="clip" src="assets/video/oil.mp4" data-start="19.3" data-duration="2.5" data-media-start="0" muted playsinline></video></div><div class="gr"></div><div class="c se wt"><span class="r" style="padding-bottom:12px"><span class="f" style="">Massaggio con</span></span><span class="r" style="padding-bottom:12px"><span class="f" style="">oli essenziali</span></span></div></div>
+      <div id="w4" class="ph win"><div class="pl" id="w4-pl"><video id="w4-v" class="clip" src="assets/video/massage.mp4" data-start="21.2" data-duration="1.7" data-media-start="0" muted playsinline></video></div><div class="gr"></div><div class="c se wt"><span class="r" style="padding-bottom:12px"><span class="f" style="">Massaggio</span></span><span class="r" style="padding-bottom:12px"><span class="f" style="">decontratturante</span></span></div></div>
+      <div id="w5" class="ph win"><div class="pl" id="w5-pl"><video id="w5-v" class="clip" src="assets/video/feet.mp4" data-start="22.35" data-duration="1.5" data-media-start="0" muted playsinline></video></div><div class="gr"></div><div class="c se wt"><span class="r" style="padding-bottom:12px"><span class="f" style="">Massaggio</span></span><span class="r" style="padding-bottom:12px"><span class="f" style="">plantare</span></span></div></div>
+      <div id="wf" class="ph win" style="background:#7d9079"><video id="film2" class="clip" src="assets/video/stamps.mp4" data-start="23.4" data-duration="5.45" data-media-start="0" muted playsinline></video>
+        <div class="c se" style="top:246px;color:#1F3B2D"><span class="r"><span id="b1" style="font-size:78px">Dietro, la raccolta timbri.</span></span><span class="r"><span id="b2" style="font:600 43px/1.3 Manrope;letter-spacing:0">Al 7° e al 12° timbro, un regalo.</span></span></div>
+        <div class="ring" id="r7" style="left:346px;top:1174px"></div><div class="ring" id="r12" style="left:692px;top:1348px"></div>
+        <div id="hole" data-layout-allow-overflow></div></div>
+      <div id="w6" class="ph "><div class="pl" id="w6-pl"><video id="w6-v" class="clip" src="assets/video/tree.mp4" data-start="28.55" data-duration="2.4" data-media-start="0" muted playsinline></video></div><div class="gr"></div><div class="c se wt"><span class="r" style="padding-bottom:12px"><span class="f" style="font-size:104px">Natale è tra</span></span><span class="r" style="padding-bottom:12px"><span class="f" style="font-size:150px">pochi giorni.</span></span></div></div>
+      <div id="w7" class="ph win"><div class="pl" id="w7-pl"><video id="w7-v" class="clip" src="assets/video/wrap.mp4" data-start="30.35" data-duration="4.2" data-media-start="0" muted playsinline></video></div><div class="gr"></div><div class="c se wt"><span class="r" style="padding-bottom:12px"><span class="f" style="font-size:92px">Passa da noi</span></span><span class="r" style="padding-bottom:12px"><span class="f" style="font-size:116px">Via San Lorenzo 46</span></span><span class="r" style="padding-bottom:12px"><span class="f" style="font-size:150px;color:#E9D3A9">Alessandria</span></span></div></div>
+      <div id="w8" class="ph win cr"><div class="pl" id="w8-pl"><video id="w8-v" class="clip" src="assets/video/tea.mp4" data-start="33.95" data-duration="4.85" data-media-start="0" muted playsinline></video></div><div class="gr"></div><div class="gr" style="height:1500px"></div>
         <div style="position:absolute;left:0;right:0;top:236px;height:560px;perspective:1600px"><img id="card" src="assets/img/buono-fronte.png" style="position:absolute;left:120px;top:20px;width:320px;height:507px;border-radius:10px;outline:2px solid rgba(217,199,167,.75);box-shadow:0 30px 60px rgba(8,18,13,.45)"></div>
-        <div class="c se" style="top:890px;font-size:112px"><span class="r" style="padding-bottom:10px"><span class="f">Regala un'ora</span></span><span class="r"><span class="f">di benessere.</span></span></div>
+        <div class="c se" style="top:890px;font-size:112px"><span class="r" style="padding-bottom:10px"><span class="f">Ordina il tuo</span></span><span class="r"><span class="f">buono regalo.</span></span></div>
         <div class="c" style="top:1180px"><span class="r" style="padding-bottom:6px"><span class="f" style="font:600 42px/1.35 Manrope">Buoni regalo disponibili in centro</span></span><span class="r"><span class="f" style="font:500 34px/1.4 Manrope;color:#D9C7A7">Via San Lorenzo 46, Alessandria · 9:30–22:30</span></span></div>
         <div id="btn">Info e ordini: 331 7153533</div></div>
     </div>
@@ -57,35 +66,48 @@
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true }), O = "expo.out", IO = "cubic.inOut";
       const up = (s, t, d = 0.45) => tl.fromTo(s, { yPercent: 145 }, { yPercent: 0, duration: d, ease: O }, t);
-      const out = (s, t) => tl.to(s, { yPercent: -145, duration: 0.28, ease: "cubic.in" }, t);
-      const draw = (s, t, d, st = 0) => tl.fromTo(s, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: IO, stagger: st }, t);
-      // 1. hook: the strike line becomes the ribbon of the box
-      tl.fromTo("#h1", { yPercent: 22 }, { yPercent: 0, duration: 0.4, ease: O }, 0); up("#h2", 0.12, 0.4);
+      const out = (s, t) => tl.to(s, { yPercent: -145, duration: 0.25, ease: "cubic.in" }, t);
+      const pl = (w, t, d) => { tl.fromTo(w + "-pl", { rotationY: 16, scale: 1.24 }, { rotationY: 0, scale: 1.1, duration: 0.6, ease: O }, t - 0.18); tl.to(w + "-pl", { scale: 1.02, duration: d, ease: "none" }, t + 0.42); };
+      const win = (w, t, d = 2.6, end) => { tl.set(w, { autoAlpha: 1 }, t - 0.18); tl.fromTo(w, { "--m": -20 }, { "--m": 104, duration: 0.4, ease: IO }, t - 0.18); pl(w, t, d); if (end) tl.set(w, { autoAlpha: 0 }, end); };
+      const f = (w, i, t) => tl.fromTo(w + " .r:nth-child(" + i + ") .f", { yPercent: 135 }, { yPercent: 0, duration: 0.42, ease: O }, t);
+      const wo = (w, t) => tl.to(w + " .wt", { opacity: 0, duration: 0.14, ease: "none" }, t);
+      gsap.set(["#p1", "#w1", "#w2", "#w3", "#w4", "#w5", "#w6", "#w7", "#w8", "#wf"], { autoAlpha: 0 });
+      // 1. hook: "Sei di Alessandria" readable from the first frame
+      tl.fromTo("#p0-pl", { scale: 1.2 }, { scale: 1.03, duration: 3.8, ease: "sine.out" }, 0);
+      tl.fromTo("#ha2", { scale: 1.14 }, { scale: 1, duration: 0.6, ease: O }, 0);
+      tl.to("#ha", { y: -70, opacity: 0, duration: 0.2, ease: "cubic.in" }, 0.98);
+      up("#hb1", 1.14); up("#hb2", 1.95); out("#hb1", 3.2); out("#hb2", 3.24);
+      win("#p1", 3.55, 2.4, 6.3); up("#h1", 3.6); up("#h2", 5.02);
       tl.set("#bar", { x: 550, y: 1053 }, 0);
-      tl.fromTo("#bar", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.3, ease: IO }, 0.72);
-      tl.set("#bar", { transformOrigin: "50% 50%" }, 1.1);
-      tl.to("#bar", { x: 350, y: 935, scaleX: 5.6, scaleY: 23, rotation: -21, duration: 0.3, ease: "cubic.in" }, 1.22);
-      tl.to("#s1b", { opacity: 0, duration: 0.07, ease: "none" }, 1.5);
-      // 2-4. box, voucher, stamps
-      up("#t2", 1.75); out("#t2", 3.02);
-      up("#v1", 5.6, 0.55); up("#v2", 6.25, 0.55); up("#v3", 6.95, 0.55); out("#v1", 8.2); out("#v2", 8.24); out("#v3", 8.28);
-      up("#b1", 8.95, 0.5); up("#b2", 9.45, 0.5); out("#b1", 10.66); out("#b2", 10.7);
-      tl.fromTo("#hole", { scale: 0 }, { scale: 25, duration: 0.26, ease: "cubic.in" }, 10.74);
-      // 5. real treatments, full screen
-      tl.set("#p0", { autoAlpha: 0 }, 1.5);
-      tl.set(["#w1", "#w2", "#w3", "#w4"], { autoAlpha: 0 }, 0);
-      const win = (w, t) => { tl.set(w, { autoAlpha: 1 }, t - 0.18); tl.fromTo(w, { "--m": -20 }, { "--m": 104, duration: 0.4, ease: IO }, t - 0.18); tl.fromTo(w + "-pl", { rotationY: 16, scale: 1.24 }, { rotationY: 0, scale: 1.1, duration: 0.6, ease: O }, t - 0.18); tl.to(w + "-pl", { scale: 1.02, duration: 2.6, ease: "none" }, t + 0.42); };
-      const wt = (w, t) => tl.fromTo(w + " .wt", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: O }, t);
-      tl.fromTo("#p0-pl", { scale: 1.16 }, { scale: 1.02, duration: 1.6, ease: "sine.out" }, 0);
-      tl.set("#w1", { autoAlpha: 1 }, 10.95); tl.fromTo("#w1", { clipPath: "circle(0px at 540px 960px)" }, { clipPath: "circle(1150px at 540px 960px)", duration: 0.4, ease: O }, 10.95);
-      tl.fromTo("#w1-pl", { scale: 1.3 }, { scale: 1.04, duration: 1.4, ease: O }, 10.95); wt("#w1", 11.05);
-      win("#w2", 12); wt("#w2", 11.95); win("#w3", 13); wt("#w3", 12.95);
-      // 6. call to action, still from 15.8
-      win("#w4", 14);
-      tl.fromTo("#card", { rotationY: -70, rotation: -4, y: 90, scale: 0.86 }, { rotationY: 0, rotation: 8, y: 0, scale: 1, duration: 0.9, ease: O }, 14.02);
-      tl.fromTo("#w4 .f", { yPercent: 125 }, { yPercent: 0, duration: 0.55, ease: O, stagger: 0.09 }, 14.12);
-      tl.fromTo("#btn", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: O }, 14.6);
-      tl.set({}, {}, 17);
+      tl.fromTo("#bar", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.26, ease: IO }, 5.62);
+      tl.set("#bar", { transformOrigin: "50% 50%" }, 5.92);
+      tl.to("#bar", { x: 350, y: 935, scaleX: 5.6, scaleY: 23, rotation: -21, duration: 0.3, ease: "cubic.in" }, 6.02);
+      tl.to("#s1b", { opacity: 0, duration: 0.07, ease: "none" }, 6.3);
+      // 2. box and voucher
+      up("#t2", 6.5); out("#t2", 7.95);
+      up("#t3", 10.62); out("#t3", 14.2);
+      up("#v1", 12.14, 0.5); up("#v2", 13.02, 0.5); up("#v3", 13.8, 0.5); out("#v1", 14.24); out("#v2", 14.27); out("#v3", 14.3);
+      // 3. who receives it, treatments
+      win("#w1", 14.72, 2.4, 17.6); f("#w1", 1, 14.9); f("#w1", 2, 16.1); wo("#w1", 16.88);
+      win("#w2", 17.12, 2.4, 20); f("#w2", 1, 17.3); f("#w2", 2, 18.1); wo("#w2", 19.18);
+      win("#w3", 19.42, 2, 21.9); f("#w3", 1, 19.4); f("#w3", 2, 20.2); wo("#w3", 21.18);
+      win("#w4", 21.42, 1.4, 23); f("#w4", 1, 21.42); f("#w4", 2, 21.5); wo("#w4", 22.32);
+      win("#w5", 22.56, 1.2, 23.9); f("#w5", 1, 22.56); f("#w5", 2, 22.64); wo("#w5", 23.32);
+      // 4. stamps
+      tl.set("#wf", { autoAlpha: 1 }, 23.4); tl.fromTo("#wf", { "--m": -20 }, { "--m": 104, duration: 0.4, ease: IO }, 23.4);
+      up("#b1", 23.75, 0.5); up("#b2", 26.2, 0.5); out("#b1", 28.18); out("#b2", 28.22);
+      for (const [r, t] of [["#r7", 26.36], ["#r12", 27.15]]) { tl.fromTo(r, { scale: 1.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: O }, t); tl.to(r, { opacity: 0, duration: 0.12 }, 27.6); }
+      tl.fromTo("#hole", { scale: 0 }, { scale: 25, duration: 0.26, ease: "cubic.in" }, 28.36);
+      // 5. urgency, address
+      tl.set("#w6", { autoAlpha: 1 }, 28.6); tl.fromTo("#w6", { clipPath: "circle(0px at 540px 960px)" }, { clipPath: "circle(1150px at 540px 960px)", duration: 0.4, ease: O }, 28.6);
+      tl.fromTo("#w6-pl", { scale: 1.3 }, { scale: 1.04, duration: 2.2, ease: O }, 28.6); f("#w6", 1, 28.9); f("#w6", 2, 29.45); wo("#w6", 30.32);
+      win("#w7", 30.56, 3.4, 34.6); f("#w7", 1, 30.7); f("#w7", 2, 31.45); f("#w7", 3, 33.05); wo("#w7", 33.95);
+      // 6. call to action, still from 36.4
+      win("#w8", 34.2, 2);
+      tl.fromTo("#card", { rotationY: -70, rotation: -4, y: 90, scale: 0.86 }, { rotationY: 0, rotation: 8, y: 0, scale: 1, duration: 0.9, ease: O }, 34.25);
+      tl.fromTo("#btn", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: O }, 34.85);
+      tl.fromTo("#w8 .f", { yPercent: 125 }, { yPercent: 0, duration: 0.55, ease: O, stagger: 0.09 }, 34.4);
+      tl.set({}, {}, 38.8);
       window.__timelines["main"] = tl;
     </script>
   </body>
