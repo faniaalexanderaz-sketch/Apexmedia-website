@@ -28,6 +28,8 @@ const WA_ICO = `<span class="ico wa"><svg viewBox="0 0 24 24" fill="currentColor
 const TEL_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>';
 const GOOGLE_G = '<svg class="google-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.9 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l6-6C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.5 15.1 18.9 12 24 12c3.1 0 5.8 1.1 8 3l6-6C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.4 26.7 36 24 36c-5.3 0-9.7-3.1-11.3-7.5l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.2 5.6l6.2 5.2C39.9 36.6 44 30.9 44 24c0-1.3-.1-2.7-.4-3.5z"/></svg>';
 const LINEE = '<div class="griglia-linee" aria-hidden="true"><div class="wrap"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>';
+/* tema stagionale: tutto in natale/, se la cartella non c'è il sito resta quello di sempre */
+const N = fs.existsSync(path.join(__dirname, 'natale', 'genera.js')) ? require('./natale/genera.js') : null;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const waUrl = (msg) => `${WA}?text=${encodeURIComponent(msg)}`;
 const riempi = (s, dati) => s.replace(/\{(\w+)\}/g, (_, k) => dati[k] ?? '');
@@ -86,7 +88,7 @@ ${hreflang(pagina)}
   <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/vendor/gsap/gsap-bundle.min.js" as="script" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css" />${N ? N.head() : ''}
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
@@ -132,7 +134,8 @@ function nav(t, pagina) {
   const altUrl = url(alt, pagina);
   const sez = (id) => (pagina === '' ? `#${id}` : `${home}#${id}`);
   const lingua = `<a class="lang" href="${altUrl}" hreflang="${alt.hreflang}" lang="${alt.htmlLang}" data-lang="${alt.lang}" aria-label="${esc(t.nav.lingua)}: ${t.altro_lang_label}">${t.altro_lang_label}</a>`;
-  return `  <header class="nav" id="nav">
+  return `${N ? N.barra(t, pagina === '' ? '' : home) : ''}
+  <header class="nav" id="nav">
     <div class="nav-isola">
       <a class="marchio" href="${pagina === '' ? '#inizio' : home}">
         <span class="marchio-nome">${t.brand.nome}</span>
@@ -209,7 +212,7 @@ function footer(t, pagina) {
 const scripts = (t) => `  <script src="/cookie.js"></script>
   <script src="/script.js"></script>
   <script src="/vendor/gsap/gsap-bundle.min.js"></script>
-  <script src="/animazioni.js"></script>`;
+  <script src="/animazioni.js"></script>${N ? N.script() : ''}`;
 
 function sezionePrenota(t, tratt) {
   const lede = tratt ? riempi(t.prenota.ledeTratt, { nome: tratt.nome }) : t.prenota.lede;
@@ -296,7 +299,7 @@ ${nav(t, pagina)}
           <div class="hero-cta">
             <a class="btn btn-ink" href="#prenota" data-prenota>${t.hero.cta} ${ARROW}</a>
             <a class="link" href="#trattamenti">${t.hero.link}</a>
-          </div>
+          </div>${N ? `\n          ${N.auguri(t)}` : ''}
           <div class="hero-prova">
             <span class="prova-voto"><span class="num">${t.hero.voto}</span><span class="stelle" aria-hidden="true">★★★★★</span></span>
             <span class="label nolinea">${t.hero.recensioni}</span>
@@ -349,6 +352,7 @@ ${righe}
       </div>
     </section>
 
+${N ? N.buoni(t, WA, WA_ICO) : ''}
     <!-- ============ PRENOTA: WIDGET TREATWELL ============ -->
 ${sezionePrenota(t, null)}
 
@@ -468,7 +472,7 @@ ${footer(t, pagina)}
     }
   </script>
   <script src="/vendor/gsap/gsap-bundle.min.js"></script>
-  <script src="/animazioni.js"></script>
+  <script src="/animazioni.js"></script>${N ? N.script() : ''}
 </body>
 </html>
 `;

@@ -47,6 +47,18 @@
   <link rel="preload" href="/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/vendor/gsap/gsap-bundle.min.js" as="script" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/natale/natale.css" />
+  <script>
+    (function (r, q, n) {
+      var on = q === 'on' || (q !== 'off' && true && n >= 1796079600000 && n < 1799276400000);
+      if (true && q !== 'off') r.classList.add('buoni-on');
+      if (on) {
+        r.classList.add('natale');
+        r.setAttribute('data-neve', '1');
+        try { if (sessionStorage.getItem('eo_barra') === '0') r.classList.add('barra-no'); } catch (e) {}
+      }
+    })(document.documentElement, new URLSearchParams(location.search).get('natale'), Date.now());
+  </script>
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
@@ -107,6 +119,8 @@
   </script>
 </head>
 <body data-lang="zh" data-prefix="/zh" data-stato-aperti="现在营业中，至 22:30" data-stato-chiusi="现在休息中，9:30 开门" data-wa-msg="您好！我想预约一个项目，请问什么时候有空位？" data-alt-url="/" data-alt-lang="it" data-cookie-testo="&lt;strong>技术&lt;/strong> Cookie 始终启用；&lt;strong>测量&lt;/strong> Cookie（Google）仅在您同意后启用。" data-cookie-dettagli="详情" data-cookie-rifiuta="拒绝" data-cookie-accetta="接受" data-cookie-aria="Cookie 偏好">
+
+  <div class="n-barra"><p>圣诞礼品券现已推出。 <a href="#buoni-regalo">了解如何赠送</a></p><button type="button" aria-label="关闭提示">×</button></div>
   <header class="nav" id="nav">
     <div class="nav-isola">
       <a class="marchio" href="#inizio">
@@ -150,6 +164,7 @@
             <a class="btn btn-ink" href="#prenota" data-prenota>立即预约 <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a>
             <a class="link" href="#trattamenti">项目与价格</a>
           </div>
+          <p class="n-auguri">东方之心养生馆祝您节日快乐。</p>
           <div class="hero-prova">
             <span class="prova-voto"><span class="num">5.0</span><span class="stelle" aria-hidden="true">★★★★★</span></span>
             <span class="label nolinea">146 条 Google 评价</span>
@@ -242,6 +257,24 @@
           <span class="label nolinea">无需预付</span>
           <span class="label nolinea">含毛巾与盖布</span>
         </div>
+      </div>
+    </section>
+
+
+    <!-- ============ BUONI REGALO (natale/) ============ -->
+    <section class="sez n-buoni" id="buoni-regalo">
+      <div class="wrap n-buoni-grid">
+        <div class="n-buoni-testo">
+          <h2>送TA一小时的宁静。</h2>
+          <p class="lede">选好礼品券，通过 WhatsApp 联系我们，一起商定领取方式。收到礼品券的人可自选时间预约。</p>
+          <fieldset class="n-scelta"><legend>选择礼品券</legend>
+            <label><input type="radio" name="buono" value="buono_50" data-href="https://wa.me/393317153533?text=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%B5%A0%E9%80%81%E4%B8%80%E5%BC%A0%E4%B8%9C%E6%96%B9%E4%B9%8B%E5%BF%83%E5%85%BB%E7%94%9F%E9%A6%86%E7%9A%8450%20%E2%82%AC%20%E7%A4%BC%E5%93%81%E5%88%B8%EF%BC%8C%E8%AF%B7%E9%97%AE%E5%A6%82%E4%BD%95%E5%8A%9E%E7%90%86%EF%BC%9F" checked /><span>50 € 礼品券</span></label>
+            <label><input type="radio" name="buono" value="buono_100" data-href="https://wa.me/393317153533?text=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%B5%A0%E9%80%81%E4%B8%80%E5%BC%A0%E4%B8%9C%E6%96%B9%E4%B9%8B%E5%BF%83%E5%85%BB%E7%94%9F%E9%A6%86%E7%9A%84100%20%E2%82%AC%20%E7%A4%BC%E5%93%81%E5%88%B8%EF%BC%8C%E8%AF%B7%E9%97%AE%E5%A6%82%E4%BD%95%E5%8A%9E%E7%90%86%EF%BC%9F" /><span>100 € 礼品券</span></label>
+            <label><input type="radio" name="buono" value="buono_due_massaggi" data-href="https://wa.me/393317153533?text=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%B5%A0%E9%80%81%E4%B8%80%E5%BC%A0%E4%B8%9C%E6%96%B9%E4%B9%8B%E5%BF%83%E5%85%BB%E7%94%9F%E9%A6%86%E7%9A%84%E5%8F%8C%E6%AC%A1%E6%8C%89%E6%91%A9%E7%A4%BC%E5%93%81%E5%88%B8%EF%BC%8C%E8%AF%B7%E9%97%AE%E5%A6%82%E4%BD%95%E5%8A%9E%E7%90%86%EF%BC%9F" /><span>双次按摩礼品券</span></label>
+          </fieldset>
+          <a class="btn btn-paper" id="buonoWa" href="https://wa.me/393317153533?text=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%B5%A0%E9%80%81%E4%B8%80%E5%BC%A0%E4%B8%9C%E6%96%B9%E4%B9%8B%E5%BF%83%E5%85%BB%E7%94%9F%E9%A6%86%E7%9A%8450%20%E2%82%AC%20%E7%A4%BC%E5%93%81%E5%88%B8%EF%BC%8C%E8%AF%B7%E9%97%AE%E5%A6%82%E4%BD%95%E5%8A%9E%E7%90%86%EF%BC%9F" target="_blank" rel="noopener">通过 WhatsApp 索取礼品券 <span class="ico wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.5.1-.7l.5-.6c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 2.6 1.1 2.6.7 3.1.7.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.3Z"/></svg></span></a>
+        </div>
+        <figure class="n-buono"><div><img src="/natale/img/buono.webp" alt="" width="1100" height="820" loading="lazy" /><i></i></div><figcaption>图片仅供参考</figcaption></figure>
       </div>
     </section>
 
@@ -484,5 +517,6 @@
   </script>
   <script src="/vendor/gsap/gsap-bundle.min.js"></script>
   <script src="/animazioni.js"></script>
+  <script src="/natale/natale.js" defer></script>
 </body>
 </html>

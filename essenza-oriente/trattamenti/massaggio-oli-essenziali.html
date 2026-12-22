@@ -44,6 +44,18 @@
   <link rel="preload" href="/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/vendor/gsap/gsap-bundle.min.js" as="script" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/natale/natale.css" />
+  <script>
+    (function (r, q, n) {
+      var on = q === 'on' || (q !== 'off' && true && n >= 1796079600000 && n < 1799276400000);
+      if (true && q !== 'off') r.classList.add('buoni-on');
+      if (on) {
+        r.classList.add('natale');
+        r.setAttribute('data-neve', '1');
+        try { if (sessionStorage.getItem('eo_barra') === '0') r.classList.add('barra-no'); } catch (e) {}
+      }
+    })(document.documentElement, new URLSearchParams(location.search).get('natale'), Date.now());
+  </script>
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
@@ -84,6 +96,8 @@
   </script>
 </head>
 <body class="pagina-tratt" data-lang="it" data-prefix="" data-stato-aperti="Aperti ora fino alle 22:30" data-stato-chiusi="Chiusi ora, riapriamo alle 9:30" data-wa-msg="Ciao! Vorrei prenotare: Massaggio Oli Essenziali. Quando avete disponibilità?" data-alt-url="/zh/trattamenti/massaggio-oli-essenziali.html" data-alt-lang="zh" data-cookie-testo="Cookie &lt;strong>tecnici&lt;/strong> sempre attivi; quelli di &lt;strong>misurazione&lt;/strong> (Google) solo se accetti." data-cookie-dettagli="Dettagli" data-cookie-rifiuta="Rifiuta" data-cookie-accetta="Accetta" data-cookie-aria="Preferenze cookie" data-tratt-nome="Massaggio Oli Essenziali" data-tratt-info="cervicale e schiena · 60 min · 60 €">
+
+  <div class="n-barra"><p>Buoni regalo di Natale disponibili. <a href="/#buoni-regalo">Scopri come regalarli</a></p><button type="button" aria-label="Chiudi avviso">×</button></div>
   <header class="nav" id="nav">
     <div class="nav-isola">
       <a class="marchio" href="/">
@@ -264,5 +278,6 @@
   <script src="/script.js"></script>
   <script src="/vendor/gsap/gsap-bundle.min.js"></script>
   <script src="/animazioni.js"></script>
+  <script src="/natale/natale.js" defer></script>
 </body>
 </html>

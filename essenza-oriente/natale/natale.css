@@ -1,0 +1,135 @@
+/* TEMA DI NATALE. Ogni regola vive sotto html.natale (feste) o html.buoni-on (sezione buoni):
+   senza quelle classi il sito è identico a prima. */
+.n-barra, .n-auguri, .n-buoni { display: none; }
+html { --n-rosso: #9E1B24; --n-velluto: #6E1219; --n-abete: #12261E; --n-oro: #C9A25E; --n-luce: #FFD9A0; --n-neve: #F8F5EE; }
+
+.natale { --paper: #F1F3EC; --barra: 40px; }
+.natale.barra-no { --barra: 0px; }
+
+/* ---------- barra ---------- */
+.natale .n-barra {
+  display: flex; align-items: center; justify-content: center; position: absolute; inset: 0 0 auto; height: var(--barra); z-index: 71;
+  background: linear-gradient(180deg, var(--n-rosso), var(--n-velluto)); color: var(--n-neve); border-bottom: 1px solid var(--n-oro); font-size: 15px; line-height: 1;
+}
+.natale.barra-no .n-barra { display: none; }
+.n-barra p { white-space: nowrap; }
+.n-barra a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--n-oro); margin-left: 6px; font-weight: 500; }
+.n-barra button { position: absolute; right: 4px; top: 0; width: 40px; height: 39px; border: 0; background: none; color: inherit; font: 22px/1 var(--sans); cursor: pointer; }
+.n-barra :focus-visible { outline-color: var(--n-luce); }
+@media (max-width: 899px) { .n-barra { justify-content: flex-start !important; padding-left: 14px; } .n-barra p { font-size: clamp(12px, 3.45vw, 14px); letter-spacing: -.01em; } .n-barra button { width: 34px; right: 0; } }
+.natale .nav:not(.scesa) { top: calc(14px + var(--barra)); }
+
+/* ---------- strati: neve sopra i fondi, sotto i testi ---------- */
+.n-neve { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.natale main .wrap, .natale .fondo .wrap { position: relative; z-index: 1; }
+.natale .griglia-linee .wrap { z-index: 0; }
+.n-deco { position: absolute; pointer-events: none; user-select: none; }
+.n-deco img { width: 100%; height: auto; max-width: none; }
+
+/* ---------- hero ---------- */
+.natale .hero { padding-top: calc(var(--nav-h) + 58px + var(--barra)); background: radial-gradient(90% 70% at 88% 55%, rgba(255,205,130,.42), transparent 70%), linear-gradient(180deg, #B4C6BA, #CFDBD0 62%, rgba(241,243,236,0)); }
+.n-auguri { font-family: var(--display); font-style: italic; font-size: 19px; line-height: 1.2; color: var(--n-rosso); }
+.natale .n-auguri { display: block; margin-top: 22px; }
+.natale .hero-prova { margin-top: 28px; }
+.natale .hero-foto .core { position: relative; }
+.natale .hero-foto .core::after { content: ''; position: absolute; inset: 0; background: linear-gradient(200deg, rgba(110,18,25,.12), rgba(255,170,80,.26) 55%, rgba(18,38,30,.5)); mix-blend-mode: multiply; }
+.natale .hero .label { color: var(--ink-2); }
+.n-gh { display: flex; }
+.n-gh img { flex: 1 1 0; width: 0; min-width: 0; margin-right: -1px; }
+.n-gh img:nth-child(even) { transform: scaleX(-1); }
+.n-ghirlanda { top: calc(var(--barra) - 48px); left: -3%; width: 106%; }
+.n-filo { position: absolute; left: 0; top: calc(var(--barra) + 26px); width: 100%; height: 110px; overflow: visible; pointer-events: none; }
+.n-filo path { fill: none; stroke: #27382E; stroke-width: 1.4; }
+.n-luce { position: absolute; width: 0; height: 0; opacity: 0; animation: n-accendi .35s ease-out var(--d) forwards, n-respira var(--t) ease-in-out calc(var(--d) + .4s) infinite; }
+.n-luce::before, .n-luce::after { content: ''; position: absolute; border-radius: 50%; transform: translate(-50%, -50%); }
+.n-luce::before { width: 7px; height: 9px; background: #FFF6DF; box-shadow: 0 0 5px 2px #FFC45E, 0 0 14px 5px rgba(255,178,70,.55); }
+.n-luce::after { width: 58px; height: 58px; background: radial-gradient(circle, rgba(255,196,105,.34), transparent 68%); }
+.n-albero .n-luce::before { width: 3px; height: 3px; }
+.n-albero .n-luce::after { width: 34px; height: 34px; }
+@keyframes n-accendi { to { opacity: 1; } }
+@keyframes n-respira { 0%, 100% { opacity: 1; } 50% { opacity: .78; } }
+.n-albero { right: max(-150px, calc(50% - 860px)); bottom: -26px; width: clamp(330px, 30vw, 470px); z-index: 2; translate: var(--px, 0) var(--py, 0); }
+.natale .hero-visual { margin-right: clamp(0px, 4vw, 60px); }
+.natale .hero-card { z-index: 3; }
+.n-ramo { left: 0; top: var(--barra); width: max(120px, min(270px, 50vw - 545px)); transform: scaleX(-1); }
+.n-palla { transform-origin: 50% 0; animation: n-oscilla var(--t) ease-in-out infinite alternate; rotate: var(--r, 0deg); transition: rotate 1.2s var(--ease-out); }
+.n-palla::before { content: ''; position: absolute; left: 50%; bottom: 99%; width: 1px; height: 260px; background: var(--n-oro); }
+.n-palla::after { content: ''; position: absolute; left: 20%; top: 60%; width: 26%; height: 14%; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.75), transparent 70%); transform: translate(var(--rx, 0), var(--ry, 0)); transition: transform .8s var(--ease-out); }
+@keyframes n-oscilla { from { transform: rotate(-1.6deg); } to { transform: rotate(1.8deg); } }
+@media (max-width: 899px) {
+  .natale .hero { padding-top: calc(var(--nav-h) + 52px + var(--barra)); }
+  .natale .hero .lede { margin-bottom: 22px; }
+  .natale .hero h1 { margin: 14px 0 16px; }
+  .natale .n-auguri { margin-top: 14px; font-size: 17px; }
+  .natale .hero-prova { margin-top: 14px; padding-top: 14px; }
+  .natale .hero-visual { margin-right: 2px; }
+  .n-ghirlanda { width: 112%; left: -6%; top: calc(var(--barra) - 30px); }
+  .n-filo { top: calc(var(--barra) + 34px); height: 60px; }
+  .n-albero { width: 190px; right: -62px; bottom: -14px; }
+  .n-ramo { display: none; }
+}
+
+/* ---------- passaggi tra sezioni ---------- */
+.n-passo { position: relative; height: 0; z-index: 2; pointer-events: none; }
+.n-passo .n-deco { left: 50%; width: var(--w); margin-left: calc(var(--w) / -2); translate: 0 var(--y, -50%); opacity: 0; transition: opacity 1s ease; }
+.n-passo.visto .n-deco { opacity: 1; }
+.n-passo .n-deco::after { content: ''; position: absolute; inset: 10% 0; background: radial-gradient(closest-side, rgba(255,196,105,.38), transparent); opacity: 0; transition: opacity 1.4s ease .5s; mix-blend-mode: screen; }
+.n-passo.visto.acceso .n-deco::after { opacity: 1; }
+
+/* ---------- listino ---------- */
+.n-bordo { position: absolute; left: 0; right: 0; bottom: 100%; width: 100%; height: 13px; pointer-events: none; fill: #fff; filter: drop-shadow(0 1px 1px rgba(20,38,30,.28)); }
+.natale .riga > .n-bordo { left: -14px; width: calc(100% + 28px); margin-bottom: -5px; }
+.n-rametto { width: 70px; left: calc(var(--s) - 46px); top: -30px; }
+.natale .riga::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; opacity: 0; background: linear-gradient(90deg, transparent, var(--n-oro), var(--n-luce), var(--n-oro), transparent) no-repeat -40% 0 / 40% 100%; }
+@media (hover: hover) { .natale .riga:hover::after { opacity: 1; animation: n-bordo .9s ease-out 1 forwards; } }
+@keyframes n-bordo { 90% { opacity: 1; } to { background-position: 140% 0; opacity: 0; } }
+.natale .btn-ink:hover { box-shadow: 0 0 0 4px rgba(255,196,105,.28), 0 10px 34px rgba(255,178,70,.5); }
+@media (max-width: 899px) { .n-rametto { width: 52px; top: -20px; left: auto; right: calc(var(--s) + 12px); } }
+
+/* ---------- recensioni, mappa ---------- */
+.natale #recensioni { background: linear-gradient(180deg, transparent, #fff 45%, transparent); }
+.natale .recensione { position: relative; }
+.n-rec-palla { width: 96px; right: 5%; top: 110px; }
+.n-mappa { left: -4%; width: 108%; bottom: calc(100% - 22px); z-index: 2; }
+.n-faq { width: clamp(200px, 23vw, 340px); right: 0; top: 40px; }
+.natale .mappa { position: relative; }
+@media (max-width: 899px) { .n-rec-palla { width: 50px; top: -34px; right: 4%; } }
+
+/* ---------- footer: bosco ---------- */
+.natale .fondo { background: #0C1A14 url('img/bosco.webp') 72% 100% / cover no-repeat; padding-top: clamp(150px, 20vw, 300px); margin-top: 30px; }
+.natale .fondo::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,22,17,.05), rgba(10,22,17,.62) 45%, rgba(10,22,17,.8)); }
+.natale .fondo, .natale .fondo-legale, .natale .fondo-firma, .natale .fondo .label { color: rgba(248,245,238,.86); }
+.n-orlo { position: relative; z-index: 2; }
+.n-orlo .n-bordo { height: 26px; bottom: -34px; }
+@media (max-width: 899px) { .natale .fondo { background-image: url('img/bosco-m.webp'); background-size: auto 400px; background-position: 66% 0; padding-top: 330px; } .natale .fondo::before { background: linear-gradient(180deg, rgba(12,26,20,0) 200px, #0C1A14 390px); } }
+
+/* ---------- buoni regalo ---------- */
+.buoni-on .n-buoni { display: block; background: radial-gradient(60% 80% at 80% 20%, #B3242E, transparent 70%), linear-gradient(160deg, var(--n-rosso), var(--n-velluto)); color: var(--n-neve); overflow: hidden; }
+.n-buoni::before { content: ''; position: absolute; inset: 0; opacity: .5; background:
+  radial-gradient(circle at 6% 18%, rgba(255,196,105,.5) 0 26px, transparent 32px), radial-gradient(circle at 17% 7%, rgba(255,217,160,.32) 0 40px, transparent 48px),
+  radial-gradient(circle at 47% 12%, rgba(255,196,105,.35) 0 20px, transparent 26px), radial-gradient(circle at 93% 9%, rgba(255,217,160,.42) 0 46px, transparent 54px),
+  radial-gradient(circle at 97% 71%, rgba(255,196,105,.4) 0 28px, transparent 35px), radial-gradient(circle at 3% 88%, rgba(255,217,160,.28) 0 54px, transparent 63px); }
+.n-buoni h2 { color: var(--n-neve); margin-bottom: 20px; }
+.n-buoni .lede { color: rgba(248,245,238,.9); }
+.n-buoni-grid { display: grid; gap: 40px; align-items: center; }
+.n-scelta { border: 0; padding: 0; margin: 30px 0 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+.n-scelta legend { font-size: 15px; margin-bottom: 12px; padding: 0; }
+.n-scelta label { position: relative; cursor: pointer; }
+.n-scelta input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.n-scelta span { display: flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(248,245,238,.45); font-weight: 500; transition: background-color .3s, color .3s; }
+.n-scelta input:checked + span { background: var(--n-luce); border-color: var(--n-luce); color: var(--n-velluto); }
+.n-scelta input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
+.n-buoni .btn-paper { background: var(--n-neve); }
+.n-buoni .btn .ico.wa { color: #fff; background: var(--wa); }
+.n-buono { margin: 0; perspective: 1100px; }
+.n-buono div { position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 40px 70px -28px rgba(30,0,4,.75); transform: rotateX(var(--ax, 0deg)) rotateY(var(--ay, 0deg)); transition: transform .7s var(--ease-out); }
+.n-buono img { width: 100%; }
+.n-buono i { position: absolute; inset: 0; background: radial-gradient(circle at var(--lx, 30%) var(--ly, 20%), rgba(255,226,170,.38), transparent 45%); mix-blend-mode: soft-light; }
+.n-buono figcaption { margin-top: 12px; font-size: 13px; color: rgba(248,245,238,.8); }
+.natale .n-buoni { padding-top: clamp(112px, 15.5vw, 224px); }
+@media (min-width: 900px) { .n-buoni-grid { grid-template-columns: 1fr 1fr; gap: 72px; } .n-buono { order: -1; } }
+@media (max-width: 520px) { .n-buoni .btn { width: 100%; justify-content: space-between; } }
+
+.n-fermo .n-luce, .n-fermo .n-palla { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .n-luce, .n-palla { animation: none !important; opacity: 1; } .n-passo .n-deco { opacity: 1; } .n-buono div { transform: none; } }
+@media (max-width: 379px) { .natale .hero > .n-palla { display: none; } }

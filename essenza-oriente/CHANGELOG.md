@@ -56,3 +56,10 @@ Linguaggio visivo Apex Media: carta calda, inchiostro verde profondo, hairline, 
 - Tracking: i click sulla candidatura inviano `click_candidatura` e **non** contano come conversione cliente (`click_whatsapp` / Google Ads).
 - Grafiche social in `social/2026-11-cerchiamo-estetista/` (post 4:5 e storia 9:16).
 - Quando la posizione è coperta: togliere il blocco "LAVORA CON NOI" da `genera-sito.js` e il link nel footer, poi `node genera-sito.js`.
+
+## Dicembre 2026 — tema di Natale
+- Tutto in `natale/`: `config.js` (date, neve, testi, buoni), `genera.js` (pezzi HTML), `natale.css`, `natale.js`, `img/` (foto Higgsfield). Dopo ogni modifica: `node genera-sito.js`.
+- Si spegne da solo il 7 gennaio 2027 alle 00:00 (ora di Roma), senza nuovo deploy. Prove: `?natale=on`, `?natale=off`.
+- Sezione `#buoni-regalo` con interruttore separato (`buoniAttivi`). Evento `gift_card_whatsapp_click` (parametro `gift_card`), in aggiunta al normale `click_whatsapp`.
+- Per rimuoverlo: cancellare `natale/` e rilanciare il generatore.
+- Da far rileggere al centro: testi cinesi in `natale/config.js`.
