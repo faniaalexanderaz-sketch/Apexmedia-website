@@ -64,8 +64,8 @@
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true }), O = "expo.out", IO = "cubic.inOut";
-      const up = (s, t, d = 0.45) => tl.fromTo(s, { yPercent: 118 }, { yPercent: 0, duration: d, ease: O }, t);
-      const out = (s, t) => tl.to(s, { yPercent: -118, duration: 0.28, ease: "cubic.in" }, t);
+      const up = (s, t, d = 0.45) => tl.fromTo(s, { yPercent: 145 }, { yPercent: 0, duration: d, ease: O }, t);
+      const out = (s, t) => tl.to(s, { yPercent: -145, duration: 0.28, ease: "cubic.in" }, t);
       const draw = (s, t, d, st = 0) => tl.fromTo(s, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: IO, stagger: st }, t);
       // 1. hook: the strike line becomes the ribbon of the box
       up("#h1", 0, 0.4); up("#h2", 0.22, 0.4);
@@ -73,7 +73,7 @@
       tl.fromTo("#bar", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.3, ease: IO }, 0.72);
       tl.set("#bar", { transformOrigin: "50% 50%" }, 1.1);
       tl.to("#bar", { x: 350, y: 935, scaleX: 5.6, scaleY: 23, rotation: -21, duration: 0.3, ease: "cubic.in" }, 1.22);
-      tl.to("#s1b", { opacity: 0, duration: 0.1, ease: "none" }, 1.55);
+      tl.to("#s1b", { opacity: 0, duration: 0.07, ease: "none" }, 1.5);
       // 2-4. box, voucher, stamps
       up("#t2", 1.95); out("#t2", 4.05);
       up("#v1", 5.9, 0.6); up("#v2", 6.9, 0.6); out("#v1", 8.2); out("#v2", 8.26);
