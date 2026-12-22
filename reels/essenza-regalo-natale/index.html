@@ -60,14 +60,14 @@
       const out = (s, t) => tl.to(s, { yPercent: -145, duration: 0.28, ease: "cubic.in" }, t);
       const draw = (s, t, d, st = 0) => tl.fromTo(s, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: IO, stagger: st }, t);
       // 1. hook: the strike line becomes the ribbon of the box
-      up("#h1", 0, 0.4); up("#h2", 0.22, 0.4);
+      tl.fromTo("#h1", { yPercent: 22 }, { yPercent: 0, duration: 0.4, ease: O }, 0); up("#h2", 0.12, 0.4);
       tl.set("#bar", { x: 550, y: 1053 }, 0);
       tl.fromTo("#bar", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.3, ease: IO }, 0.72);
       tl.set("#bar", { transformOrigin: "50% 50%" }, 1.1);
       tl.to("#bar", { x: 350, y: 935, scaleX: 5.6, scaleY: 23, rotation: -21, duration: 0.3, ease: "cubic.in" }, 1.22);
       tl.to("#s1b", { opacity: 0, duration: 0.07, ease: "none" }, 1.5);
       // 2-4. box, voucher, stamps
-      up("#t2", 1.95); out("#t2", 4.05);
+      up("#t2", 1.75); out("#t2", 3.02);
       up("#v1", 5.6, 0.55); up("#v2", 6.25, 0.55); up("#v3", 6.95, 0.55); out("#v1", 8.2); out("#v2", 8.24); out("#v3", 8.28);
       up("#b1", 8.95, 0.5); up("#b2", 9.45, 0.5); out("#b1", 10.66); out("#b2", 10.7);
       tl.fromTo("#hole", { scale: 0 }, { scale: 25, duration: 0.26, ease: "cubic.in" }, 10.74);
