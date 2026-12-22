@@ -1,0 +1,302 @@
+[
+  {
+    "text": "Hai",
+    "start": 0.08,
+    "end": 0.16,
+    "id": "w0"
+  },
+  {
+    "text": "una",
+    "start": 0.16,
+    "end": 0.32,
+    "id": "w1"
+  },
+  {
+    "text": "colla",
+    "start": 0.32,
+    "end": 0.59,
+    "id": "w2"
+  },
+  {
+    "text": "alle",
+    "start": 0.59,
+    "end": 0.81,
+    "id": "w3"
+  },
+  {
+    "text": "9,",
+    "start": 0.81,
+    "end": 1.11,
+    "id": "w4"
+  },
+  {
+    "text": "alle",
+    "start": 1.31,
+    "end": 1.43,
+    "id": "w5"
+  },
+  {
+    "text": "9",
+    "start": 1.43,
+    "end": 1.62,
+    "id": "w6"
+  },
+  {
+    "text": "e",
+    "start": 1.66,
+    "end": 1.71,
+    "id": "w7"
+  },
+  {
+    "text": "1",
+    "start": 1.71,
+    "end": 1.92,
+    "id": "w8"
+  },
+  {
+    "text": "parte",
+    "start": 1.92,
+    "end": 2.24,
+    "id": "w9"
+  },
+  {
+    "text": "la",
+    "start": 2.32,
+    "end": 2.42,
+    "id": "w10"
+  },
+  {
+    "text": "lavatrice,",
+    "start": 2.42,
+    "end": 3.24,
+    "id": "w11"
+  },
+  {
+    "text": "poi",
+    "start": 3.26,
+    "end": 3.42,
+    "id": "w12"
+  },
+  {
+    "text": "il",
+    "start": 3.42,
+    "end": 3.47,
+    "id": "w13"
+  },
+  {
+    "text": "cane,",
+    "start": 3.58,
+    "end": 3.85,
+    "id": "w14"
+  },
+  {
+    "text": "poi",
+    "start": 3.85,
+    "end": 4.08,
+    "id": "w15"
+  },
+  {
+    "text": "il",
+    "start": 4.08,
+    "end": 4.2,
+    "id": "w16"
+  },
+  {
+    "text": "trapano",
+    "start": 4.2,
+    "end": 4.65,
+    "id": "w17"
+  },
+  {
+    "text": "del",
+    "start": 4.65,
+    "end": 4.84,
+    "id": "w18"
+  },
+  {
+    "text": "vicino.",
+    "start": 4.92,
+    "end": 5.77,
+    "id": "w19"
+  },
+  {
+    "text": "La",
+    "start": 5.92,
+    "end": 5.93,
+    "id": "w20"
+  },
+  {
+    "text": "prossima",
+    "start": 5.93,
+    "end": 6.31,
+    "id": "w21"
+  },
+  {
+    "text": "falla",
+    "start": 6.31,
+    "end": 6.54,
+    "id": "w22"
+  },
+  {
+    "text": "da",
+    "start": 6.54,
+    "end": 6.63,
+    "id": "w23"
+  },
+  {
+    "text": "qui.",
+    "start": 6.63,
+    "end": 6.91,
+    "id": "w24"
+  },
+  {
+    "text": "Wi-Fi",
+    "start": 7.04,
+    "end": 7.3,
+    "id": "w25"
+  },
+  {
+    "text": "in",
+    "start": 7.38,
+    "end": 7.48,
+    "id": "w26"
+  },
+  {
+    "text": "fibra,",
+    "start": 7.48,
+    "end": 8,
+    "id": "w27"
+  },
+  {
+    "text": "una",
+    "start": 8,
+    "end": 8.03,
+    "id": "w28"
+  },
+  {
+    "text": "scrivania",
+    "start": 8.28,
+    "end": 8.88,
+    "id": "w29"
+  },
+  {
+    "text": "tutta",
+    "start": 8.88,
+    "end": 9.2,
+    "id": "w30"
+  },
+  {
+    "text": "tua,",
+    "start": 9.28,
+    "end": 9.6,
+    "id": "w31"
+  },
+  {
+    "text": "e",
+    "start": 9.66,
+    "end": 9.69,
+    "id": "w32"
+  },
+  {
+    "text": "il",
+    "start": 9.71,
+    "end": 9.81,
+    "id": "w33"
+  },
+  {
+    "text": "caffè,",
+    "start": 9.83,
+    "end": 10.37,
+    "id": "w34"
+  },
+  {
+    "text": "mezza",
+    "start": 10.37,
+    "end": 10.74,
+    "id": "w35"
+  },
+  {
+    "text": "giornata",
+    "start": 10.74,
+    "end": 11.28,
+    "id": "w36"
+  },
+  {
+    "text": "10",
+    "start": 11.34,
+    "end": 11.78,
+    "id": "w37"
+  },
+  {
+    "text": "euro,",
+    "start": 11.78,
+    "end": 12.21,
+    "id": "w38"
+  },
+  {
+    "text": "in",
+    "start": 12.43,
+    "end": 12.48,
+    "id": "w39"
+  },
+  {
+    "text": "centro",
+    "start": 12.48,
+    "end": 12.68,
+    "id": "w40"
+  },
+  {
+    "text": "ad",
+    "start": 12.84,
+    "end": 12.88,
+    "id": "w41"
+  },
+  {
+    "text": "Alessandria.",
+    "start": 12.88,
+    "end": 13.76,
+    "id": "w42"
+  },
+  {
+    "text": "Bagnarino",
+    "start": 13.82,
+    "end": 14.3,
+    "id": "w43"
+  },
+  {
+    "text": "co-working,",
+    "start": 14.3,
+    "end": 15.02,
+    "id": "w44"
+  },
+  {
+    "text": "prenota",
+    "start": 15.08,
+    "end": 15.44,
+    "id": "w45"
+  },
+  {
+    "text": "dal",
+    "start": 15.44,
+    "end": 15.62,
+    "id": "w46"
+  },
+  {
+    "text": "link",
+    "start": 15.62,
+    "end": 15.77,
+    "id": "w47"
+  },
+  {
+    "text": "in",
+    "start": 15.89,
+    "end": 15.97,
+    "id": "w48"
+  },
+  {
+    "text": "bio.",
+    "start": 15.98,
+    "end": 16.2,
+    "id": "w49"
+  }
+]

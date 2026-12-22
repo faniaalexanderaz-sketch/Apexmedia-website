@@ -1,0 +1,308 @@
+[
+  {
+    "text": "Questa",
+    "start": 0.09,
+    "end": 0.54,
+    "id": "w0"
+  },
+  {
+    "text": "card",
+    "start": 0.6,
+    "end": 0.92,
+    "id": "w1"
+  },
+  {
+    "text": "è",
+    "start": 0.92,
+    "end": 1.01,
+    "id": "w2"
+  },
+  {
+    "text": "gratis",
+    "start": 1.01,
+    "end": 1.42,
+    "id": "w3"
+  },
+  {
+    "text": "e",
+    "start": 1.42,
+    "end": 1.65,
+    "id": "w4"
+  },
+  {
+    "text": "ogni",
+    "start": 1.65,
+    "end": 1.84,
+    "id": "w5"
+  },
+  {
+    "text": "giorno",
+    "start": 1.84,
+    "end": 2.15,
+    "id": "w6"
+  },
+  {
+    "text": "che",
+    "start": 2.15,
+    "end": 2.29,
+    "id": "w7"
+  },
+  {
+    "text": "vieni",
+    "start": 2.33,
+    "end": 2.67,
+    "id": "w8"
+  },
+  {
+    "text": "a",
+    "start": 2.67,
+    "end": 2.74,
+    "id": "w9"
+  },
+  {
+    "text": "lavorare,",
+    "start": 2.74,
+    "end": 3.39,
+    "id": "w10"
+  },
+  {
+    "text": "prendi",
+    "start": 3.42,
+    "end": 3.64,
+    "id": "w11"
+  },
+  {
+    "text": "un",
+    "start": 3.64,
+    "end": 3.77,
+    "id": "w12"
+  },
+  {
+    "text": "timbro,",
+    "start": 3.77,
+    "end": 4.21,
+    "id": "w13"
+  },
+  {
+    "text": "3",
+    "start": 4.38,
+    "end": 4.51,
+    "id": "w14"
+  },
+  {
+    "text": "timbri,",
+    "start": 4.62,
+    "end": 5.16,
+    "id": "w15"
+  },
+  {
+    "text": "25",
+    "start": 5.19,
+    "end": 5.8,
+    "id": "w16"
+  },
+  {
+    "text": "stampe",
+    "start": 5.89,
+    "end": 6.23,
+    "id": "w17"
+  },
+  {
+    "text": "a",
+    "start": 6.23,
+    "end": 6.3,
+    "id": "w18"
+  },
+  {
+    "text": "colori,",
+    "start": 6.3,
+    "end": 6.87,
+    "id": "w19"
+  },
+  {
+    "text": "5,",
+    "start": 6.87,
+    "end": 7.22,
+    "id": "w20"
+  },
+  {
+    "text": "porti",
+    "start": 7.45,
+    "end": 7.58,
+    "id": "w21"
+  },
+  {
+    "text": "un",
+    "start": 7.58,
+    "end": 7.72,
+    "id": "w22"
+  },
+  {
+    "text": "amico,",
+    "start": 7.72,
+    "end": 8.21,
+    "id": "w23"
+  },
+  {
+    "text": "la",
+    "start": 8.21,
+    "end": 8.35,
+    "id": "w24"
+  },
+  {
+    "text": "sua",
+    "start": 8.35,
+    "end": 8.56,
+    "id": "w25"
+  },
+  {
+    "text": "prima",
+    "start": 8.56,
+    "end": 8.9,
+    "id": "w26"
+  },
+  {
+    "text": "giornata",
+    "start": 8.92,
+    "end": 9.49,
+    "id": "w27"
+  },
+  {
+    "text": "è",
+    "start": 9.49,
+    "end": 9.56,
+    "id": "w28"
+  },
+  {
+    "text": "gratis,",
+    "start": 9.56,
+    "end": 10.24,
+    "id": "w29"
+  },
+  {
+    "text": "10",
+    "start": 10.24,
+    "end": 10.66,
+    "id": "w30"
+  },
+  {
+    "text": "timbri",
+    "start": 10.69,
+    "end": 11.16,
+    "id": "w31"
+  },
+  {
+    "text": "e",
+    "start": 11.16,
+    "end": 11.17,
+    "id": "w32"
+  },
+  {
+    "text": "l'undicesima",
+    "start": 11.22,
+    "end": 11.88,
+    "id": "w33"
+  },
+  {
+    "text": "giornata",
+    "start": 11.97,
+    "end": 12.42,
+    "id": "w34"
+  },
+  {
+    "text": "la",
+    "start": 12.47,
+    "end": 12.53,
+    "id": "w35"
+  },
+  {
+    "text": "offriamo",
+    "start": 12.63,
+    "end": 13.09,
+    "id": "w36"
+  },
+  {
+    "text": "noi.",
+    "start": 13.14,
+    "end": 13.6,
+    "id": "w37"
+  },
+  {
+    "text": "Bagnarino",
+    "start": 13.66,
+    "end": 14.14,
+    "id": "w38"
+  },
+  {
+    "text": "co-working,",
+    "start": 14.19,
+    "end": 14.91,
+    "id": "w39"
+  },
+  {
+    "text": "in",
+    "start": 14.91,
+    "end": 15.03,
+    "id": "w40"
+  },
+  {
+    "text": "centro",
+    "start": 15.25,
+    "end": 15.41,
+    "id": "w41"
+  },
+  {
+    "text": "ad",
+    "start": 15.41,
+    "end": 15.53,
+    "id": "w42"
+  },
+  {
+    "text": "Alessandria.",
+    "start": 15.53,
+    "end": 16.32,
+    "id": "w43"
+  },
+  {
+    "text": "Prenota",
+    "start": 16.37,
+    "end": 16.71,
+    "id": "w44"
+  },
+  {
+    "text": "la",
+    "start": 16.71,
+    "end": 16.82,
+    "id": "w45"
+  },
+  {
+    "text": "prima",
+    "start": 16.82,
+    "end": 17.11,
+    "id": "w46"
+  },
+  {
+    "text": "dal",
+    "start": 17.11,
+    "end": 17.27,
+    "id": "w47"
+  },
+  {
+    "text": "link",
+    "start": 17.28,
+    "end": 17.41,
+    "id": "w48"
+  },
+  {
+    "text": "in",
+    "start": 17.51,
+    "end": 17.62,
+    "id": "w49"
+  },
+  {
+    "text": "bio.",
+    "start": 17.62,
+    "end": 17.88,
+    "id": "w50"
+  }
+]

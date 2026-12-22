@@ -1,0 +1,230 @@
+[
+  {
+    "text": "Porta",
+    "start": 0.08,
+    "end": 0.37,
+    "id": "w0"
+  },
+  {
+    "text": "solo",
+    "start": 0.41,
+    "end": 0.64,
+    "id": "w1"
+  },
+  {
+    "text": "il",
+    "start": 0.7,
+    "end": 0.82,
+    "id": "w2"
+  },
+  {
+    "text": "computer,",
+    "start": 0.82,
+    "end": 1.59,
+    "id": "w3"
+  },
+  {
+    "text": "al",
+    "start": 1.59,
+    "end": 1.72,
+    "id": "w4"
+  },
+  {
+    "text": "resto",
+    "start": 1.72,
+    "end": 1.92,
+    "id": "w5"
+  },
+  {
+    "text": "pensiamo",
+    "start": 2.08,
+    "end": 2.56,
+    "id": "w6"
+  },
+  {
+    "text": "noi.",
+    "start": 2.56,
+    "end": 2.96,
+    "id": "w7"
+  },
+  {
+    "text": "Scrivania,",
+    "start": 3.04,
+    "end": 3.94,
+    "id": "w8"
+  },
+  {
+    "text": "sedia,",
+    "start": 3.94,
+    "end": 4.62,
+    "id": "w9"
+  },
+  {
+    "text": "presa,",
+    "start": 4.62,
+    "end": 5.28,
+    "id": "w10"
+  },
+  {
+    "text": "Wi-Fi",
+    "start": 5.28,
+    "end": 5.67,
+    "id": "w11"
+  },
+  {
+    "text": "in",
+    "start": 5.67,
+    "end": 5.69,
+    "id": "w12"
+  },
+  {
+    "text": "fibra,",
+    "start": 5.9,
+    "end": 6.39,
+    "id": "w13"
+  },
+  {
+    "text": "stampante,",
+    "start": 6.39,
+    "end": 7.26,
+    "id": "w14"
+  },
+  {
+    "text": "caffè,",
+    "start": 7.45,
+    "end": 7.87,
+    "id": "w15"
+  },
+  {
+    "text": "20",
+    "start": 8.11,
+    "end": 8.2,
+    "id": "w16"
+  },
+  {
+    "text": "euro",
+    "start": 8.2,
+    "end": 8.42,
+    "id": "w17"
+  },
+  {
+    "text": "al",
+    "start": 8.42,
+    "end": 8.53,
+    "id": "w18"
+  },
+  {
+    "text": "giorno,",
+    "start": 8.53,
+    "end": 8.93,
+    "id": "w19"
+  },
+  {
+    "text": "tutto",
+    "start": 8.93,
+    "end": 9.08,
+    "id": "w20"
+  },
+  {
+    "text": "compreso.",
+    "start": 9.2,
+    "end": 10.12,
+    "id": "w21"
+  },
+  {
+    "text": "In",
+    "start": 10.2,
+    "end": 10.24,
+    "id": "w22"
+  },
+  {
+    "text": "centro",
+    "start": 10.24,
+    "end": 10.61,
+    "id": "w23"
+  },
+  {
+    "text": "ad",
+    "start": 10.61,
+    "end": 10.73,
+    "id": "w24"
+  },
+  {
+    "text": "Alessandria,",
+    "start": 10.73,
+    "end": 11.51,
+    "id": "w25"
+  },
+  {
+    "text": "corso",
+    "start": 11.57,
+    "end": 11.82,
+    "id": "w26"
+  },
+  {
+    "text": "la",
+    "start": 11.82,
+    "end": 11.89,
+    "id": "w27"
+  },
+  {
+    "text": "Marmor",
+    "start": 11.97,
+    "end": 12.31,
+    "id": "w28"
+  },
+  {
+    "text": "a",
+    "start": 12.31,
+    "end": 12.36,
+    "id": "w29"
+  },
+  {
+    "text": "46.",
+    "start": 12.36,
+    "end": 12.89,
+    "id": "w30"
+  },
+  {
+    "text": "Bagnarino",
+    "start": 12.98,
+    "end": 13.46,
+    "id": "w31"
+  },
+  {
+    "text": "co-working,",
+    "start": 13.46,
+    "end": 14.18,
+    "id": "w32"
+  },
+  {
+    "text": "prenota",
+    "start": 14.37,
+    "end": 14.62,
+    "id": "w33"
+  },
+  {
+    "text": "dal",
+    "start": 14.62,
+    "end": 14.8,
+    "id": "w34"
+  },
+  {
+    "text": "link",
+    "start": 14.8,
+    "end": 15.05,
+    "id": "w35"
+  },
+  {
+    "text": "in",
+    "start": 15.05,
+    "end": 15.17,
+    "id": "w36"
+  },
+  {
+    "text": "bio.",
+    "start": 15.17,
+    "end": 15.51,
+    "id": "w37"
+  }
+]

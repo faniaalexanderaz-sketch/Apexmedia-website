@@ -3577,3 +3577,159 @@ Prenota dal link in bio.
 
 #coworkingalessandria #alessandria #coworking #freelance #smartworking
 ```
+
+
+## 112. Bagnarino Coworking: zero iscrizione, zero contratto, zero pagamento online · REEL BREVE DI CONVERSIONE (cliente Bagnarino)
+
+File: `bagnarino-zero/renders/bagnarino-zero-9x16.mp4`. Carta avorio, zeri giganti. Risponde alla paura dei costi nascosti.
+
+Dati verificati su bagnarinocoworking.it il 22/12/2026.
+
+**Instagram**
+```text
+Coworking ad Alessandria a €20 al giorno. Senza iscrizione e senza contratto.
+
+Quota d'iscrizione: zero.
+Contratto: zero.
+Pagamento online: zero. Si paga in sede, in contanti o con carta.
+
+Giornata intera €20
+Mezza giornata €10
+
+Scrivania, wi-fi in fibra, stampe e scansioni sono compresi. Siamo in corso Lamarmora 46.
+
+Prenota dal link in bio.
+
+#coworkingalessandria #alessandria #coworking #freelance #smartworking
+```
+
+## 113. Bagnarino Coworking: un esame da preparare e a casa non si studia · REEL BREVE DI CONVERSIONE (cliente Bagnarino)
+
+File: `bagnarino-sessione/renders/bagnarino-sessione-9x16.mp4`. Foglio di quaderno ed evidenziatore. Per studenti.
+
+Dati verificati su bagnarinocoworking.it il 22/12/2026.
+
+**Instagram**
+```text
+Coworking ad Alessandria per chi studia: 10 ingressi a €180, cioè €18 al giorno.
+
+Una scrivania tutta tua, un ambiente silenzioso e il wi-fi in fibra. Gli appunti si stampano qui: è compreso.
+
+Carnet 10 ingressi €180, valido 3 mesi
+Giornata singola €20
+Mezza giornata €10
+
+Corso Lamarmora 46, dal lunedì al venerdì su prenotazione.
+
+Prenota dal link in bio.
+
+#coworkingalessandria #alessandria #sessione #universita #studiare
+```
+
+## 114. Bagnarino Coworking: la call disturbata da lavatrice, cane e trapano · REEL BREVE DI CONVERSIONE (cliente Bagnarino)
+
+File: `bagnarino-call/renders/bagnarino-call-9x16.mp4`. Finestra di videochiamata scura. Per chi lavora da casa.
+
+Dati verificati su bagnarinocoworking.it il 22/12/2026.
+
+**Instagram**
+```text
+Coworking ad Alessandria da €10 la mezza giornata: la prossima call si fa da qui.
+
+Wi-fi in fibra adatto alle videochiamate, una scrivania tutta tua e il caffè compreso.
+
+Mezza giornata €10
+Giornata intera €20
+
+Siamo in centro, in corso Lamarmora 46.
+
+Prenota dal link in bio.
+
+#coworkingalessandria #alessandria #coworking #freelance #smartworking
+```
+
+## 115. Bagnarino Coworking: la Bagnarino Card · REEL BREVE DI CONVERSIONE (cliente Bagnarino)
+
+File: `bagnarino-card/renders/bagnarino-card-9x16.mp4`. Fondo rosso, riservato alla Card. Per far tornare chi è già venuto e dare un motivo in più a chi prova.
+
+Dati verificati su bagnarinocoworking.it il 22/12/2026.
+
+**Instagram**
+```text
+Coworking ad Alessandria a €20 al giorno, con una card gratuita che premia ogni giornata.
+
+Un giorno di lavoro, un timbro.
+3 timbri: 25 stampe a colori gratis
+5 timbri: porti un amico e la sua prima giornata è gratis
+7 timbri: 10% di sconto in negozio
+10 timbri: l'undicesima giornata è offerta da noi
+
+La card è gratuita e non serve nessuna app. Corso Lamarmora 46.
+
+Prenota dal link in bio.
+
+#coworkingalessandria #alessandria #coworking #freelance #smartworking
+```
+
+## 116. Bagnarino Coworking: porta solo il computer · REEL BREVE DI CONVERSIONE (cliente Bagnarino)
+
+File: `bagnarino-computer/renders/bagnarino-computer-9x16.mp4`. Ocra pieno, nastro trasportatore: un oggetto per parola.
+
+Dati verificati su bagnarinocoworking.it il 22/12/2026.
+
+**Instagram**
+```text
+Coworking ad Alessandria a €20 al giorno, tutto compreso. Porta solo il computer.
+
+Scrivania
+Sedia
+Presa
+Wi-fi in fibra
+Stampante
+Caffè
+
+Corso Lamarmora 46, in centro. Dal lunedì al venerdì su prenotazione.
+
+Prenota dal link in bio.
+
+#coworkingalessandria #alessandria #coworking #freelance #smartworking
+```
+
+## 117. Bagnarino Coworking: partita IVA e tavolo della cucina · REEL BREVE DI CONVERSIONE (cliente Bagnarino)
+
+File: `bagnarino-mese/renders/bagnarino-mese-9x16.mp4`. Disegno tecnico blu: l'ufficio si costruisce a schermo. Per i mensili, la formula di valore più alto.
+
+Dati verificati su bagnarinocoworking.it il 22/12/2026.
+
+**Instagram**
+```text
+Coworking ad Alessandria da €240 al mese, per chi ha la partita IVA e lavora dal tavolo della cucina.
+
+Mese flessibile €240, circa €11 al giorno lavorativo
+Postazione fissa €290 al mese, riservata, con cassettiera personale
+
+Wi-fi in fibra e stampe compresi. Fattura intestata. Siamo in corso Lamarmora 46.
+
+Prenota dal link in bio.
+
+#coworkingalessandria #alessandria #partitaiva #freelance #coworking
+```
+
+## 118. Bagnarino Coworking: dal 1983 macchine per ufficio, adesso anche l'ufficio · REEL BREVE DI CONVERSIONE (cliente Bagnarino)
+
+File: `bagnarino-1983/renders/bagnarino-1983-9x16.mp4`. Carta seppia e macchina da scrivere. Costruisce fiducia.
+
+Dati verificati su bagnarinocoworking.it il 22/12/2026.
+
+**Instagram**
+```text
+Coworking ad Alessandria a €20 al giorno, nel negozio che dal 1983 vende e assiste macchine per ufficio.
+
+Quattro scrivanie dentro al negozio, in corso Lamarmora 46. Se qualcosa non va, il tecnico è a due passi.
+
+La disdetta è gratuita entro le 20:00 del giorno prima.
+
+Prenota dal link in bio.
+
+#coworkingalessandria #alessandria #coworking #freelance #smartworking
+```

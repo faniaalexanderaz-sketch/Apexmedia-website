@@ -1,0 +1,278 @@
+[
+  {
+    "text": "Hai",
+    "start": 0.12,
+    "end": 0.25,
+    "id": "w0"
+  },
+  {
+    "text": "un",
+    "start": 0.25,
+    "end": 0.41,
+    "id": "w1"
+  },
+  {
+    "text": "esame,",
+    "start": 0.41,
+    "end": 0.99,
+    "id": "w2"
+  },
+  {
+    "text": "e",
+    "start": 1,
+    "end": 1.05,
+    "id": "w3"
+  },
+  {
+    "text": "a",
+    "start": 1.05,
+    "end": 1.1,
+    "id": "w4"
+  },
+  {
+    "text": "casa",
+    "start": 1.1,
+    "end": 1.31,
+    "id": "w5"
+  },
+  {
+    "text": "non",
+    "start": 1.37,
+    "end": 1.49,
+    "id": "w6"
+  },
+  {
+    "text": "riesci",
+    "start": 1.49,
+    "end": 1.82,
+    "id": "w7"
+  },
+  {
+    "text": "a",
+    "start": 1.82,
+    "end": 1.87,
+    "id": "w8"
+  },
+  {
+    "text": "studiare?",
+    "start": 1.87,
+    "end": 2.42,
+    "id": "w9"
+  },
+  {
+    "text": "In",
+    "start": 2.42,
+    "end": 2.66,
+    "id": "w10"
+  },
+  {
+    "text": "centro",
+    "start": 2.66,
+    "end": 2.99,
+    "id": "w11"
+  },
+  {
+    "text": "ad",
+    "start": 2.99,
+    "end": 3.1,
+    "id": "w12"
+  },
+  {
+    "text": "Alessandria",
+    "start": 3.1,
+    "end": 3.66,
+    "id": "w13"
+  },
+  {
+    "text": "c'è",
+    "start": 3.77,
+    "end": 3.85,
+    "id": "w14"
+  },
+  {
+    "text": "una",
+    "start": 3.91,
+    "end": 4.04,
+    "id": "w15"
+  },
+  {
+    "text": "scrivania",
+    "start": 4.04,
+    "end": 4.63,
+    "id": "w16"
+  },
+  {
+    "text": "tutta",
+    "start": 4.63,
+    "end": 4.97,
+    "id": "w17"
+  },
+  {
+    "text": "tua,",
+    "start": 5.2,
+    "end": 5.6,
+    "id": "w18"
+  },
+  {
+    "text": "in",
+    "start": 5.6,
+    "end": 5.77,
+    "id": "w19"
+  },
+  {
+    "text": "silenzio.",
+    "start": 5.77,
+    "end": 6.46,
+    "id": "w20"
+  },
+  {
+    "text": "Wi-Fi",
+    "start": 6.58,
+    "end": 6.93,
+    "id": "w21"
+  },
+  {
+    "text": "in",
+    "start": 6.93,
+    "end": 7.08,
+    "id": "w22"
+  },
+  {
+    "text": "fibra,",
+    "start": 7.11,
+    "end": 7.72,
+    "id": "w23"
+  },
+  {
+    "text": "e",
+    "start": 7.72,
+    "end": 7.77,
+    "id": "w24"
+  },
+  {
+    "text": "gli",
+    "start": 7.77,
+    "end": 7.91,
+    "id": "w25"
+  },
+  {
+    "text": "appunti",
+    "start": 7.92,
+    "end": 8.25,
+    "id": "w26"
+  },
+  {
+    "text": "li",
+    "start": 8.26,
+    "end": 8.37,
+    "id": "w27"
+  },
+  {
+    "text": "stampi",
+    "start": 8.37,
+    "end": 8.67,
+    "id": "w28"
+  },
+  {
+    "text": "qui,",
+    "start": 8.67,
+    "end": 8.89,
+    "id": "w29"
+  },
+  {
+    "text": "è",
+    "start": 8.89,
+    "end": 9.12,
+    "id": "w30"
+  },
+  {
+    "text": "compreso.",
+    "start": 9.12,
+    "end": 9.84,
+    "id": "w31"
+  },
+  {
+    "text": "Dieci",
+    "start": 9.96,
+    "end": 10.22,
+    "id": "w32"
+  },
+  {
+    "text": "ingressi,",
+    "start": 10.22,
+    "end": 10.96,
+    "id": "w33"
+  },
+  {
+    "text": "180",
+    "start": 11.07,
+    "end": 11.67,
+    "id": "w34"
+  },
+  {
+    "text": "euro,",
+    "start": 11.7,
+    "end": 12.08,
+    "id": "w35"
+  },
+  {
+    "text": "18",
+    "start": 12.08,
+    "end": 12.25,
+    "id": "w36"
+  },
+  {
+    "text": "al",
+    "start": 12.5,
+    "end": 12.56,
+    "id": "w37"
+  },
+  {
+    "text": "giorno.",
+    "start": 12.56,
+    "end": 13.12,
+    "id": "w38"
+  },
+  {
+    "text": "Bagnarino",
+    "start": 13.19,
+    "end": 13.74,
+    "id": "w39"
+  },
+  {
+    "text": "co-working,",
+    "start": 13.75,
+    "end": 14.6,
+    "id": "w40"
+  },
+  {
+    "text": "prenota",
+    "start": 14.6,
+    "end": 15.07,
+    "id": "w41"
+  },
+  {
+    "text": "dal",
+    "start": 15.15,
+    "end": 15.3,
+    "id": "w42"
+  },
+  {
+    "text": "link",
+    "start": 15.3,
+    "end": 15.53,
+    "id": "w43"
+  },
+  {
+    "text": "in",
+    "start": 15.53,
+    "end": 15.78,
+    "id": "w44"
+  },
+  {
+    "text": "bio.",
+    "start": 15.78,
+    "end": 16,
+    "id": "w45"
+  }
+]

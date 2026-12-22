@@ -1,0 +1,302 @@
+[
+  {
+    "text": "Hai",
+    "start": 0.14,
+    "end": 0.25,
+    "id": "w0"
+  },
+  {
+    "text": "la",
+    "start": 0.25,
+    "end": 0.42,
+    "id": "w1"
+  },
+  {
+    "text": "partita",
+    "start": 0.42,
+    "end": 1,
+    "id": "w2"
+  },
+  {
+    "text": "IVA",
+    "start": 1,
+    "end": 1.28,
+    "id": "w3"
+  },
+  {
+    "text": "e",
+    "start": 1.32,
+    "end": 1.33,
+    "id": "w4"
+  },
+  {
+    "text": "il",
+    "start": 1.33,
+    "end": 1.44,
+    "id": "w5"
+  },
+  {
+    "text": "tuo",
+    "start": 1.44,
+    "end": 1.6,
+    "id": "w6"
+  },
+  {
+    "text": "ufficio",
+    "start": 1.6,
+    "end": 2,
+    "id": "w7"
+  },
+  {
+    "text": "è",
+    "start": 2,
+    "end": 2.06,
+    "id": "w8"
+  },
+  {
+    "text": "il",
+    "start": 2.06,
+    "end": 2.12,
+    "id": "w9"
+  },
+  {
+    "text": "tavolo",
+    "start": 2.27,
+    "end": 2.57,
+    "id": "w10"
+  },
+  {
+    "text": "della",
+    "start": 2.57,
+    "end": 2.9,
+    "id": "w11"
+  },
+  {
+    "text": "cucina?",
+    "start": 2.9,
+    "end": 3.39,
+    "id": "w12"
+  },
+  {
+    "text": "A",
+    "start": 3.39,
+    "end": 3.64,
+    "id": "w13"
+  },
+  {
+    "text": "D'Alessandria",
+    "start": 3.64,
+    "end": 4.36,
+    "id": "w14"
+  },
+  {
+    "text": "c'è",
+    "start": 4.36,
+    "end": 4.54,
+    "id": "w15"
+  },
+  {
+    "text": "ne",
+    "start": 4.54,
+    "end": 4.62,
+    "id": "w16"
+  },
+  {
+    "text": "uno",
+    "start": 4.62,
+    "end": 4.84,
+    "id": "w17"
+  },
+  {
+    "text": "già",
+    "start": 4.84,
+    "end": 5,
+    "id": "w18"
+  },
+  {
+    "text": "pronto,",
+    "start": 5.06,
+    "end": 5.58,
+    "id": "w19"
+  },
+  {
+    "text": "in",
+    "start": 5.58,
+    "end": 5.64,
+    "id": "w20"
+  },
+  {
+    "text": "centro.",
+    "start": 5.79,
+    "end": 6.2,
+    "id": "w21"
+  },
+  {
+    "text": "240",
+    "start": 6.34,
+    "end": 6.91,
+    "id": "w22"
+  },
+  {
+    "text": "euro",
+    "start": 6.91,
+    "end": 7.22,
+    "id": "w23"
+  },
+  {
+    "text": "al",
+    "start": 7.22,
+    "end": 7.3,
+    "id": "w24"
+  },
+  {
+    "text": "mese,",
+    "start": 7.44,
+    "end": 7.82,
+    "id": "w25"
+  },
+  {
+    "text": "circa",
+    "start": 7.82,
+    "end": 8.21,
+    "id": "w26"
+  },
+  {
+    "text": "11",
+    "start": 8.21,
+    "end": 8.62,
+    "id": "w27"
+  },
+  {
+    "text": "al",
+    "start": 8.69,
+    "end": 8.83,
+    "id": "w28"
+  },
+  {
+    "text": "giorno.",
+    "start": 8.83,
+    "end": 9.36,
+    "id": "w29"
+  },
+  {
+    "text": "Vuoi",
+    "start": 9.47,
+    "end": 9.58,
+    "id": "w30"
+  },
+  {
+    "text": "la",
+    "start": 9.58,
+    "end": 9.66,
+    "id": "w31"
+  },
+  {
+    "text": "scrivania",
+    "start": 9.73,
+    "end": 10.19,
+    "id": "w32"
+  },
+  {
+    "text": "fissa",
+    "start": 10.19,
+    "end": 10.44,
+    "id": "w33"
+  },
+  {
+    "text": "con",
+    "start": 10.44,
+    "end": 10.68,
+    "id": "w34"
+  },
+  {
+    "text": "la",
+    "start": 10.68,
+    "end": 10.74,
+    "id": "w35"
+  },
+  {
+    "text": "tua",
+    "start": 10.74,
+    "end": 10.91,
+    "id": "w36"
+  },
+  {
+    "text": "cassettiera?",
+    "start": 10.91,
+    "end": 11.75,
+    "id": "w37"
+  },
+  {
+    "text": "290",
+    "start": 11.9,
+    "end": 12.79,
+    "id": "w38"
+  },
+  {
+    "text": "e",
+    "start": 12.79,
+    "end": 12.935,
+    "id": "w39"
+  },
+  {
+    "text": "ti",
+    "start": 12.935,
+    "end": 13.08,
+    "id": "w40"
+  },
+  {
+    "text": "facciamo",
+    "start": 13.08,
+    "end": 13.6,
+    "id": "w41"
+  },
+  {
+    "text": "fattura.",
+    "start": 13.6,
+    "end": 14.08,
+    "id": "w42"
+  },
+  {
+    "text": "Bagnarino",
+    "start": 14.15,
+    "end": 14.66,
+    "id": "w43"
+  },
+  {
+    "text": "co-working,",
+    "start": 14.71,
+    "end": 15.49,
+    "id": "w44"
+  },
+  {
+    "text": "prenota",
+    "start": 15.49,
+    "end": 15.95,
+    "id": "w45"
+  },
+  {
+    "text": "dal",
+    "start": 16.01,
+    "end": 16.17,
+    "id": "w46"
+  },
+  {
+    "text": "link",
+    "start": 16.17,
+    "end": 16.45,
+    "id": "w47"
+  },
+  {
+    "text": "in",
+    "start": 16.45,
+    "end": 16.59,
+    "id": "w48"
+  },
+  {
+    "text": "bio.",
+    "start": 16.59,
+    "end": 16.88,
+    "id": "w49"
+  }
+]
