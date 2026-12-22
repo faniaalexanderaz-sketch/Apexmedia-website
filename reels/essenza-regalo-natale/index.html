@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Cormorant Garamond"; src: url("assets/fonts/cormorant-garamond-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; }
+      @font-face { font-family: "Manrope"; src: url("assets/fonts/manrope-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; }
+      html, body { margin: 0; background: #F4EDE1; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #F4EDE1; color: #1F3B2D; font-family: "Manrope"; }
+      .sc { position: absolute; inset: 0; overflow: hidden; }
+      .se { font-family: "Cormorant Garamond"; font-weight: 600; letter-spacing: -0.012em; line-height: 1.02; }
+      .c { position: absolute; left: 100px; right: 100px; text-align: center; }
+      .r { display: block; overflow: hidden; padding: 6px 0 22px; }
+      .r > span { display: inline-block; white-space: nowrap; }
+      #bar { position: absolute; left: 0; top: 0; width: 330px; height: 9px; background: #B5653A; transform-origin: 50% 50%; }
+      #film { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #hole { position: absolute; left: 540px; top: 960px; width: 100px; height: 100px; margin: -50px; border-radius: 50%; background: #1F3B2D; }
+      .win { --m: -20; -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--m) * 1%), transparent calc(var(--m) * 1% + 16%)); mask-image: linear-gradient(100deg, #000 calc(var(--m) * 1%), transparent calc(var(--m) * 1% + 16%)); }
+      .sc svg { position: absolute; left: 140px; top: 330px; width: 800px; height: 800px; fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+      #s5 .wt { top: 1190px; font-size: 104px; }
+      #btn { position: absolute; left: 150px; top: 1390px; width: 780px; height: 132px; border-radius: 66px; background: #B5653A; color: #F4EDE1; font: 700 47px/132px "Manrope"; text-align: center; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="17" data-width="1080" data-height="1920" data-motion-blur="on">
+      <div id="s1" class="sc clip" data-start="0" data-duration="1.6" data-track-index="1" style="background:#F4EDE1">
+        <div class="c se" style="top:740px"><span class="r"><span id="h1" style="font-size:86px">Quest'anno non regalare</span></span><span class="r" style="margin-top:4px"><span id="h2" style="font-size:122px">un altro <span id="ogg">oggetto</span>.</span></span></div>
+      </div>
+      <video id="film" class="clip" src="assets/video/box.mp4" data-start="1.5" data-duration="9.5" data-media-start="0" data-track-index="2" muted playsinline></video>
+      <div id="s1b" class="sc clip" data-start="0" data-duration="1.7" data-track-index="3"><div id="bar"></div></div>
+      <div id="s2" class="sc clip" data-start="1.5" data-duration="3.0" data-track-index="4"><div class="c" style="top:262px"><span class="r"><span id="t2" style="font:600 50px/1.2 Manrope">Il regalo di Natale</span></span></div></div>
+      <div id="s3" class="sc clip" data-start="4.5" data-duration="4.1" data-track-index="5">
+        <div class="se" style="position:absolute;left:660px;top:640px;font-size:132px"><span class="r"><span id="v1">50 €</span></span><span class="r"><span id="v2">100 €</span></span></div>
+      </div>
+      <div id="s4" class="sc clip" data-start="8.6" data-duration="2.4" data-track-index="6">
+        <div class="c" style="top:246px"><span class="r se"><span id="b1" style="font-size:70px">Dietro, la tua raccolta timbri.</span></span><span class="r"><span id="b2" style="font:600 41px/1.3 Manrope">Al 7° e al 12° timbro, un regalo.</span></span></div>
+        <div id="hole" data-layout-allow-overflow></div>
+      </div>
+      <div id="s5" class="sc clip" data-start="10.95" data-duration="3.25" data-track-index="7" style="background:#1F3B2D">
+        <div id="w1" class="sc" style="color:#F4EDE1"><svg viewBox="0 0 800 800" stroke="#F4EDE1">
+          <path class="d1" pathLength="1" d="M400 120 C400 120 262 318 262 420 A138 138 0 0 0 538 420 C538 318 400 120 400 120 Z"/><path class="d1" pathLength="1" stroke="#B5653A" d="M322 424 A80 80 0 0 0 382 498"/>
+          <ellipse class="rip" cx="400" cy="650" rx="120" ry="24"/><ellipse class="rip" cx="400" cy="650" rx="230" ry="50" stroke="#8FA58C"/><ellipse class="rip" cx="400" cy="650" rx="345" ry="80" stroke="#8FA58C" opacity=".6"/></svg>
+          <div class="c se wt">Massaggio con<br>oli essenziali</div></div>
+        <div id="w2" class="sc win" style="background:#D9C7A7"><svg viewBox="0 0 800 800" stroke="#1F3B2D">
+          <path class="d2" pathLength="1" d="M330 90 C334 190 338 246 300 282 C244 326 128 322 86 412 C58 478 62 580 58 700"/><path class="d2" pathLength="1" d="M470 90 C466 190 462 246 500 282 C556 326 672 322 714 412 C742 478 738 580 742 700"/>
+          <path class="d2" pathLength="1" d="M196 520 C214 590 218 640 214 700"/><path class="d2" pathLength="1" d="M604 520 C586 590 582 640 586 700"/><path class="d2" pathLength="1" d="M400 300 C396 420 404 540 400 700" stroke="#8FA58C"/>
+          <path class="d2b" pathLength="1" stroke="#B5653A" d="M352 372 C300 380 240 392 196 432"/><path class="d2b" pathLength="1" stroke="#B5653A" d="M448 372 C500 380 560 392 604 432"/><path class="d2b" pathLength="1" stroke="#B5653A" d="M352 440 C314 446 282 458 254 484"/><path class="d2b" pathLength="1" stroke="#B5653A" d="M448 440 C486 446 518 458 546 484"/></svg>
+          <div class="c se wt">Massaggio<br>decontratturante</div></div>
+        <div id="w3" class="sc win" style="background:#8FA58C"><svg viewBox="0 0 800 800" stroke="#1F3B2D">
+          <path class="d3" pathLength="1" d="M296 262 C262 330 286 398 322 462 C352 520 336 574 334 628 C332 698 366 744 418 744 C474 744 502 700 498 632 C494 566 530 500 546 420 C562 336 536 262 470 236 C408 212 328 208 296 262 Z"/>
+          <ellipse class="toe" cx="318" cy="156" rx="46" ry="58"/><ellipse class="toe" cx="410" cy="134" rx="32" ry="40"/><ellipse class="toe" cx="484" cy="150" rx="28" ry="35"/><ellipse class="toe" cx="546" cy="184" rx="25" ry="31"/><ellipse class="toe" cx="592" cy="238" rx="22" ry="28"/>
+          <g fill="#B5653A" stroke="none"><circle class="pt" cx="366" cy="300" r="13"/><circle class="pt" cx="450" cy="320" r="13"/><circle class="pt" cx="418" cy="420" r="13"/><circle class="pt" cx="424" cy="540" r="13"/><circle class="pt" cx="416" cy="660" r="13"/></g></svg>
+          <div class="c se wt">Massaggio<br>plantare</div></div>
+      </div>
+      <div id="s6" class="sc clip" data-start="13.8" data-duration="3.2" data-track-index="8"><div id="w4" class="sc win" style="background:#1F3B2D;color:#F4EDE1">
+        <div style="position:absolute;left:0;right:0;top:236px;height:560px;perspective:1600px"><img id="card" src="assets/img/buono-fronte.png" style="position:absolute;left:370px;top:10px;width:340px;height:538px;border-radius:10px;outline:2px solid rgba(217,199,167,.75);box-shadow:0 30px 60px rgba(8,18,13,.45)"></div>
+        <div class="c se" style="top:880px;font-size:112px"><span class="r" style="padding-bottom:10px"><span class="f">Regala un'ora</span></span><span class="r"><span class="f">di benessere.</span></span></div>
+        <div class="c" style="top:1180px"><span class="r" style="padding-bottom:6px"><span class="f" style="font:600 42px/1.35 Manrope">Buoni regalo disponibili in centro</span></span><span class="r"><span class="f" style="font:500 34px/1.4 Manrope;color:#D9C7A7">Via San Lorenzo 46, Alessandria · 9:30–22:30</span></span></div>
+        <div id="btn">Info e ordini: 331 7153533</div></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true }), O = "expo.out", IO = "cubic.inOut";
+      const up = (s, t, d = 0.45) => tl.fromTo(s, { yPercent: 118 }, { yPercent: 0, duration: d, ease: O }, t);
+      const out = (s, t) => tl.to(s, { yPercent: -118, duration: 0.28, ease: "cubic.in" }, t);
+      const draw = (s, t, d, st = 0) => tl.fromTo(s, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: IO, stagger: st }, t);
+      // 1. hook: the strike line becomes the ribbon of the box
+      up("#h1", 0, 0.4); up("#h2", 0.22, 0.4);
+      tl.set("#bar", { x: 550, y: 943 }, 0);
+      tl.fromTo("#bar", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.3, ease: IO }, 0.72);
+      tl.set("#bar", { transformOrigin: "50% 50%" }, 1.1);
+      tl.to("#bar", { x: 350, y: 935, scaleX: 5.6, scaleY: 23, rotation: -21, duration: 0.3, ease: "cubic.in" }, 1.22);
+      tl.to("#s1b", { opacity: 0, duration: 0.1, ease: "none" }, 1.55);
+      // 2-4. box, voucher, stamps
+      up("#t2", 1.95); out("#t2", 4.05);
+      up("#v1", 5.9, 0.6); up("#v2", 6.9, 0.6); out("#v1", 8.2); out("#v2", 8.26);
+      up("#b1", 8.95, 0.5); up("#b2", 9.45, 0.5); out("#b1", 10.66); out("#b2", 10.7);
+      tl.fromTo("#hole", { scale: 0 }, { scale: 25, duration: 0.26, ease: "cubic.in" }, 10.74);
+      // 5. three windows
+      draw(".d1", 10.98, 0.5, 0.12);
+      tl.fromTo(".rip", { scale: 0.2, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.7, ease: O, stagger: 0.09 }, 11.25);
+      tl.fromTo("#w1 .wt", { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: O }, 10.98);
+      const win = (w, t) => { tl.fromTo(w, { "--m": -20 }, { "--m": 104, duration: 0.42, ease: IO }, t - 0.16); };
+      win("#w2", 12); draw(".d2", 11.94, 0.5); draw(".d2b", 12.25, 0.4, 0.06); tl.fromTo("#w2 .wt", { y: 70 }, { y: 0, duration: 0.45, ease: O }, 11.94);
+      win("#w3", 13); draw(".d3", 12.94, 0.5); tl.fromTo(".toe", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: O, stagger: 0.04 }, 13.12); tl.fromTo(".pt", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: O, stagger: 0.07 }, 13.3); tl.fromTo("#w3 .wt", { y: 70 }, { y: 0, duration: 0.45, ease: O }, 12.94);
+      tl.fromTo(["#w1 svg", "#w2 svg", "#w3 svg"], { scale: 0.96 }, { scale: 1.05, duration: 1.2, ease: "sine.out", stagger: 1 }, 10.95);
+      // 6. call to action, still from 15.8
+      win("#w4", 14);
+      tl.fromTo("#card", { rotationY: -70, rotation: -4, y: 90, scale: 0.86 }, { rotationY: 0, rotation: 8, y: 0, scale: 1, duration: 0.9, ease: O }, 14.02);
+      tl.fromTo("#w4 .f", { yPercent: 125 }, { yPercent: 0, duration: 0.55, ease: O, stagger: 0.09 }, 14.12);
+      tl.fromTo("#btn", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: O }, 14.6);
+      tl.set({}, {}, 17);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
