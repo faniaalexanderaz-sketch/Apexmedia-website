@@ -1,0 +1,1 @@
+T = dict(start=0.0, casa=1.82, mai=3.01, mail=3.58, nove=4.74, undici=5.05, prob=6.32, uff=7.84, casatua=9.05, vieni=10.18, qui=11.03, chiudi=11.33, torni=12.40, davvero=13.77, bagnarino=14.48, link=17.47, close=18.45, END=20.35)

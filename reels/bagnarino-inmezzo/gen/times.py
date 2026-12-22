@@ -1,0 +1,1 @@
+T = dict(start=0.0, quattro=2.28, inmezzo=2.42, auto=3.33, ginocchia=4.22, posto=5.88, migliore=7.35, scriv=8.50, centro=9.27, mezza=10.05, dieci=11.48, oggi=12.26, domani=13.18, bagnarino=14.25, link=16.33, close=17.24, END=19.14)

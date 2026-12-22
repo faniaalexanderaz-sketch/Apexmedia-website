@@ -1,0 +1,284 @@
+[
+  {
+    "text": "Avete",
+    "start": 0.06,
+    "end": 0.33,
+    "id": "w0"
+  },
+  {
+    "text": "un",
+    "start": 0.33,
+    "end": 0.44,
+    "id": "w1"
+  },
+  {
+    "text": "progetto",
+    "start": 0.5,
+    "end": 0.98,
+    "id": "w2"
+  },
+  {
+    "text": "insieme,",
+    "start": 0.99,
+    "end": 1.66,
+    "id": "w3"
+  },
+  {
+    "text": "ma",
+    "start": 1.66,
+    "end": 1.8,
+    "id": "w4"
+  },
+  {
+    "text": "non",
+    "start": 1.8,
+    "end": 2.01,
+    "id": "w5"
+  },
+  {
+    "text": "avete",
+    "start": 2.01,
+    "end": 2.36,
+    "id": "w6"
+  },
+  {
+    "text": "un",
+    "start": 2.36,
+    "end": 2.48,
+    "id": "w7"
+  },
+  {
+    "text": "ufficio.",
+    "start": 2.57,
+    "end": 3.02,
+    "id": "w8"
+  },
+  {
+    "text": "Così",
+    "start": 3.08,
+    "end": 3.33,
+    "id": "w9"
+  },
+  {
+    "text": "vi",
+    "start": 3.33,
+    "end": 3.46,
+    "id": "w10"
+  },
+  {
+    "text": "vedete",
+    "start": 3.52,
+    "end": 3.96,
+    "id": "w11"
+  },
+  {
+    "text": "in",
+    "start": 3.96,
+    "end": 4.1,
+    "id": "w12"
+  },
+  {
+    "text": "cucina,",
+    "start": 4.11,
+    "end": 4.64,
+    "id": "w13"
+  },
+  {
+    "text": "o",
+    "start": 4.66,
+    "end": 4.71,
+    "id": "w14"
+  },
+  {
+    "text": "in",
+    "start": 4.72,
+    "end": 4.88,
+    "id": "w15"
+  },
+  {
+    "text": "videochiamata,",
+    "start": 4.96,
+    "end": 6.05,
+    "id": "w16"
+  },
+  {
+    "text": "o",
+    "start": 6.05,
+    "end": 6.14,
+    "id": "w17"
+  },
+  {
+    "text": "non",
+    "start": 6.14,
+    "end": 6.31,
+    "id": "w18"
+  },
+  {
+    "text": "vi",
+    "start": 6.31,
+    "end": 6.35,
+    "id": "w19"
+  },
+  {
+    "text": "vedete.",
+    "start": 6.48,
+    "end": 7.05,
+    "id": "w20"
+  },
+  {
+    "text": "Qui",
+    "start": 7.14,
+    "end": 7.28,
+    "id": "w21"
+  },
+  {
+    "text": "le",
+    "start": 7.28,
+    "end": 7.41,
+    "id": "w22"
+  },
+  {
+    "text": "scrivanie",
+    "start": 7.41,
+    "end": 8.01,
+    "id": "w23"
+  },
+  {
+    "text": "sono",
+    "start": 8.01,
+    "end": 8.28,
+    "id": "w24"
+  },
+  {
+    "text": "vicine,",
+    "start": 8.28,
+    "end": 8.88,
+    "id": "w25"
+  },
+  {
+    "text": "due,",
+    "start": 8.88,
+    "end": 9.3,
+    "id": "w26"
+  },
+  {
+    "text": "tre",
+    "start": 9.35,
+    "end": 9.55,
+    "id": "w27"
+  },
+  {
+    "text": "o",
+    "start": 9.7,
+    "end": 9.71,
+    "id": "w28"
+  },
+  {
+    "text": "quattro.",
+    "start": 9.71,
+    "end": 10.66,
+    "id": "w29"
+  },
+  {
+    "text": "20",
+    "start": 10.72,
+    "end": 11.2,
+    "id": "w30"
+  },
+  {
+    "text": "euro",
+    "start": 11.2,
+    "end": 11.56,
+    "id": "w31"
+  },
+  {
+    "text": "a",
+    "start": 11.56,
+    "end": 11.64,
+    "id": "w32"
+  },
+  {
+    "text": "testa",
+    "start": 11.64,
+    "end": 12.1,
+    "id": "w33"
+  },
+  {
+    "text": "al",
+    "start": 12.1,
+    "end": 12.3,
+    "id": "w34"
+  },
+  {
+    "text": "giorno,",
+    "start": 12.3,
+    "end": 12.95,
+    "id": "w35"
+  },
+  {
+    "text": "nessun",
+    "start": 12.95,
+    "end": 13.3,
+    "id": "w36"
+  },
+  {
+    "text": "affitto.",
+    "start": 13.3,
+    "end": 13.92,
+    "id": "w37"
+  },
+  {
+    "text": "Bagnarino",
+    "start": 13.98,
+    "end": 14.52,
+    "id": "w38"
+  },
+  {
+    "text": "co-working,",
+    "start": 14.57,
+    "end": 15.36,
+    "id": "w39"
+  },
+  {
+    "text": "ad",
+    "start": 15.55,
+    "end": 15.57,
+    "id": "w40"
+  },
+  {
+    "text": "Alessandria.",
+    "start": 15.57,
+    "end": 16.42,
+    "id": "w41"
+  },
+  {
+    "text": "Prenota",
+    "start": 16.48,
+    "end": 16.94,
+    "id": "w42"
+  },
+  {
+    "text": "dal",
+    "start": 16.95,
+    "end": 17.15,
+    "id": "w43"
+  },
+  {
+    "text": "link",
+    "start": 17.25,
+    "end": 17.49,
+    "id": "w44"
+  },
+  {
+    "text": "in",
+    "start": 17.49,
+    "end": 17.64,
+    "id": "w45"
+  },
+  {
+    "text": "bio.",
+    "start": 17.64,
+    "end": 17.92,
+    "id": "w46"
+  }
+]

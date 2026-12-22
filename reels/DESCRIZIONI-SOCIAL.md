@@ -3733,3 +3733,90 @@ Prenota dal link in bio.
 
 #coworkingalessandria #alessandria #coworking #freelance #smartworking
 ```
+
+## 119. Bagnarino Coworking: lavorare al bar · REEL CON CLIP VERE E 3D REALISTICO (cliente Bagnarino)
+
+File: `bagnarino-bar/renders/bagnarino-bar-9x16.mp4`. Clip vere al bar, telefono al 9%, presa e prezzo in 3D realistico. Ne parla a chi lavora già fuori casa.
+
+Dati verificati su bagnarinocoworking.it il 22/12/2026.
+
+**Instagram**
+```text
+Coworking ad Alessandria da €10 la mezza giornata, per chi oggi lavora al bar.
+
+Una scrivania tutta tua, la presa, il wi-fi in fibra e il caffè compreso.
+
+Mezza giornata €10
+Giornata intera €20
+
+Siamo in centro, in corso Lamarmora 46. Dal lunedì al venerdì su prenotazione.
+
+Prenota dal link in bio.
+
+#coworkingalessandria #alessandria #coworking #freelance #smartworking
+```
+
+## 120. Bagnarino Coworking: a che ora finisci di lavorare? · REEL CON CLIP VERE E 3D REALISTICO (cliente Bagnarino)
+
+File: `bagnarino-stacca/renders/bagnarino-stacca-9x16.mp4`. Clip notturne vere, sveglia e computer in 3D realistico. Parla a chi lavora da casa e non stacca mai.
+
+Dati verificati su bagnarinocoworking.it il 22/12/2026.
+
+**Instagram**
+```text
+Coworking ad Alessandria a €20 al giorno, per chi lavora da casa e non stacca mai.
+
+L'ufficio qui, la casa a casa. A fine giornata chiudi il computer e il lavoro resta in corso Lamarmora 46.
+
+Giornata intera €20
+Mezza giornata €10
+Mese flessibile €240
+
+Scrivania, wi-fi in fibra, stampe e caffè sono compresi.
+
+Prenota dal link in bio.
+
+#coworkingalessandria #alessandria #coworking #lavorodacasa #smartworking
+```
+
+## 121. Bagnarino Coworking: il buco tra due appuntamenti · REEL CON CLIP VERE E 3D REALISTICO (cliente Bagnarino)
+
+File: `bagnarino-inmezzo/renders/bagnarino-inmezzo-9x16.mp4`. Orologio in 3D realistico, clip vere in auto, foto vere della sede. Parla a chi è in città tra un cliente e l'altro.
+
+Dati verificati su bagnarinocoworking.it il 22/12/2026.
+
+**Instagram**
+```text
+Coworking ad Alessandria da €10 la mezza giornata, per il tempo tra un appuntamento e l'altro.
+
+Una scrivania in centro, il wi-fi in fibra e la stampante. Meglio che in macchina con il computer sulle ginocchia.
+
+Prenoti oggi, lavori domani. La prenotazione richiede 30 secondi e si paga in sede.
+
+Corso Lamarmora 46, dal lunedì al venerdì.
+
+Prenota dal link in bio.
+
+#coworkingalessandria #alessandria #coworking #partitaiva #freelance
+```
+
+## 122. Bagnarino Coworking: un progetto insieme, senza ufficio · REEL CON CLIP VERE E 3D REALISTICO (cliente Bagnarino)
+
+File: `bagnarino-indue/renders/bagnarino-indue-9x16.mp4`. Clip vere e quattro scrivanie in 3D realistico che si affiancano. Parla ai piccoli gruppi di lavoro.
+
+Dati verificati su bagnarinocoworking.it il 22/12/2026.
+
+**Instagram**
+```text
+Coworking ad Alessandria a €20 a testa al giorno, per chi ha un progetto insieme e non ha un ufficio.
+
+Due, tre o quattro scrivanie vicine. Senza affitto e senza contratto: si prenota solo quando serve.
+
+Wi-fi in fibra, stampe e caffè sono compresi. La disdetta è gratuita entro le 20:00 del giorno prima.
+
+Corso Lamarmora 46, in centro.
+
+Prenota dal link in bio.
+
+#coworkingalessandria #alessandria #coworking #startup #freelance
+```

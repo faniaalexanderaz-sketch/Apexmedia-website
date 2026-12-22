@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "SF Pro Display"; src: url("assets/fonts/SF-Pro-Display-Regular.otf") format("opentype"), url("assets/fonts/InterDisplay-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; }
+      @font-face { font-family: "SF Pro Display"; src: url("assets/fonts/SF-Pro-Display-Medium.otf") format("opentype"), url("assets/fonts/InterDisplay-Medium.otf") format("opentype"); font-weight: 500; font-style: normal; }
+      @font-face { font-family: "SF Pro Display"; src: url("assets/fonts/SF-Pro-Display-Semibold.otf") format("opentype"), url("assets/fonts/InterDisplay-SemiBold.otf") format("opentype"); font-weight: 600; font-style: normal; }
+      @font-face { font-family: "SF Pro Display"; src: url("assets/fonts/SF-Pro-Display-Bold.otf") format("opentype"), url("assets/fonts/InterDisplay-Bold.otf") format("opentype"); font-weight: 700; font-style: normal; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #111922; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #111922; font-family: "SF Pro Display"; color: #1d1d1f; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20.02" data-width="1080" data-height="1920" data-motion-blur="on">
+      <div id="a01" data-composition-id="a01" data-composition-src="compositions/a01.html" data-start="0.0" data-duration="1.64" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b02" data-composition-id="b02" data-composition-src="compositions/b02.html" data-start="1.64" data-duration="1.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="c03" data-composition-id="c03" data-composition-src="compositions/c03.html" data-start="3.04" data-duration="1.58" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="d04" data-composition-id="d04" data-composition-src="compositions/d04.html" data-start="4.62" data-duration="1.39" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="e05" data-composition-id="e05" data-composition-src="compositions/e05.html" data-start="6.01" data-duration="1.07" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="f06" data-composition-id="f06" data-composition-src="compositions/f06.html" data-start="7.08" data-duration="3.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="g07" data-composition-id="g07" data-composition-src="compositions/g07.html" data-start="10.68" data-duration="2.23" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="h08" data-composition-id="h08" data-composition-src="compositions/h08.html" data-start="12.91" data-duration="1.03" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="l12" data-composition-id="l12" data-composition-src="compositions/l12.html" data-start="13.94" data-duration="4.18" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="z99" data-composition-id="z99" data-composition-src="compositions/z99.html" data-start="18.12" data-duration="1.9" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <audio id="vo" src="assets/audio/vo.mp3" data-start="0" data-duration="20.00" data-volume="1" data-track-index="10"></audio>
+      <audio id="bed" src="assets/audio/bed.mp3" data-start="0" data-duration="20.00" data-volume="0.11" data-track-index="11"></audio>
+      <audio id="fx0" src="assets/sfx/click-soft.mp3" data-start="2.52" data-duration="0.35" data-volume="0.1" data-track-index="12"></audio>
+      <audio id="fx1" src="assets/sfx/click-soft.mp3" data-start="8.83" data-duration="0.35" data-volume="0.12" data-track-index="12"></audio>
+      <audio id="fx2" src="assets/sfx/click-soft.mp3" data-start="9.3" data-duration="0.35" data-volume="0.12" data-track-index="12"></audio>
+      <audio id="fx3" src="assets/sfx/click-soft.mp3" data-start="9.67" data-duration="0.35" data-volume="0.12" data-track-index="12"></audio>
+      <audio id="fx4" src="assets/sfx/ding.mp3" data-start="10.98" data-duration="0.90" data-volume="0.035" data-track-index="12"></audio>
+      <audio id="fx5" src="assets/sfx/click-soft.mp3" data-start="17.15" data-duration="0.35" data-volume="0.12" data-track-index="12"></audio>
+      <audio id="fx6" src="assets/sfx/ding.mp3" data-start="18.12" data-duration="0.90" data-volume="0.038" data-track-index="12"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

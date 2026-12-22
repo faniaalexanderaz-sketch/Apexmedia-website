@@ -1,0 +1,314 @@
+[
+  {
+    "text": "Eora,",
+    "start": 0.07,
+    "end": 0.43,
+    "id": "w0"
+  },
+  {
+    "text": "finisci",
+    "start": 0.43,
+    "end": 0.93,
+    "id": "w1"
+  },
+  {
+    "text": "di",
+    "start": 0.93,
+    "end": 1.06,
+    "id": "w2"
+  },
+  {
+    "text": "lavorare.",
+    "start": 1.06,
+    "end": 1.76,
+    "id": "w3"
+  },
+  {
+    "text": "Se",
+    "start": 1.86,
+    "end": 1.91,
+    "id": "w4"
+  },
+  {
+    "text": "lavori",
+    "start": 1.95,
+    "end": 2.37,
+    "id": "w5"
+  },
+  {
+    "text": "da",
+    "start": 2.37,
+    "end": 2.52,
+    "id": "w6"
+  },
+  {
+    "text": "casa,",
+    "start": 2.52,
+    "end": 2.85,
+    "id": "w7"
+  },
+  {
+    "text": "mai.",
+    "start": 3.01,
+    "end": 3.38,
+    "id": "w8"
+  },
+  {
+    "text": "Un'ultima",
+    "start": 3.63,
+    "end": 4.14,
+    "id": "w9"
+  },
+  {
+    "text": "mail",
+    "start": 4.14,
+    "end": 4.44,
+    "id": "w10"
+  },
+  {
+    "text": "alle",
+    "start": 4.44,
+    "end": 4.74,
+    "id": "w11"
+  },
+  {
+    "text": "9,",
+    "start": 4.74,
+    "end": 5.07,
+    "id": "w12"
+  },
+  {
+    "text": "un'altra",
+    "start": 5.07,
+    "end": 5.4,
+    "id": "w13"
+  },
+  {
+    "text": "alle",
+    "start": 5.4,
+    "end": 5.62,
+    "id": "w14"
+  },
+  {
+    "text": "11.",
+    "start": 5.62,
+    "end": 6.22,
+    "id": "w15"
+  },
+  {
+    "text": "Il",
+    "start": 6.35,
+    "end": 6.36,
+    "id": "w16"
+  },
+  {
+    "text": "problema",
+    "start": 6.36,
+    "end": 6.68,
+    "id": "w17"
+  },
+  {
+    "text": "non",
+    "start": 6.92,
+    "end": 7.12,
+    "id": "w18"
+  },
+  {
+    "text": "è",
+    "start": 7.12,
+    "end": 7.19,
+    "id": "w19"
+  },
+  {
+    "text": "il",
+    "start": 7.19,
+    "end": 7.33,
+    "id": "w20"
+  },
+  {
+    "text": "lavoro,",
+    "start": 7.33,
+    "end": 7.86,
+    "id": "w21"
+  },
+  {
+    "text": "è",
+    "start": 7.86,
+    "end": 7.87,
+    "id": "w22"
+  },
+  {
+    "text": "che",
+    "start": 8.08,
+    "end": 8.15,
+    "id": "w23"
+  },
+  {
+    "text": "il",
+    "start": 8.17,
+    "end": 8.29,
+    "id": "w24"
+  },
+  {
+    "text": "tuo",
+    "start": 8.29,
+    "end": 8.5,
+    "id": "w25"
+  },
+  {
+    "text": "ufficio",
+    "start": 8.5,
+    "end": 8.97,
+    "id": "w26"
+  },
+  {
+    "text": "è",
+    "start": 8.97,
+    "end": 9.03,
+    "id": "w27"
+  },
+  {
+    "text": "anche",
+    "start": 9.05,
+    "end": 9.38,
+    "id": "w28"
+  },
+  {
+    "text": "casa",
+    "start": 9.38,
+    "end": 9.6,
+    "id": "w29"
+  },
+  {
+    "text": "tua.",
+    "start": 9.85,
+    "end": 10.14,
+    "id": "w30"
+  },
+  {
+    "text": "Vieni",
+    "start": 10.2,
+    "end": 10.46,
+    "id": "w31"
+  },
+  {
+    "text": "a",
+    "start": 10.46,
+    "end": 10.52,
+    "id": "w32"
+  },
+  {
+    "text": "lavorare",
+    "start": 10.52,
+    "end": 11.03,
+    "id": "w33"
+  },
+  {
+    "text": "qui,",
+    "start": 11.03,
+    "end": 11.35,
+    "id": "w34"
+  },
+  {
+    "text": "chiudi",
+    "start": 11.35,
+    "end": 11.73,
+    "id": "w35"
+  },
+  {
+    "text": "il",
+    "start": 11.73,
+    "end": 11.79,
+    "id": "w36"
+  },
+  {
+    "text": "computer",
+    "start": 12.09,
+    "end": 12.42,
+    "id": "w37"
+  },
+  {
+    "text": "e",
+    "start": 12.42,
+    "end": 12.5,
+    "id": "w38"
+  },
+  {
+    "text": "a",
+    "start": 12.5,
+    "end": 12.53,
+    "id": "w39"
+  },
+  {
+    "text": "casa",
+    "start": 12.62,
+    "end": 12.93,
+    "id": "w40"
+  },
+  {
+    "text": "ci",
+    "start": 12.93,
+    "end": 12.99,
+    "id": "w41"
+  },
+  {
+    "text": "torni",
+    "start": 13.15,
+    "end": 13.52,
+    "id": "w42"
+  },
+  {
+    "text": "davvero.",
+    "start": 13.77,
+    "end": 14.46,
+    "id": "w43"
+  },
+  {
+    "text": "Bagnarino",
+    "start": 14.52,
+    "end": 14.92,
+    "id": "w44"
+  },
+  {
+    "text": "co-working,",
+    "start": 15.13,
+    "end": 15.84,
+    "id": "w45"
+  },
+  {
+    "text": "Alessandria,",
+    "start": 15.84,
+    "end": 16.7,
+    "id": "w46"
+  },
+  {
+    "text": "prenota",
+    "start": 16.7,
+    "end": 17.1,
+    "id": "w47"
+  },
+  {
+    "text": "dal",
+    "start": 17.14,
+    "end": 17.29,
+    "id": "w48"
+  },
+  {
+    "text": "link",
+    "start": 17.47,
+    "end": 17.63,
+    "id": "w49"
+  },
+  {
+    "text": "in",
+    "start": 17.63,
+    "end": 17.76,
+    "id": "w50"
+  },
+  {
+    "text": "bio.",
+    "start": 17.76,
+    "end": 18.26,
+    "id": "w51"
+  }
+]

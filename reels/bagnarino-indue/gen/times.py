@@ -1,0 +1,1 @@
+T = dict(start=0.0, manon=1.64, ufficio=2.57, cucina=3.04, incucina=4.11, video=4.62, ono=6.01, qui=7.08, due=8.88, quattro=9.71, venti=10.68, testa=11.64, nessun=12.91, affitto=13.30, bagnarino=13.94, link=17.25, close=18.12, END=20.02)

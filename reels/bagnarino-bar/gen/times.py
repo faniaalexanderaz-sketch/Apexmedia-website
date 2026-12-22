@@ -1,0 +1,1 @@
+T = dict(start=0.0, primo=1.02, secondo=1.86, cosi=2.88, batteria=4.24, presa=5.68, occupata=6.84, dieci=7.80, mezza=8.82, tua=9.62, latua=10.68, etua=11.26, wifi=11.66, caffe=13.12, bagnarino=14.50, link=17.40, close=18.27, END=20.17)
