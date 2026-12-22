@@ -13,7 +13,7 @@ B.S('d04', 'ginocchia', 'posto', [B.V('d-v', 'ginocchia', 'ginocchia', 'posto'),
 B.S('e05', 'posto', 'scriv', [B.P3('e-p', 'esterno', ry=(-26, 12), pos='50% 20%'), B.KW('e-k', 'UN POSTO MIGLIORE', '«migliore» - 0.1', c=1)], fx=[('click-soft', 'migliore', 0, 0.10)])
 B.S('f06', 'scriv', 'mezza', [B.P3('f-p', 'sala', ry=(26, -12)), B.KW('f-k', 'IN CENTRO', '«centro» - 0.12', c=1)])
 B.S('g07', 'mezza', 'dieci', [B.P3('g-p', 'stampa', ry=(-26, 12)), B.KW('g-k', 'MEZZA GIORNATA', 0.3, c=1)])
-B.S('h08', 'dieci', 'oggi', [B.V('h-v', '3d-p_mezzo', 'dieci', 'oggi', push=(1.0, 1.0), ry=0, low=False), B.KW('h-k', 'MEZZA GIORNATA', 0.0, hook=True)], cap=False, fx=[('ding', 'dieci', 0.3, 0.05)])
+B.S('h08', 'dieci', 'oggi', [B.V('h-v', '3d-p_mezzo', 'dieci', 'oggi', push=(1.0, 1.06), ry=0, low=False), B.KW('h-k', 'MEZZA GIORNATA', 0.0, hook=True)], cap=False, fx=[('ding', 'dieci', 0.3, 0.05)])
 B.S('i09', 'oggi', 'bagnarino', [('<div class="blur" style="background-image:url(assets/img/sala.jpg)"></div><div class="low" style="opacity:.7"></div>', ''), B.FLIP('i-f', '«domani» - 0.1')], fx=[('click-soft', 'domani', 0.05, 0.12)])
 B.END3('l12', 'Tra un cliente e l\'altro, siediti qui.')
 BED = 0.10
