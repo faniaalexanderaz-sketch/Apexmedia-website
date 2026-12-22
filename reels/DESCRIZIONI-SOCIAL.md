@@ -3820,3 +3820,37 @@ Prenota dal link in bio.
 
 #coworkingalessandria #alessandria #coworking #startup #freelance
 ```
+
+## 123. Essenza d'Oriente: buoni regalo di Natale · VIDEO META 37 s con voce (cliente Essenza d'Oriente)
+
+File: `export/essenza/essenza_regalo_natale_9x16.mp4`, copertina `export/essenza/essenza_regalo_natale_cover.png`. Da spegnere quando finisce il regalo al settimo timbro (inizio gennaio).
+
+**Testo principale dell'annuncio**
+```text
+Sei di Alessandria e ti manca ancora un regalo di Natale?
+
+Regala un'ora di benessere con il buono di Essenza d'Oriente: 50 €, 100 € o l'importo che vuoi tu. Chi lo riceve decide quando venire.
+
+Dietro al buono c'è la raccolta timbri: al 7° e al 12° timbro, un regalo.
+
+Ritiro in centro: Via San Lorenzo 46, Alessandria.
+Info e ordini: 331 715 3533
+```
+Titolo: Il regalo di Natale è un'ora di benessere · Pulsante: Chiama ora
+
+## 124. Essenza d'Oriente: a Natale regalati un'ora per te · POST META 4:5 e 9:16 (cliente Essenza d'Oriente)
+
+File: `post/essenza-natale/essenza-natale-post-4x5.png` e `essenza-natale-storia-9x16.png`. Dati presi dal sito essenzadoriente.it (codice nel repository).
+
+**Testo principale dell'annuncio**
+```text
+A Natale pensi a tutti. Un'ora tienila per te.
+
+Da Essenza d'Oriente, nel centro di Alessandria: massaggio con oli essenziali, Tuina Shiatsu, riflessologia plantare e massaggio Spa.
+
+Scegli giorno e ora online. Nessun anticipo, si paga in sede.
+
+Via San Lorenzo 46, Alessandria. Tutti i giorni 9:30–22:30.
+Prenota su essenzadoriente.it
+```
+Titolo: Prenota il tuo massaggio ad Alessandria · Pulsante: Prenota ora
