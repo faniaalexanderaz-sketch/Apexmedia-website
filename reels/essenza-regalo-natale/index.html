@@ -32,7 +32,7 @@
       <div id="s1b" class="sc clip" data-start="0" data-duration="1.7" data-track-index="3"><div id="bar"></div></div>
       <div id="s2" class="sc clip" data-start="1.5" data-duration="3.0" data-track-index="4"><div class="c" style="top:262px"><span class="r"><span id="t2" style="font:600 50px/1.2 Manrope">Il regalo di Natale</span></span></div></div>
       <div id="s3" class="sc clip" data-start="4.5" data-duration="4.1" data-track-index="5">
-        <div class="se" style="position:absolute;left:660px;top:640px;font-size:132px"><span class="r"><span id="v1">50 €</span></span><span class="r"><span id="v2">100 €</span></span></div>
+        <div class="se" style="position:absolute;left:660px;top:610px;font-size:132px"><span class="r"><span id="v1">50 €</span></span><span class="r"><span id="v2">100 €</span></span><span class="r" style="margin-top:6px"><span id="v3" style="font:600 40px/1.3 Manrope;letter-spacing:0">o l'importo<br>che vuoi tu</span></span></div>
       </div>
       <div id="s4" class="sc clip" data-start="8.6" data-duration="2.4" data-track-index="6">
         <div class="c" style="top:246px"><span class="r se"><span id="b1" style="font-size:70px">Dietro, la tua raccolta timbri.</span></span><span class="r"><span id="b2" style="font:600 41px/1.3 Manrope">Al 7° e al 12° timbro, un regalo.</span></span></div>
@@ -76,7 +76,7 @@
       tl.to("#s1b", { opacity: 0, duration: 0.07, ease: "none" }, 1.5);
       // 2-4. box, voucher, stamps
       up("#t2", 1.95); out("#t2", 4.05);
-      up("#v1", 5.9, 0.6); up("#v2", 6.9, 0.6); out("#v1", 8.2); out("#v2", 8.26);
+      up("#v1", 5.6, 0.55); up("#v2", 6.25, 0.55); up("#v3", 6.95, 0.55); out("#v1", 8.2); out("#v2", 8.24); out("#v3", 8.28);
       up("#b1", 8.95, 0.5); up("#b2", 9.45, 0.5); out("#b1", 10.66); out("#b2", 10.7);
       tl.fromTo("#hole", { scale: 0 }, { scale: 25, duration: 0.26, ease: "cubic.in" }, 10.74);
       // 5. three windows
