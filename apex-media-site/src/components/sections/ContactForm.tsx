@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { deferSetup, gsap, useGSAP, MEDIA, enterAt } from "@/lib/gsap";
 import { track } from "@/lib/track";
-import { inviaRichiesta } from "@/lib/richiesta";
+import { inviaRichiesta, telefonoValido } from "@/lib/richiesta";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { serviceOptions, budgetOptions } from "@/data/contact";
@@ -134,7 +134,7 @@ export function ContactForm() {
     if (attivita.trim().length < 2)
       e.attivita = "Scrivi il nome della tua attività.";
     if (!servizio) e.servizio = "Scegli il servizio che ti interessa.";
-    if (telefono.trim() && !/^\+?[\d\s./()-]{6,30}$/.test(telefono.trim()))
+    if (!telefonoValido(telefono))
       e.telefono = "Controlla il numero, oppure lascialo vuoto.";
     return e;
   };

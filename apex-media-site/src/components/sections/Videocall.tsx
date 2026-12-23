@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import { Container } from "@/components/ui/Container";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { site } from "@/data/site";
+import { inviaRichiesta, telefonoValido } from "@/lib/richiesta";
 import { track } from "@/lib/track";
 import {
   DURATA,
@@ -35,7 +37,10 @@ function prossimiGiorni(): Giorno[] {
     const f = (o: Intl.DateTimeFormatOptions) =>
       d.toLocaleDateString("it-IT", o);
     out.push({
-      id: d.toISOString().slice(0, 10),
+      // data di Roma (toISOString sarebbe il giorno prima, in ora di Greenwich)
+      id: [d.getFullYear(), d.getMonth() + 1, d.getDate()]
+        .map((n) => String(n).padStart(2, "0"))
+        .join("-"),
       giorno: f({ weekday: "short" }).replace(".", ""),
       numero: f({ day: "numeric" }),
       mese: f({ month: "short" }).replace(".", ""),
@@ -58,7 +63,7 @@ const COLORI = [
  * Prenotazione della videochiamata gratuita, in tre passi:
  * 1. di cosa hai bisogno, 2. quando e come, 3. nome e attività.
  * Accanto, la videochiamata disegnata si riempie con le scelte (ordine del giorno).
- * Alla fine si apre WhatsApp con la richiesta già scritta: qui non si salva niente.
+ * Alla fine si apre WhatsApp con la richiesta già scritta: la stessa richiesta arriva nel gestionale.
  */
 export function Videocall() {
   const uid = useId();
@@ -70,6 +75,7 @@ export function Videocall() {
   const [mezzo, setMezzo] = useState<MezzoId>("meet");
   const [nome, setNome] = useState("");
   const [attivita, setAttivita] = useState("");
+  const [telefono, setTelefono] = useState("");
   const [errore, setErrore] = useState("");
   const [inviata, setInviata] = useState(false);
   const titolo = useRef<HTMLHeadingElement>(null);
@@ -133,7 +139,18 @@ export function Videocall() {
       ev.preventDefault();
       return setErrore("Scrivi che attività hai.");
     }
+    if (!telefonoValido(telefono)) {
+      ev.preventDefault();
+      return setErrore("Controlla il numero, oppure lascialo vuoto.");
+    }
     setErrore("");
+    inviaRichiesta({
+      nome,
+      attivita,
+      telefono,
+      messaggio: `Serve: ${brevi.join(", ")}.`,
+      videochiamata: { giorno, ora: orario, mezzo: nomeMezzo },
+    });
     track("videochiamata_prenotata", {
       esigenze: esigenze.join(","),
       mezzo,
@@ -376,6 +393,7 @@ export function Videocall() {
                         id={`${uid}-nome`}
                         value={nome}
                         onChange={(e) => setNome(e.target.value)}
+                        maxLength={80}
                         autoComplete="given-name"
                         placeholder="Es. Giulia"
                         className="mt-1.5 block min-h-12 w-full border-2 border-ink bg-white px-3 text-[17px] outline-none focus:shadow-[4px_4px_0_var(--ink)]"
@@ -389,8 +407,27 @@ export function Videocall() {
                         id={`${uid}-attivita`}
                         value={attivita}
                         onChange={(e) => setAttivita(e.target.value)}
+                        maxLength={120}
                         autoComplete="organization"
                         placeholder="Es. Pizzeria Da Mario"
+                        className="mt-1.5 block min-h-12 w-full border-2 border-ink bg-white px-3 text-[17px] outline-none focus:shadow-[4px_4px_0_var(--ink)]"
+                      />
+                    </label>
+                    <label
+                      className="block sm:col-span-2"
+                      htmlFor={`${uid}-telefono`}
+                    >
+                      <span className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink/60">
+                        Il tuo telefono (facoltativo)
+                      </span>
+                      <input
+                        id={`${uid}-telefono`}
+                        type="tel"
+                        inputMode="tel"
+                        value={telefono}
+                        onChange={(e) => setTelefono(e.target.value)}
+                        maxLength={30}
+                        autoComplete="tel"
                         className="mt-1.5 block min-h-12 w-full border-2 border-ink bg-white px-3 text-[17px] outline-none focus:shadow-[4px_4px_0_var(--ink)]"
                       />
                     </label>
@@ -410,8 +447,12 @@ export function Videocall() {
                     <Indietro onClick={() => vai(1)} />
                   </div>
                   <p className="mt-4 text-[14px] text-ink/60">
-                    Si apre WhatsApp con la richiesta già scritta. Nessun dato
-                    viene salvato qui.
+                    Si apre WhatsApp con la richiesta già scritta. Arriva anche
+                    a noi e la usiamo solo per risponderti:{" "}
+                    <Link href="/privacy" className="underline">
+                      privacy
+                    </Link>
+                    .
                   </p>
                 </div>
               )}

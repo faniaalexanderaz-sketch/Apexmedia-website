@@ -1,17 +1,22 @@
-/* Manda la richiesta del modulo al gestionale di Apex Media, dove diventa una trattativa.
+/* Manda la richiesta del modulo o della videochiamata al gestionale di Apex Media, dove diventa una trattativa.
    Parte insieme all'apertura di WhatsApp: se non arriva, il contatto su WhatsApp resta valido. */
 const GESTIONALE = "https://apex-gestionale.vercel.app/api/public/lead";
 
 export type Richiesta = {
   nome: string;
   attivita: string;
-  servizio: string;
-  budget: string;
+  servizio?: string;
+  budget?: string;
   messaggio: string;
   telefono: string;
   /** campo nascosto: lo riempiono solo i robot */
-  sito_web: string;
+  sito_web?: string;
+  videochiamata?: { giorno: string; ora: string; mezzo: string };
 };
+
+/** Vuoto va bene: il telefono è facoltativo. Stessa regola del gestionale. */
+export const telefonoValido = (t: string) =>
+  !t.trim() || /^\+?[\d\s./()-]{6,30}$/.test(t.trim());
 
 export function inviaRichiesta(r: Richiesta) {
   const corpo = JSON.stringify(r);
