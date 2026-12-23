@@ -29,7 +29,7 @@
     var tit = hero.querySelector('#headline');
     var te = gsap.timeline({ defaults: { ease: MOLLA }, onStart: function () { root.classList.remove('anim-attesa'); } });
     gsap.set(hero.querySelectorAll('.hero-copy > *'), { opacity: 1 });
-    if (haSplit) te.from(SplitText.create(tit, { type: 'lines', mask: 'lines', linesClass: 'riga-split' }).lines, { yPercent: 110, duration: 1.2, stagger: .1 }, 0);
+    if (haSplit) te.from(SplitText.create(tit, { aria: 'none', type: 'lines', mask: 'lines', linesClass: 'riga-split' }).lines, { yPercent: 110, duration: 1.2, stagger: .1 }, 0);
     te.from(hero.querySelector('.eroe-statua'), { y: 90, opacity: 0, duration: 1.5, clearProps: 'transform,opacity' }, .05);
     te.from(hero.querySelectorAll('h1 small, .hero-copy > *:not(h1), .eroe-schede'), { opacity: 0, y: 20, duration: .9, stagger: .07, clearProps: 'transform,opacity' }, .45);
     te.from(hero.querySelectorAll('.punto'), { scale: 0, opacity: 0, duration: .6, stagger: .12, ease: 'back.out(1.6)', clearProps: 'transform,opacity' }, 1);

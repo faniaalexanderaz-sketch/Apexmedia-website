@@ -54,7 +54,7 @@
 @media (min-width: 900px) {
   .eroe { min-height: min(100svh, 940px); display: flex; align-items: center; }
   .eroe-wrap { width: 100%; padding-top: calc(var(--nav-h) + 60px); padding-bottom: 56px; }
-  .eroe h1 { font-size: clamp(62px, 7.7vw, 130px); }
+  .eroe h1 { font-size: clamp(62px, 7.7vw, 118px); }
   .eroe .hero-cta { margin-top: 34px; gap: 28px; }
   .eroe-prova { margin-top: 34px; }
   .eroe-stato { margin-top: 10px; }
@@ -195,7 +195,7 @@
 @media (min-width: 900px) {
   .natale .eroe { padding: 0; min-height: min(100svh, 980px); }
   .natale .eroe .eroe-wrap { padding-top: calc(var(--nav-h) + 92px + var(--barra)); padding-bottom: 40px; }
-  .natale .eroe h1 { font-size: clamp(60px, 7.5vw, 128px); }
+  .natale .eroe h1 { font-size: clamp(60px, 7.5vw, 118px); }
   .natale .eroe .n-albero { width: clamp(220px, 20vw, 320px); right: max(-70px, calc(50% - 900px)); }
   .natale .eroe .eroe-figura { top: calc(var(--nav-h) + 74px + var(--barra)); }
   .natale .tempi-sez { padding-bottom: 9.4vw; }
