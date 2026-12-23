@@ -22,7 +22,6 @@ html { --n-rosso: #9E1B24; --n-velluto: #6E1219; --n-abete: #12261E; --n-oro: #C
 /* ---------- strati: neve sopra i fondi, sotto i testi ---------- */
 .n-neve { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 .natale main .wrap, .natale .fondo .wrap { position: relative; z-index: 1; }
-.natale .griglia-linee .wrap { z-index: 0; }
 .n-deco { position: absolute; pointer-events: none; user-select: none; }
 .n-deco img { width: 100%; height: auto; max-width: none; }
 
@@ -78,17 +77,10 @@ html { --n-rosso: #9E1B24; --n-velluto: #6E1219; --n-abete: #12261E; --n-oro: #C
 
 /* ---------- listino ---------- */
 .n-bordo { position: absolute; left: 0; right: 0; bottom: 100%; width: 100%; height: 13px; pointer-events: none; fill: #fff; filter: drop-shadow(0 1px 1px rgba(20,38,30,.28)); }
-.natale .riga > .n-bordo { left: -14px; width: calc(100% + 28px); margin-bottom: -5px; }
-.n-rametto { width: 70px; left: calc(var(--s) - 46px); top: -30px; }
-.natale .riga::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; opacity: 0; background: linear-gradient(90deg, transparent, var(--n-oro), var(--n-luce), var(--n-oro), transparent) no-repeat -40% 0 / 40% 100%; }
-@media (hover: hover) { .natale .riga:hover::after { opacity: 1; animation: n-bordo .9s ease-out 1 forwards; } }
-@keyframes n-bordo { 90% { opacity: 1; } to { background-position: 140% 0; opacity: 0; } }
 .natale .btn-ink:hover { box-shadow: 0 0 0 4px rgba(255,196,105,.28), 0 10px 34px rgba(255,178,70,.5); }
-@media (max-width: 899px) { .n-rametto { width: 52px; top: -20px; left: auto; right: calc(var(--s) + 12px); } }
 
 /* ---------- recensioni, mappa ---------- */
 .natale #recensioni { background: linear-gradient(180deg, transparent, #fff 45%, transparent); }
-.natale .recensione { position: relative; }
 .n-rec-palla { width: 96px; right: 5%; top: 110px; }
 .n-mappa { left: -4%; width: 108%; bottom: calc(100% - 22px); z-index: 2; }
 .n-faq { width: clamp(200px, 23vw, 340px); right: 0; top: 40px; }
@@ -120,7 +112,6 @@ html { --n-rosso: #9E1B24; --n-velluto: #6E1219; --n-abete: #12261E; --n-oro: #C
 .n-scelta input:checked + span { background: var(--n-luce); border-color: var(--n-luce); color: var(--n-velluto); }
 .n-scelta input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
 .n-buoni .btn-paper { background: var(--n-neve); }
-.n-buoni .btn .ico.wa { color: #fff; background: var(--wa); }
 .n-buono { margin: 0; perspective: 1100px; }
 .n-buono div { position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 40px 70px -28px rgba(30,0,4,.75); transform: rotateX(var(--ax, 0deg)) rotateY(var(--ay, 0deg)); transition: transform .7s var(--ease-out); }
 .n-buono img { width: 100%; }

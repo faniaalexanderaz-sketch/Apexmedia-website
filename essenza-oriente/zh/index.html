@@ -43,7 +43,7 @@
   <meta name="twitter:description" content="位于意大利亚历山德里亚（Alessandria）的养生馆：足底反射疗法、舒缓按摩、推拿指压、拔罐。Google 评分 5.0，146 条评价。每天营业至 22:30，可在线预约。" />
   <meta name="twitter:image" content="https://essenzadoriente.it/foto/brand-banner.jpg" />
 
-  <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/vendor/gsap/gsap-bundle.min.js" as="script" />
   <link rel="stylesheet" href="/styles.css" />
@@ -59,6 +59,7 @@
       }
     })(document.documentElement, new URLSearchParams(location.search).get('natale'), Date.now());
   </script>
+  <link rel="stylesheet" href="/casa.css" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
@@ -139,10 +140,10 @@
     </div>
   </header>
   <div class="menu" id="menu" aria-label="Menu">
-    <a class="menu-voce" href="#trattamenti">项目 <span class="label nolinea">01</span></a>
-    <a class="menu-voce" href="#prenota">预约 <span class="label nolinea">02</span></a>
-    <a class="menu-voce" href="#recensioni">评价 <span class="label nolinea">03</span></a>
-    <a class="menu-voce" href="#dove">地址 <span class="label nolinea">04</span></a>
+    <a class="menu-voce" href="#trattamenti">项目</a>
+    <a class="menu-voce" href="#prenota">预约</a>
+    <a class="menu-voce" href="#recensioni">评价</a>
+    <a class="menu-voce" href="#dove">地址</a>
     <div class="menu-piede">
       <a class="btn btn-ghost btn-sm" href="tel:+393317153533">331 715 3533</a>
       <a class="btn btn-ghost btn-sm" href="https://wa.me/393317153533" target="_blank" rel="noopener">WhatsApp</a>
@@ -152,111 +153,120 @@
 
   <main id="inizio">
 
-    <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="griglia-linee" aria-hidden="true"><div class="wrap"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="wrap hero-grid">
+    <!-- ============ APERTURA: statua dei meridiani ============ -->
+    <section class="hero eroe">
+      <div class="eroe-figura">
+        <img class="eroe-statua" src="/foto/casa/statua.webp" srcset="/foto/casa/statua-m.webp 720w, /foto/casa/statua.webp 1200w" sizes="(max-width: 899px) 104vw, 760px" alt="针灸教学瓷人背面，经络与穴位以红色标出" width="1200" height="1730" fetchpriority="high" />
+        <button type="button" class="punto" style="left:56%;top:32%" data-punto="oli" aria-controls="scheda-oli" aria-expanded="false"><i></i><span>颈部</span></button>
+        <button type="button" class="punto" style="left:24%;top:47%" data-punto="tuina" aria-controls="scheda-tuina" aria-expanded="false"><i></i><span>肩部</span></button>
+        <button type="button" class="punto" style="left:58%;top:57%" data-punto="coppettazione" aria-controls="scheda-coppettazione" aria-expanded="false"><i></i><span>背部</span></button>
+      </div>
+      <div class="wrap eroe-wrap">
         <div class="hero-copy">
-          <p class="label hero-stato" id="statoApertura"><span class="pallino" aria-hidden="true"></span><span class="solo-desktop">养生馆 · 亚历山德里亚 · </span><span id="statoTesto">现在营业中，至 22:30</span></p>
-          <h1 id="headline">亚历山德里亚的<span class="hl">精油按摩</span>与东方养生理疗</h1>
-          <p class="lede">推拿、指压、足底反射与拔罐，就在亚历山德里亚市中心的一家小而温馨的养生馆。一分钟在线预约，到店付款。</p>
+          <h1><span id="headline">给我们一小时，<br />还您一身轻松。</span><small>亚历山德里亚的精油按摩与东方养生理疗</small></h1>
           <div class="hero-cta">
-            <a class="btn btn-ink" href="#prenota" data-prenota>立即预约 <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a>
+            <a class="btn btn-chiaro btn-grande" href="#prenota" data-prenota>立即预约 <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a>
             <a class="link" href="#trattamenti">项目与价格</a>
           </div>
+          <p class="eroe-prova"><span class="stelle" aria-hidden="true">★★★★★</span> <span><strong>5.0</strong> 分 · 146 条 Google 评价</span></p>
+          <p class="eroe-stato hero-stato" id="statoApertura"><span class="pallino" aria-hidden="true"></span><span id="statoTesto">现在营业中，至 22:30</span></p>
           <p class="n-auguri">东方之心养生馆祝您节日快乐。</p>
-          <div class="hero-prova">
-            <span class="prova-voto"><span class="num">5.0</span><span class="stelle" aria-hidden="true">★★★★★</span></span>
-            <span class="label nolinea">146 条 Google 评价</span>
-            <span class="label nolinea">每天 9:30–22:30</span>
-          </div>
         </div>
-        <div class="hero-visual">
-          <span class="hero-tag">Via San Lorenzo 46</span>
-          <figure class="hero-foto shell">
-            <div class="core">
-              <picture>
-                <source srcset="/foto/sfondo-prenota.webp" type="image/webp" />
-                <img id="heroFoto" src="/foto/sfondo-prenota.jpg" alt="Essenza d'Oriente 养生馆理疗室：按摩床、毛巾与蜡烛，亚历山德里亚" width="1376" height="768" fetchpriority="high" />
-              </picture>
-            </div>
-          </figure>
-          <div class="hero-card" aria-label="Google">
-            <span class="num"><span data-conta="146">146</span></span>
-            <span class="stelle" aria-hidden="true">★★★★★</span>
-            <span class="label nolinea">条评价 · Google 5.0 分</span>
+        <div class="eroe-schede" aria-live="polite">
+          <div class="scheda-invito"><p class="scheda-nome">哪里感觉紧绷？</p><p>点一下瓷人身上的位置。</p><button type="button" class="link" data-punto="riflessologia" aria-controls="scheda-riflessologia" aria-expanded="false">双脚疲惫</button></div>
+          <div class="scheda" id="scheda-oli" data-tratt="精油按摩（Massaggio Oli Essenziali）" data-info="颈肩背部 · 60 分钟 · 60 €" hidden>
+            <p class="scheda-dove">颈部</p>
+            <p class="scheda-nome">精油按摩</p>
+            <p class="scheda-info">颈肩与背部，久坐办公人群最常选</p>
+            <p class="scheda-prezzo"><strong>60 €</strong> 60 分钟</p>
+            <div class="scheda-azioni"><a class="btn btn-ink btn-sm" href="#prenota" data-prenota>预约 <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a><a class="link" href="/zh/trattamenti/massaggio-oli-essenziali.html">了解详情</a></div>
+          </div>
+          <div class="scheda" id="scheda-tuina" data-tratt="推拿指压（Tuina Shiatsu）" data-info="50 分钟 · 50 €" hidden>
+            <p class="scheda-dove">肩部</p>
+            <p class="scheda-nome">推拿指压</p>
+            <p class="scheda-info">沿经络按压推拿，无需脱衣</p>
+            <p class="scheda-prezzo"><strong>50 €</strong> 50 分钟</p>
+            <div class="scheda-azioni"><a class="btn btn-ink btn-sm" href="#prenota" data-prenota>预约 <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a><a class="link" href="/zh/trattamenti/tuina-shiatsu.html">了解详情</a></div>
+          </div>
+          <div class="scheda" id="scheda-coppettazione" data-tratt="拔罐（Coppettazione）" data-info="拔罐 · 25 €" hidden>
+            <p class="scheda-dove">背部</p>
+            <p class="scheda-nome">拔罐</p>
+            <p class="scheda-info">中国传统拔罐，背部</p>
+            <p class="scheda-prezzo"><strong>25 €</strong> 短时项目</p>
+            <div class="scheda-azioni"><a class="btn btn-ink btn-sm" href="#prenota" data-prenota>预约 <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a><a class="link" href="/zh/trattamenti/coppettazione.html">了解详情</a></div>
+          </div>
+          <div class="scheda" id="scheda-riflessologia" data-tratt="足底反射疗法（Riflessologia Plantare）" data-info="40 分钟 · 35 €（60 分钟 · 50 €）" hidden>
+            <p class="scheda-dove">足部</p>
+            <p class="scheda-nome">足底反射疗法</p>
+            <p class="scheda-info">刺激足底反射区，只需脱鞋</p>
+            <p class="scheda-prezzo"><strong>35 €</strong> 40 分钟 · 或 60 分钟</p>
+            <div class="scheda-azioni"><a class="btn btn-ink btn-sm" href="#prenota" data-prenota>预约 <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a><a class="link" href="/zh/trattamenti/riflessologia-plantare.html">了解详情</a></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ NASTRO ============ -->
-    <div class="nastro" aria-hidden="true">
-      <div class="nastro-track" id="nastro">
-        <span>精油按摩（Massaggio Oli Essenziali）</span><span>推拿指压（Tuina Shiatsu）</span><span>足底反射疗法（Riflessologia Plantare）</span><span>全身 SPA 按摩（Massaggio Spa）</span><span>拔罐（Coppettazione）</span><span>刮痧（Gua Sha）</span>
+    <!-- ============ TRATTAMENTI: quanto tempo hai ============ -->
+    <section class="sez tempi-sez" id="trattamenti">
+      <div class="wrap tempi-testa">
+        <h2 data-split>您有多少时间？</h2>
+        <p class="lede" data-reveal>从短到长依次排列。价格一目了然：到店付款，无需预付。</p>
       </div>
-    </div>
-
-    <!-- ============ LISTINO ============ -->
-    <section class="sez" id="trattamenti">
-      <div class="griglia-linee" aria-hidden="true"><div class="wrap"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="wrap">
-        <div class="testa">
-          <div>
-            <span class="label" data-reveal>项目与价格</span>
-            <h2 data-split style="margin-top:18px">六个项目。<br />价格与时长<span class="em">一目了然。</span></h2>
+      <div class="tempi" id="listino">
+        <article class="tempo tempo-coppettazione" style="--m:26" data-tratt="拔罐（Coppettazione）" data-info="拔罐 · 25 €">
+          <img src="/foto/casa/coppettazione.webp" srcset="/foto/casa/coppettazione-m.webp 560w, /foto/casa/coppettazione.webp 1000w" sizes="(max-width: 899px) 50vw, 520px" alt="" width="1000" height="1333" loading="lazy" />
+          <p class="tempo-min"><strong class="parola">短时</strong></p>
+          <div class="tempo-testo">
+            <h3><a href="/zh/trattamenti/coppettazione.html">拔罐</a></h3>
+            <p class="tempo-prezzo">25 €</p>
+            <div class="tempo-piu"><div><p>中国传统拔罐，背部</p><a class="btn btn-chiaro btn-sm" href="#prenota" data-prenota>预约 <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></div></div>
           </div>
-          <p class="lede" data-reveal>先选项目，再在下方日历中选择日期和时间。到店付款，现金或刷卡均可。</p>
-        </div>
-        <div class="listino" id="listino">
-          <article class="riga" data-reveal data-tratt="精油按摩（Massaggio Oli Essenziali）" data-info="颈肩背部 · 60 分钟 · 60 €">
-            <span class="riga-idx">01</span>
-            <div class="riga-nome"><h3><a href="/zh/trattamenti/massaggio-oli-essenziali.html">精油按摩（Massaggio Oli Essenziali）</a></h3><span class="riga-meta">颈肩与背部，久坐办公人群最常选</span></div>
-            <span class="riga-meta riga-durata">60 分钟</span>
-            <span class="riga-prezzo">60 €</span>
-            <div class="riga-azioni"><a class="btn btn-ghost btn-sm" href="#prenota" data-prenota>预约 <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></div>
-          </article>
-          <article class="riga" data-reveal data-tratt="推拿指压（Tuina Shiatsu）" data-info="50 分钟 · 50 €">
-            <span class="riga-idx">02</span>
-            <div class="riga-nome"><h3><a href="/zh/trattamenti/tuina-shiatsu.html">推拿指压（Tuina Shiatsu）</a></h3><span class="riga-meta">沿经络按压推拿，无需脱衣</span></div>
-            <span class="riga-meta riga-durata">50 分钟</span>
-            <span class="riga-prezzo">50 €</span>
-            <div class="riga-azioni"><a class="btn btn-ghost btn-sm" href="#prenota" data-prenota>预约 <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></div>
-          </article>
-          <article class="riga" data-reveal data-tratt="足底反射疗法（Riflessologia Plantare）" data-info="40 分钟 · 35 €（60 分钟 · 50 €）">
-            <span class="riga-idx">03</span>
-            <div class="riga-nome"><h3><a href="/zh/trattamenti/riflessologia-plantare.html">足底反射疗法（Riflessologia Plantare）</a></h3><span class="riga-meta">刺激足底反射区，只需脱鞋</span></div>
-            <span class="riga-meta riga-durata">40 分钟 · 或 60 分钟</span>
-            <span class="riga-prezzo">35 €<small>60 分钟 · 50 €</small></span>
-            <div class="riga-azioni"><a class="btn btn-ghost btn-sm" href="#prenota" data-prenota>预约 <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></div>
-          </article>
-          <article class="riga" data-reveal data-tratt="全身 SPA 按摩（Massaggio Spa）" data-info="全身 · 90 分钟 · 90 €">
-            <span class="riga-idx">04</span>
-            <div class="riga-nome"><h3><a href="/zh/trattamenti/massaggio-spa.html">全身 SPA 按摩（Massaggio Spa）</a></h3><span class="riga-meta">全身放松，一个半小时只属于您</span></div>
-            <span class="riga-meta riga-durata">90 分钟</span>
-            <span class="riga-prezzo">90 €</span>
-            <div class="riga-azioni"><a class="btn btn-ghost btn-sm" href="#prenota" data-prenota>预约 <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></div>
-          </article>
-          <article class="riga" data-reveal data-tratt="拔罐（Coppettazione）" data-info="拔罐 · 25 €">
-            <span class="riga-idx">05</span>
-            <div class="riga-nome"><h3><a href="/zh/trattamenti/coppettazione.html">拔罐（Coppettazione）</a></h3><span class="riga-meta">中国传统拔罐，背部</span></div>
-            <span class="riga-meta riga-durata">短时项目</span>
-            <span class="riga-prezzo">25 €</span>
-            <div class="riga-azioni"><a class="btn btn-ghost btn-sm" href="#prenota" data-prenota>预约 <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></div>
-          </article>
-          <article class="riga" data-reveal data-tratt="刮痧（Gua Sha）" data-info="25 €">
-            <span class="riga-idx">06</span>
-            <div class="riga-nome"><h3><a href="/zh/trattamenti/gua-sha.html">刮痧（Gua Sha）</a></h3><span class="riga-meta">以光滑刮板刮拭，身体或面部</span></div>
-            <span class="riga-meta riga-durata">短时项目</span>
-            <span class="riga-prezzo">25 €</span>
-            <div class="riga-azioni"><a class="btn btn-ghost btn-sm" href="#prenota" data-prenota>预约 <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></div>
-          </article>
-        </div>
-        <div class="listino-nota" data-reveal>
-          <span class="label nolinea">到店付款 · 现金或刷卡</span>
-          <span class="label nolinea">无需预付</span>
-          <span class="label nolinea">含毛巾与盖布</span>
-        </div>
+        </article>
+        <article class="tempo tempo-guasha" style="--m:26" data-tratt="刮痧（Gua Sha）" data-info="25 €">
+          <img src="/foto/casa/guasha.webp" srcset="/foto/casa/guasha-m.webp 560w, /foto/casa/guasha.webp 1000w" sizes="(max-width: 899px) 50vw, 520px" alt="" width="1000" height="1333" loading="lazy" />
+          <p class="tempo-min"><strong class="parola">短时</strong></p>
+          <div class="tempo-testo">
+            <h3><a href="/zh/trattamenti/gua-sha.html">刮痧</a></h3>
+            <p class="tempo-prezzo">25 €</p>
+            <div class="tempo-piu"><div><p>以光滑刮板刮拭，身体或面部</p><a class="btn btn-chiaro btn-sm" href="#prenota" data-prenota>预约 <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></div></div>
+          </div>
+        </article>
+        <article class="tempo tempo-riflessologia" style="--m:40" data-tratt="足底反射疗法（Riflessologia Plantare）" data-info="40 分钟 · 35 €（60 分钟 · 50 €）">
+          <img src="/foto/casa/riflessologia.webp" srcset="/foto/casa/riflessologia-m.webp 560w, /foto/casa/riflessologia.webp 1000w" sizes="(max-width: 899px) 50vw, 520px" alt="" width="1000" height="1333" loading="lazy" />
+          <p class="tempo-min"><strong>40</strong> 分钟</p>
+          <div class="tempo-testo">
+            <h3><a href="/zh/trattamenti/riflessologia-plantare.html">足底反射疗法</a></h3>
+            <p class="tempo-prezzo">35 € <small>60 分钟 · 50 €</small></p>
+            <div class="tempo-piu"><div><p>刺激足底反射区，只需脱鞋</p><a class="btn btn-chiaro btn-sm" href="#prenota" data-prenota>预约 <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></div></div>
+          </div>
+        </article>
+        <article class="tempo tempo-tuina" style="--m:50" data-tratt="推拿指压（Tuina Shiatsu）" data-info="50 分钟 · 50 €">
+          <img src="/foto/casa/tuina.webp" srcset="/foto/casa/tuina-m.webp 560w, /foto/casa/tuina.webp 1000w" sizes="(max-width: 899px) 50vw, 520px" alt="" width="1000" height="1333" loading="lazy" />
+          <p class="tempo-min"><strong>50</strong> 分钟</p>
+          <div class="tempo-testo">
+            <h3><a href="/zh/trattamenti/tuina-shiatsu.html">推拿指压</a></h3>
+            <p class="tempo-prezzo">50 €</p>
+            <div class="tempo-piu"><div><p>沿经络按压推拿，无需脱衣</p><a class="btn btn-chiaro btn-sm" href="#prenota" data-prenota>预约 <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></div></div>
+          </div>
+        </article>
+        <article class="tempo tempo-oli aperto" style="--m:60" data-tratt="精油按摩（Massaggio Oli Essenziali）" data-info="颈肩背部 · 60 分钟 · 60 €">
+          <img src="/foto/casa/oli.webp" srcset="/foto/casa/oli-m.webp 560w, /foto/casa/oli.webp 1000w" sizes="(max-width: 899px) 50vw, 520px" alt="" width="1000" height="1333" loading="lazy" />
+          <p class="tempo-min"><strong>60</strong> 分钟</p>
+          <div class="tempo-testo">
+            <h3><a href="/zh/trattamenti/massaggio-oli-essenziali.html">精油按摩</a></h3>
+            <p class="tempo-prezzo">60 €</p>
+            <div class="tempo-piu"><div><p>颈肩与背部，久坐办公人群最常选</p><a class="btn btn-chiaro btn-sm" href="#prenota" data-prenota>预约 <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></div></div>
+          </div>
+        </article>
+        <article class="tempo tempo-spa" style="--m:90" data-tratt="全身 SPA 按摩（Massaggio Spa）" data-info="全身 · 90 分钟 · 90 €">
+          <img src="/foto/casa/spa.webp" srcset="/foto/casa/spa-m.webp 560w, /foto/casa/spa.webp 1000w" sizes="(max-width: 899px) 50vw, 520px" alt="" width="1000" height="1333" loading="lazy" />
+          <p class="tempo-min"><strong>90</strong> 分钟</p>
+          <div class="tempo-testo">
+            <h3><a href="/zh/trattamenti/massaggio-spa.html">全身 SPA 按摩</a></h3>
+            <p class="tempo-prezzo">90 €</p>
+            <div class="tempo-piu"><div><p>全身放松，一个半小时只属于您</p><a class="btn btn-chiaro btn-sm" href="#prenota" data-prenota>预约 <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></div></div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -280,12 +290,10 @@
 
     <!-- ============ PRENOTA: WIDGET TREATWELL ============ -->
     <section class="sez prenota" id="prenota">
-      <div class="griglia-linee" aria-hidden="true"><div class="wrap"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
       <div class="wrap">
         <div class="testa">
           <div>
-            <span class="label" data-reveal>在线预约</span>
-            <h2 data-split style="margin-top:18px">选择日期和时间。<br /><span class="em">即时确认。</span></h2>
+            <h2 data-split>选择日期和时间。<br /><span class="em">即时确认。</span></h2>
           </div>
           <p class="lede" data-reveal>这是店里真实的日历：只显示空闲时段。无需银行卡，无需强制注册。</p>
         </div>
@@ -315,115 +323,61 @@
       </div>
     </section>
 
-    <!-- ============ NUMERI ============ -->
-    <section class="sez sez-tight">
+    <!-- ============ LA SERA ============ -->
+    <section class="sera">
+      <img src="/foto/sfondo-chi-siamo.jpg" alt="Essenza d'Oriente 理疗室，两张按摩床" width="1376" height="768" loading="lazy" />
       <div class="wrap">
-        <div class="numeri">
-          <div class="numero" data-reveal>
-            <span class="label">营业时间</span>
-            <span class="big">7<small>天 / 周</small></span>
-            <p>每天 9:30 至 22:30 营业，周日和下班后的晚上也可以来。</p>
-          </div>
-          <div class="numero" data-reveal>
-            <span class="label">Google</span>
-            <span class="big">5.0<small>/ 5</small></span>
-            <p><span data-conta="146">146</span> 条评价的平均分。亚历山德里亚评价最多的养生馆。</p>
-          </div>
-          <div class="numero" data-reveal>
-            <span class="label">老城区</span>
-            <span class="big">2<small>分钟到主教座堂</small></span>
-            <p>Via San Lorenzo 46。步行、骑车或开车都方便，附近有停车位。</p>
-          </div>
-        </div>
+        <h2 data-split>营业至 22:30。</h2>
+        <p data-reveal>今晚可以来，周日也可以来。每天 9:30 开门，距大教堂步行两分钟。</p>
       </div>
     </section>
 
     <!-- ============ RECENSIONI ============ -->
     <section class="sez" id="recensioni">
       <div class="wrap">
-        <div class="testa">
-          <div>
-            <span class="label" data-reveal>顾客评价</span>
-            <h2 data-split style="margin-top:18px">理疗之后，<br /><span class="em">他们这样说。</span></h2>
-          </div>
-          <p class="lede" data-reveal>146 条 Google 评价中的四条。真实姓名，完整原文（意大利语）。</p>
-        </div>
-        <div class="recensioni">
-          <figure class="recensione shell rec-grande" data-reveal>
-            <div class="core">
-              <blockquote>今天早上我来到 Essenza d'Oriente，体验非常棒。我从澳大利亚来度假，一直在找一家好的按摩和拔罐店，很高兴终于找到了！感谢 Jenny 和整个团队。</blockquote>
-              <figcaption><span class="label nolinea">Ella Grace · Local Guide</span><span class="stelle" aria-hidden="true">★★★★★</span></figcaption>
-            </div>
+        <h2 class="voci-titolo" data-split>146 位客人已在 Google 上写下评价。</h2>
+        <div class="voci">
+          <figure class="voce voce-grande" data-reveal>
+            <blockquote>今天早上我来到 Essenza d'Oriente，体验非常棒。我从澳大利亚来度假，一直在找一家好的按摩和拔罐店，很高兴终于找到了！感谢 Jenny 和整个团队。</blockquote>
+            <figcaption>Ella Grace · Local Guide</figcaption>
           </figure>
-          <figure class="recensione shell rec-piccola" data-reveal>
-            <div class="core">
-              <blockquote>接待亲切又专业。我做了足底反射疗法，一定会再来。Luca 手法很好。</blockquote>
-              <figcaption><span class="label nolinea">Roberta Massobrio</span><span class="stelle" aria-hidden="true">★★★★★</span></figcaption>
-            </div>
+          <figure class="voce" data-reveal>
+            <blockquote>接待亲切又专业。我做了足底反射疗法，一定会再来。Luca 手法很好。</blockquote>
+            <figcaption>Roberta Massobrio</figcaption>
           </figure>
-          <figure class="recensione shell rec-piccola seconda" data-reveal>
-            <div class="core">
-              <blockquote>足底反射做得非常专业、精准。能感觉到经验和对细节的用心，不是随便应付。放松感立刻就来了。</blockquote>
-              <figcaption><span class="label nolinea">Mirko</span><span class="stelle" aria-hidden="true">★★★★★</span></figcaption>
-            </div>
+          <figure class="voce" data-reveal>
+            <blockquote>足底反射做得非常专业、精准。能感觉到经验和对细节的用心，不是随便应付。放松感立刻就来了。</blockquote>
+            <figcaption>Mirko</figcaption>
           </figure>
-          <figure class="recensione shell rec-grande" data-reveal>
-            <div class="core">
-              <blockquote>人很友善热情，让你有回家的感觉。店里非常干净，员工高效。做得很好。</blockquote>
-              <figcaption><span class="label nolinea">Lily Lily</span><span class="stelle" aria-hidden="true">★★★★★</span></figcaption>
-            </div>
+          <figure class="voce" data-reveal>
+            <blockquote>人很友善热情，让你有回家的感觉。店里非常干净，员工高效。做得很好。</blockquote>
+            <figcaption>Lily Lily</figcaption>
           </figure>
         </div>
-        <div class="rec-piede" data-reveal>
-          <span class="label nolinea"><svg class="google-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.9 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l6-6C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.5 15.1 18.9 12 24 12c3.1 0 5.8 1.1 8 3l6-6C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.4 26.7 36 24 36c-5.3 0-9.7-3.1-11.3-7.5l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.2 5.6l6.2 5.2C39.9 36.6 44 30.9 44 24c0-1.3-.1-2.7-.4-3.5z"/></svg> 5.0 · 146 条评价</span>
-          <a class="link" href="https://www.google.com/maps/search/?api=1&query=Essenza+d%27Oriente+Via+San+Lorenzo+46+Alessandria" target="_blank" rel="noopener">在 Google 上查看全部评价</a>
-        </div>
+        <p class="voci-piede" data-reveal><svg class="google-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.9 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l6-6C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.5 15.1 18.9 12 24 12c3.1 0 5.8 1.1 8 3l6-6C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.4 26.7 36 24 36c-5.3 0-9.7-3.1-11.3-7.5l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.2 5.6l6.2 5.2C39.9 36.6 44 30.9 44 24c0-1.3-.1-2.7-.4-3.5z"/></svg> <a class="link" href="https://www.google.com/maps/search/?api=1&query=Essenza+d%27Oriente+Via+San+Lorenzo+46+Alessandria" target="_blank" rel="noopener">在 Google 上查看全部评价</a></p>
       </div>
     </section>
 
     <!-- ============ DOVE ============ -->
-    <section class="sez" id="dove">
-      <div class="griglia-linee" aria-hidden="true"><div class="wrap"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="wrap">
-        <div class="testa">
-          <div>
-            <span class="label" data-reveal>地址</span>
-            <h2 data-split style="margin-top:18px">Via San Lorenzo 46,<br /><span class="em">Alessandria.</span></h2>
-          </div>
-        </div>
-        <div class="dove">
-          <div class="mappa shell" data-reveal>
-            <div class="core">
-              <iframe
-                src="https://www.google.com/maps?q=Via+San+Lorenzo+46,+15121+Alessandria&output=embed&hl=zh-CN"
-                title="地图：Essenza d'Oriente，Via San Lorenzo 46，亚历山德里亚"
-                loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
-          </div>
-          <div data-reveal>
-            <div class="dati">
-              <div class="dato"><span class="label nolinea">地址</span><strong>Via San Lorenzo 46, 15121 Alessandria</strong></div>
-              <div class="dato"><span class="label nolinea">营业时间</span><strong>每天 9:30 – 22:30</strong></div>
-              <div class="dato"><span class="label nolinea">电话</span><strong><a href="tel:+393317153533">331 715 3533</a></strong></div>
-              <div class="dato"><span class="label nolinea">WhatsApp</span><strong><a href="https://wa.me/393317153533" target="_blank" rel="noopener">在线留言</a></strong></div>
-            </div>
-            <div class="dove-azioni">
-              <a class="btn btn-ink btn-sm" href="https://www.google.com/maps/dir/?api=1&destination=44.9118135,8.6137538" target="_blank" rel="noopener">路线导航 <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a>
-            </div>
-          </div>
-        </div>
+    <section class="qui" id="dove">
+      <div class="mappa">
+        <iframe
+          src="https://www.google.com/maps?q=Via+San+Lorenzo+46,+15121+Alessandria&output=embed&hl=zh-CN"
+          title="地图：Essenza d'Oriente，Via San Lorenzo 46，亚历山德里亚"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="qui-carta">
+        <h2 data-split>Via San Lorenzo 46,<br /><span class="em">Alessandria.</span></h2>
+        <p>每天 9:30 – 22:30</p>
+        <p><a class="link" href="tel:+393317153533">331 715 3533</a> <a class="link" href="https://wa.me/393317153533" target="_blank" rel="noopener">WhatsApp</a></p>
+        <a class="btn btn-ink" href="https://www.google.com/maps/dir/?api=1&destination=44.9118135,8.6137538" target="_blank" rel="noopener">路线导航 <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a>
       </div>
     </section>
 
     <!-- ============ FAQ ============ -->
     <section class="sez" id="faq">
-      <div class="wrap">
-        <div class="testa">
-          <div>
-            <span class="label" data-reveal>常见问题</span>
-            <h2 data-split style="margin-top:18px">来店<span class="em">之前。</span></h2>
-          </div>
-        </div>
+      <div class="wrap faq-due">
+        <h2 data-split>来店<span class="em">之前。</span></h2>
         <div class="faq" data-reveal>
           <details>
             <summary>第一次来，需要注意什么？ <span class="plus" aria-hidden="true"></span></summary>
@@ -450,8 +404,7 @@
       <div class="wrap">
         <div class="lavora-card" data-reveal>
           <div class="lavora-testo">
-            <span class="label">加入我们</span>
-            <h2 style="margin-top:18px">招聘<span class="em">持证美容师。</span></h2>
+            <h2>招聘<span class="em">持证美容师。</span></h2>
             <p class="lede">我们正在扩充团队，地址：Via San Lorenzo 46，亚历山德里亚。必备条件：持有美容师文凭（diploma di estetista）。请通过 WhatsApp 简单介绍一下自己，我们会直接回复您。</p>
           </div>
           <div class="lavora-azione">
@@ -510,6 +463,7 @@
 
   <script src="/cookie.js"></script>
   <script src="/script.js"></script>
+  <script src="/casa.js"></script>
   <script>
     if (typeof LANDING_HEADLINE === 'string' && LANDING_HEADLINE) {
       document.getElementById('headline').textContent = LANDING_HEADLINE;

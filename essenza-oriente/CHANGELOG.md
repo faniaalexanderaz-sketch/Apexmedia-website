@@ -1,5 +1,14 @@
 # Essenza d'Oriente — Changelog
 
+## Dicembre 2026 — home nuova
+
+- Apertura: titolo "Dacci un'ora. Ti ridiamo la schiena." e statua dei meridiani con i punti che propongono il trattamento. La frase con le parole chiave resta dentro l'H1, più piccola.
+- Trattamenti: sei riquadri a tutta larghezza, larghi quanto dura la seduta, al posto dell'elenco.
+- Prenotazione con titolo e calendario affiancati, sala di sera, recensioni, mappa e domande ridisegnate.
+- Carattere dei titoli: Young Serif al posto di Fraunces, su tutto il sito.
+- File: `casa.css`, `casa.js`, `foto/casa/`, testi in `i18n/*.json` alla voce `casa`.
+- Invariati: title, description, canonical, hreflang, schema, prezzi, link, eventi di conversione. Evento nuovo: `statua_punto`.
+
 ## Redesign 2026, versione 2 (ottobre 2026)
 
 Linguaggio visivo Apex Media: carta calda, inchiostro verde profondo, hairline, etichette mono, display Fraunces con reveal a maschera, evidenziatore salvia, cornici doppie, nav a pillola flottante, footer con marchio gigante. Il widget Treatwell resta il canale di prenotazione.

@@ -48,6 +48,41 @@
     "fotoAlt": "Lettino, asciugamani e candela nella sala trattamenti di Essenza d'Oriente ad Alessandria",
     "voto": "5,0"
   },
+  "casa": {
+    "h1": "Dacci un'ora.<br />Ti ridiamo<br />la schiena.",
+    "h1chiave": "Massaggi con oli essenziali e trattamenti olistici ad Alessandria",
+    "cta": "Prenota ora",
+    "link": "Trattamenti e prezzi",
+    "voto": "<strong>5,0</strong> su Google, 146 recensioni",
+    "domanda": "Dove senti tensione?",
+    "istruzione": "Tocca un punto della statua.",
+    "statuaAlt": "Statua in porcellana per lo studio dell'agopuntura, vista di spalle, con i meridiani segnati in rosso",
+    "punti": {
+      "oli": "Collo",
+      "tuina": "Spalle",
+      "coppettazione": "Schiena",
+      "riflessologia": "Piedi"
+    },
+    "consiglio": "Per te",
+    "vedi": "Come funziona",
+    "tempoH2": "Quanto tempo hai?",
+    "tempoLede": "Dal più breve al più lungo. Il prezzo è quello che leggi: si paga in sede, senza anticipo.",
+    "breve": "Breve",
+    "min": "min",
+    "nomi": {
+      "massaggio-oli-essenziali": "Oli essenziali",
+      "tuina-shiatsu": "Tuina Shiatsu",
+      "riflessologia-plantare": "Riflessologia plantare",
+      "massaggio-spa": "Massaggio Spa",
+      "coppettazione": "Coppettazione",
+      "gua-sha": "Gua Sha"
+    },
+    "seraH2": "Fino alle 22:30.",
+    "seraTesto": "Anche stasera, anche di domenica. Apriamo tutti i giorni alle 9:30, a due minuti a piedi dal Duomo.",
+    "seraAlt": "La sala trattamenti di Essenza d'Oriente con due lettini",
+    "recH2": "146 persone lo hanno già scritto su Google.",
+    "piedi": "Ho i piedi stanchi"
+  },
   "listino": {
     "label": "Trattamenti e prezzi",
     "h2": "Sei trattamenti.<br />Prezzo e durata <span class=\"em\">in chiaro.</span>",

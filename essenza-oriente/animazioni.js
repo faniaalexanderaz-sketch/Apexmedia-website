@@ -24,7 +24,16 @@
 
   /* ---------- hero ---------- */
   var hero = document.querySelector('.hero');
-  if (hero) {
+  if (hero && hero.classList.contains('eroe')) {
+    /* home: il titolo sale a righe, la statua emerge, i punti si accendono */
+    var tit = hero.querySelector('#headline');
+    var te = gsap.timeline({ defaults: { ease: MOLLA }, onStart: function () { root.classList.remove('anim-attesa'); } });
+    gsap.set(hero.querySelectorAll('.hero-copy > *'), { opacity: 1 });
+    if (haSplit) te.from(SplitText.create(tit, { type: 'lines', mask: 'lines', linesClass: 'riga-split' }).lines, { yPercent: 110, duration: 1.2, stagger: .1 }, 0);
+    te.from(hero.querySelector('.eroe-statua'), { y: 90, opacity: 0, duration: 1.5, clearProps: 'transform,opacity' }, .05);
+    te.from(hero.querySelectorAll('h1 small, .hero-copy > *:not(h1), .eroe-schede'), { opacity: 0, y: 20, duration: .9, stagger: .07, clearProps: 'transform,opacity' }, .45);
+    te.from(hero.querySelectorAll('.punto'), { scale: 0, opacity: 0, duration: .6, stagger: .12, ease: 'back.out(1.6)', clearProps: 'transform,opacity' }, 1);
+  } else if (hero) {
     var copy = hero.querySelector('.hero-copy');
     var h1 = hero.querySelector('h1');
     var visual = hero.querySelector('.hero-visual');
@@ -83,7 +92,7 @@
   /* ---------- titoli di sezione: righe da una maschera ---------- */
   document.querySelectorAll('[data-split]').forEach(function (el) {
     if (!haSplit) { gsap.from(el, { opacity: 0, y: 24, duration: 1, ease: EASE, scrollTrigger: { trigger: el, start: 'top 88%', once: true } }); return; }
-    var s = SplitText.create(el, { type: 'lines', mask: 'lines' });
+    var s = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'riga-split' });
     gsap.from(s.lines, { yPercent: 110, duration: 1.2, ease: MOLLA, stagger: .08, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
   });
 
@@ -113,14 +122,6 @@
       onUpdate: function () { el.textContent = Math.round(o.n); }
     });
   });
-
-  /* ---------- nastro continuo ---------- */
-  var nastro = document.getElementById('nastro');
-  if (nastro) {
-    var loop = gsap.to(nastro, { xPercent: -50, duration: 38, ease: 'none', repeat: -1, paused: true });
-    ScrollTrigger.create({ trigger: nastro, start: 'top bottom', end: 'bottom top', onToggle: function (s) { s.isActive ? loop.play() : loop.pause(); } });
-    document.addEventListener('visibilitychange', function () { document.hidden ? loop.pause() : (ScrollTrigger.isInViewport(nastro) && loop.play()); });
-  }
 
   /* ---------- footer: marchio gigante che sale ---------- */
   var marchio = document.querySelector('.fondo-marchio .display');

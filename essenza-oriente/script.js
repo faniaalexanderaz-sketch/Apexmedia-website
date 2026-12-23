@@ -237,11 +237,4 @@
       else window.location.href = (document.body.getAttribute('data-prefix') || '') + '/#trattamenti';
     });
   }
-
-  /* ---------- nastro: duplica le voci per il loop continuo ---------- */
-  var nastro = document.getElementById('nastro');
-  if (nastro) {
-    var voci = Array.prototype.slice.call(nastro.children);
-    voci.forEach(function (v) { nastro.appendChild(v.cloneNode(true)); });
-  }
 })();

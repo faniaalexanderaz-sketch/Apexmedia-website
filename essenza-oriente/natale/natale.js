@@ -103,7 +103,17 @@
     var al = deco('n-albero', 'albero', AL[0], AL[1]);
     LUCI.forEach(function (l, i) { if (!largo && i % 2) return; luce(al, l[0], l[1], 1.7 + (100 - l[1]) / 100 * 1.6); });
     hero.appendChild(al);
-    if (largo) {
+    if (hero.classList.contains('eroe')) {
+      /* home nuova: le palline stanno lontane dal titolo */
+      if (largo) {
+        hero.appendChild(deco('n-ramo', 'ramo', 600, 664));
+        palla(hero, 'palla-rossa', 'left:87%;top:calc(var(--barra) + 118px);width:62px');
+        palla(hero, 'palla-oro', 'left:83%;top:calc(var(--barra) + 104px);width:42px');
+      } else {
+        palla(hero, 'palla-oro', 'right:16%;top:calc(var(--barra) + 70px);width:26px');
+        palla(hero, 'palla-rossa', 'right:3%;top:calc(var(--barra) + 72px);width:25px');
+      }
+    } else if (largo) {
       hero.appendChild(deco('n-ramo', 'ramo', 600, 664));
       palla(hero, 'palla-rossa', 'left:56%;top:calc(var(--barra) + 118px);width:62px');
       palla(hero, 'palla-oro', 'left:62%;top:calc(var(--barra) + 104px);width:42px');
@@ -147,13 +157,6 @@
     passo($('#recensioni'), deco('', 'anice', AN[0], AN[1], true), '--w:clamp(120px, 13vw, 180px)');
     passo($('#dove'), deco('', 'candele', CA[0], CA[1], true), '--w:clamp(260px, 32vw, 460px)', 1);
 
-    d.querySelectorAll('.riga').forEach(function (r, i) {
-      bordo(r, 11 + i % 4, 14);
-      var s = deco('n-rametto', 'anice', AN[0], AN[1], true);
-      s.style.cssText = 'rotate:' + [12, -38, 64, 150, -14, 98][i % 6] + 'deg;--s:' + [-10, 4, -16, -4, 8, -12][i % 6] + 'px';
-      r.appendChild(s);
-    });
-    d.querySelectorAll('.recensione').forEach(function (r, i) { if (i % 2 === 0) bordo(r, 13, 14); });
     var rec = $('#recensioni'); if (rec) { rec.style.position = 'relative'; palla(rec, 'palla-rossa', ''); palle[palle.length - 1].classList.add('n-rec-palla'); }
     var m = $('.mappa'); if (m) m.appendChild(ghirlanda('n-mappa', 3, true));
     var q = $('.faq'); if (q && largo) { var sez = q.closest('.sez'); sez.style.position = 'relative'; sez.appendChild(deco('n-faq', 'ramo', 600, 664, true)); }

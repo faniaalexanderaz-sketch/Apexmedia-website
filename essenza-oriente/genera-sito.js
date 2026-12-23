@@ -27,7 +27,6 @@ const WA_PATH = '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12
 const WA_ICO = `<span class="ico wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${WA_PATH}</svg></span>`;
 const TEL_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>';
 const GOOGLE_G = '<svg class="google-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.9 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l6-6C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.5 15.1 18.9 12 24 12c3.1 0 5.8 1.1 8 3l6-6C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.4 26.7 36 24 36c-5.3 0-9.7-3.1-11.3-7.5l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.2 5.6l6.2 5.2C39.9 36.6 44 30.9 44 24c0-1.3-.1-2.7-.4-3.5z"/></svg>';
-const LINEE = '<div class="griglia-linee" aria-hidden="true"><div class="wrap"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>';
 /* tema stagionale: tutto in natale/, se la cartella non c'è il sito resta quello di sempre */
 const N = fs.existsSync(path.join(__dirname, 'natale', 'genera.js')) ? require('./natale/genera.js') : null;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -85,10 +84,10 @@ ${hreflang(pagina)}
   <meta name="twitter:description" content="${esc(description)}" />
   <meta name="twitter:image" content="${ogImage}" />
 
-  <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/vendor/gsap/gsap-bundle.min.js" as="script" />
-  <link rel="stylesheet" href="/styles.css" />${N ? N.head() : ''}
+  <link rel="stylesheet" href="/styles.css" />${N ? N.head() : ''}${pagina === '' ? '\n  <link rel="stylesheet" href="/casa.css" />' : ''}
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
@@ -153,10 +152,10 @@ function nav(t, pagina) {
     </div>
   </header>
   <div class="menu" id="menu" aria-label="Menu">
-    <a class="menu-voce" href="${sez('trattamenti')}">${t.nav.trattamenti} <span class="label nolinea">01</span></a>
-    <a class="menu-voce" href="#prenota">${t.nav.prenota} <span class="label nolinea">02</span></a>
-    <a class="menu-voce" href="${sez('recensioni')}">${t.nav.recensioni} <span class="label nolinea">03</span></a>
-    <a class="menu-voce" href="${sez('dove')}">${t.nav.dove} <span class="label nolinea">04</span></a>
+    <a class="menu-voce" href="${sez('trattamenti')}">${t.nav.trattamenti}</a>
+    <a class="menu-voce" href="#prenota">${t.nav.prenota}</a>
+    <a class="menu-voce" href="${sez('recensioni')}">${t.nav.recensioni}</a>
+    <a class="menu-voce" href="${sez('dove')}">${t.nav.dove}</a>
     <div class="menu-piede">
       <a class="btn btn-ghost btn-sm" href="tel:${TEL}">${TEL_VIS}</a>
       <a class="btn btn-ghost btn-sm" href="${WA}" target="_blank" rel="noopener">WhatsApp</a>
@@ -218,12 +217,10 @@ function sezionePrenota(t, tratt) {
   const lede = tratt ? riempi(t.prenota.ledeTratt, { nome: tratt.nome }) : t.prenota.lede;
   const waMsg = tratt ? riempi(t.prenota.waMsgTratt, { nome: tratt.nome }) : t.prenota.waMsg;
   return `    <section class="sez prenota" id="prenota">
-      ${LINEE}
       <div class="wrap">
         <div class="testa">
           <div>
-            <span class="label" data-reveal>${t.prenota.label}</span>
-            <h2 data-split style="margin-top:18px">${t.prenota.h2}</h2>
+            <h2 data-split>${t.prenota.h2}</h2>
           </div>
           <p class="lede" data-reveal>${lede}</p>
         </div>
@@ -269,18 +266,38 @@ function home(t) {
        sostituisce il testo dell'H1 al caricamento (senza evidenziatore). -->
   <script>var LANDING_HEADLINE = null;</script>
 `;
-  const righe = t.trattamenti.map((x, i) => `          <article class="riga" data-reveal data-tratt="${esc(x.nome)}" data-info="${esc(x.info)}">
-            <span class="riga-idx">0${i + 1}</span>
-            <div class="riga-nome"><h3><a href="${url(t, `trattamenti/${x.slug}.html`)}">${x.nome}</a></h3><span class="riga-meta">${x.descr}</span></div>
-            <span class="riga-meta riga-durata">${x.durata}</span>
-            <span class="riga-prezzo">${x.prezzo}${x.prezzoNota ? `<small>${x.prezzoNota}</small>` : ''}</span>
-            <div class="riga-azioni"><a class="btn btn-ghost btn-sm" href="#prenota" data-prenota>${t.listino.prenota} ${ARROW}</a></div>
-          </article>`).join('\n');
-  const rec = t.recensioni.items.map((r, i) => `          <figure class="recensione shell ${i === 0 || i === 3 ? 'rec-grande' : 'rec-piccola'}${i === 2 ? ' seconda' : ''}" data-reveal>
-            <div class="core">
-              <blockquote>${r.testo}</blockquote>
-              <figcaption><span class="label nolinea">${r.autore}</span><span class="stelle" aria-hidden="true">★★★★★</span></figcaption>
-            </div>
+  const c = t.casa;
+  const conId = (id) => t.trattamenti.find((x) => x.id === id);
+  const pagTratt = (x) => url(t, `trattamenti/${x.slug}.html`);
+  /* punti sulla statua: posizione in % sulla foto (foto/casa/statua.webp) */
+  const PUNTI = [['oli', 56, 32], ['tuina', 24, 47], ['coppettazione', 58, 57]];
+  const schede = Object.keys(c.punti).map((id) => {
+    const x = conId(id);
+    return `          <div class="scheda" id="scheda-${id}" data-tratt="${esc(x.nome)}" data-info="${esc(x.info)}" hidden>
+            <p class="scheda-dove">${c.punti[id]}</p>
+            <p class="scheda-nome">${c.nomi[x.slug]}</p>
+            <p class="scheda-info">${x.descr}</p>
+            <p class="scheda-prezzo"><strong>${x.prezzo}</strong> ${x.durata}</p>
+            <div class="scheda-azioni"><a class="btn btn-ink btn-sm" href="#prenota" data-prenota>${t.listino.prenota} ${ARROW}</a><a class="link" href="${pagTratt(x)}">${c.vedi}</a></div>
+          </div>`;
+  }).join('\n');
+  /* dal più breve al più lungo: la larghezza del riquadro segue i minuti */
+  const TEMPI = [['coppettazione', 0], ['guasha', 0], ['riflessologia', 40], ['tuina', 50], ['oli', 60], ['spa', 90]];
+  const tempi = TEMPI.map(([id, m]) => {
+    const x = conId(id);
+    return `        <article class="tempo tempo-${id}${id === 'oli' ? ' aperto' : ''}" style="--m:${m || 26}" data-tratt="${esc(x.nome)}" data-info="${esc(x.info)}">
+          <img src="/foto/casa/${id}.webp" srcset="/foto/casa/${id}-m.webp 560w, /foto/casa/${id}.webp 1000w" sizes="(max-width: 899px) 50vw, 520px" alt="" width="1000" height="1333" loading="lazy" />
+          <p class="tempo-min">${m ? `<strong>${m}</strong> ${c.min}` : `<strong class="parola">${c.breve}</strong>`}</p>
+          <div class="tempo-testo">
+            <h3><a href="${pagTratt(x)}">${c.nomi[x.slug]}</a></h3>
+            <p class="tempo-prezzo">${x.prezzo}${x.prezzoNota ? ` <small>${x.prezzoNota}</small>` : ''}</p>
+            <div class="tempo-piu"><div><p>${x.descr}</p><a class="btn btn-chiaro btn-sm" href="#prenota" data-prenota>${t.listino.prenota} ${ARROW}</a></div></div>
+          </div>
+        </article>`;
+  }).join('\n');
+  const rec = t.recensioni.items.map((r, i) => `          <figure class="voce${i ? '' : ' voce-grande'}" data-reveal>
+            <blockquote>${r.testo}</blockquote>
+            <figcaption>${r.autore}</figcaption>
           </figure>`).join('\n');
   return `${head(t, pagina, { title: t.meta.title, description: t.meta.description, ogImage: `${ORIGINE}/foto/brand-banner.jpg`, ogType: 'business.business', schema, extra })}
 <body ${bodyAttrs(t, { altUrl: url(altra(t), pagina) })}>
@@ -288,67 +305,37 @@ ${nav(t, pagina)}
 
   <main id="inizio">
 
-    <!-- ============ HERO ============ -->
-    <section class="hero">
-      ${LINEE}
-      <div class="wrap hero-grid">
+    <!-- ============ APERTURA: statua dei meridiani ============ -->
+    <section class="hero eroe">
+      <div class="eroe-figura">
+        <img class="eroe-statua" src="/foto/casa/statua.webp" srcset="/foto/casa/statua-m.webp 720w, /foto/casa/statua.webp 1200w" sizes="(max-width: 899px) 104vw, 760px" alt="${esc(c.statuaAlt)}" width="1200" height="1730" fetchpriority="high" />
+${PUNTI.map(([id, x, y]) => `        <button type="button" class="punto" style="left:${x}%;top:${y}%" data-punto="${id}" aria-controls="scheda-${id}" aria-expanded="false"><i></i><span>${c.punti[id]}</span></button>`).join('\n')}
+      </div>
+      <div class="wrap eroe-wrap">
         <div class="hero-copy">
-          <p class="label hero-stato" id="statoApertura"><span class="pallino" aria-hidden="true"></span><span class="solo-desktop">${t.stato.prefisso} · </span><span id="statoTesto">${t.stato.aperti}</span></p>
-          <h1 id="headline">${t.hero.h1}</h1>
-          <p class="lede">${t.hero.lede}</p>
+          <h1><span id="headline">${c.h1}</span><small>${c.h1chiave}</small></h1>
           <div class="hero-cta">
-            <a class="btn btn-ink" href="#prenota" data-prenota>${t.hero.cta} ${ARROW}</a>
-            <a class="link" href="#trattamenti">${t.hero.link}</a>
-          </div>${N ? `\n          ${N.auguri(t)}` : ''}
-          <div class="hero-prova">
-            <span class="prova-voto"><span class="num">${t.hero.voto}</span><span class="stelle" aria-hidden="true">★★★★★</span></span>
-            <span class="label nolinea">${t.hero.recensioni}</span>
-            <span class="label nolinea">${t.hero.orari}</span>
+            <a class="btn btn-chiaro btn-grande" href="#prenota" data-prenota>${c.cta} ${ARROW}</a>
+            <a class="link" href="#trattamenti">${c.link}</a>
           </div>
+          <p class="eroe-prova"><span class="stelle" aria-hidden="true">★★★★★</span> <span>${c.voto}</span></p>
+          <p class="eroe-stato hero-stato" id="statoApertura"><span class="pallino" aria-hidden="true"></span><span id="statoTesto">${t.stato.aperti}</span></p>${N ? `\n          ${N.auguri(t)}` : ''}
         </div>
-        <div class="hero-visual">
-          <span class="hero-tag">${t.hero.tag}</span>
-          <figure class="hero-foto shell">
-            <div class="core">
-              <picture>
-                <source srcset="/foto/sfondo-prenota.webp" type="image/webp" />
-                <img id="heroFoto" src="/foto/sfondo-prenota.jpg" alt="${esc(t.hero.fotoAlt)}" width="1376" height="768" fetchpriority="high" />
-              </picture>
-            </div>
-          </figure>
-          <div class="hero-card" aria-label="Google">
-            <span class="num"><span data-conta="146">146</span></span>
-            <span class="stelle" aria-hidden="true">★★★★★</span>
-            <span class="label nolinea">${t.hero.cardLabel}</span>
-          </div>
+        <div class="eroe-schede" aria-live="polite">
+          <div class="scheda-invito"><p class="scheda-nome">${c.domanda}</p><p>${c.istruzione}</p><button type="button" class="link" data-punto="riflessologia" aria-controls="scheda-riflessologia" aria-expanded="false">${c.piedi}</button></div>
+${schede}
         </div>
       </div>
     </section>
 
-    <!-- ============ NASTRO ============ -->
-    <div class="nastro" aria-hidden="true">
-      <div class="nastro-track" id="nastro">
-        ${t.trattamenti.map((x) => `<span>${x.nome}</span>`).join('')}
+    <!-- ============ TRATTAMENTI: quanto tempo hai ============ -->
+    <section class="sez tempi-sez" id="trattamenti">
+      <div class="wrap tempi-testa">
+        <h2 data-split>${c.tempoH2}</h2>
+        <p class="lede" data-reveal>${c.tempoLede}</p>
       </div>
-    </div>
-
-    <!-- ============ LISTINO ============ -->
-    <section class="sez" id="trattamenti">
-      ${LINEE}
-      <div class="wrap">
-        <div class="testa">
-          <div>
-            <span class="label" data-reveal>${t.listino.label}</span>
-            <h2 data-split style="margin-top:18px">${t.listino.h2}</h2>
-          </div>
-          <p class="lede" data-reveal>${t.listino.lede}</p>
-        </div>
-        <div class="listino" id="listino">
-${righe}
-        </div>
-        <div class="listino-nota" data-reveal>
-          ${t.listino.note.map((n) => `<span class="label nolinea">${n}</span>`).join('\n          ')}
-        </div>
+      <div class="tempi" id="listino">
+${tempi}
       </div>
     </section>
 
@@ -356,82 +343,46 @@ ${N ? N.buoni(t, WA, WA_ICO) : ''}
     <!-- ============ PRENOTA: WIDGET TREATWELL ============ -->
 ${sezionePrenota(t, null)}
 
-    <!-- ============ NUMERI ============ -->
-    <section class="sez sez-tight">
+    <!-- ============ LA SERA ============ -->
+    <section class="sera">
+      <img src="/foto/sfondo-chi-siamo.jpg" alt="${esc(c.seraAlt)}" width="1376" height="768" loading="lazy" />
       <div class="wrap">
-        <div class="numeri">
-${t.numeri.map((n) => `          <div class="numero" data-reveal>
-            <span class="label">${n.label}</span>
-            <span class="big">${n.big}<small>${n.small}</small></span>
-            <p>${n.testo}</p>
-          </div>`).join('\n')}
-        </div>
+        <h2 data-split>${c.seraH2}</h2>
+        <p data-reveal>${c.seraTesto}</p>
       </div>
     </section>
 
     <!-- ============ RECENSIONI ============ -->
     <section class="sez" id="recensioni">
       <div class="wrap">
-        <div class="testa">
-          <div>
-            <span class="label" data-reveal>${t.recensioni.label}</span>
-            <h2 data-split style="margin-top:18px">${t.recensioni.h2}</h2>
-          </div>
-          <p class="lede" data-reveal>${t.recensioni.lede}</p>
-        </div>
-        <div class="recensioni">
+        <h2 class="voci-titolo" data-split>${c.recH2}</h2>
+        <div class="voci">
 ${rec}
         </div>
-        <div class="rec-piede" data-reveal>
-          <span class="label nolinea">${GOOGLE_G} ${t.recensioni.piede}</span>
-          <a class="link" href="https://www.google.com/maps/search/?api=1&query=Essenza+d%27Oriente+Via+San+Lorenzo+46+Alessandria" target="_blank" rel="noopener">${t.recensioni.link}</a>
-        </div>
+        <p class="voci-piede" data-reveal>${GOOGLE_G} <a class="link" href="https://www.google.com/maps/search/?api=1&query=Essenza+d%27Oriente+Via+San+Lorenzo+46+Alessandria" target="_blank" rel="noopener">${t.recensioni.link}</a></p>
       </div>
     </section>
 
     <!-- ============ DOVE ============ -->
-    <section class="sez" id="dove">
-      ${LINEE}
-      <div class="wrap">
-        <div class="testa">
-          <div>
-            <span class="label" data-reveal>${t.dove.label}</span>
-            <h2 data-split style="margin-top:18px">${t.dove.h2}</h2>
-          </div>
-        </div>
-        <div class="dove">
-          <div class="mappa shell" data-reveal>
-            <div class="core">
-              <iframe
-                src="https://www.google.com/maps?q=Via+San+Lorenzo+46,+15121+Alessandria&output=embed&hl=${t.lang === 'zh' ? 'zh-CN' : 'it'}"
-                title="${esc(t.dove.mappaTitle)}"
-                loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
-          </div>
-          <div data-reveal>
-            <div class="dati">
-              <div class="dato"><span class="label nolinea">${t.dove.indirizzo}</span><strong>${t.dove.indirizzoVal}</strong></div>
-              <div class="dato"><span class="label nolinea">${t.dove.orari}</span><strong>${t.dove.orariVal}</strong></div>
-              <div class="dato"><span class="label nolinea">${t.dove.telefono}</span><strong><a href="tel:${TEL}">${TEL_VIS}</a></strong></div>
-              <div class="dato"><span class="label nolinea">${t.dove.whatsapp}</span><strong><a href="${WA}" target="_blank" rel="noopener">${t.dove.whatsappVal}</a></strong></div>
-            </div>
-            <div class="dove-azioni">
-              <a class="btn btn-ink btn-sm" href="https://www.google.com/maps/dir/?api=1&destination=44.9118135,8.6137538" target="_blank" rel="noopener">${t.dove.comeArrivare} ${ARROW}</a>
-            </div>
-          </div>
-        </div>
+    <section class="qui" id="dove">
+      <div class="mappa">
+        <iframe
+          src="https://www.google.com/maps?q=Via+San+Lorenzo+46,+15121+Alessandria&output=embed&hl=${t.lang === 'zh' ? 'zh-CN' : 'it'}"
+          title="${esc(t.dove.mappaTitle)}"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="qui-carta">
+        <h2 data-split>${t.dove.h2}</h2>
+        <p>${t.dove.orariVal}</p>
+        <p><a class="link" href="tel:${TEL}">${TEL_VIS}</a> <a class="link" href="${WA}" target="_blank" rel="noopener">WhatsApp</a></p>
+        <a class="btn btn-ink" href="https://www.google.com/maps/dir/?api=1&destination=44.9118135,8.6137538" target="_blank" rel="noopener">${t.dove.comeArrivare} ${ARROW}</a>
       </div>
     </section>
 
     <!-- ============ FAQ ============ -->
     <section class="sez" id="faq">
-      <div class="wrap">
-        <div class="testa">
-          <div>
-            <span class="label" data-reveal>${t.faq.label}</span>
-            <h2 data-split style="margin-top:18px">${t.faq.h2}</h2>
-          </div>
-        </div>
+      <div class="wrap faq-due">
+        <h2 data-split>${t.faq.h2}</h2>
         <div class="faq" data-reveal>
 ${t.faq.items.map((f) => `          <details>
             <summary>${f.q} <span class="plus" aria-hidden="true"></span></summary>
@@ -446,8 +397,7 @@ ${t.faq.items.map((f) => `          <details>
       <div class="wrap">
         <div class="lavora-card" data-reveal>
           <div class="lavora-testo">
-            <span class="label">${t.lavora.label}</span>
-            <h2 style="margin-top:18px">${t.lavora.h2}</h2>
+            <h2>${t.lavora.h2}</h2>
             <p class="lede">${t.lavora.testo}</p>
           </div>
           <div class="lavora-azione">
@@ -466,6 +416,7 @@ ${footer(t, pagina)}
 
   <script src="/cookie.js"></script>
   <script src="/script.js"></script>
+  <script src="/casa.js"></script>
   <script>
     if (typeof LANDING_HEADLINE === 'string' && LANDING_HEADLINE) {
       document.getElementById('headline').textContent = LANDING_HEADLINE;
@@ -496,7 +447,6 @@ ${nav(t, pagina)}
 
   <main>
     <section class="hero tratt-hero">
-      ${LINEE}
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="briciole label nolinea"><a href="${url(t, '')}">${t.tratt.briciole.home}</a> / <a href="${url(t, '')}#trattamenti">${t.tratt.briciole.trattamenti}</a> / <span>${x.nome}</span></p>
