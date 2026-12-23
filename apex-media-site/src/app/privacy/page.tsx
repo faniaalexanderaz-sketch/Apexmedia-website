@@ -25,7 +25,7 @@ export default function PrivacyPage() {
             </div>
             <article className="lg:col-span-7">
               <h1 className="h-display text-[clamp(2rem,1rem+3.6vw,4.25rem)]">Informativa sulla privacy.</h1>
-              <p className="label-mono mt-6 text-ink/60">Aggiornata il 18 novembre 2026</p>
+              <p className="label-mono mt-6 text-ink/60">Aggiornata il 23 dicembre 2026</p>
 
               <div className="mt-10 space-y-8 text-[17px] text-ink/85">
                 <section>
@@ -45,8 +45,15 @@ export default function PrivacyPage() {
                 <section>
                   <h2 className="font-display text-[22px] font-bold tracking-tight text-ink">Quali dati raccogliamo</h2>
                   <p className="mt-2">
-                    Questo sito non ha un database e non salva i dati che inserisci nel form. Il form compone
-                    un messaggio e lo apre nella tua app WhatsApp: da lì in poi vale l’informativa di WhatsApp.
+                    Quando invii il modulo dei contatti riceviamo quello che hai scritto: nome, attività, servizio,
+                    budget, messaggio e, se lo lasci, il telefono. I dati arrivano nel gestionale di Apex Media, ospitato
+                    da Vercel e Neon, che li trattano per nostro conto. Li usiamo solo per risponderti e prepararti una
+                    proposta, su tua richiesta (art. 6, par. 1, lett. b del GDPR). Non li usiamo per mandarti pubblicità
+                    e non li vendiamo.
+                  </p>
+                  <p className="mt-2">
+                    Il modulo apre anche un messaggio già scritto nella tua app WhatsApp: se lo invii, per quel messaggio
+                    vale l’informativa di WhatsApp.
                   </p>
                   <p className="mt-2">
                     Se ci scrivi su WhatsApp o via email, usiamo nome, contatto e contenuto del messaggio solo per

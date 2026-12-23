@@ -1,14 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { deferSetup, gsap, useGSAP, MEDIA, enterAt } from "@/lib/gsap";
 import { track } from "@/lib/track";
+import { inviaRichiesta } from "@/lib/richiesta";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { serviceOptions, budgetOptions } from "@/data/contact";
 import { site } from "@/data/site";
 
-type Errors = Partial<Record<"nome" | "attivita" | "servizio", string>>;
+type Errors = Partial<Record<"nome" | "attivita" | "servizio" | "telefono", string>>;
 
 const isServiceOption = (v: string): v is (typeof serviceOptions)[number] =>
   (serviceOptions as readonly string[]).includes(v);
@@ -36,6 +38,8 @@ export function ContactForm() {
   const [servizio, setServizio] = useState("");
   const [budget, setBudget] = useState("");
   const [messaggio, setMessaggio] = useState("");
+  const [telefono, setTelefono] = useState("");
+  const [trappola, setTrappola] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
@@ -130,6 +134,8 @@ export function ContactForm() {
     if (attivita.trim().length < 2)
       e.attivita = "Scrivi il nome della tua attività.";
     if (!servizio) e.servizio = "Scegli il servizio che ti interessa.";
+    if (telefono.trim() && !/^\+?[\d\s./()-]{6,30}$/.test(telefono.trim()))
+      e.telefono = "Controlla il numero, oppure lascialo vuoto.";
     return e;
   };
 
@@ -144,6 +150,15 @@ export function ContactForm() {
     }
     const text = buildMessage({ nome, attivita, servizio, budget, messaggio });
     const url = `${site.whatsappUrl}?text=${encodeURIComponent(text)}`;
+    inviaRichiesta({
+      nome,
+      attivita,
+      servizio,
+      budget,
+      messaggio,
+      telefono,
+      sito_web: trappola,
+    });
     track("form_submit", { servizio, budget: budget || "non indicato" });
     setSent(true);
     window.open(url, "_blank", "noopener");
@@ -176,6 +191,7 @@ export function ContactForm() {
           <input
             id={`${uid}-nome`}
             name="nome"
+            maxLength={80}
             className="field"
             autoComplete="given-name"
             placeholder="Come ti chiami?"
@@ -197,6 +213,7 @@ export function ContactForm() {
           <input
             id={`${uid}-attivita`}
             name="attivita"
+            maxLength={120}
             className="field"
             autoComplete="organization"
             placeholder="Es. Bar Centrale, Studio Rossi…"
@@ -266,6 +283,43 @@ export function ContactForm() {
       </div>
 
       <div data-field>
+        <label htmlFor={`${uid}-telefono`} className="label-mono text-ink/60">
+          Telefono{" "}
+          <span className="normal-case tracking-normal">(facoltativo)</span>
+        </label>
+        <div className="field-wrap">
+          <input
+            id={`${uid}-telefono`}
+            name="telefono"
+            type="tel"
+            inputMode="tel"
+            maxLength={30}
+            className="field"
+            autoComplete="tel"
+            placeholder="Se preferisci che ti chiamiamo noi"
+            value={telefono}
+            onChange={(e) => setTelefono(e.target.value)}
+            aria-invalid={!!errors.telefono}
+            aria-describedby={
+              errors.telefono ? `${uid}-telefono-err` : undefined
+            }
+          />
+        </div>
+        {err("telefono")}
+      </div>
+
+      {/* Campo per i robot: chi usa il sito non lo vede e non lo raggiunge */}
+      <div hidden aria-hidden="true">
+        <input
+          name="sito_web"
+          tabIndex={-1}
+          autoComplete="off"
+          value={trappola}
+          onChange={(e) => setTrappola(e.target.value)}
+        />
+      </div>
+
+      <div data-field>
         <label htmlFor={`${uid}-messaggio`} className="label-mono text-ink/60">
           Messaggio{" "}
           <span className="normal-case tracking-normal">(facoltativo)</span>
@@ -276,6 +330,7 @@ export function ContactForm() {
             name="messaggio"
             className="field min-h-[96px] resize-y"
             rows={3}
+            maxLength={2000}
             placeholder="Due righe su cosa vorresti ottenere."
             value={messaggio}
             onChange={(e) => setMessaggio(e.target.value)}
@@ -291,8 +346,12 @@ export function ContactForm() {
           </Button>
         </span>
         <p className="mt-3 text-[14px] text-ink/60">
-          Si apre WhatsApp con il messaggio già scritto. Nessun dato viene
-          salvato qui.
+          Si apre WhatsApp con il messaggio già scritto. La richiesta arriva
+          anche a noi e la usiamo solo per risponderti:{" "}
+          <Link href="/privacy" className="underline">
+            privacy
+          </Link>
+          .
         </p>
       </div>
 
