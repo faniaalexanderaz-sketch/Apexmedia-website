@@ -41,5 +41,5 @@ export function Showcase() {
     ];
   });
   if (items.length === 0) return null;
-  return <ShowcaseStage items={items} />;
+  return <ShowcaseStage items={items} totale={portfolio.length} />;
 }

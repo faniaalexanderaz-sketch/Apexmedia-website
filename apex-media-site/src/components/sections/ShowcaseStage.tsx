@@ -4,7 +4,8 @@ import { useRef } from "react";
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { MacBook } from "@/components/ui/MacBook";
-import { ExternalIcon } from "@/components/ui/Icons";
+import { Button } from "@/components/ui/Button";
+import { ArrowIcon, ExternalIcon } from "@/components/ui/Icons";
 import type { Shot } from "@/data/portfolio";
 import {
   deferSetup,
@@ -30,7 +31,14 @@ const MAX_SCREENS = 4.2; // il taglio in max-h-[520%] qui sotto è questo + 1
 
 const two = (n: number) => String(n).padStart(2, "0");
 
-export function ShowcaseStage({ items }: { items: StageItem[] }) {
+export function ShowcaseStage({
+  items,
+  totale,
+}: {
+  items: StageItem[];
+  /** Quanti lavori ci sono in /portfolio */
+  totale: number;
+}) {
   const ref = useRef<HTMLElement>(null);
   const n = items.length;
 
@@ -359,6 +367,17 @@ export function ShowcaseStage({ items }: { items: StageItem[] }) {
                   />
                 </span>
               </div>
+
+              <Button
+                href="/portfolio"
+                variant="secondary"
+                className="mt-8"
+                data-track="click_portfolio"
+                data-track-cliente="tutti"
+              >
+                Vedi tutti i {totale} lavori
+                <ArrowIcon />
+              </Button>
             </div>
           </div>
         </Container>
