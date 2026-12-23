@@ -13,7 +13,7 @@ import {
   ScrollTrigger,
   MEDIA,
   enterAt,
-  splitLinesIn,
+  EASE,
   refreshSoon,
 } from "@/lib/gsap";
 
@@ -26,7 +26,7 @@ export type StageItem = {
 };
 
 /** Quanto scorre ogni sito dentro lo schermo, al massimo, in altezze di schermo. */
-const MAX_SCREENS = 4.2;
+const MAX_SCREENS = 4.2; // il taglio in max-h-[520%] qui sotto è questo + 1
 
 const two = (n: number) => String(n).padStart(2, "0");
 
@@ -44,16 +44,15 @@ export function ShowcaseStage({ items }: { items: StageItem[] }) {
           const q = gsap.utils.selector(root);
           const pin = q("[data-showcase-pin]")[0] as HTMLElement | undefined;
           const mac = q("[data-mac]")[0] as HTMLElement | undefined;
-          const lid = q("[data-mac-lid]")[0] as HTMLElement | undefined;
           const screen = q("[data-mac-screen]")[0] as HTMLElement | undefined;
-          const veil = q("[data-mac-veil]")[0] as HTMLElement | undefined;
           const slides = q("[data-slide]") as HTMLElement[];
           const tracks = q("[data-slide-track]") as HTMLElement[];
           const infos = q("[data-showcase-item]") as HTMLElement[];
-          const count = q("[data-showcase-count]")[0] as HTMLElement | undefined;
+          const count = q("[data-showcase-count]")[0] as
+            | HTMLElement
+            | undefined;
           const bar = q("[data-showcase-bar]")[0] as HTMLElement | undefined;
-          if (!pin || !mac || !lid || !screen || !veil || slides.length === 0)
-            return;
+          if (!pin || !mac || !screen || slides.length === 0) return;
 
           /** Di quanto può salire lo screenshot i-esimo dentro lo schermo. */
           const travel = (i: number) => {
@@ -63,14 +62,25 @@ export function ShowcaseStage({ items }: { items: StageItem[] }) {
               Math.min(tracks[i].offsetHeight - h, h * MAX_SCREENS),
             );
           };
+          let current = -1;
           const mark = (i: number, progress: number) => {
-            if (count) count.textContent = two(i + 1);
+            if (i !== current) {
+              current = i;
+              if (count) count.textContent = two(i + 1);
+              // Scarica in anticipo solo il sito in vista e i due successivi
+              for (let k = i; k <= i + 2; k++) {
+                const img = tracks[k % tracks.length].querySelector("img");
+                if (img) img.loading = "eager";
+              }
+            }
             if (bar) gsap.set(bar, { scaleX: progress });
           };
 
           /**
            * Stessa sequenza per desktop (legata allo scroll) e mobile (in loop):
            * il sito scorre in verticale, poi il successivo sale da sotto e lo copre, e la scheda di testo cambia.
+           * È acceso solo il sito in vista (due durante il cambio): venti screenshot così alti tutti insieme
+           * riempiono la memoria grafica e Safari smette di ridisegnare il portatile.
            * Con `wrap` l’ultimo sito torna al primo, così il loop non ha salti.
            */
           const build = (
@@ -79,9 +89,16 @@ export function ShowcaseStage({ items }: { items: StageItem[] }) {
             swap: number,
             wrap: boolean,
           ) => {
-            tl.set(slides, { autoAlpha: 1 }, 0)
-              .set(slides.slice(1), { yPercent: 100, zIndex: 0 }, 0)
-              .set(slides[0], { yPercent: 0, zIndex: 1 }, 0)
+            tl.set(
+              slides.slice(1),
+              { yPercent: 100, zIndex: 0, visibility: "hidden" },
+              0,
+            )
+              .set(
+                slides[0],
+                { yPercent: 0, zIndex: 1, visibility: "visible" },
+                0,
+              )
               .set(infos.slice(1), { autoAlpha: 0 }, 0)
               .set(infos[0], { autoAlpha: 1, y: 0 }, 0);
             let t = 0;
@@ -102,7 +119,7 @@ export function ShowcaseStage({ items }: { items: StageItem[] }) {
               const nx = (i + 1) % slides.length;
               tl.set(tracks[nx], { y: 0 }, t)
                 .set(slide, { zIndex: 1 }, t)
-                .set(slides[nx], { zIndex: 2 }, t)
+                .set(slides[nx], { zIndex: 2, visibility: "visible" }, t)
                 .fromTo(
                   slides[nx],
                   { yPercent: 100 },
@@ -136,7 +153,11 @@ export function ShowcaseStage({ items }: { items: StageItem[] }) {
                   },
                   t + swap * 0.5,
                 )
-                .set(slide, { yPercent: 100, zIndex: 0 }, t + swap);
+                .set(
+                  slide,
+                  { yPercent: 100, zIndex: 0, visibility: "hidden" },
+                  t + swap,
+                );
               t += swap;
             });
             return (time: number) =>
@@ -144,84 +165,80 @@ export function ShowcaseStage({ items }: { items: StageItem[] }) {
           };
 
           const mm = gsap.matchMedia();
-          mm.add(
-            { desktop: MEDIA.desktop, mobile: MEDIA.mobile },
-            (ctx) => {
-              const desktop = Boolean(ctx.conditions?.desktop);
+          mm.add({ desktop: MEDIA.desktop, mobile: MEDIA.mobile }, (ctx) => {
+            const desktop = Boolean(ctx.conditions?.desktop);
 
-              const title = q("h2")[0];
-              const split = title ? splitLinesIn(title, root) : null;
-              gsap.from(q("[data-showcase-fade]"), {
-                opacity: 0,
-                y: 16,
-                duration: 0.7,
-                stagger: 0.08,
-                scrollTrigger: enterAt(root),
+            gsap.from(q("[data-showcase-line]"), {
+              yPercent: 110,
+              duration: 1.1,
+              ease: EASE.title,
+              stagger: 0.1,
+              scrollTrigger: enterAt(root),
+            });
+            gsap.from(q("[data-showcase-fade]"), {
+              opacity: 0,
+              y: 16,
+              duration: 0.7,
+              stagger: 0.08,
+              scrollTrigger: enterAt(root),
+            });
+
+            // Il coperchio si apre da solo (transizione CSS, vedi .mac in globals.css) quando il portatile
+            // entra in vista. Non dipende dalle posizioni di ScrollTrigger: se si vede, è aperto.
+            mac.dataset.macState = "closed";
+            const lidObserver = new IntersectionObserver(
+              ([entry]) => {
+                if (entry.isIntersecting) mac.dataset.macState = "open";
+                else if (entry.boundingClientRect.top > 0)
+                  mac.dataset.macState = "closed";
+              },
+              { rootMargin: "0px 0px -22% 0px" },
+            );
+            lidObserver.observe(mac);
+
+            if (desktop) {
+              // Sezione fissata: lo scroll fa avanzare i siti dentro lo schermo
+              const tl = gsap.timeline({ defaults: { ease: "none" } });
+              const indexAt = build(tl, 1, 0.32, false);
+              ScrollTrigger.create({
+                animation: tl,
+                trigger: pin,
+                start: "top top",
+                end: () => "+=" + Math.round(window.innerHeight * 0.95 * n),
+                pin: true,
+                scrub: 0.5,
+                anticipatePin: 1,
+                invalidateOnRefresh: true,
+                onUpdate: (self) => mark(indexAt(tl.time()), self.progress),
               });
+              mark(0, 0);
+              refreshSoon();
+            } else {
+              // Mobile e tablet: niente pin, i siti scorrono da soli in loop finché il portatile è in vista
+              const loop = gsap.timeline({
+                repeat: -1,
+                paused: true,
+                defaults: { ease: "none" },
+              });
+              const indexAt = build(loop, 6.5, 0.9, true);
+              loop.eventCallback("onUpdate", () =>
+                mark(indexAt(loop.time()), loop.progress()),
+              );
+              mark(0, 0);
+              ScrollTrigger.create({
+                trigger: mac,
+                start: "top bottom",
+                end: "bottom top",
+                onToggle: (self) =>
+                  self.isActive ? loop.play() : loop.pause(),
+              });
+            }
 
-              // Il coperchio si apre mentre la sezione sale: da chiuso (ripiegato in avanti) ad aperto
-              gsap
-                .timeline({
-                  defaults: { ease: "none" },
-                  scrollTrigger: {
-                    // Parte quando il portatile spunta dal basso e finisce poco prima che la sezione si fermi
-                    trigger: mac,
-                    start: "top 98%",
-                    end: "top 38%",
-                    scrub: 0.5,
-                  },
-                })
-                .fromTo(lid, { rotateX: -84 }, { rotateX: 0, duration: 1 }, 0)
-                .fromTo(
-                  veil,
-                  { opacity: 1 },
-                  { opacity: 0, duration: 0.45 },
-                  0.55,
-                );
-
-              if (desktop) {
-                // Sezione fissata: lo scroll fa avanzare i siti dentro lo schermo
-                const tl = gsap.timeline({ defaults: { ease: "none" } });
-                const indexAt = build(tl, 1, 0.32, false);
-                ScrollTrigger.create({
-                  animation: tl,
-                  trigger: pin,
-                  start: "top top",
-                  end: () => "+=" + Math.round(window.innerHeight * 0.95 * n),
-                  pin: true,
-                  scrub: 0.5,
-                  anticipatePin: 1,
-                  invalidateOnRefresh: true,
-                  onUpdate: (self) => mark(indexAt(tl.time()), self.progress),
-                });
-                mark(0, 0);
-                refreshSoon();
-              } else {
-                // Mobile e tablet: niente pin, i siti scorrono da soli in loop finché il portatile è in vista
-                const loop = gsap.timeline({
-                  repeat: -1,
-                  paused: true,
-                  defaults: { ease: "none" },
-                });
-                const indexAt = build(loop, 6.5, 0.9, true);
-                loop.eventCallback("onUpdate", () =>
-                  mark(indexAt(loop.time()), loop.progress()),
-                );
-                mark(0, 0);
-                ScrollTrigger.create({
-                  trigger: mac,
-                  start: "top bottom",
-                  end: "bottom top",
-                  onToggle: (self) =>
-                    self.isActive ? loop.play() : loop.pause(),
-                });
-              }
-
-              return () => {
-                split?.revert();
-              };
-            },
-          );
+            return () => {
+              lidObserver.disconnect();
+              delete mac.dataset.macState;
+            };
+          });
         },
         100,
       ),
@@ -251,7 +268,17 @@ export function ShowcaseStage({ items }: { items: StageItem[] }) {
                 id="showcase-title"
                 className="h-display mt-6 text-[clamp(2rem,1rem+2.6vw,3.5rem)]"
               >
-                I nostri siti, visti da vicino.
+                {/* Righe fisse: Safari spezzava male il titolo quando veniva diviso dal codice */}
+                <span className="split-line-mask block overflow-hidden">
+                  <span className="block whitespace-nowrap" data-showcase-line>
+                    I nostri siti,{" "}
+                  </span>
+                </span>
+                <span className="split-line-mask block overflow-hidden">
+                  <span className="block whitespace-nowrap" data-showcase-line>
+                    visti da vicino.
+                  </span>
+                </span>
               </h2>
             </div>
 
@@ -266,7 +293,10 @@ export function ShowcaseStage({ items }: { items: StageItem[] }) {
                     data-slide
                     className="absolute inset-0 overflow-hidden"
                   >
-                    <div data-slide-track className="will-change-transform">
+                    <div
+                      data-slide-track
+                      className="max-h-[520%] overflow-hidden"
+                    >
                       <Image
                         src={item.shot.src}
                         width={item.shot.width}
@@ -278,7 +308,6 @@ export function ShowcaseStage({ items }: { items: StageItem[] }) {
                         loading="lazy"
                         sizes="(min-width: 1024px) 50vw, 45vw"
                         className="block h-auto w-full"
-                        onLoad={() => refreshSoon(250)}
                       />
                     </div>
                   </div>

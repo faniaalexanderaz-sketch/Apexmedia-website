@@ -402,7 +402,19 @@ details[open] > summary .plus-icon {
   width: 84%;
   margin: 0 auto;
   transform-origin: 50% 100%;
-  will-change: transform;
+}
+/* Apertura del coperchio: lo stato lo mette ShowcaseStage. Da aperto non resta nessun transform */
+.mac[data-mac-state] .mac-lid {
+  transition: transform 1.1s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.mac[data-mac-state="closed"] .mac-lid {
+  transform: rotateX(-84deg);
+}
+.mac[data-mac-state] .mac-veil {
+  transition: opacity 0.5s ease 0.35s;
+}
+.mac[data-mac-state="closed"] .mac-veil {
+  opacity: 1;
 }
 .mac-bezel {
   position: relative;

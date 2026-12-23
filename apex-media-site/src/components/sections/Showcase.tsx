@@ -16,13 +16,19 @@ export function Showcase() {
   const items: StageItem[] = showcase.flatMap((s) => {
     const own = fs.existsSync(path.join(process.cwd(), "public", s.image));
     const fallback = portfolio.find((p) => p.slug === s.fallback)?.shots.full;
+    // Versione corta dello screenshot del portfolio (scripts/ritaglia-showcase.mjs): molto più leggera
+    const corta = `/showcase/${s.fallback}.webp`;
+    const breve =
+      fallback && fs.existsSync(path.join(process.cwd(), "public", corta))
+        ? { ...fallback, src: corta, height: Math.min(fallback.height, 3960) }
+        : fallback;
     const shot: Shot | undefined = own
       ? {
           src: s.image,
           width: s.width ?? UNKNOWN.width,
           height: s.height ?? UNKNOWN.height,
         }
-      : fallback;
+      : breve;
     if (!shot) return [];
     return [
       {
