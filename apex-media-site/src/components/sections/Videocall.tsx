@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import { Container } from "@/components/ui/Container";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { site } from "@/data/site";
+import { festivo } from "@/lib/festivi";
 import { inviaRichiesta, telefonoValido } from "@/lib/richiesta";
 import { track } from "@/lib/track";
 import {
@@ -24,7 +25,7 @@ type Giorno = {
   lungo: string;
 };
 
-/** I prossimi 6 giorni lavorativi (lunedì–sabato) da domani, con l'ora di Roma. */
+/** I prossimi 6 giorni lavorativi (lunedì–sabato, festivi esclusi) da domani, con l'ora di Roma. */
 function prossimiGiorni(): Giorno[] {
   const out: Giorno[] = [];
   const oggi = new Date(
@@ -33,7 +34,7 @@ function prossimiGiorni(): Giorno[] {
   const d = new Date(oggi.getFullYear(), oggi.getMonth(), oggi.getDate());
   while (out.length < 6) {
     d.setDate(d.getDate() + 1);
-    if (d.getDay() === 0) continue;
+    if (d.getDay() === 0 || festivo(d)) continue;
     const f = (o: Intl.DateTimeFormatOptions) =>
       d.toLocaleDateString("it-IT", o);
     out.push({
