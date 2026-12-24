@@ -313,7 +313,8 @@ ${PUNTI.map(([id, x, y]) => `        <button type="button" class="punto" style="
       </div>
       <div class="wrap eroe-wrap">
         <div class="hero-copy">
-          <h1><span id="headline">${c.h1}</span><small>${c.h1chiave}</small></h1>
+          <h1><span id="headline">${c.h1}</span></h1>
+          <p class="eroe-lede">${c.lede}</p>
           <div class="hero-cta">
             <a class="btn btn-chiaro btn-grande" href="#prenota" data-prenota>${c.cta} ${ARROW}</a>
             <a class="link" href="#trattamenti">${c.link}</a>

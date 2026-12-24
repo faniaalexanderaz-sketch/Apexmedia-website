@@ -5,11 +5,11 @@
   "prefix": "",
   "altro_lang_label": "中文",
   "meta": {
-    "title": "Riflessologia Plantare e Massaggio Decontratturante ad Alessandria | Essenza d'Oriente",
-    "description": "Centro olistico ad Alessandria: riflessologia plantare, massaggio decontratturante, tuina shiatsu, coppettazione. 5,0★ su Google con 146 recensioni. Aperti 7/7 fino alle 22:30. Prenota online.",
+    "title": "Massaggio Decontratturante e Riflessologia ad Alessandria | Essenza d'Oriente",
+    "description": "Massaggi decontratturanti con oli essenziali, riflessologia plantare, shiatsu e coppettazione ad Alessandria. 5,0★ su Google. Aperti 7/7 fino alle 22:30.",
     "ogTitle": "Essenza d'Oriente — Centro Olistico ad Alessandria",
     "ogDescription": "Riflessologia plantare, massaggio decontratturante, tuina shiatsu, coppettazione. 5,0★ su Google con 146 recensioni. Aperti 7/7 fino alle 22:30.",
-    "schemaDescription": "Centro olistico ad Alessandria: riflessologia plantare, massaggio decontratturante, tuina shiatsu, coppettazione, gua sha."
+    "schemaDescription": "Centro olistico ad Alessandria: massaggi decontratturanti con oli essenziali, riflessologia plantare, tuina shiatsu, coppettazione, gua sha."
   },
   "brand": {
     "nome": "Essenza d'Oriente",
@@ -49,13 +49,13 @@
     "voto": "5,0"
   },
   "casa": {
-    "h1": "Dacci un'ora.<br />Ti ridiamo<br />la schiena.",
-    "h1chiave": "Massaggi con oli essenziali e trattamenti olistici ad Alessandria",
+    "h1": "Massaggi <br class=\"stretto\" />decontratturanti <br />e riflessologia <br class=\"stretto\" />plantare <br />ad Alessandria",
+    "lede": "Collo rigido dopo ore di scrivania, schiena tesa, gambe pesanti a fine giornata. Lavoriamo su queste tensioni con le mani, gli oli essenziali e le tecniche della tradizione orientale, in un centro raccolto nel cuore della città.",
     "cta": "Prenota ora",
     "link": "Trattamenti e prezzi",
     "voto": "<strong>5,0</strong> su Google, 146 recensioni",
     "domanda": "Dove senti tensione?",
-    "istruzione": "Tocca un punto della statua.",
+    "istruzione": "Scegli una zona: ti indichiamo il trattamento e il prezzo.",
     "statuaAlt": "Statua in porcellana per lo studio dell'agopuntura, vista di spalle, con i meridiani segnati in rosso",
     "punti": {
       "oli": "Collo",
@@ -65,23 +65,23 @@
     },
     "consiglio": "Per te",
     "vedi": "Come funziona",
-    "tempoH2": "Quanto tempo hai?",
-    "tempoLede": "Dal più breve al più lungo. Il prezzo è quello che leggi: si paga in sede, senza anticipo.",
+    "tempoH2": "I nostri massaggi <br />e trattamenti",
+    "tempoLede": "Dal massaggio per cervicale e schiena con oli essenziali al tuina shiatsu, dalla riflessologia plantare alla coppettazione. Durata e prezzo sono sempre indicati. Si paga in sede, senza anticipo.",
     "breve": "Breve",
     "min": "min",
     "nomi": {
-      "massaggio-oli-essenziali": "Oli essenziali",
+      "massaggio-oli-essenziali": "Massaggio con oli essenziali",
       "tuina-shiatsu": "Tuina Shiatsu",
       "riflessologia-plantare": "Riflessologia plantare",
       "massaggio-spa": "Massaggio Spa",
       "coppettazione": "Coppettazione",
       "gua-sha": "Gua Sha"
     },
-    "seraH2": "Fino alle 22:30.",
-    "seraTesto": "Anche stasera, anche di domenica. Apriamo tutti i giorni alle 9:30, a due minuti a piedi dal Duomo.",
+    "seraH2": "Aperti ogni giorno fino alle 22:30",
+    "seraTesto": "Dopo il lavoro, la sera o di domenica: scegli il momento in cui puoi fermarti davvero. Ti aspettiamo dalle 9:30 in via San Lorenzo 46, a due minuti a piedi dal Duomo.",
     "seraAlt": "La sala trattamenti di Essenza d'Oriente con due lettini",
-    "recH2": "146 persone lo hanno già scritto su Google.",
-    "piedi": "Ho i piedi stanchi"
+    "recH2": "146 recensioni su Google, media 5,0",
+    "piedi": "Piedi e gambe"
   },
   "listino": {
     "label": "Trattamenti e prezzi",
@@ -168,7 +168,7 @@
   },
   "faq": {
     "label": "Domande frequenti",
-    "h2": "Prima di <span class=\"em\">venire.</span>",
+    "h2": "Domande <span class=\"em\">frequenti</span>",
     "items": [
       {
         "q": "È la mia prima volta: cosa devo aspettarmi?",

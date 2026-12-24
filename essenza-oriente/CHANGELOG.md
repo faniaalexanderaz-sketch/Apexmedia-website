@@ -1,5 +1,11 @@
 # Essenza d'Oriente — Changelog
 
+## 24 dicembre 2026 — testi della home riscritti
+
+- H1: "Massaggi decontratturanti e riflessologia plantare ad Alessandria" (gruppi di annunci 1 e 2). Sotto, paragrafo `casa.lede` al posto di `casa.h1chiave`.
+- Title, description e schema allineati. Titoli di sezione riscritti: trattamenti, orari, recensioni, domande. Titoli più piccoli in `casa.css`.
+- Stessi cambi in cinese (da far rileggere). Invariati: URL, prezzi, tracciamento, prenotazione, pagine dei trattamenti.
+
 ## 24 dicembre 2026 — nuovo account Google Ads
 
 - Google Ads: `AW-17997395114` sostituito da `AW-18654342765`. Contenitore GTM: `GTM-KVSX5PF5` sostituito da `GTM-58L2G39X` (sempre dopo il consenso).
