@@ -70,12 +70,23 @@
     } catch (e) {}
   }
 
-  var AW_ID = 'AW-17997395114';
+  /* Account Google Ads nuovo (dicembre 2026). Un'etichetta vuota = azione
+     non ancora creata nell'account: l'evento non viene inviato ad Ads. */
+  var AW_ID = 'AW-18654342765';
   var AW_ETICHETTE = {
-    click_whatsapp: 'RMXICPCn17AdEKrp6YVD',
-    click_chiama: 'W87FCPCY0LAdEKrp6YVD',
-    prenota_click: 'SL96CKCT0LAdEKrp6YVD'
+    click_whatsapp: '',
+    click_chiama: '',
+    prenota_click: 'czZbCLSP39MdEO3cir9F'
   };
+  /* Eventi GA4: prima li mandava il vecchio contenitore GTM. I nomi restano
+     gli stessi per non spezzare lo storico. Solo dopo il consenso. */
+  var GA4_ID = 'G-5XJQW3HMLL';
+  var GA4_EVENTI = { click_whatsapp: 'Click-whatsapp', click_chiama: 'Click-telefono', prenota_click: 'Click-prenota' };
+  function eventoGA4(evento) {
+    if (!GA4_EVENTI[evento] || typeof window.gtag !== 'function') return;
+    if (!window.EO_COOKIE || window.EO_COOKIE.stato() !== 'accettato') return;
+    window.gtag('event', GA4_EVENTI[evento], { send_to: GA4_ID, transport_type: 'beacon' });
+  }
   function conversione(evento) {
     var etichetta = AW_ETICHETTE[evento];
     if (!etichetta || typeof window.gtag !== 'function') return;
@@ -85,6 +96,7 @@
   function traccia(obj) {
     if (window.EO_COOKIE) window.EO_COOKIE.push(obj);
     conversione(obj.event);
+    eventoGA4(obj.event);
     if (AZIONE_DASHBOARD[obj.event]) salvaClick(AZIONE_DASHBOARD[obj.event]);
   }
   var prenotaConvertito = false;
@@ -117,7 +129,7 @@
       if (!widgetTracciato && attivo && attivo.tagName === 'IFRAME' && (attivo.src || '').indexOf('treatwell') !== -1) {
         widgetTracciato = true;
         if (window.EO_COOKIE) window.EO_COOKIE.push({ event: 'click_widget_prenotazione' });
-        if (!prenotaConvertito) { prenotaConvertito = true; conversione('prenota_click'); }
+        if (!prenotaConvertito) { prenotaConvertito = true; conversione('prenota_click'); eventoGA4('prenota_click'); }
       }
     }, 0);
   });

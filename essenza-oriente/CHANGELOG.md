@@ -1,5 +1,11 @@
 # Essenza d'Oriente — Changelog
 
+## 24 dicembre 2026 — nuovo account Google Ads
+
+- Google Ads: `AW-17997395114` sostituito da `AW-18654342765`. Contenitore GTM: `GTM-KVSX5PF5` sostituito da `GTM-58L2G39X` (sempre dopo il consenso).
+- "Prenota" usa l'etichetta `czZbCLSP39MdEO3cir9F`. WhatsApp e telefono: etichette da aggiungere in `script.js` (`AW_ETICHETTE`) quando le azioni esistono nel nuovo account.
+- GA4 invariato (`G-5XJQW3HMLL`). I click che mandava il vecchio GTM ora partono da `script.js` con gli stessi nomi.
+
 ## Dicembre 2026 — home nuova
 
 - Apertura: titolo "Dacci un'ora. Ti ridiamo la schiena." e statua dei meridiani con i punti che propongono il trattamento. La frase con le parole chiave resta dentro l'H1, più piccola.

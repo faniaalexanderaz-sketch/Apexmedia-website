@@ -63,7 +63,7 @@ function head(t, pagina, { title, description, ogImage, ogType = 'website', sche
   <script>
     gtag('js', new Date());
     gtag('config', 'G-5XJQW3HMLL');
-    gtag('config', 'AW-17997395114');
+    gtag('config', 'AW-18654342765');
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
