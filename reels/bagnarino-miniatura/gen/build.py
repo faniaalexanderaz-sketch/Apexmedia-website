@@ -1,0 +1,26 @@
+# MINIATURA: working from home, seen by a thumb-sized woman; then a clean desk and the real place.
+import sys; sys.path.insert(0,'../bagnarino-kit')
+from bag4 import *
+F=Film(34.6); LOW='<div class="low" style="height:800px;opacity:.85"></div>'; HI='<div class="hi"></div>'
+F.css='.note{position:absolute;font:italic 700 66px/1.05 "Fraunces";color:#FAF6EE;text-shadow:0 3px 16px rgba(0,0,0,.85);opacity:0} .ln{position:absolute;background:#FAF6EE;box-shadow:0 2px 10px rgba(0,0,0,.6)}'
+F.clip('gatto',0,1.95,1.05,(1.1,1.0),'cut',HI); F.clip('bucato',1.95,3.72,0,(1.12,1.0),'zoom',HI); F.clip('piatti',3.72,6.46,0,(1.04,1.0),'zoom',LOW+'<div class="hi" style="opacity:.7"></div>')
+F.el('<div class="hd" id="h0" style="top:235px">Quando lavori<br><em>da casa…</em></div><div class="hd" id="h1" style="top:235px;opacity:0">le cose di casa<br>diventano</div><div class="hd" id="h2" style="top:235px;font-size:215px;opacity:0"><em>ENORMI</em></div>')
+F.js('tl.fromTo("#h0",{scale:1.06},{scale:1,duration:.3,ease:"back.out(2)"},0);tl.set("#h0",{opacity:0},1.95);tl.set("#h1",{opacity:1},1.97);tl.set("#h1",{opacity:0},3.72);tl.set("#h2",{opacity:1},3.74);tl.fromTo("#h2",{scale:.25},{scale:1,duration:.5,ease:"back.out(1.8)"},3.74);tl.set("#h2",{opacity:0},4.75);')
+F.fx('pop',3.76,.07,.6)
+F.cap(4.65,6.46,'I piatti <em>ti guardano</em>.',1470)
+F.clip('bucato',6.46,8.7,1.7,(1.1,1.22),'up',LOW+HI,'50% 35%')
+F.el('<div class="note" id="n2" style="left:70px;top:235px">Monte Bucato<br><span style="font:500 42px/1.5 \'IBM Plex Mono\'">quota: troppo alta</span></div>'); F.pop('n2',7.3,8.7,-3); F.cap(6.5,8.7,'Il bucato? Una <em>montagna</em>.')
+F.clip('gatto',8.7,13.35,0,(1.0,1.1),'whip',LOW+'<div class="hi" style="opacity:.6"></div>','35% 40%')
+F.el('<div class="note" id="n3" style="left:70px;top:235px">Nuovo titolare<br>dell’ufficio</div>'); F.pop('n3',10.3,13.35,-3); F.fx('pop',10.32,.05,.6)
+F.cap(8.75,10.1,'E il <em>gatto</em>?'); F.cap(10.1,13.35,'Ha deciso che<br>il computer <em>è suo</em>.')
+F.clip('scrivania',13.35,18.1,0,(1.0,1.1),'grow',LOW+'<div class="hi" style="opacity:.55"></div>','52% 62%')
+F.cap(13.4,14.9,'Adesso <em>immagina</em>'); F.cap(14.9,16.45,'una scrivania con sopra'); F.cap(16.45,18.1,'<em>solo il tuo lavoro</em>.')
+F.scene(18.1,21.3,F.blur('esterno')+LOW+F.photo('p1','esterno',250,800,18.1,3.2),'up'); F.cap(18.15,19.8,'In centro ad <em>Alessandria</em>',1180); F.cap(19.8,21.3,'Corso Lamarmora <em>46</em>',1180)
+F.scene(21.3,22.75,F.blur('sala')+LOW+F.photo('p2','sala',250,705,21.3,1.45,(24,-8)),'whip'); F.el('<div class="chip" id="k1" style="left:230px;top:1090px">Wi-Fi in fibra</div>'); F.pop('k1',21.6,22.75,-2)
+F.scene(22.75,25.55,F.blur('stampa')+LOW+F.photo('p3','stampa',250,705,22.75,2.8),'whipl'); F.el('<div class="chip" id="k2" style="left:150px;top:1090px;background:#FAF6EE">Devi stampare?</div><div class="chip" id="k3" style="left:300px;top:1230px">È compreso</div>'); F.pop('k2',22.9,25.55,-2); F.pop('k3',24.6,25.55,2); F.fx('click-soft',24.6,.1)
+F.clip('lavora',25.55,29.9,0,(1.0,1.08),'zoom','<div class="low" style="height:1150px"></div>','60% 45%')
+F.el('<div class="pz" id="e1" style="left:60px;top:1090px;width:470px"><b>€10</b><i>mezza giornata</i></div><div class="pz" id="e2" style="left:530px;top:1090px;width:470px"><b>€20</b><i>la giornata intera</i></div>')
+F.pop('e1',25.65,29.9); F.pop('e2',27.95,29.9); F.fx('click-soft',25.67,.1); F.fx('click-soft',27.97,.1)
+F.phone(29.9,32.7,31.9); F.cap(29.95,31.2,'Bagnarino Coworking',1380); F.cap(31.2,32.7,'Prenota dal <em>link in bio</em>',1380)
+F.close(32.7,'Una scrivania tutta tua. Senza gatto.')
+F.build('.')

@@ -1,0 +1,362 @@
+[
+  {
+    "text": "Quanto",
+    "start": 0.03,
+    "end": 0.39,
+    "id": "w0"
+  },
+  {
+    "text": "costa",
+    "start": 0.39,
+    "end": 0.71,
+    "id": "w1"
+  },
+  {
+    "text": "un",
+    "start": 0.71,
+    "end": 0.82,
+    "id": "w2"
+  },
+  {
+    "text": "giorno",
+    "start": 0.84,
+    "end": 1.22,
+    "id": "w3"
+  },
+  {
+    "text": "d'ufficio",
+    "start": 1.23,
+    "end": 1.8,
+    "id": "w4"
+  },
+  {
+    "text": "ad",
+    "start": 1.8,
+    "end": 1.93,
+    "id": "w5"
+  },
+  {
+    "text": "Alessandria?",
+    "start": 1.93,
+    "end": 2.88,
+    "id": "w6"
+  },
+  {
+    "text": "Facciamo",
+    "start": 2.91,
+    "end": 3.47,
+    "id": "w7"
+  },
+  {
+    "text": "lo",
+    "start": 3.47,
+    "end": 3.62,
+    "id": "w8"
+  },
+  {
+    "text": "scontrino.",
+    "start": 3.62,
+    "end": 4.35,
+    "id": "w9"
+  },
+  {
+    "text": "Scrivania",
+    "start": 4.39,
+    "end": 5.14,
+    "id": "w10"
+  },
+  {
+    "text": "in",
+    "start": 5.14,
+    "end": 5.31,
+    "id": "w11"
+  },
+  {
+    "text": "centro.",
+    "start": 5.31,
+    "end": 5.88,
+    "id": "w12"
+  },
+  {
+    "text": "Wi-Fi",
+    "start": 5.91,
+    "end": 6.31,
+    "id": "w13"
+  },
+  {
+    "text": "in",
+    "start": 6.46,
+    "end": 6.61,
+    "id": "w14"
+  },
+  {
+    "text": "fibra.",
+    "start": 6.61,
+    "end": 7.52,
+    "id": "w15"
+  },
+  {
+    "text": "Presa",
+    "start": 7.55,
+    "end": 7.89,
+    "id": "w16"
+  },
+  {
+    "text": "elettrica.",
+    "start": 7.89,
+    "end": 8.76,
+    "id": "w17"
+  },
+  {
+    "text": "Stampe",
+    "start": 8.83,
+    "end": 9.23,
+    "id": "w18"
+  },
+  {
+    "text": "e",
+    "start": 9.38,
+    "end": 9.43,
+    "id": "w19"
+  },
+  {
+    "text": "scansioni.",
+    "start": 9.43,
+    "end": 10.52,
+    "id": "w20"
+  },
+  {
+    "text": "Iscrizione?",
+    "start": 10.55,
+    "end": 11.52,
+    "id": "w21"
+  },
+  {
+    "text": "Zero.",
+    "start": 11.55,
+    "end": 12.35,
+    "id": "w22"
+  },
+  {
+    "text": "Contratto?",
+    "start": 12.39,
+    "end": 13.28,
+    "id": "w23"
+  },
+  {
+    "text": "Zero.",
+    "start": 13.31,
+    "end": 14.16,
+    "id": "w24"
+  },
+  {
+    "text": "Disdetta",
+    "start": 14.19,
+    "end": 14.59,
+    "id": "w25"
+  },
+  {
+    "text": "fino",
+    "start": 14.74,
+    "end": 14.96,
+    "id": "w26"
+  },
+  {
+    "text": "alle",
+    "start": 14.96,
+    "end": 15.23,
+    "id": "w27"
+  },
+  {
+    "text": "8",
+    "start": 15.23,
+    "end": 15.41,
+    "id": "w28"
+  },
+  {
+    "text": "di",
+    "start": 15.54,
+    "end": 15.56,
+    "id": "w29"
+  },
+  {
+    "text": "sera",
+    "start": 15.56,
+    "end": 15.82,
+    "id": "w30"
+  },
+  {
+    "text": "del",
+    "start": 15.83,
+    "end": 15.99,
+    "id": "w31"
+  },
+  {
+    "text": "giorno",
+    "start": 16,
+    "end": 16.44,
+    "id": "w32"
+  },
+  {
+    "text": "prima?",
+    "start": 16.44,
+    "end": 17.08,
+    "id": "w33"
+  },
+  {
+    "text": "Zero.",
+    "start": 17.11,
+    "end": 17.88,
+    "id": "w34"
+  },
+  {
+    "text": "Totale?",
+    "start": 17.91,
+    "end": 18.56,
+    "id": "w35"
+  },
+  {
+    "text": "20",
+    "start": 18.59,
+    "end": 18.99,
+    "id": "w36"
+  },
+  {
+    "text": "euro.",
+    "start": 19.14,
+    "end": 19.72,
+    "id": "w37"
+  },
+  {
+    "text": "Ti",
+    "start": 19.75,
+    "end": 19.84,
+    "id": "w38"
+  },
+  {
+    "text": "basta",
+    "start": 19.84,
+    "end": 20.15,
+    "id": "w39"
+  },
+  {
+    "text": "mezza",
+    "start": 20.3,
+    "end": 20.5,
+    "id": "w40"
+  },
+  {
+    "text": "giornata?",
+    "start": 20.5,
+    "end": 21.23,
+    "id": "w41"
+  },
+  {
+    "text": "10.",
+    "start": 21.27,
+    "end": 22.07,
+    "id": "w42"
+  },
+  {
+    "text": "Vieni",
+    "start": 22.11,
+    "end": 22.44,
+    "id": "w43"
+  },
+  {
+    "text": "spesso?",
+    "start": 22.44,
+    "end": 23.12,
+    "id": "w44"
+  },
+  {
+    "text": "10",
+    "start": 23.15,
+    "end": 23.51,
+    "id": "w45"
+  },
+  {
+    "text": "ingressi?",
+    "start": 23.51,
+    "end": 24.24,
+    "id": "w46"
+  },
+  {
+    "text": "180.",
+    "start": 24.27,
+    "end": 25.46,
+    "id": "w47"
+  },
+  {
+    "text": "Epaghi",
+    "start": 25.51,
+    "end": 25.91,
+    "id": "w48"
+  },
+  {
+    "text": "in",
+    "start": 26.06,
+    "end": 26.08,
+    "id": "w49"
+  },
+  {
+    "text": "sede",
+    "start": 26.08,
+    "end": 26.38,
+    "id": "w50"
+  },
+  {
+    "text": "quando",
+    "start": 26.38,
+    "end": 26.72,
+    "id": "w51"
+  },
+  {
+    "text": "arrivi.",
+    "start": 26.86,
+    "end": 27.6,
+    "id": "w52"
+  },
+  {
+    "text": "Bagnarino",
+    "start": 27.63,
+    "end": 28.25,
+    "id": "w53"
+  },
+  {
+    "text": "co-working.",
+    "start": 28.25,
+    "end": 29.24,
+    "id": "w54"
+  },
+  {
+    "text": "prenota",
+    "start": 29.27,
+    "end": 29.64,
+    "id": "w55"
+  },
+  {
+    "text": "dal",
+    "start": 29.64,
+    "end": 29.67,
+    "id": "w56"
+  },
+  {
+    "text": "link",
+    "start": 29.82,
+    "end": 30.06,
+    "id": "w57"
+  },
+  {
+    "text": "in",
+    "start": 30.06,
+    "end": 30.18,
+    "id": "w58"
+  },
+  {
+    "text": "bio.",
+    "start": 30.18,
+    "end": 30.49,
+    "id": "w59"
+  }
+]

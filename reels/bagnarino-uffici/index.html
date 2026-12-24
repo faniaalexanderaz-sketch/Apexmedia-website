@@ -1,0 +1,155 @@
+<!doctype html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920"><script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-latin-standard-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-latin-standard-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; }
+    @font-face { font-family: "Hanken Grotesk"; src: url("assets/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+    @font-face { font-family: "IBM Plex Mono"; src: url("assets/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+
+ *{margin:0;padding:0;box-sizing:border-box} html,body{width:1080px;height:1920px;overflow:hidden;background:#111922}
+ #root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#111922;color:#FAF6EE}
+ .sc{position:absolute;inset:0;overflow:hidden;opacity:0} .sc video,.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ .low{position:absolute;left:0;right:0;bottom:0;height:1000px;background:linear-gradient(to top,rgba(8,12,18,.94) 30%,rgba(8,12,18,.62) 55%,rgba(8,12,18,0))}
+ .hi{position:absolute;left:0;right:0;top:0;height:800px;background:linear-gradient(to bottom,rgba(8,12,18,.8) 25%,rgba(8,12,18,0))}
+ .blur{position:absolute;inset:-90px;background-size:cover;background-position:50% 50%;filter:blur(36px) brightness(.42)}
+ .cp{position:absolute;left:60px;right:140px;text-align:center;font:600 68px/1.12 "Fraunces";text-shadow:0 3px 16px rgba(0,0,0,.8);opacity:0}
+ .cp em{font-style:normal;color:#E9BE63}
+ .hd{position:absolute;left:60px;right:120px;text-align:center;font:800 124px/.98 "Fraunces";letter-spacing:-.03em;text-shadow:0 6px 30px rgba(0,0,0,.65)}
+ .hd em{font-style:normal;color:#E9BE63}
+ .plq{position:absolute;left:70px;top:240px;padding:22px 40px 28px;background:#FAF6EE;color:#1B2A3A;border-radius:14px;box-shadow:0 22px 50px rgba(0,0,0,.45);opacity:0}
+ .plq u{display:block;text-decoration:none;font:500 32px/1 "IBM Plex Mono";letter-spacing:.09em;margin-bottom:14px} .plq b{display:block;font:700 82px/1 "Fraunces";letter-spacing:-.02em;white-space:nowrap}
+ .stp{position:absolute;padding:14px 34px 18px;border:10px solid;border-radius:20px;font:900 88px/1 "Hanken Grotesk";letter-spacing:.02em;opacity:0;background:rgba(250,246,238,.94)}
+ .p3{position:absolute;perspective:1500px} .p3 .in{position:absolute;inset:0;border-radius:36px;overflow:hidden;border:8px solid #FAF6EE;box-shadow:0 50px 90px rgba(0,0,0,.55);background:#000}
+ .p3 .in>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ .chip{position:absolute;padding:16px 34px 20px;border-radius:18px;background:#C9973B;color:#1B2A3A;font:900 72px/1 "Hanken Grotesk";white-space:nowrap;box-shadow:0 18px 40px rgba(0,0,0,.3);opacity:0}
+ .pz{position:absolute;text-align:center;opacity:0} .pz b{display:block;font:800 250px/.95 "Fraunces";letter-spacing:-.05em;color:#E9BE63} .pz i{display:block;margin-top:18px;font:700 50px/1.1 "Hanken Grotesk";color:#FAF6EE}
+</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="33.7" data-width="1080" data-height="1920" data-motion-blur="on">
+<div class="sc" id="s1"><div class="fill" id="s1-p" style="transform-origin:50% 45%"><video id="s1-v" class="clip" src="assets/video/bagno.mp4" data-start="0.00" data-duration="0.52" data-media-start="0.9" data-track-index="1" muted playsinline></video></div><div class="low"></div></div>
+<div class="sc" id="s2"><div class="fill" id="s2-p" style="transform-origin:50% 45%"><video id="s2-v" class="clip" src="assets/video/auto.mp4" data-start="0.47" data-duration="0.52" data-media-start="0.6" data-track-index="0" muted playsinline></video></div><div class="low"></div></div>
+<div class="sc" id="s3"><div class="fill" id="s3-p" style="transform-origin:50% 45%"><video id="s3-v" class="clip" src="assets/video/letto.mp4" data-start="0.94" data-duration="0.52" data-media-start="1.8" data-track-index="1" muted playsinline></video></div><div class="low"></div></div>
+<div class="sc" id="s4"><div class="fill" id="s4-p" style="transform-origin:50% 45%"><video id="s4-v" class="clip" src="assets/video/cucina.mp4" data-start="1.41" data-duration="0.52" data-media-start="0.5" data-track-index="0" muted playsinline></video></div><div class="low"></div></div>
+<div class="hd" id="h0" style="top:1120px;font-size:126px">Quanti uffici<br>hai cambiato<br><em>quest’anno?</em></div>
+<div class="sc" id="s5"><div class="fill" id="s5-p" style="transform-origin:50% 45%"><video id="s5-v" class="clip" src="assets/video/letto.mp4" data-start="1.88" data-duration="4.42" data-media-start="0" data-track-index="1" muted playsinline></video></div><div class="low"></div><div class="hi" style="opacity:.55"></div></div>
+<div class="plq" id="q1"><u>UFFICIO N. 1</u><b>Il letto</b></div>
+<div class="stp" id="b1" style="left:430px;top:1130px;color:#B4302A;border-color:#B4302A">BOCCIATO</div>
+<div class="cp" id="c6" style="top:1420px">Comodo.</div>
+<div class="cp" id="c7" style="top:1420px">Ma dopo 10 minuti <em>dormi</em>.</div>
+<div class="sc" id="s8"><div class="fill" id="s8-p" style="transform-origin:50% 45%"><video id="s8-v" class="clip" src="assets/video/cucina.mp4" data-start="6.00" data-duration="3.25" data-media-start="0" data-track-index="0" muted playsinline></video></div><div class="low"></div><div class="hi" style="opacity:.55"></div></div>
+<div class="plq" id="q2"><u>UFFICIO N. 2</u><b>La cucina</b></div>
+<div class="stp" id="b2" style="left:120px;top:1130px;color:#B4302A;border-color:#B4302A">BOCCIATO</div>
+<div class="cp" id="c9" style="top:1420px">Tra i <em>piatti</em> da lavare.</div>
+<div class="sc" id="s10"><div class="fill" id="s10-p" style="transform-origin:50% 45%"><video id="s10-v" class="clip" src="assets/video/bagno.mp4" data-start="8.95" data-duration="4.07" data-media-start="0" data-track-index="0" muted playsinline></video></div><div class="low"></div><div class="hi" style="opacity:.55"></div></div>
+<div class="plq" id="q3"><u>UFFICIO N. 3</u><b>Il bagno</b></div>
+<div class="stp" id="b3" style="left:430px;top:1130px;color:#B4302A;border-color:#B4302A">BOCCIATO</div>
+<div class="cp" id="c11" style="top:1420px">L’unica stanza</div>
+<div class="cp" id="c12" style="top:1420px">dove <em>nessuno ti chiama</em>.</div>
+<div class="sc" id="s13"><div class="fill" id="s13-p" style="transform-origin:50% 45%"><video id="s13-v" class="clip" src="assets/video/auto.mp4" data-start="12.72" data-duration="3.13" data-media-start="0" data-track-index="1" muted playsinline></video></div><div class="low"></div><div class="hi" style="opacity:.55"></div></div>
+<div class="plq" id="q4"><u>UFFICIO N. 4</u><b>La macchina</b></div>
+<div class="stp" id="b4" style="left:110px;top:1130px;color:#B4302A;border-color:#B4302A">BOCCIATO</div>
+<div class="cp" id="c14" style="top:1420px">Per una telefonata <em>in pace</em>.</div>
+<div class="sc" id="s15"><div class="fill" id="s15-p" style="transform-origin:50% 45%"><video id="s15-v" class="clip" src="assets/video/vero.mp4" data-start="15.55" data-duration="4.75" data-media-start="0" data-track-index="1" muted playsinline></video></div><div class="low"></div><div class="hi" style="opacity:.35"></div></div>
+<div class="plq" id="q5" style="background:#C9973B"><u>UFFICIO N. 5</u><b>Quello vero</b></div>
+<div class="cp" id="c16" style="top:1420px">Nel <em>2027</em></div>
+<div class="cp" id="c17" style="top:1420px">prendine uno <em>vero</em>.</div>
+<div class="cp" id="c18" style="top:1420px">Solo quando <em>ti serve</em>.</div>
+<div class="stp" id="b5" style="left:400px;top:1160px;color:#2F6B45;border-color:#2F6B45">PROMOSSO</div>
+<div class="sc" id="s19"><div class="blur" style="background-image:url(assets/img/sala.jpg)"></div><div class="low"></div><div class="p3" style="left:70px;top:250px;width:940px;height:705px"><div class="in" id="p1"><img id="p1-m" src="assets/img/sala.jpg"></div></div></div>
+<div class="cp" id="c20" style="top:1130px">Una scrivania in centro<br>ad <em>Alessandria</em>.</div>
+<div class="pz" id="e1" style="left:60px;top:1040px;width:470px"><b>€20</b><i>la giornata intera</i></div><div class="pz" id="e2" style="left:530px;top:1040px;width:470px"><b>€10</b><i>mezza giornata</i></div>
+<div class="sc" id="s21"><div class="blur" style="background-image:url(assets/img/stampa.jpg)"></div><div class="low"></div><div class="p3" style="left:70px;top:250px;width:940px;height:705px"><div class="in" id="p2"><img id="p2-m" src="assets/img/stampa.jpg"></div></div></div>
+<div class="chip" id="k1" style="left:120px;top:1080px">Wi-Fi in fibra</div><div class="chip" id="k2" style="left:300px;top:1220px;background:#FAF6EE">Stampe comprese</div>
+<div class="sc" id="s22"><div class="blur" style="background-image:url(assets/img/esterno.jpg)"></div><div class="p3" style="left:275px;top:235px;width:530px;height:1087px"><div id="ph" style="position:absolute;inset:0;border-radius:78px;background:#0c0f14;box-shadow:0 50px 100px rgba(0,0,0,.6),inset 0 0 0 3px #59626f"><div style="position:absolute;inset:14px;border-radius:66px;overflow:hidden"><img src="assets/img/site-bagnarino.jpg" style="position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 0"><i id="tap" style="position:absolute;left:112px;top:620px;width:120px;height:120px;border-radius:50%;border:8px solid #FAF6EE;background:rgba(250,246,238,.25);opacity:0"></i></div></div></div></div>
+<div class="cp" id="c23" style="top:1380px">Bagnarino Coworking</div>
+<div class="cp" id="c24" style="top:1380px">Prenota dal <em>link in bio</em></div>
+<div class="sc" id="s25"><div class="fill" style="background:#111922"></div><img id="lg" src="assets/img/logo-chiaro.svg" style="position:absolute;left:140px;top:500px;width:800px"><div style="position:absolute;left:60px;right:60px;top:800px;text-align:center;font:600 58px/1.1 'Fraunces'">Il tuo ufficio, quando ti serve.</div><div style="position:absolute;left:0;right:0;top:920px;text-align:center;font:500 36px/1 'IBM Plex Mono';letter-spacing:.08em">CORSO LAMARMORA 46 · ALESSANDRIA</div><div style="position:absolute;left:0;right:0;top:1020px;text-align:center"><b style="display:inline-block;padding:18px 40px 22px;border-radius:18px;background:#C9973B;color:#1B2A3A;font:900 70px/1 'Hanken Grotesk'">Prenota dal link in bio</b></div><div style="position:absolute;left:0;right:0;top:1190px;text-align:center;font:500 40px/1 'IBM Plex Mono'">WhatsApp 347 224 9457</div></div>
+<audio id="vo" src="assets/audio/vo.mp3" data-start="0" data-duration="33.65" data-volume="1" data-track-index="10"></audio><audio id="bed" src="assets/audio/bed.mp3" data-start="0" data-duration="33.65" data-volume="0.11" data-track-index="11"></audio><audio id="fx0" src="assets/sfx/stamp.mp3" data-start="5.46" data-duration="0.5" data-volume="0.07" data-track-index="12"></audio>
+<audio id="fx1" src="assets/sfx/stamp.mp3" data-start="8.46" data-duration="0.5" data-volume="0.07" data-track-index="13"></audio>
+<audio id="fx2" src="assets/sfx/stamp.mp3" data-start="12.21" data-duration="0.5" data-volume="0.07" data-track-index="14"></audio>
+<audio id="fx3" src="assets/sfx/stamp.mp3" data-start="15.11" data-duration="0.5" data-volume="0.07" data-track-index="15"></audio>
+<audio id="fx4" src="assets/sfx/stamp.mp3" data-start="19.26" data-duration="0.5" data-volume="0.07" data-track-index="12"></audio>
+<audio id="fx5" src="assets/sfx/click-soft.mp3" data-start="22.42" data-duration="0.35" data-volume="0.1" data-track-index="13"></audio>
+<audio id="fx6" src="assets/sfx/click-soft.mp3" data-start="23.74" data-duration="0.35" data-volume="0.1" data-track-index="14"></audio>
+<audio id="fx7" src="assets/sfx/click-soft.mp3" data-start="30.85" data-duration="0.35" data-volume="0.12" data-track-index="15"></audio>
+<audio id="fx8" src="assets/sfx/ding.mp3" data-start="31.75" data-duration="0.9" data-volume="0.035" data-track-index="12"></audio>
+</div><script>window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});
+tl.set("#s1",{opacity:1},0.00);
+tl.set("#s1",{opacity:0},0.52);
+tl.fromTo("#s1-p",{scale:1.12},{scale:1.2,duration:0.52,ease:"none"},0.00);
+tl.set("#s2",{opacity:1},0.47);
+tl.set("#s2",{opacity:0},0.99);
+tl.fromTo("#s2-p",{scale:1.12},{scale:1.2,duration:0.52,ease:"none"},0.47);
+tl.set("#s3",{opacity:1},0.94);
+tl.set("#s3",{opacity:0},1.46);
+tl.fromTo("#s3-p",{scale:1.12},{scale:1.2,duration:0.52,ease:"none"},0.94);
+tl.set("#s4",{opacity:1},1.41);
+tl.set("#s4",{opacity:0},1.93);
+tl.fromTo("#s4-p",{scale:1.12},{scale:1.2,duration:0.52,ease:"none"},1.41);
+tl.fromTo("#h0",{scale:1.06},{scale:1,duration:.3,ease:"back.out(2)"},0);tl.set("#h0",{opacity:0},1.88);
+tl.set("#s5",{opacity:1},1.88);
+tl.fromTo("#s5",{x:1080},{x:0,duration:0.3,ease:"expo.out"},1.88);
+tl.set("#s5",{opacity:0},6.30);
+tl.fromTo("#s5-p",{scale:1.0},{scale:1.07,duration:4.42,ease:"none"},1.88);
+tl.fromTo("#q1",{opacity:0,y:-300,rotation:-2},{opacity:1,scale:1,x:0,y:0,rotation:-2,duration:.32,ease:"back.out(1.5)"},2.00);
+tl.set("#q1",{opacity:0},6.00);
+tl.fromTo("#b1",{opacity:0,scale:2.4,rotation:-17},{opacity:1,scale:1,rotation:-9,duration:.2,ease:"power4.in"},5.30);tl.set("#b1",{opacity:0},6.00);
+tl.fromTo("#c6",{opacity:0,y:26},{opacity:1,y:0,duration:.18,ease:"power2.out"},3.50);tl.set("#c6",{opacity:0},4.55);
+tl.fromTo("#c7",{opacity:0,y:26},{opacity:1,y:0,duration:.18,ease:"power2.out"},4.55);tl.set("#c7",{opacity:0},6.00);
+tl.set("#s8",{opacity:1},6.00);
+tl.fromTo("#s8",{x:-1080},{x:0,duration:0.3,ease:"expo.out"},6.00);
+tl.set("#s8",{opacity:0},9.25);
+tl.fromTo("#s8-p",{scale:1.0},{scale:1.07,duration:3.25,ease:"none"},6.00);
+tl.fromTo("#q2",{opacity:0,y:-300,rotation:-2},{opacity:1,scale:1,x:0,y:0,rotation:-2,duration:.32,ease:"back.out(1.5)"},6.12);
+tl.set("#q2",{opacity:0},8.95);
+tl.fromTo("#b2",{opacity:0,scale:2.4,rotation:-1},{opacity:1,scale:1,rotation:7,duration:.2,ease:"power4.in"},8.30);tl.set("#b2",{opacity:0},8.95);
+tl.fromTo("#c9",{opacity:0,y:26},{opacity:1,y:0,duration:.18,ease:"power2.out"},7.40);tl.set("#c9",{opacity:0},8.95);
+tl.set("#s10",{opacity:1},8.95);
+tl.fromTo("#s10",{x:1080},{x:0,duration:0.3,ease:"expo.out"},8.95);
+tl.set("#s10",{opacity:0},13.02);
+tl.fromTo("#s10-p",{scale:1.0},{scale:1.07,duration:4.07,ease:"none"},8.95);
+tl.fromTo("#q3",{opacity:0,y:-300,rotation:-2},{opacity:1,scale:1,x:0,y:0,rotation:-2,duration:.32,ease:"back.out(1.5)"},9.07);
+tl.set("#q3",{opacity:0},12.72);
+tl.fromTo("#b3",{opacity:0,scale:2.4,rotation:-15},{opacity:1,scale:1,rotation:-7,duration:.2,ease:"power4.in"},12.05);tl.set("#b3",{opacity:0},12.72);
+tl.fromTo("#c11",{opacity:0,y:26},{opacity:1,y:0,duration:.18,ease:"power2.out"},10.00);tl.set("#c11",{opacity:0},11.20);
+tl.fromTo("#c12",{opacity:0,y:26},{opacity:1,y:0,duration:.18,ease:"power2.out"},11.20);tl.set("#c12",{opacity:0},12.72);
+tl.set("#s13",{opacity:1},12.72);
+tl.fromTo("#s13",{x:-1080},{x:0,duration:0.3,ease:"expo.out"},12.72);
+tl.set("#s13",{opacity:0},15.85);
+tl.fromTo("#s13-p",{scale:1.0},{scale:1.07,duration:3.13,ease:"none"},12.72);
+tl.fromTo("#q4",{opacity:0,y:-300,rotation:-2},{opacity:1,scale:1,x:0,y:0,rotation:-2,duration:.32,ease:"back.out(1.5)"},12.84);
+tl.set("#q4",{opacity:0},15.55);
+tl.fromTo("#b4",{opacity:0,scale:2.4,rotation:0},{opacity:1,scale:1,rotation:8,duration:.2,ease:"power4.in"},14.95);tl.set("#b4",{opacity:0},15.55);
+tl.fromTo("#c14",{opacity:0,y:26},{opacity:1,y:0,duration:.18,ease:"power2.out"},13.55);tl.set("#c14",{opacity:0},15.55);
+tl.set("#s15",{opacity:1},15.55);
+tl.fromTo("#s15",{scale:1.5},{scale:1,duration:0.42,ease:"expo.out"},15.55);
+tl.set("#s15",{opacity:0},20.30);
+tl.fromTo("#s15-p",{scale:1.0},{scale:1.05,duration:4.75,ease:"none"},15.55);
+tl.fromTo("#q5",{opacity:0,y:-300,rotation:-2},{opacity:1,scale:1,x:0,y:0,rotation:-2,duration:.32,ease:"back.out(1.5)"},16.90);
+tl.set("#q5",{opacity:0},20.00);
+tl.fromTo("#c16",{opacity:0,y:26},{opacity:1,y:0,duration:.18,ease:"power2.out"},15.60);tl.set("#c16",{opacity:0},16.90);
+tl.fromTo("#c17",{opacity:0,y:26},{opacity:1,y:0,duration:.18,ease:"power2.out"},16.90);tl.set("#c17",{opacity:0},18.35);
+tl.fromTo("#c18",{opacity:0,y:26},{opacity:1,y:0,duration:.18,ease:"power2.out"},18.35);tl.set("#c18",{opacity:0},20.00);
+tl.fromTo("#b5",{opacity:0,scale:2.4,rotation:-15},{opacity:1,scale:1,rotation:-7,duration:.2,ease:"power4.in"},19.10);tl.set("#b5",{opacity:0},20.00);
+tl.fromTo("#p1",{rotationY:-48,rotationX:10,z:-450},{rotationY:-7.199999999999999,rotationX:2,z:0,duration:.5,ease:"expo.out"},20.00);tl.to("#p1",{rotationY:8,rotationX:-2,duration:5.05,ease:"sine.inOut"},20.50);tl.fromTo("#p1-m",{scale:1.03},{scale:1.15,duration:5.55,ease:"none"},20.00);
+tl.set("#s19",{opacity:1},20.00);
+tl.fromTo("#s19",{y:1920},{y:0,duration:0.36,ease:"expo.out"},20.00);
+tl.set("#s19",{opacity:0},25.85);
+tl.fromTo("#c20",{opacity:0,y:26},{opacity:1,y:0,duration:.18,ease:"power2.out"},20.10);tl.set("#c20",{opacity:0},22.40);
+tl.fromTo("#e1",{opacity:0,scale:.4,rotation:0},{opacity:1,scale:1,x:0,y:0,rotation:0,duration:.32,ease:"back.out(2)"},22.40);
+tl.set("#e1",{opacity:0},25.55);
+tl.fromTo("#e2",{opacity:0,scale:.4,rotation:0},{opacity:1,scale:1,x:0,y:0,rotation:0,duration:.32,ease:"back.out(2)"},23.72);
+tl.set("#e2",{opacity:0},25.55);
+tl.fromTo("#p2",{rotationY:48,rotationX:10,z:-450},{rotationY:7.199999999999999,rotationX:2,z:0,duration:.5,ease:"expo.out"},25.55);tl.to("#p2",{rotationY:-8,rotationX:-2,duration:1.95,ease:"sine.inOut"},26.05);tl.fromTo("#p2-m",{scale:1.03},{scale:1.15,duration:2.45,ease:"none"},25.55);
+tl.set("#s21",{opacity:1},25.55);
+tl.fromTo("#s21",{x:1080},{x:0,duration:0.3,ease:"expo.out"},25.55);
+tl.set("#s21",{opacity:0},28.30);
+tl.fromTo("#k1",{opacity:0,scale:.4,rotation:-2},{opacity:1,scale:1,x:0,y:0,rotation:-2,duration:.32,ease:"back.out(2)"},25.70);
+tl.set("#k1",{opacity:0},28.00);
+tl.fromTo("#k2",{opacity:0,scale:.4,rotation:2},{opacity:1,scale:1,x:0,y:0,rotation:2,duration:.32,ease:"back.out(2)"},27.00);
+tl.set("#k2",{opacity:0},28.00);
+tl.set("#s22",{opacity:1},28.00);
+tl.fromTo("#s22",{y:1920},{y:0,duration:0.36,ease:"expo.out"},28.00);
+tl.set("#s22",{opacity:0},32.05);
+tl.fromTo("#ph",{rotationY:-60,rotationX:12,z:-300},{rotationY:-12,rotationX:4,z:0,duration:.6,ease:"expo.out"},28.00);tl.to("#ph",{rotationY:8,rotationX:0,duration:3.15,ease:"sine.inOut"},28.60);tl.fromTo("#tap",{opacity:0,scale:1.6},{opacity:1,scale:.7,duration:.14},30.75);tl.to("#tap",{opacity:0,scale:1.5,duration:.3},30.89);
+tl.fromTo("#c23",{opacity:0,y:26},{opacity:1,y:0,duration:.18,ease:"power2.out"},28.10);tl.set("#c23",{opacity:0},30.30);
+tl.fromTo("#c24",{opacity:0,y:26},{opacity:1,y:0,duration:.18,ease:"power2.out"},30.30);tl.set("#c24",{opacity:0},31.75);
+tl.set("#s25",{opacity:1},31.75);
+tl.fromTo("#lg",{scale:.94},{scale:1,duration:.4,ease:"back.out(2)"},31.75);
+window.__timelines["main"]=tl;</script></body></html>

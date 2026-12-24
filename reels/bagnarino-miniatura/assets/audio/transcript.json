@@ -1,0 +1,470 @@
+[
+  {
+    "text": "Quando",
+    "start": 0.49,
+    "end": 0.57,
+    "id": "w0"
+  },
+  {
+    "text": "lavori",
+    "start": 0.57,
+    "end": 1.11,
+    "id": "w1"
+  },
+  {
+    "text": "da",
+    "start": 1.2,
+    "end": 1.32,
+    "id": "w2"
+  },
+  {
+    "text": "casa,",
+    "start": 1.32,
+    "end": 1.9,
+    "id": "w3"
+  },
+  {
+    "text": "le",
+    "start": 1.9,
+    "end": 2.07,
+    "id": "w4"
+  },
+  {
+    "text": "cose",
+    "start": 2.08,
+    "end": 2.41,
+    "id": "w5"
+  },
+  {
+    "text": "di",
+    "start": 2.46,
+    "end": 2.63,
+    "id": "w6"
+  },
+  {
+    "text": "casa",
+    "start": 2.63,
+    "end": 2.89,
+    "id": "w7"
+  },
+  {
+    "text": "diventano",
+    "start": 3.09,
+    "end": 3.81,
+    "id": "w8"
+  },
+  {
+    "text": "enormi,",
+    "start": 3.81,
+    "end": 4.56,
+    "id": "w9"
+  },
+  {
+    "text": "i",
+    "start": 4.56,
+    "end": 4.64,
+    "id": "w10"
+  },
+  {
+    "text": "piatti",
+    "start": 4.8,
+    "end": 5.1,
+    "id": "w11"
+  },
+  {
+    "text": "ti",
+    "start": 5.22,
+    "end": 5.29,
+    "id": "w12"
+  },
+  {
+    "text": "guardano,",
+    "start": 5.29,
+    "end": 6,
+    "id": "w13"
+  },
+  {
+    "text": "il",
+    "start": 6.46,
+    "end": 6.5,
+    "id": "w14"
+  },
+  {
+    "text": "bucato",
+    "start": 6.5,
+    "end": 7.18,
+    "id": "w15"
+  },
+  {
+    "text": "diventa",
+    "start": 7.35,
+    "end": 7.72,
+    "id": "w16"
+  },
+  {
+    "text": "una",
+    "start": 7.72,
+    "end": 7.93,
+    "id": "w17"
+  },
+  {
+    "text": "montagna",
+    "start": 8.21,
+    "end": 8.68,
+    "id": "w18"
+  },
+  {
+    "text": "e",
+    "start": 8.68,
+    "end": 8.75,
+    "id": "w19"
+  },
+  {
+    "text": "il",
+    "start": 8.75,
+    "end": 8.93,
+    "id": "w20"
+  },
+  {
+    "text": "gatto,",
+    "start": 8.93,
+    "end": 9.53,
+    "id": "w21"
+  },
+  {
+    "text": "il",
+    "start": 9.53,
+    "end": 9.68,
+    "id": "w22"
+  },
+  {
+    "text": "gatto",
+    "start": 9.74,
+    "end": 10.13,
+    "id": "w23"
+  },
+  {
+    "text": "ha",
+    "start": 10.13,
+    "end": 10.3,
+    "id": "w24"
+  },
+  {
+    "text": "deciso",
+    "start": 10.3,
+    "end": 10.82,
+    "id": "w25"
+  },
+  {
+    "text": "che",
+    "start": 10.82,
+    "end": 11.07,
+    "id": "w26"
+  },
+  {
+    "text": "il",
+    "start": 11.15,
+    "end": 11.25,
+    "id": "w27"
+  },
+  {
+    "text": "computer",
+    "start": 11.25,
+    "end": 11.99,
+    "id": "w28"
+  },
+  {
+    "text": "è",
+    "start": 11.99,
+    "end": 12.53,
+    "id": "w29"
+  },
+  {
+    "text": "suo.",
+    "start": 12.53,
+    "end": 13.4,
+    "id": "w30"
+  },
+  {
+    "text": "Adesso",
+    "start": 13.4,
+    "end": 13.94,
+    "id": "w31"
+  },
+  {
+    "text": "immagina",
+    "start": 13.94,
+    "end": 14.66,
+    "id": "w32"
+  },
+  {
+    "text": "una",
+    "start": 14.66,
+    "end": 14.93,
+    "id": "w33"
+  },
+  {
+    "text": "scrivania",
+    "start": 14.93,
+    "end": 15.75,
+    "id": "w34"
+  },
+  {
+    "text": "con",
+    "start": 15.76,
+    "end": 16.03,
+    "id": "w35"
+  },
+  {
+    "text": "sopra",
+    "start": 16.03,
+    "end": 16.46,
+    "id": "w36"
+  },
+  {
+    "text": "solo",
+    "start": 16.49,
+    "end": 16.85,
+    "id": "w37"
+  },
+  {
+    "text": "il",
+    "start": 16.85,
+    "end": 17.03,
+    "id": "w38"
+  },
+  {
+    "text": "tuo",
+    "start": 17.03,
+    "end": 17.3,
+    "id": "w39"
+  },
+  {
+    "text": "lavoro,",
+    "start": 17.3,
+    "end": 18.12,
+    "id": "w40"
+  },
+  {
+    "text": "è",
+    "start": 18.12,
+    "end": 18.21,
+    "id": "w41"
+  },
+  {
+    "text": "in",
+    "start": 18.21,
+    "end": 18.3,
+    "id": "w42"
+  },
+  {
+    "text": "centro",
+    "start": 18.34,
+    "end": 18.69,
+    "id": "w43"
+  },
+  {
+    "text": "ad",
+    "start": 18.77,
+    "end": 18.91,
+    "id": "w44"
+  },
+  {
+    "text": "Alessandria,",
+    "start": 18.91,
+    "end": 19.84,
+    "id": "w45"
+  },
+  {
+    "text": "in",
+    "start": 19.84,
+    "end": 20,
+    "id": "w46"
+  },
+  {
+    "text": "corso",
+    "start": 20.25,
+    "end": 20.41,
+    "id": "w47"
+  },
+  {
+    "text": "la",
+    "start": 20.41,
+    "end": 20.57,
+    "id": "w48"
+  },
+  {
+    "text": "marmora,",
+    "start": 20.57,
+    "end": 21.31,
+    "id": "w49"
+  },
+  {
+    "text": "c'è",
+    "start": 21.31,
+    "end": 21.48,
+    "id": "w50"
+  },
+  {
+    "text": "il",
+    "start": 21.65,
+    "end": 21.71,
+    "id": "w51"
+  },
+  {
+    "text": "wi-fi",
+    "start": 21.71,
+    "end": 22.11,
+    "id": "w52"
+  },
+  {
+    "text": "in",
+    "start": 22.11,
+    "end": 22.25,
+    "id": "w53"
+  },
+  {
+    "text": "fibra",
+    "start": 22.3,
+    "end": 22.68,
+    "id": "w54"
+  },
+  {
+    "text": "e",
+    "start": 22.68,
+    "end": 22.74,
+    "id": "w55"
+  },
+  {
+    "text": "se",
+    "start": 22.87,
+    "end": 22.9,
+    "id": "w56"
+  },
+  {
+    "text": "devi",
+    "start": 22.93,
+    "end": 23.19,
+    "id": "w57"
+  },
+  {
+    "text": "stampare",
+    "start": 23.27,
+    "end": 23.9,
+    "id": "w58"
+  },
+  {
+    "text": "stampi,",
+    "start": 23.9,
+    "end": 24.56,
+    "id": "w59"
+  },
+  {
+    "text": "è",
+    "start": 24.56,
+    "end": 24.65,
+    "id": "w60"
+  },
+  {
+    "text": "compreso,",
+    "start": 24.65,
+    "end": 25.56,
+    "id": "w61"
+  },
+  {
+    "text": "dieci",
+    "start": 25.56,
+    "end": 25.83,
+    "id": "w62"
+  },
+  {
+    "text": "euro",
+    "start": 25.92,
+    "end": 26.13,
+    "id": "w63"
+  },
+  {
+    "text": "la",
+    "start": 26.41,
+    "end": 26.46,
+    "id": "w64"
+  },
+  {
+    "text": "mezza",
+    "start": 26.46,
+    "end": 26.91,
+    "id": "w65"
+  },
+  {
+    "text": "giornata.",
+    "start": 26.91,
+    "end": 27.88,
+    "id": "w66"
+  },
+  {
+    "text": "Venti",
+    "start": 27.94,
+    "end": 28.19,
+    "id": "w67"
+  },
+  {
+    "text": "la",
+    "start": 28.19,
+    "end": 28.3,
+    "id": "w68"
+  },
+  {
+    "text": "giornata",
+    "start": 28.3,
+    "end": 28.73,
+    "id": "w69"
+  },
+  {
+    "text": "intera.",
+    "start": 28.73,
+    "end": 29.92,
+    "id": "w70"
+  },
+  {
+    "text": "Bagnarino",
+    "start": 29.92,
+    "end": 30.46,
+    "id": "w71"
+  },
+  {
+    "text": "co-working,",
+    "start": 30.46,
+    "end": 31.21,
+    "id": "w72"
+  },
+  {
+    "text": "prenota",
+    "start": 31.21,
+    "end": 31.68,
+    "id": "w73"
+  },
+  {
+    "text": "dal",
+    "start": 31.68,
+    "end": 31.84,
+    "id": "w74"
+  },
+  {
+    "text": "link",
+    "start": 31.84,
+    "end": 32.05,
+    "id": "w75"
+  },
+  {
+    "text": "in",
+    "start": 32.05,
+    "end": 32.33,
+    "id": "w76"
+  },
+  {
+    "text": "bio.",
+    "start": 32.33,
+    "end": 32.6,
+    "id": "w77"
+  }
+]

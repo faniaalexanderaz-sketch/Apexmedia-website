@@ -3854,3 +3854,53 @@ Via San Lorenzo 46, Alessandria. Tutti i giorni 9:30–22:30.
 Prenota su essenzadoriente.it
 ```
 Titolo: Prenota il tuo massaggio ad Alessandria · Pulsante: Prenota ora
+
+## 125. Bagnarino Coworking: quanti uffici hai cambiato quest'anno? · UFFICI (cliente Bagnarino)
+
+File: `bagnarino-uffici/renders/bagnarino-uffici-9x16.mp4`. Prezzi letti dal sito il 24/12/2026: da confermare con il titolare prima di pubblicare.
+
+```text
+Il letto, il tavolo della cucina, il bagno, la macchina. Se quest'anno hai lavorato ovunque tranne che in un ufficio, da noi trovi una scrivania vera, solo quando ti serve.
+
+20 € la giornata intera, 10 € la mezza giornata. Wi-Fi in fibra, stampe e scansioni comprese. Nessuna iscrizione, nessun contratto.
+
+Bagnarino Coworking, corso Lamarmora 46, Alessandria.
+Dal lunedì al venerdì, su prenotazione. Prenota dal link in bio.
+
+#coworking #alessandria #smartworking #partitaiva #ufficio
+```
+
+## 126. Bagnarino Coworking: quando lavori da casa, le cose diventano enormi · MINIATURA (cliente Bagnarino)
+
+File: `bagnarino-miniatura/renders/bagnarino-miniatura-9x16.mp4`.
+
+```text
+Quando lavori da casa i piatti ti guardano, il bucato diventa una montagna e il gatto decide che il computer è suo.
+
+Da Bagnarino Coworking sulla scrivania c'è solo il tuo lavoro. Siamo in centro ad Alessandria, con Wi-Fi in fibra e stampe comprese.
+
+10 € la mezza giornata, 20 € la giornata intera. Si paga in sede.
+
+Corso Lamarmora 46, Alessandria.
+Prenota dal link in bio.
+
+#coworking #alessandria #smartworking #lavorodacasa #gatti
+```
+
+## 127. Bagnarino Coworking: quanto costa un giorno d'ufficio ad Alessandria? · SCONTRINO (cliente Bagnarino)
+
+File: `bagnarino-scontrino/renders/bagnarino-scontrino-9x16.mp4`.
+
+```text
+Quanto costa un giorno d'ufficio ad Alessandria? 20 €, con tutto dentro.
+
+Scrivania in centro, Wi-Fi in fibra, presa elettrica, stampe e scansioni: comprese.
+Iscrizione e contratto: zero. Disdetta gratuita fino alle 20:00 del giorno prima.
+
+Mezza giornata 10 €. Dieci ingressi 180 €, validi 3 mesi. Si paga in sede, all'arrivo.
+
+Bagnarino Coworking, corso Lamarmora 46, Alessandria.
+Prenota dal link in bio.
+
+#coworking #alessandria #ufficio #freelance #partitaiva
+```
