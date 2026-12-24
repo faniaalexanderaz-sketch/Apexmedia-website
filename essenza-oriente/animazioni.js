@@ -29,6 +29,8 @@
     var tit = hero.querySelector('#headline');
     var te = gsap.timeline({ defaults: { ease: MOLLA }, onStart: function () { root.classList.remove('anim-attesa'); } });
     gsap.set(hero.querySelectorAll('.hero-copy > *'), { opacity: 1 });
+    /* SplitText conta anche gli a capo nascosti dal CSS: si tolgono prima */
+    tit.querySelectorAll('br').forEach(function (br) { if (getComputedStyle(br).display === 'none') br.remove(); });
     if (haSplit) te.from(SplitText.create(tit, { aria: 'none', type: 'lines', mask: 'lines', linesClass: 'riga-split' }).lines, { yPercent: 110, duration: 1.2, stagger: .1 }, 0);
     te.from(hero.querySelector('.eroe-statua'), { y: 90, opacity: 0, duration: 1.5, clearProps: 'transform,opacity' }, .05);
     te.from(hero.querySelectorAll('h1 small, .hero-copy > *:not(h1), .eroe-schede'), { opacity: 0, y: 20, duration: .9, stagger: .07, clearProps: 'transform,opacity' }, .45);
