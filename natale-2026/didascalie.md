@@ -1,6 +1,6 @@
 # Natale 2026 · Apex Media
 
-Foto: lo studio vero (`foto-studio-2`, `foto-studio-3`) addobbato per Natale con Higgsfield (Seedream 5.5): stessa stanza, stesso logo, aggiunti albero, luci e neve fuori.
+Foto: lo studio vero (`foto-studio-2`, `foto-studio-3`) addobbato per Natale con Higgsfield (Seedream 5.5): stessa stanza, stesso logo. Indicazione di Alex (25/12): albero solo all'ingresso, nello studio solo decorazioni leggere (lucine, stella di Natale, regali). Carosello da pubblicare il 25 dicembre.
 
 ## Storie (1080×1920, `storie/png/`)
 
@@ -38,3 +38,12 @@ Grazie a chi ci ha scelto quest'anno. Buone feste 🎁
 
 ## Testo alternativo
 Lo studio di Apex Media addobbato per Natale: albero con luci calde accanto al logo illuminato, scrivanie con regali e neve fuori dalle finestre.
+
+## Auguri ai clienti (`auguri-clienti/png/auguri-natale-apex-media.png`, 1080×1350)
+
+Immagine unica da mandare su WhatsApp ai clienti (e a Jenny). Niente vendita: solo auguri e grazie.
+
+Messaggio da mandare insieme:
+```
+Buon Natale! 🎄 Grazie per aver lavorato con noi quest'anno e per la fiducia. Ti auguro feste serene: ci sentiamo a gennaio per far crescere ancora la tua attività.
+```
