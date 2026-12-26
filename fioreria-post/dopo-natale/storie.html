@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Antica Fioreria del Centro · Storie "Buone feste"</title>
+<style>
+  @font-face { font-family: "Fraunces"; font-weight: 100 900; src: url(fonts/fraunces-latin-full-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Fraunces"; font-style: italic; font-weight: 100 900; src: url(fonts/fraunces-latin-full-italic.woff2) format("woff2"); }
+  @font-face { font-family: "Figtree"; font-weight: 300 900; src: url(fonts/figtree-latin-wght-normal.woff2) format("woff2"); }
+  :root { --bosco: #1F3428; --rosso: #9E2B2E; --oro: #D8BC74; --avorio: #F4F1E8; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #222; }
+  .slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; margin-bottom: 40px;
+    color: var(--avorio); font-family: "Figtree", sans-serif; background: var(--bosco); }
+  .slide > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .velo { position: absolute; inset: 0; background:
+      linear-gradient(to top, rgba(22,36,28,.95) 0%, rgba(22,36,28,.9) 30%, rgba(22,36,28,.55) 44%, rgba(22,36,28,0) 58%),
+      linear-gradient(to bottom, rgba(22,36,28,.6) 0, rgba(22,36,28,0) 220px); }
+  .marchio { position: absolute; top: 62px; left: 84px; right: 84px; display: flex; justify-content: space-between; align-items: center; }
+  .marchio b { font-family: "Fraunces", serif; font-weight: 500; font-size: 30px; letter-spacing: .01em; }
+  .marchio b i { color: var(--oro); }
+  .marchio span { font-size: 20px; letter-spacing: .2em; text-transform: uppercase; opacity: .85; }
+  .blocco { position: absolute; left: 84px; right: 84px; bottom: 100px; }
+  .eye { display: inline-flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 600; letter-spacing: .22em;
+    text-transform: uppercase; color: var(--oro); margin-bottom: 26px; }
+  .eye::before { content: ""; width: 54px; height: 2px; background: var(--oro); }
+  h1 { font-family: "Fraunces", serif; font-weight: 500; font-size: 104px; line-height: 1; letter-spacing: -0.015em; }
+  h1 em { font-style: italic; font-weight: 400; color: var(--oro); }
+  p { margin-top: 30px; font-size: 34px; line-height: 1.4; color: rgba(244,241,232,.9); max-width: 900px; }
+  .sito { margin-top: 40px; display: inline-block; background: var(--rosso); color: var(--avorio);
+    font-weight: 700; font-size: 36px; padding: 24px 34px; border-radius: 999px; letter-spacing: .01em; }
+  .riga { margin-top: 24px; font-size: 26px; color: rgba(244,241,232,.8); }
+  
+  .slide { height: 1920px; }
+  .marchio { top: 230px; }
+  .blocco { bottom: 420px; }
+  h1 { font-size: 128px; }
+  p { font-size: 40px; }
+  .eye { font-size: 26px; }
+  .velo { background:
+      linear-gradient(to top, rgba(22,36,28,.35) 0%, rgba(22,36,28,.85) 18%, rgba(22,36,28,.9) 36%, rgba(22,36,28,.5) 50%, rgba(22,36,28,0) 62%),
+      linear-gradient(to bottom, rgba(22,36,28,.6) 0, rgba(22,36,28,0) 420px); }
+  .freccia { margin-top: 44px; font-size: 32px; font-weight: 600; color: var(--oro); }
+  #s3 .blocco { bottom: 560px; }
+</style>
+</head>
+<body>
+
+<section class="slide" id="s1">
+  <img src="foto/negozio-sala.jpg" alt="">
+  <div class="velo"></div>
+  <div class="marchio"><b>Antica Fioreria <i>del Centro</i></b><span>Alessandria</span></div>
+  <div class="blocco">
+    <div class="eye">Dopo Natale</div>
+    <h1>Buone<br><em>feste.</em></h1>
+    <p>Speriamo che abbiate passato un Natale sereno. Grazie a chi ha scelto i nostri fiori.</p>
+  </div>
+</section>
+
+<section class="slide" id="s2">
+  <img src="foto/stelle-orchidee.jpg" alt="">
+  <div class="velo"></div>
+  <div class="marchio"><b>Antica Fioreria <i>del Centro</i></b><span>Alessandria</span></div>
+  <div class="blocco">
+    <div class="eye">Le feste continuano</div>
+    <h1>Per Capodanno<br><em>e l'Epifania.</em></h1>
+    <p>Stelle di Natale, orchidee e composizioni pronte da regalare.</p>
+  </div>
+</section>
+
+<section class="slide" id="s3">
+  <img src="foto/stelle-ingresso.jpg" alt="">
+  <div class="velo"></div>
+  <div class="marchio"><b>Antica Fioreria <i>del Centro</i></b><span>Alessandria</span></div>
+  <div class="blocco">
+    <div class="eye">Ordina</div>
+    <h1>Scegli online,<br><em>ci pensiamo noi.</em></h1>
+    <div class="sito">anticafioreriadelcentro.it</div>
+    <div class="freccia">Tocca il link qui sotto ↓</div>
+  </div>
+</section>
+
+</body>
+</html>

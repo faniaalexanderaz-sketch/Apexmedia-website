@@ -26,3 +26,9 @@ Buone feste e felice anno nuovo! ✨
 
 ## Testo alternativo
 L'interno di Antica Fioreria del Centro ad Alessandria a Natale: stelle di Natale rosse, rosa e bianche, orchidee e composizioni su tavoli con tessuti dorati.
+
+## Storie (1080×1920, `png/storia-*.png`)
+
+1. Buone *feste.* Grazie a chi ha scelto i nostri fiori.
+2. Per Capodanno *e l'Epifania.* (aggiungi lo sticker "Domanda": "Cosa regali a Capodanno?" oppure lascia così)
+3. Scegli online, *ci pensiamo noi.* Aggiungi lo sticker **Link** sotto la scritta "Tocca il link qui sotto" con https://anticafioreriadelcentro.it e testo "ORDINA ONLINE".
