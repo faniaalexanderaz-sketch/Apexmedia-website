@@ -3904,3 +3904,44 @@ Prenota dal link in bio.
 
 #coworking #alessandria #ufficio #freelance #partitaiva
 ```
+
+## 128. Essenza d'Oriente: togli una scarpa e prova questi 3 punti · PIEDE (cliente Essenza d'Oriente)
+
+File: `essenza-piede/renders/essenza-piede-9x16.mp4`.
+
+```text
+Togli una scarpa e prova questi tre punti mentre guardi il video.
+
+L'alluce, il centro sotto i cuscinetti, il tallone. Secondo la riflessologia corrispondono alla testa, al plesso solare e alla zona lombare.
+
+Da Essenza d'Oriente ci pensiamo noi, per 40 minuti. Ti togli solo le scarpe.
+Riflessologia plantare, 40 minuti: 35 €. Prenoti online e paghi in sede.
+
+Via San Lorenzo 46, Alessandria. Tutti i giorni dalle 9:30 alle 22:30.
+
+Trattamento olistico per il benessere, non è una prestazione sanitaria.
+
+#riflessologiaplantare #alessandria #massaggi #benessere #relax
+```
+
+## 129. Essenza d'Oriente: che pressione vuoi, 1, 2 o 3? · PRESSIONE (cliente Essenza d'Oriente)
+
+File: `essenza-pressione/renders/essenza-pressione-9x16.mp4`.
+
+```text
+Leggera, media o decisa: tu che pressione scegli?
+
+1. Mani piatte, olio e movimenti lenti.
+2. I pollici scendono lungo la schiena.
+3. Il pugno lavora tra collo e spalla.
+
+Non ce n'è una giusta, c'è la tua: ce la dici quando arrivi.
+
+Massaggio cervicale e schiena con oli essenziali, 60 minuti: 60 €. Prenoti online e paghi in sede.
+
+Essenza d'Oriente, via San Lorenzo 46, Alessandria. Tutti i giorni dalle 9:30 alle 22:30.
+
+Trattamento olistico per il benessere, non è una prestazione sanitaria.
+
+#massaggio #alessandria #cervicale #massaggioschiena #relax
+```

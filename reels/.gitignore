@@ -7,3 +7,8 @@ _engine4/models/raw/
 **/assets/vendor/models.js
 **/renders/work-*/
 **/renders/*-preview.mp4
+# real footage of clients: this repository is public, so clips and finished videos stay out until consent is confirmed
+essenza-piede/assets/video/
+essenza-pressione/assets/video/
+essenza-piede/renders/
+essenza-pressione/renders/
