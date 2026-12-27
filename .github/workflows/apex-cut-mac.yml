@@ -26,13 +26,13 @@ jobs:
         run: npm ci
       - name: ffmpeg e ffprobe dentro l'app
         run: |
-          mkdir -p risorse/bin && cd risorse/bin
-          curl -fsSL -o ffmpeg.zip https://evermeet.cx/ffmpeg/getrelease/ffmpeg/zip
-          curl -fsSL -o ffprobe.zip https://evermeet.cx/ffmpeg/getrelease/ffprobe/zip
-          unzip -o ffmpeg.zip && unzip -o ffprobe.zip && rm -f *.zip
-          chmod +x ffmpeg ffprobe
-          ./ffmpeg -version | head -1
-          ./ffprobe -version | head -1
+          npm install --no-save ffmpeg-static ffprobe-static
+          mkdir -p risorse/bin
+          cp node_modules/ffmpeg-static/ffmpeg risorse/bin/ffmpeg
+          cp node_modules/ffprobe-static/bin/darwin/x64/ffprobe risorse/bin/ffprobe
+          chmod +x risorse/bin/ffmpeg risorse/bin/ffprobe
+          risorse/bin/ffmpeg -version | head -1
+          risorse/bin/ffprobe -version | head -1
       - name: Prove veloci
         run: npx vitest run
       - name: Costruzione
