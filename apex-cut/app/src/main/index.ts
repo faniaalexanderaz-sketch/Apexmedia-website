@@ -1,5 +1,6 @@
 // Processo principale: apre la finestra, tiene vivo il motore e fa passare solo i messaggi previsti.
 import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, safeStorage, session, shell, systemPreferences, utilityProcess, type IpcMainInvokeEvent, type MenuItemConstructorOptions, type UtilityProcess } from "electron";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -40,6 +41,47 @@ function percorsoProgrammi(): string {
   const extra = [path.join(cartellaRisorse(), "bin"), ...(MAC ? ["/usr/local/bin", "/opt/homebrew/bin"] : [])];
   return [...extra, ...(process.env["PATH"] ?? "").split(path.delimiter)].filter((v, i, a) => v && a.indexOf(v) === i).join(path.delimiter);
 }
+
+// ---------- password all'apertura ----------
+// Finche' non scrivo la password giusta, la finestra non puo' chiedere niente al motore e il motore non riceve
+// ne' la chiave di Claude ne' l'accesso a Higgsfield. Su disco c'e' solo l'impronta della password (scrypt), mai la password.
+
+// nelle prove automatiche (app non installata, cartella dati a parte) il blocco c'e' solo se lo chiedo
+const BLOCCO_ATTIVO = app.isPackaged || !process.env["APEX_CUT_DATI"] || process.env["APEX_CUT_BLOCCO"] === "1";
+const fileAccesso = (): string => path.join(app.getPath("userData"), "accesso.json");
+let sbloccata = !BLOCCO_ATTIVO;
+let sbagli = 0;
+let fermaFino = 0;
+
+function improntaDi(password: string, sale: Buffer): Promise<Buffer> {
+  return new Promise((ok, no) => crypto.scrypt(password.normalize("NFKC"), sale, 32, { N: 32768, r: 8, p: 1, maxmem: 128 * 1024 * 1024 }, (e, k) => (e ? no(e) : ok(k))));
+}
+function leggiAccesso(): { sale: Buffer; impronta: Buffer } | null {
+  try {
+    const d = JSON.parse(fs.readFileSync(fileAccesso(), "utf8")) as { sale?: unknown; impronta?: unknown };
+    if (typeof d.sale !== "string" || typeof d.impronta !== "string") return null;
+    const sale = Buffer.from(d.sale, "base64"), impronta = Buffer.from(d.impronta, "base64");
+    return sale.length === 16 && impronta.length === 32 ? { sale, impronta } : null;
+  } catch { return null; }
+}
+function statoAccesso(): { stato: "aperta" | "bloccata" | "da-creare"; attesa: number } {
+  if (sbloccata) return { stato: "aperta", attesa: 0 };
+  return { stato: leggiAccesso() ? "bloccata" : "da-creare", attesa: Math.max(0, Math.ceil((fermaFino - Date.now()) / 1000)) };
+}
+/** Dopo la password giusta: il motore riceve i segreti e la finestra puo' lavorare. */
+function apriTutto(): void {
+  sbloccata = true; sbagli = 0; fermaFino = 0;
+  consegnaSegreti();
+}
+function consegnaSegreti(): void {
+  const m = motore;
+  if (!m || !sbloccata) return;
+  void motorePronto.then(() => {
+    void caricaChiave().then((chiave) => { if (motore === m) m.postMessage({ chiave }); });
+    void Promise.all([caricaHiggsfield(), portachiaviVero()]).then(([segreti, protetto]) => { if (motore === m) m.postMessage({ higgsfield: { segreti, protetto } }); });
+  });
+}
+const BLOCCATA: Risposta = { ok: false, errore: { messaggio: "Apex Cut è bloccata.", cosaFare: "Scrivi la password per aprirla." } };
 
 // ---------- chiave API ----------
 // La chiave sta su disco solo cifrata dal Portachiavi di macOS (safeStorage). In chiaro esiste soltanto in memoria:
@@ -155,9 +197,8 @@ function avviaMotore(): void {
   motore = figlio;
   figlio.on("message", (m: { pronto?: boolean; evento?: Evento; id?: number; risposta?: Risposta; apri?: unknown; segreti?: unknown }) => {
     if (m.pronto) {
-      void caricaChiave().then((chiave) => { if (motore === figlio) figlio.postMessage({ chiave }); });
-      void Promise.all([caricaHiggsfield(), portachiaviVero()]).then(([segreti, protetto]) => { if (motore === figlio) figlio.postMessage({ higgsfield: { segreti, protetto } }); });
-      return pronto();
+      pronto();
+      return consegnaSegreti();
     }
     if ("apri" in m) return apriAccessoHiggsfield(m.apri);
     if ("segreti" in m) return void salvaHiggsfield(typeof m.segreti === "string" && m.segreti.length < 200_000 ? m.segreti : null);
@@ -316,16 +357,65 @@ function chiudiLaRete(): void {
 // ---------- messaggi dalla finestra ----------
 
 function registraMessaggi(): void {
+  ipcMain.handle("apex:accesso", async (e, grezzo: unknown): Promise<Risposta> => {
+    if (!daLaFinestra(e)) return { ok: false, errore: { messaggio: "Richiesta non valida.", cosaFare: null } };
+    const r = grezzo as { azione?: unknown; password?: unknown } | null;
+    const password = typeof r?.password === "string" ? r.password : "";
+    if (r?.azione === "stato") return { ok: true, dati: statoAccesso() };
+    if (sbloccata) return { ok: true, dati: statoAccesso() };
+    if (r?.azione === "crea") {
+      if (leggiAccesso()) return { ok: false, errore: { messaggio: "La password c'è già.", cosaFare: "Scrivila per aprire Apex Cut." } };
+      if (password.length < 6 || password.length > 200) return { ok: false, errore: { messaggio: "La password deve avere almeno 6 caratteri.", cosaFare: null } };
+      const sale = crypto.randomBytes(16);
+      const impronta = await improntaDi(password, sale);
+      fs.mkdirSync(path.dirname(fileAccesso()), { recursive: true });
+      fs.writeFileSync(fileAccesso(), JSON.stringify({ sale: sale.toString("base64"), impronta: impronta.toString("base64") }), { mode: 0o600 });
+      apriTutto();
+      return { ok: true, dati: statoAccesso() };
+    }
+    if (r?.azione === "sblocca") {
+      const salvato = leggiAccesso();
+      if (!salvato) return { ok: true, dati: statoAccesso() };
+      if (Date.now() < fermaFino) return { ok: false, errore: { messaggio: "Troppi tentativi sbagliati.", cosaFare: `Aspetta ${Math.ceil((fermaFino - Date.now()) / 1000)} secondi e riprova.` } };
+      if (password.length > 200) return { ok: false, errore: { messaggio: "Password sbagliata.", cosaFare: null } };
+      const prova = await improntaDi(password, salvato.sale);
+      if (!crypto.timingSafeEqual(prova, salvato.impronta)) {
+        sbagli += 1;
+        // dal quinto errore in poi si aspetta: 30 secondi, poi 60, 120... fino a 15 minuti
+        if (sbagli >= 5) fermaFino = Date.now() + Math.min(900, 30 * 2 ** (sbagli - 5)) * 1000;
+        return { ok: false, errore: { messaggio: "Password sbagliata.", cosaFare: sbagli >= 5 ? "Troppi tentativi: aspetta prima di riprovare." : null } };
+      }
+      apriTutto();
+      return { ok: true, dati: statoAccesso() };
+    }
+    if (r?.azione === "azzera") {
+      // password dimenticata: si riparte, ma la chiave di Claude e l'accesso a Higgsfield vengono cancellati. I progetti restano.
+      if (!finestra) return BLOCCATA;
+      const scelta = await dialog.showMessageBox(finestra, {
+        type: "warning", buttons: ["Annulla", "Cancella e ricomincia"], defaultId: 0, cancelId: 0,
+        message: "Hai dimenticato la password?",
+        detail: "Posso farti scegliere una password nuova, ma per sicurezza cancello la chiave di Claude e scollego Higgsfield: dovrai reinserirli. I tuoi progetti e i tuoi video restano dove sono.",
+      });
+      if (scelta.response !== 1) return { ok: true, dati: statoAccesso() };
+      for (const f of [fileAccesso(), fileChiave(), fileHiggsfield()]) fs.rmSync(f, { force: true });
+      chiaveInMemoria = null; higgsfieldInMemoria = null; sbagli = 0; fermaFino = 0;
+      return { ok: true, dati: statoAccesso() };
+    }
+    return { ok: false, errore: { messaggio: "Richiesta non valida.", cosaFare: null } };
+  });
+
   ipcMain.handle("apex:motore", async (e, grezzo: unknown): Promise<Risposta> => {
     if (!daLaFinestra(e)) return { ok: false, errore: { messaggio: "Richiesta non valida.", cosaFare: null } };
     const letto = Richiesta.safeParse(grezzo);
     if (!letto.success) return { ok: false, errore: { messaggio: "Richiesta non valida.", cosaFare: null } };
+    if (!sbloccata) return BLOCCATA;
     return chiediMotore(letto.data);
   });
 
   // La finestra consegna la chiave una volta e non la rivede piu': qui non esiste un messaggio per leggerla.
   ipcMain.handle("apex:chiave", async (e, grezzo: unknown): Promise<Risposta> => {
     if (!daLaFinestra(e)) return { ok: false, errore: { messaggio: "Richiesta non valida.", cosaFare: null } };
+    if (!sbloccata) return BLOCCATA;
     const r = grezzo as { azione?: unknown; chiave?: unknown } | null;
     if (r?.azione === "stato") return { ok: true, dati: { presente: (await caricaChiave()) !== null, protetta: await portachiaviVero() } };
     if (r?.azione === "rimuovi") { rimuoviChiave(); return { ok: true, dati: { presente: false, protetta: await portachiaviVero() } }; }
@@ -344,6 +434,7 @@ function registraMessaggi(): void {
 
   ipcMain.handle("apex:scegli-file", async (e, uso: unknown, cliente: unknown): Promise<Risposta> => {
     if (!daLaFinestra(e) || !finestra) return { ok: false, errore: { messaggio: "Richiesta non valida.", cosaFare: null } };
+    if (!sbloccata) return BLOCCATA;
     if (uso === "logo") {
       // loghi ufficiali di un cliente: SVG o PNG, copiati nella cartella dell'app cosi' come sono
       if (typeof cliente !== "string" || !cliente.trim() || cliente.length > 60) return { ok: false, errore: { messaggio: "Richiesta non valida.", cosaFare: null } };
@@ -374,7 +465,7 @@ function registraMessaggi(): void {
   });
 
   ipcMain.handle("apex:mostra", (e, percorso: unknown): boolean => {
-    if (!daLaFinestra(e) || typeof percorso !== "string") return false;
+    if (!daLaFinestra(e) || !sbloccata || typeof percorso !== "string") return false;
     try {
       const vero = fs.realpathSync(percorso);
       const base = fs.realpathSync(cartellaProgetti());
@@ -387,7 +478,7 @@ function registraMessaggi(): void {
   });
 
   ipcMain.handle("apex:copia-errori", async (e): Promise<number> => {
-    if (!daLaFinestra(e)) return 0;
+    if (!daLaFinestra(e) || !sbloccata) return 0;
     const r = await chiediMotore({ domanda: "errori" });
     const righe = r.ok && Array.isArray(r.dati) ? (r.dati as string[]) : [];
     clipboard.writeText([

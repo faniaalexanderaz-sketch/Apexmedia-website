@@ -3,8 +3,7 @@ import { createRoot } from "react-dom/client";
 import "@hyperframes/player";
 import "./stile.css";
 import { App } from "./App";
-import { collega } from "./stato";
+import { Porta } from "./Porta";
 
 if (window.apex.piattaforma === "darwin") document.documentElement.classList.add("mac");
-collega();
-createRoot(document.getElementById("radice")!).render(<StrictMode><App /></StrictMode>);
+createRoot(document.getElementById("radice")!).render(<StrictMode><Porta><App /></Porta></StrictMode>);

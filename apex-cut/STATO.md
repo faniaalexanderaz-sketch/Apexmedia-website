@@ -16,6 +16,9 @@ Le funzioni nuove sono ferme. Si lavora solo su `PROMPT-QUALITA-APEX-CUT.md` e `
 - Prove veloci: 257 su 257. Prova dell'app principale: 28 su 28.
 - Ultimo reel fatto da Apex Cut col vecchio motore, misurato: 9 cambi scena in 30 s, 3,0 s per inquadratura, movimento 3,8, fermo più lungo 0,67 s, −31,5 LUFS, nessuna clip e nessuna persona. Esportarlo qui ha richiesto 35 minuti (il motore del kit: 7 minuti per 23 s).
 
+- Password all'apertura (`src/main/index.ts`, `renderer/src/Porta.tsx`): al primo avvio si sceglie, poi va scritta a ogni apertura. Finché l'app è bloccata la finestra non può chiedere niente e il motore non riceve né la chiave di Claude né l'accesso a Higgsfield. Su disco solo l'impronta (scrypt). Dopo 5 errori si aspetta. «Ho dimenticato la password» cancella chiave e accesso Higgsfield, non i progetti. Prova `strumenti/prova-blocco.cjs`: 13 su 13.
+- App per Mac: la costruisce GitHub su un Mac Intel quando cambia `apex-cut/RILASCIO` (`.github/workflows/apex-cut-mac.yml`), con ffmpeg dentro. Il file resta tra i risultati della costruzione, non su una pagina pubblica.
+
 **Non ancora fatto o non provato**
 - L'accesso vero (Alex che entra nel suo account dal suo Mac) non è mai stato fatto: l'app non è mai stata aperta su un Mac.
 - Foto vera generata col sì di Alex (0,5 crediti, `prove/higgsfield/05-foto-vera-titolare.png`), ma dal collegamento Higgsfield della sessione di lavoro, non dall'app. Le risposte vere di generazione e attesa hanno la forma che l'app sa leggere (`job_id`, `status: completed`, `result_url`). Senza immagine di riferimento del personaggio: non è ancora il titolare dei reel.

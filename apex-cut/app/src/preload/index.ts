@@ -22,6 +22,13 @@ const apex = {
     rimuovi: (): Promise<unknown> => ipcRenderer.invoke("apex:chiave", { azione: "rimuovi" }),
     stato: (): Promise<unknown> => ipcRenderer.invoke("apex:chiave", { azione: "stato" }),
   },
+  /** Password all'apertura: si puo' creare, provare o azzerare. Non esiste un modo per leggerla. */
+  accesso: {
+    stato: (): Promise<unknown> => ipcRenderer.invoke("apex:accesso", { azione: "stato" }),
+    crea: (password: string): Promise<unknown> => ipcRenderer.invoke("apex:accesso", { azione: "crea", password }),
+    sblocca: (password: string): Promise<unknown> => ipcRenderer.invoke("apex:accesso", { azione: "sblocca", password }),
+    azzera: (): Promise<unknown> => ipcRenderer.invoke("apex:accesso", { azione: "azzera" }),
+  },
   /** Apre la finestra di scelta dei file: per la libreria del progetto oppure ("musica") per la libreria musicale. */
   scegliFile: (uso?: "musica" | "logo", cliente?: string): Promise<unknown> => ipcRenderer.invoke("apex:scegli-file", uso === "musica" || uso === "logo" ? uso : "media", uso === "logo" ? String(cliente ?? "") : undefined),
   percorsoDi: (file: File): string => webUtils.getPathForFile(file),
