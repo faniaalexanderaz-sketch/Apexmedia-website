@@ -1,5 +1,5 @@
 // Processo principale: apre la finestra, tiene vivo il motore e fa passare solo i messaggi previsti.
-import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, safeStorage, session, shell, utilityProcess, type IpcMainInvokeEvent, type MenuItemConstructorOptions, type UtilityProcess } from "electron";
+import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, safeStorage, session, shell, systemPreferences, utilityProcess, type IpcMainInvokeEvent, type MenuItemConstructorOptions, type UtilityProcess } from "electron";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -243,8 +243,20 @@ function creaMenu(): void {
 /** La pagina puo' leggere solo i propri file e parlare solo con l'anteprima locale: niente Internet. */
 function chiudiLaRete(): void {
   const s = session.defaultSession;
-  s.setPermissionRequestHandler((_wc, _permesso, rispondi) => rispondi(false));
   const radice = pathToFileURL(cartellaPagina).href.replace(/\/?$/, "/");
+  // Un solo permesso: il microfono (solo audio, mai la videocamera), e solo alla pagina dell'app, per registrare la voce.
+  const nostra = (wc: Electron.WebContents | null, indirizzo: string): boolean =>
+    !!finestra && wc === finestra.webContents && (indirizzo.startsWith(radice) || (SVILUPPO && indirizzo.startsWith(process.env["ELECTRON_RENDERER_URL"]!)));
+  s.setPermissionCheckHandler((wc, permesso, origine, dettagli) =>
+    permesso === "media" && dettagli.mediaType === "audio" && nostra(wc, dettagli.requestingUrl ?? origine));
+  s.setPermissionRequestHandler((wc, permesso, rispondi, dettagli) => {
+    const tipi = "mediaTypes" in dettagli ? dettagli.mediaTypes ?? [] : [];
+    const soloMicrofono = permesso === "media" && tipi.length > 0 && tipi.every((t) => t === "audio");
+    if (!soloMicrofono || !nostra(wc, dettagli.requestingUrl)) return rispondi(false);
+    // su macOS la domanda vera la fa il sistema, una volta sola ("Apex Cut vuole usare il microfono")
+    if (process.platform === "darwin") void systemPreferences.askForMediaAccess("microphone").then(rispondi, () => rispondi(false));
+    else rispondi(true);
+  });
   s.webRequest.onBeforeRequest((dettagli, rispondi) => {
     const u = dettagli.url;
     let ok = false;

@@ -7,7 +7,8 @@ import { coperture, proporzioniElementi } from "../scena/disposizione";
 import { TAVOLOZZE, scenaPredefinita, tavolozzaDi, type Precedente } from "../scena/modelli";
 import { TRANSIZIONI } from "../scena/transizioni";
 import type { LogoInfo } from "./loghi";
-import { VOLUME_MUSICA, comandoSulRitmo, mettiMusica, musicaDelProgetto, type BranoInfo } from "./musica";
+import { voceDi } from "./voce";
+import { VOLUME_MUSICA, comandoSulRitmo, fineVoce, mettiMusica, musicaDelProgetto, stendiMusica, type BranoInfo } from "./musica";
 import { NON_CONTROLLATO, controlla, sceneInOrdine } from "./qualita";
 
 /** I cursori del montaggio in diretta: uno per mestiere. Si muovono solo quando parte un comando vero. */
@@ -117,6 +118,7 @@ export function riassunto(doc: Progetto, selezione: string | null, testina: numb
       id: c.id, inizio: sec(doc, c.inizio), durata: sec(doc, c.durata), parola: c.scena!.parola.testo, frase: c.scena!.frase,
       tavolozza: tavolozzaDi(c.scena!.colori)?.id ?? "personalizzata", ambiente: c.scena!.ambiente, camera: c.scena!.camera, energia: c.scena!.energia,
       transizione: c.scena!.entrata, ...(c.bloccata ? { bloccata: true } : {}),
+      ...(voceDi(doc, c.id) ? { voce_registrata_secondi: sec(doc, voceDi(doc, c.id)!.durata), durata_minima: sec(doc, fineVoce(doc, c.id) - c.inizio) } : {}),
       elementi: c.scena!.elementi.map((e) => ({ id: e.id, tipo: e.tipo, ...(e.testo ? { testo: e.testo } : {}), ...(e.solido ? { forma: e.solido } : {}), ...(e.media ? { media: e.media } : {}), primo_piano: e.z > 0.5 })),
     })),
     altre_clip: altre.map((c) => ({
@@ -229,10 +231,18 @@ export const STRUMENTI: ReadonlyArray<Strumento> = [
         fine += durata;
         return { clip: s.scena, durata };
       });
+      // una scena con la voce registrata non puo' durare meno della sua frase detta
+      for (const s of inFila) {
+        const c = doc.clip[s.clip]!, serve = fineVoce(doc, c.id) - c.inizio;
+        if (serve > s.durata) throw new ErroreStrumento(`La scena ${c.id} («${c.scena!.parola.testo}») ha una voce registrata che dura ${sec(doc, serve)} s: non può durare meno. Le parole dette non si tagliano.`);
+      }
       resti.set(b, 0);
       await b.comando({ tipo: "disponi_scene", scene: inFila }, "Tagli", `Scene rimesse in fila (${i.scene.length})`);
-      const ultima = Math.max(1, ...Object.values(b.doc().clip).map((c) => c.inizio + c.durata));
+      // la durata del video segue le scene (la musica non conta: si stende lei sul video, non il contrario)
+      const tMusica = b.doc().tracce.find((t) => t.tipo === "musica")?.id;
+      const ultima = Math.max(1, ...Object.values(b.doc().clip).filter((c) => c.traccia !== tMusica).map((c) => c.inizio + c.durata));
       if (ultima !== b.doc().impostazioni.durata) await b.comando({ tipo: "imposta_progetto", modifiche: { durata: ultima } }, "Tagli", `Durata del video: ${sec(b.doc(), ultima)} s`);
+      await stendiMusica(b.doc, (c, riga) => b.comando(c, "Audio", riga));
       return { testo: JSON.stringify({ durata_video_secondi: sec(b.doc(), ultima) }) };
     }),
 

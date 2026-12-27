@@ -18,6 +18,9 @@ import { apri, creaCartelle, ErroreArchivio, FILE_PROGETTO, salva, salvaVersione
 import { copiaLogo } from "./loghi";
 import { creaProxy, ErroreMedia, haCodificaHardware, leggi, versione, type InfoMedia } from "./media";
 import { ErroreMusica, GENERI, Musica, treProposte, type Brano } from "./musica";
+import { preparaVoce } from "./voce";
+import { portaAlVolume } from "./volume";
+import { mettiVoce, togliVoce } from "../agente/voce";
 
 export interface OpzioniMotore {
   /** Dove stanno i progetti (sul Mac: Filmati/Apex Cut). */
@@ -142,6 +145,24 @@ export class Motore {
     return { titolo: brano.titolo };
   }
 
+  // ---------- voce registrata ----------
+
+  /** Una registrazione arrivata dal microfono: pulita, salvata nel progetto e messa sulla sua scena. Un solo Annulla la toglie. */
+  private async salvaVoce(scena: string, audio: Uint8Array): Promise<{ secondi: number; allungata: boolean }> {
+    this.aperta();
+    const cartella = this.cartella;
+    const voce = await preparaVoce(cartella, audio);
+    if (this.cartella !== cartella || !this.storia) throw new ErroreComando("Nel frattempo il progetto è stato chiuso."); // la registrazione resta nella sua cartella
+    const gruppo = `voce-${crypto.randomBytes(4).toString("hex")}`;
+    const r = await mettiVoce(() => this.aperta().doc, (c) => { const { storia, esito } = fai(this.aperta(), c, { autore: "utente", gruppo, quando: new Date().toISOString() }); this.cambia(storia); return esito; }, scena, voce);
+    return { secondi: voce.secondi, allungata: r.allungata };
+  }
+
+  private async viaVoce(scena: string | null): Promise<{ tolte: number }> {
+    const gruppo = `voce-${crypto.randomBytes(4).toString("hex")}`;
+    return { tolte: await togliVoce(() => this.aperta().doc, (c) => { const { storia, esito } = fai(this.aperta(), c, { autore: "utente", gruppo, quando: new Date().toISOString() }); this.cambia(storia); return esito; }, scena) };
+  }
+
   private sulRitmo(): { fatto: boolean; motivo?: string; spostati?: number } {
     const r = comandoSulRitmo(this.aperta().doc);
     if ("motivo" in r) return { fatto: false, motivo: r.motivo };
@@ -222,6 +243,8 @@ export class Motore {
         case "musica.ritmo": return { ok: true, dati: this.sulRitmo() };
         case "esporta.avvisi": return { ok: true, dati: this.avvisi() };
         case "loghi.aggiungi": return { ok: true, dati: await this.aggiungiLoghi(r.cliente, r.percorsi) };
+        case "voce.salva": return { ok: true, dati: await this.salvaVoce(r.scena, r.audio) };
+        case "voce.togli": return { ok: true, dati: await this.viaVoce(r.scena) };
         case "loghi.indirizzo": return { ok: true, dati: `http://127.0.0.1:${this.porta}/${this.segreto}/loghi/` };
         case "cache.svuota": { this.aperta(); const liberati = svuotaCache(this.cartella); this.pubblica(); return { ok: true, dati: liberati }; }
       }
@@ -551,6 +574,12 @@ export class Motore {
       if (info.larghezza !== doc.impostazioni.larghezza || info.altezza !== doc.impostazioni.altezza || Math.abs(info.secondi - attesa) > 1.5 / doc.impostazioni.fps + 0.05) {
         fs.rmSync(parziale, { force: true });
         throw new ErroreMedia("Il video esportato non ha la durata o le dimensioni attese.", "Riprova l'esportazione.");
+      }
+      // volume finale: vicino a -14 LUFS, picco entro -1 dBTP (il video non viene ricodificato)
+      if (info.haAudio) {
+        const v = await portaAlVolume(parziale).catch(() => null);
+        if ((l.stato as string) === "annullato") { fs.rmSync(parziale, { force: true }); return; } // fermato mentre regolavo il volume
+        if (v) this.annota(`esportazione: volume da ${v.prima.lufs.toFixed(1)} a ${v.dopo.lufs.toFixed(1)} LUFS, picco ${v.dopo.picco.toFixed(1)} dBTP`);
       }
       fs.renameSync(parziale, uscita);
       this.aggiorna(l, { risultato: uscita });

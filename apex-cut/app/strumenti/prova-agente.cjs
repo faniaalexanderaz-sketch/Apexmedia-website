@@ -115,9 +115,13 @@ function regia(stato) {
   const stato = { richieste: [], immagini: 0, senzaCredito: true, cartella: OUT };
   claude.copione(regia(stato));
 
+  const microfono = path.join(OUT, "microfono-finto.wav");
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "anoisesrc=color=pink:amplitude=0.003:d=4", "-f", "lavfi", "-i", "sine=f=170:d=1.8", "-f", "lavfi", "-i", "sine=f=2300:d=1.8",
+    "-filter_complex", "[1][2]amix=inputs=2,tremolo=f=5:d=0.8,volume=0.3,adelay=700[v];[0][v]amix=inputs=2:normalize=0", "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", microfono]);
   const app = await _electron.launch({
     executablePath: path.join(APP, "node_modules", "electron", "dist", LINUX ? "electron" : "Electron.app/Contents/MacOS/Electron"),
-    args: [APP, ...(LINUX ? ["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] : [])],
+    // il microfono della prova e' un file: una "frase" di 1,8 s tra due silenzi (mai un microfono vero)
+    args: [APP, "--use-fake-device-for-media-stream", `--use-file-for-fake-audio-capture=${microfono}`, ...(LINUX ? ["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] : [])],
     env: { ...process.env, APEX_CUT_PROGETTI: progetti, APEX_CUT_DATI: dati, APEX_CUT_CLAUDE_PROVA: claude.indirizzo }, timeout: 60000,
   });
   const errori = [], console_ = [];
@@ -379,6 +383,67 @@ function regia(stato) {
   controlla("preferenze del cliente e limiti di spesa si salvano", salvate.clienti.find((c) => c.nome === "Apex Media").preferenze[0] === "Mai il rosso nei video" && salvate.limiti.perVideo === 5);
   await foto("10-impostazioni-clienti.png");
   await w.click(".impostazioni header .tasto-icona");
+
+  // ---------- voce: registro leggendo la frase a schermo ----------
+  const cartellaProgetto = () => path.join(progetti, fs.readdirSync(progetti)[0]);
+  const vociDoc = () => { const d = documento(); return Object.values(d.clip).filter((c) => c.segue).map((c) => ({ ...c, scena: d.clip[c.segue], media: d.media[c.sorgente.media], traccia: d.tracce.find((t) => t.id === c.traccia).tipo })); };
+  const fileVoce = () => (fs.existsSync(path.join(cartellaProgetto(), "voce")) ? fs.readdirSync(path.join(cartellaProgetto(), "voce")).sort() : []);
+  const primaDellaVoce = { durata: documento().impostazioni.durata, scene: sceneDoc().map((c) => [c.inizio, c.durata]) };
+  await w.click(".barra-alta button:has-text('Voce')");
+  await w.waitForSelector(".voce[open] .voce-riga");
+  const righeVoce = await w.locator(".voce-riga").count();
+  controlla("Voce: una frase da leggere per ogni scena, nessuna ancora registrata", righeVoce === sceneDoc().length && (await w.textContent(".voce header p")).includes(`0 su ${righeVoce} registrate`) && (await w.locator(".voce-riga.fatta").count()) === 0, `${righeVoce} frasi`);
+  await foto("16-voce-frasi.png");
+  await w.click(".voce button[aria-label='Registra la frase 1']");
+  await w.waitForSelector(".voce-leggio", { timeout: 10000 });
+  const fraseGrande = await w.textContent(".voce-frase-grande");
+  let livelloMax = 0;
+  for (let k = 0; k < 28; k++) { await pausa(100); livelloMax = Math.max(livelloMax, Number(await w.getAttribute(".voce-livello", "aria-valuenow"))); }
+  await foto("17-voce-registro.png");
+  controlla("mentre registro la frase è grande a schermo e il misuratore sente il microfono", fraseGrande === sceneDoc()[0].scena.frase && livelloMax > 5, `«${fraseGrande}» · livello ${livelloMax}`);
+  await w.keyboard.press("Space"); // Spazio ferma
+  await w.waitForSelector(".voce-riga.fatta", { timeout: 60000 });
+  const v1 = vociDoc();
+  const secondiVoce = v1[0] ? v1[0].durata / documento().impostazioni.fps : 0;
+  const durataFile = (f) => Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).toString());
+  const grezzoVoce = durataFile(path.join(cartellaProgetto(), "voce", fileVoce().find((f) => f.endsWith("-registrazione.webm")))); // il microfono finto ripete il suo file: conta quanto ho registrato davvero
+  controlla("la registrazione finisce sulla traccia Voce, attaccata alla sua scena, con i silenzi tagliati", v1.length === 1 && v1[0].traccia === "voce" && v1[0].segue === sceneDoc()[0].id && v1[0].inizio === sceneDoc()[0].inizio + 6 && secondiVoce > 1.4 && secondiVoce < grezzoVoce - 0.3 && v1[0].media.originale.startsWith(path.join(cartellaProgetto(), "voce")), `${secondiVoce.toFixed(2)} s di voce su ${grezzoVoce.toFixed(2)} s registrati`);
+  controlla("sul disco ci sono la registrazione com'è arrivata e la versione pulita", fileVoce().length === 2 && fileVoce().some((f) => f.endsWith("-registrazione.webm")) && fileVoce().some((f) => /^[0-9a-f]{10}\.wav$/.test(f)), fileVoce().join(", "));
+  const misuraVoce = v1[0] ? require("node:child_process").spawnSync("ffmpeg", ["-hide_banner", "-i", v1[0].media.originale, "-af", "loudnorm=print_format=json", "-f", "null", "-"]).stderr.toString() : "";
+  const forteVoce = Number(/"input_i" : "(-?[\d.]+)"/.exec(misuraVoce)?.[1]), piccoVoce = Number(/"input_tp" : "(-?[\d.]+)"/.exec(misuraVoce)?.[1]);
+  controlla("la voce pulita ha un volume da parlato (vicino a -16 LUFS) senza picchi oltre -1 dBTP", Math.abs(forteVoce + 16) < 3 && piccoVoce <= -1, `${forteVoce} LUFS, picco ${piccoVoce} dBTP`);
+  await w.click(".voce button[aria-label^='Ascolta la voce']");
+  const siSente = await w.waitForSelector(".voce button[aria-label^='Ferma la voce']", { timeout: 10000 }).then(() => true, () => false);
+  controlla("la frase registrata si riascolta dal pannello", siSente);
+  // rifare la frase: la clip di prima sparisce, i file di prima restano
+  await w.click(".voce button[aria-label='Rifai la frase 1']");
+  await w.waitForSelector(".voce-leggio");
+  await pausa(2900);
+  await w.click(".voce-leggio button:has-text('Ferma')");
+  await w.waitForFunction(() => !document.querySelector(".voce-leggio") && document.querySelector(".voce-riga.fatta .voce-stato")?.textContent.startsWith("Registrata") && !document.querySelector(".voce-riga .voce-stato")?.textContent.includes("salvo"), null, { timeout: 60000 });
+  await pausa(500);
+  const v2 = vociDoc();
+  const rifatta = v2[0] ? v2[0].durata / documento().impostazioni.fps : 0;
+  controlla("rifare una frase sostituisce solo quella: una voce sola sulla scena (1,8 s di frase, silenzi tolti), le registrazioni di prima restano sul disco", v2.length === 1 && v2[0].id !== v1[0].id && fileVoce().length === 4 && rifatta > 1.6 && rifatta < 2.3, `${rifatta.toFixed(2)} s · ${fileVoce().length} file`);
+  await foto("18-voce-registrata.png");
+  // una seconda frase, poi "Nessuna voce"
+  await w.click(".voce button[aria-label='Registra la frase 2']");
+  await w.waitForSelector(".voce-leggio");
+  await pausa(2900);
+  await w.keyboard.press("Space");
+  await w.waitForFunction(() => document.querySelectorAll(".voce-riga.fatta").length === 2, null, { timeout: 60000 });
+  const mus = musicaDoc();
+  controlla("con la voce il video resta in ordine: scene in fila, musica fino alla fine", sceneDoc().every((c, k, tutte) => c.inizio === (k ? tutte[k - 1].inizio + tutte[k - 1].durata : 0)) && (mus.length === 0 || mus.at(-1).inizio + mus.at(-1).durata === documento().impostazioni.durata) && vociDoc().every((v) => v.inizio >= v.scena.inizio && v.inizio + v.durata <= v.scena.inizio + v.scena.durata));
+  await w.click(".voce footer button:has-text('Nessuna voce')");
+  await w.waitForFunction(() => document.querySelectorAll(".voce-riga.fatta").length === 0, null, { timeout: 10000 });
+  controlla("«Nessuna voce» le toglie tutte dal video, i file registrati restano", vociDoc().length === 0 && fileVoce().length === 6);
+  await w.click(".voce header .tasto-icona");
+  await w.click(".barra-alta button:has-text('Annulla')"); await pausa(800);
+  controlla("un Annulla rimette le voci tolte", vociDoc().length === 2);
+  await w.click(".barra-alta button:has-text('Annulla')"); await pausa(800); // seconda frase
+  await w.click(".barra-alta button:has-text('Annulla')"); await pausa(800); // frase rifatta
+  await w.click(".barra-alta button:has-text('Annulla')"); await pausa(800); // prima registrazione
+  controlla("un Annulla per ogni registrazione riporta il video com'era prima della voce", vociDoc().length === 0 && documento().impostazioni.durata === primaDellaVoce.durata && JSON.stringify(sceneDoc().map((c) => [c.inizio, c.durata])) === JSON.stringify(primaDellaVoce.scene));
 
   // ---------- esportazione del video montato dall'agente ----------
   if (process.env.ESPORTA) {

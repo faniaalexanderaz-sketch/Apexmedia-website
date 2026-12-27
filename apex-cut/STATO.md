@@ -4,14 +4,27 @@ Aggiornato il 27 dicembre 2026. Se la sessione si interrompe, si riparte da qui.
 
 ## Dove siamo
 
-**Fase 3a (l'agente che monta), musica e loghi della Fase 3b: fatti e provati nel contenitore Linux con un finto Claude. Da provare sul Mac con la chiave vera.**
-Vale l'ordine delle fasi dell'Aggiornamento 1 (in fondo a `SPEC.md`). Prossimo passo: resto della Fase 3b (voce), poi Fase 4.
+**Fase 3a (l'agente che monta) e Fase 3b (musica, loghi, voce registrata, volume finale): fatti e provati nel contenitore Linux con un finto Claude. Da provare sul Mac con la chiave vera.**
+Vale l'ordine delle fasi dell'Aggiornamento 1 (in fondo a `SPEC.md`). Prossimo passo: effetti sonori sulle transizioni, voce sintetica (quando Alex sceglie il servizio), poi Fase 4.
 
 **Due cose che non sono mai successe e vanno dette chiare:**
 1. Claude vero non è mai stato chiamato: nel contenitore non c'è una chiave. Tutte le prove dell'agente usano un finto Claude che risponde sullo stesso computer. Il primo video con Claude vero lo fa Alex.
 2. Niente è mai stato aperto su un Mac.
 
 ## Fatto e provato
+
+### Fase 3b, voce e volume finale (`app/src/agente/voce.ts`, `app/src/motore/voce.ts`, `app/src/motore/volume.ts`, `app/src/renderer/src/Voce.tsx`)
+- **Registro io leggendo il testo a schermo**: tasto «Voce» in alto. C'è una riga per ogni scena con la sua frase. «Registra» mostra la frase grande, un misuratore del microfono e il tempo; «Ferma» (o Spazio) chiude. Il microfono si spegne appena finisce la frase.
+- **Ogni frase si rifà da sola** («Rifai»), si riascolta («Ascolta») e si toglie (cestino). **«Nessuna voce»** le toglie tutte. Un Annulla per ogni registrazione.
+- **Pulizia automatica**: via i rombi bassi, meno rumore di fondo, un po' di presenza, compressione leggera, sibilanti; silenzi tagliati in testa e in coda; volume da parlato (circa -16 LUFS, picco sotto -1 dBTP). Se non si sente niente l'app lo dice e non mette nulla.
+- **La voce resta attaccata alla sua scena**: se la scena si sposta la voce la segue, se la scena sparisce sparisce anche lei. Se la frase detta è più lunga della scena, la scena si allunga da sola (e la musica con lei); rifatta più svelta, la scena torna corta.
+- **Le parole dette non si cambiano**: l'agente non può togliere, spostare o tagliare una voce, né accorciare una scena sotto la sua frase (viene rifiutato con il motivo); può solo cambiarne il volume. I tagli sul ritmo non entrano mai in una frase.
+- **Niente di registrato viene cancellato**: nella cartella `voce/` del progetto restano la registrazione com'è arrivata e la versione pulita, anche delle frasi rifatte. «Svuota cache» non le tocca.
+- **Microfono**: l'app concede un solo permesso, il microfono (mai la videocamera), e solo alla propria finestra. Sul Mac la domanda la fa il sistema la prima volta.
+- **Volume finale**: a fine esportazione l'audio viene portato vicino a **-14 LUFS con picco entro -1 dBTP** (un guadagno unico più un limitatore: il mix non cambia, il video non viene ricodificato). **Misurato sull'MP4**: voce presente al secondo giusto, volume a -14 ±1,5 LUFS, picco sotto -1 (`test/lento/voce.test.ts`).
+- Prove: 140 veloci, 62 controlli nell'app vera (con un file audio al posto del microfono), 28 sulle funzioni di prima, 2 lente sulla voce con esportazione vera.
+- Limiti detti chiari: **nessuna voce umana è mai stata registrata**: la "voce" delle prove è un suono generato e il microfono è finto. Come suona la pulizia su una voce vera lo sente Alex sul Mac; se è troppa o troppo poca si regola in un punto solo (`PULIZIA` in `motore/voce.ts`). Il permesso del microfono su macOS non è mai stato provato.
+- **Voce sintetica italiana (2 versioni da ascoltare): non fatta.** Serve una scelta di Alex, vedi «Domande aperte».
 
 ### Fase 3b, musica (`app/src/audio/ritmo.ts`, `app/src/motore/musica.ts`, `app/src/agente/musica.ts`)
 - **Libreria musicale, solo brani di Alex** (Impostazioni → Musica): «Aggiungi brani» copia mp3, wav, m4a o aac nella cartella dell'app (l'originale non viene toccato), misura durata e battute al minuto, e per ogni brano si scrivono titolo, genere e **licenza**. Un bollino giallo segna chi non ce l'ha. Ogni brano si ascolta con ▶.
@@ -58,8 +71,8 @@ Vale l'ordine delle fasi dell'Aggiornamento 1 (in fondo a `SPEC.md`). Prossimo p
 - Da guardare: `prove/fase3/*.png`.
 
 **Non ancora fatto (Fase 3b, arriva subito dopo):**
-- **Voce**: registrazione, voce sintetica italiana in 2 versioni, nessuna voce. Per la voce sintetica serve una scelta di Alex (servizio a pagamento con chiave, o voce gratuita sul Mac di qualità più bassa).
-- **Effetti sonori** sulle transizioni, pulizia della voce e volume finale a -14 LUFS: non ancora fatti.
+- **Voce sintetica italiana in 2 versioni**: serve una scelta di Alex (servizio a pagamento con chiave, o voce gratuita sul Mac di qualità più bassa).
+- **Effetti sonori** sulle transizioni: non ancora fatti.
 - `/prodotto` parte dalle foto già in libreria: non c'è ancora l'allegato dalla schermata iniziale.
 - Il reel di riferimento e il `kit/` (con `logo.svg`) non sono arrivati.
 
@@ -139,9 +152,11 @@ Non sono i tempi del Mac: servono solo come riferimento.
 2. **Mac non collegato:** questa sessione gira su un computer nel cloud e non vede il MacBook. Finché non è collegato, costruisco e provo qui; sul Mac servono i due comandi in fondo.
 3. **Repository pubblico:** `Apexmedia-website` è pubblico, quindi il codice di Apex Cut è visibile a tutti. Nessuna chiave finirà mai lì, ma se preferisci un repository privato va creato.
 4. **Kit Bagnarino:** servono informazioni e foto vere (non le invento).
+5. **Voce sintetica:** quale servizio? (a) ElevenLabs: la voce italiana più naturale, a pagamento (abbonamento da circa 5 $ al mese), serve una sua chiave che Alex inserisce nelle Impostazioni come quella di Claude; (b) Piper: gratuita, gira sul Mac senza Internet, voce italiana più "da navigatore". La voce «say» del Mac non si può usare in video commerciali. Consiglio: (a) per i video dei clienti. Finché non scegli, la voce si registra.
 
 ## Problemi noti
 
+- Se cambio la frase scritta di una scena che ha già la voce, la voce dice ancora la frase di prima: va rifatta a mano (l'agente lo ricorda).
 - Se il motore si riavvia dopo un blocco, il progetto resta com'era ma la lista degli "Annulla" riparte da zero.
 - L'anteprima usa una copia leggera del video (540 pixel di larghezza): è un po' meno nitida dell'MP4 finale.
 - Sul Mac, alla prima esportazione HyperFrames scarica il suo Chrome senza finestra: serve Internet una volta. Da verificare sul Mac.

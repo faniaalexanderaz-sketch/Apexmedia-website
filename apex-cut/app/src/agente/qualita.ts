@@ -16,10 +16,15 @@ export const FONT_DISPONIBILI: ReadonlySet<string> = new Set(["Anton", "Plus Jak
 
 /** Cose che questa versione non sa ancora controllare: vanno dette, non taciute. */
 export const NON_CONTROLLATO = [
-  "livelli dell'audio",
+  "livelli dell'audio dentro il video (il volume finale si regola da solo all'esportazione: -14 LUFS)",
   "parole a schermo diverse da quelle dette",
   "testi sopra il viso (vale per i video con una persona)",
 ] as const;
+
+/** Il tempo minimo per leggere una scena: la parola piu' la frase. */
+export function tempoDiLettura(frase: string, fps: number): number {
+  return Math.ceil((0.9 + 0.3 * (parole(frase) + 1)) * fps);
+}
 
 function luminanza(hex: string): number {
   const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
@@ -70,7 +75,7 @@ export function controlla(doc: Progetto): Problema[] {
     else if (parola.length > 10) dire("avviso", c, c.inizio, `La parola «${parola}» ha ${parola.length} lettere e diventa piccola.`, "Scegli una parola più corta, entro 10 lettere.");
     if (/\s/.test(parola)) dire("avviso", c, c.inizio, `«${parola}» sono più parole: la parola gigante è una sola.`, "Tieni una parola sola e sposta il resto nella frase.");
     if (s.frase.length > 64) dire("avviso", c, c.inizio, `La frase «${s.frase.slice(0, 30)}…» è lunga e va su più di due righe.`, "Accorciala entro 60 caratteri.");
-    const serve = Math.ceil((0.9 + 0.3 * (parole(s.frase) + 1)) * fps);
+    const serve = tempoDiLettura(s.frase, fps);
     if (c.durata < serve) dire("errore", c, c.inizio, `La scena «${parola}» dura ${sec(c.durata)}: non si fa in tempo a leggerla.`, `Portala ad almeno ${sec(serve)} o accorcia la frase.`);
     if (c.durata > 7 * fps) dire("avviso", c, c.inizio, `La scena «${parola}» dura ${sec(c.durata)}: una sola idea così a lungo stanca.`, "Dividila in due scene.");
     if (contrasto(s.colori.parola, s.colori.parete) < 2.2) dire("errore", c, c.inizio, `La parola «${parola}» si confonde con lo sfondo.`, "Cambia tavolozza o colore della parola.");

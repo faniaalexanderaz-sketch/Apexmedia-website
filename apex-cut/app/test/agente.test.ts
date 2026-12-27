@@ -11,7 +11,8 @@ import { aggiungi, costo, dollari, leggiRegistro, limiteRaggiunto, registroVuoto
 import { ISTRUZIONI, RAPIDI, leggiRapido } from "../src/agente/istruzioni";
 import { misuraSvg, type LogoInfo } from "../src/agente/loghi";
 import { avvisiEsportazione, comandoSulRitmo, musicaDelProgetto, type BranoInfo } from "../src/agente/musica";
-import { contrasto, controlla } from "../src/agente/qualita";
+import { contrasto, controlla, tempoDiLettura } from "../src/agente/qualita";
+import { frasiDaLeggere, mettiVoce, togliVoce, voceDi } from "../src/agente/voce";
 import { Fermato, RUOLI, STRUMENTI, perApi, riassunto, usa, type Banco } from "../src/agente/strumenti";
 import { ErroreComando, esegui } from "../src/core/comandi";
 import { progettoVuoto, type Progetto } from "../src/core/schema";
@@ -279,6 +280,85 @@ describe("strumenti", () => {
     expect(scene.at(-1)!.inizio + scene.at(-1)!.durata).toBe(900);
     expect(scene.every((c, k) => c.inizio === (k ? scene[k - 1]!.inizio + scene[k - 1]!.durata : 0))).toBe(true);
     expect(comandoSulRitmo(x.b.doc())).toMatchObject({ spostati: 0 }); // rifarlo non cambia piu' niente
+  });
+  it("voce: sta attaccata alla sua scena, la allunga se serve, si rifà da sola, e niente la taglia", async () => {
+    const x = banco(progettoVuoto("p1", "Prova"));
+    for (let k = 0; k < 4; k++) await usa("crea_scena", scena(`S${k}`, `Frase numero ${k}`, { durata_secondi: 3 }), x.b);
+    await usa("imposta_musica", { brano: "b00000000a3", volume: null }, x.b); // 128 battute al minuto
+    const scene = (): Progetto["clip"][string][] => Object.values(x.b.doc().clip).filter((c) => c.tipo === "scena").sort((a, b2) => a.inizio - b2.inizio);
+    const [s0, s1, s2] = scene().map((c) => c.id) as [string, string, string];
+    const io = (g: string) => (c: Parameters<typeof fai>[1]) => { const r = fai(x.storia(), c, { autore: "utente", gruppo: g }); x.imposta(r.storia); return r.esito; };
+    expect(frasiDaLeggere(x.b.doc()).map((f) => [f.parola, f.frase, f.voce])).toEqual([["S0", "Frase numero 0", null], ["S1", "Frase numero 1", null], ["S2", "Frase numero 2", null], ["S3", "Frase numero 3", null]]);
+
+    // una frase corta: la scena non cambia, la voce parte 0,2 s dopo l'inizio
+    const r1 = await mettiVoce(x.b.doc, io("v1"), s0, { percorso: "/progetto/voce/a.wav", secondi: 1.5 });
+    expect(r1.allungata).toBe(false);
+    expect(voceDi(x.b.doc(), s0)).toMatchObject({ inizio: 6, durata: 45, segue: s0, tipo: "audio" });
+    expect(x.b.doc().impostazioni.durata).toBe(360);
+
+    // una frase lunga 4 s su una scena di 3: la scena si allunga, quelle dopo scorrono, il video e la musica si allungano
+    const r2 = await mettiVoce(x.b.doc, io("v2"), s1, { percorso: "/progetto/voce/b.wav", secondi: 4 });
+    expect(r2.allungata).toBe(true);
+    expect(scene().map((c) => [c.inizio, c.durata])).toEqual([[0, 90], [90, 137], [227, 90], [317, 90]]);
+    expect(voceDi(x.b.doc(), s1)).toMatchObject({ inizio: 96, durata: 120 });
+    expect(x.b.doc().impostazioni.durata).toBe(407);
+    const musica = (): Progetto["clip"][string][] => { const t = x.b.doc().tracce.find((t2) => t2.tipo === "musica")!; return Object.values(x.b.doc().clip).filter((c) => c.traccia === t.id); };
+    expect(musica().map((c) => [c.inizio, c.durata, c.abbassa])).toEqual([[0, 407, true]]);
+    // un solo Annulla toglie voce, allungamento e musica stesa
+    const indietro = annulla(x.storia()).doc;
+    expect(indietro.impostazioni.durata).toBe(360);
+    expect(Object.values(indietro.clip).filter((c) => c.segue).map((c) => c.segue)).toEqual([s0]);
+
+    // la scena si sposta: la voce la segue
+    await usa("disponi_scene", { scene: [{ scena: s1, durata_secondi: 5 }, { scena: s0, durata_secondi: 3 }, ...scene().slice(2).map((c) => ({ scena: c.id, durata_secondi: 3 }))] }, x.b);
+    expect(voceDi(x.b.doc(), s1)!.inizio).toBe(6);
+    expect(voceDi(x.b.doc(), s0)!.inizio).toBe(156);
+    // accorciarla sotto la frase detta viene rifiutato: le parole non si tagliano
+    const corto = await usa("disponi_scene", { scene: [{ scena: s1, durata_secondi: 3 }, { scena: s0, durata_secondi: 3 }, ...scene().slice(2).map((c) => ({ scena: c.id, durata_secondi: 3 }))] }, x.b);
+    expect(corto.errore).toBe(true);
+    expect(corto.testo).toContain("voce registrata");
+    // l'agente lo sa dal riassunto
+    const r = JSON.parse(riassunto(x.b.doc(), null, 0)) as { scene: Array<{ id: string; voce_registrata_secondi?: number; durata_minima?: number }> };
+    expect(r.scene.find((c) => c.id === s1)).toMatchObject({ voce_registrata_secondi: 4, durata_minima: 4.2 });
+    expect(r.scene.find((c) => c.id === s2)!.voce_registrata_secondi).toBeUndefined();
+
+    // i tagli sul ritmo non entrano mai in una frase detta
+    await usa("aggancia_al_ritmo", {}, x.b);
+    for (const c of scene()) { const v = voceDi(x.b.doc(), c.id); if (v) { expect(v.inizio).toBeGreaterThanOrEqual(c.inizio); expect(v.inizio + v.durata).toBeLessThanOrEqual(c.inizio + c.durata); } }
+
+    // rifare una frase: la clip di prima sparisce, il file di prima resta in libreria
+    await mettiVoce(x.b.doc, io("v3"), s0, { percorso: "/progetto/voce/c.wav", secondi: 1 });
+    expect(Object.values(x.b.doc().clip).filter((c) => c.segue === s0)).toHaveLength(1);
+    expect(voceDi(x.b.doc(), s0)!.durata).toBe(30);
+    // una scena allungata su misura per una frase letta piano torna corta se la rifaccio più svelta (mai sotto il tempo di lettura)
+    await mettiVoce(x.b.doc, io("v3b"), s2, { percorso: "/progetto/voce/d.wav", secondi: 8 });
+    expect(x.b.doc().clip[s2]!.durata).toBe(6 + 240 + 11);
+    const lungo = x.b.doc().impostazioni.durata;
+    await mettiVoce(x.b.doc, io("v3c"), s2, { percorso: "/progetto/voce/e.wav", secondi: 1.5 });
+    expect(x.b.doc().clip[s2]!.durata).toBe(tempoDiLettura("Frase numero 2", 30));
+    expect(x.b.doc().impostazioni.durata).toBe(lungo - 257 + tempoDiLettura("Frase numero 2", 30));
+    await togliVoce(x.b.doc, io("v3d"), s2);
+    expect(Object.values(x.b.doc().media).filter((m) => m.nome === "Voce · S0").map((m) => m.originale)).toEqual(["/progetto/voce/a.wav", "/progetto/voce/c.wav"]);
+    // l'agente non tocca la voce: non la toglie, non la sposta, non la taglia, e non accorcia la scena sotto la frase
+    const v1 = voceDi(x.b.doc(), s1)!;
+    expect((await usa("rimuovi_clip", { clip: v1.id }, x.b)).testo).toContain("voce registrata");
+    expect((await usa("sposta_clip", { clip: v1.id, inizio_secondi: 9 }, x.b)).testo).toContain("voce registrata");
+    expect((await usa("imposta_durata_clip", { clip: v1.id, durata_secondi: 1 }, x.b)).errore).toBe(true);
+    const sc1 = x.b.doc().clip[s1]!;
+    expect(() => esegui(x.b.doc(), { tipo: "ridimensiona_clip", clip: s1, lato: "fine", fotogramma: sc1.inizio + 60 }, "agente")).toThrow(/parole dette non si tagliano/);
+    expect(() => esegui(x.b.doc(), { tipo: "ridimensiona_clip", clip: s1, lato: "fine", fotogramma: sc1.inizio + 60 }, "utente")).not.toThrow();
+    expect(voceDi(x.b.doc(), s1)).toEqual(v1);
+    // il volume invece si': "alza la voce" e' una richiesta normale
+    expect((await usa("imposta_audio", { clip: v1.id, volume: 1.2 }, x.b)).errore).toBeFalsy();
+    // io invece posso: la voce e' mia
+    expect(() => fai(x.storia(), { tipo: "sposta_clip", clip: v1.id, inizio: v1.inizio + 3 }, { autore: "utente" })).not.toThrow();
+
+    // togliere una scena toglie la sua voce; "nessuna voce" le toglie tutte; i file restano in libreria
+    await usa("rimuovi_clip", { clip: s0 }, x.b);
+    expect(Object.values(x.b.doc().clip).filter((c) => c.segue).map((c) => c.segue)).toEqual([s1]);
+    expect(await togliVoce(x.b.doc, io("v4"), null)).toBe(1);
+    expect(Object.values(x.b.doc().clip).filter((c) => c.segue)).toHaveLength(0);
+    expect(Object.values(x.b.doc().media).filter((m) => m.nome.startsWith("Voce · "))).toHaveLength(5);
   });
   it("le tavole arrivano con tre brani di genere diverso da ascoltare; con la libreria vuota lo dice", async () => {
     const x = banco(progettoVuoto("p1", "Prova"));

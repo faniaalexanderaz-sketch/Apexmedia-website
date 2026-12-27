@@ -115,6 +115,7 @@ export function Editor() {
         <button className="tasto piccolo scuro" disabled={!puoAnnullare} onClick={() => void annulla()} title="Annulla (⌘Z)"><Icona nome="annulla" misura={14} /> Annulla</button>
         <button className="tasto piccolo scuro" disabled={!puoRipetere} onClick={() => void ripeti()} title="Ripeti (⇧⌘Z)"><Icona nome="ripeti" misura={14} /> Ripeti</button>
         <button className="tasto piccolo scuro" onClick={tagliaAllaTestina} title="Taglia alla testina la clip scelta; senza scelta, tutto quello che c'è sotto (S)"><Icona nome="forbici" misura={14} /> Taglia</button>
+        <button className="tasto piccolo scuro" onClick={() => useStato.setState({ voceAperta: true })} title="Registra la voce leggendo le frasi a schermo"><Icona nome="microfono" misura={14} /> Voce</button>
         <button className="tasto principale piccolo" disabled={esportaInCorso} onClick={() => void esporta()} title="Esporta il video (⌘E)"><Icona nome="esporta" misura={14} /> {esportaInCorso ? "Esporto…" : "Esporta"}</button>
       </header>
       <div className="banco">

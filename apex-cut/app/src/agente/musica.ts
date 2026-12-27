@@ -51,6 +51,28 @@ export async function mettiMusica(doc: () => Progetto, esegui: Esegui, brano: Br
   return { clip };
 }
 
+/** Se la durata del video e' cambiata, la musica che c'e' torna a coprirlo tutto (stesso brano, stesso volume). */
+export async function stendiMusica(doc: () => Progetto, esegui: Esegui): Promise<boolean> {
+  const clip = clipMusica(doc()).filter((c) => c.sorgente);
+  const prima = clip[0];
+  if (!prima?.sorgente) return false;
+  const media = doc().media[prima.sorgente.media];
+  const fine = doc().impostazioni.durata;
+  if (!media || clip.some((c) => c.bloccata)) return false;
+  const coperto = clip.every((c, i) => c.inizio === (i ? clip[i - 1]!.inizio + clip[i - 1]!.durata : 0)) && clip.at(-1)!.inizio + clip.at(-1)!.durata === fine;
+  if (coperto) return false;
+  for (const c of clip) await esegui({ tipo: "rimuovi_clip", clip: c.id }, "Musica rimessa sulla durata nuova");
+  for (let inizio = 0; inizio < fine; inizio += media.durata) {
+    await esegui({ tipo: "aggiungi_clip", traccia: prima.traccia, clip: "audio", inizio, durata: Math.min(media.durata, fine - inizio), nome: prima.nome, sorgente: { media: media.id, da: 0 }, volume: prima.volume, abbassa: prima.abbassa }, `Musica fino a ${(fine / doc().impostazioni.fps).toFixed(1).replace(".", ",")} s`);
+  }
+  return true;
+}
+
+/** Fino a che fotogramma arriva la voce attaccata a una scena (0 se non ne ha). */
+export function fineVoce(doc: Progetto, scena: string): number {
+  return Math.max(0, ...Object.values(doc.clip).filter((c) => c.segue === scena).map((c) => c.inizio + c.durata));
+}
+
 /**
  * Il comando che porta i tagli tra le scene sulla battuta piu' vicina, oppure il motivo per cui non si puo'.
  * La durata totale del video non cambia: l'ultima scena assorbe la differenza.
@@ -68,6 +90,8 @@ export function comandoSulRitmo(doc: Progetto): { comando: Comando; spostati: nu
   const fps = doc.impostazioni.fps, fine = scene.at(-1)!.inizio + scene.at(-1)!.durata;
   const tagli = scene.slice(1).map((s) => s.inizio);
   const nuovi = tagliSulRitmo(tagli, fine, fps, m.ritmo.bpm, (c.inizio - c.sorgente!.da) / fps + m.ritmo.primo);
+  // un taglio non entra mai in una frase detta: se la battuta cade dentro la voce di quella scena, il taglio resta dov'era
+  scene.slice(0, -1).forEach((s, i) => { if (nuovi[i]! < fineVoce(doc, s.id)) nuovi[i] = tagli[i]!; });
   const confini = [0, ...nuovi, fine];
   return {
     comando: { tipo: "disponi_scene", scene: scene.map((s, i) => ({ clip: s.id, durata: confini[i + 1]! - confini[i]! })) },

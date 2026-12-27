@@ -21,7 +21,7 @@ export const Comando = z.discriminatedUnion("tipo", [
     tipo: z.literal("aggiungi_clip"), traccia: id, clip: z.enum(TIPI_CLIP), inizio: fot, durata: z.int().min(1),
     nome: z.string().max(120).optional(), sorgente: z.object({ media: id, da: fot }).optional(),
     testo: Testo.optional(), forma: Forma.optional(), scena: Scena.optional(), trasformazione: Trasformazione.partial().optional(),
-    volume: z.number().min(0).max(2).optional(), abbassa: z.boolean().optional(),
+    volume: z.number().min(0).max(2).optional(), abbassa: z.boolean().optional(), segue: id.optional(),
   }),
   z.object({ tipo: z.literal("rimuovi_clip"), clip: id }),
   z.object({ tipo: z.literal("sposta_clip"), clip: id, inizio: fot, traccia: id.optional() }),
@@ -87,6 +87,12 @@ function tracciaDi(doc: Progetto, tracciaId: string) {
 }
 
 /** Chi puo' modificare cosa: tracce bloccate per tutti, clip bloccate solo per l'agente. */
+/** Le clip attaccate a una scena (la voce di quella frase) si spostano con lei. */
+function portaDietro(doc: Progetto, scena: string, di: number): void {
+  if (!di) return;
+  for (const s of Object.values(doc.clip)) if (s.segue === scena) s.inizio = Math.max(0, s.inizio + di);
+}
+
 function verificaPermesso(doc: Progetto, clip: Clip, autore: Autore): void {
   if (tracciaDi(doc, clip.traccia).bloccata) throw new ErroreComando(`La traccia "${tracciaDi(doc, clip.traccia).nome}" è bloccata.`);
   if (autore === "agente" && clip.bloccata) throw new ErroreComando(`La clip "${clip.nome || clip.id}" è bloccata: l'agente non può modificarla.`);
@@ -121,7 +127,7 @@ function applica(doc: Progetto, cmd: Comando, autore: Autore, creati: string[], 
         id: cid, traccia: cmd.traccia, tipo: cmd.clip, nome: cmd.nome ?? "", inizio: cmd.inizio, durata: cmd.durata,
         sorgente: cmd.sorgente ?? null,
         trasformazione: { ...TRASFORMAZIONE_NEUTRA, ...cmd.trasformazione },
-        volume: cmd.volume ?? 1, abbassa: cmd.abbassa ?? false, testo: cmd.testo ?? null, forma: cmd.forma ?? null, scena: cmd.scena ?? null, chiavi: {}, bloccata: false,
+        volume: cmd.volume ?? 1, abbassa: cmd.abbassa ?? false, segue: cmd.segue ?? null, testo: cmd.testo ?? null, forma: cmd.forma ?? null, scena: cmd.scena ?? null, chiavi: {}, bloccata: false,
       };
       creati.push(cid); toccati.push(cid);
       return;
@@ -130,6 +136,8 @@ function applica(doc: Progetto, cmd: Comando, autore: Autore, creati: string[], 
       verificaPermesso(doc, clipDi(doc, cmd.clip), autore);
       delete doc.clip[cmd.clip];
       toccati.push(cmd.clip);
+      // la voce registrata per quella scena non resta orfana
+      for (const s of Object.values(doc.clip)) if (s.segue === cmd.clip) { delete doc.clip[s.id]; toccati.push(s.id); }
       return;
     }
     case "sposta_clip": {
@@ -140,6 +148,7 @@ function applica(doc: Progetto, cmd: Comando, autore: Autore, creati: string[], 
         if (nuova.bloccata) throw new ErroreComando(`La traccia "${nuova.nome}" è bloccata.`);
         c.traccia = cmd.traccia;
       }
+      portaDietro(doc, c.id, cmd.inizio - c.inizio);
       c.inizio = cmd.inizio;
       toccati.push(c.id);
       return;
@@ -276,6 +285,7 @@ function applica(doc: Progetto, cmd: Comando, autore: Autore, creati: string[], 
         if (!c.scena) throw new ErroreComando(`La clip ${voce.clip} non è una scena.`);
         if (visti.has(c.id)) throw new ErroreComando(`La scena ${voce.clip} compare due volte.`);
         visti.add(c.id);
+        portaDietro(doc, c.id, t - c.inizio);
         c.inizio = t; c.durata = voce.durata;
         t += voce.durata;
         toccati.push(c.id);
@@ -350,6 +360,38 @@ function applica(doc: Progetto, cmd: Comando, autore: Autore, creati: string[], 
  * restituisce quello nuovo, piu' le istruzioni per annullare e ripetere.
  * Se il comando o il risultato non sono validi lancia ErroreComando e non cambia nulla.
  */
+/** Le voci registrate che escono dalla loro scena (la scena finisce prima dell'ultima parola, o comincia dopo la prima). */
+function vociFuori(doc: Progetto): Set<string> {
+  const fuori = new Set<string>();
+  for (const v of Object.values(doc.clip)) {
+    const s = v.segue ? doc.clip[v.segue] : undefined;
+    if (s && (v.inizio < s.inizio || v.inizio + v.durata > s.inizio + s.durata)) fuori.add(v.id);
+  }
+  return fuori;
+}
+
+/**
+ * L'agente non cambia mai le parole dette: non tocca le voci registrate (solo il volume)
+ * e non puo' accorciare o spostare una scena lasciando fuori un pezzo della sua voce.
+ */
+function proteggiLaVoce(prima: Progetto, dopo: Progetto): void {
+  for (const v of Object.values(prima.clip)) {
+    if (!v.segue) continue;
+    const n = dopo.clip[v.id];
+    if (!n) { if (dopo.clip[v.segue]) throw new ErroreComando("È una voce registrata: l'agente non la toglie. La toglie o la rifà chi l'ha registrata, dal pannello Voce."); continue; }
+    if (n.durata !== v.durata || n.sorgente?.da !== v.sorgente?.da || n.sorgente?.media !== v.sorgente?.media || n.segue !== v.segue || n.traccia !== v.traccia)
+      throw new ErroreComando("È una voce registrata: l'agente non la taglia e non la sposta. Le parole dette non si cambiano.");
+    const sp = prima.clip[v.segue], sd = dopo.clip[v.segue];
+    if (sp && sd && n.inizio - sd.inizio !== v.inizio - sp.inizio) throw new ErroreComando("È una voce registrata: l'agente non la sposta dentro la sua scena.");
+  }
+  const gia = vociFuori(prima);
+  for (const id of vociFuori(dopo)) {
+    if (gia.has(id)) continue;
+    const s = dopo.clip[dopo.clip[id]!.segue!]!;
+    throw new ErroreComando(`Così la scena «${s.scena?.parola.testo ?? s.id}» lascerebbe fuori un pezzo della sua voce registrata: le parole dette non si tagliano. Tienila lunga almeno ${((dopo.clip[id]!.inizio + dopo.clip[id]!.durata - s.inizio) / dopo.impostazioni.fps).toFixed(1)} s.`);
+  }
+}
+
 export function esegui(doc: Progetto, comando: unknown, autore: Autore = "utente"): Esito {
   const letto = Comando.safeParse(comando);
   if (!letto.success) {
@@ -363,5 +405,6 @@ export function esegui(doc: Progetto, comando: unknown, autore: Autore = "utente
   });
   const problemi = problemiDelDocumento(nuovo);
   if (problemi.length > 0) throw new ErroreComando(problemi[0]!);
+  if (autore === "agente") proteggiLaVoce(doc, nuovo);
   return { doc: nuovo, avanti, indietro, creati, toccati };
 }

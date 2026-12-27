@@ -244,7 +244,7 @@ export function Agente() {
                 </li>
               ))}
             </ul>
-            <p className="controllo-nota">Non ancora controllati da soli: livelli dell'audio, parole a schermo diverse da quelle dette, testi sopra il viso.</p>
+            <p className="controllo-nota">Non ancora controllati da soli: livelli dell'audio dentro il video (il volume finale si regola da solo all'esportazione), parole a schermo diverse da quelle dette, testi sopra il viso.</p>
           </section>
         )}
         <div ref={fondo} />

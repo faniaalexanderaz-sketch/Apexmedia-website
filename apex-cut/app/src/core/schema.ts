@@ -176,6 +176,8 @@ export const Clip = z.object({
   volume: z.number().min(0).max(2),
   /** Per la musica: si abbassa da sola quando sulla traccia Voce c'e' qualcosa. */
   abbassa: z.boolean().default(false),
+  /** La scena a cui questa clip e' attaccata (la voce di una frase): se la scena si sposta, la clip la segue; se sparisce, sparisce anche lei. */
+  segue: z.string().nullable().default(null),
   testo: Testo.nullable(),
   forma: Forma.nullable(),
   /** Solo per le clip di tipo scena. I progetti salvati prima delle scene non hanno questo campo. */

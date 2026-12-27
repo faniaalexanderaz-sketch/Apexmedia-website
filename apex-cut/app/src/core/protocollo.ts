@@ -52,6 +52,9 @@ export const Richiesta = z.discriminatedUnion("tipo", [
   // loghi ufficiali di un cliente: i file li sceglie Alex, l'app li copia e basta
   z.object({ tipo: z.literal("loghi.aggiungi"), cliente: z.string().min(1).max(60), percorsi: z.array(z.string().min(1).max(2000)).min(1).max(10) }),
   z.object({ tipo: z.literal("loghi.indirizzo") }),
+  // voce: una registrazione per frase (i byte arrivano dal microfono della finestra), o toglierla
+  z.object({ tipo: z.literal("voce.salva"), scena: z.string().regex(/^c\d+$/), audio: z.instanceof(Uint8Array).refine((a) => a.byteLength > 0 && a.byteLength <= 30 * 1024 * 1024, "Registrazione vuota o troppo lunga.") }),
+  z.object({ tipo: z.literal("voce.togli"), scena: z.string().regex(/^c\d+$/).nullable() }),
 ]);
 export type Richiesta = z.infer<typeof Richiesta>;
 

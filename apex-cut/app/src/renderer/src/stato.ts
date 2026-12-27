@@ -39,6 +39,7 @@ interface Stato {
   indirizzoLoghi: string | null;
   /** Avvisi da leggere prima di esportare (brani senza licenza, loghi senza motivo). */
   avvisiEsportazione: AvvisoEsportazione[] | null;
+  voceAperta: boolean;
 }
 
 export interface LibreriaMusica { brani: Brano[]; ascolto: string; generi: string[]; saltati?: string[] }
@@ -48,7 +49,7 @@ export interface StatoChiave { presente: boolean; protetta: boolean }
 export const useStato = create<Stato>(() => ({
   sistema: null, elenco: [], progetto: null, lavori: [], motoreAttivo: true,
   selezione: null, fotogramma: 0, inRiproduzione: false, zoom: 4, avviso: null,
-  agente: null, chiave: null, impostazioniAperte: false, presentazione: false, modo: "semplice", problemi: null, musica: null, indirizzoLoghi: null, avvisiEsportazione: null,
+  agente: null, chiave: null, impostazioniAperte: false, presentazione: false, modo: "semplice", problemi: null, musica: null, indirizzoLoghi: null, avvisiEsportazione: null, voceAperta: false,
 }));
 
 const imposta = useStato.setState;
@@ -139,6 +140,18 @@ export async function usaBrano(id: string): Promise<boolean> {
   const r = await esegui<{ titolo: string }>({ tipo: "musica.usa", id });
   if (r) avvisa(`Musica: «${r.titolo}»`, "Si abbassa da sola quando c'è una voce. Un Annulla la toglie.", "info");
   return r !== null;
+}
+
+// ---------- voce ----------
+
+/** Manda al motore una registrazione fatta col microfono: la pulisce e la mette sulla sua scena. */
+export async function salvaVoce(scena: string, audio: Uint8Array<ArrayBuffer>): Promise<{ secondi: number; allungata: boolean } | null> {
+  return esegui({ tipo: "voce.salva", scena, audio });
+}
+
+export async function togliVoce(scena: string | null): Promise<void> {
+  const r = await esegui<{ tolte: number }>({ tipo: "voce.togli", scena });
+  if (r && scena === null) avvisa(r.tolte ? "Voce tolta da tutto il video" : "Non c'era nessuna voce", r.tolte ? "Le registrazioni restano nel progetto. Un Annulla la rimette." : null, "info");
 }
 
 export async function tagliSulRitmo(): Promise<void> {

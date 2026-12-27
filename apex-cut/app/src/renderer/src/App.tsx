@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Editor } from "./Editor";
 import { Impostazioni } from "./Impostazioni";
+import { Voce } from "./Voce";
 import { Inizio } from "./Inizio";
 import { chiudiAvviso, esporta, useStato } from "./stato";
 
@@ -59,6 +60,7 @@ export function App() {
       {aperto ? <Editor /> : <Inizio />}
       <Impostazioni />
       <PrimaDiEsportare />
+      <Voce />
       <Avviso />
     </>
   );

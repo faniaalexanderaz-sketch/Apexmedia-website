@@ -72,7 +72,10 @@
         }
       ],
       "category": "public.app-category.video",
-      "identity": null
+      "identity": null,
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Apex Cut usa il microfono solo quando premi Registra, per registrare la voce dei tuoi video. La registrazione resta sul Mac."
+      }
     }
   }
 }
