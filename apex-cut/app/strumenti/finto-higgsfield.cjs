@@ -15,7 +15,7 @@ function png(w, h, rgb) {            // un PNG vero, tinta unita
 
 function avvia(opzioni = {}) {
   const st = { crediti: opzioni.crediti ?? 13.42, registrazioni: 0, autorizzazioni: 0, gettoni: new Map(), rinnovi: 0, chiamate: [], generazioni: 0, attese: 0, codici: new Map(), rifiuta: false, lento: opzioni.attese ?? 1 };
-  const STRUMENTI = ["balance", "estimate_image_cost", "estimate_video_cost", "estimate_audio_cost", "generate_image", "generate_image_batch", "generate_video_batch", "generate_audio", "jobs_wait"]
+  const STRUMENTI = ["balance", "estimate_image_cost", "estimate_video_cost", "estimate_audio_cost", "generate_image", "generate_image_batch", "generate_video_batch", "generate_audio", "jobs_wait", "list_voices"]
     .map((name) => ({ name, description: name, inputSchema: { type: "object", properties: {} } }));
   const lavori = new Map();
   const server = http.createServer((req, res) => {
@@ -50,6 +50,7 @@ function avvia(opzioni = {}) {
         if (p.get("grant_type") === "refresh_token") { if (p.get("refresh_token") !== st.rinnovo) return json(400, { error: "invalid_grant" }); st.rinnovi++; return nuovo(); }
         return json(400, { error: "unsupported_grant_type" });
       }
+      if (u.pathname.startsWith("/file/") && u.pathname.endsWith(".wav")) { res.writeHead(200, { "content-type": "audio/wav" }); return res.end(opzioni.voce ?? Buffer.alloc(44)); }
       if (u.pathname.startsWith("/file/")) { res.writeHead(200, { "content-type": "image/png" }); return res.end(png(90, 160, [0, 255, 0])); }
       if (u.pathname === "/mcp") {
         const gettone = (req.headers.authorization ?? "").replace(/^Bearer /, "");
@@ -65,6 +66,13 @@ function avvia(opzioni = {}) {
           const { name, arguments: a } = m.params; st.chiamate.push({ name, a });
           if (name === "balance") return testo({ free_trial: { status: null, eligible: false }, credits: st.crediti, subscription_plan_type: "plus", parallel_upgrade_available: false, free_gens: [] });
           if (name === "estimate_image_cost") return testo({ cost: { credits: 0.5, credits_exact: 0.5 }, quote_ref: "quote:finto" });
+          if (name === "list_voices") return testo("2 voice(s):\n- La mia voce (voice_id=11111111-1111-4111-8111-111111111111, voice_type=element)\n- Grady (voice_id=22222222-2222-4222-8222-222222222222, voice_type=preset)");
+          if (name === "estimate_audio_cost") return testo({ cost: { credits: 1.05, credits_exact: 1.05 }, quote_ref: "quote:finto" });
+          if (name === "generate_audio") {
+            if (st.crediti < 1.05) return testo("Insufficient credits", true);
+            st.generazioni++; st.crediti = Math.round((st.crediti - 1.05) * 100) / 100; const id = crypto.randomUUID(); lavori.set(id, 0); st.audio = (st.audio ?? new Set()).add(id);
+            return testo({ jobs: [{ index: 0, job_id: id, status: "queued" }] });
+          }
           if (name === "generate_image") {
             if (st.crediti < 0.5) return testo("Insufficient credits", true);
             st.generazioni++; st.crediti = Math.round((st.crediti - 0.5) * 100) / 100; const id = crypto.randomUUID(); lavori.set(id, 0);
@@ -74,7 +82,7 @@ function avvia(opzioni = {}) {
             st.attese++; const id = a.jobs[0].job_id; const giri = lavori.get(id) + 1; lavori.set(id, giri);
             if (opzioni.fallisce) return testo({ all_terminal: true, jobs: [{ index: 0, job_id: id, status: "nsfw", error: "contenuto non ammesso" }] });
             if (giri < st.lento) return testo({ all_terminal: false, poll_after_seconds: 1, jobs: [{ index: 0, job_id: id, status: "in_progress" }] });
-            return testo({ all_terminal: true, jobs: [{ index: 0, job_id: id, status: "completed", result_url: `${base}/file/${id}.png`, file_name: "foto.png" }] });
+            return testo({ all_terminal: true, jobs: [{ index: 0, job_id: id, status: "completed", result_url: `${base}/file/${id}.${st.audio?.has(id) ? "wav" : "png"}`, file_name: "risultato" }] });
           }
           return testo("unknown tool", true);
         }

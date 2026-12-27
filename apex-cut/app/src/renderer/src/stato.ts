@@ -337,3 +337,6 @@ export async function scegliPerReel(cosa: "voce" | "musica" | "logo" | "persone"
   if (r.ok && r.dati) imposta({ film: r.dati });
   else if (!r.ok && r.errore) avvisa(r.errore.messaggio, r.errore.cosaFare);
 }
+
+/** Richieste del reel che non cambiano lo stato da sole (elenco voci, preventivo): tornano il dato o null. */
+export const chiediFilm = <T,>(richiesta: Extract<Parameters<typeof chiedi>[0], { tipo: `film.${string}` }>): Promise<T | null> => esegui<T>(richiesta);

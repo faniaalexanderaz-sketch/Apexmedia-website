@@ -7,7 +7,11 @@
     "musica": "elevenlabs_music_v2_5",
     "effetti": "mirelo_text_to_sfx_2"
   },
-  "clip": { "secondi": 3, "risoluzione": "720p", "formato": "9:16" },
+  "clip": {
+    "secondi": 3,
+    "risoluzione": "720p",
+    "formato": "9:16"
+  },
   "strumenti": {
     "saldo": "balance",
     "costoFoto": "estimate_image_cost",
@@ -17,6 +21,11 @@
     "fotoInsieme": "generate_image_batch",
     "clipInsieme": "generate_video_batch",
     "audio": "generate_audio",
-    "attesa": "jobs_wait"
+    "attesa": "jobs_wait",
+    "voci": "list_voices"
+  },
+  "voce": {
+    "modello": "text2speech_v2",
+    "variante": "elevenlabs"
   }
 }

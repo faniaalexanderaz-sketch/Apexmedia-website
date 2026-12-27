@@ -562,3 +562,5 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .92em; }
 .reel-fatti button { width: 100%; display: flex; justify-content: space-between; gap: 8px; padding: 6px 8px; border: 0; border-radius: 6px; background: transparent; color: var(--testo); font-size: 12px; text-align: left; }
 .reel-fatti button.attivo, .reel-fatti button:hover { background: var(--rialzo); }
 .reel-fatti small { color: var(--tenue); white-space: nowrap; }
+.reel-scelta { padding: 7px 10px; border-radius: 6px; border: 1px solid var(--linea); background: var(--piano); color: var(--testo); font: inherit; font-size: 13px; max-width: 240px; }
+.reel-costo { font-size: 13px; color: var(--giallo); }

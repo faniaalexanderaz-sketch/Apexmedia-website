@@ -1,6 +1,7 @@
 // Il reel fatto col motore nuovo: testo, voce, clip e musica da una parte, il video finito dall'altra.
 import { useEffect, useRef, useState } from "react";
-import { film, leggiFilm, scegliPerReel, useStato } from "./stato";
+import { chiediFilm, film, leggiFilm, leggiHiggsfield, scegliPerReel, useStato } from "./stato";
+import type { Preventivo, Voce } from "../../motore/higgsfield";
 
 const ESEMPIO = "Stessa via.\nStessa pizza.\nQuesta è *piena*.\nQuesta è *vuota*.\n*Perché?*";
 
@@ -9,7 +10,31 @@ export function Reel() {
   const [testo, setTesto] = useState<string | null>(null);
   const [vedi, setVedi] = useState<string | null>(null);
   const salvataggio = useRef<number | null>(null);
-  useEffect(() => { void leggiFilm(); }, []);
+  useEffect(() => { void leggiFilm(); void leggiHiggsfield(); }, []);
+  // voce generata: elenco delle voci dell'account, preventivo, e si genera solo dopo il clic
+  const collegato = useStato((x) => x.higgsfield?.collegato === true);
+  const [voci, setVoci] = useState<Voce[] | null>(null);
+  const [voce, setVoce] = useState<string>(() => window.localStorage.getItem("apex-voce") ?? "");
+  const [costo, setCosto] = useState<Preventivo | null>(null);
+  const [faVoce, setFaVoce] = useState<"" | "costo" | "genera">("");
+  useEffect(() => {
+    if (!collegato) return;
+    void chiediFilm<Voce[]>({ tipo: "film.voci" }).then((v) => { if (v) { setVoci(v); setVoce((ora) => (v.some((x) => x.id === ora) ? ora : v[0]?.id ?? "")); } });
+  }, [collegato]);
+  const chiediCosto = async (): Promise<void> => {
+    if (salvataggio.current) window.clearTimeout(salvataggio.current);
+    setFaVoce("costo");
+    await film({ tipo: "film.scrivi", testo: testo ?? "" });
+    window.localStorage.setItem("apex-voce", voce);
+    setCosto(await chiediFilm<Preventivo>({ tipo: "film.voce.preventivo", voce }));
+    setFaVoce("");
+  };
+  const generaVoce = async (): Promise<void> => {
+    if (!costo) return;
+    setFaVoce("genera");
+    await film({ tipo: "film.voce.genera", preventivo: costo.id });
+    setCosto(null); setFaVoce("");
+  };
   useEffect(() => { if (s && testo === null) setTesto(s.bozza.testo); }, [s, testo]);
   // appena un reel e' finito lo faccio vedere
   const finito = s?.lavoro.stato === "finito" ? s.lavoro.risultato : null;
@@ -50,6 +75,25 @@ export function Reel() {
             {b.voce ? <span className="reel-file">{b.voce}<button aria-label="Togli la voce" onClick={() => void film({ tipo: "film.togli", cosa: "voce" })}>×</button></span> : <span className="reel-vuoto">Nessuna voce: il reel esce senza parlato</span>}
             <button className="tasto piccolo scuro" data-prova="reel-voce" onClick={() => void scegliPerReel("voce")}>{b.voce ? "Cambia" : "Scegli la voce"}</button>
           </div>
+
+          {collegato && voci && voci.length > 0 ? (
+            <div className="reel-riga">
+              <select className="reel-scelta" data-prova="reel-voci" value={voce} disabled={faVoce !== ""} onChange={(e) => { setVoce(e.target.value); setCosto(null); }}>
+                {voci.map((v) => <option key={v.id} value={v.id}>{v.sua ? "★ " : ""}{v.nome}</option>)}
+              </select>
+              {costo ? (
+                <>
+                  <span className="reel-costo" data-prova="reel-costo">Costa {costo.costo} crediti · ne restano {costo.dopo}</span>
+                  <button className="tasto piccolo principale" data-prova="reel-voce-genera" disabled={faVoce !== "" || costo.dopo < 0} onClick={() => void generaVoce()}>{faVoce === "genera" ? "Genero la voce…" : "Genera"}</button>
+                  <button className="tasto piccolo scuro" disabled={faVoce !== ""} onClick={() => setCosto(null)}>Annulla</button>
+                </>
+              ) : (
+                <button className="tasto piccolo scuro" data-prova="reel-voce-costo" disabled={faVoce !== "" || righe === 0 || !voce} onClick={() => void chiediCosto()}>{faVoce === "costo" ? "Calcolo il costo…" : "Genera la voce dal testo"}</button>
+              )}
+            </div>
+          ) : (
+            <p className="reel-nota">{collegato ? "Carico le tue voci…" : "Per far leggere il testo alla tua voce: Impostazioni → Higgsfield → Collega."}</p>
+          )}
 
           <div className="reel-etichetta">3. Le clip <small>{persone} su fondo verde · {ambienti} a tutto schermo · ne servono almeno 6 per un reel di 20 secondi</small></div>
           <div className="reel-riga">

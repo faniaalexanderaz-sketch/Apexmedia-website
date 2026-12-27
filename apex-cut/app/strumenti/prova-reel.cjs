@@ -17,10 +17,12 @@ const F = (n) => path.join(OUT, "file", n);
   ff("-f", "lavfi", "-i", "sine=f=220:d=4.2", "-af", "volume='if(between(t,0.2,1.2)+between(t,1.7,2.6)+between(t,3.1,4.0),1,0)':eval=frame", F("voce.wav"));
   ff("-f", "lavfi", "-i", "sine=f=110:d=8", F("musica.mp3"));
   const prima = fs.statSync(F("persona1.mp4")).mtimeMs;
+  // un finto Higgsfield sul computer stesso (solo dove c'e' lo strumento di prova): la voce che "genera" e' quella finta qui sopra
+  const finto = process.env["APEX_CUT_SENZA_FINTO"] ? null : await require("./finto-higgsfield.cjs").avvia({ voce: fs.readFileSync(F("voce.wav")) });
   const app = await _electron.launch({ timeout: 60000,
     executablePath: require(path.join(APP, "node_modules", "electron")),
     args: [APP, ...(LINUX ? ["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] : [])],
-    env: { ...process.env, APEX_CUT_PROGETTI: path.join(OUT, "progetti"), APEX_CUT_DATI: path.join(OUT, "dati") } });
+    env: { ...process.env, APEX_CUT_PROGETTI: path.join(OUT, "progetti"), APEX_CUT_DATI: path.join(OUT, "dati"), ...(finto ? { APEX_CUT_HIGGSFIELD_PROVA: finto.indirizzo } : {}) } });
   const w = await app.firstWindow(); const errori = []; w.on("pageerror", (e) => errori.push(String(e)));
   await w.click('[data-prova="apri-reel"]'); await w.waitForSelector('[data-prova="reel"]');
   await w.waitForFunction(() => !document.body.innerText.includes("Sto controllando"), null, { timeout: 60000 });
@@ -42,6 +44,19 @@ const F = (n) => path.join(OUT, "file", n);
   c("le clip scelte compaiono in elenco (3)", true);
   c("la finestra vede solo i nomi dei file, non i percorsi", !(await w.content()).includes(OUT));
   await w.screenshot({ path: path.join(OUT, "01-pronto.png") });
+  if (finto) {
+    // voce generata: prima il costo, poi il clic; senza clic non si spende
+    await st({ tipo: "film.togli", cosa: "voce" });
+    await w.evaluate(() => window.apex.chiedi({ tipo: "higgsfield.collega" }));
+    await w.waitForSelector('[data-prova="reel-voci"]', { timeout: 30000 });
+    c("compaiono le voci dell'account, la mia per prima", (await w.textContent('[data-prova="reel-voci"] option')).includes("La mia voce"));
+    await w.click('[data-prova="reel-voce-costo"]'); await w.waitForSelector('[data-prova="reel-costo"]');
+    c("mostra il costo e non ha ancora speso niente", (await w.textContent('[data-prova="reel-costo"]')).includes("1.05") && finto.st.generazioni === 0);
+    await w.click('[data-prova="reel-voce-genera"]');
+    await w.waitForFunction(() => [...document.querySelectorAll(".reel-file")].some((e) => e.textContent.includes(".wav")), null, { timeout: 60000 });
+    const inviata = finto.st.chiamate.find((x) => x.name === "generate_audio");
+    c("dopo il clic genera una volta sola, col testo senza asterischi", finto.st.generazioni === 1 && inviata && !inviata.a.params.prompt.includes("*") && inviata.a.params.voice_type === "element");
+  }
   await w.click('[data-prova="reel-anteprima"]');
   await w.waitForSelector('[data-prova="reel-passo"]', { timeout: 20000 });
   c("parte e mostra l'avanzamento", true);
@@ -61,6 +76,6 @@ const F = (n) => path.join(OUT, "file", n);
   await w.screenshot({ path: path.join(OUT, "02-fatto.png") });
   c("gli originali non sono stati toccati", fs.statSync(F("persona1.mp4")).mtimeMs === prima);
   c("nessun errore nella finestra", errori.length === 0, errori.join(" | "));
-  await app.close();
+  await app.close(); if (finto) await finto.chiudi();
   console.log(`${ok} su ${tot} controlli passati. Immagini in ${OUT}`); process.exit(ok === tot ? 0 : 1);
 })().catch((e) => { console.error("ERRORE", e); process.exit(1); });

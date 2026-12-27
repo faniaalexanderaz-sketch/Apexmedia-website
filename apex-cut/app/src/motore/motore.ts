@@ -273,6 +273,9 @@ export class Motore {
         case "film.togli": return { ok: true, dati: this.film.togli(r.cosa, r.indice ?? 0) };
         case "film.genere": return { ok: true, dati: this.film.tipo(r.indice, r.genere) };
         case "film.crea": return { ok: true, dati: this.film.crea(r.anteprima) };
+        case "film.voci": return { ok: true, dati: await this.higgsfield.voci() };
+        case "film.voce.preventivo": return { ok: true, dati: await this.higgsfield.preventivoVoce(this.film.testoDaDire(), r.voce) };
+        case "film.voce.genera": { const g = await this.higgsfield.generaVoce(r.preventivo); return { ok: true, dati: this.film.aggiungi("voce", [g.file]) }; }
         case "film.annulla": return { ok: true, dati: this.film.annulla() };
         case "higgsfield.stato": return { ok: true, dati: this.higgsfield.stato() };
         case "higgsfield.collega": void this.higgsfield.collega(); return { ok: true, dati: this.higgsfield.stato() };

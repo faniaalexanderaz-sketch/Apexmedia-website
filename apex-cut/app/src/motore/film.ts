@@ -127,6 +127,14 @@ export class Film {
     return this.stato();
   }
 
+  /** Il testo da far dire alla voce: le frasi di seguito, senza gli asterischi delle parole grandi. */
+  testoDaDire(): string {
+    const t = this.bozza.testo.split("\n").map((r) => r.replace(/\*/g, "").trim()).filter(Boolean).join("\n");
+    if (t.length < 3) throw new ErroreFilm("Manca il testo della voce.", "Scrivi prima il testo: una frase per riga.");
+    if (t.length > 3000) throw new ErroreFilm("Il testo è troppo lungo per una voce sola.", "Accorcialo sotto i 3000 caratteri.");
+    return t;
+  }
+
   aggiungi(cosa: "voce" | "clip" | "musica" | "logo", percorsi: string[], tipo: TipoClip = "persona"): StatoFilm {
     const ammesse = cosa === "clip" ? [...VIDEO, ...FOTO] : cosa === "logo" ? [".png"] : AUDIO;
     const buoni = percorsi.filter((p) => path.isAbsolute(p) && ammesse.includes(path.extname(p).toLowerCase()) && fs.existsSync(p) && fs.statSync(p).isFile());

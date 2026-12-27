@@ -15,9 +15,11 @@ export const ConfigHiggsfield = z.object({
   indirizzo: z.url(),
   modelli: z.object({ foto: z.string(), clip: z.string(), voce: z.string(), musica: z.string(), effetti: z.string() }),
   clip: z.object({ secondi: z.number().min(1).max(15), risoluzione: z.string(), formato: z.string() }),
+  /** Voce: modello e motore; la voce precisa la sceglie Alex dall'elenco del suo account. */
+  voce: z.object({ modello: z.string(), variante: z.string() }),
   strumenti: z.object({
     saldo: z.string(), costoFoto: z.string(), costoClip: z.string(), costoAudio: z.string(),
-    foto: z.string(), fotoInsieme: z.string(), clipInsieme: z.string(), audio: z.string(), attesa: z.string(),
+    foto: z.string(), fotoInsieme: z.string(), clipInsieme: z.string(), audio: z.string(), attesa: z.string(), voci: z.string(),
   }),
 });
 export type ConfigHiggsfield = z.infer<typeof ConfigHiggsfield>;
@@ -36,6 +38,8 @@ export interface StatoHiggsfield {
   errore: string | null;
 }
 
+/** Una voce dell'account: `sua` = creata da Alex (per esempio la sua voce clonata). */
+export interface Voce { id: string; nome: string; sua: boolean }
 export interface Preventivo { id: string; richiesta: string; modello: string; costo: number; saldo: number; dopo: number }
 export interface Generato { id: string; file: string; lavoro: string; richiesta: string; modello: string; costo: number | null; quando: string; tipo: "foto" | "clip" | "audio" }
 /** Un lavoro pagato: si scrive su disco appena parte, cosi' riaprendo l'app si recupera invece di rifarlo. */
@@ -291,26 +295,66 @@ export class Higgsfield {
   }
   private parametri = new Map<string, Record<string, unknown>>();
 
+  // ---------- voce ----------
+  /** Le voci dell'account: prima quelle create da Alex, poi quelle gia' pronte. */
+  async voci(): Promise<Voce[]> {
+    const r = await this.chiama(this.op.config.strumenti.voci, { size: 100 });
+    const fatte: Voce[] = [];
+    for (const m of r.testo.matchAll(/^- (.+?) \(voice_id=([0-9a-f-]{36}), voice_type=(preset|element)\)/gim)) fatte.push({ id: m[2]!, nome: m[1]!.slice(0, 60), sua: m[3] === "element" });
+    if (fatte.length === 0) {
+      // risposta a oggetti invece che a righe
+      trova(r.dati, (_k, v) => {
+        const o = v as { voice_id?: unknown; id?: unknown; name?: unknown; voice_type?: unknown } | null;
+        const id = o && typeof o === "object" ? (typeof o.voice_id === "string" ? o.voice_id : typeof o.id === "string" ? o.id : null) : null;
+        if (id && UUID.test(id) && typeof o!.name === "string" && typeof o!.voice_type === "string") fatte.push({ id, nome: o!.name.slice(0, 60), sua: o!.voice_type === "element" });
+        return undefined;
+      });
+    }
+    this.elencoVoci = fatte;
+    return fatte.sort((a, b) => Number(b.sua) - Number(a.sua));
+  }
+  private elencoVoci: Voce[] = [];
+
+  /** Quanto costa far dire questo testo a questa voce, senza generarlo. */
+  async preventivoVoce(testo: string, voce: string): Promise<Preventivo> {
+    const v = this.elencoVoci.find((x) => x.id === voce) ?? (await this.voci()).find((x) => x.id === voce);
+    if (!v) throw new ErroreHiggsfield("Questa voce non è più nel tuo account Higgsfield.", "Scegline un'altra dall'elenco.");
+    const cfg = this.op.config.voce;
+    const params: Record<string, unknown> = { model: cfg.modello, variant: cfg.variante, voice_type: v.sua ? "element" : "preset", voice_id: v.id, prompt: testo, use_unlim: false };
+    const r = await this.chiama(this.op.config.strumenti.costoAudio, { params, context: "Quote one voice-over before asking the user to confirm." });
+    const costo = numeroCrediti(r.dati, /cost|credits?_?(required|total|needed)?$|price|total/i);
+    if (costo === null) throw new ErroreHiggsfield("Non sono riuscito a leggere il costo dalla risposta di Higgsfield.", "Non genero niente senza sapere il costo. Riprova tra poco.");
+    const saldo = (await this.leggiSaldo()) ?? 0;
+    const p: Preventivo = { id: crypto.randomBytes(8).toString("hex"), richiesta: `Voce «${v.nome}»: ${testo.length} caratteri`, modello: `${cfg.modello} · ${cfg.variante}`, costo, saldo, dopo: Math.round((saldo - costo) * 100) / 100 };
+    this.preventivi.clear();
+    this.preventivi.set(p.id, p);
+    this.parametri.set(p.id, params);
+    setTimeout(() => { this.preventivi.delete(p.id); this.parametri.delete(p.id); }, 10 * 60_000).unref();
+    return p;
+  }
+  generaVoce(idPreventivo: string): Promise<Generato> { return this.genera(idPreventivo, "audio"); }
+
   /** Genera la foto di un preventivo gia' mostrato e approvato. Senza preventivo valido non parte niente. */
-  async generaFoto(idPreventivo: string): Promise<Generato> {
+  generaFoto(idPreventivo: string): Promise<Generato> { return this.genera(idPreventivo, "foto"); }
+  private async genera(idPreventivo: string, tipo: "foto" | "audio"): Promise<Generato> {
     const p = this.preventivi.get(idPreventivo); const params = this.parametri.get(idPreventivo);
     if (!p || !params) throw new ErroreHiggsfield("Il preventivo è scaduto.", "Chiedi di nuovo il costo e conferma entro 10 minuti.");
     this.preventivi.delete(idPreventivo); this.parametri.delete(idPreventivo);
     if (p.costo > p.saldo) throw new ErroreHiggsfield(`Crediti insufficienti: servono ${p.costo}, ne hai ${p.saldo}.`, "Ricarica i crediti su Higgsfield oppure scegli qualcosa che costa meno.");
     let risposta: { dati: unknown; testo: string };
     try {
-      risposta = await this.chiama(this.op.config.strumenti.foto, { params, context: "Generate one image the user approved after seeing its cost." }, 120);
+      risposta = await this.chiama(tipo === "foto" ? this.op.config.strumenti.foto : this.op.config.strumenti.audio, { params, context: "Generate what the user approved after seeing its cost." }, 120);
     } catch (e) {
       // un errore dichiarato dal server vuol dire che non e' partito niente; un silenzio no: in quel caso non si rispedisce
       if (e instanceof ErroreHiggsfield) throw e;
-      this.op.annota("higgsfield: invio foto senza risposta");
+      this.op.annota(`higgsfield: invio ${tipo} senza risposta`);
       throw new ErroreHiggsfield("Non so se la richiesta è partita: Higgsfield non ha risposto.", "Non la rimando da solo, per non pagare due volte. Controlla il saldo: se è sceso, riapri Apex Cut e recupero il risultato.");
     }
     const lavori = [...new Set(trova(risposta.dati ?? risposta.testo, (k, v) => (typeof v === "string" && UUID.test(v) && /job/i.test(k) ? v : undefined)))];
     const daTesto = lavori.length ? lavori : (risposta.testo.match(/[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/gi) ?? []).slice(0, 1);
     const lavoro = daTesto[0];
     if (!lavoro) throw new ErroreHiggsfield("Higgsfield non ha restituito l'identificativo del lavoro.", "Controlla il saldo su Higgsfield prima di riprovare.");
-    const voce: LavoroPagato = { lavoro, richiesta: p.richiesta, modello: p.modello, costo: p.costo, tipo: "foto", quando: new Date().toISOString(), stato: "in corso", file: null, motivo: null };
+    const voce: LavoroPagato = { lavoro, richiesta: p.richiesta, modello: p.modello, costo: p.costo, tipo, quando: new Date().toISOString(), stato: "in corso", file: null, motivo: null };
     this.scriviLavoro(voce);            // subito su disco, prima di aspettare
     const fatto = await this.aspettaEScarica(voce);
     void this.leggiSaldo().catch(() => { /* il saldo si rilegge al prossimo giro */ });

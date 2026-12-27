@@ -54,6 +54,10 @@ export const Richiesta = z.discriminatedUnion("tipo", [
   z.object({ tipo: z.literal("higgsfield.foto.preventivo"), richiesta: z.string().trim().min(3).max(2000) }),
   /** Parte solo con l'identificativo di un preventivo appena mostrato: e' il clic di conferma di Alex. */
   z.object({ tipo: z.literal("higgsfield.foto.genera"), preventivo: z.string().regex(/^[0-9a-f]{16}$/) }),
+  // voce del reel: elenco delle voci, costo, e generazione solo dopo il clic sul preventivo
+  z.object({ tipo: z.literal("film.voci") }),
+  z.object({ tipo: z.literal("film.voce.preventivo"), voce: z.string().regex(/^[0-9a-f-]{36}$/) }),
+  z.object({ tipo: z.literal("film.voce.genera"), preventivo: z.string().regex(/^[0-9a-f]{16}$/) }),
   // libreria musicale (solo brani di Alex) e avvisi prima di esportare
   z.object({ tipo: z.literal("musica.elenco") }),
   z.object({ tipo: z.literal("musica.aggiungi"), percorsi: z.array(z.string().min(1).max(2000)).min(1).max(30) }),

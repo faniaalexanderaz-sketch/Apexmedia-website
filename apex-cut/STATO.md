@@ -300,5 +300,9 @@ Misurato sulla macchina di prova (Linux, 4 processori), con le clip e la voce de
 0,96 s per inquadratura, movimento 15,7, fermo più lungo 0,03 s, saturazione 0,43, −13,5 LUFS. Tempi delle parole contro quelli fatti a
 mano nel kit: errore medio 0,08 s (10 parole su 61 oltre 0,12 s). Prove: `prova-reel.cjs` 13 su 13, `prova-film.cjs` OK, veloci 257 su 257.
 
-Non ancora fatto: voce e clip generate da Higgsfield dentro questo percorso (oggi i file li sceglie Alex), agente che scrive il copione,
+**0.2.1: voce generata.** In "Crea un reel", con Higgsfield collegato: elenco delle voci dell'account (le sue per prime), "Genera la voce dal testo" →
+costo in crediti → "Genera" (modello `text2speech_v2`, motore `elevenlabs`, in `risorse/higgsfield.json`). Provato solo col finto server
+(`prova-reel.cjs` 16 su 16); il preventivo vero per 20 s di voce è circa 1 credito.
+
+Non ancora fatto: clip generate da Higgsfield dentro questo percorso (oggi i file li sceglie Alex), agente che scrive il copione,
 prova su un Mac vero dell'app installata.
