@@ -1,0 +1,64 @@
+# Costruisce Apex Cut per Mac Intel e lo pubblica come file da scaricare.
+# Parte solo quando cambia apex-cut/RILASCIO (dentro c'e' il numero della versione).
+name: Apex Cut per Mac
+on:
+  push:
+    branches: [claude/youthful-bohr-4av4py, main]
+    paths: [apex-cut/RILASCIO]
+permissions:
+  contents: write
+jobs:
+  mac:
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: apex-cut/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Versione
+        id: v
+        run: echo "tag=apex-cut-v$(tr -d ' \n' < ../RILASCIO)" >> "$GITHUB_OUTPUT"
+      - name: Dipendenze
+        run: npm ci
+      - name: ffmpeg e ffprobe dentro l'app
+        run: |
+          mkdir -p risorse/bin && cd risorse/bin
+          curl -fsSL -o ffmpeg.zip https://evermeet.cx/ffmpeg/getrelease/ffmpeg/zip
+          curl -fsSL -o ffprobe.zip https://evermeet.cx/ffmpeg/getrelease/ffprobe/zip
+          unzip -o ffmpeg.zip && unzip -o ffprobe.zip && rm -f *.zip
+          chmod +x ffmpeg ffprobe
+          ./ffmpeg -version | head -1
+          ./ffprobe -version | head -1
+      - name: Prove veloci
+        run: npx vitest run
+      - name: Costruzione
+        run: npm run app
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - name: L'app si apre su un Mac vero
+        continue-on-error: true
+        run: |
+          npm install --no-save playwright
+          PATH="$PWD/risorse/bin:$PATH" node strumenti/prova-app.cjs "$RUNNER_TEMP/prova-app" 2>&1 | tee "$RUNNER_TEMP/prova-app.txt"
+          PATH="$PWD/risorse/bin:$PATH" node strumenti/prova-higgsfield.cjs "$RUNNER_TEMP/prova-higgsfield" 2>&1 | tee "$RUNNER_TEMP/prova-higgsfield.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prove-mac
+          path: |
+            ${{ runner.temp }}/prova-app.txt
+            ${{ runner.temp }}/prova-higgsfield.txt
+            ${{ runner.temp }}/prova-app/*.png
+            ${{ runner.temp }}/prova-higgsfield/*.png
+          if-no-files-found: ignore
+      - name: Pubblica il file da scaricare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la dist
+          gh release delete "${{ steps.v.outputs.tag }}" --yes --cleanup-tag || true
+          gh release create "${{ steps.v.outputs.tag }}" dist/Apex-Cut.dmg --target "$GITHUB_SHA" --title "Apex Cut ${{ steps.v.outputs.tag }}" --notes "Apex Cut per Mac Intel. Scarica Apex-Cut.dmg, aprilo e trascina Apex Cut in Applicazioni."

@@ -36,7 +36,8 @@ function cartellaRisorse(): string {
 
 /** Un'app aperta dal Dock non vede i programmi installati con Homebrew: aggiungo le loro cartelle. */
 function percorsoProgrammi(): string {
-  const extra = MAC ? ["/usr/local/bin", "/opt/homebrew/bin"] : [];
+  // prima i programmi inclusi nell'app (ffmpeg e ffprobe in risorse/bin), poi quelli installati sul Mac
+  const extra = [path.join(cartellaRisorse(), "bin"), ...(MAC ? ["/usr/local/bin", "/opt/homebrew/bin"] : [])];
   return [...extra, ...(process.env["PATH"] ?? "").split(path.delimiter)].filter((v, i, a) => v && a.indexOf(v) === i).join(path.delimiter);
 }
 
