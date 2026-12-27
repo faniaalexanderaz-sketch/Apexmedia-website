@@ -13,7 +13,8 @@ Le funzioni nuove sono ferme. Si lavora solo su `PROMPT-QUALITA-APEX-CUT.md` e `
 - Collegamento a Higgsfield (`app/src/motore/higgsfield.ts`): sezione «Higgsfield» nelle Impostazioni con Collega / Scollega, saldo crediti, «Una foto di prova» con preventivo e tasto Genera. Client MCP ufficiale (`@modelcontextprotocol/sdk` 1.32.3, MIT), accesso OAuth nel browser con ritorno su 127.0.0.1 a porta casuale, gettoni in memoria nel motore e cifrati dal Portachiavi nel processo principale (`higgsfield.bin`), mai verso la finestra. Elenco strumenti letto dal server. Modelli e nomi degli strumenti in `app/risorse/higgsfield.json`. Ogni lavoro pagato va subito in `higgsfield/lavori.json` e alla riapertura si recupera, non si rifà. Un invio rimasto senza risposta non viene rispedito.
 - Prova dell'app vera `app/strumenti/prova-higgsfield.cjs`: 22 controlli su 22, **contro un finto server Higgsfield** sullo stesso computer (`finto-higgsfield.cjs`). Foto in `prove/higgsfield/`.
 - Con il server vero, da questo computer: registrazione dell'app accettata, pagina di accesso raggiunta su higgsfield.ai. Saldo e preventivo veri letti con l'account di Alex: 13,42 crediti; una foto `nano_banana_3` 9:16 costa 0,5 crediti.
-- Prove veloci: 257 su 257.
+- Prove veloci: 257 su 257. Prova dell'app principale: 28 su 28.
+- Ultimo reel fatto da Apex Cut col vecchio motore, misurato: 9 cambi scena in 30 s, 3,0 s per inquadratura, movimento 3,8, fermo più lungo 0,67 s, −31,5 LUFS, nessuna clip e nessuna persona. Esportarlo qui ha richiesto 35 minuti (il motore del kit: 7 minuti per 23 s).
 
 **Non ancora fatto o non provato**
 - L'accesso vero (Alex che entra nel suo account dal suo Mac) non è mai stato fatto: l'app non è mai stata aperta su un Mac.
