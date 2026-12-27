@@ -5,6 +5,7 @@ import type { Problema } from "../../agente/qualita";
 import type { Evento, Lavoro, Sistema, StatoParlato, StatoProgetto, VoceElenco } from "../../core/protocollo";
 import type { AvvisoEsportazione } from "../../agente/musica";
 import type { Impostazioni, StatoAgente } from "../../motore/agente";
+import type { StatoHiggsfield } from "../../motore/higgsfield";
 import type { Brano } from "../../motore/musica";
 import { chiedi, scegliFile } from "./ponte";
 
@@ -26,6 +27,7 @@ interface Stato {
   agente: StatoAgente | null;
   /** La chiave c'e'? E' protetta dal Portachiavi? La chiave in se' qui non arriva mai. */
   chiave: StatoChiave | null;
+  higgsfield: StatoHiggsfield | null;
   impostazioniAperte: boolean;
   /** Presentazione: nasconde costi, nomi dei file e dati dei clienti. */
   presentazione: boolean;
@@ -50,7 +52,7 @@ export interface StatoChiave { presente: boolean; protetta: boolean }
 export const useStato = create<Stato>(() => ({
   sistema: null, elenco: [], progetto: null, lavori: [], motoreAttivo: true,
   selezione: null, fotogramma: 0, inRiproduzione: false, zoom: 4, avviso: null,
-  agente: null, chiave: null, impostazioniAperte: false, presentazione: false, modo: "semplice", problemi: null, musica: null, indirizzoLoghi: null, avvisiEsportazione: null, voceAperta: false, parlatoAperto: false,
+  agente: null, chiave: null, higgsfield: null, impostazioniAperte: false, presentazione: false, modo: "semplice", problemi: null, musica: null, indirizzoLoghi: null, avvisiEsportazione: null, voceAperta: false, parlatoAperto: false,
 }));
 
 const imposta = useStato.setState;
@@ -216,6 +218,11 @@ export async function controllaVideo(): Promise<void> {
   if (p) imposta({ problemi: p });
 }
 
+export async function leggiHiggsfield(): Promise<void> {
+  const r = await chiedi<StatoHiggsfield>({ tipo: "higgsfield.stato" });
+  if (r.ok) imposta({ higgsfield: r.dati });
+}
+
 export async function leggiChiave(): Promise<void> {
   const r = (await window.apex.chiave.stato()) as { ok: boolean; dati?: StatoChiave };
   if (r.ok && r.dati) imposta({ chiave: r.dati });
@@ -279,6 +286,8 @@ export function collega(): void {
         selezione: p && s.selezione && p.doc.clip[s.selezione] ? s.selezione : null,
         fotogramma: p ? Math.min(s.fotogramma, p.doc.impostazioni.durata - 1) : 0,
       });
+    } else if (e.tipo === "higgsfield") {
+      imposta({ higgsfield: e.stato });
     } else if (e.tipo === "agente") {
       const prima = useStato.getState().agente;
       imposta({ agente: e.stato });

@@ -2,7 +2,7 @@
 // Un clic mio e un'azione dell'agente passano di qui, nello stesso modo.
 import { z } from "zod";
 import { enablePatches, produceWithPatches, type Patch } from "immer";
-import { MATERIALI, Sottotitoli, Trascrizione, eVoce,
+import { ASPETTO_NEUTRO, AspettoClip, CON_ASPETTO, MATERIALI, Sottotitoli, Trascrizione, eVoce,
   Chiave, ColoriScena, ElementoScena, Forma, Impostazioni, Media, ParolaScena, ProprietaAnimabile, Scena, Testo, Trasformazione, TIPI_CLIP, TRAME,
   TRASFORMAZIONE_NEUTRA, problemiDelDocumento, type Clip, type Progetto,
 } from "./schema";
@@ -36,6 +36,8 @@ export const Comando = z.discriminatedUnion("tipo", [
   z.object({ tipo: z.literal("taglia_clip"), clip: id, fotogramma: fot }),
   z.object({ tipo: z.literal("duplica_clip"), clip: id, inizio: fot }),
   z.object({ tipo: z.literal("imposta_trasformazione"), clip: id, trasformazione: Trasformazione.partial() }),
+  /** Aspetto di un video, di una persona scontornata o di un'immagine. Solo i campi dati cambiano; null rimette tutto com'e' stato girato. */
+  z.object({ tipo: z.literal("imposta_aspetto"), clip: id, aspetto: AspettoClip.partial().nullable() }),
   z.object({ tipo: z.literal("imposta_testo"), clip: id, testo: Testo.partial() }),
   z.object({ tipo: z.literal("imposta_forma"), clip: id, forma: Forma.partial() }),
   z.object({
@@ -245,7 +247,7 @@ function applica(doc: Progetto, cmd: Comando, autore: Autore, creati: string[], 
         id: cid, traccia: cmd.traccia, tipo: cmd.clip, nome: cmd.nome ?? "", inizio: cmd.inizio, durata: cmd.durata,
         sorgente: cmd.sorgente ?? null,
         trasformazione: { ...TRASFORMAZIONE_NEUTRA, ...cmd.trasformazione },
-        volume: cmd.volume ?? 1, abbassa: cmd.abbassa ?? false, segue: cmd.segue ?? null, testo: cmd.testo ?? null, forma: cmd.forma ?? null, scena: cmd.scena ?? null, chiavi: {}, bloccata: false,
+        volume: cmd.volume ?? 1, abbassa: cmd.abbassa ?? false, segue: cmd.segue ?? null, testo: cmd.testo ?? null, forma: cmd.forma ?? null, scena: cmd.scena ?? null, aspetto: null, chiavi: {}, bloccata: false,
       };
       creati.push(cid); toccati.push(cid);
       return;
@@ -335,6 +337,17 @@ function applica(doc: Progetto, cmd: Comando, autore: Autore, creati: string[], 
       const c = clipDi(doc, cmd.clip);
       verificaPermesso(doc, c, autore);
       Object.assign(c.trasformazione, cmd.trasformazione);
+      toccati.push(c.id);
+      return;
+    }
+    case "imposta_aspetto": {
+      const c = clipDi(doc, cmd.clip);
+      verificaPermesso(doc, c, autore);
+      if (!CON_ASPETTO.has(c.tipo)) throw new ErroreComando("L'aspetto si cambia solo a video, persone scontornate e immagini.");
+      const nuovo = cmd.aspetto === null ? null : { ...(c.aspetto ?? ASPETTO_NEUTRO), ...cmd.aspetto };
+      if (nuovo && c.tipo !== "persona" && nuovo.cerchio) throw new ErroreComando("Il cerchio va dietro una persona scontornata.");
+      // tutto ai valori neutri = nessun aspetto: il progetto resta pulito
+      c.aspetto = nuovo && JSON.stringify(nuovo) !== JSON.stringify(ASPETTO_NEUTRO) ? nuovo : null;
       toccati.push(c.id);
       return;
     }

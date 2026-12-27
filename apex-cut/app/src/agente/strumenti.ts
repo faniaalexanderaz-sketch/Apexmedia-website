@@ -2,7 +2,8 @@
 // gli stessi comandi di un clic. L'agente non ha altro modo di toccare il progetto: niente file, niente terminale.
 import { z } from "zod";
 import type { Comando, Esito } from "../core/comandi";
-import { AMBIENTI, CAMERE, ENTRATE_ELEMENTO, MATERIALI, MOTI, SOLIDI, TRAME, type Clip, type Progetto, type Scena } from "../core/schema";
+import { AMBIENTI, ASPETTO_NEUTRO, CAMERE, CON_ASPETTO, ENTRATE_ELEMENTO, MATERIALI, MOTI, SOLIDI, TRAME, type AspettoClip, type Clip, type Progetto, type Scena } from "../core/schema";
+import { ASPETTI_PRONTI } from "../core/aspetto";
 import { cameraPerContenuti, coperture, ingombri, proporzioniElementi, tagliati } from "../scena/disposizione";
 import { TAVOLOZZE, scenaPredefinita, tavolozzaDi, type Precedente } from "../scena/modelli";
 import { numeroNellaParola } from "../scena/numeri";
@@ -148,6 +149,7 @@ export function riassunto(doc: Progetto, selezione: string | null, testina: numb
     altre_clip: altre.map((c) => ({
       id: c.id, tipo: c.tipo, traccia: tracce.get(c.traccia)?.nome ?? c.traccia, inizio: sec(doc, c.inizio), durata: sec(doc, c.durata),
       ...(c.testo ? { testo: c.testo.contenuto } : {}), ...(c.sorgente ? { media: c.sorgente.media } : {}), volume: c.volume, ...(c.bloccata ? { bloccata: true } : {}),
+      ...(c.aspetto ? { aspetto: Object.fromEntries(Object.entries(c.aspetto).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify((ASPETTO_NEUTRO as Record<string, unknown>)[k]))) } : {}),
     })),
     libreria: Object.values(doc.media).map((m) => ({ id: m.id, nome: m.nome, tipo: m.tipo, durata_secondi: sec(doc, m.durata), licenza: m.licenza, ...(m.trascrizione ? { trascritto: true, parole: m.trascrizione.parole.length } : m.haAudio && m.tipo === "video" ? { trascritto: false } : {}) })),
     sottotitoli: doc.sottotitoli ? { media: doc.sottotitoli.media, stile: doc.sottotitoli.stile, righe: doc.sottotitoli.righe } : null,
@@ -157,6 +159,7 @@ export function riassunto(doc: Progetto, selezione: string | null, testina: numb
 const perModello = (x: BranoInfo): BranoProposto => ({ id: x.id, titolo: x.titolo, genere: x.genere, bpm: x.ritmoSicuro ? Math.round(x.bpm) : 0, secondi: Math.round(x.secondi), licenza: Boolean(x.licenza.trim()) });
 
 const idStili = STILI.map((s) => s.id) as [string, ...string[]];
+const idAspetti = ASPETTI_PRONTI.map((a) => a.id) as [string, ...string[]];
 
 function definisci<S extends z.ZodType>(nome: string, descrizione: string, schema: S, esegui: (ingresso: z.infer<S>, banco: Banco) => Promise<Risultato> | Risultato): Strumento {
   return { nome, descrizione, schema, esegui: esegui as Strumento["esegui"] };
@@ -460,6 +463,58 @@ export const STRUMENTI: ReadonlyArray<Strumento> = [
       if (!Object.keys(m).length) return { testo: "Niente da cambiare." };
       await b.comando({ tipo: "imposta_progetto", modifiche: m }, "Tagli", `Video: ${[i.durata_secondi !== null ? `${i.durata_secondi} s` : "", i.formato ?? "", i.nome ?? ""].filter(Boolean).join(", ")}`);
       return { testo: "Fatto." };
+    }),
+
+  definisci("imposta_aspetto", "Cambia come si presenta un video girato, una persona scontornata o un'immagine della timeline (non tocca il file): un aspetto pronto e/o ritocchi fini. Con 'a_tutti' lo applica a tutte le clip di quel tipo. null = non cambiare. Bianco e nero SOLO se l'utente lo chiede. Bordo da adesivo, ombra e cerchio dietro valgono per la persona scontornata (bordo e ombra anche per immagini con trasparenza); bordi scuri, grana e due colori per video e immagini.",
+    z.object({
+      clip: clipId.nullable().describe("La clip da cambiare, oppure null se usi a_tutti."),
+      a_tutti: z.enum(["video", "persona", "immagine"]).nullable().describe("Tutte le clip di questo tipo, al posto di una sola."),
+      pronto: z.enum(idAspetti).nullable().describe("Un aspetto pronto da cui partire: naturale e persona_naturale rimettono tutto com'è stato girato."),
+      bianco_nero: z.number().min(0).max(1).nullable(), contrasto: z.number().min(0.5).max(2).nullable(), luminosita: z.number().min(0.5).max(1.5).nullable(),
+      saturazione: z.number().min(0).max(2).nullable(), sfocatura: z.number().min(0).max(40).nullable().describe("In pixel."),
+      bordi_scuri: z.number().min(0).max(1).nullable(), grana: z.number().min(0).max(1).nullable(),
+      zoom_lento: z.number().min(-0.3).max(0.3).nullable().describe("0.06 = entra del 6% lungo tutta la clip; negativo = esce."),
+      tremolio: z.number().min(0).max(1).nullable().describe("Camera a mano: 0.3 leggero, 1 forte."),
+      due_colori: z.object({ scuro: colore, chiaro: colore }).nullable(),
+      bordo: z.object({ colore: colore, spessore: z.number().min(2).max(40) }).nullable(),
+      ombra: z.boolean().nullable(),
+      cerchio: z.object({ colore: colore, grandezza: z.number().min(0.2).max(1.6) }).nullable(),
+      togli: z.array(z.enum(["due_colori", "bordo", "cerchio"])).max(3).nullable().describe("Cose da togliere."),
+    }),
+    async (i, b) => {
+      if ((i.clip === null) === (i.a_tutti === null)) throw new ErroreStrumento("Indica una clip oppure a_tutti, non tutti e due.");
+      const clip = i.clip !== null
+        ? [b.doc().clip[i.clip]].filter((c): c is Clip => !!c)
+        : Object.values(b.doc().clip).filter((c) => c.tipo === i.a_tutti && !c.bloccata).sort((x, y) => x.inizio - y.inizio);
+      if (!clip.length) throw new ErroreStrumento(i.clip !== null ? `La clip ${i.clip} non esiste.` : `Nella timeline non ci sono clip di tipo ${i.a_tutti}.`);
+      let fatte = 0;
+      const saltate: string[] = [];
+      for (const c of clip) {
+        if (!CON_ASPETTO.has(c.tipo)) throw new ErroreStrumento("L'aspetto si cambia solo a video, persone scontornate e immagini della timeline. Per i colori di una scena usa modifica_scena o applica_stile.");
+        const persona = c.tipo === "persona";
+        const pronto = i.pronto ? ASPETTI_PRONTI.find((p) => p.id === i.pronto)! : null;
+        if (pronto && (pronto.per === "persona") !== persona) { saltate.push(`${c.id}: l'aspetto «${pronto.id}» è per ${pronto.per === "persona" ? "la persona scontornata" : "video e immagini"}`); continue; }
+        const a: Partial<AspettoClip> = { ...(pronto ? pronto.aspetto : {}) };
+        if (i.bianco_nero !== null) a.biancoNero = i.bianco_nero;
+        if (i.contrasto !== null) a.contrasto = i.contrasto;
+        if (i.luminosita !== null) a.luminosita = i.luminosita;
+        if (i.saturazione !== null) a.saturazione = i.saturazione;
+        if (i.sfocatura !== null) a.sfocatura = i.sfocatura;
+        if (i.zoom_lento !== null) a.zoomLento = i.zoom_lento;
+        if (i.tremolio !== null) a.tremolio = i.tremolio;
+        if (!persona) {
+          if (i.bordi_scuri !== null) a.vignettatura = i.bordi_scuri;
+          if (i.grana !== null) a.grana = i.grana;
+          if (i.due_colori) a.dueColori = i.due_colori;
+        }
+        if (c.tipo !== "video") { if (i.bordo) a.contorno = i.bordo; if (i.ombra !== null) a.ombra = i.ombra; }
+        if (persona && i.cerchio) a.cerchio = i.cerchio;
+        for (const t of i.togli ?? []) { if (t === "due_colori") a.dueColori = null; else if (t === "bordo") a.contorno = null; else a.cerchio = null; }
+        if (!Object.keys(a).length) continue;
+        await b.comando({ tipo: "imposta_aspetto", clip: c.id, aspetto: a }, "Colore", `Aspetto di «${c.nome || c.id}» cambiato`);
+        fatte++;
+      }
+      return { testo: JSON.stringify({ clip_cambiate: fatte, ...(saltate.length ? { saltate } : {}) }) };
     }),
 
   definisci("sposta_clip", "Sposta nel tempo una clip che non è una scena (video, audio, testo, immagine). Per le scene usa disponi_scene.",

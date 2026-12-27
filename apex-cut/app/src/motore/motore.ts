@@ -26,6 +26,7 @@ import { allineaEffetti } from "../agente/effetti";
 import { comandiStile, stileDi } from "../scena/stili";
 import { suona, wav, type Effetto } from "../audio/effetti";
 import { mettiVoce, togliVoce } from "../agente/voce";
+import { ErroreHiggsfield, Higgsfield, leggiConfig } from "./higgsfield";
 
 export interface OpzioniMotore {
   /** Dove stanno i progetti (sul Mac: Filmati/Apex Cut). */
@@ -42,6 +43,8 @@ export interface OpzioniMotore {
   musica?: string;
   /** Cartella dei loghi dei clienti (file ufficiali caricati da Alex). Se manca: dentro `dati`. */
   loghi?: string;
+  /** Higgsfield: come aprire il browser e come consegnare i segreti al processo principale. Senza, resta spento. */
+  higgsfield?: { apri: (indirizzo: string) => void; salva: (segreti: string | null) => void; indirizzoProva?: string | null };
   /** Solo per le prove: finto server di Claude sul computer stesso. */
   indirizzoProva?: string | null;
   /** Il programma whisper.cpp, se non va cercato nel sistema; la cartella dei modelli (se manca: dentro `dati`). */
@@ -69,6 +72,7 @@ function leggibile(e: unknown): ErroreLeggibile {
   if (e instanceof ErroreComando) return { messaggio: e.message, cosaFare: null };
   if (e instanceof ErroreAgenteLeggibile) return { messaggio: e.message, cosaFare: e.cosaFare };
   if (e instanceof ErroreFotogrammi) return { messaggio: e.message, cosaFare: null };
+  if (e instanceof ErroreHiggsfield) return { messaggio: e.message, cosaFare: e.cosaFare };
   if (e instanceof ErroreArchivio || e instanceof ErroreMedia || e instanceof ErroreMusica || e instanceof ErroreTrascrizione) return { messaggio: e.message, cosaFare: e.cosaFare || null };
   return { messaggio: "Qualcosa non ha funzionato.", cosaFare: "Riprova. Se succede ancora, usa \"Copia dettagli errore\" nelle Impostazioni e incollali a Claude." };
 }
@@ -113,6 +117,7 @@ export class Motore {
 
   readonly agente: Agente;
   readonly musica: Musica;
+  readonly higgsfield: Higgsfield;
   private readonly cartellaMusica: string;
   private readonly cartellaLoghi: string;
 
@@ -133,6 +138,12 @@ export class Motore {
     this.cartellaLoghi = op.loghi ?? path.join(op.dati, "loghi");
     this.cartellaMusica = op.musica ?? path.join(op.dati, "musica");
     this.musica = new Musica(this.cartellaMusica);
+    const cfg = leggiConfig(path.join(op.risorse, "higgsfield.json"));
+    this.higgsfield = new Higgsfield({
+      dati: op.dati, config: op.higgsfield?.indirizzoProva ? { ...cfg, indirizzo: op.higgsfield.indirizzoProva } : cfg,
+      apri: (u) => op.higgsfield?.apri(u), salva: (s) => op.higgsfield?.salva(s),
+      pubblica: (stato) => op.invia({ tipo: "higgsfield", stato }), annota: (riga) => this.annota(riga),
+    });
   }
 
   /** La libreria musicale e l'indirizzo da cui la finestra puo' ascoltare un brano. */
@@ -245,6 +256,13 @@ export class Motore {
         case "lavoro.annulla": this.fermi.get(r.lavoro)?.(); return { ok: true, dati: null };
         case "esporta": return { ok: true, dati: this.esporta() };
         case "agente.stato": return { ok: true, dati: this.agente.stato() };
+        case "higgsfield.stato": return { ok: true, dati: this.higgsfield.stato() };
+        case "higgsfield.collega": void this.higgsfield.collega(); return { ok: true, dati: this.higgsfield.stato() };
+        case "higgsfield.annulla": this.higgsfield.annulla(); return { ok: true, dati: this.higgsfield.stato() };
+        case "higgsfield.scollega": return { ok: true, dati: await this.higgsfield.scollega() };
+        case "higgsfield.saldo": await this.higgsfield.leggiSaldo(); return { ok: true, dati: this.higgsfield.stato() };
+        case "higgsfield.foto.preventivo": return { ok: true, dati: await this.higgsfield.preventivoFoto(r.richiesta) };
+        case "higgsfield.foto.genera": { const g = await this.higgsfield.generaFoto(r.preventivo); return { ok: true, dati: { ...g, immagine: this.higgsfield.anteprima(g.file) } }; }
         case "agente.chiedi": this.agente.chiedi(r.testo, r.selezione, r.fotogramma); return { ok: true, dati: null };
         case "agente.pausa": this.agente.pausa(); return { ok: true, dati: null };
         case "agente.riprendi": this.agente.riprendi(); return { ok: true, dati: null };

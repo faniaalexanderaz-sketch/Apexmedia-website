@@ -7,6 +7,78 @@ import { Ascolta } from "./Agente";
 import { Icona } from "./Icona";
 import { aggiungiBrani, aggiungiLoghi, cambiaImpostazioni, caricaMusica, modificaBrano, rimuoviBrano, rimuoviChiave, salvaChiave, tagliSulRitmo, usaBrano, useStato, verificaChiave } from "./stato";
 import { tempo } from "./util";
+import { chiedi } from "./ponte";
+import { leggiHiggsfield } from "./stato";
+import type { Generato, Preventivo } from "../../motore/higgsfield";
+
+/** Higgsfield: collegamento con l'account (nel browser), saldo dei crediti, una foto di prova con costo approvato. */
+function Higgsfield() {
+  const h = useStato((s) => s.higgsfield);
+  const [richiesta, setRichiesta] = useState("Uomo sui 50 anni con i baffi e il grembiule, a mezzo busto, sorride e indica verso la camera, fondo verde piatto #00FF00");
+  const [preventivo, setPreventivo] = useState<Preventivo | null>(null);
+  const [foto, setFoto] = useState<(Generato & { immagine: string | null }) | null>(null);
+  const [attesa, setAttesa] = useState<string | null>(null);
+  const [errore, setErrore] = useState<string | null>(null);
+  useEffect(() => { void leggiHiggsfield(); }, []);
+
+  async function fai<T>(etichetta: string, richiestaMotore: Parameters<typeof chiedi>[0], poi: (dati: T) => void): Promise<void> {
+    setAttesa(etichetta); setErrore(null);
+    const r = await chiedi<T>(richiestaMotore);
+    setAttesa(null);
+    if (r.ok) poi(r.dati); else setErrore(r.errore.messaggio + (r.errore.cosaFare ? " " + r.errore.cosaFare : ""));
+  }
+  const crediti = (n: number): string => `${n.toLocaleString("it-IT", { maximumFractionDigits: 2 })} crediti`;
+
+  return (
+    <section className="higgsfield">
+      <h3>Higgsfield</h3>
+      <p className={h?.collegato ? "stato-chiave ok" : "stato-chiave"} data-prova="higgsfield-stato">
+        {!h ? "…" : h.fase === "in attesa" ? "Si è aperto il browser: entra nel tuo account Higgsfield e clicca Autorizza. Poi torna qui."
+          : h.collegato ? `Collegato al tuo account${h.piano ? ` (piano ${h.piano})` : ""}. ${h.protetto ? "Accesso protetto dal Portachiavi del Mac." : "Accesso tenuto solo in memoria fino alla chiusura (su questo computer il Portachiavi non è disponibile)."}`
+          : "Non collegato. Foto, clip, voce e musica si generano con i crediti del tuo piano Higgsfield."}
+      </p>
+      {h?.collegato && (
+        <p className="saldo-higgsfield" data-prova="higgsfield-saldo">
+          Saldo: <strong>{h.saldo === null ? "non letto" : crediti(h.saldo)}</strong>
+          <button className="tasto-testo" disabled={attesa !== null} onClick={() => void fai("saldo", { tipo: "higgsfield.saldo" }, () => {})}>Aggiorna</button>
+        </p>
+      )}
+      {h?.collegato && h.mancanti.length > 0 && <p className="avviso-riga">Il server non offre più questi strumenti: {h.mancanti.join(", ")}. Dimmelo: vanno aggiornati i nomi.</p>}
+      {h?.errore && <p className="avviso-riga" data-prova="higgsfield-errore">{h.errore}</p>}
+      <div className="riga-tasti">
+        {!h?.collegato && h?.fase !== "in attesa" && <button className="tasto principale" data-prova="higgsfield-collega" onClick={() => void chiedi({ tipo: "higgsfield.collega" })}>Collega</button>}
+        {h?.fase === "in attesa" && <button className="tasto" onClick={() => void chiedi({ tipo: "higgsfield.annulla" })}>Annulla</button>}
+        {h?.collegato && <button className="tasto" data-prova="higgsfield-scollega" onClick={() => { setPreventivo(null); setFoto(null); void chiedi({ tipo: "higgsfield.scollega" }); }}>Scollega</button>}
+      </div>
+      {h?.collegato && (
+        <div className="prova-higgsfield">
+          <h4>Una foto di prova</h4>
+          <textarea rows={3} value={richiesta} maxLength={2000} onChange={(e) => { setRichiesta(e.target.value); setPreventivo(null); }} aria-label="Cosa deve esserci nella foto" />
+          {!preventivo && <button className="tasto" disabled={attesa !== null || richiesta.trim().length < 3} data-prova="higgsfield-costo"
+            onClick={() => void fai<Preventivo>("costo", { tipo: "higgsfield.foto.preventivo", richiesta }, (p) => { setPreventivo(p); setFoto(null); })}>{attesa === "costo" ? "Chiedo il costo…" : "Quanto costa?"}</button>}
+          {preventivo && (
+            <div className="preventivo" data-prova="higgsfield-preventivo">
+              <p>Costa <strong>{crediti(preventivo.costo)}</strong>. Saldo ora {crediti(preventivo.saldo)}, dopo {crediti(preventivo.dopo)}. Modello: {preventivo.modello}.</p>
+              <div className="riga-tasti">
+                <button className="tasto principale" disabled={attesa !== null || preventivo.dopo < 0} data-prova="higgsfield-genera"
+                  onClick={() => void fai<Generato & { immagine: string | null }>("genera", { tipo: "higgsfield.foto.genera", preventivo: preventivo.id }, (g) => { setFoto(g); setPreventivo(null); })}>{attesa === "genera" ? "Genero e scarico…" : "Genera"}</button>
+                <button className="tasto" disabled={attesa !== null} onClick={() => setPreventivo(null)}>Annulla</button>
+              </div>
+              {preventivo.dopo < 0 && <p className="avviso-riga">Crediti insufficienti.</p>}
+            </div>
+          )}
+          {errore && <p className="avviso-riga" data-prova="higgsfield-errore-foto">{errore}</p>}
+          {foto && (
+            <figure className="foto-generata" data-prova="higgsfield-foto">
+              {foto.immagine && <img src={foto.immagine} alt="Foto generata con Higgsfield" />}
+              <figcaption>Scaricata sul computer. <button className="tasto-testo" onClick={() => void window.apex.mostraNelFinder(foto.file)}>Mostra il file</button></figcaption>
+            </figure>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
 
 function Chiave() {
   const chiave = useStato((s) => s.chiave);
@@ -245,6 +317,7 @@ export function Impostazioni() {
             <button className="tasto-icona" onClick={() => useStato.setState({ impostazioniAperte: false })} aria-label="Chiudi le impostazioni">×</button>
           </header>
           <Chiave />
+          <Higgsfield />
           <Musica />
           {pronto && <><Spesa /><Lavoro /><Clienti /></>}
         </div>

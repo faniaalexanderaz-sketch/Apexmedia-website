@@ -181,6 +181,40 @@ export type Scena = z.infer<typeof Scena>;
 
 export const TIPI_CLIP = ["video", "persona", "audio", "immagine", "testo", "forma", "scena"] as const;
 
+/**
+ * Come si presenta un video girato, una persona scontornata o un'immagine: colore, grana, movimento, bordo.
+ * Non tocca il file originale: e' solo il modo in cui viene mostrato ed esportato.
+ */
+export const AspettoClip = z.strictObject({
+  /** 0 a colori, 1 bianco e nero. */
+  biancoNero: z.number().min(0).max(1),
+  contrasto: z.number().min(0.5).max(2),
+  luminosita: z.number().min(0.5).max(1.5),
+  saturazione: z.number().min(0).max(2),
+  /** Sfocatura in pixel, su un video largo 1080. */
+  sfocatura: z.number().min(0).max(40),
+  /** Bordi scuri: 0 niente, 1 forte. */
+  vignettatura: z.number().min(0).max(1),
+  /** Grana da pellicola: 0 niente, 1 forte. */
+  grana: z.number().min(0).max(1),
+  /** Due colori al posto di tutti: le ombre prendono `scuro`, le luci `chiaro`. */
+  dueColori: z.strictObject({ scuro: colore, chiaro: colore }).nullable(),
+  /** Zoom lento per tutta la clip: 0.08 = entra dell'8%, -0.08 = esce. */
+  zoomLento: z.number().min(-0.3).max(0.3),
+  /** Tremolio di camera a mano: 0 fermo, 1 forte. */
+  tremolio: z.number().min(0).max(1),
+  /** Bordo da adesivo attorno alla persona scontornata (o a un'immagine con trasparenza). Spessore in pixel su 1080. */
+  contorno: z.strictObject({ colore, spessore: z.number().min(2).max(40) }).nullable(),
+  /** Ombra portata sotto la persona scontornata o l'immagine. */
+  ombra: z.boolean(),
+  /** Un cerchio pieno dietro la persona scontornata. Grandezza: 1 = largo quanto il video. */
+  cerchio: z.strictObject({ colore, grandezza: z.number().min(0.2).max(1.6) }).nullable(),
+});
+export type AspettoClip = z.infer<typeof AspettoClip>;
+export const ASPETTO_NEUTRO: AspettoClip = { biancoNero: 0, contrasto: 1, luminosita: 1, saturazione: 1, sfocatura: 0, vignettatura: 0, grana: 0, dueColori: null, zoomLento: 0, tremolio: 0, contorno: null, ombra: false, cerchio: null };
+/** Le clip che possono avere un aspetto. */
+export const CON_ASPETTO: ReadonlySet<string> = new Set(["video", "persona", "immagine"]);
+
 export const Clip = z.object({
   id: idElem,
   traccia: idElem,
@@ -200,6 +234,8 @@ export const Clip = z.object({
   forma: Forma.nullable(),
   /** Solo per le clip di tipo scena. I progetti salvati prima delle scene non hanno questo campo. */
   scena: Scena.nullable().default(null),
+  /** Solo per video, persona scontornata e immagini: null = com'e' stato girato. */
+  aspetto: AspettoClip.nullable().default(null),
   chiavi: z.partialRecord(ProprietaAnimabile, z.array(Chiave)),
   /** Bloccata da me: l'agente non la puo' toccare. */
   bloccata: z.boolean(),

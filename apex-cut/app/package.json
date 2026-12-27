@@ -36,6 +36,7 @@
     "@anthropic-ai/sdk": "1.25.0",
     "@hyperframes/core": "^0.10.75",
     "@hyperframes/player": "^0.10.75",
+    "@modelcontextprotocol/sdk": "1.32.3",
     "gsap": "^3.15.1",
     "hyperframes": "^0.10.75",
     "immer": "^11.2.26",

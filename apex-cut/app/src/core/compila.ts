@@ -3,6 +3,7 @@
 // Funzione pura: stesso documento, stessa pagina. Nessun orologio, nessun numero casuale.
 import { TRACCE_AUDIO, type Clip, type Media, type Progetto, type ProprietaAnimabile } from "./schema";
 import { paginaSottotitoli } from "./sottotitoli";
+import { CSS_ASPETTO, pezziAspetto } from "./aspetto";
 import type { SceneDaDisegnare } from "../scena/motore3d";
 import { abbassamenti } from "../audio/ritmo";
 
@@ -49,6 +50,7 @@ export function compila(doc: Progetto, op: OpzioniCompila): string {
   const sec = (f: number) => num(f / fps);
   const tracce = new Map(doc.tracce.map((t, i) => [t.id, { ...t, z: doc.tracce.length - i, indice: i }]));
   const corpo: string[] = [];
+  let ciSonoAspetti = false;
   const stato: string[] = []; // valori iniziali
   const moto: string[] = []; // fotogrammi chiave
 
@@ -111,17 +113,28 @@ export function compila(doc: Progetto, op: OpzioniCompila): string {
 
     const z = `z-index:${tr.z}`;
     const bersaglio = `#i-${c.id}`;
+    // l'aspetto (colore, grana, bordo, zoom lento...): un contenitore in piu' attorno al contenuto e gli strati sopra
+    const asp = c.aspetto && (c.tipo === "video" || c.tipo === "persona" || c.tipo === "immagine")
+      ? pezziAspetto(c.aspetto, c.tipo, c.id, W, c.inizio / fps, dur / fps, fps) : null;
+    if (asp) { stato.push(...asp.stato); moto.push(...asp.moto); ciSonoAspetti = true; }
     if (c.tipo === "video" || c.tipo === "persona") {
       const m = doc.media[c.sorgente!.media]!;
+      const video = `<video id="v-${c.id}" src="${sicuro(op.percorso(m, c.tipo))}" ${tempi} data-media-start="${sec(c.sorgente!.da)}" muted playsinline></video>`;
       // Il contenitore non ha tempi: e' lui che si muove. Il video ha i tempi e non si tocca.
+      // Cerchio e strati sopra non sono video: hanno i loro tempi, sulla stessa riga, e si vedono solo mentre c'e' la clip.
+      const extra = (html: string, sigla: string): string => html ? `<div class="clip ac-sopra" id="${sigla}-${c.id}" ${tempi}>${html}</div>` : "";
       corpo.push(
         `<div class="ac-strato" style="${z}"><div class="ac-mossa" id="i-${c.id}">` +
-          `<video id="v-${c.id}" src="${sicuro(op.percorso(m, c.tipo))}" ${tempi} data-media-start="${sec(c.sorgente!.da)}" muted playsinline></video>` +
+          (asp ? `${extra(asp.dietro, "d")}<div class="ac-fx" id="x-${c.id}"${asp.filtro ? ` style="${asp.filtro}"` : ""}>${video}</div>${extra(asp.sopra, "s")}` : video) +
           `</div></div>`,
       );
     } else if (c.tipo === "immagine") {
       const m = doc.media[c.sorgente!.media]!;
-      corpo.push(`<div class="clip ac-strato" id="k-${c.id}" style="${z}" ${tempi}><div class="ac-mossa ac-centro" id="i-${c.id}"><img src="${sicuro(op.percorso(m, "immagine"))}" alt=""></div></div>`);
+      const img = `<img src="${sicuro(op.percorso(m, "immagine"))}" alt="">`;
+      // con un aspetto: una cornice grande quanto l'immagine, cosi' bordi scuri, grana e due colori coprono la foto e non tutto lo schermo
+      const conAspetto = asp && `<div class="ac-cornice"${asp.sopra ? ` style="overflow:hidden"` : ""}><div id="x-${c.id}"${asp.filtro ? ` style="${asp.filtro}"` : ""}>` +
+        `<img src="${sicuro(op.percorso(m, "immagine"))}" alt="" style="max-width:${W}px;max-height:${H}px"></div>${asp.sopra}</div>`;
+      corpo.push(`<div class="clip ac-strato" id="k-${c.id}" style="${z}" ${tempi}><div class="ac-mossa ac-centro" id="i-${c.id}">${conAspetto || img}</div></div>`);
     } else if (c.tipo === "testo") {
       const t = c.testo!;
       const stile = [
@@ -150,7 +163,9 @@ export function compila(doc: Progetto, op: OpzioniCompila): string {
         moto.push(`tl.fromTo(${JSON.stringify(bersaglio)},{${g}:${num(a.valore)}},{${g}:${num(b.valore)},duration:${sec(b.t - a.t)},ease:${JSON.stringify(b.curva)},immediateRender:false},${sec(c.inizio + a.t)});`);
       }
     }
-    stato.push(`gsap.set(${JSON.stringify(bersaglio)},{x:${num(iniz.x!)},y:${num(iniz.y!)},scale:${num(iniz.scale!)},rotation:${num(iniz.rotation!)},opacity:${num(iniz.opacity!)}});`);
+    // la persona scontornata si rimpicciolisce restando appoggiata in basso: cosi' non si vede il bordo dritto dell'inquadratura sotto di lei
+    const perno = c.tipo === "persona" ? `,transformOrigin:"50% 100%"` : "";
+    stato.push(`gsap.set(${JSON.stringify(bersaglio)},{x:${num(iniz.x!)},y:${num(iniz.y!)},scale:${num(iniz.scale!)},rotation:${num(iniz.rotation!)},opacity:${num(iniz.opacity!)}${perno}});`);
   }
 
   // sottotitoli: calcolati dalle parole trascritte, sopra a tutto, su una traccia loro (non si accavallano mai con le clip)
@@ -181,7 +196,7 @@ html,body{margin:0;background:${sfondo}}
 .ac-strato video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ac-strato img{max-width:100%;max-height:100%;display:block}
 .ac-testo{display:block;max-width:${Math.round(W * 0.9)}px;white-space:pre-wrap;overflow-wrap:break-word;margin:0}
-${sott.css}
+${ciSonoAspetti ? `${CSS_ASPETTO}\n` : ""}${sott.css}
 </style>
 </head>
 <body>

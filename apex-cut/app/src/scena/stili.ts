@@ -2,7 +2,7 @@
 // entrate, transizioni, oggetti di contorno, sottotitoli, suoni). Parole, frasi, durate e contenuti restano dove sono.
 // Funzioni pure: stesso progetto e stesso stile, stesso risultato.
 import type { Comando } from "../core/comandi";
-import type { Clip, ElementoScena, Progetto, Scena, StileSottotitoli } from "../core/schema";
+import { ASPETTO_NEUTRO, type AspettoClip, type Clip, type ElementoScena, type Progetto, type Scena, type StileSottotitoli } from "../core/schema";
 import { ASPETTI } from "../core/sottotitoli";
 import { cameraPerContenuti, coperture, ingombri } from "./disposizione";
 import { caso } from "./matematica";
@@ -39,6 +39,10 @@ export interface Stile {
   effettiSonori: boolean;
   /** Durata consigliata di una scena, in secondi: e' il ritmo dello stile. */
   ritmo: [number, number];
+  /** Come si presentano i video girati e le immagini a tutto schermo: solo le differenze dal girato. null = com'e'. */
+  girato: Partial<AspettoClip> | null;
+  /** Il trattamento della persona scontornata (bordo, ombra, cerchio dietro). null = com'e'. */
+  persona: Partial<AspettoClip> | null;
 }
 
 /** Gli otto stili. Sono diversi per struttura (set, luce, camera, tagli, quanti oggetti), non solo per colore. */
@@ -50,6 +54,7 @@ export const STILI: ReadonlyArray<Stile> = [
     transizioni: ["taglio", "strappo", "inversione", "tendina"], entrata: 0.3, materiale: "opaco", spessore: 0.22, conta: false,
     contorno: { quanti: 2, solidi: ["sfera", "anello"], moti: ["galleggia", "pulsa"], scala: 1.15 },
     sottotitoli: { stile: "una_parola", colore: "#FFFFFF", accento: "#5B2EFF" }, effettiSonori: true, ritmo: [2, 3.5],
+    girato: { contrasto: 1.12, grana: 0.18 }, persona: { cerchio: { colore: "#5B2EFF", grandezza: 0.92 }, contorno: { colore: "#FFFFFF", spessore: 10 }, ombra: true },
   },
   {
     id: "apex", nome: "Apex", descrizione: "Viola e giallo di Apex Media, stanza piena di oggetti, camera che viaggia",
@@ -58,6 +63,7 @@ export const STILI: ReadonlyArray<Stile> = [
     transizioni: ["frustata", "tuffo", "strappo", "lampo_colore", "girata", "iride", "lancio"], entrata: 0.4, materiale: "opaco", spessore: 0.6, conta: false,
     contorno: { quanti: 5, solidi: ["sfera", "cubo", "anello", "cono", "moneta", "pillola", "cilindro"], moti: ["galleggia", "ruota", "ondeggia", "pulsa"], scala: 1 },
     sottotitoli: { stile: "evidenziatore", colore: "#FFFFFF", accento: "#FFD84D" }, effettiSonori: true, ritmo: [2, 3.5],
+    girato: null, persona: { contorno: { colore: "#FFD84D", spessore: 8 }, ombra: true },
   },
   {
     id: "notte", nome: "Notte", descrizione: "Buio, un faro solo, testo bianco, pause lunghe",
@@ -66,6 +72,7 @@ export const STILI: ReadonlyArray<Stile> = [
     transizioni: ["lampo", "risucchio", "taglio"], entrata: 0.6, materiale: "opaco", spessore: 0.4, conta: false,
     contorno: { quanti: 0, solidi: ["sfera"], moti: ["galleggia"], scala: 1 },
     sottotitoli: { stile: "pulito", colore: "#FFFFFF", accento: "#FFFFFF" }, effettiSonori: false, ritmo: [3.5, 6],
+    girato: { contrasto: 1.18, luminosita: 0.9, saturazione: 0.7, vignettatura: 0.6, grana: 0.22 }, persona: { contrasto: 1.1, saturazione: 0.8 },
   },
   {
     id: "editoriale", nome: "Editoriale", descrizione: "Foglio a quadretti da rivista, rosso e nero, numeri grandi",
@@ -74,6 +81,7 @@ export const STILI: ReadonlyArray<Stile> = [
     transizioni: ["tendina", "barre", "griglia", "sipario"], entrata: 0.45, materiale: "opaco", spessore: 0.12, conta: true,
     contorno: { quanti: 1, solidi: ["cubo", "cilindro"], moti: ["fermo", "ondeggia"], scala: 0.9 },
     sottotitoli: { stile: "sottolineato", colore: "#FFFFFF", accento: "#D2261C" }, effettiSonori: true, ritmo: [3, 5],
+    girato: { contrasto: 1.05, saturazione: 0.9 }, persona: { contorno: { colore: "#FFFFFF", spessore: 6 } },
   },
   {
     id: "prova", nome: "Prova", descrizione: "Blu scuro e verde, quadretti, numeri che salgono e grafici",
@@ -82,6 +90,7 @@ export const STILI: ReadonlyArray<Stile> = [
     transizioni: ["pixel", "scomposizione", "disturbo", "barre"], entrata: 0.4, materiale: "lucido", spessore: 0.5, conta: true,
     contorno: { quanti: 2, solidi: ["moneta", "cubo", "cilindro"], moti: ["ruota", "pulsa"], scala: 0.9 },
     sottotitoli: { stile: "macchina", colore: "#FFFFFF", accento: "#3DF5A6" }, effettiSonori: true, ritmo: [3, 5],
+    girato: null, persona: null,
   },
   {
     id: "prodotto", nome: "Prodotto", descrizione: "Fondale pulito da studio, la camera gira attorno, niente contorno",
@@ -90,6 +99,7 @@ export const STILI: ReadonlyArray<Stile> = [
     transizioni: ["girata", "avvitamento", "tuffo", "iride"], entrata: 0.5, materiale: "lucido", spessore: 0.35, conta: false,
     contorno: { quanti: 0, solidi: ["sfera"], moti: ["galleggia"], scala: 1 },
     sottotitoli: { stile: "pillola", colore: "#FFFFFF", accento: "#5B2EFF" }, effettiSonori: true, ritmo: [3, 5],
+    girato: { zoomLento: 0.06 }, persona: null,
   },
   {
     id: "diretto", nome: "Diretto", descrizione: "Nero e giallo, tagli netti, sottotitoli forti, nessun fronzolo",
@@ -98,6 +108,7 @@ export const STILI: ReadonlyArray<Stile> = [
     transizioni: ["taglio", "lampo", "inversione"], entrata: 0.2, materiale: "opaco", spessore: 0.3, conta: false,
     contorno: { quanti: 0, solidi: ["sfera"], moti: ["galleggia"], scala: 1 },
     sottotitoli: { stile: "blocco", colore: "#FFFFFF", accento: "#FFD84D" }, effettiSonori: true, ritmo: [1.5, 2.5],
+    girato: { contrasto: 1.08, saturazione: 1.12, zoomLento: 0.04 }, persona: null,
   },
   {
     id: "artigiano", nome: "Artigiano", descrizione: "Carta ruvida, terracotta e oliva, ritmo calmo",
@@ -106,6 +117,7 @@ export const STILI: ReadonlyArray<Stile> = [
     transizioni: ["strappo", "sipario", "tendina", "scivolata"], entrata: 0.55, materiale: "opaco", spessore: 0.45, conta: false,
     contorno: { quanti: 3, solidi: ["cilindro", "sfera", "anello", "pillola"], moti: ["ondeggia", "galleggia"], scala: 0.95 },
     sottotitoli: { stile: "karaoke", colore: "#FFFFFF", accento: "#E0B46A" }, effettiSonori: true, ritmo: [3.5, 5.5],
+    girato: { luminosita: 1.03, saturazione: 1.1, vignettatura: 0.25, grana: 0.32, zoomLento: 0.05 }, persona: { ombra: true },
   },
 ];
 
@@ -187,6 +199,12 @@ export function postoNelVideo(doc: Progetto, inizio: number): { indice: number; 
   return { indice: prima.length, prima: prima[prima.length - 1]?.scena ?? null };
 }
 
+/** L'aspetto che uno stile da' a una clip girata: tutto il resto ai valori neutri. null = com'e' stata girata. */
+export function aspettoPerStile(stile: Stile, tipo: "video" | "persona" | "immagine"): AspettoClip | null {
+  const p = tipo === "persona" ? stile.persona : stile.girato;
+  return p ? { ...ASPETTO_NEUTRO, ...p } : null;
+}
+
 /**
  * I comandi che applicano uno stile a tutto il video: una scena alla volta, poi sottotitoli e suoni.
  * Non sposta e non accorcia niente: i tagli restano dove sono.
@@ -217,6 +235,14 @@ export function comandiStile(doc: Progetto, id: string): Comando[] {
   if (doc.sottotitoli) {
     const s = stile.sottotitoli;
     comandi.push({ tipo: "imposta_sottotitoli", sottotitoli: { ...doc.sottotitoli, stile: s.stile, maiuscole: ASPETTI[s.stile].maiuscole, colore: s.colore, accento: s.accento } });
+  }
+  // i video girati, le immagini a tutto schermo e la persona scontornata prendono il trattamento dello stile
+  // (o tornano com'erano, se lo stile non ne ha uno); le clip bloccate non si toccano
+  for (const c of Object.values(doc.clip).sort((a, b) => a.inizio - b.inizio || a.id.localeCompare(b.id))) {
+    if (c.bloccata || doc.tracce.find((t) => t.id === c.traccia)?.bloccata) continue;
+    if (c.tipo !== "video" && c.tipo !== "persona" && c.tipo !== "immagine") continue;
+    const voluto = aspettoPerStile(stile, c.tipo);
+    if (JSON.stringify(voluto) !== JSON.stringify(c.aspetto)) comandi.push({ tipo: "imposta_aspetto", clip: c.id, aspetto: voluto === null ? null : { ...ASPETTO_NEUTRO, ...voluto } });
   }
   comandi.push({ tipo: "imposta_progetto", modifiche: { stile: stile.id, effettiSonori: stile.effettiSonori } });
   return comandi;

@@ -1,6 +1,7 @@
 // Pannello a destra: le proprieta' della clip scelta, oppure quelle del video.
 import { useEffect, useState } from "react";
-import type { Clip } from "../../core/schema";
+import { ASPETTO_NEUTRO, type AspettoClip, type Clip } from "../../core/schema";
+import { ASPETTI_PRONTI } from "../../core/aspetto";
 import { Icona } from "./Icona";
 import { TAVOLOZZE } from "../../scena/modelli";
 import { STILI } from "../../scena/stili";
@@ -79,6 +80,68 @@ function Scritta({ clip }: { clip: Clip }) {
   );
 }
 
+/** Aspetto di un video girato, di una persona scontornata o di un'immagine: preimpostazioni a un clic e ritocchi fini. */
+function Aspetto({ clip }: { clip: Clip }) {
+  const a = clip.aspetto ?? ASPETTO_NEUTRO;
+  const persona = clip.tipo === "persona";
+  const cambia = (aspetto: Partial<AspettoClip> | null) => void comando({ tipo: "imposta_aspetto", clip: clip.id, aspetto });
+  const pronti = ASPETTI_PRONTI.filter((p) => (p.per === "persona") === persona);
+  const scelto = pronti.find((p) => JSON.stringify(p.aspetto) === JSON.stringify(a))?.id ?? null;
+  const cento = (v: number) => Math.round(v * 100);
+  return (
+    <fieldset>
+      <legend>Aspetto</legend>
+      <div className="aspetti-pronti">
+        {pronti.map((p) => (
+          <button key={p.id} type="button" className={`aspetto-pronto${scelto === p.id ? " scelto" : ""}`} aria-pressed={scelto === p.id} onClick={() => cambia(p.aspetto)}>{p.nome}</button>
+        ))}
+      </div>
+      <details className="ritocchi">
+        <summary>Ritocchi</summary>
+        {!persona && <Numero etichetta="Bianco e nero" valore={cento(a.biancoNero)} min={0} max={100} unita="%" suCambio={(v) => cambia({ biancoNero: v / 100 })} />}
+        <Numero etichetta="Contrasto" valore={cento(a.contrasto)} min={50} max={200} unita="%" suCambio={(v) => cambia({ contrasto: v / 100 })} />
+        <Numero etichetta="Luminosità" valore={cento(a.luminosita)} min={50} max={150} unita="%" suCambio={(v) => cambia({ luminosita: v / 100 })} />
+        <Numero etichetta="Colore" valore={cento(a.saturazione)} min={0} max={200} unita="%" suCambio={(v) => cambia({ saturazione: v / 100 })} />
+        <Numero etichetta="Sfocatura" valore={a.sfocatura} min={0} max={40} unita="px" suCambio={(sfocatura) => cambia({ sfocatura })} />
+        {!persona && <Numero etichetta="Bordi scuri" valore={cento(a.vignettatura)} min={0} max={100} unita="%" suCambio={(v) => cambia({ vignettatura: v / 100 })} />}
+        {!persona && <Numero etichetta="Grana" valore={cento(a.grana)} min={0} max={100} unita="%" suCambio={(v) => cambia({ grana: v / 100 })} />}
+        {!persona && (
+          <label className="campo spunta">
+            <input type="checkbox" checked={a.dueColori !== null} onChange={(e) => cambia({ dueColori: e.target.checked ? { scuro: "#1B1464", chiaro: "#FFD84D" } : null })} />
+            <span>Due colori</span>
+          </label>
+        )}
+        {!persona && a.dueColori && <Colore etichetta="Ombre" valore={a.dueColori.scuro} suCambio={(scuro) => cambia({ dueColori: { ...a.dueColori!, scuro } })} />}
+        {!persona && a.dueColori && <Colore etichetta="Luci" valore={a.dueColori.chiaro} suCambio={(chiaro) => cambia({ dueColori: { ...a.dueColori!, chiaro } })} />}
+        <Numero etichetta="Zoom lento" valore={cento(a.zoomLento)} min={-30} max={30} unita="%" suCambio={(v) => cambia({ zoomLento: v / 100 })} />
+        <Numero etichetta="Tremolio" valore={cento(a.tremolio)} min={0} max={100} unita="%" suCambio={(v) => cambia({ tremolio: v / 100 })} />
+        {clip.tipo !== "video" && (
+          <label className="campo spunta" title="Un bordo pieno attorno alla sagoma, come un adesivo ritagliato">
+            <input type="checkbox" checked={a.contorno !== null} onChange={(e) => cambia({ contorno: e.target.checked ? { colore: "#FFFFFF", spessore: 10 } : null })} />
+            <span>Bordo da adesivo</span>
+          </label>
+        )}
+        {clip.tipo !== "video" && a.contorno && <Colore etichetta="Colore del bordo" valore={a.contorno.colore} suCambio={(colore) => cambia({ contorno: { ...a.contorno!, colore } })} />}
+        {clip.tipo !== "video" && a.contorno && <Numero etichetta="Spessore" valore={a.contorno.spessore} min={2} max={40} unita="px" suCambio={(spessore) => cambia({ contorno: { ...a.contorno!, spessore } })} />}
+        {clip.tipo !== "video" && (
+          <label className="campo spunta">
+            <input type="checkbox" checked={a.ombra} onChange={(e) => cambia({ ombra: e.target.checked })} />
+            <span>Ombra sotto</span>
+          </label>
+        )}
+        {persona && (
+          <label className="campo spunta" title="Un cerchio pieno dietro la persona: la stacca dallo sfondo">
+            <input type="checkbox" checked={a.cerchio !== null} onChange={(e) => cambia({ cerchio: e.target.checked ? { colore: "#5B2EFF", grandezza: 0.92 } : null })} />
+            <span>Cerchio dietro</span>
+          </label>
+        )}
+        {persona && a.cerchio && <Colore etichetta="Colore del cerchio" valore={a.cerchio.colore} suCambio={(colore) => cambia({ cerchio: { ...a.cerchio!, colore } })} />}
+        {persona && a.cerchio && <Numero etichetta="Grandezza" valore={cento(a.cerchio.grandezza)} min={20} max={160} unita="%" suCambio={(v) => cambia({ cerchio: { ...a.cerchio!, grandezza: v / 100 } })} />}
+      </details>
+    </fieldset>
+  );
+}
+
 function DatiClip({ clip }: { clip: Clip }) {
   const doc = useStato((s) => s.progetto!.doc);
   const fps = doc.impostazioni.fps;
@@ -107,6 +170,7 @@ function DatiClip({ clip }: { clip: Clip }) {
           <Colore etichetta="Colore" valore={clip.forma.colore} suCambio={(colore) => void comando({ tipo: "imposta_forma", clip: clip.id, forma: { colore } })} />
         </fieldset>
       )}
+      {(clip.tipo === "video" || clip.tipo === "persona" || clip.tipo === "immagine") && <Aspetto clip={clip} />}
       {visiva && (
         <fieldset>
           <legend>Posizione</legend>

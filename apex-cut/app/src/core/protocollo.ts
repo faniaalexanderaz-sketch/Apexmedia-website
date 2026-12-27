@@ -2,6 +2,7 @@
 import { z } from "zod";
 import { Logo } from "../agente/loghi";
 import type { StatoAgente } from "../motore/agente";
+import type { StatoHiggsfield } from "../motore/higgsfield";
 import type { Progetto } from "./schema";
 
 export const Richiesta = z.discriminatedUnion("tipo", [
@@ -43,6 +44,15 @@ export const Richiesta = z.discriminatedUnion("tipo", [
     }).partial(),
   }),
   z.object({ tipo: z.literal("controlla") }),
+  // ---------- Higgsfield: collegamento con l'account di Alex, saldo, una foto alla volta con costo approvato ----------
+  z.object({ tipo: z.literal("higgsfield.stato") }),
+  z.object({ tipo: z.literal("higgsfield.collega") }),
+  z.object({ tipo: z.literal("higgsfield.annulla") }),
+  z.object({ tipo: z.literal("higgsfield.scollega") }),
+  z.object({ tipo: z.literal("higgsfield.saldo") }),
+  z.object({ tipo: z.literal("higgsfield.foto.preventivo"), richiesta: z.string().trim().min(3).max(2000) }),
+  /** Parte solo con l'identificativo di un preventivo appena mostrato: e' il clic di conferma di Alex. */
+  z.object({ tipo: z.literal("higgsfield.foto.genera"), preventivo: z.string().regex(/^[0-9a-f]{16}$/) }),
   // libreria musicale (solo brani di Alex) e avvisi prima di esportare
   z.object({ tipo: z.literal("musica.elenco") }),
   z.object({ tipo: z.literal("musica.aggiungi"), percorsi: z.array(z.string().min(1).max(2000)).min(1).max(30) }),
@@ -120,6 +130,7 @@ export type Risposta =
 
 export type Evento =
   | { tipo: "agente"; stato: StatoAgente }
+  | { tipo: "higgsfield"; stato: StatoHiggsfield }
   | { tipo: "stato"; stato: StatoProgetto | null }
   | { tipo: "lavori"; lavori: Lavoro[] }
   | { tipo: "motore"; attivo: boolean; messaggio: string | null };

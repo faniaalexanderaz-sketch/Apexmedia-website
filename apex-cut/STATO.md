@@ -2,6 +2,31 @@
 
 Aggiornato il 27 dicembre 2026. Se la sessione si interrompe, si riparte da qui.
 
+## Adesso: priorità qualità dei video + Higgsfield dentro l'app
+
+Le funzioni nuove sono ferme. Si lavora solo su `PROMPT-QUALITA-APEX-CUT.md` e `AGGIORNAMENTO-HIGGSFIELD-APEX-CUT.md` (copie nel kit e negli allegati di Alex).
+
+**Fatto e provato**
+- Kit di Alex aperto in `kit-alex/` (fuori da git: il deposito è pubblico e dentro ci sono i suoi reel, clip, voce e musica).
+- Passo 1: `misura.py` sui due riferimenti. Reel 2: 26 cambi scena, 0,85 s per inquadratura, movimento 14,9, fermo più lungo 0, saturazione 0,45, −13,6 LUFS (il file del kit è 720x1280).
+- Passo 2: `motore/render.sh` eseguito senza modifiche su questo computer Linux: video 1080x1920 di 23 s con gli stessi numeri (0,85 s, movimento 15,6, −13,5 LUFS), uguale al riferimento fotogramma per fotogramma (somiglianza media 0,96 contro il file a 720p, minimo 0,90). Il motore del kit qui funziona. 7 minuti per 23 secondi su 4 processori.
+- Collegamento a Higgsfield (`app/src/motore/higgsfield.ts`): sezione «Higgsfield» nelle Impostazioni con Collega / Scollega, saldo crediti, «Una foto di prova» con preventivo e tasto Genera. Client MCP ufficiale (`@modelcontextprotocol/sdk` 1.32.3, MIT), accesso OAuth nel browser con ritorno su 127.0.0.1 a porta casuale, gettoni in memoria nel motore e cifrati dal Portachiavi nel processo principale (`higgsfield.bin`), mai verso la finestra. Elenco strumenti letto dal server. Modelli e nomi degli strumenti in `app/risorse/higgsfield.json`. Ogni lavoro pagato va subito in `higgsfield/lavori.json` e alla riapertura si recupera, non si rifà. Un invio rimasto senza risposta non viene rispedito.
+- Prova dell'app vera `app/strumenti/prova-higgsfield.cjs`: 22 controlli su 22, **contro un finto server Higgsfield** sullo stesso computer (`finto-higgsfield.cjs`). Foto in `prove/higgsfield/`.
+- Con il server vero, da questo computer: registrazione dell'app accettata, pagina di accesso raggiunta su higgsfield.ai. Saldo e preventivo veri letti con l'account di Alex: 13,42 crediti; una foto `nano_banana_3` 9:16 costa 0,5 crediti.
+- Prove veloci: 257 su 257.
+
+**Non ancora fatto o non provato**
+- L'accesso vero (Alex che entra nel suo account dal suo Mac) non è mai stato fatto: l'app non è mai stata aperta su un Mac.
+- Nessuna foto vera generata: serve il sì di Alex (0,5 crediti). La forma delle risposte di generazione e attesa nel finto server è ricostruita dalla descrizione degli strumenti: va confermata alla prima foto vera.
+- Motore del kit dentro Apex Cut (passo 3): in `app/risorse/film/` ci sono `motore.py`, `trame.py`, `espr.py`, `gira.py` (il motore del kit reso parametrico: scene descritte in un copione JSON, stessa strada a metà risoluzione per l'anteprima). **Scritti, mai eseguiti.** Mancano: confronto fotogramma per fotogramma col kit, moduli di scena, collegamento all'app, chiave cromatica, audio.
+- Passi 4 e 5, percorso automatico, preventivo unico, archivio, comandi dalla chat, limiti di spesa in crediti: da fare.
+- «Aspetto» del girato (fase 5 parte 2): scritto, 13 prove veloci su 13, mai provato nell'app vera né in esportazione.
+- Limite di 5 dollari per le prove con Claude vero e montaggio con Claude vero: da fare.
+
+---
+
+## Stato precedente (fino alla fase 5)
+
 ## Dove siamo
 
 **Fase 5 (altri stili ed effetti) fatta in parte e provata nel contenitore Linux: 23 transizioni in 7 famiglie, 8 stili completi che si applicano con un clic, scene con numeri che salgono, grafici a colonne e telefono con la schermata, set buio e superfici di carta o a quadretti. Mancano ancora, della Fase 5: gli effetti sui video girati (bianco e nero, grana, vignettatura, zoom lento, rallentatore, fermo immagine), la persona scontornata ancorata in basso, le altre 17 transizioni per arrivare a 40, le animazioni di testo fuori dalle scene.**

@@ -123,3 +123,15 @@ Una riga per scelta, con il motivo. Le più recenti in fondo.
 | 27/12/2026 | Grafico e telefono nascono piccoli (0,5 e 0,45) sotto la parola, di lato | Misurato su tutte le camere: più grandi coprono la frase. Lo schermo grande al centro chiede un altro modello di scena. |
 | 27/12/2026 | Le superfici chiare vengono scurite quel tanto che la luce le riporti al loro colore | Viste bruciate: la carta usciva bianco pieno e grana e quadretti sparivano. |
 
+## 27 dicembre 2026: qualità e Higgsfield
+
+- **Il motore dei fotogrammi finali diventa quello del kit di Alex** (Python + OpenCV, piani 3D, camera vera, sfocatura di movimento). Deciso da Alex. Rigenerato qui il reel 2 identico: il motore del kit funziona.
+- **Le scene del kit diventano dati**: un «copione» JSON con inquadrature e strati (fondo, persona, video, telefono, solido, piano). Posizioni e tempi sono piccole formule di testo valutate con un elenco chiuso di nomi e funzioni (`espr.py`): niente codice libero.
+- **Anteprima = stesso motore a metà risoluzione**: cambia solo la proiezione, le misure del mondo restano quelle di 1080x1920.
+- **Python sul Mac di Alex**: numpy, opencv-python-headless, pillow e scipy hanno il pacchetto pronto per Mac Intel (controllato su PyPI). Come includerle nell'app installata è da decidere e da provare su un Mac.
+- **Kit e tavole dei riferimenti fuori da git** (`.gitignore`): il deposito è pubblico.
+- **Higgsfield via MCP con OAuth**, come chiesto: `@modelcontextprotocol/sdk` 1.32.3 (MIT). Il server vero accetta la registrazione dinamica di «Apex Cut» con ritorno su 127.0.0.1. A ogni Collega l'app si registra di nuovo, perché la porta di ritorno cambia.
+- **Gettoni**: in chiaro solo in memoria (motore e processo principale); su disco solo cifrati dal Portachiavi. Senza Portachiavi vero non si scrivono: si rifà l'accesso alla riapertura.
+- **Il browser lo apre il processo principale**, solo su indirizzi https di higgsfield.ai.
+- **Nessuna spesa senza clic**: la generazione parte solo con l'identificativo di un preventivo appena mostrato (vale 10 minuti, una volta). Un invio rimasto senza risposta non viene mai rispedito.
+- **Nomi di strumenti e modelli in `risorse/higgsfield.json`**; le risposte si leggono per forma (crediti, identificativi, indirizzi), non per nomi di campo fissi.

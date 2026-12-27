@@ -1,0 +1,22 @@
+{
+  "indirizzo": "https://mcp.higgsfield.ai/mcp",
+  "modelli": {
+    "foto": "nano_banana_3",
+    "clip": "grok_video_v15_lite",
+    "voce": "elevenlabs_v4",
+    "musica": "elevenlabs_music_v2_5",
+    "effetti": "mirelo_text_to_sfx_2"
+  },
+  "clip": { "secondi": 3, "risoluzione": "720p", "formato": "9:16" },
+  "strumenti": {
+    "saldo": "balance",
+    "costoFoto": "estimate_image_cost",
+    "costoClip": "estimate_video_cost",
+    "costoAudio": "estimate_audio_cost",
+    "foto": "generate_image",
+    "fotoInsieme": "generate_image_batch",
+    "clipInsieme": "generate_video_batch",
+    "audio": "generate_audio",
+    "attesa": "jobs_wait"
+  }
+}

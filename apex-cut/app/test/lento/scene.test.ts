@@ -146,7 +146,9 @@ describe("ogni transizione, vista", () => {
     const dir = path.join(base, "tr");
     scriviCartella(doc, dir);
     const tempi = TRANSIZIONI.flatMap((_, i) => [(30 * (i + 1) - 3) / 30, (30 * (i + 1) - 1) / 30, (30 * (i + 1) + 1) / 30, (30 * (i + 1) + 3) / 30]);
-    const png = fotogrammi(dir, `${dir}-png`, tempi);
+    // a pezzi di 12 transizioni: 23 tutte insieme (92 fotogrammi) non stanno nel tempo massimo su un computer senza scheda video
+    const png: string[] = [];
+    for (let k = 0; k < tempi.length; k += 48) png.push(...fotogrammi(dir, `${dir}-png-${k / 48}`, tempi.slice(k, k + 48)));
     foglio("transizioni.png", png, 8);
     const px = png.map(pixel);
     TRANSIZIONI.forEach((t, i) => {

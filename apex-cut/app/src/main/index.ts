@@ -87,6 +87,40 @@ function rimuoviChiave(): void {
   motore?.postMessage({ chiave: null });
 }
 
+// ---------- Higgsfield ----------
+// Gettoni di accesso e dati del collegamento: un solo file cifrato dal Portachiavi. Senza Portachiavi restano in memoria.
+const fileHiggsfield = (): string => path.join(app.getPath("userData"), "higgsfield.bin");
+let higgsfieldInMemoria: string | null = null;
+const HIGGSFIELD_PROVA = !app.isPackaged && /^http:\/\/127\.0\.0\.1:\d+\/mcp$/.test(process.env["APEX_CUT_HIGGSFIELD_PROVA"] ?? "") ? process.env["APEX_CUT_HIGGSFIELD_PROVA"]! : null;
+
+async function caricaHiggsfield(): Promise<string | null> {
+  if (higgsfieldInMemoria) return higgsfieldInMemoria;
+  try {
+    if (!fs.existsSync(fileHiggsfield()) || !(await portachiaviVero())) return null;
+    const letto = await safeStorage.decryptStringAsync(fs.readFileSync(fileHiggsfield()));
+    if (letto.shouldReEncrypt) fs.writeFileSync(fileHiggsfield(), await safeStorage.encryptStringAsync(letto.result), { mode: 0o600 });
+    higgsfieldInMemoria = letto.result;
+    return higgsfieldInMemoria;
+  } catch { return null; }
+}
+async function salvaHiggsfield(segreti: string | null): Promise<void> {
+  higgsfieldInMemoria = segreti;
+  try {
+    if (segreti === null || !(await portachiaviVero())) return void fs.rmSync(fileHiggsfield(), { force: true });
+    fs.mkdirSync(path.dirname(fileHiggsfield()), { recursive: true });
+    fs.writeFileSync(fileHiggsfield(), await safeStorage.encryptStringAsync(segreti), { mode: 0o600 });
+  } catch { /* resta in memoria fino alla chiusura */ }
+}
+/** Il motore chiede di aprire la pagina di accesso: si apre solo un indirizzo https di Higgsfield. */
+function apriAccessoHiggsfield(indirizzo: unknown): void {
+  if (typeof indirizzo !== "string" || indirizzo.length > 4000) return;
+  let u: URL;
+  try { u = new URL(indirizzo); } catch { return; }
+  if (HIGGSFIELD_PROVA && u.origin === new URL(HIGGSFIELD_PROVA).origin) return void fetch(u).catch(() => { /* solo nelle prove: il finto server risponde da solo */ });
+  if (u.protocol !== "https:" || !(u.hostname === "higgsfield.ai" || u.hostname.endsWith(".higgsfield.ai"))) return;
+  void shell.openExternal(u.toString());
+}
+
 function manda(evento: Evento): void {
   if (finestra && !finestra.isDestroyed()) finestra.webContents.send("apex:evento", evento);
 }
@@ -106,6 +140,7 @@ function avviaMotore(): void {
     modelli: !app.isPackaged && process.env["APEX_CUT_MODELLI"] ? path.resolve(process.env["APEX_CUT_MODELLI"]) : path.join(app.getPath("userData"), "modelli"),
     ...(!app.isPackaged && process.env["APEX_CUT_WHISPER"] ? { whisper: path.resolve(process.env["APEX_CUT_WHISPER"]) } : {}),
     risorse: cartellaRisorse(),
+    higgsfieldProva: HIGGSFIELD_PROVA,
     gsap: path.join(moduli, "gsap", "dist", "gsap.min.js"),
     hyperframes: { programma: process.execPath, argomenti: [path.join(moduli, "hyperframes", "bin", "hyperframes.mjs")], ambiente: { ELECTRON_RUN_AS_NODE: "1" } },
   };
@@ -117,8 +152,14 @@ function avviaMotore(): void {
     env: { ...process.env, PATH: percorsoProgrammi(), APEX_CUT_MOTORE: JSON.stringify(conf) },
   });
   motore = figlio;
-  figlio.on("message", (m: { pronto?: boolean; evento?: Evento; id?: number; risposta?: Risposta }) => {
-    if (m.pronto) { void caricaChiave().then((chiave) => { if (motore === figlio) figlio.postMessage({ chiave }); }); return pronto(); }
+  figlio.on("message", (m: { pronto?: boolean; evento?: Evento; id?: number; risposta?: Risposta; apri?: unknown; segreti?: unknown }) => {
+    if (m.pronto) {
+      void caricaChiave().then((chiave) => { if (motore === figlio) figlio.postMessage({ chiave }); });
+      void Promise.all([caricaHiggsfield(), portachiaviVero()]).then(([segreti, protetto]) => { if (motore === figlio) figlio.postMessage({ higgsfield: { segreti, protetto } }); });
+      return pronto();
+    }
+    if ("apri" in m) return apriAccessoHiggsfield(m.apri);
+    if ("segreti" in m) return void salvaHiggsfield(typeof m.segreti === "string" && m.segreti.length < 200_000 ? m.segreti : null);
     if (m.evento) {
       if (m.evento.tipo === "stato") ultimaCartella = m.evento.stato?.cartella ?? null;
       return manda(m.evento);
@@ -336,7 +377,9 @@ function registraMessaggi(): void {
     try {
       const vero = fs.realpathSync(percorso);
       const base = fs.realpathSync(cartellaProgetti());
-      if (!vero.startsWith(base + path.sep)) return false;
+      // anche l'archivio dei file generati con Higgsfield, che sta tra i dati dell'app
+      const archivio = path.join(app.getPath("userData"), "agente", "higgsfield", "archivio");
+      if (!vero.startsWith(base + path.sep) && !(fs.existsSync(archivio) && vero.startsWith(fs.realpathSync(archivio) + path.sep))) return false;
       shell.showItemInFolder(vero);
       return true;
     } catch { return false; }
