@@ -284,3 +284,21 @@ cd apex-cut/app
 npm run app
 open "dist/mac/Apex Cut.app"
 ```
+
+## Reel col motore nuovo (27/12/2026, versione 0.2.0)
+
+Dalla schermata iniziale: "Crea un reel". Si scrive il testo (una frase per riga, `*parola*` = parola gigante), si scelgono voce, clip
+(persone su verde / ambienti a tutto schermo), musica e logo; "Crea il reel" o "Anteprima veloce" (metà risoluzione).
+
+- `risorse/film/`: `fai.py` (tutto in un colpo), `chiave.py` (scontorno dal verde con soglie adatte a ogni clip, bordo bianco, ombra),
+  `tempi.py` (tempi delle parole dalla voce senza trascrizione, pause strette, +10%), `regista.py` (scrive il copione: moduli a giro,
+  fondi alternati, parole grandi), `suono.py` (voce, musica, colpi ai tagli e sulle parole), `gira.py` (video).
+- `src/motore/film.ts` + richieste `film.*`; schermata `Reel.tsx`. I file scelti restano dove sono; la finestra vede solo i nomi.
+- Python: nell'app per Mac è incluso (`risorse/python`, messo dalla costruzione); in sviluppo `APEX_CUT_PYTHON=/percorso/python`.
+
+Misurato sulla macchina di prova (Linux, 4 processori), con le clip e la voce del kit: reel di 22 s in 99 s, 23 inquadrature,
+0,96 s per inquadratura, movimento 15,7, fermo più lungo 0,03 s, saturazione 0,43, −13,5 LUFS. Tempi delle parole contro quelli fatti a
+mano nel kit: errore medio 0,08 s (10 parole su 61 oltre 0,12 s). Prove: `prova-reel.cjs` 13 su 13, `prova-film.cjs` OK, veloci 257 su 257.
+
+Non ancora fatto: voce e clip generate da Higgsfield dentro questo percorso (oggi i file li sceglie Alex), agente che scrive il copione,
+prova su un Mac vero dell'app installata.

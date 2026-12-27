@@ -27,6 +27,7 @@ import { comandiStile, stileDi } from "../scena/stili";
 import { suona, wav, type Effetto } from "../audio/effetti";
 import { mettiVoce, togliVoce } from "../agente/voce";
 import { ErroreHiggsfield, Higgsfield, leggiConfig } from "./higgsfield";
+import { ErroreFilm, Film } from "./film";
 
 export interface OpzioniMotore {
   /** Dove stanno i progetti (sul Mac: Filmati/Apex Cut). */
@@ -45,6 +46,8 @@ export interface OpzioniMotore {
   loghi?: string;
   /** Higgsfield: come aprire il browser e come consegnare i segreti al processo principale. Senza, resta spento. */
   higgsfield?: { apri: (indirizzo: string) => void; salva: (segreti: string | null) => void; indirizzoProva?: string | null };
+  /** Il Python del motore video, se non e' quello incluso nell'app (solo prove e sviluppo). */
+  python?: string | null;
   /** Solo per le prove: finto server di Claude sul computer stesso. */
   indirizzoProva?: string | null;
   /** Il programma whisper.cpp, se non va cercato nel sistema; la cartella dei modelli (se manca: dentro `dati`). */
@@ -73,6 +76,7 @@ function leggibile(e: unknown): ErroreLeggibile {
   if (e instanceof ErroreAgenteLeggibile) return { messaggio: e.message, cosaFare: e.cosaFare };
   if (e instanceof ErroreFotogrammi) return { messaggio: e.message, cosaFare: null };
   if (e instanceof ErroreHiggsfield) return { messaggio: e.message, cosaFare: e.cosaFare };
+  if (e instanceof ErroreFilm) return { messaggio: e.message, cosaFare: e.cosaFare };
   if (e instanceof ErroreArchivio || e instanceof ErroreMedia || e instanceof ErroreMusica || e instanceof ErroreTrascrizione) return { messaggio: e.message, cosaFare: e.cosaFare || null };
   return { messaggio: "Qualcosa non ha funzionato.", cosaFare: "Riprova. Se succede ancora, usa \"Copia dettagli errore\" nelle Impostazioni e incollali a Claude." };
 }
@@ -118,6 +122,7 @@ export class Motore {
   readonly agente: Agente;
   readonly musica: Musica;
   readonly higgsfield: Higgsfield;
+  readonly film: Film;
   private readonly cartellaMusica: string;
   private readonly cartellaLoghi: string;
 
@@ -138,6 +143,11 @@ export class Motore {
     this.cartellaLoghi = op.loghi ?? path.join(op.dati, "loghi");
     this.cartellaMusica = op.musica ?? path.join(op.dati, "musica");
     this.musica = new Musica(this.cartellaMusica);
+    this.film = new Film({
+      dati: op.dati, risorse: op.risorse, cartellaProgetti: op.cartellaProgetti, python: op.python ?? null,
+      pubblica: (stato) => op.invia({ tipo: "film", stato }), annota: (riga) => this.annota(riga),
+      indirizzo: () => `http://127.0.0.1:${this.porta}/${this.segreto}/reel/`,
+    });
     const cfg = leggiConfig(path.join(op.risorse, "higgsfield.json"));
     this.higgsfield = new Higgsfield({
       dati: op.dati, config: op.higgsfield?.indirizzoProva ? { ...cfg, indirizzo: op.higgsfield.indirizzoProva } : cfg,
@@ -228,6 +238,7 @@ export class Motore {
 
   async ferma(): Promise<void> {
     for (const f of this.fermi.values()) f();
+    this.film.ferma();
     await new Promise<void>((ok) => (this.server ? this.server.close(() => ok()) : ok()));
   }
 
@@ -256,6 +267,13 @@ export class Motore {
         case "lavoro.annulla": this.fermi.get(r.lavoro)?.(); return { ok: true, dati: null };
         case "esporta": return { ok: true, dati: this.esporta() };
         case "agente.stato": return { ok: true, dati: this.agente.stato() };
+        case "film.stato": return { ok: true, dati: this.film.stato() };
+        case "film.scrivi": return { ok: true, dati: this.film.scrivi({ testo: r.testo, marchio: r.marchio, chiusura: r.chiusura }) };
+        case "film.aggiungi": return { ok: true, dati: this.film.aggiungi(r.cosa, r.percorsi, r.genere ?? "persona") };
+        case "film.togli": return { ok: true, dati: this.film.togli(r.cosa, r.indice ?? 0) };
+        case "film.genere": return { ok: true, dati: this.film.tipo(r.indice, r.genere) };
+        case "film.crea": return { ok: true, dati: this.film.crea(r.anteprima) };
+        case "film.annulla": return { ok: true, dati: this.film.annulla() };
         case "higgsfield.stato": return { ok: true, dati: this.higgsfield.stato() };
         case "higgsfield.collega": void this.higgsfield.collega(); return { ok: true, dati: this.higgsfield.stato() };
         case "higgsfield.annulla": this.higgsfield.annulla(); return { ok: true, dati: this.higgsfield.stato() };
@@ -593,6 +611,8 @@ export class Motore {
       const url = decodeURIComponent((req.url ?? "").split("?")[0]!);
       const prefisso = `/${this.segreto}/anteprima/`, ascolto = `/${this.segreto}/musica/`;
       const vetrina = `/${this.segreto}/loghi/`;
+      const reel = `/${this.segreto}/reel/`;
+      if (req.method === "GET" && url.startsWith(reel)) return void this.manda(req, res, this.film.file(url.slice(reel.length))); // solo i reel in elenco
       const perAscolto = url.startsWith(ascolto); // un brano della libreria, da sentire prima di sceglierlo
       const perVetrina = url.startsWith(vetrina); // un logo del kit di un cliente, da vedere nelle Impostazioni
       if (req.method !== "GET" || (!perAscolto && !perVetrina && (!url.startsWith(prefisso) || !this.storia))) { res.statusCode = 403; return void res.end(); }
@@ -612,23 +632,29 @@ export class Motore {
         const m = this.storia!.doc.media[path.basename(rel, path.extname(rel))];
         if (m) file = m.originale; // solo file che il progetto conosce
       }
-      if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) { res.statusCode = 404; return void res.end(); }
-      const dim = fs.statSync(file).size;
-      res.setHeader("Content-Type", MIME[path.extname(file).toLowerCase()] ?? "application/octet-stream");
-      res.setHeader("Accept-Ranges", "bytes");
-      const intervallo = /bytes=(\d*)-(\d*)/.exec(req.headers.range ?? "");
-      if (intervallo) {
-        const da = intervallo[1] ? Number(intervallo[1]) : 0;
-        const a = intervallo[2] ? Math.min(Number(intervallo[2]), dim - 1) : dim - 1;
-        if (da > a || da >= dim) { res.statusCode = 416; return void res.end(); }
-        res.statusCode = 206;
-        res.setHeader("Content-Range", `bytes ${da}-${a}/${dim}`);
-        res.setHeader("Content-Length", a - da + 1);
-        return void fs.createReadStream(file, { start: da, end: a }).pipe(res);
-      }
-      res.setHeader("Content-Length", dim);
-      fs.createReadStream(file).pipe(res);
+      this.manda(req, res, file);
     } catch { res.statusCode = 500; res.end(); }
+  }
+
+  /** Manda un file alla finestra, anche a pezzi (per scorrere un video). */
+  private manda(req: http.IncomingMessage, res: http.ServerResponse, file: string | null): void {
+    res.setHeader("Cache-Control", "no-store");
+    if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) { res.statusCode = 404; return void res.end(); }
+    const dim = fs.statSync(file).size;
+    res.setHeader("Content-Type", MIME[path.extname(file).toLowerCase()] ?? "application/octet-stream");
+    res.setHeader("Accept-Ranges", "bytes");
+    const intervallo = /bytes=(\d*)-(\d*)/.exec(req.headers.range ?? "");
+    if (intervallo) {
+      const da = intervallo[1] ? Number(intervallo[1]) : 0;
+      const a = intervallo[2] ? Math.min(Number(intervallo[2]), dim - 1) : dim - 1;
+      if (da > a || da >= dim) { res.statusCode = 416; return void res.end(); }
+      res.statusCode = 206;
+      res.setHeader("Content-Range", `bytes ${da}-${a}/${dim}`);
+      res.setHeader("Content-Length", a - da + 1);
+      return void fs.createReadStream(file, { start: da, end: a }).pipe(res);
+    }
+    res.setHeader("Content-Length", dim);
+    fs.createReadStream(file).pipe(res);
   }
 
   /**

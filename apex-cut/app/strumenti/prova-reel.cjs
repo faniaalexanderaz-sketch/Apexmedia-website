@@ -1,0 +1,66 @@
+// Prova sull'app vera il reel col motore nuovo: testo + voce + clip -> video finito, visibile nella finestra.
+// Serve un Python con numpy, scipy, opencv e pillow: APEX_CUT_PYTHON=/percorso/python node strumenti/prova-reel.cjs <cartella>
+const { _electron } = require("playwright");
+const { execFileSync } = require("node:child_process");
+const path = require("node:path"); const fs = require("node:fs");
+const OUT = path.resolve(process.argv[2] || "/tmp/prova-reel");
+fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(path.join(OUT, "file"), { recursive: true });
+let ok = 0, tot = 0; const c = (n, v, d = "") => { tot++; if (v) ok++; console.log(`${v ? "OK  " : "NO  "} ${n}${d ? " — " + d : ""}`); };
+const APP = path.resolve(__dirname, ".."); const LINUX = process.platform === "linux";
+const ff = (...a) => execFileSync("ffmpeg", ["-v", "error", "-y", ...a]);
+const F = (n) => path.join(OUT, "file", n);
+(async () => {
+  // materiale finto: due "persone" su verde (un riquadro che si muove), un "ambiente", una voce con tre frasi staccate, una musica
+  for (const [n, col] of [["persona1.mp4", "red"], ["persona2.mp4", "blue"]])
+    ff("-f", "lavfi", "-i", "color=c=0x00FF00:s=720x1280:r=24:d=3", "-vf", `drawbox=x=180+40*sin(t*3):y=260:w=360:h=900:color=${col}:t=fill`, "-pix_fmt", "yuv420p", F(n));
+  ff("-f", "lavfi", "-i", "testsrc2=s=720x1280:r=24:d=3", "-pix_fmt", "yuv420p", F("ambiente.mp4"));
+  ff("-f", "lavfi", "-i", "sine=f=220:d=4.2", "-af", "volume='if(between(t,0.2,1.2)+between(t,1.7,2.6)+between(t,3.1,4.0),1,0)':eval=frame", F("voce.wav"));
+  ff("-f", "lavfi", "-i", "sine=f=110:d=8", F("musica.mp3"));
+  const prima = fs.statSync(F("persona1.mp4")).mtimeMs;
+  const app = await _electron.launch({ timeout: 60000,
+    executablePath: require(path.join(APP, "node_modules", "electron")),
+    args: [APP, ...(LINUX ? ["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] : [])],
+    env: { ...process.env, APEX_CUT_PROGETTI: path.join(OUT, "progetti"), APEX_CUT_DATI: path.join(OUT, "dati") } });
+  const w = await app.firstWindow(); const errori = []; w.on("pageerror", (e) => errori.push(String(e)));
+  await w.click('[data-prova="apri-reel"]'); await w.waitForSelector('[data-prova="reel"]');
+  await w.waitForFunction(() => !document.body.innerText.includes("Sto controllando"), null, { timeout: 60000 });
+  c("il motore video è pronto", !(await w.isVisible(".reel-nota.errore")), await w.isVisible(".reel-nota.errore") ? await w.textContent(".reel-nota.errore") : "");
+  c("senza testo e senza clip non si può creare", await w.isDisabled('[data-prova="reel-crea"]'));
+  await w.fill('[data-prova="reel-testo"]', "Prima frase di *prova*.\nSeconda frase.\nTerza e *ultima*.");
+  await w.waitForTimeout(700); // il testo si salva da solo dopo una pausa
+  const senza = await w.evaluate(() => window.apex.chiedi({ tipo: "film.crea", anteprima: true }));
+  c("senza clip rifiuta, non disegna forme al loro posto", senza.ok === false && /clip/i.test(senza.errore.messaggio), senza.ok ? "" : senza.errore.messaggio);
+  const st = (x) => w.evaluate((r) => window.apex.chiedi(r), x);
+  await st({ tipo: "film.aggiungi", cosa: "clip", percorsi: [F("persona1.mp4"), F("persona2.mp4")], genere: "persona" });
+  await st({ tipo: "film.aggiungi", cosa: "clip", percorsi: [F("ambiente.mp4")], genere: "ambiente" });
+  await st({ tipo: "film.aggiungi", cosa: "voce", percorsi: [F("voce.wav")] });
+  await st({ tipo: "film.aggiungi", cosa: "musica", percorsi: [F("musica.mp3")] });
+  const no = await st({ tipo: "film.aggiungi", cosa: "clip", percorsi: ["/etc/passwd"] });
+  c("un file che non è video o foto viene rifiutato", no.ok === false);
+  await w.click('[data-prova="reel-testo"]'); await w.keyboard.press("End");
+  await w.waitForFunction(() => document.querySelectorAll(".reel-clip li").length === 3);
+  c("le clip scelte compaiono in elenco (3)", true);
+  c("la finestra vede solo i nomi dei file, non i percorsi", !(await w.content()).includes(OUT));
+  await w.screenshot({ path: path.join(OUT, "01-pronto.png") });
+  await w.click('[data-prova="reel-anteprima"]');
+  await w.waitForSelector('[data-prova="reel-passo"]', { timeout: 20000 });
+  c("parte e mostra l'avanzamento", true);
+  await w.waitForSelector('[data-prova="reel-fatto"], [data-prova="reel-errore"]', { timeout: 600000 });
+  const fatto = await w.isVisible('[data-prova="reel-fatto"]');
+  c("l'anteprima finisce senza errori", fatto, fatto ? await w.textContent('[data-prova="reel-fatto"]') : await w.textContent('[data-prova="reel-errore"]'));
+  const reel = fs.existsSync(path.join(OUT, "progetti", "Reel")) ? fs.readdirSync(path.join(OUT, "progetti", "Reel")) : [];
+  c("il file è in Reel, senza pezzi lasciati in giro", reel.length === 1 && reel[0].endsWith("-anteprima.mp4"), reel.join(", "));
+  if (reel[0]) {
+    const p = JSON.parse(execFileSync("ffprobe", ["-v", "error", "-show_entries", "stream=codec_type,width,height", "-of", "json", path.join(OUT, "progetti", "Reel", reel[0])]).toString());
+    const v = p.streams.find((s) => s.codec_type === "video");
+    c("anteprima a metà risoluzione, con audio", v && v.width === 540 && v.height === 960 && p.streams.some((s) => s.codec_type === "audio"));
+  }
+  await w.waitForSelector('[data-prova="reel-video"]');
+  await w.waitForFunction(() => { const v = document.querySelector('[data-prova="reel-video"]'); return v && v.readyState >= 2 && v.videoWidth > 0; }, null, { timeout: 30000 });
+  c("il reel si vede dentro la finestra", true);
+  await w.screenshot({ path: path.join(OUT, "02-fatto.png") });
+  c("gli originali non sono stati toccati", fs.statSync(F("persona1.mp4")).mtimeMs === prima);
+  c("nessun errore nella finestra", errori.length === 0, errori.join(" | "));
+  await app.close();
+  console.log(`${ok} su ${tot} controlli passati. Immagini in ${OUT}`); process.exit(ok === tot ? 0 : 1);
+})().catch((e) => { console.error("ERRORE", e); process.exit(1); });

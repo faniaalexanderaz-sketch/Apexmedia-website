@@ -64,6 +64,14 @@ export function Inizio() {
         <button className="tasto chiaro piccolo" onClick={() => useStato.setState({ impostazioniAperte: true })}><Icona nome="ingranaggio" misura={14} /> Impostazioni</button>
       </header>
 
+      <section className="inizio-reel">
+        <div>
+          <strong>Reel veloce, col motore nuovo</strong>
+          <p>Testo, voce e clip: il montaggio lo faccio io, con tagli ogni secondo, parole giganti, sottotitoli e suoni. Un reel di 20 secondi in un paio di minuti.</p>
+        </div>
+        <button className="tasto principale" data-prova="apri-reel" onClick={() => useStato.setState({ reelAperto: true })}>Crea un reel</button>
+      </section>
+
       <section className="inizio-crea">
         <label htmlFor="campo-video" className="inizio-domanda">Che video vuoi creare?</label>
         <form onSubmit={(e) => { e.preventDefault(); void crea(chiave?.presente === false ? "mano" : "idea"); }}>

@@ -3,6 +3,7 @@ import { Editor } from "./Editor";
 import { Impostazioni } from "./Impostazioni";
 import { Voce } from "./Voce";
 import { Inizio } from "./Inizio";
+import { Reel } from "./Reel";
 import { chiudiAvviso, esporta, useStato } from "./stato";
 
 function Avviso() {
@@ -55,9 +56,10 @@ function PrimaDiEsportare() {
 
 export function App() {
   const aperto = useStato((s) => s.progetto !== null);
+  const reel = useStato((s) => s.reelAperto);
   return (
     <>
-      {aperto ? <Editor /> : <Inizio />}
+      {aperto ? <Editor /> : reel ? <Reel /> : <Inizio />}
       <Impostazioni />
       <PrimaDiEsportare />
       <Voce />

@@ -31,6 +31,8 @@ const apex = {
   },
   /** Apre la finestra di scelta dei file: per la libreria del progetto oppure ("musica") per la libreria musicale. */
   scegliFile: (uso?: "musica" | "logo", cliente?: string): Promise<unknown> => ipcRenderer.invoke("apex:scegli-file", uso === "musica" || uso === "logo" ? uso : "media", uso === "logo" ? String(cliente ?? "") : undefined),
+  /** File per il reel: la finestra dice solo che cosa vuole scegliere, i percorsi non li vede. */
+  scegliPerReel: (cosa: "voce" | "musica" | "logo" | "persone" | "ambienti"): Promise<unknown> => ipcRenderer.invoke("apex:scegli-file", ["voce", "musica", "logo", "persone", "ambienti"].includes(cosa) ? `reel-${cosa}` : "media"),
   percorsoDi: (file: File): string => webUtils.getPathForFile(file),
   mostraNelFinder: (percorso: string): Promise<unknown> => ipcRenderer.invoke("apex:mostra", percorso),
   copiaErrori: (): Promise<unknown> => ipcRenderer.invoke("apex:copia-errori"),

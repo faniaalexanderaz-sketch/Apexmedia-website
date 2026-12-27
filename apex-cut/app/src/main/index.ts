@@ -183,6 +183,8 @@ function avviaMotore(): void {
     modelli: !app.isPackaged && process.env["APEX_CUT_MODELLI"] ? path.resolve(process.env["APEX_CUT_MODELLI"]) : path.join(app.getPath("userData"), "modelli"),
     ...(!app.isPackaged && process.env["APEX_CUT_WHISPER"] ? { whisper: path.resolve(process.env["APEX_CUT_WHISPER"]) } : {}),
     risorse: cartellaRisorse(),
+    // il Python del motore video: nell'app installata e' incluso; in sviluppo e nelle prove si indica da fuori
+    python: !app.isPackaged && process.env["APEX_CUT_PYTHON"] ? path.resolve(process.env["APEX_CUT_PYTHON"]) : null,
     higgsfieldProva: HIGGSFIELD_PROVA,
     gsap: path.join(moduli, "gsap", "dist", "gsap.min.js"),
     hyperframes: { programma: process.execPath, argomenti: [path.join(moduli, "hyperframes", "bin", "hyperframes.mjs")], ambiente: { ELECTRON_RUN_AS_NODE: "1" } },
@@ -444,6 +446,17 @@ function registraMessaggi(): void {
       });
       if (loghi.canceled || loghi.filePaths.length === 0) return { ok: true, dati: { aggiunti: 0, saltati: [] } };
       return chiediMotore({ tipo: "loghi.aggiungi", cliente, percorsi: loghi.filePaths.slice(0, 10) });
+    }
+    if (uso === "reel-voce" || uso === "reel-musica" || uso === "reel-logo" || uso === "reel-persone" || uso === "reel-ambienti") {
+      // file per il reel: restano dove sono, il motore si segna solo dove stanno
+      const cosa = uso === "reel-voce" ? "voce" : uso === "reel-musica" ? "musica" : uso === "reel-logo" ? "logo" : "clip";
+      const scelti = await dialog.showOpenDialog(finestra, {
+        title: cosa === "voce" ? "Scegli la voce" : cosa === "musica" ? "Scegli la musica" : cosa === "logo" ? "Scegli il logo (PNG trasparente)" : uso === "reel-persone" ? "Persone e oggetti su fondo verde" : "Ambienti a tutto schermo",
+        buttonLabel: "Usa", properties: cosa === "clip" ? ["openFile", "multiSelections"] : ["openFile"],
+        filters: [cosa === "clip" ? { name: "Video e foto", extensions: ["mp4", "mov", "m4v", "webm", "mkv", "png", "jpg", "jpeg", "webp"] } : cosa === "logo" ? { name: "PNG", extensions: ["png"] } : { name: "Audio", extensions: ["mp3", "wav", "m4a", "aac"] }],
+      });
+      if (scelti.canceled || scelti.filePaths.length === 0) return chiediMotore({ tipo: "film.stato" });
+      return chiediMotore({ tipo: "film.aggiungi", cosa, percorsi: scelti.filePaths.slice(0, 24), ...(cosa === "clip" ? { genere: uso === "reel-persone" ? "persona" : "ambiente" } : {}) });
     }
     if (uso === "musica") {
       // brani per la libreria musicale: vengono copiati nella cartella dell'app, gli originali restano dove sono

@@ -6,6 +6,7 @@ import type { Evento, Lavoro, Sistema, StatoParlato, StatoProgetto, VoceElenco }
 import type { AvvisoEsportazione } from "../../agente/musica";
 import type { Impostazioni, StatoAgente } from "../../motore/agente";
 import type { StatoHiggsfield } from "../../motore/higgsfield";
+import type { StatoFilm } from "../../motore/film";
 import type { Brano } from "../../motore/musica";
 import { chiedi, scegliFile } from "./ponte";
 
@@ -28,6 +29,8 @@ interface Stato {
   /** La chiave c'e'? E' protetta dal Portachiavi? La chiave in se' qui non arriva mai. */
   chiave: StatoChiave | null;
   higgsfield: StatoHiggsfield | null;
+  film: StatoFilm | null;
+  reelAperto: boolean;
   impostazioniAperte: boolean;
   /** Presentazione: nasconde costi, nomi dei file e dati dei clienti. */
   presentazione: boolean;
@@ -52,7 +55,7 @@ export interface StatoChiave { presente: boolean; protetta: boolean }
 export const useStato = create<Stato>(() => ({
   sistema: null, elenco: [], progetto: null, lavori: [], motoreAttivo: true,
   selezione: null, fotogramma: 0, inRiproduzione: false, zoom: 4, avviso: null,
-  agente: null, chiave: null, higgsfield: null, impostazioniAperte: false, presentazione: false, modo: "semplice", problemi: null, musica: null, indirizzoLoghi: null, avvisiEsportazione: null, voceAperta: false, parlatoAperto: false,
+  agente: null, chiave: null, higgsfield: null, film: null, reelAperto: false, impostazioniAperte: false, presentazione: false, modo: "semplice", problemi: null, musica: null, indirizzoLoghi: null, avvisiEsportazione: null, voceAperta: false, parlatoAperto: false,
 }));
 
 const imposta = useStato.setState;
@@ -288,6 +291,8 @@ export function collega(): void {
       });
     } else if (e.tipo === "higgsfield") {
       imposta({ higgsfield: e.stato });
+    } else if (e.tipo === "film") {
+      imposta({ film: e.stato });
     } else if (e.tipo === "agente") {
       const prima = useStato.getState().agente;
       imposta({ agente: e.stato });
@@ -316,4 +321,19 @@ export function collega(): void {
   void caricaMusica();
   void esegui<string>({ tipo: "loghi.indirizzo" }).then((indirizzoLoghi) => { if (indirizzoLoghi) imposta({ indirizzoLoghi }); });
   void aggiornaElenco();
+}
+
+// ---------- reel col motore nuovo ----------
+export async function leggiFilm(): Promise<void> {
+  const r = await esegui<StatoFilm>({ tipo: "film.stato" });
+  if (r) imposta({ film: r });
+}
+export async function film(richiesta: Extract<Parameters<typeof chiedi>[0], { tipo: `film.${string}` }>): Promise<void> {
+  const r = await esegui<StatoFilm>(richiesta);
+  if (r) imposta({ film: r });
+}
+export async function scegliPerReel(cosa: "voce" | "musica" | "logo" | "persone" | "ambienti"): Promise<void> {
+  const r = (await window.apex.scegliPerReel(cosa)) as { ok: boolean; dati?: StatoFilm; errore?: { messaggio: string; cosaFare: string | null } };
+  if (r.ok && r.dati) imposta({ film: r.dati });
+  else if (!r.ok && r.errore) avvisa(r.errore.messaggio, r.errore.cosaFare);
 }

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { Logo } from "../agente/loghi";
 import type { StatoAgente } from "../motore/agente";
 import type { StatoHiggsfield } from "../motore/higgsfield";
+import type { StatoFilm } from "../motore/film";
 import type { Progetto } from "./schema";
 
 export const Richiesta = z.discriminatedUnion("tipo", [
@@ -73,6 +74,14 @@ export const Richiesta = z.discriminatedUnion("tipo", [
   z.object({ tipo: z.literal("parlato.scarica"), modello: z.enum(["veloce", "preciso"]) }),
   /** Scrive i sottotitoli in un file SRT nella cartella delle esportazioni. */
   z.object({ tipo: z.literal("sottotitoli.srt"), media: z.string().regex(/^m\d+$/).optional() }),
+  // reel col motore nuovo: bozza (testo e file scelti), creazione, annullamento
+  z.object({ tipo: z.literal("film.stato") }),
+  z.object({ tipo: z.literal("film.scrivi"), testo: z.string().max(6000).optional(), marchio: z.string().max(24).optional(), chiusura: z.string().max(22).optional() }),
+  z.object({ tipo: z.literal("film.aggiungi"), cosa: z.enum(["voce", "clip", "musica", "logo"]), percorsi: z.array(z.string().min(1).max(2000)).min(1).max(24), genere: z.enum(["persona", "ambiente"]).optional() }),
+  z.object({ tipo: z.literal("film.togli"), cosa: z.enum(["voce", "clip", "musica", "logo"]), indice: z.number().int().min(0).max(100).optional() }),
+  z.object({ tipo: z.literal("film.genere"), indice: z.number().int().min(0).max(100), genere: z.enum(["persona", "ambiente"]) }),
+  z.object({ tipo: z.literal("film.crea"), anteprima: z.boolean() }),
+  z.object({ tipo: z.literal("film.annulla") }),
   z.object({ tipo: z.literal("parlato.trascrivi"), media: z.string().regex(/^m\d+$/), modello: z.enum(["veloce", "preciso"]).optional() }),
 ]);
 export type Richiesta = z.infer<typeof Richiesta>;
@@ -131,6 +140,7 @@ export type Risposta =
 export type Evento =
   | { tipo: "agente"; stato: StatoAgente }
   | { tipo: "higgsfield"; stato: StatoHiggsfield }
+  | { tipo: "film"; stato: StatoFilm }
   | { tipo: "stato"; stato: StatoProgetto | null }
   | { tipo: "lavori"; lavori: Lavoro[] }
   | { tipo: "motore"; attivo: boolean; messaggio: string | null };
