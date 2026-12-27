@@ -7,6 +7,7 @@ on:
     paths:
       - apex-cut/app/risorse/film/stile.py
       - apex-cut/app/strumenti/prova-stile.cjs
+      - apex-cut/app/strumenti/profilo-stile.py
       - .github/workflows/apex-cut-motore-stile.yml
 permissions:
   contents: read
@@ -46,3 +47,5 @@ jobs:
         run: PATH="$RUNNER_TEMP/ff/bin:$PATH" node strumenti/prova-stile.cjs "$PY" "$RUNNER_TEMP/prova-stile"
       - name: Ancora una volta (per vedere quanto oscilla)
         run: PATH="$RUNNER_TEMP/ff/bin:$PATH" node strumenti/prova-stile.cjs "$PY" "$RUNNER_TEMP/prova-stile-2"
+      - name: Dove va il tempo
+        run: PATH="$RUNNER_TEMP/ff/bin:$PATH" "$PY" -I strumenti/profilo-stile.py risorse/film/stile.py "$RUNNER_TEMP/prova-stile-2" risorse/font
