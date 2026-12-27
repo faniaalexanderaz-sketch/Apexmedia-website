@@ -1,0 +1,66 @@
+// Messaggi tra finestra e motore. Solo questi, tutti validati: niente altro passa.
+import { z } from "zod";
+import type { Progetto } from "./schema";
+
+export const Richiesta = z.discriminatedUnion("tipo", [
+  z.object({ tipo: z.literal("sistema") }),
+  z.object({ tipo: z.literal("progetti.elenco") }),
+  z.object({ tipo: z.literal("progetti.nuovo"), nome: z.string().trim().min(1).max(80) }),
+  z.object({ tipo: z.literal("progetti.apri"), cartella: z.string().min(1).max(1000) }),
+  z.object({ tipo: z.literal("progetti.chiudi") }),
+  z.object({ tipo: z.literal("comando"), comando: z.unknown(), gruppo: z.string().max(60).optional() }),
+  z.object({ tipo: z.literal("annulla") }),
+  z.object({ tipo: z.literal("ripeti") }),
+  z.object({ tipo: z.literal("media.importa"), percorsi: z.array(z.string().min(1).max(2000)).min(1).max(50) }),
+  z.object({ tipo: z.literal("lavoro.annulla"), lavoro: z.string().max(40) }),
+  z.object({ tipo: z.literal("esporta") }),
+  z.object({ tipo: z.literal("cache.svuota") }),
+]);
+export type Richiesta = z.infer<typeof Richiesta>;
+
+export interface StatoProgetto {
+  cartella: string;
+  doc: Progetto;
+  /** Cresce a ogni modifica: serve a ricaricare l'anteprima. */
+  revisione: number;
+  puoAnnullare: boolean;
+  puoRipetere: boolean;
+  /** Indirizzo locale dell'anteprima (solo 127.0.0.1, con codice segreto). */
+  anteprima: string;
+  spazio: number;
+  avviso: string | null;
+}
+
+export interface Lavoro {
+  id: string;
+  tipo: "proxy" | "esportazione";
+  nome: string;
+  stato: "in coda" | "in corso" | "finito" | "annullato" | "errore";
+  /** Da 0 a 1. */
+  avanzamento: number;
+  messaggio: string | null;
+  risultato: string | null;
+}
+
+export interface Sistema {
+  piattaforma: string;
+  ffmpeg: string | null;
+  ffprobe: string | null;
+  codificaHardware: boolean;
+  discoLibero: number | null;
+  cartellaProgetti: string;
+}
+
+export interface VoceElenco { nome: string; cartella: string; modificato: number; spazio: number }
+
+/** Errore pensato per essere letto: cosa e' successo e cosa fare. */
+export interface ErroreLeggibile { messaggio: string; cosaFare: string | null }
+
+export type Risposta =
+  | { ok: true; dati: unknown }
+  | { ok: false; errore: ErroreLeggibile };
+
+export type Evento =
+  | { tipo: "stato"; stato: StatoProgetto | null }
+  | { tipo: "lavori"; lavori: Lavoro[] }
+  | { tipo: "motore"; attivo: boolean; messaggio: string | null };

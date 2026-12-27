@@ -1,0 +1,389 @@
+// Il motore interno: tiene il progetto aperto, esegue i comandi, salva, serve l'anteprima,
+// prepara i media ed esporta. Gira in un processo separato dalla finestra.
+import { spawn, type ChildProcess } from "node:child_process";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { compila, type OpzioniCompila } from "../core/compila";
+import { ErroreComando } from "../core/comandi";
+import { Richiesta, type ErroreLeggibile, type Evento, type Lavoro, type Risposta, type Sistema, type StatoProgetto, type VoceElenco } from "../core/protocollo";
+import { progettoVuoto, type Media, type Progetto } from "../core/schema";
+import { annulla, fai, nuovaStoria, puoAnnullare, puoRipetere, ripeti, type Storia } from "../core/storia";
+import { apri, creaCartelle, ErroreArchivio, FILE_PROGETTO, salva, salvaVersione, spazioOccupato, svuotaCache } from "./archivio";
+import { creaProxy, ErroreMedia, haCodificaHardware, leggi, versione, type InfoMedia } from "./media";
+
+export interface OpzioniMotore {
+  /** Dove stanno i progetti (sul Mac: Filmati/Apex Cut). */
+  cartellaProgetti: string;
+  /** Cartella con font e file inclusi nell'app. */
+  risorse: string;
+  /** File gsap.min.js da servire alle scene. */
+  gsap: string;
+  /** Comando per lanciare la CLI di HyperFrames: [programma, ...argomenti]. */
+  hyperframes: { programma: string; argomenti: string[]; ambiente?: Record<string, string> };
+  invia: (evento: Evento) => void;
+}
+
+const OGNI_QUANTI_VERSIONE = 20;
+const MIME: Record<string, string> = {
+  ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mp4": "video/mp4", ".webm": "video/webm", ".mov": "video/quicktime",
+  ".m4a": "audio/mp4", ".mp3": "audio/mpeg", ".wav": "audio/wav", ".woff2": "font/woff2", ".ttf": "font/ttf", ".otf": "font/otf",
+  ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
+};
+const FONT_INCLUSI: OpzioniCompila["font"] = [
+  { famiglia: "Anton", peso: 400, url: "font/anton-latin-400-normal.woff2", formato: "woff2" },
+  { famiglia: "Plus Jakarta Sans", peso: 300, url: "font/plus-jakarta-sans-latin-300-normal.woff2", formato: "woff2" },
+  { famiglia: "Plus Jakarta Sans", peso: 700, url: "font/plus-jakarta-sans-latin-700-normal.woff2", formato: "woff2" },
+];
+
+function leggibile(e: unknown): ErroreLeggibile {
+  if (e instanceof ErroreComando) return { messaggio: e.message, cosaFare: null };
+  if (e instanceof ErroreArchivio || e instanceof ErroreMedia) return { messaggio: e.message, cosaFare: e.cosaFare || null };
+  return { messaggio: "Qualcosa non ha funzionato.", cosaFare: "Riprova. Se succede ancora, usa \"Copia dettagli errore\" nelle Impostazioni e incollali a Claude." };
+}
+
+/** Nome di cartella sicuro: tiene lettere accentate e spazi, toglie cio' che il disco non accetta. */
+/** Copia di lavoro di un originale: clone senza spazio dove il disco lo permette, altrimenti copia vera dopo aver controllato lo spazio. */
+function copiaDiLavoro(origine: string, dest: string, nome: string): void {
+  try { fs.copyFileSync(origine, dest, fs.constants.COPYFILE_FICLONE_FORCE); return; } catch { /* disco senza cloni o disco diverso */ }
+  const serve = fs.statSync(origine).size;
+  const libero = fs.statfsSync(path.dirname(dest));
+  if (serve + 1_000_000_000 > libero.bavail * libero.bsize) {
+    throw new ErroreMedia(`Non c'è abbastanza spazio per preparare "${nome}".`, `Servono circa ${(serve / 1e9 + 1).toFixed(1)} GB liberi. Libera spazio (Impostazioni → Svuota cache) e riprova.`);
+  }
+  fs.copyFileSync(origine, dest);
+}
+
+export function nomeCartella(nome: string): string {
+  return nome.normalize("NFC").replace(/[\/\\:*?"<>|\u0000-\u001f]/g, " ").replace(/\s+/g, " ").replace(/^\.+/, "").trim().slice(0, 60) || "Progetto";
+}
+
+export class Motore {
+  private storia: Storia | null = null;
+  private cartella = "";
+  private revisione = 0;
+  private avviso: string | null = null;
+  private dalUltimaVersione = 0;
+  private readonly segreto = crypto.randomBytes(24).toString("hex");
+  private server: http.Server | null = null;
+  private porta = 0;
+  private cachePagina: { revisione: number; html: string } | null = null;
+  private lavori: Lavoro[] = [];
+  private coda: Promise<void> = Promise.resolve();
+  private fermi = new Map<string, () => void>();
+  private nLavoro = 0;
+  /** Ultimi errori, senza contenuti dei clienti: solo tipo di operazione e messaggio. */
+  readonly registroErrori: string[] = [];
+
+  constructor(private readonly op: OpzioniMotore) {}
+
+  async avvia(): Promise<void> {
+    fs.mkdirSync(this.op.cartellaProgetti, { recursive: true });
+    this.server = http.createServer((req, res) => void this.servi(req, res));
+    await new Promise<void>((ok) => this.server!.listen(0, "127.0.0.1", ok));
+    this.porta = (this.server.address() as { port: number }).port;
+  }
+
+  async ferma(): Promise<void> {
+    for (const f of this.fermi.values()) f();
+    await new Promise<void>((ok) => (this.server ? this.server.close(() => ok()) : ok()));
+  }
+
+  /** Punto d'ingresso unico: ogni richiesta viene validata prima di fare qualsiasi cosa. */
+  async gestisci(grezzo: unknown): Promise<Risposta> {
+    const letto = Richiesta.safeParse(grezzo);
+    if (!letto.success) return { ok: false, errore: { messaggio: "Richiesta non valida.", cosaFare: null } };
+    const r = letto.data;
+    try {
+      switch (r.tipo) {
+        case "sistema": return { ok: true, dati: await this.sistema() };
+        case "progetti.elenco": return { ok: true, dati: this.elenco() };
+        case "progetti.nuovo": return { ok: true, dati: this.nuovo(r.nome) };
+        case "progetti.apri": return { ok: true, dati: this.apri(r.cartella) };
+        case "progetti.chiudi": this.storia = null; this.cartella = ""; this.op.invia({ tipo: "stato", stato: null }); return { ok: true, dati: null };
+        case "comando": return { ok: true, dati: this.comando(r.comando, r.gruppo) };
+        case "annulla": this.cambia(annulla(this.aperta())); return { ok: true, dati: null };
+        case "ripeti": this.cambia(ripeti(this.aperta())); return { ok: true, dati: null };
+        case "media.importa": return { ok: true, dati: this.importa(r.percorsi) };
+        case "lavoro.annulla": this.fermi.get(r.lavoro)?.(); return { ok: true, dati: null };
+        case "esporta": return { ok: true, dati: this.esporta() };
+        case "cache.svuota": { this.aperta(); const liberati = svuotaCache(this.cartella); this.pubblica(); return { ok: true, dati: liberati }; }
+      }
+    } catch (e) {
+      const err = leggibile(e);
+      this.registroErrori.push(`${r.tipo}: ${e instanceof Error ? `${e.name}: ${err.messaggio}` : "errore sconosciuto"}`);
+      if (this.registroErrori.length > 100) this.registroErrori.shift();
+      return { ok: false, errore: err };
+    }
+  }
+
+  // ---------- progetti ----------
+
+  private aperta(): Storia {
+    if (!this.storia) throw new ErroreComando("Nessun progetto aperto.");
+    return this.storia;
+  }
+
+  private elenco(): VoceElenco[] {
+    const base = this.op.cartellaProgetti;
+    return fs.readdirSync(base, { withFileTypes: true })
+      .filter((v) => v.isDirectory() && fs.existsSync(path.join(base, v.name, FILE_PROGETTO)))
+      .map((v) => {
+        const cartella = path.join(base, v.name);
+        return { nome: v.name, cartella, modificato: fs.statSync(path.join(cartella, FILE_PROGETTO)).mtimeMs, spazio: spazioOccupato(cartella) };
+      })
+      .sort((a, b) => b.modificato - a.modificato);
+  }
+
+  private nuovo(nome: string): StatoProgetto {
+    const base = nomeCartella(nome);
+    let cartella = path.join(this.op.cartellaProgetti, base);
+    for (let i = 2; fs.existsSync(cartella); i++) cartella = path.join(this.op.cartellaProgetti, `${base} ${i}`);
+    creaCartelle(cartella);
+    const doc = progettoVuoto(crypto.randomBytes(6).toString("hex"), nome);
+    salva(cartella, doc);
+    return this.apri(cartella);
+  }
+
+  private apri(cartella: string): StatoProgetto {
+    const esito = apri(cartella);
+    creaCartelle(cartella);
+    this.cartella = cartella;
+    this.storia = nuovaStoria(esito.doc);
+    this.avviso = esito.messaggio;
+    this.dalUltimaVersione = 0;
+    salvaVersione(cartella, esito.doc, this.etichetta());
+    return this.pubblica();
+  }
+
+  private etichetta(): string {
+    return `${new Date().toISOString().replace(/[:.]/g, "-")}_${String(this.revisione).padStart(6, "0")}`;
+  }
+
+  // ---------- comandi ----------
+
+  private comando(comando: unknown, gruppo?: string): { creati: string[] } {
+    const { storia, esito } = fai(this.aperta(), comando, { autore: "utente", gruppo, quando: new Date().toISOString() });
+    this.cambia(storia);
+    return { creati: esito.creati };
+  }
+
+  /** Ogni cambiamento del documento passa di qui: salva subito, poi avvisa la finestra. */
+  private cambia(storia: Storia): void {
+    if (storia === this.storia) return;
+    salva(this.cartella, storia.doc); // se il salvataggio fallisce, il documento in memoria resta quello di prima
+    this.storia = storia;
+    if (++this.dalUltimaVersione >= OGNI_QUANTI_VERSIONE) { this.dalUltimaVersione = 0; salvaVersione(this.cartella, storia.doc, this.etichetta()); }
+    this.pubblica();
+  }
+
+  private pubblica(): StatoProgetto {
+    const s = this.aperta();
+    this.revisione += 1;
+    const stato: StatoProgetto = {
+      cartella: this.cartella, doc: s.doc, revisione: this.revisione,
+      puoAnnullare: puoAnnullare(s), puoRipetere: puoRipetere(s),
+      anteprima: `http://127.0.0.1:${this.porta}/${this.segreto}/anteprima/index.html?r=${this.revisione}`,
+      spazio: spazioOccupato(this.cartella), avviso: this.avviso,
+    };
+    this.avviso = null;
+    this.op.invia({ tipo: "stato", stato });
+    return stato;
+  }
+
+  // ---------- sistema ----------
+
+  private async sistema(): Promise<Sistema> {
+    let discoLibero: number | null = null;
+    try { const s = fs.statfsSync(this.op.cartellaProgetti); discoLibero = s.bavail * s.bsize; } catch { /* non disponibile */ }
+    return { piattaforma: `${process.platform} ${process.arch}`, ffmpeg: await versione("ffmpeg"), ffprobe: await versione("ffprobe"), codificaHardware: await haCodificaHardware(), discoLibero, cartellaProgetti: this.op.cartellaProgetti };
+  }
+
+  // ---------- lavori in coda ----------
+
+  private nuovoLavoro(tipo: Lavoro["tipo"], nome: string): Lavoro {
+    const l: Lavoro = { id: `l${++this.nLavoro}`, tipo, nome, stato: "in coda", avanzamento: 0, messaggio: null, risultato: null };
+    this.lavori = [...this.lavori.slice(-30), l];
+    this.pubblicaLavori();
+    return l;
+  }
+
+  private aggiorna(l: Lavoro, modifiche: Partial<Lavoro>): void {
+    Object.assign(l, modifiche);
+    this.pubblicaLavori();
+  }
+
+  private pubblicaLavori(): void { this.op.invia({ tipo: "lavori", lavori: this.lavori.map((l) => ({ ...l })) }); }
+
+  /** Un lavoro alla volta, in ordine: cosi' il computer resta usabile. */
+  private accoda(l: Lavoro, lavoro: () => Promise<void>): void {
+    this.coda = this.coda.then(async () => {
+      if (l.stato === "annullato") return;
+      this.aggiorna(l, { stato: "in corso" });
+      try { await lavoro(); if (l.stato === "in corso") this.aggiorna(l, { stato: "finito", avanzamento: 1 }); }
+      catch (e) {
+        const err = leggibile(e);
+        if ((l.stato as Lavoro["stato"]) !== "annullato") this.aggiorna(l, { stato: "errore", messaggio: [err.messaggio, err.cosaFare].filter(Boolean).join(" ") });
+      } finally { this.fermi.delete(l.id); }
+    });
+  }
+
+  /** Aspetta che la coda sia vuota (usato dai test). */
+  async codaVuota(): Promise<void> { let c; do { c = this.coda; await c; } while (c !== this.coda); }
+
+  // ---------- importazione ----------
+
+  private importa(percorsi: string[]): { lavori: string[] } {
+    this.aperta();
+    const cartella = this.cartella;
+    const ids: string[] = [];
+    for (const origine of percorsi) {
+      const l = this.nuovoLavoro("proxy", path.basename(origine));
+      ids.push(l.id);
+      this.fermi.set(l.id, () => this.aggiorna(l, { stato: "annullato" }));
+      this.accoda(l, async () => {
+        const info = await leggi(origine);
+        if (this.cartella !== cartella || !this.storia) return; // nel frattempo il progetto e' stato chiuso
+        const fps = this.storia.doc.impostazioni.fps;
+        let proxy: string | null = null;
+        if (info.tipo === "video") {
+          proxy = `proxy/${crypto.createHash("sha1").update(origine).digest("hex").slice(0, 12)}.mp4`;
+          const dest = path.join(cartella, proxy);
+          if (!fs.existsSync(dest)) {
+            const p = creaProxy(origine, dest, info, fps, (v) => this.aggiorna(l, { avanzamento: v }));
+            this.fermi.set(l.id, () => { this.aggiorna(l, { stato: "annullato" }); p.annulla(); });
+            await p.promessa;
+          }
+        }
+        if (this.cartella !== cartella || !this.storia) return;
+        const media: Omit<Media, "id"> = {
+          tipo: info.tipo, nome: path.basename(origine), originale: origine, proxy,
+          durata: Math.floor(info.secondi * fps), larghezza: info.larghezza, altezza: info.altezza, haAudio: info.haAudio, maschera: null, licenza: null,
+        };
+        const { storia, esito } = fai(this.storia, { tipo: "aggiungi_media", media }, { quando: new Date().toISOString() });
+        this.cambia(storia);
+        this.aggiorna(l, { risultato: esito.creati[0] ?? null });
+      });
+    }
+    return { lavori: ids };
+  }
+
+  // ---------- anteprima ed esportazione: stessa funzione di disegno ----------
+
+  private pagina(doc: Progetto, modo: "anteprima" | "esportazione"): string {
+    return compila(doc, {
+      modo, vendor: "vendor", font: FONT_INCLUSI,
+      percorso: (m) => (modo === "anteprima" && m.proxy ? `media/${m.proxy}` : `originali/${m.id}${path.extname(m.originale).toLowerCase()}`),
+    });
+  }
+
+  private async paginaAnteprima(): Promise<string> {
+    const s = this.aperta();
+    if (this.cachePagina?.revisione === this.revisione) return this.cachePagina.html;
+    const revisione = this.revisione;
+    const dir = path.join(this.cartella, "cache", "anteprima");
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "index.html"), this.pagina(s.doc, "anteprima"));
+    const { bundleToSingleHtml } = await import("@hyperframes/core/compiler");
+    const html = await bundleToSingleHtml(dir, { runtime: "inline", inlineAssets: false });
+    this.cachePagina = { revisione, html };
+    return html;
+  }
+
+  private async servi(req: http.IncomingMessage, res: http.ServerResponse): Promise<void> {
+    try {
+      const url = decodeURIComponent((req.url ?? "").split("?")[0]!);
+      const prefisso = `/${this.segreto}/anteprima/`;
+      if (req.method !== "GET" || !url.startsWith(prefisso) || !this.storia) { res.statusCode = 403; return void res.end(); }
+      const rel = url.slice(prefisso.length);
+      res.setHeader("Cache-Control", "no-store");
+      if (rel === "index.html") { res.setHeader("Content-Type", MIME[".html"]!); return void res.end(await this.paginaAnteprima()); }
+      let file: string | null = null;
+      if (rel === "vendor/gsap.min.js") file = this.op.gsap;
+      else if (rel.startsWith("font/")) file = path.join(this.op.risorse, "font", path.basename(rel));
+      else if (rel.startsWith("media/")) {
+        const p = path.resolve(this.cartella, rel.slice(6));
+        if (p.startsWith(path.resolve(this.cartella) + path.sep)) file = p; // mai fuori dalla cartella del progetto
+      } else if (rel.startsWith("originali/")) {
+        const m = this.storia.doc.media[path.basename(rel, path.extname(rel))];
+        if (m) file = m.originale; // solo file che il progetto conosce
+      }
+      if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) { res.statusCode = 404; return void res.end(); }
+      const dim = fs.statSync(file).size;
+      res.setHeader("Content-Type", MIME[path.extname(file).toLowerCase()] ?? "application/octet-stream");
+      res.setHeader("Accept-Ranges", "bytes");
+      const intervallo = /bytes=(\d*)-(\d*)/.exec(req.headers.range ?? "");
+      if (intervallo) {
+        const da = intervallo[1] ? Number(intervallo[1]) : 0;
+        const a = intervallo[2] ? Math.min(Number(intervallo[2]), dim - 1) : dim - 1;
+        if (da > a || da >= dim) { res.statusCode = 416; return void res.end(); }
+        res.statusCode = 206;
+        res.setHeader("Content-Range", `bytes ${da}-${a}/${dim}`);
+        res.setHeader("Content-Length", a - da + 1);
+        return void fs.createReadStream(file, { start: da, end: a }).pipe(res);
+      }
+      res.setHeader("Content-Length", dim);
+      fs.createReadStream(file).pipe(res);
+    } catch { res.statusCode = 500; res.end(); }
+  }
+
+  private esporta(): { lavoro: string } {
+    const s = this.aperta();
+    const doc = s.doc, cartella = this.cartella;
+    const nomeFile = `${nomeCartella(doc.nome).replace(/ /g, "-")}_${doc.impostazioni.larghezza}x${doc.impostazioni.altezza}_v${String(fs.readdirSync(path.join(cartella, "esportazioni")).filter((n) => n.endsWith(".mp4")).length + 1)}.mp4`;
+    const l = this.nuovoLavoro("esportazione", nomeFile);
+    this.accoda(l, async () => {
+      // cartella di lavoro con la pagina e una copia di lavoro dei file veri. Su APFS la copia e' un "clone":
+      // istantanea e senza occupare spazio. Gli originali restano dove sono e nessuno li apre in scrittura.
+      const dir = path.join(cartella, "cache", "esporta");
+      fs.rmSync(dir, { recursive: true, force: true });
+      fs.mkdirSync(path.join(dir, "originali"), { recursive: true });
+      fs.mkdirSync(path.join(dir, "vendor"), { recursive: true });
+      fs.copyFileSync(this.op.gsap, path.join(dir, "vendor", "gsap.min.js"));
+      fs.cpSync(path.join(this.op.risorse, "font"), path.join(dir, "font"), { recursive: true });
+      const usati = new Set(Object.values(doc.clip).map((c) => c.sorgente?.media).filter(Boolean));
+      for (const m of Object.values(doc.media)) {
+        if (!usati.has(m.id)) continue;
+        if (!fs.existsSync(m.originale)) throw new ErroreMedia(`Non trovo più "${m.nome}".`, "Il file originale è stato spostato o il disco è scollegato. Rimettilo al suo posto e riprova l'esportazione.");
+        copiaDiLavoro(m.originale, path.join(dir, "originali", `${m.id}${path.extname(m.originale).toLowerCase()}`), m.nome);
+      }
+      fs.writeFileSync(path.join(dir, "index.html"), this.pagina(doc, "esportazione"));
+      const uscita = path.join(cartella, "esportazioni", nomeFile);
+      const parziale = `${uscita}.parziale.mp4`;
+      const { programma, argomenti, ambiente } = this.op.hyperframes;
+      const figlio: ChildProcess = spawn(programma, [...argomenti, "render", dir, "--output", parziale, "--fps", String(doc.impostazioni.fps)], { env: { ...process.env, ...ambiente, HYPERFRAMES_NO_TELEMETRY: "1" }, stdio: ["ignore", "pipe", "pipe"] });
+      this.fermi.set(l.id, () => { this.aggiorna(l, { stato: "annullato" }); figlio.kill("SIGTERM"); });
+      let coda = "", nonCaricato = false;
+      const ascolta = (b: Buffer) => {
+        coda = (coda + b.toString()).slice(-4000);
+        if (coda.includes("media_load_failed")) nonCaricato = true;
+        const tutti = [...coda.matchAll(/@hf-progress (\{[^\n]*\})/g)];
+        const ultimo = tutti[tutti.length - 1];
+        if (ultimo) try { const p = JSON.parse(ultimo[1]!) as { pct?: number }; if (typeof p.pct === "number") this.aggiorna(l, { avanzamento: Math.min(0.99, p.pct / 100) }); } catch { /* riga incompleta */ }
+      };
+      figlio.stdout!.on("data", ascolta); figlio.stderr!.on("data", ascolta);
+      const codice = await new Promise<number | null>((ok) => { figlio.on("close", ok); figlio.on("error", () => ok(-1)); });
+      fs.rmSync(dir, { recursive: true, force: true });
+      if (l.stato === "annullato") { fs.rmSync(parziale, { force: true }); return; }
+      if (nonCaricato) {
+        fs.rmSync(parziale, { force: true });
+        throw new ErroreMedia("Un video o un audio non si è caricato durante l'esportazione.", "Controlla che i file originali si aprano ancora, poi riprova.");
+      }
+      if (codice !== 0 || !fs.existsSync(parziale)) {
+        fs.rmSync(parziale, { force: true });
+        throw new ErroreMedia("L'esportazione non è riuscita.", /No space left|ENOSPC/i.test(coda) ? "Il disco è pieno: libera spazio e riprova." : "Riprova. Se succede ancora, usa \"Copia dettagli errore\" nelle Impostazioni.");
+      }
+      // controllo del file prima di dichiararlo finito
+      const info: InfoMedia = await leggi(parziale);
+      const attesa = doc.impostazioni.durata / doc.impostazioni.fps;
+      if (info.larghezza !== doc.impostazioni.larghezza || info.altezza !== doc.impostazioni.altezza || Math.abs(info.secondi - attesa) > 1.5 / doc.impostazioni.fps + 0.05) {
+        fs.rmSync(parziale, { force: true });
+        throw new ErroreMedia("Il video esportato non ha la durata o le dimensioni attese.", "Riprova l'esportazione.");
+      }
+      fs.renameSync(parziale, uscita);
+      this.aggiorna(l, { risultato: uscita });
+    });
+    return { lavoro: l.id };
+  }
+}

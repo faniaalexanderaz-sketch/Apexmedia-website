@@ -12,7 +12,8 @@
     "start": "electron-vite preview",
     "test": "vitest run",
     "tipi": "tsc --noEmit -p tsconfig.json",
-    "app": "electron-vite build && electron-builder --mac --x64 --dir"
+    "app": "electron-vite build && electron-builder --mac --x64 --dir",
+    "test:lento": "LENTO=1 vitest run"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
