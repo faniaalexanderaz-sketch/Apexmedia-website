@@ -1,5 +1,6 @@
 // Messaggi tra finestra e motore. Solo questi, tutti validati: niente altro passa.
 import { z } from "zod";
+import { Logo } from "../agente/loghi";
 import type { StatoAgente } from "../motore/agente";
 import type { Progetto } from "./schema";
 
@@ -36,7 +37,7 @@ export const Richiesta = z.discriminatedUnion("tipo", [
       limiti: z.object({ perVideo: z.number().min(0).max(1000), perMese: z.number().min(0).max(10000) }),
       velocita: z.enum(["normale", "rapida", "immediata"]),
       senzaChiedere: z.boolean(),
-      clienti: z.array(z.object({ nome: z.string().trim().min(1).max(60), preferenze: z.array(z.string().trim().min(1).max(160)).max(60) })).max(100),
+      clienti: z.array(z.object({ nome: z.string().trim().min(1).max(60), preferenze: z.array(z.string().trim().min(1).max(160)).max(60), loghi: z.array(Logo).max(20).default([]) })).max(100),
     }).partial(),
   }),
   z.object({ tipo: z.literal("controlla") }),
@@ -48,6 +49,9 @@ export const Richiesta = z.discriminatedUnion("tipo", [
   z.object({ tipo: z.literal("musica.usa"), id: z.string().max(20) }),
   z.object({ tipo: z.literal("musica.ritmo") }),
   z.object({ tipo: z.literal("esporta.avvisi") }),
+  // loghi ufficiali di un cliente: i file li sceglie Alex, l'app li copia e basta
+  z.object({ tipo: z.literal("loghi.aggiungi"), cliente: z.string().min(1).max(60), percorsi: z.array(z.string().min(1).max(2000)).min(1).max(10) }),
+  z.object({ tipo: z.literal("loghi.indirizzo") }),
 ]);
 export type Richiesta = z.infer<typeof Richiesta>;
 

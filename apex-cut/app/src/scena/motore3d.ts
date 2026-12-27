@@ -9,7 +9,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import type { ElementoScena, Scena } from "../core/schema";
 import antonJson from "../../risorse/font/anton.typeface.json";
 import jakartaJson from "../../risorse/font/plus-jakarta-sans-700.typeface.json";
-import { BASAMENTO, PAROLA, STANZA, camera, geometria, matriceMondo, postoElemento, statoTransizione, type Geometria, type Vicina } from "./disposizione";
+import { ARIA_LOGO, BASAMENTO, PAROLA, STANZA, camera, geometria, matriceMondo, postoElemento, proporzioneImmagine, statoTransizione, type Geometria, type Vicina } from "./disposizione";
 import { caso, limita, mescola, rimbalzoMorbido } from "./matematica";
 import { battito, entrataElemento, motoElemento, versoDi } from "./moto";
 import type { StatoTransizione } from "./transizioni";
@@ -29,7 +29,8 @@ export interface SceneDaDisegnare {
     prima: boolean;
     dopo: (Vicina & { colori: Scena["colori"] }) | null;
     /** Immagini dei ritagli: identificativo del media → file e misure. */
-    immagini: Record<string, { url: string; larghezza: number; altezza: number }>;
+    /** `logo`: file ufficiale di una marca, da mostrare dritto e intatto su un cartellino. */
+    immagini: Record<string, { url: string; larghezza: number; altezza: number; logo?: boolean }>;
   }>;
 }
 
@@ -401,6 +402,48 @@ export function avvia(canvas: HTMLCanvasElement, dati: SceneDaDisegnare): Motore
     return gr;
   }
 
+  /**
+   * Un logo ufficiale: il file com'e', dritto, su un cartellino di carta (chiaro o scuro). Nessun bordo sulla sagoma,
+   * nessun ritocco. Gli SVG vengono disegnati grandi su una tela cosi' restano nitidi a qualsiasi misura.
+   */
+  function logo(e: ElementoScena, img: { url: string; larghezza: number; altezza: number }, alt: number, larga: number): THREE.Group {
+    const gr = new THREE.Group();
+    // il cartellino e' lo spazio assegnato (larga x alt); il logo sta dentro, con aria uguale su tutti i lati
+    const aria = (alt * ARIA_LOGO) / (1 + 2 * ARIA_LOGO);
+    const carta = new THREE.Mesh(new THREE.ShapeGeometry(rettangoloTondo(larga, alt, aria * 0.5), 8), new THREE.MeshLambertMaterial({ color: e.colore, side: THREE.DoubleSide }));
+    carta.castShadow = true; carta.receiveShadow = true;
+    const mat = new THREE.MeshBasicMaterial({ transparent: true, side: THREE.DoubleSide, toneMapped: false, depthWrite: false });
+    const k = Math.min((larga - 2 * aria) / img.larghezza, (alt - 2 * aria) / img.altezza); // proporzioni del file, mai deformate
+    const piano = new THREE.Mesh(new THREE.PlaneGeometry(img.larghezza * k, img.altezza * k), mat);
+    piano.position.z = 0.02;
+    piano.renderOrder = 2;
+    gr.add(carta, piano);
+    gr.visible = false;
+    attese.push(new Promise<void>((fatto) => {
+      const pronto = (tex: THREE.Texture): void => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 8;
+        mat.map = tex; mat.needsUpdate = true;
+        gr.visible = true;
+        fatto();
+        disegna(ultimoT);
+      };
+      if (/\.svg(\?|$)/i.test(img.url)) {
+        const im = new Image();
+        im.onload = () => {
+          const lato = 1536, k = lato / Math.max(img.larghezza, img.altezza);
+          const tela = document.createElement("canvas");
+          tela.width = Math.max(1, Math.round(img.larghezza * k)); tela.height = Math.max(1, Math.round(img.altezza * k));
+          try { tela.getContext("2d")!.drawImage(im, 0, 0, tela.width, tela.height); pronto(new THREE.CanvasTexture(tela)); }
+          catch { fatto(); } // file non disegnabile: la scena esce senza logo, mai con un logo rifatto
+        };
+        im.onerror = () => fatto();
+        im.src = img.url;
+      } else caricatore.load(img.url, pronto, undefined, () => fatto());
+    }));
+    return gr;
+  }
+
   function etichetta(e: ElementoScena, alt: number, s: Scena): { gruppo: THREE.Group; larga: number } {
     const testo = (e.testo ?? "").trim();
     const dim = alt * 0.46;
@@ -443,9 +486,9 @@ export function avvia(canvas: HTMLCanvasElement, dati: SceneDaDisegnare): Motore
       if (e.tipo === "ritaglio") {
         const img = e.media ? d.immagini[e.media] : undefined;
         if (!img || img.larghezza < 1 || img.altezza < 1) return;
-        proporzione = img.larghezza / img.altezza;
+        proporzione = proporzioneImmagine(img.larghezza, img.altezza, img.logo);
         const p = postoElemento(g, e, proporzione, i, s.seme);
-        gruppo = ritaglio(e, img, p.altezza, p.larghezza, s.colori.carta);
+        gruppo = img.logo ? logo(e, img, p.altezza, p.larghezza) : ritaglio(e, img, p.altezza, p.larghezza, s.colori.carta);
       } else if (e.tipo === "etichetta") {
         const p0 = postoElemento(g, e, 1, i, s.seme);
         const et = etichetta(e, p0.altezza, s);

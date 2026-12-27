@@ -99,6 +99,7 @@ function avviaMotore(): void {
     cartellaProgetti: cartellaProgetti(),
     dati: path.join(app.getPath("userData"), "agente"),
     musica: path.join(app.getPath("userData"), "musica"),
+    loghi: path.join(app.getPath("userData"), "loghi"),
     // solo per le prove automatiche, mai nell'app installata: un finto server di Claude sullo stesso computer
     indirizzoProva: !app.isPackaged && /^http:\/\/127\.0\.0\.1:\d+$/.test(process.env["APEX_CUT_CLAUDE_PROVA"] ?? "") ? process.env["APEX_CUT_CLAUDE_PROVA"] : null,
     risorse: cartellaRisorse(),
@@ -284,8 +285,18 @@ function registraMessaggi(): void {
     return { ok: false, errore: { messaggio: "Richiesta non valida.", cosaFare: null } };
   });
 
-  ipcMain.handle("apex:scegli-file", async (e, uso: unknown): Promise<Risposta> => {
+  ipcMain.handle("apex:scegli-file", async (e, uso: unknown, cliente: unknown): Promise<Risposta> => {
     if (!daLaFinestra(e) || !finestra) return { ok: false, errore: { messaggio: "Richiesta non valida.", cosaFare: null } };
+    if (uso === "logo") {
+      // loghi ufficiali di un cliente: SVG o PNG, copiati nella cartella dell'app cosi' come sono
+      if (typeof cliente !== "string" || !cliente.trim() || cliente.length > 60) return { ok: false, errore: { messaggio: "Richiesta non valida.", cosaFare: null } };
+      const loghi = await dialog.showOpenDialog(finestra, {
+        title: `Aggiungi i loghi ufficiali di ${cliente}`, buttonLabel: "Aggiungi", properties: ["openFile", "multiSelections"],
+        filters: [{ name: "Loghi (SVG o PNG)", extensions: ["svg", "png"] }],
+      });
+      if (loghi.canceled || loghi.filePaths.length === 0) return { ok: true, dati: { aggiunti: 0, saltati: [] } };
+      return chiediMotore({ tipo: "loghi.aggiungi", cliente, percorsi: loghi.filePaths.slice(0, 10) });
+    }
     if (uso === "musica") {
       // brani per la libreria musicale: vengono copiati nella cartella dell'app, gli originali restano dove sono
       const brani = await dialog.showOpenDialog(finestra, {

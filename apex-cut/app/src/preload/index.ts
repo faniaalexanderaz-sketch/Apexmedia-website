@@ -23,7 +23,7 @@ const apex = {
     stato: (): Promise<unknown> => ipcRenderer.invoke("apex:chiave", { azione: "stato" }),
   },
   /** Apre la finestra di scelta dei file: per la libreria del progetto oppure ("musica") per la libreria musicale. */
-  scegliFile: (uso?: "musica"): Promise<unknown> => ipcRenderer.invoke("apex:scegli-file", uso === "musica" ? "musica" : "media"),
+  scegliFile: (uso?: "musica" | "logo", cliente?: string): Promise<unknown> => ipcRenderer.invoke("apex:scegli-file", uso === "musica" || uso === "logo" ? uso : "media", uso === "logo" ? String(cliente ?? "") : undefined),
   percorsoDi: (file: File): string => webUtils.getPathForFile(file),
   mostraNelFinder: (percorso: string): Promise<unknown> => ipcRenderer.invoke("apex:mostra", percorso),
   copiaErrori: (): Promise<unknown> => ipcRenderer.invoke("apex:copia-errori"),

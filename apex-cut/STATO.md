@@ -4,8 +4,8 @@ Aggiornato il 27 dicembre 2026. Se la sessione si interrompe, si riparte da qui.
 
 ## Dove siamo
 
-**Fase 3a (l'agente che monta) e musica della Fase 3b: fatte e provate nel contenitore Linux con un finto Claude. Da provare sul Mac con la chiave vera.**
-Vale l'ordine delle fasi dell'Aggiornamento 1 (in fondo a `SPEC.md`). Prossimo passo: resto della Fase 3b (loghi, voce), poi Fase 4.
+**Fase 3a (l'agente che monta), musica e loghi della Fase 3b: fatti e provati nel contenitore Linux con un finto Claude. Da provare sul Mac con la chiave vera.**
+Vale l'ordine delle fasi dell'Aggiornamento 1 (in fondo a `SPEC.md`). Prossimo passo: resto della Fase 3b (voce), poi Fase 4.
 
 **Due cose che non sono mai successe e vanno dette chiare:**
 1. Claude vero non è mai stato chiamato: nel contenitore non c'è una chiave. Tutte le prove dell'agente usano un finto Claude che risponde sullo stesso computer. Il primo video con Claude vero lo fa Alex.
@@ -24,6 +24,14 @@ Vale l'ordine delle fasi dell'Aggiornamento 1 (in fondo a `SPEC.md`). Prossimo p
 - In modalità Semplice l'agente ora occupa tutta l'altezza a destra: tavole e scelta della musica si leggono senza scorrere.
 - Prove: 136 veloci, 46 controlli nell'app vera (`strumenti/prova-agente.cjs`), 28 sulle funzioni di prima (`strumenti/prova-app.cjs`), 2 lente sulla musica con file veri.
 - Limiti detti chiari: il ritmo è misurato sui primi 90 secondi e vale per brani a tempo costante; i brani di prova sono suoni generati (un colpo regolare), **nessun brano vero è mai stato analizzato**: il primo lo carica Alex. L'ascolto con ▶ nel contenitore è stato provato senza scheda audio (parte, ma nessuno l'ha sentito).
+
+### Fase 3b, loghi (`app/src/agente/loghi.ts`, `app/src/motore/loghi.ts`)
+- **Kit del cliente → Loghi** (Impostazioni → Clienti): «Aggiungi logo» copia nella cartella dell'app i file ufficiali, **solo SVG o PNG**, identici all'originale. Per ognuno: nome e **«Perché possiamo usarlo»** (bollino giallo se manca). Un SVG senza misure o un file che non è un logo vengono rifiutati con il motivo.
+- **L'agente usa solo quelli**: riceve l'elenco dei loghi del cliente (nome e codice, mai il percorso del file) e ha un solo strumento, `aggiungi_logo`. Un logo che non è nel kit viene rifiutato con «non disegnarlo». Senza logo può scrivere il nome della marca come testo.
+- **Il logo resta intatto**: sta su un cartellino (chiaro o scuro) con aria attorno, dritto, fermo, proporzioni del file. Niente bordo sulla sagoma, niente rotazioni (rifiutate anche in modifica). Gli SVG vengono disegnati grandi, quindi restano nitidi. Un logo più largo dello spazio libero si rimpicciolisce: mai tagliato dai bordi. Guarda `prove/fase3/14-logo-in-scena.jpg` (fotogramma vero del motore).
+- **Avviso prima di esportare** se per un logo usato non è scritto il motivo; il motivo si legge com'è scritto adesso nel kit.
+- Prove: 139 veloci, 51 controlli nell'app vera.
+- Non c'è ancora: mettere un logo a mano dalla scheda della scena (oggi lo mette solo l'agente). Il marchio di prova è inventato (forme e la parola PROVA): **nessun logo vero è mai stato caricato**, nemmeno quello di Apex Media, che non è arrivato.
 
 ### Fase 3a: l'agente (`app/src/agente/`, `app/src/motore/agente.ts`, `app/src/renderer/src/Agente.tsx`)
 
@@ -52,7 +60,6 @@ Vale l'ordine delle fasi dell'Aggiornamento 1 (in fondo a `SPEC.md`). Prossimo p
 **Non ancora fatto (Fase 3b, arriva subito dopo):**
 - **Voce**: registrazione, voce sintetica italiana in 2 versioni, nessuna voce. Per la voce sintetica serve una scelta di Alex (servizio a pagamento con chiave, o voce gratuita sul Mac di qualità più bassa).
 - **Effetti sonori** sulle transizioni, pulizia della voce e volume finale a -14 LUFS: non ancora fatti.
-- **Loghi**: sezione nel kit del cliente con «Perché possiamo usarlo».
 - `/prodotto` parte dalle foto già in libreria: non c'è ancora l'allegato dalla schermata iniziale.
 - Il reel di riferimento e il `kit/` (con `logo.svg`) non sono arrivati.
 

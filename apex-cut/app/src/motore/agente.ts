@@ -5,6 +5,7 @@ import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { giro, perRegistro, spiega, verificaChiave, type ErroreAgente } from "../agente/ciclo";
+import { Logo } from "../agente/loghi";
 import { leggiConfig, type ConfigAgente, type RuoloModello } from "../agente/config";
 import { aggiungi, costo, leggiRegistro, limiteRaggiunto, meseDi, prezzoDi, stima, tokenDi, type Registro, type Stima, type Uso } from "../agente/costi";
 import { ISTRUZIONI, leggiRapido } from "../agente/istruzioni";
@@ -21,7 +22,7 @@ export type Velocita = (typeof VELOCITA)[number];
 /** Pausa tra un'azione e la successiva, in millisecondi: serve a far vedere il montaggio in diretta. */
 const RITMO: Record<Velocita, number> = { normale: 420, rapida: 110, immediata: 0 };
 
-export const Cliente = z.object({ nome: z.string().trim().min(1).max(60), preferenze: z.array(z.string().trim().min(1).max(160)).max(60) });
+export const Cliente = z.object({ nome: z.string().trim().min(1).max(60), preferenze: z.array(z.string().trim().min(1).max(160)).max(60), loghi: z.array(Logo).max(20).default([]) });
 export type Cliente = z.infer<typeof Cliente>;
 
 export const Impostazioni = z.object({
@@ -70,6 +71,8 @@ export interface Officina {
   fotogrammi(secondi: number[]): Promise<string[]>;
   registraErrore(riga: string): void;
   musica: Banco["musica"];
+  /** Cartella dove stanno i file dei loghi dei clienti. */
+  cartellaLoghi(): string;
 }
 
 export interface OpzioniAgente {
@@ -81,7 +84,7 @@ export interface OpzioniAgente {
   pubblica: (stato: StatoAgente) => void;
 }
 
-const CLIENTI_INIZIALI: Cliente[] = [{ nome: "Apex Media", preferenze: [] }, { nome: "Bagnarino", preferenze: [] }];
+const CLIENTI_INIZIALI: Cliente[] = [{ nome: "Apex Media", preferenze: [], loghi: [] }, { nome: "Bagnarino", preferenze: [], loghi: [] }];
 
 export class ErroreAgenteLeggibile extends Error {
   constructor(messaggio: string, readonly cosaFare: string) { super(messaggio); this.name = "ErroreAgenteLeggibile"; }
@@ -209,6 +212,18 @@ export class Agente {
 
   // ---------- impostazioni ----------
 
+  /** I loghi di tutti i clienti (per servire i file e per gli avvisi prima di esportare). */
+  loghi(): Logo[] { return this.impostazioni.clienti.flatMap((c) => c.loghi); }
+
+  /** Aggiunge un logo al kit di un cliente (se c'e' gia' lo stesso file, non lo doppia). */
+  aggiungiLogo(cliente: string, logo: Logo): void {
+    const c = this.impostazioni.clienti.find((x) => x.nome === cliente);
+    if (!c) throw new ErroreAgenteLeggibile("Questo cliente non c'è più.", "Riapri le Impostazioni e riprova.");
+    if (c.loghi.some((l) => l.id === logo.id)) return;
+    if (c.loghi.length >= 20) throw new ErroreAgenteLeggibile("Questo cliente ha già 20 loghi.", "Togline uno prima di aggiungerne altri.");
+    this.cambiaImpostazioni({ clienti: this.impostazioni.clienti.map((x) => (x.nome === cliente ? { ...x, loghi: [...x.loghi, logo] } : x)) });
+  }
+
   cambiaImpostazioni(modifiche: Partial<Impostazioni>): StatoAgente {
     this.impostazioni = Impostazioni.parse({ ...this.impostazioni, ...modifiche });
     scriviAtomico(path.join(this.op.dati, "impostazioni.json"), JSON.stringify(this.impostazioni, null, 1));
@@ -270,6 +285,8 @@ export class Agente {
       JSON.stringify({
         crea_senza_chiedere: this.impostazioni.senzaChiedere ? "sì" : "no",
         cliente: cliente?.nome ?? null, preferenze_del_cliente: cliente?.preferenze ?? [],
+        // i soli loghi che esistono: file caricati da Alex nel kit del cliente
+        loghi_del_cliente: (cliente?.loghi ?? []).map((l) => ({ id: l.id, nome: l.nome, motivo_scritto: Boolean(l.motivo.trim()) })),
         ...(precedente.length ? { conversazione_precedente: precedente } : {}),
       }),
       "</contesto>",
@@ -311,6 +328,7 @@ export class Agente {
     };
     return {
       doc, selezione, testina, musica: this.officina.musica,
+      loghi: () => (this.clienteDi(doc())?.loghi ?? []).map((l) => ({ ...l, percorso: path.join(this.officina.cartellaLoghi(), l.file) })),
       comando: async (comando, ruolo, riga) => {
         await this.passo();
         doc();

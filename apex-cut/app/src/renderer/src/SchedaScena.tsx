@@ -1,7 +1,7 @@
 // Proprieta' di una scena collage: parola, frase, set, camera, entrata, colori, elementi.
 import { useEffect, useMemo, useState } from "react";
 import { AMBIENTI, CAMERE, ENTRATE_ELEMENTO, MATERIALI, MOTI, SOLIDI, type Clip, type ElementoScena, type Scena } from "../../core/schema";
-import { coperture } from "../../scena/disposizione";
+import { coperture, proporzioniElementi } from "../../scena/disposizione";
 import { TAVOLOZZE, scenaPredefinita, tavolozzaDi, type Precedente } from "../../scena/modelli";
 import { TRANSIZIONI } from "../../scena/transizioni";
 import { Icona } from "./Icona";
@@ -124,7 +124,7 @@ export function SchedaScena({ clip }: { clip: Clip }) {
   const tav = tavolozzaDi(s.colori);
   const immagini = Object.values(doc.media).filter((m) => m.tipo === "immagine");
   const vociImmagini = immagini.map((m) => [m.id, m.nome] as const);
-  const proporzioni = useMemo(() => Object.fromEntries(s.elementi.filter((e) => e.media && doc.media[e.media]).map((e) => { const m = doc.media[e.media!]!; return [e.id, m.larghezza / Math.max(1, m.altezza)]; })), [s.elementi, doc.media]);
+  const proporzioni = useMemo(() => proporzioniElementi(s, doc.media), [s, doc.media]);
   const coperti = useMemo(() => new Set(coperture(s, larghezza, altezza, proporzioni)), [s, larghezza, altezza, proporzioni]);
   const perUso = useMemo(() => {
     const gruppi = new Map<string, typeof TRANSIZIONI[number][]>();

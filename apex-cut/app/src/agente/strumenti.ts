@@ -3,9 +3,10 @@
 import { z } from "zod";
 import type { Comando, Esito } from "../core/comandi";
 import { AMBIENTI, CAMERE, ENTRATE_ELEMENTO, MATERIALI, MOTI, SOLIDI, type Clip, type Progetto, type Scena } from "../core/schema";
-import { coperture } from "../scena/disposizione";
+import { coperture, proporzioniElementi } from "../scena/disposizione";
 import { TAVOLOZZE, scenaPredefinita, tavolozzaDi, type Precedente } from "../scena/modelli";
 import { TRANSIZIONI } from "../scena/transizioni";
+import type { LogoInfo } from "./loghi";
 import { VOLUME_MUSICA, comandoSulRitmo, mettiMusica, musicaDelProgetto, type BranoInfo } from "./musica";
 import { NON_CONTROLLATO, controlla, sceneInOrdine } from "./qualita";
 
@@ -34,6 +35,8 @@ export interface Banco {
   selezione: string | null;
   /** Posizione della testina, in fotogrammi. */
   testina: number;
+  /** I loghi ufficiali del cliente del progetto: i soli che si possono mostrare. */
+  loghi(): LogoInfo[];
   /** La libreria musicale di Alex: i soli brani che si possono usare. */
   musica: { elenco(): BranoInfo[]; file(id: string): string | null; proposte(esclusi?: string[]): BranoInfo[] };
 }
@@ -264,8 +267,37 @@ export const STRUMENTI: ReadonlyArray<Strumento> = [
       const c = scenaDi(b.doc(), i.scena);
       const m = b.doc().media[i.media];
       if (!m || m.tipo !== "immagine") throw new ErroreStrumento(`In libreria non c'è un'immagine con identificativo ${i.media}.`);
+      if (m.logo) throw new ErroreStrumento("Questo è un logo: usa aggiungi_logo, che lo mette dritto e intatto.");
       const e = await b.comando({ tipo: "aggiungi_elemento_scena", clip: c.id, elemento: { tipo: "ritaglio", media: i.media, solido: null, testo: null, colore: "#FFFFFF", x: i.x, y: i.y, z: i.profondita, scala: i.grandezza, rotazione: -4, entrata: i.entrata, ritardo: fot(b.doc(), i.ritardo_secondi), moto: "ondeggia" } }, "Grafica", `Ritaglio «${m.nome}» in «${c.scena.parola.testo}»`);
       return avvisoCopertura(b, c.id, e.creati[0]!);
+    }),
+
+  definisci("aggiungi_logo", "Mette in una scena un logo ufficiale del cliente (solo quelli in loghi_del_cliente nel contesto), su un cartellino, dritto e senza modifiche. Non esistono altri loghi: se quello che serve non c'è, scrivi il nome della marca come testo solo se serve a dire una cosa vera.",
+    z.object({
+      scena: clipId, logo: z.string().regex(/^l[0-9a-f]{10}$/).describe("Id del logo, da loghi_del_cliente."),
+      x: elemento.x, y: elemento.y, profondita: elemento.profondita, grandezza: elemento.grandezza,
+      entrata: z.enum(["spunta", "sale", "scivola", "cade"]).describe("Come entra: mai rotazioni, il logo resta dritto."),
+      ritardo_secondi: elemento.ritardo_secondi,
+      fondo: z.enum(["chiaro", "scuro"]).describe("Colore del cartellino sotto il logo: chiaro per loghi scuri o colorati, scuro per loghi bianchi."),
+    }),
+    async (i, b) => {
+      const c = scenaDi(b.doc(), i.scena);
+      const logo = b.loghi().find((l) => l.id === i.logo);
+      if (!logo) throw new ErroreStrumento("Questo logo non è nel kit del cliente. Puoi usare solo i loghi elencati in loghi_del_cliente; se manca, non disegnarlo: dillo all'utente.");
+      let media = Object.values(b.doc().media).find((m) => m.originale === logo.percorso)?.id;
+      if (!media) {
+        const nuovo = await b.comando({ tipo: "aggiungi_media", media: {
+          tipo: "immagine", nome: logo.nome, originale: logo.percorso, proxy: null, durata: 1, larghezza: Math.max(1, Math.round(logo.larghezza)), altezza: Math.max(1, Math.round(logo.altezza)),
+          haAudio: false, maschera: null, licenza: logo.motivo.trim() || null, ritmo: null, logo: true,
+        } }, "Grafica", `Logo «${logo.nome}» in libreria`);
+        media = nuovo.creati[0]!;
+      }
+      const e = await b.comando({ tipo: "aggiungi_elemento_scena", clip: c.id, elemento: {
+        tipo: "ritaglio", media, solido: null, testo: null, colore: i.fondo === "scuro" ? "#111111" : "#FFFFFF", x: i.x, y: i.y, z: i.profondita, scala: i.grandezza, rotazione: 0,
+        entrata: i.entrata, ritardo: fot(b.doc(), i.ritardo_secondi), moto: "fermo",
+      } }, "Grafica", `Logo «${logo.nome}» in «${c.scena.parola.testo}»`);
+      const esito = avvisoCopertura(b, c.id, e.creati[0]!);
+      return logo.motivo.trim() ? esito : { testo: JSON.stringify({ ...(JSON.parse(esito.testo) as object), senza_motivo: "Per questo logo non è scritto perché possiamo usarlo: dillo all'utente in una riga." }) };
     }),
 
   definisci("modifica_elemento", "Sposta o cambia un elemento di una scena. null = non cambiare.",
@@ -280,6 +312,8 @@ export const STRUMENTI: ReadonlyArray<Strumento> = [
       const e = c.scena.elementi.find((x) => x.id === i.elemento);
       if (!e) throw new ErroreStrumento(`Nella scena ${i.scena} non c'è l'elemento ${i.elemento}.`);
       if (i.testo !== null && e.tipo !== "etichetta") throw new ErroreStrumento("Solo le etichette hanno un testo.");
+      // un logo si sposta e si ridimensiona, ma resta dritto e fermo
+      if (e.media && b.doc().media[e.media]?.logo && ((i.moto !== null && i.moto !== "fermo") || i.entrata === "gira" || i.entrata === "timbro")) throw new ErroreStrumento("Un logo resta dritto e fermo: puoi cambiare posizione, grandezza e un'entrata senza rotazioni (spunta, sale, scivola, cade).");
       const m = {
         ...(i.x !== null ? { x: i.x } : {}), ...(i.y !== null ? { y: i.y } : {}), ...(i.profondita !== null ? { z: i.profondita } : {}), ...(i.grandezza !== null ? { scala: i.grandezza } : {}),
         ...(i.colore !== null ? { colore: i.colore } : {}), ...(i.testo !== null ? { testo: i.testo } : {}), ...(i.entrata !== null ? { entrata: i.entrata } : {}), ...(i.moto !== null ? { moto: i.moto } : {}),
@@ -429,7 +463,7 @@ export const STRUMENTI: ReadonlyArray<Strumento> = [
 /** Dopo aver messo o spostato un elemento: se copre parola o frase lo dice subito, cosi' l'agente lo corregge. */
 function avvisoCopertura(b: Banco, clip: string, elemento: string): Risultato {
   const scena = b.doc().clip[clip]?.scena;
-  const copre = scena ? Object.values(FORMATI).some(([l, a]) => coperture(scena, l, a).includes(elemento)) : false;
+  const copre = scena ? Object.values(FORMATI).some(([l, a]) => coperture(scena, l, a, proporzioniElementi(scena, b.doc().media)).includes(elemento)) : false;
   return { testo: JSON.stringify({ elemento, ...(copre ? { attenzione: "Così passa davanti a parola o frase in almeno un formato. Spostalo più in basso o di lato, o rimpiccioliscilo, con modifica_elemento." } : {}) }) };
 }
 

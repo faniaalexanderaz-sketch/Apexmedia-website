@@ -7,7 +7,7 @@ import { compila } from "../src/core/compila";
 import { ErroreComando, esegui } from "../src/core/comandi";
 import { CAMERE, ENTRATE_ELEMENTO, MOTI, Scena, problemiDelDocumento, progettoVuoto, type ElementoScena, type Progetto } from "../src/core/schema";
 import { annulla, fai, nuovaStoria } from "../src/core/storia";
-import { angoliBlocco, camera, coperture, geometria, postoElemento, proietta, statoTransizione, zonaSicura } from "../src/scena/disposizione";
+import { MISURA, angoliBlocco, camera, coperture, geometria, postoElemento, proietta, proporzioneImmagine, proporzioniElementi, statoTransizione, zonaSicura } from "../src/scena/disposizione";
 import { caso } from "../src/scena/matematica";
 import { TAVOLOZZE, scenaPredefinita, tavolozzaDi } from "../src/scena/modelli";
 import { battito, entrataElemento, motoElemento, posaCamera } from "../src/scena/moto";
@@ -253,6 +253,30 @@ describe("inquadratura", () => {
         expect(basso.y).toBeCloseTo(basso.altezza / 2, 5); // appoggiato al pavimento
       }
     }
+  });
+
+  it("un elemento più largo della zona libera (un logo lungo in primo piano) si rimpicciolisce: i bordi restano dentro", () => {
+    for (const [W, H] of FORMATI) {
+      const g = geometria(W, H), z = zonaSicura(W, H);
+      const s = { ...scenaPredefinita(8, "A", "b"), camera: "spinta" as const, energia: 0 };
+      const cam = camera(g, s, 60, 30, RIPOSO, 30);
+      for (const x of [-1, 0, 1]) {
+        const e = { id: "e", ...elemento({ tipo: "ritaglio", solido: null, moto: "fermo", x, y: -0.7, z: 0.85, scala: 0.9 }) };
+        const lungo = proporzioneImmagine(480, 160, true); // un logo 3:1 sul suo cartellino
+        const posto = postoElemento(g, e, lungo, 0, 8);
+        expect(posto.larghezza / posto.altezza).toBeCloseTo(lungo, 5); // rimpicciolito, mai deformato
+        const sx = proietta(cam, new Vector3(posto.x - posto.larghezza / 2, posto.y, posto.z)).x, dx = proietta(cam, new Vector3(posto.x + posto.larghezza / 2, posto.y, posto.z)).x;
+        expect(sx, `${W}x${H} x ${x}`).toBeGreaterThan(z.sinistra - 0.02);
+        expect(dx, `${W}x${H} x ${x}`).toBeLessThan(1 - z.destra + 0.02);
+        // un elemento stretto non cambia misura
+        expect(postoElemento(g, { ...e, scala: 0.3 }, 1, 0, 8).altezza).toBeCloseTo(MISURA.ritaglio * 0.3, 5);
+      }
+    }
+    expect(proporzioneImmagine(480, 160)).toBe(3);
+    expect(proporzioneImmagine(480, 160, true)).toBeCloseTo(3.44 / 1.44, 5);
+    const sc = scenaPredefinita(8, "A", "b");
+    sc.elementi = [{ id: "logo", ...elemento({ media: "m1" }) }, { id: "foto", ...elemento({ media: "m2" }) }, { id: "senza", ...elemento({}) }];
+    expect(proporzioniElementi(sc, { m1: { larghezza: 480, altezza: 160, logo: true }, m2: { larghezza: 100, altezza: 200 } })).toEqual({ logo: proporzioneImmagine(480, 160, true), foto: 0.5 });
   });
 
   it("segnala gli elementi che coprono la parola", () => {

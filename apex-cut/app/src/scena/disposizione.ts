@@ -175,6 +175,22 @@ export const MISURA = { ritaglio: 4.6, solido: 2.2, etichetta: 1.5 };
 /** Profondita' del primo piano: li' gli oggetti passano vicini alla camera e scorrono piu' veloci del fondo. */
 export const PRIMO_PIANO = 20;
 
+/** Aria attorno a un logo sul suo cartellino, rispetto all'altezza del logo (i manuali dei marchi chiedono spazio libero). */
+export const ARIA_LOGO = 0.22;
+
+/** Proporzione (larghezza / altezza) con cui un'immagine entra in scena: un logo occupa il suo cartellino, aria compresa. */
+export function proporzioneImmagine(larghezza: number, altezza: number, logo = false): number {
+  const r = larghezza / Math.max(1, altezza);
+  return logo ? (r + 2 * ARIA_LOGO) / (1 + 2 * ARIA_LOGO) : r;
+}
+
+/** Le proporzioni vere dei ritagli di una scena, per i controlli di copertura. */
+export function proporzioniElementi(scena: Scena, media: Record<string, { larghezza: number; altezza: number; logo?: boolean } | undefined>): Record<string, number> {
+  const p: Record<string, number> = {};
+  for (const e of scena.elementi) { const m = e.media ? media[e.media] : undefined; if (m) p[e.id] = proporzioneImmagine(m.larghezza, m.altezza, m.logo); }
+  return p;
+}
+
 /**
  * Posto di un elemento nel set. x e y sono relativi all'inquadratura a quella profondita',
  * cosi' cambiando formato gli elementi si ridispongono invece di finire fuori.
@@ -183,10 +199,13 @@ export const PRIMO_PIANO = 20;
 export function postoElemento(g: Geometria, e: ElementoScena, proporzione: number, indice: number, seme: number): PostoElemento {
   const z = mescola(STANZA.parete + 1.2, PRIMO_PIANO, e.z);
   const lontano = g.distanza - z;
-  const altezza = MISURA[e.tipo] * e.scala;
-  const larghezza = altezza * proporzione;
+  let altezza = MISURA[e.tipo] * e.scala;
+  let larghezza = altezza * proporzione;
   // in orizzontale: da un bordo all'altro della zona libera dall'interfaccia, senza uscire
-  const mezza = larghezza / 2 / (lontano * g.th);
+  let mezza = larghezza / 2 / (lontano * g.th);
+  // un elemento piu' largo della zona libera (un logo lungo, una foto panoramica in primo piano) si rimpicciolisce: mai tagliato dai bordi
+  const massima = (1 - g.sicura.destra - g.sicura.sinistra) * 0.94;
+  if (mezza > massima) { const k = massima / mezza; altezza *= k; larghezza *= k; mezza = massima; }
   const sx = 2 * g.sicura.sinistra - 1 + mezza, dx = 1 - 2 * g.sicura.destra - mezza;
   const nx = sx < dx ? mescola(sx, dx, (limita(e.x, -1, 1) + 1) / 2) : (sx + dx) / 2;
   // in verticale: -1 appoggiato al pavimento, 1 con la cima al limite alto della zona libera

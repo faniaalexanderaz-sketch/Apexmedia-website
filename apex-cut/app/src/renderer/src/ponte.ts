@@ -12,6 +12,6 @@ export async function chiedi<T = unknown>(richiesta: Richiesta): Promise<Esito<T
   catch { return { ok: false, errore: { messaggio: "L'app non risponde.", cosaFare: "Chiudi e riapri Apex Cut." } }; }
 }
 
-export async function scegliFile(uso?: "musica"): Promise<Risposta> {
-  return (await window.apex.scegliFile(uso)) as Risposta;
+export async function scegliFile(uso?: "musica" | "logo", cliente?: string): Promise<Risposta> {
+  return (await window.apex.scegliFile(uso, cliente)) as Risposta;
 }

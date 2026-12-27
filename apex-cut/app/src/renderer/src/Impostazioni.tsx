@@ -5,7 +5,7 @@ import type { Cliente } from "../../motore/agente";
 import type { Brano } from "../../motore/musica";
 import { Ascolta } from "./Agente";
 import { Icona } from "./Icona";
-import { aggiungiBrani, cambiaImpostazioni, caricaMusica, modificaBrano, rimuoviBrano, rimuoviChiave, salvaChiave, tagliSulRitmo, usaBrano, useStato, verificaChiave } from "./stato";
+import { aggiungiBrani, aggiungiLoghi, cambiaImpostazioni, caricaMusica, modificaBrano, rimuoviBrano, rimuoviChiave, salvaChiave, tagliSulRitmo, usaBrano, useStato, verificaChiave } from "./stato";
 import { tempo } from "./util";
 
 function Chiave() {
@@ -97,6 +97,40 @@ function Lavoro() {
   );
 }
 
+/** Un campo di testo che salva quando esco o premo Invio (non a ogni lettera). */
+function CampoBrano({ valore, etichetta, segnaposto, vuotoNo, salva }: { valore: string; etichetta: string; segnaposto?: string; vuotoNo?: boolean; salva: (v: string) => void }) {
+  const [v, setV] = useState(valore);
+  useEffect(() => setV(valore), [valore]);
+  const conferma = (): void => { const t = v.trim(); if (t === valore) return; if (!t && vuotoNo) return setV(valore); salva(t); };
+  return <input type="text" value={v} aria-label={etichetta} placeholder={segnaposto} maxLength={etichetta === "Licenza" ? 300 : 120} onChange={(e) => setV(e.target.value)} onBlur={conferma} onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }} />;
+}
+
+/** I loghi ufficiali di un cliente: li carico io, l'agente usa solo questi. */
+function LoghiCliente({ c, salva }: { c: Cliente; salva: (loghi: Cliente["loghi"]) => void }) {
+  const base = useStato((s) => s.indirizzoLoghi);
+  const [attesa, setAttesa] = useState(false);
+  return (
+    <div className="loghi">
+      <h4>Loghi</h4>
+      {c.loghi.length === 0 && <p className="tenue">Nessun logo. Carica i file ufficiali (SVG o PNG): l'agente usa solo questi, non ne disegna mai.</p>}
+      {c.loghi.map((l) => (
+        <div key={l.id} className="logo-riga">
+          <span className="logo-miniatura">{base && <img src={base + l.file} alt={`Logo ${l.nome}`} />}</span>
+          <div className="logo-campi">
+            <CampoBrano valore={l.nome} etichetta="Nome del logo" vuotoNo salva={(nome) => salva(c.loghi.map((x) => (x.id === l.id ? { ...x, nome: nome.slice(0, 80) } : x)))} />
+            <div className="brano-riga">
+              <span className={l.motivo.trim() ? "bollino ok" : "bollino manca"}>{l.motivo.trim() ? "Si può usare" : "Manca il motivo"}</span>
+              <CampoBrano valore={l.motivo} etichetta="Perché possiamo usarlo" segnaposto="Perché possiamo usarlo: cliente, partner certificato, prodotto venduto" salva={(motivo) => salva(c.loghi.map((x) => (x.id === l.id ? { ...x, motivo: motivo.slice(0, 200) } : x)))} />
+            </div>
+          </div>
+          <button className="tasto-icona" onClick={() => salva(c.loghi.filter((x) => x.id !== l.id))} title="Togli dal kit (il tuo file originale resta dov'è)" aria-label={`Togli il logo ${l.nome}`}><Icona nome="cestino" misura={14} /></button>
+        </div>
+      ))}
+      <button className="tasto piccolo scuro" disabled={attesa || c.loghi.length >= 20} onClick={() => { setAttesa(true); void aggiungiLoghi(c.nome).finally(() => setAttesa(false)); }}><Icona nome="piu" misura={14} /> Aggiungi logo</button>
+    </div>
+  );
+}
+
 function Clienti() {
   const clienti = useStato((s) => s.agente!.impostazioni.clienti);
   const [nuovo, setNuovo] = useState("");
@@ -104,8 +138,8 @@ function Clienti() {
   const salva = (c: Cliente[]): void => void cambiaImpostazioni({ clienti: c });
   return (
     <section>
-      <h3>Clienti e preferenze</h3>
-      <p>Quello che l'agente ricorda per ogni cliente. Puoi leggere, aggiungere e cancellare tutto.</p>
+      <h3>Clienti: preferenze e loghi</h3>
+      <p>Quello che l'agente ricorda per ogni cliente e i suoi loghi ufficiali. Puoi leggere, aggiungere e cancellare tutto.</p>
       {clienti.map((c) => (
         <div key={c.nome} className="cliente">
           <div className="cliente-testa">
@@ -128,13 +162,14 @@ function Clienti() {
             <input value={nota[c.nome] ?? ""} maxLength={160} onChange={(e) => setNota({ ...nota, [c.nome]: e.target.value })} placeholder="Aggiungi una preferenza (es. mai il rosso)" aria-label={`Nuova preferenza per ${c.nome}`} />
             <button type="submit" className="tasto piccolo scuro" disabled={!(nota[c.nome] ?? "").trim()}>Aggiungi</button>
           </form>
+          <LoghiCliente c={c} salva={(loghi) => salva(clienti.map((x) => (x.nome === c.nome ? { ...x, loghi } : x)))} />
         </div>
       ))}
       <form className="cliente-nuovo" onSubmit={(e) => {
         e.preventDefault();
         const n = nuovo.trim();
         if (!n || clienti.some((c) => c.nome.toLowerCase() === n.toLowerCase())) return;
-        salva([...clienti, { nome: n, preferenze: [] }]);
+        salva([...clienti, { nome: n, preferenze: [], loghi: [] }]);
         setNuovo("");
       }}>
         <input value={nuovo} maxLength={60} onChange={(e) => setNuovo(e.target.value)} placeholder="Nome di un nuovo cliente" aria-label="Nome di un nuovo cliente" />
@@ -142,14 +177,6 @@ function Clienti() {
       </form>
     </section>
   );
-}
-
-/** Un campo di testo che salva quando esco o premo Invio (non a ogni lettera). */
-function CampoBrano({ valore, etichetta, segnaposto, vuotoNo, salva }: { valore: string; etichetta: string; segnaposto?: string; vuotoNo?: boolean; salva: (v: string) => void }) {
-  const [v, setV] = useState(valore);
-  useEffect(() => setV(valore), [valore]);
-  const conferma = (): void => { const t = v.trim(); if (t === valore) return; if (!t && vuotoNo) return setV(valore); salva(t); };
-  return <input type="text" value={v} aria-label={etichetta} placeholder={segnaposto} maxLength={etichetta === "Licenza" ? 300 : 120} onChange={(e) => setV(e.target.value)} onBlur={conferma} onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }} />;
 }
 
 function RigaBrano({ b, generi, aperto }: { b: Brano; generi: string[]; aperto: boolean }) {

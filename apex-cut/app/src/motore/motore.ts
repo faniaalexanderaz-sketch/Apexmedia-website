@@ -15,6 +15,7 @@ import { progettoVuoto, type Media, type Progetto } from "../core/schema";
 import { annulla, fai, nuovaStoria, puoAnnullare, puoRipetere, ripeti, type Storia } from "../core/storia";
 import { Agente, ErroreAgenteLeggibile } from "./agente";
 import { apri, creaCartelle, ErroreArchivio, FILE_PROGETTO, salva, salvaVersione, spazioOccupato, svuotaCache } from "./archivio";
+import { copiaLogo } from "./loghi";
 import { creaProxy, ErroreMedia, haCodificaHardware, leggi, versione, type InfoMedia } from "./media";
 import { ErroreMusica, GENERI, Musica, treProposte, type Brano } from "./musica";
 
@@ -31,6 +32,8 @@ export interface OpzioniMotore {
   dati: string;
   /** Cartella della libreria musicale (i brani di Alex, copiati qui). Se manca: dentro `dati`. */
   musica?: string;
+  /** Cartella dei loghi dei clienti (file ufficiali caricati da Alex). Se manca: dentro `dati`. */
+  loghi?: string;
   /** Solo per le prove: finto server di Claude sul computer stesso. */
   indirizzoProva?: string | null;
   invia: (evento: Evento) => void;
@@ -40,7 +43,7 @@ const OGNI_QUANTI_VERSIONE = 20;
 const MIME: Record<string, string> = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mp4": "video/mp4", ".webm": "video/webm", ".mov": "video/quicktime",
   ".m4a": "audio/mp4", ".aac": "audio/aac", ".mp3": "audio/mpeg", ".wav": "audio/wav", ".woff2": "font/woff2", ".ttf": "font/ttf", ".otf": "font/otf",
-  ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
+  ".png": "image/png", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
 };
 const FONT_INCLUSI: OpzioniCompila["font"] = [
   { famiglia: "Anton", peso: 400, url: "font/anton-latin-400-normal.woff2", formato: "woff2" },
@@ -97,6 +100,7 @@ export class Motore {
   readonly agente: Agente;
   readonly musica: Musica;
   private readonly cartellaMusica: string;
+  private readonly cartellaLoghi: string;
 
   constructor(private readonly op: OpzioniMotore) {
     this.agente = new Agente(
@@ -108,8 +112,10 @@ export class Motore {
         fotogrammi: (secondi) => this.fotogrammi(secondi),
         registraErrore: (riga) => this.annota(riga),
         musica: { elenco: () => this.musica.elenco(), file: (id) => this.musica.file(id), proposte: (esclusi) => treProposte(this.musica.elenco(), esclusi) },
+        cartellaLoghi: () => this.cartellaLoghi,
       },
     );
+    this.cartellaLoghi = op.loghi ?? path.join(op.dati, "loghi");
     this.cartellaMusica = op.musica ?? path.join(op.dati, "musica");
     this.musica = new Musica(this.cartellaMusica);
   }
@@ -144,8 +150,24 @@ export class Motore {
   }
 
   private avvisi(): AvvisoEsportazione[] {
-    const cartella = this.cartellaMusica + path.sep;
-    return avvisiEsportazione(this.aperta().doc, (file) => (file.startsWith(cartella) ? this.musica.trova(path.basename(file, path.extname(file)))?.licenza ?? null : undefined));
+    const musica = this.cartellaMusica + path.sep, loghi = this.cartellaLoghi + path.sep;
+    // licenza e motivo si leggono come sono scritti ADESSO nelle Impostazioni, non com'erano quando il file e' entrato nel progetto
+    return avvisiEsportazione(this.aperta().doc, (file) => {
+      if (file.startsWith(musica)) return this.musica.trova(path.basename(file, path.extname(file)))?.licenza ?? null;
+      if (file.startsWith(loghi)) return this.agente.loghi().find((l) => l.file === path.basename(file))?.motivo ?? null;
+      return undefined;
+    });
+  }
+
+  /** Copia nel kit del cliente i loghi scelti da Alex. I file non vengono toccati ne' ridisegnati. */
+  private async aggiungiLoghi(cliente: string, percorsi: string[]): Promise<{ aggiunti: number; saltati: string[] }> {
+    const saltati: string[] = [];
+    let aggiunti = 0;
+    for (const p of percorsi) {
+      try { this.agente.aggiungiLogo(cliente, await copiaLogo(this.cartellaLoghi, p)); aggiunti++; }
+      catch (e) { saltati.push(`${path.basename(p)}: ${e instanceof Error && (e instanceof ErroreMedia || e instanceof ErroreAgenteLeggibile) ? e.message : "non letto"}`); }
+    }
+    return { aggiunti, saltati };
   }
 
   private annota(riga: string): void {
@@ -199,6 +221,8 @@ export class Motore {
         case "musica.usa": return { ok: true, dati: await this.usaBrano(r.id) };
         case "musica.ritmo": return { ok: true, dati: this.sulRitmo() };
         case "esporta.avvisi": return { ok: true, dati: this.avvisi() };
+        case "loghi.aggiungi": return { ok: true, dati: await this.aggiungiLoghi(r.cliente, r.percorsi) };
+        case "loghi.indirizzo": return { ok: true, dati: `http://127.0.0.1:${this.porta}/${this.segreto}/loghi/` };
         case "cache.svuota": { this.aperta(); const liberati = svuotaCache(this.cartella); this.pubblica(); return { ok: true, dati: liberati }; }
       }
     } catch (e) {
@@ -398,13 +422,16 @@ export class Motore {
     try {
       const url = decodeURIComponent((req.url ?? "").split("?")[0]!);
       const prefisso = `/${this.segreto}/anteprima/`, ascolto = `/${this.segreto}/musica/`;
+      const vetrina = `/${this.segreto}/loghi/`;
       const perAscolto = url.startsWith(ascolto); // un brano della libreria, da sentire prima di sceglierlo
-      if (req.method !== "GET" || (!perAscolto && (!url.startsWith(prefisso) || !this.storia))) { res.statusCode = 403; return void res.end(); }
-      const rel = perAscolto ? "" : url.slice(prefisso.length);
+      const perVetrina = url.startsWith(vetrina); // un logo del kit di un cliente, da vedere nelle Impostazioni
+      if (req.method !== "GET" || (!perAscolto && !perVetrina && (!url.startsWith(prefisso) || !this.storia))) { res.statusCode = 403; return void res.end(); }
+      const rel = perAscolto || perVetrina ? "" : url.slice(prefisso.length);
       res.setHeader("Cache-Control", "no-store");
       if (rel === "index.html") { res.setHeader("Content-Type", MIME[".html"]!); return void res.end(await this.paginaAnteprima()); }
       let file: string | null = null;
       if (perAscolto) file = this.musica.file(url.slice(ascolto.length)); // solo brani in elenco: l'id non e' un percorso
+      else if (perVetrina) { const l = this.agente.loghi().find((x) => x.file === url.slice(vetrina.length)); file = l ? path.join(this.cartellaLoghi, l.file) : null; } // solo loghi in elenco
       else if (rel === "vendor/gsap.min.js") file = this.op.gsap;
       else if (rel === "vendor/apex-scena.js") file = path.join(this.op.risorse, "scena", "apex-scena.js");
       else if (rel.startsWith("font/")) file = path.join(this.op.risorse, "font", path.basename(rel));

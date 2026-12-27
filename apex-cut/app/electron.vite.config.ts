@@ -7,7 +7,7 @@ const REGOLE = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: http://127.0.0.1:*", // i loghi del kit, serviti dal motore
   "font-src 'self'",
   "frame-src http://127.0.0.1:*",
   "media-src http://127.0.0.1:* blob:",

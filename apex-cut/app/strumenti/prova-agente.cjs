@@ -36,6 +36,7 @@ function regia(stato) {
     const fatti = JSON.stringify(corpo.messages.filter((m) => m.role === "user").slice(1));
     const id = [...fatti.matchAll(/\\"scena\\":\\"([a-z0-9]+)\\"/g)].map((m) => m[1]);
     const progetto = JSON.parse((/<progetto>\n([\s\S]*?)\n<\/progetto>/.exec(primo) ?? [])[1] ?? "{}");
+    const loghi = JSON.parse((/<contesto>\n([\s\S]*?)\n<\/contesto>/.exec(primo) ?? [])[1] ?? "{}").loghi_del_cliente ?? [];
     stato.richieste.push({ richiesta, giro, modello: corpo.model });
 
     if (richiesta.startsWith("/collage")) {
@@ -49,6 +50,8 @@ function regia(stato) {
         { type: "tool_use", name: "aggiungi_etichetta", input: { scena: id[2], testo: "persone vere", colore: "#FFFFFF", x: -0.75, y: 0.85, profondita: 0.2, grandezza: 0.8, entrata: "timbro", ritardo_secondi: 1, rotazione: -6 } },
         { type: "tool_use", name: "aggiungi_oggetto_3d", input: { scena: id[5], forma: "moneta", colore: "#FFD84D", x: 0.85, y: -0.95, profondita: 0.9, grandezza: 0.45, entrata: "cade", ritardo_secondi: 1.2, moto: "ruota" } },
         { type: "tool_use", name: "modifica_scena", input: { scena: id[7], parola: null, frase: null, tavolozza: null, ambiente: "fondale", camera: "spinta", energia: 0.6, transizione: null, spessore: null, materiale: null } },
+        // il logo ufficiale del cliente (quello con il motivo scritto) nella scena finale
+        ...loghi.filter((l) => l.motivo_scritto).slice(0, 1).map((l) => ({ type: "tool_use", name: "aggiungi_logo", input: { scena: id[7], logo: l.id, x: 0, y: -0.75, profondita: 0.85, grandezza: 0.9, entrata: "spunta", ritardo_secondi: 0.4, fondo: "chiaro" } })),
       ] };
       if (giro === 3) {
         const brano = (/\((b[0-9a-f]{10})\)/.exec(richiesta) ?? [])[1]; // il brano scelto da Alex nelle tavole
@@ -58,6 +61,9 @@ function regia(stato) {
       if (giro === 4) return { blocchi: [{ type: "tool_use", name: "controlla_qualita", input: {} }] };
       if (giro === 5) return { blocchi: [{ type: "tool_use", name: "guarda_fotogrammi", input: { secondi: [1.5, 27.5] } }] };
       stato.immagini = (JSON.stringify(corpo.messages.at(-1)).match(/"type":"image"/g) ?? []).length;
+      // i fotogrammi veri che il motore ha mandato "a Claude": li tengo per guardarli (il secondo e' la scena con il logo)
+      const viste = corpo.messages.at(-1).content.flatMap((b) => (Array.isArray(b.content) ? b.content : [])).filter((x) => x.type === "image");
+      viste.forEach((v, k) => fs.writeFileSync(path.join(stato.cartella, `fotogramma-agente-${k + 1}.jpg`), Buffer.from(v.source.data, "base64")));
       return { blocchi: [{ type: "text", text: "Fatto: otto scene a colori, 30 secondi, dalla domanda alla chiamata finale." }], uso: { input_tokens: 900, output_tokens: 160, cache_read_input_tokens: 14000 } };
     }
     if (richiesta.includes("più dinamico")) {
@@ -81,6 +87,15 @@ function regia(stato) {
       const avviso = risultati(corpo).some((t) => t.includes("attenzione")) ? " Occhio: questo brano non ha la licenza scritta." : "";
       return { blocchi: [{ type: "text", text: `Più movimento in tutte le scene, 10 secondi in più e musica nuova: «${stato.cambio.a}».${avviso}` }] };
     }
+    if (richiesta.includes("logo del partner")) {
+      const senza = loghi.find((l) => !l.motivo_scritto);
+      if (giro === 0) return { blocchi: [
+        { type: "tool_use", name: "aggiungi_logo", input: { scena: progetto.scene[4].id, logo: senza?.id ?? "l0000000000", x: 0.7, y: -0.8, profondita: 0.85, grandezza: 0.6, entrata: "sale", ritardo_secondi: 1, fondo: "scuro" } },
+        { type: "tool_use", name: "aggiungi_logo", input: { scena: progetto.scene[4].id, logo: "l0123456789", x: -0.7, y: -0.8, profondita: 0.85, grandezza: 0.6, entrata: "sale", ritardo_secondi: 1, fondo: "chiaro" } }, // un logo che non esiste
+      ] };
+      stato.logoFuori = risultati(corpo).find((t) => t.includes("non è nel kit")) ?? "";
+      return { blocchi: [{ type: "text", text: "Ho messo il logo del partner in «ANNUNCI». Occhio: non è scritto perché possiamo usarlo." }] };
+    }
     if (richiesta.includes("lentissimo")) return { attesa: 6000, blocchi: [{ type: "text", text: "Non dovevo arrivare qui." }] };
     if (richiesta.includes("credito")) {
       if (giro === 0) return { blocchi: [{ type: "tool_use", name: "modifica_scena", input: { scena: progetto.scene[0].id, parola: "CUORI", frase: null, tavolozza: null, ambiente: null, camera: null, energia: null, transizione: null, spessore: null, materiale: null } }] };
@@ -97,7 +112,7 @@ function regia(stato) {
   const progetti = path.join(OUT, "progetti"), dati = path.join(OUT, "dati");
   const { fintoClaude } = await import(path.join(APP, "test", "aiuto-claude.ts"));
   const claude = await fintoClaude(CHIAVE);
-  const stato = { richieste: [], immagini: 0, senzaCredito: true };
+  const stato = { richieste: [], immagini: 0, senzaCredito: true, cartella: OUT };
   claude.copione(regia(stato));
 
   const app = await _electron.launch({
@@ -108,6 +123,7 @@ function regia(stato) {
   const errori = [], console_ = [];
   const w = await app.firstWindow();
   w.on("pageerror", (e) => errori.push(e.message));
+  w.on("response", (r) => { if (r.status() >= 400) errori.push(`${r.status()} ${r.url().replace(/\/[0-9a-f]{32,}\//, "/…/")}`); });
   w.on("console", (m) => { console_.push(m.text()); if (m.type() === "error") errori.push(m.text()); });
   const foto = (nome) => w.screenshot({ path: path.join(OUT, nome) });
   const orologio = () => w.evaluate(() => document.querySelector(".orologio")?.textContent ?? "");
@@ -174,6 +190,31 @@ function regia(stato) {
   await foto("02b-musica.png");
   await w.click(".impostazioni header .tasto-icona");
 
+  // ---------- loghi: file ufficiali nel kit del cliente ----------
+  const cartellaLoghi = path.join(OUT, "loghi-prova");
+  fs.mkdirSync(cartellaLoghi);
+  // un marchio di prova inventato (solo forme e la parola PROVA): niente marchi veri
+  fs.writeFileSync(path.join(cartellaLoghi, "marchio-prova.svg"), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160"><rect x="8" y="24" width="112" height="112" rx="24" fill="#5B2EFF"/><circle cx="64" cy="80" r="26" fill="#FFD84D"/><text x="144" y="106" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="76" fill="#111111">PROVA</text></svg>');
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "color=c=0xE23B33:s=300x300", "-frames:v", "1", path.join(cartellaLoghi, "partner_prova.png")]);
+  fs.writeFileSync(path.join(cartellaLoghi, "senza-misure.svg"), '<svg xmlns="http://www.w3.org/2000/svg"><rect width="10" height="10"/></svg>');
+  fs.writeFileSync(path.join(cartellaLoghi, "foto.jpg"), "non è un logo");
+  const messi = await w.evaluate((percorsi) => window.apex.chiedi({ tipo: "loghi.aggiungi", cliente: "Apex Media", percorsi }), ["marchio-prova.svg", "partner_prova.png", "senza-misure.svg", "foto.jpg"].map((f) => path.join(cartellaLoghi, f)));
+  controlla("nel kit entrano solo SVG e PNG leggibili; gli altri file vengono rifiutati con il motivo", messi.ok && messi.dati.aggiunti === 2 && messi.dati.saltati.length === 2, (messi.dati?.saltati ?? []).join(" | ").slice(0, 150));
+  await w.click(".inizio-testa button:has-text('Impostazioni')");
+  await w.waitForSelector(".cliente:has-text('Apex Media') .logo-riga");
+  await w.waitForFunction(() => [...document.querySelectorAll(".logo-miniatura img")].length === 2 && [...document.querySelectorAll(".logo-miniatura img")].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 10000 }).catch(() => {});
+  const miniature = await w.evaluate(() => [...document.querySelectorAll(".logo-miniatura img")].map((i) => i.naturalWidth > 0));
+  const rigaLogo = (nome) => w.locator(".logo-riga").filter({ has: w.locator(`input[aria-label="Nome del logo"][value="${nome}"]`) });
+  await rigaLogo("marchio prova").locator("input[aria-label='Perché possiamo usarlo']").fill("È il marchio del cliente");
+  await rigaLogo("marchio prova").locator("input[aria-label='Perché possiamo usarlo']").press("Enter");
+  await w.waitForFunction(() => document.querySelectorAll(".logo-riga .bollino.ok").length === 1);
+  const kit = () => JSON.parse(fs.readFileSync(path.join(dati, "agente", "impostazioni.json"), "utf8")).clienti.find((c) => c.nome === "Apex Media").loghi;
+  const originale = fs.readFileSync(path.join(cartellaLoghi, "marchio-prova.svg"));
+  controlla("i loghi si vedono nel kit, il file copiato è identico all'originale e il motivo si scrive lì", miniature.length === 2 && miniature.every(Boolean) && kit().length === 2 && kit().filter((l) => l.motivo).length === 1 && fs.readFileSync(path.join(dati, "loghi", kit()[0].file)).equals(originale) && (await w.locator(".logo-riga .bollino.manca").count()) === 1, kit().map((l) => `${l.nome} ${l.larghezza}×${l.altezza}`).join(" · "));
+  await w.locator(".cliente:has-text('Apex Media') .loghi").scrollIntoViewIfNeeded();
+  await foto("02c-loghi.png");
+  await w.click(".impostazioni header .tasto-icona");
+
   // ---------- da un'idea al video ----------
   await w.fill("#campo-video", "/");
   await w.waitForSelector(".menu-rapidi.chiaro li");
@@ -218,6 +259,9 @@ function regia(stato) {
   controlla("a fine montaggio ci sono 8 scene a colori per 30 secondi", montate.length === 8 && montate.at(-1).inizio + montate.at(-1).durata === 900 && new Set(montate.map((c) => c.scena.colori.parete)).size >= 3, `${montate.length} scene, ${new Set(montate.map((c) => c.scena.colori.parete)).size} colori di fondo`);
   controlla("camere e transizioni variano da una scena all'altra", montate.every((c, i) => i === 0 || c.scena.camera !== montate[i - 1].scena.camera) && new Set(montate.map((c) => c.scena.entrata)).size >= 3, montate.map((c) => c.scena.camera).join(" "));
   controlla("l'agente ha guardato fotogrammi veri del video", stato.immagini === 2, `${stato.immagini} immagini`);
+  const loghiDoc = () => { const d = documento(); return Object.values(d.clip).flatMap((c) => (c.scena?.elementi ?? []).filter((e) => e.media && d.media[e.media]?.logo).map((e) => ({ scena: c.scena.parola.testo, ...e, file: d.media[e.media] }))); };
+  const l1 = loghiDoc();
+  controlla("il logo del kit è nella scena finale: dritto, fermo, con il motivo scritto", l1.length === 1 && l1[0].scena === "SCRIVICI" && l1[0].rotazione === 0 && l1[0].moto === "fermo" && l1[0].file.licenza === "È il marchio del cliente" && l1[0].file.originale === path.join(dati, "loghi", kit()[0].file), l1.map((l) => `${l.file.nome} in ${l.scena}`).join(", "));
   const musicaDoc = () => { const d = documento(), t = d.tracce.find((x) => x.tipo === "musica"); return Object.values(d.clip).filter((c) => c.traccia === t.id).sort((a, b) => a.inizio - b.inizio).map((c) => ({ ...c, media: d.media[c.sorgente.media] })); };
   const m1 = musicaDoc();
   controlla("la musica scelta nelle tavole è nel video per tutta la durata e si abbassa sul parlato", m1.length === 1 && m1[0].media.nome === "Asfalto" && m1[0].inizio === 0 && m1[0].durata === 900 && m1[0].abbassa === true && m1[0].media.licenza === "Comprato per la prova", m1.map((c) => `${c.media.nome} ${c.inizio}-${c.inizio + c.durata}`).join(", "));
@@ -300,13 +344,27 @@ function regia(stato) {
   controlla("«Usa nel video» mette il brano senza passare dall'agente e i tagli seguono il suo ritmo", m3.length === 1 && m3[0].media.nome === "Colpo secco" && sulBattito(m3[0]).every((x) => x <= 0.51), `${m3[0].media.nome}, scarto ${Math.max(...sulBattito(m3[0])).toFixed(2)}`);
   await w.click(".barra-alta button:has-text('Esporta')");
   await w.waitForSelector(".prima-di-esportare[open]", { timeout: 10000 });
-  controlla("brano senza licenza: prima di esportare l'app avvisa e lascia scegliere", (await w.textContent(".prima-di-esportare")).includes("Colpo secco") && (await w.textContent(".prima-di-esportare")).includes("bloccare un'inserzione") && (await w.locator(".prima-di-esportare button").count()) === 3);
+  controlla("brano senza licenza: prima di esportare l'app avvisa e lascia scegliere", (await w.textContent(".prima-di-esportare")).includes("Colpo secco") && (await w.textContent(".prima-di-esportare")).includes("bloccare un'inserzione") && (await w.locator(".prima-di-esportare button").count()) === 3 && (await w.textContent(".prima-di-esportare")).includes("Musica per i brani"));
   await foto("09b-prima-di-esportare.png");
   await w.click(".prima-di-esportare button:has-text('Annulla')");
-  await w.click(".barra-alta button:has-text('Annulla')"); // tagli sul ritmo
+  // un logo senza motivo e uno che non esiste
+  await scrivi("metti anche il logo del partner");
+  await w.waitForSelector(".agente-fase:not(.fase-fermo)");
+  await fermo();
+  const l2 = loghiDoc();
+  controlla("un logo fuori dal kit non si può mettere: l'agente riceve un rifiuto, non lo disegna", stato.logoFuori.includes("non disegnarlo") && l2.length === 2 && l2.every((l) => l.rotazione === 0), `${l2.length} loghi nel video`);
+  await w.click(".barra-alta button:has-text('Esporta')");
+  await w.waitForSelector(".prima-di-esportare[open]", { timeout: 10000 });
+  const testoAvviso = await w.textContent(".prima-di-esportare");
+  controlla("logo senza motivo: prima di esportare l'app avvisa (insieme al brano senza licenza)", testoAvviso.includes("partner prova") && testoAvviso.includes("perché possiamo usarlo") && testoAvviso.includes("Colpo secco") && testoAvviso.includes("Clienti per i loghi"));
+  await foto("09c-avviso-logo.png");
+  await w.click(".prima-di-esportare button:has-text('Annulla')");
+  // tra un Annulla e l'altro lascio ricaricare l'anteprima: se no la pagina vecchia chiede file che l'Annulla dopo ha gia' tolto
+  await w.click(".barra-alta button:has-text('Annulla')"); await pausa(1200); // logo del partner
+  await w.click(".barra-alta button:has-text('Annulla')"); await pausa(1200); // tagli sul ritmo
   await w.click(".barra-alta button:has-text('Annulla')"); // brano messo a mano: un solo Annulla
   await pausa(400);
-  controlla("un Annulla toglie il brano messo a mano e torna quello di prima", musicaDoc().map((c) => c.media.nome).join() === "Asfalto");
+  controlla("gli Annulla tolgono logo del partner e brano messo a mano: torna tutto come prima", musicaDoc().map((c) => c.media.nome).join() === "Asfalto" && loghiDoc().length === 1);
 
   // ---------- preferenze del cliente ----------
   await w.click(".agente .pannello-testa .tasto-icona");

@@ -9,6 +9,7 @@ import { giro, perRegistro, spiega, verificaChiave, type OpzioniCiclo } from "..
 import { leggiConfig } from "../src/agente/config";
 import { aggiungi, costo, dollari, leggiRegistro, limiteRaggiunto, registroVuoto, stima } from "../src/agente/costi";
 import { ISTRUZIONI, RAPIDI, leggiRapido } from "../src/agente/istruzioni";
+import { misuraSvg, type LogoInfo } from "../src/agente/loghi";
 import { avvisiEsportazione, comandoSulRitmo, musicaDelProgetto, type BranoInfo } from "../src/agente/musica";
 import { contrasto, controlla } from "../src/agente/qualita";
 import { Fermato, RUOLI, STRUMENTI, perApi, riassunto, usa, type Banco } from "../src/agente/strumenti";
@@ -37,6 +38,12 @@ const musicaFinta = (brani: BranoInfo[] = LIBRERIA): Banco["musica"] => ({
   elenco: () => brani, file: (id) => (brani.some((b) => b.id === id) ? `/libreria/${id}.mp3` : null), proposte: (esclusi) => treProposte(brani, esclusi),
 });
 
+// kit di prova: un logo con il motivo scritto e uno senza
+const LOGHI: LogoInfo[] = [
+  { id: "l00000000a1", nome: "Apex Media", file: "l00000000a1.svg", motivo: "È il nostro marchio", larghezza: 512, altezza: 128, percorso: "/kit/l00000000a1.svg" },
+  { id: "l00000000a2", nome: "Partner", file: "l00000000a2.png", motivo: "", larghezza: 400, altezza: 400, percorso: "/kit/l00000000a2.png" },
+];
+
 function banco(doc: Progetto, gruppo = "g1") {
   let storia = nuovaStoria(doc);
   const righe: { ruolo: string; riga: string }[] = [];
@@ -46,7 +53,7 @@ function banco(doc: Progetto, gruppo = "g1") {
     comando: async (c, ruolo, riga) => { const r = fai(storia, c, { autore: "agente", gruppo, ruolo }); storia = r.storia; righe.push({ ruolo, riga }); return r.esito; },
     fotogrammi: async (s) => s.map(() => "/9j/AAAA"),
     ricorda: (n) => { note.push(n); return storia.doc.impostazioni.cliente; },
-    selezione: null, testina: 0, musica: musicaFinta(),
+    selezione: null, testina: 0, musica: musicaFinta(), loghi: () => LOGHI,
   };
   return { b, storia: () => storia, imposta: (s: Storia) => { storia = s; }, righe, note };
 }
@@ -319,6 +326,52 @@ describe("strumenti", () => {
     await x.b.comando({ tipo: "imposta_traccia", traccia: voce.id, modifiche: { muta: true } }, "Audio", "muta");
     expect(pagina()).not.toContain("data-automation");
   });
+  it("loghi: solo quelli del kit, dritti e fermi su un cartellino; senza motivo avvisa l'agente e l'esportazione", async () => {
+    const x = banco(progettoVuoto("p1", "Prova"));
+    const s1 = (await usa("crea_scena", scena("FIDUCIA", "Chi siamo"), x.b)).testo;
+    const idScena = (JSON.parse(s1) as { scena: string }).scena;
+    const dove = { scena: idScena, x: 0.7, y: -0.8, profondita: 0.8, grandezza: 0.6, entrata: "spunta", ritardo_secondi: 1 };
+    const r = await usa("aggiungi_logo", { ...dove, logo: "l00000000a1", fondo: "chiaro" }, x.b);
+    expect(r.errore).toBeFalsy();
+    expect(r.testo).not.toContain("senza_motivo");
+    const media = Object.values(x.b.doc().media);
+    expect(media).toHaveLength(1);
+    expect(media[0]).toMatchObject({ tipo: "immagine", logo: true, originale: "/kit/l00000000a1.svg", licenza: "È il nostro marchio", larghezza: 512, altezza: 128 });
+    const el = x.b.doc().clip[idScena]!.scena!.elementi.at(-1)!;
+    expect(el).toMatchObject({ tipo: "ritaglio", media: media[0]!.id, rotazione: 0, moto: "fermo", colore: "#FFFFFF", entrata: "spunta" });
+    // lo stesso logo due volte: un solo file in libreria
+    await usa("aggiungi_logo", { ...dove, x: -0.7, logo: "l00000000a1", fondo: "scuro" }, x.b);
+    expect(Object.values(x.b.doc().media)).toHaveLength(1);
+    expect(x.b.doc().clip[idScena]!.scena!.elementi.at(-1)!.colore).toBe("#111111");
+    // un logo che non e' nel kit non esiste, e non si puo' far girare ne' trattare da ritaglio
+    const fuori = await usa("aggiungi_logo", { ...dove, logo: "l0000000fff", fondo: "chiaro" }, x.b);
+    expect(fuori.errore).toBe(true);
+    expect(fuori.testo).toContain("non disegnarlo");
+    expect((await usa("aggiungi_logo", { ...dove, entrata: "gira", logo: "l00000000a1", fondo: "chiaro" }, x.b)).errore).toBe(true);
+    const gira = await usa("modifica_elemento", { scena: idScena, elemento: el.id, x: null, y: null, profondita: null, grandezza: null, colore: null, testo: null, entrata: null, moto: "ruota", ritardo_secondi: null }, x.b);
+    expect(gira.errore).toBe(true);
+    expect(x.b.doc().clip[idScena]!.scena!.elementi.find((e) => e.id === el.id)!.moto).toBe("fermo");
+    const sposta = await usa("modifica_elemento", { scena: idScena, elemento: el.id, x: 0.5, y: null, profondita: null, grandezza: 0.4, colore: null, testo: null, entrata: null, moto: null, ritardo_secondi: null }, x.b);
+    expect(sposta.errore).toBeFalsy();
+    expect((await usa("aggiungi_immagine", { ...dove, media: media[0]!.id }, x.b)).testo).toContain("aggiungi_logo");
+    // nella pagina del video il logo e' segnato come tale (il disegno lo lascia intatto)
+    expect(compila(x.b.doc(), { modo: "esportazione", percorso: (m) => `originali/${m.id}.svg`, vendor: "vendor", font: [] })).toContain('"logo":true');
+    expect(avvisiEsportazione(x.b.doc(), () => undefined)).toEqual([]);
+
+    // logo senza motivo: l'agente lo viene a sapere e prima di esportare c'e' l'avviso, finche' il motivo non viene scritto nel kit
+    const senza = await usa("aggiungi_logo", { ...dove, y: 0.8, logo: "l00000000a2", fondo: "chiaro" }, x.b);
+    expect(senza.testo).toContain("senza_motivo");
+    expect(avvisiEsportazione(x.b.doc(), () => undefined)).toMatchObject([{ tipo: "logo", nome: "Partner" }]);
+    expect(avvisiEsportazione(x.b.doc(), (f) => (f.endsWith("a2.png") ? "Partner certificato" : undefined))).toEqual([]);
+  });
+  it("le misure di un SVG si leggono da width e height o dal viewBox; senza, il file viene rifiutato", () => {
+    expect(misuraSvg('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="60px" viewBox="0 0 24 6"></svg>')).toEqual({ larghezza: 240, altezza: 60 });
+    expect(misuraSvg('<?xml version="1.0"?>\n<!-- logo -->\n<svg viewBox="0 0 512 128" xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>')).toEqual({ larghezza: 512, altezza: 128 });
+    expect(misuraSvg('<svg width="100%" height="100%" viewBox="0,0,300,100"></svg>')).toEqual({ larghezza: 300, altezza: 100 });
+    expect(misuraSvg('<svg width="200" viewBox="0 0 400 100"></svg>')).toEqual({ larghezza: 200, altezza: 50 });
+    expect(misuraSvg('<svg xmlns="http://www.w3.org/2000/svg"><rect width="10" height="10"/></svg>')).toBeNull();
+    expect(misuraSvg("non è un svg")).toBeNull();
+  });
   it("parametri sbagliati tornano al modello come errore leggibile, senza toccare il progetto", async () => {
     const x = banco(progettoVuoto("p1", "Prova"));
     const prima = JSON.stringify(x.b.doc());
@@ -581,7 +634,7 @@ describe("l'agente dentro il motore", () => {
       {
         doc: () => storia?.doc ?? null, cartella: () => path.join(base, "progetto"),
         comando: (c, gruppo, ruolo) => { const r = fai(storia!, c, { autore: "agente", gruppo, ruolo }); storia = r.storia; return r.esito; },
-        fotogrammi: async (s) => s.map(() => "/9j/AAAA"), registraErrore: (r) => errori.push(r), musica: musicaFinta(),
+        fotogrammi: async (s) => s.map(() => "/9j/AAAA"), registraErrore: (r) => errori.push(r), musica: musicaFinta(), cartellaLoghi: () => path.join(base, "loghi"),
       },
     );
   }
@@ -784,11 +837,22 @@ describe("l'agente dentro il motore", () => {
     await finito();
     expect(agente.stato().impostazioni.clienti.find((c) => c.nome === "Apex Media")!.preferenze).toEqual(["Mai il rosso nei video"]);
     const altro = nuovo(); // riaprendo l'app le ritrova
-    expect(altro.stato().impostazioni).toMatchObject({ velocita: "immediata", clienti: expect.arrayContaining([{ nome: "Apex Media", preferenze: ["Mai il rosso nei video"] }]) });
+    expect(altro.stato().impostazioni).toMatchObject({ velocita: "immediata", clienti: expect.arrayContaining([{ nome: "Apex Media", preferenze: ["Mai il rosso nei video"], loghi: [] }]) });
     claude.copione([{ blocchi: [{ type: "text", text: "Ok." }] }]);
     agente.chiedi("fai una scena", null, 0);
     await finito();
     expect(String(claude.richieste.at(-1)!.corpo.messages[0]!.content)).toContain("Mai il rosso nei video");
+    // i loghi del kit arrivano all'agente con il solo identificativo e nome: mai il percorso del file
+    agente.aggiungiLogo("Apex Media", { id: "l00000000a1", nome: "Apex Media", file: "l00000000a1.svg", motivo: "", larghezza: 512, altezza: 128 });
+    agente.aggiungiLogo("Apex Media", { id: "l00000000a1", nome: "Doppione", file: "l00000000a1.svg", motivo: "", larghezza: 512, altezza: 128 });
+    expect(nuovo().loghi()).toHaveLength(1);
+    expect(() => agente.aggiungiLogo("Nessuno", { id: "l00000000a3", nome: "X", file: "l00000000a3.png", motivo: "", larghezza: 1, altezza: 1 })).toThrow();
+    claude.copione([{ blocchi: [{ type: "text", text: "Ok." }] }]);
+    agente.chiedi("metti il logo", null, 0);
+    await finito();
+    const contesto = String(claude.richieste.at(-1)!.corpo.messages[0]!.content);
+    expect(contesto).toContain('"loghi_del_cliente":[{"id":"l00000000a1","nome":"Apex Media","motivo_scritto":false}]');
+    expect(contesto).not.toContain(path.join(base, "loghi"));
     // modificabili e cancellabili da Alex
     agente.cambiaImpostazioni({ clienti: agente.stato().impostazioni.clienti.map((c) => ({ ...c, preferenze: [] })) });
     expect(nuovo().stato().impostazioni.clienti.every((c) => c.preferenze.length === 0)).toBe(true);

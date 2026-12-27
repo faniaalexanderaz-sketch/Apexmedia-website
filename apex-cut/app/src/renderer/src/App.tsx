@@ -40,11 +40,11 @@ function PrimaDiEsportare() {
         <>
           <h2>Prima di esportare</h2>
           <ul>{avvisi.map((a, i) => <li key={i}>{a.messaggio}</li>)}</ul>
-          <p>Puoi scrivere la licenza nelle Impostazioni, sezione Musica, oppure esportare lo stesso.</p>
+          <p>Quello che manca si scrive nelle Impostazioni ({[avvisi.some((a) => a.tipo === "musica") ? "Musica per i brani" : "", avvisi.some((a) => a.tipo === "logo") ? "Clienti per i loghi" : ""].filter(Boolean).join(", ")}). Oppure esporti lo stesso.</p>
           <div className="dialogo-azioni">
             <button className="tasto piccolo scuro" onClick={() => void esporta(true)}>Esporta lo stesso</button>
             <button className="tasto piccolo scuro" onClick={chiudi}>Annulla</button>
-            <button className="tasto piccolo principale" autoFocus onClick={() => useStato.setState({ avvisiEsportazione: null, impostazioniAperte: true })}>Scrivi la licenza</button>
+            <button className="tasto piccolo principale" autoFocus onClick={() => useStato.setState({ avvisiEsportazione: null, impostazioniAperte: true })}>Apri le Impostazioni</button>
           </div>
         </>
       )}

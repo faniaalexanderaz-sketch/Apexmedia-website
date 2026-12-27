@@ -35,6 +35,8 @@ interface Stato {
   problemi: Problema[] | null;
   /** La libreria musicale: solo i miei brani, con licenza e ritmo. */
   musica: LibreriaMusica | null;
+  /** Indirizzo da cui la finestra vede i loghi dei kit dei clienti. */
+  indirizzoLoghi: string | null;
   /** Avvisi da leggere prima di esportare (brani senza licenza, loghi senza motivo). */
   avvisiEsportazione: AvvisoEsportazione[] | null;
 }
@@ -46,7 +48,7 @@ export interface StatoChiave { presente: boolean; protetta: boolean }
 export const useStato = create<Stato>(() => ({
   sistema: null, elenco: [], progetto: null, lavori: [], motoreAttivo: true,
   selezione: null, fotogramma: 0, inRiproduzione: false, zoom: 4, avviso: null,
-  agente: null, chiave: null, impostazioniAperte: false, presentazione: false, modo: "semplice", problemi: null, musica: null, avvisiEsportazione: null,
+  agente: null, chiave: null, impostazioniAperte: false, presentazione: false, modo: "semplice", problemi: null, musica: null, indirizzoLoghi: null, avvisiEsportazione: null,
 }));
 
 const imposta = useStato.setState;
@@ -95,6 +97,16 @@ export async function esporta(lostesso = false): Promise<void> {
   }
   imposta({ avvisiEsportazione: null });
   await esegui({ tipo: "esporta" });
+}
+
+// ---------- loghi ----------
+
+/** Apre la scelta dei file e mette nel kit del cliente i loghi ufficiali scelti (SVG o PNG). */
+export async function aggiungiLoghi(cliente: string): Promise<void> {
+  const r = await scegliFile("logo", cliente);
+  if (!r.ok) return avvisa(r.errore.messaggio, r.errore.cosaFare);
+  const esito = r.dati as { aggiunti: number; saltati: string[] };
+  if (esito.saltati.length) avvisa(`Non ho aggiunto ${esito.saltati.length === 1 ? "un file" : `${esito.saltati.length} file`}.`, esito.saltati.join(" · "));
 }
 
 // ---------- musica ----------
@@ -269,5 +281,6 @@ export function collega(): void {
   void esegui<StatoAgente>({ tipo: "agente.stato" }).then((a) => { if (a && !useStato.getState().agente) imposta({ agente: a }); });
   void leggiChiave();
   void caricaMusica();
+  void esegui<string>({ tipo: "loghi.indirizzo" }).then((indirizzoLoghi) => { if (indirizzoLoghi) imposta({ indirizzoLoghi }); });
   void aggiornaElenco();
 }
