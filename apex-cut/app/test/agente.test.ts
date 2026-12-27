@@ -10,9 +10,11 @@ import { leggiConfig } from "../src/agente/config";
 import { aggiungi, costo, dollari, leggiRegistro, limiteRaggiunto, registroVuoto, stima } from "../src/agente/costi";
 import { ISTRUZIONI, RAPIDI, leggiRapido } from "../src/agente/istruzioni";
 import { misuraSvg, type LogoInfo } from "../src/agente/loghi";
-import { avvisiEsportazione, comandoSulRitmo, musicaDelProgetto, type BranoInfo } from "../src/agente/musica";
+import { avvisiEsportazione, comandoSulRitmo, fineVoce, musicaDelProgetto, type BranoInfo } from "../src/agente/musica";
 import { contrasto, controlla, tempoDiLettura } from "../src/agente/qualita";
 import { frasiDaLeggere, mettiVoce, togliVoce, voceDi } from "../src/agente/voce";
+import { VOLUME_EFFETTI, effettiAttesi, effettiDelProgetto, effettoDi } from "../src/agente/effetti";
+import { CULMINE } from "../src/audio/effetti";
 import { Fermato, RUOLI, STRUMENTI, perApi, riassunto, usa, type Banco } from "../src/agente/strumenti";
 import { ErroreComando, esegui } from "../src/core/comandi";
 import { progettoVuoto, type Progetto } from "../src/core/schema";
@@ -54,7 +56,7 @@ function banco(doc: Progetto, gruppo = "g1") {
     comando: async (c, ruolo, riga) => { const r = fai(storia, c, { autore: "agente", gruppo, ruolo }); storia = r.storia; righe.push({ ruolo, riga }); return r.esito; },
     fotogrammi: async (s) => s.map(() => "/9j/AAAA"),
     ricorda: (n) => { note.push(n); return storia.doc.impostazioni.cliente; },
-    selezione: null, testina: 0, musica: musicaFinta(), loghi: () => LOGHI,
+    selezione: null, testina: 0, musica: musicaFinta(), loghi: () => LOGHI, effetti: (tipo) => `/progetto/effetti/${tipo}.wav`,
   };
   return { b, storia: () => storia, imposta: (s: Storia) => { storia = s; }, righe, note };
 }
@@ -359,6 +361,56 @@ describe("strumenti", () => {
     expect(await togliVoce(x.b.doc, io("v4"), null)).toBe(1);
     expect(Object.values(x.b.doc().clip).filter((c) => c.segue)).toHaveLength(0);
     expect(Object.values(x.b.doc().media).filter((m) => m.nome.startsWith("Voce · "))).toHaveLength(5);
+  });
+  it("effetti sonori: uno per cambio di scena con il punto forte sul taglio, seguono il video da soli, si spengono", async () => {
+    const x = banco(progettoVuoto("p1", "Prova"));
+    const entrate = ["taglio", "caduta", "strappo", "lampo", "risucchio"];
+    for (const [k, t] of entrate.entries()) await usa("crea_scena", scena(`S${k}`, "", { durata_secondi: 3, transizione: t }), x.b);
+    const effetti = (): { nome: string; inizio: number; durata: number; volume: number; segue: string | null }[] => effettiDelProgetto(x.b.doc()).map((c) => ({ nome: c.nome, inizio: c.inizio, durata: c.durata, volume: c.volume, segue: c.segue }));
+    const scene = (): Progetto["clip"][string][] => Object.values(x.b.doc().clip).filter((c) => c.tipo === "scena").sort((a, b2) => a.inizio - b2.inizio);
+    expect(effetti()).toHaveLength(0); // spenti finché non li accendo
+    expect(JSON.parse(riassunto(x.b.doc(), null, 0)).effetti_sonori).toBe(false);
+
+    const r = JSON.parse((await usa("imposta_effetti_sonori", { attivi: true }, x.b)).testo) as { sui_cambi_di_scena: number };
+    expect(r.sui_cambi_di_scena).toBe(4);
+    // la prima scena non ha un cambio prima; ogni suono ha il suo culmine esattamente sul taglio (fotogramma 90, 180, ...)
+    const attesi = effettiAttesi(x.b.doc());
+    expect(attesi.map((a) => a.tipo)).toEqual([effettoDi(scene()[1]!.scena!.entrata), effettoDi(scene()[2]!.scena!.entrata), effettoDi(scene()[3]!.scena!.entrata), effettoDi(scene()[4]!.scena!.entrata)]);
+    for (const [k, e] of effetti().entries()) {
+      const taglio = scene()[k + 1]!.inizio, tipo = attesi[k]!.tipo;
+      expect(Math.abs(e.inizio + Math.round(CULMINE[tipo] * 30) - taglio)).toBeLessThanOrEqual(0);
+      expect(e.volume).toBe(VOLUME_EFFETTI);
+      expect(e.segue).toBe(scene()[k + 1]!.id);
+    }
+    expect(Object.values(x.b.doc().media).filter((m) => m.nome.startsWith("Effetto · ")).every((m) => m.licenza === "Generato da Apex Cut" && m.originale.startsWith("/progetto/effetti/"))).toBe(true);
+    expect(x.righe.some((l) => l.ruolo === "Audio" && l.riga.includes("sul cambio verso"))).toBe(true);
+
+    // una scena nuova in fondo: l'effetto arriva da solo; un taglio netto: il suo suono sparisce
+    await usa("crea_scena", scena("S5", "", { durata_secondi: 3, transizione: "caduta" }), x.b);
+    expect(effetti()).toHaveLength(5);
+    await usa("modifica_scena", { scena: scene()[1]!.id, parola: null, frase: null, tavolozza: null, ambiente: null, camera: null, energia: null, transizione: "taglio", spessore: null, materiale: null }, x.b);
+    expect(effetti()).toHaveLength(4);
+    expect(effetti().some((e) => e.segue === scene()[1]!.id)).toBe(false);
+    // riordinare e allungare: i suoni restano sui loro tagli
+    await usa("disponi_scene", { scene: scene().map((c) => ({ scena: c.id, durata_secondi: 4 })) }, x.b);
+    for (const a of effettiAttesi(x.b.doc())) expect(effetti().some((e) => e.segue === a.scena && e.inizio === a.inizio)).toBe(true);
+    expect(effetti()).toHaveLength(effettiAttesi(x.b.doc()).length);
+    // gli effetti non sono voce: non allungano le scene e l'agente puo' abbassarli
+    expect(fineVoce(x.b.doc(), scene()[2]!.id)).toBe(0);
+    expect(frasiDaLeggere(x.b.doc()).every((f) => f.voce === null)).toBe(true);
+    const uno = effettiDelProgetto(x.b.doc())[0]!;
+    expect((await usa("imposta_audio", { clip: uno.id, volume: 0.1 }, x.b)).errore).toBeFalsy();
+
+    // spenti: spariscono tutti, e non tornano quando cambio le scene
+    await usa("imposta_effetti_sonori", { attivi: false }, x.b);
+    expect(effetti()).toHaveLength(0);
+    await usa("crea_scena", scena("S6", "", { durata_secondi: 3, transizione: "caduta" }), x.b);
+    expect(effetti()).toHaveLength(0);
+    // riaccesi: tornano con il volume di partenza
+    await usa("imposta_effetti_sonori", { attivi: true }, x.b);
+    expect(effetti().length).toBeGreaterThanOrEqual(4);
+    // un solo Annulla (stessa richiesta) toglie tutto
+    expect(Object.keys(annulla(x.storia()).doc.clip)).toHaveLength(0);
   });
   it("le tavole arrivano con tre brani di genere diverso da ascoltare; con la libreria vuota lo dice", async () => {
     const x = banco(progettoVuoto("p1", "Prova"));
@@ -714,7 +766,7 @@ describe("l'agente dentro il motore", () => {
       {
         doc: () => storia?.doc ?? null, cartella: () => path.join(base, "progetto"),
         comando: (c, gruppo, ruolo) => { const r = fai(storia!, c, { autore: "agente", gruppo, ruolo }); storia = r.storia; return r.esito; },
-        fotogrammi: async (s) => s.map(() => "/9j/AAAA"), registraErrore: (r) => errori.push(r), musica: musicaFinta(), cartellaLoghi: () => path.join(base, "loghi"),
+        fotogrammi: async (s) => s.map(() => "/9j/AAAA"), registraErrore: (r) => errori.push(r), musica: musicaFinta(), cartellaLoghi: () => path.join(base, "loghi"), effetto: (tipo) => path.join(base, "progetto", "effetti", `${tipo}.wav`),
       },
     );
   }

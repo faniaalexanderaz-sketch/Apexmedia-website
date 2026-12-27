@@ -4,14 +4,24 @@ Aggiornato il 27 dicembre 2026. Se la sessione si interrompe, si riparte da qui.
 
 ## Dove siamo
 
-**Fase 3a (l'agente che monta) e Fase 3b (musica, loghi, voce registrata, volume finale): fatti e provati nel contenitore Linux con un finto Claude. Da provare sul Mac con la chiave vera.**
-Vale l'ordine delle fasi dell'Aggiornamento 1 (in fondo a `SPEC.md`). Prossimo passo: effetti sonori sulle transizioni, voce sintetica (quando Alex sceglie il servizio), poi Fase 4.
+**Fase 3a (l'agente che monta) e Fase 3b (musica, loghi, voce registrata, effetti sonori, volume finale): fatti e provati nel contenitore Linux con un finto Claude. Da provare sul Mac con la chiave vera.**
+Vale l'ordine delle fasi dell'Aggiornamento 1 (in fondo a `SPEC.md`). Della Fase 3 manca solo la voce sintetica (quando Alex sceglie il servizio). Prossimo passo: Fase 4, video parlati.
 
 **Due cose che non sono mai successe e vanno dette chiare:**
 1. Claude vero non è mai stato chiamato: nel contenitore non c'è una chiave. Tutte le prove dell'agente usano un finto Claude che risponde sullo stesso computer. Il primo video con Claude vero lo fa Alex.
 2. Niente è mai stato aperto su un Mac.
 
 ## Fatto e provato
+
+### Fase 3b, effetti sonori sulle transizioni (`app/src/audio/effetti.ts`, `app/src/agente/effetti.ts`)
+- **Generati dal codice**: quattro suoni brevi (soffio, risucchio, strappo di carta, lampo), nessun file esterno e quindi nessuna licenza da controllare. Sono sempre identici a ogni esportazione.
+- **Uno per ogni cambio di scena con una transizione**, scelto dal tipo di transizione (movimento, profondità, carta, luce). Il taglio netto non ha suono. Il punto più forte del suono cade esattamente sul taglio.
+- **Discreti**: volume al 32%, sotto voce e musica. In un video con i soli effetti (niente voce né musica) il volume finale non li alza.
+- **Si accendono e si spengono in un punto**: spunta «Effetti sonori sui cambi di scena» nel pannello del progetto (modalità Studio, nessuna clip scelta), oppure lo fa l'agente («togli gli effetti»). L'agente li accende quando monta. Si può anche silenziare la traccia «Effetti sonori» o cambiare il volume di un singolo suono.
+- **Seguono il video da soli**: scene aggiunte, tolte, riordinate, allungate o con un'altra transizione rimettono a posto i suoni nello stesso Annulla della modifica.
+- **Misurato sull'MP4**: il suono sta attorno al cambio di scena (oltre 20 dB più del resto) e sparisce quando si spengono.
+- Prove: 146 veloci, 64 controlli nell'app vera, 3 lente su voce ed effetti con esportazione vera.
+- Limite detto chiaro: **i suoni li ho controllati con le misure, non con le orecchie** (qui non c'è un altoparlante). Se a Alex sembrano troppo forti, troppo deboli o brutti, si cambiano in un file solo.
 
 ### Fase 3b, voce e volume finale (`app/src/agente/voce.ts`, `app/src/motore/voce.ts`, `app/src/motore/volume.ts`, `app/src/renderer/src/Voce.tsx`)
 - **Registro io leggendo il testo a schermo**: tasto «Voce» in alto. C'è una riga per ogni scena con la sua frase. «Registra» mostra la frase grande, un misuratore del microfono e il tempo; «Ferma» (o Spazio) chiude. Il microfono si spegne appena finisce la frase.

@@ -73,6 +73,8 @@ export interface Officina {
   musica: Banco["musica"];
   /** Cartella dove stanno i file dei loghi dei clienti. */
   cartellaLoghi(): string;
+  /** Il file di un effetto sonoro generato (scritto dentro il progetto aperto). */
+  effetto: Banco["effetti"];
 }
 
 export interface OpzioniAgente {
@@ -327,7 +329,7 @@ export class Agente {
       return d;
     };
     return {
-      doc, selezione, testina, musica: this.officina.musica,
+      doc, selezione, testina, musica: this.officina.musica, effetti: (tipo) => this.officina.effetto(tipo),
       loghi: () => (this.clienteDi(doc())?.loghi ?? []).map((l) => ({ ...l, percorso: path.join(this.officina.cartellaLoghi(), l.file) })),
       comando: async (comando, ruolo, riga) => {
         await this.passo();

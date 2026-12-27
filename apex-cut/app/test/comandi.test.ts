@@ -210,3 +210,12 @@ describe("migliaia di sequenze casuali", () => {
     );
   });
 });
+
+describe("imposta_progetto", () => {
+  it("cambia solo quello che gli dico: una modifica alla durata non tocca l'interruttore degli effetti sonori", () => {
+    let doc = esegui(progettoVuoto("p1", "Prova"), { tipo: "imposta_progetto", modifiche: { effettiSonori: true } }).doc;
+    doc = esegui(doc, { tipo: "imposta_progetto", modifiche: { durata: 450, nome: "Altro" } }).doc;
+    expect(doc.impostazioni).toMatchObject({ effettiSonori: true, durata: 450 });
+    expect(doc.nome).toBe("Altro");
+  });
+});

@@ -169,6 +169,10 @@ function DatiVideo() {
         <Numero etichetta="Durata" valore={Number((imp.durata / imp.fps).toFixed(2))} min={0.1} max={3600} passo={0.5} unita="s"
           suCambio={(s) => void comando({ tipo: "imposta_progetto", modifiche: { durata: Math.max(1, Math.round(s * imp.fps)) } })} />
         <Colore etichetta="Sfondo" valore={imp.sfondo} suCambio={(sfondo) => void comando({ tipo: "imposta_progetto", modifiche: { sfondo } })} />
+        <label className="campo spunta" title="Un suono breve e discreto su ogni cambio di scena con una transizione. Si regolano dalla traccia Effetti sonori.">
+          <input type="checkbox" checked={imp.effettiSonori} onChange={(e) => void comando({ tipo: "imposta_progetto", modifiche: { effettiSonori: e.target.checked } })} />
+          <span>Effetti sonori sui cambi di scena</span>
+        </label>
         {fine > 0 && fine !== imp.durata && (
           <button className="tasto piccolo scuro largo" onClick={() => void comando({ tipo: "imposta_progetto", modifiche: { durata: fine } }, nuovoGruppo())}>Fai finire il video con l'ultima clip ({secondi(fine, imp.fps)})</button>
         )}

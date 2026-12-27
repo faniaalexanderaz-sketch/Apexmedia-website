@@ -8,6 +8,8 @@ import { TAVOLOZZE, scenaPredefinita, tavolozzaDi, type Precedente } from "../sc
 import { TRANSIZIONI } from "../scena/transizioni";
 import type { LogoInfo } from "./loghi";
 import { voceDi } from "./voce";
+import { allineaEffetti, effettiDelProgetto } from "./effetti";
+import type { Effetto } from "../audio/effetti";
 import { VOLUME_MUSICA, comandoSulRitmo, fineVoce, mettiMusica, musicaDelProgetto, stendiMusica, type BranoInfo } from "./musica";
 import { NON_CONTROLLATO, controlla, sceneInOrdine } from "./qualita";
 
@@ -38,6 +40,8 @@ export interface Banco {
   testina: number;
   /** I loghi ufficiali del cliente del progetto: i soli che si possono mostrare. */
   loghi(): LogoInfo[];
+  /** Il file di un effetto sonoro generato dal codice (il motore lo scrive dentro il progetto). */
+  effetti(tipo: Effetto): string;
   /** La libreria musicale di Alex: i soli brani che si possono usare. */
   musica: { elenco(): BranoInfo[]; file(id: string): string | null; proposte(esclusi?: string[]): BranoInfo[] };
 }
@@ -113,7 +117,7 @@ export function riassunto(doc: Progetto, selezione: string | null, testina: numb
   return JSON.stringify({
     nome: doc.nome, cliente: imp.cliente,
     formato: `${imp.larghezza}x${imp.altezza}`, fps: imp.fps, durata_secondi: sec(doc, imp.durata),
-    testina_secondi: sec(doc, testina), selezione, musica: musicaDelProgetto(doc)?.titolo ?? null,
+    testina_secondi: sec(doc, testina), selezione, musica: musicaDelProgetto(doc)?.titolo ?? null, effetti_sonori: imp.effettiSonori,
     scene: scene.map((c) => ({
       id: c.id, inizio: sec(doc, c.inizio), durata: sec(doc, c.durata), parola: c.scena!.parola.testo, frase: c.scena!.frase,
       tavolozza: tavolozzaDi(c.scena!.colori)?.id ?? "personalizzata", ambiente: c.scena!.ambiente, camera: c.scena!.camera, energia: c.scena!.energia,
@@ -446,6 +450,14 @@ export const STRUMENTI: ReadonlyArray<Strumento> = [
       return { testo: clip.length ? "Fatto." : "Non c'era musica." };
     }),
 
+  definisci("imposta_effetti_sonori", "Accende o spegne gli effetti sonori sui cambi di scena: un suono breve e discreto per ogni transizione (soffio, risucchio, strappo di carta, lampo), generato dall'app, con il punto forte esattamente sul taglio. Una volta accesi seguono il video da soli quando aggiungi, togli o sposti scene. Il taglio netto non ha suono.",
+    z.object({ attivi: z.boolean() }),
+    async (i, b) => {
+      if (b.doc().impostazioni.effettiSonori !== i.attivi) await b.comando({ tipo: "imposta_progetto", modifiche: { effettiSonori: i.attivi } }, "Audio", i.attivi ? "Effetti sonori accesi" : "Effetti sonori spenti");
+      await allineaEffetti(b.doc, (c, riga) => b.comando(c, "Audio", riga), b.effetti);
+      return { testo: JSON.stringify({ effetti_sonori: i.attivi, sui_cambi_di_scena: effettiDelProgetto(b.doc()).length }) };
+    }),
+
   definisci("aggancia_al_ritmo", "Sposta i tagli tra le scene sulla battuta più vicina della musica. Usalo dopo imposta_musica e dopo ogni cambio di durata delle scene. La durata totale non cambia.",
     z.object({}),
     async (_i, b) => {
@@ -501,8 +513,13 @@ export async function usa(nome: string, ingresso: unknown, banco: Banco): Promis
   if (!letto.success) {
     return { testo: `Parametri non validi: ${letto.error.issues.slice(0, 4).map((p) => `${p.path.join(".") || "(radice)"}: ${p.message}`).join("; ")}`, errore: true };
   }
-  try { return await s.esegui(letto.data as never, banco); }
-  catch (e) {
+  try {
+    const prima = banco.doc();
+    const r = await s.esegui(letto.data as never, banco);
+    // gli effetti sonori seguono il video: scene nuove, tolte o con un'altra transizione li rimettono a posto
+    if (banco.doc() !== prima) await allineaEffetti(banco.doc, (c, riga) => banco.comando(c, "Audio", riga), banco.effetti);
+    return r;
+  } catch (e) {
     if (e instanceof Fermato) throw e;
     return { testo: e instanceof Error && (e instanceof ErroreStrumento || e.name === "ErroreComando" || e.name === "ErroreFotogrammi") ? e.message : "Lo strumento non è riuscito per un problema interno.", errore: true };
   }

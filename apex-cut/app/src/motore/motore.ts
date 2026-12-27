@@ -20,6 +20,8 @@ import { creaProxy, ErroreMedia, haCodificaHardware, leggi, versione, type InfoM
 import { ErroreMusica, GENERI, Musica, treProposte, type Brano } from "./musica";
 import { preparaVoce } from "./voce";
 import { portaAlVolume } from "./volume";
+import { allineaEffetti } from "../agente/effetti";
+import { suona, wav, type Effetto } from "../audio/effetti";
 import { mettiVoce, togliVoce } from "../agente/voce";
 
 export interface OpzioniMotore {
@@ -116,6 +118,7 @@ export class Motore {
         registraErrore: (riga) => this.annota(riga),
         musica: { elenco: () => this.musica.elenco(), file: (id) => this.musica.file(id), proposte: (esclusi) => treProposte(this.musica.elenco(), esclusi) },
         cartellaLoghi: () => this.cartellaLoghi,
+        effetto: (tipo) => this.fileEffetto(tipo),
       },
     );
     this.cartellaLoghi = op.loghi ?? path.join(op.dati, "loghi");
@@ -220,7 +223,7 @@ export class Motore {
         case "progetti.nuovo": return { ok: true, dati: this.nuovo(r.nome, r) };
         case "progetti.apri": return { ok: true, dati: this.apri(r.cartella) };
         case "progetti.chiudi": this.storia = null; this.cartella = ""; this.agente.cambiaProgetto(); this.op.invia({ tipo: "stato", stato: null }); return { ok: true, dati: null };
-        case "comando": return { ok: true, dati: this.comando(r.comando, r.gruppo) };
+        case "comando": return { ok: true, dati: await this.comandoMio(r.comando, r.gruppo) };
         case "annulla": this.cambia(annulla(this.aperta())); return { ok: true, dati: null };
         case "ripeti": this.cambia(ripeti(this.aperta())); return { ok: true, dati: null };
         case "media.importa": return { ok: true, dati: this.importa(r.percorsi) };
@@ -310,6 +313,26 @@ export class Motore {
     const { storia, esito } = fai(this.aperta(), comando, { autore: "utente", gruppo, quando: new Date().toISOString() });
     this.cambia(storia);
     return { creati: esito.creati };
+  }
+
+  /** Un mio comando dalla finestra: dopo, gli effetti sonori si rimettono in linea con le scene nello stesso Annulla. */
+  private async comandoMio(comando: unknown, gruppo?: string): Promise<{ creati: string[] }> {
+    const g = gruppo ?? `c-${crypto.randomBytes(4).toString("hex")}`;
+    const r = this.comando(comando, g);
+    await this.effettiInLinea(g);
+    return r;
+  }
+
+  private effettiInLinea(gruppo: string): Promise<boolean> {
+    return allineaEffetti(() => this.aperta().doc, (c) => { const { storia, esito } = fai(this.aperta(), c, { autore: "utente", gruppo, quando: new Date().toISOString() }); this.cambia(storia); return esito; }, (tipo) => this.fileEffetto(tipo));
+  }
+
+  /** Il suono di un effetto, generato dal codice e scritto dentro il progetto la prima volta che serve. */
+  private fileEffetto(tipo: Effetto): string {
+    this.aperta();
+    const file = path.join(this.cartella, "effetti", `${tipo}.wav`);
+    if (!fs.existsSync(file)) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, wav(suona(tipo))); }
+    return file;
   }
 
   /** Un comando dell'agente: stesso percorso dei miei, ma segnato come suo (rispetta le clip bloccate) e nel gruppo della richiesta. */
@@ -577,7 +600,10 @@ export class Motore {
       }
       // volume finale: vicino a -14 LUFS, picco entro -1 dBTP (il video non viene ricodificato)
       if (info.haAudio) {
-        const v = await portaAlVolume(parziale).catch(() => null);
+        // con i soli effetti sonori (niente voce, musica o video con audio) non si alza: devono restare discreti
+        const effetti = doc.tracce.find((t) => t.tipo === "effetti")?.id;
+        const altro = Object.values(doc.clip).some((c) => c.traccia !== effetti && c.sorgente && doc.media[c.sorgente.media]?.haAudio && c.volume > 0 && !doc.tracce.find((t) => t.id === c.traccia)?.muta);
+        const v = await portaAlVolume(parziale, altro).catch(() => null);
         if ((l.stato as string) === "annullato") { fs.rmSync(parziale, { force: true }); return; } // fermato mentre regolavo il volume
         if (v) this.annota(`esportazione: volume da ${v.prima.lufs.toFixed(1)} a ${v.dopo.lufs.toFixed(1)} LUFS, picco ${v.dopo.picco.toFixed(1)} dBTP`);
       }

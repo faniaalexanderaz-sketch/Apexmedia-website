@@ -112,4 +112,47 @@ describe.skipIf(!LENTO)("voce con file veri", () => {
     await ok({ tipo: "cache.svuota" });
     expect(fs.readdirSync(path.join(stato().cartella, "voce"))).toHaveLength(2);
   }, 1100000);
+
+  it("effetti sonori: nell'MP4 il suono cade sul cambio di scena, resta discreto, e sparisce quando li spengo", async () => {
+    await ok({ tipo: "progetti.nuovo", nome: "Effetti veri", larghezza: 540, altezza: 960, secondi: 6 });
+    const tScene = doc().tracce.find((t) => t.tipo === "scene")!;
+    const { scenaPredefinita } = await import("../../src/scena/modelli");
+    for (const [k, parola] of ["PRIMA", "DOPO"].entries()) await ok({ tipo: "comando", comando: { tipo: "aggiungi_clip", traccia: tScene.id, clip: "scena", inizio: k * 90, durata: 90, scena: { ...scenaPredefinita(k + 1, parola, ""), entrata: "caduta" } } });
+    const effetti = () => { const t = doc().tracce.find((x) => x.tipo === "effetti")!.id; return Object.values(doc().clip).filter((c) => c.traccia === t); };
+    expect(effetti()).toHaveLength(0);
+    // un mio comando dalla finestra: gli effetti arrivano nello stesso Annulla
+    await ok({ tipo: "comando", comando: { tipo: "imposta_progetto", modifiche: { effettiSonori: true } } });
+    expect(effetti()).toHaveLength(1);
+    const e = effetti()[0]!, file = doc().media[e.sorgente!.media]!.originale;
+    expect(file).toBe(path.join(stato().cartella, "effetti", "soffio.wav"));
+    expect(fs.statSync(file).size).toBeGreaterThan(40000);
+    expect(e.inizio).toBeLessThan(90);
+    expect(e.inizio + e.durata).toBeGreaterThan(90);
+
+    const forza = (mp4: string, da: number, per: number): number => Number(/mean_volume: (-?[\d.]+) dB/.exec(spawnSync("ffmpeg", ["-v", "info", "-ss", String(da), "-t", String(per), "-i", mp4, "-vn", "-af", "volumedetect", "-f", "null", "-"]).stderr.toString())?.[1]);
+    const esporta = async (): Promise<string> => {
+      await ok({ tipo: "esporta" });
+      await motore.codaVuota();
+      const l = lavori().filter((x) => x.tipo === "esportazione").at(-1)!;
+      expect(l.messaggio).toBeNull();
+      return l.risultato!;
+    };
+    const con = await esporta();
+    // il soffio sta attorno ai 3 s (il taglio), prima e dopo c'e' silenzio
+    expect(forza(con, 2.8, 0.4) - forza(con, 0.5, 1.5)).toBeGreaterThan(20);
+    expect(forza(con, 2.8, 0.4) - forza(con, 4.5, 1.2)).toBeGreaterThan(20);
+    // discreto: non viene spinto a -14 LUFS solo perche' e' l'unico suono
+    expect(forza(con, 2.8, 0.4)).toBeLessThan(-20);
+    const picco = (await misuraVolume(con))!.picco;
+    expect(picco).toBeLessThan(-8);
+
+    // spenti: la clip sparisce e il video nuovo e' muto li'; un Annulla li rimette
+    await ok({ tipo: "comando", comando: { tipo: "imposta_progetto", modifiche: { effettiSonori: false } } });
+    expect(effetti()).toHaveLength(0);
+    await ok({ tipo: "annulla" });
+    expect(effetti()).toHaveLength(1);
+    await ok({ tipo: "annulla" });
+    expect(effetti()).toHaveLength(0);
+    expect(doc().impostazioni.effettiSonori).toBe(false);
+  }, 600000);
 });

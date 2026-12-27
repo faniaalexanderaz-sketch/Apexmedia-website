@@ -1,7 +1,7 @@
 // Musica nel progetto: mettere un brano, agganciare i tagli al ritmo, avvisi prima di esportare.
 // Le stesse funzioni servono a me (tasto "Usa questo") e all'agente: passano tutte dai comandi del documento.
 import type { Comando, Esito } from "../core/comandi";
-import type { Progetto } from "../core/schema";
+import { eVoce, type Progetto } from "../core/schema";
 import { tagliSulRitmo } from "../audio/ritmo";
 
 /** Quello che serve sapere di un brano della libreria (vedi `motore/musica.ts`). */
@@ -70,7 +70,7 @@ export async function stendiMusica(doc: () => Progetto, esegui: Esegui): Promise
 
 /** Fino a che fotogramma arriva la voce attaccata a una scena (0 se non ne ha). */
 export function fineVoce(doc: Progetto, scena: string): number {
-  return Math.max(0, ...Object.values(doc.clip).filter((c) => c.segue === scena).map((c) => c.inizio + c.durata));
+  return Math.max(0, ...Object.values(doc.clip).filter((c) => c.segue === scena && eVoce(doc, c)).map((c) => c.inizio + c.durata));
 }
 
 /**

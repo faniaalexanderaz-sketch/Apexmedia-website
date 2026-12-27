@@ -2,7 +2,7 @@
 // Un clic mio e un'azione dell'agente passano di qui, nello stesso modo.
 import { z } from "zod";
 import { enablePatches, produceWithPatches, type Patch } from "immer";
-import {
+import { eVoce,
   Chiave, ColoriScena, ElementoScena, Forma, Impostazioni, Media, ParolaScena, ProprietaAnimabile, Scena, Testo, Trasformazione, TIPI_CLIP,
   TRASFORMAZIONE_NEUTRA, problemiDelDocumento, type Clip, type Progetto,
 } from "./schema";
@@ -46,7 +46,7 @@ export const Comando = z.discriminatedUnion("tipo", [
   z.object({ tipo: z.literal("imposta_chiavi"), clip: id, proprieta: ProprietaAnimabile, chiavi: z.array(Chiave).max(200) }),
   z.object({ tipo: z.literal("blocca_clip"), clip: id, bloccata: z.boolean() }),
   z.object({ tipo: z.literal("imposta_traccia"), traccia: id, modifiche: z.object({ nome: z.string().min(1).max(40), bloccata: z.boolean(), muta: z.boolean(), nascosta: z.boolean() }).partial() }),
-  z.object({ tipo: z.literal("imposta_progetto"), modifiche: Impostazioni.partial().extend({ nome: z.string().min(1).max(120).optional() }) }),
+  z.object({ tipo: z.literal("imposta_progetto"), modifiche: Impostazioni.partial().extend({ nome: z.string().min(1).max(120).optional(), effettiSonori: z.boolean().optional() }) }), // senza il valore predefinito: cambiare la durata non deve spegnere gli effetti
   z.object({ tipo: z.literal("aggiungi_segnaposto"), t: fot, nome: z.string().max(80), colore: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional() }),
   z.object({ tipo: z.literal("rimuovi_segnaposto"), segnaposto: id }),
 ]);
@@ -364,7 +364,7 @@ function applica(doc: Progetto, cmd: Comando, autore: Autore, creati: string[], 
 function vociFuori(doc: Progetto): Set<string> {
   const fuori = new Set<string>();
   for (const v of Object.values(doc.clip)) {
-    const s = v.segue ? doc.clip[v.segue] : undefined;
+    const s = eVoce(doc, v) ? doc.clip[v.segue!] : undefined;
     if (s && (v.inizio < s.inizio || v.inizio + v.durata > s.inizio + s.durata)) fuori.add(v.id);
   }
   return fuori;
@@ -376,7 +376,7 @@ function vociFuori(doc: Progetto): Set<string> {
  */
 function proteggiLaVoce(prima: Progetto, dopo: Progetto): void {
   for (const v of Object.values(prima.clip)) {
-    if (!v.segue) continue;
+    if (!v.segue || !eVoce(prima, v)) continue;
     const n = dopo.clip[v.id];
     if (!n) { if (dopo.clip[v.segue]) throw new ErroreComando("È una voce registrata: l'agente non la toglie. La toglie o la rifà chi l'ha registrata, dal pannello Voce."); continue; }
     if (n.durata !== v.durata || n.sorgente?.da !== v.sorgente?.da || n.sorgente?.media !== v.sorgente?.media || n.segue !== v.segue || n.traccia !== v.traccia)

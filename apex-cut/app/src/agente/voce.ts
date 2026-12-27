@@ -1,4 +1,4 @@
-import type { Clip, Progetto } from "../core/schema";
+import { eVoce, type Clip, type Progetto } from "../core/schema";
 import type { Comando } from "../core/comandi";
 import { stendiMusica, type Esegui } from "./musica";
 import { tempoDiLettura } from "./qualita";
@@ -12,7 +12,7 @@ const scene = (doc: Progetto): Clip[] => Object.values(doc.clip).filter((c) => c
 
 /** La clip di voce attaccata a una scena, se c'e'. */
 export function voceDi(doc: Progetto, scena: string): Clip | null {
-  return Object.values(doc.clip).find((c) => c.segue === scena && c.tipo === "audio") ?? null;
+  return Object.values(doc.clip).find((c) => c.segue === scena && eVoce(doc, c)) ?? null;
 }
 
 /** Le frasi da leggere, una per scena, con la voce che hanno gia'. Il testo e' quello scritto nella scena: non si tocca. */
@@ -38,7 +38,7 @@ export async function mettiVoce(doc: () => Progetto, esegui: Esegui, scena: stri
   // la scena era stata allungata su misura per la voce di prima? Allora si rimette su misura per quella nuova
   const prima = voceDi(d, scena);
   const suMisura = !!prima && c.durata === attesa + prima.durata + coda;
-  for (const vecchia of Object.values(d.clip).filter((x) => x.segue === scena)) await esegui({ tipo: "rimuovi_clip", clip: vecchia.id }, `Voce di prima tolta da «${parola}»`);
+  for (const vecchia of Object.values(d.clip).filter((x) => x.segue === scena && eVoce(d, x))) await esegui({ tipo: "rimuovi_clip", clip: vecchia.id }, `Voce di prima tolta da «${parola}»`);
   const media = (await esegui({ tipo: "aggiungi_media", media: { tipo: "audio", nome: `Voce · ${parola}`, originale: voce.percorso, proxy: null, durata, larghezza: 0, altezza: 0, haAudio: true, maschera: null, licenza: "Registrata da me", ritmo: null, logo: false } }, `Voce registrata per «${parola}»`)).creati[0]!;
   const nuova = suMisura ? Math.max(serve, tempoDiLettura(c.scena.frase, fps)) : Math.max(serve, c.durata);
   const allungata = nuova > c.durata;
@@ -56,7 +56,7 @@ export async function mettiVoce(doc: () => Progetto, esegui: Esegui, scena: stri
 
 /** Toglie la voce da una scena, o da tutte ("nessuna voce"). I file registrati restano. */
 export async function togliVoce(doc: () => Progetto, esegui: Esegui, scena: string | null): Promise<number> {
-  const via = Object.values(doc().clip).filter((c) => c.segue && c.tipo === "audio" && (scena === null || c.segue === scena));
+  const via = Object.values(doc().clip).filter((c) => eVoce(doc(), c) && (scena === null || c.segue === scena));
   for (const c of via) await esegui({ tipo: "rimuovi_clip", clip: c.id }, "Voce tolta");
   return via.length;
 }

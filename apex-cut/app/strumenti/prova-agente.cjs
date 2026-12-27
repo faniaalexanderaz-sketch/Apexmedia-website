@@ -56,7 +56,8 @@ function regia(stato) {
       if (giro === 3) {
         const brano = (/\((b[0-9a-f]{10})\)/.exec(richiesta) ?? [])[1]; // il brano scelto da Alex nelle tavole
         stato.branoScelto = brano ?? null;
-        return { blocchi: brano ? [{ type: "tool_use", name: "imposta_musica", input: { brano, volume: null } }, { type: "tool_use", name: "aggancia_al_ritmo", input: {} }] : [{ type: "tool_use", name: "elenca_musica", input: {} }] };
+        const suoni = { type: "tool_use", name: "imposta_effetti_sonori", input: { attivi: true } };
+        return { blocchi: brano ? [{ type: "tool_use", name: "imposta_musica", input: { brano, volume: null } }, { type: "tool_use", name: "aggancia_al_ritmo", input: {} }, suoni] : [{ type: "tool_use", name: "elenca_musica", input: {} }, suoni] };
       }
       if (giro === 4) return { blocchi: [{ type: "tool_use", name: "controlla_qualita", input: {} }] };
       if (giro === 5) return { blocchi: [{ type: "tool_use", name: "guarda_fotogrammi", input: { secondi: [1.5, 27.5] } }] };
@@ -266,6 +267,11 @@ function regia(stato) {
   const loghiDoc = () => { const d = documento(); return Object.values(d.clip).flatMap((c) => (c.scena?.elementi ?? []).filter((e) => e.media && d.media[e.media]?.logo).map((e) => ({ scena: c.scena.parola.testo, ...e, file: d.media[e.media] }))); };
   const l1 = loghiDoc();
   controlla("il logo del kit è nella scena finale: dritto, fermo, con il motivo scritto", l1.length === 1 && l1[0].scena === "SCRIVICI" && l1[0].rotazione === 0 && l1[0].moto === "fermo" && l1[0].file.licenza === "È il marchio del cliente" && l1[0].file.originale === path.join(dati, "loghi", kit()[0].file), l1.map((l) => `${l.file.nome} in ${l.scena}`).join(", "));
+  const effettiDoc = () => { const d = documento(); const t = d.tracce.find((x) => x.tipo === "effetti").id; return Object.values(d.clip).filter((c) => c.traccia === t && c.segue).map((c) => ({ ...c, scena: d.clip[c.segue], media: d.media[c.sorgente.media] })); };
+  const e1 = effettiDoc();
+  const cambi = sceneDoc().slice(1).filter((c) => c.scena.entrata !== "taglio").length;
+  const fileEffetti = fs.readdirSync(path.join(progetti, fs.readdirSync(progetti)[0], "effetti"));
+  controlla("effetti sonori: un suono generato per ogni cambio di scena, a cavallo del taglio, discreto", e1.length === cambi && cambi >= 5 && e1.every((e) => e.inizio < e.scena.inizio && e.inizio + e.durata > e.scena.inizio && e.volume <= 0.35 && e.media.licenza === "Generato da Apex Cut") && fileEffetti.length >= 1 && fileEffetti.every((f) => /^(soffio|risucchio|carta|lampo)\.wav$/.test(f)), `${e1.length} suoni su ${cambi} cambi · ${fileEffetti.join(", ")}`);
   const musicaDoc = () => { const d = documento(), t = d.tracce.find((x) => x.tipo === "musica"); return Object.values(d.clip).filter((c) => c.traccia === t.id).sort((a, b) => a.inizio - b.inizio).map((c) => ({ ...c, media: d.media[c.sorgente.media] })); };
   const m1 = musicaDoc();
   controlla("la musica scelta nelle tavole è nel video per tutta la durata e si abbassa sul parlato", m1.length === 1 && m1[0].media.nome === "Asfalto" && m1[0].inizio === 0 && m1[0].durata === 900 && m1[0].abbassa === true && m1[0].media.licenza === "Comprato per la prova", m1.map((c) => `${c.media.nome} ${c.inizio}-${c.inizio + c.durata}`).join(", "));
@@ -331,7 +337,18 @@ function regia(stato) {
   await foto("09-studio.png");
 
   // ---------- musica a mano: usa un brano, avviso prima di esportare, tagli sul ritmo, abbassamento ----------
-  await w.click(".timeline .clip.tipo-audio");
+  // effetti sonori: l'interruttore del progetto li toglie e li rimette; un Annulla li riporta
+  const spuntaEffetti = ".ispettore label:has-text('Effetti sonori sui cambi di scena') input";
+  await w.keyboard.press("Escape"); // nessuna clip scelta: a destra c'e' il pannello del progetto
+  await w.waitForSelector(spuntaEffetti, { timeout: 10000 });
+  const accesi = await w.isChecked(spuntaEffetti), quanti = effettiDoc().length;
+  await w.click(spuntaEffetti); // la spunta cambia quando il motore risponde, non al clic
+  await w.waitForFunction(() => !document.querySelector(".timeline .clip.tipo-audio[aria-label$='sulla traccia Effetti sonori']"), null, { timeout: 10000 }).catch(() => {});
+  await pausa(300);
+  const spenti = effettiDoc().length;
+  await w.click(".barra-alta button:has-text('Annulla')"); await pausa(800);
+  controlla("gli effetti sonori si spengono con una spunta e un Annulla li rimette", accesi && quanti > 0 && spenti === 0 && effettiDoc().length === quanti && documento().impostazioni.effettiSonori === true, `${quanti} → ${spenti} → ${effettiDoc().length}`);
+  await w.click(".timeline .clip.tipo-audio[aria-label$='sulla traccia Musica']");
   controlla("la clip della musica ha la spunta «Si abbassa quando si parla»", await w.isChecked(".ispettore label:has-text('Si abbassa quando si parla') input"));
   await w.click(".barra-alta button:has-text('Esporta')");
   const partita = await w.waitForSelector(".stato-lavoro button:has-text('Ferma')", { timeout: 20000 }).then(() => true, () => false);
@@ -386,7 +403,7 @@ function regia(stato) {
 
   // ---------- voce: registro leggendo la frase a schermo ----------
   const cartellaProgetto = () => path.join(progetti, fs.readdirSync(progetti)[0]);
-  const vociDoc = () => { const d = documento(); return Object.values(d.clip).filter((c) => c.segue).map((c) => ({ ...c, scena: d.clip[c.segue], media: d.media[c.sorgente.media], traccia: d.tracce.find((t) => t.id === c.traccia).tipo })); };
+  const vociDoc = () => { const d = documento(); return Object.values(d.clip).filter((c) => c.segue && d.tracce.find((t) => t.id === c.traccia).tipo === "voce").map((c) => ({ ...c, scena: d.clip[c.segue], media: d.media[c.sorgente.media], traccia: d.tracce.find((t) => t.id === c.traccia).tipo })); };
   const fileVoce = () => (fs.existsSync(path.join(cartellaProgetto(), "voce")) ? fs.readdirSync(path.join(cartellaProgetto(), "voce")).sort() : []);
   const primaDellaVoce = { durata: documento().impostazioni.durata, scene: sceneDoc().map((c) => [c.inizio, c.durata]) };
   await w.click(".barra-alta button:has-text('Voce')");

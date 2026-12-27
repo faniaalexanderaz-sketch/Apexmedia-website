@@ -200,6 +200,8 @@ export const Impostazioni = z.object({
   sfondo: colore,
   stile: z.string().max(60).nullable(),
   cliente: z.string().max(60).nullable(),
+  /** Effetti sonori discreti su ogni cambio di scena con una transizione (si spengono anche dalla traccia). */
+  effettiSonori: z.boolean().default(false),
 });
 export type Impostazioni = z.infer<typeof Impostazioni>;
 
@@ -242,7 +244,7 @@ export function progettoVuoto(id: string, nome: string): Progetto {
     id,
     nome,
     contatore: 0,
-    impostazioni: { larghezza: 1080, altezza: 1920, fps: 30, durata: 30 * 10, sfondo: "#F6F5F1", stile: null, cliente: null },
+    impostazioni: { larghezza: 1080, altezza: 1920, fps: 30, durata: 30 * 10, sfondo: "#F6F5F1", stile: null, cliente: null, effettiSonori: false },
     media: {},
     tracce: TRACCE_PREDEFINITE.map((t, i) => ({ id: `t${i + 1}`, ...t, bloccata: false, muta: false, nascosta: false })),
     clip: {},
@@ -333,4 +335,9 @@ export function serializza(doc: Progetto, spazi = 0): string {
     return v;
   };
   return JSON.stringify(ordina(doc), null, spazi);
+}
+
+/** La voce registrata di una scena: una clip attaccata a una scena, sulla traccia Voce (gli effetti sonori stanno sulla loro traccia). */
+export function eVoce(doc: Progetto, c: Clip): boolean {
+  return c.segue !== null && doc.tracce.find((t) => t.id === c.traccia)?.tipo === "voce";
 }
