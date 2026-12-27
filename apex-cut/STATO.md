@@ -18,11 +18,12 @@ Le funzioni nuove sono ferme. Si lavora solo su `PROMPT-QUALITA-APEX-CUT.md` e `
 
 **Non ancora fatto o non provato**
 - L'accesso vero (Alex che entra nel suo account dal suo Mac) non è mai stato fatto: l'app non è mai stata aperta su un Mac.
-- Nessuna foto vera generata: serve il sì di Alex (0,5 crediti). La forma delle risposte di generazione e attesa nel finto server è ricostruita dalla descrizione degli strumenti: va confermata alla prima foto vera.
+- Foto vera generata col sì di Alex (0,5 crediti, `prove/higgsfield/05-foto-vera-titolare.png`), ma dal collegamento Higgsfield della sessione di lavoro, non dall'app. Le risposte vere di generazione e attesa hanno la forma che l'app sa leggere (`job_id`, `status: completed`, `result_url`). Senza immagine di riferimento del personaggio: non è ancora il titolare dei reel.
+- Limite di spesa per Claude: 5 dollari in tutto come valore di partenza (`risorse/agente/modelli.json`); si alza in Impostazioni.
 - Motore del kit dentro Apex Cut (passo 3): in `app/risorse/film/` ci sono `motore.py`, `trame.py`, `espr.py`, `gira.py` (il motore del kit reso parametrico: scene descritte in un copione JSON, stessa strada a metà risoluzione per l'anteprima). **Scritti, mai eseguiti.** Mancano: confronto fotogramma per fotogramma col kit, moduli di scena, collegamento all'app, chiave cromatica, audio.
 - Passi 4 e 5, percorso automatico, preventivo unico, archivio, comandi dalla chat, limiti di spesa in crediti: da fare.
 - «Aspetto» del girato (fase 5 parte 2): scritto, 13 prove veloci su 13, mai provato nell'app vera né in esportazione.
-- Limite di 5 dollari per le prove con Claude vero e montaggio con Claude vero: da fare.
+- Montaggio con Claude vero: da fare (serve la chiave di Alex nell'app).
 
 ---
 

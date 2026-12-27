@@ -10,5 +10,5 @@
     "claude-opus-5-6": { "ingresso": 4, "uscita": 20, "scritturaCache": 5, "letturaCache": 0.2 },
     "claude-sonnet-5-6": { "ingresso": 2, "uscita": 10, "scritturaCache": 2.5, "letturaCache": 0.1 }
   },
-  "limiti": { "perVideo": 3, "perMese": 40 }
+  "limiti": { "perVideo": 5, "perMese": 5 }
 }
