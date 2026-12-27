@@ -2,6 +2,7 @@
 // Anteprima ed esportazione usano QUESTA funzione: quello che si vede e' quello che esce.
 // Funzione pura: stesso documento, stessa pagina. Nessun orologio, nessun numero casuale.
 import { TRACCE_AUDIO, type Clip, type Media, type Progetto, type ProprietaAnimabile } from "./schema";
+import { paginaSottotitoli } from "./sottotitoli";
 import type { SceneDaDisegnare } from "../scena/motore3d";
 import { abbassamenti } from "../audio/ritmo";
 
@@ -152,6 +153,12 @@ export function compila(doc: Progetto, op: OpzioniCompila): string {
     stato.push(`gsap.set(${JSON.stringify(bersaglio)},{x:${num(iniz.x!)},y:${num(iniz.y!)},scale:${num(iniz.scale!)},rotation:${num(iniz.rotation!)},opacity:${num(iniz.opacity!)}});`);
   }
 
+  // sottotitoli: calcolati dalle parole trascritte, sopra a tutto, su una traccia loro (non si accavallano mai con le clip)
+  const trSott = doc.tracce.find((t) => t.tipo === "sottotitoli");
+  const sott = trSott?.nascosta ? { corpo: [], css: "", moto: [] } : paginaSottotitoli(doc, doc.tracce.length + 1, doc.tracce.length);
+  corpo.push(...sott.corpo);
+  moto.push(...sott.moto);
+
   const fontCss = op.font
     .map((f) => `@font-face{font-family:'${f.famiglia.replace(/['\\]/g, "")}';src:url("${sicuro(f.url)}") format("${f.formato}");font-weight:${f.peso};font-display:block}`)
     .join("\n");
@@ -174,6 +181,7 @@ html,body{margin:0;background:${sfondo}}
 .ac-strato video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ac-strato img{max-width:100%;max-height:100%;display:block}
 .ac-testo{display:block;max-width:${Math.round(W * 0.9)}px;white-space:pre-wrap;overflow-wrap:break-word;margin:0}
+${sott.css}
 </style>
 </head>
 <body>

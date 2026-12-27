@@ -1,13 +1,79 @@
 // Il pannello del parlato: leggo quello che e' stato detto, correggo le parole, taglio dal testo.
 // Il testo della trascrizione e' sempre e solo testo: qui viene mostrato, mai eseguito.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { NOMI_RITMI, RITMI, pezziDi, presente, proposte, rimetti, sulVideo, trattiSulVideo, trattoDelleParole, unisci, type Proposta, type Ritmo } from "../../core/parlato";
+import { NOMI_RITMI, RITMI, comandiTaglio, pezziDi, presente, proposte, rimetti, sulVideo, trattiSulVideo, trattoDelleParole, unisci, type Proposta, type Ritmo } from "../../core/parlato";
 import type { StatoParlato } from "../../core/protocollo";
+import { STILI_SOTTOTITOLI, type Sottotitoli } from "../../core/schema";
+import { ASPETTI, cartelli, sottotitoliPredefiniti } from "../../core/sottotitoli";
 import { Icona } from "./Icona";
-import { annullaLavoro, avvisa, comando, nuovoGruppo, parlatoImposta, parlatoScarica, parlatoStato, parlatoTrascrivi, useStato, vaiAlPunto } from "./stato";
+import { annullaLavoro, avvisa, comando, nuovoGruppo, parlatoImposta, parlatoScarica, parlatoStato, parlatoTrascrivi, scriviSrt, useStato, vaiAlPunto } from "./stato";
 
 const sec = (ms: number): string => `${(ms / 1000).toFixed(1).replace(".", ",")} s`;
 const NOMI_MOTIVI: Record<Proposta["motivo"], string> = { pausa: "pause", esitazione: "esitazioni", ripetizione: "ripetizioni", "falsa partenza": "false partenze" };
+
+/** La scheda dei sottotitoli: si accendono, si sceglie lo stile e si esporta il file SRT. */
+function SchedaSottotitoli({ media }: { media: string }) {
+  const doc = useStato((s) => s.progetto!.doc);
+  const fotogramma = useStato((s) => s.fotogramma);
+  const s = doc.sottotitoli?.media === media ? doc.sottotitoli : null;
+  const lista = useMemo(() => cartelli(doc), [doc]);
+  const [srt, setSrt] = useState<string | null>(null);
+  const ultimo = useRef<{ campo: string; gruppo: string }>({ campo: "", gruppo: "" });
+
+  /** Ogni ritocco allo stesso comando (trascinare un cursore, provare gli stili) sta in un solo Annulla. */
+  function cambia(campo: string, modifica: Partial<Sottotitoli>): void {
+    if (ultimo.current.campo !== campo) ultimo.current = { campo, gruppo: nuovoGruppo() };
+    void comando({ tipo: "imposta_sottotitoli", sottotitoli: { ...(s ?? sottotitoliPredefiniti(media)), ...modifica } }, ultimo.current.gruppo);
+  }
+  async function accendi(si: boolean): Promise<void> {
+    ultimo.current = { campo: "", gruppo: "" };
+    const nuovi = si ? sottotitoliPredefiniti(media) : null;
+    if ((await comando({ tipo: "imposta_sottotitoli", sottotitoli: nuovi })) === null || !nuovi) return;
+    // porto la testina su un cartello, cosi' si vede subito come stanno
+    const c = cartelli({ ...doc, sottotitoli: nuovi });
+    if (c.length && !c.some((x) => fotogramma >= x.da && fotogramma < x.a)) vaiAlPunto(null, Math.round((c[0]!.da + c[0]!.a) / 2));
+  }
+
+  return (
+    <div className="sottotitoli">
+      <label className="riga-spunta"><input type="checkbox" checked={!!s} onChange={(e) => void accendi(e.target.checked)} /> Mostra i sottotitoli nel video</label>
+      {s && (
+        <>
+          <div className="sottotitoli-stili" role="radiogroup" aria-label="Stile dei sottotitoli">
+            {STILI_SOTTOTITOLI.map((st) => (
+              <button key={st} role="radio" aria-checked={s.stile === st} className={s.stile === st ? "stile scelto" : "stile"}
+                onClick={() => cambia("stile", { stile: st, maiuscole: ASPETTI[st].maiuscole })}>{ASPETTI[st].nome}</button>
+            ))}
+          </div>
+          <div className="sottotitoli-riga">
+            <span>Righe</span>
+            <div className="interruttore" role="group" aria-label="Righe">
+              <button aria-pressed={s.righe === 1} onClick={() => cambia("righe", { righe: 1 })}>Una</button>
+              <button aria-pressed={s.righe === 2} onClick={() => cambia("righe", { righe: 2 })}>Due</button>
+            </div>
+            <label className="riga-spunta"><input type="checkbox" checked={s.maiuscole} onChange={(e) => cambia("maiuscole", { maiuscole: e.target.checked })} /> MAIUSCOLE</label>
+          </div>
+          <label className="campo"><span>Altezza nel video</span>
+            <input type="range" min={0.1} max={0.9} step={0.01} value={s.posizione} aria-label="Altezza nel video" onChange={(e) => cambia("posizione", { posizione: Number(e.target.value) })} />
+          </label>
+          <label className="campo"><span>Grandezza</span>
+            <input type="range" min={0.6} max={1.6} step={0.05} value={s.grandezza} aria-label="Grandezza" onChange={(e) => cambia("grandezza", { grandezza: Number(e.target.value) })} />
+          </label>
+          <div className="sottotitoli-riga">
+            <label className="colore"><input type="color" value={s.colore} onChange={(e) => cambia("colore", { colore: e.target.value.toUpperCase() })} /> Testo</label>
+            <label className="colore"><input type="color" value={s.accento} onChange={(e) => cambia("accento", { accento: e.target.value.toUpperCase() })} /> Parola che si sente</label>
+          </div>
+          <p className="parlato-nota">{lista.length} cartelli. Seguono da soli i tagli e le correzioni. Per nasconderli senza perderli usa l'occhio della traccia Sottotitoli.</p>
+        </>
+      )}
+      <div className="sottotitoli-riga">
+        <button className="tasto piccolo scuro" onClick={() => void scriviSrt(media).then((r) => { if (r) { setSrt(r.percorso); avvisa(`File SRT scritto: ${r.cartelli} cartelli.`, "Lo trovi nella cartella delle esportazioni del progetto.", "info"); } })}>Esporta il file SRT</button>
+        {srt && <button className="tasto piccolo scuro" onClick={() => void window.apex.mostraNelFinder(srt)}><Icona nome="cartella" misura={14} /> Mostra nel Finder</button>}
+      </div>
+      <p className="parlato-nota">Con i sottotitoli accesi, il file SRT viene scritto anche accanto a ogni video esportato.</p>
+    </div>
+  );
+}
 
 export function Parlato() {
   const aperto = useStato((s) => s.parlatoAperto);
@@ -21,6 +87,7 @@ export function Parlato() {
   const [scelta, setScelta] = useState<[number, number] | null>(null); // parole scelte (indici)
   const [correggo, setCorreggo] = useState<number | null>(null);
   const [dizionario, setDizionario] = useState("");
+  const [scheda, setScheda] = useState<"testo" | "sottotitoli">("testo");
   const campo = useRef<HTMLInputElement>(null);
 
   // i file con del parlato: video con audio, e audio messi sulla traccia Voce (non le frasi registrate scena per scena)
@@ -72,15 +139,16 @@ export function Parlato() {
   }, [parole, ciSono, pezzi, fps, fotogramma]);
 
   if (!aperto || !doc) return null;
+  // la coda vuota: dopo i tagli il parlato finisce prima del video (succede quando il progetto e' nato piu' lungo del girato)
+  const fineClip = doc ? Object.values(doc.clip).reduce((m, c) => Math.max(m, c.inizio + c.durata), 0) : 0;
+  const coda = doc && fineClip > 0 ? doc.impostazioni.durata - fineClip : 0;
   const chiudi = (): void => useStato.setState({ parlatoAperto: false });
 
   /** Toglie dal video dei tratti di sorgente (ms), dal fondo verso l'inizio, in un solo Annulla. */
   async function taglia(tratti: ReadonlyArray<readonly [number, number]>): Promise<void> {
     if (!doc || !media) return;
-    const sulTempo = unisci(tratti).flatMap(([da, a]) => trattiSulVideo(pezziDi(doc, media.id), da, a, fps)).sort((x, y) => y[0] - x[0]);
-    if (!sulTempo.length) return;
     const gruppo = nuovoGruppo();
-    for (const [da, a] of sulTempo) if ((await comando({ tipo: "togli_tratto", da, a }, gruppo)) === null) return;
+    for (const c of comandiTaglio(doc, media.id, tratti)) if ((await comando(c, gruppo)) === null) return;
   }
 
   async function tagliaScelte(): Promise<void> {
@@ -169,6 +237,14 @@ export function Parlato() {
       )}
 
       {media && parole && (
+        <div className="interruttore parlato-schede" role="tablist" aria-label="Cosa vuoi fare">
+          <button role="tab" aria-selected={scheda === "testo"} aria-pressed={scheda === "testo"} onClick={() => setScheda("testo")}>Testo e tagli</button>
+          <button role="tab" aria-selected={scheda === "sottotitoli"} aria-pressed={scheda === "sottotitoli"} onClick={() => setScheda("sottotitoli")}>Sottotitoli</button>
+        </div>
+      )}
+      {media && parole && scheda === "sottotitoli" && <SchedaSottotitoli media={media.id} />}
+
+      {media && parole && scheda === "testo" && (
         <>
           <div className="parlato-pulizia">
             <label className="campo"><span>Ritmo</span>
@@ -191,6 +267,13 @@ export function Parlato() {
                 </li>
               ))}
             </ul>
+          )}
+
+          {coda > doc.impostazioni.fps / 2 && (
+            <div className="parlato-coda" role="status">
+              <span>Dopo l'ultima clip restano {sec((coda / doc.impostazioni.fps) * 1000)} vuoti: verrebbero esportati.</span>
+              <button className="tasto piccolo scuro" onClick={() => void comando({ tipo: "imposta_progetto", modifiche: { durata: fineClip } }, nuovoGruppo())}>Fai finire il video qui</button>
+            </div>
           )}
 
           <div className="parlato-testo" role="group" aria-label="Trascrizione">

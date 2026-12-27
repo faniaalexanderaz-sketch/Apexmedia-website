@@ -168,6 +168,8 @@ export async function parlatoTrascrivi(media: string): Promise<boolean> {
   return (await esegui<{ lavoro: string }>({ tipo: "parlato.trascrivi", media })) !== null;
 }
 
+export const scriviSrt = (media?: string): Promise<{ percorso: string; cartelli: number } | null> => esegui<{ percorso: string; cartelli: number }>({ tipo: "sottotitoli.srt", ...(media ? { media } : {}) });
+
 export const annullaLavoro = (lavoro: string): Promise<unknown> => esegui({ tipo: "lavoro.annulla", lavoro });
 
 export async function aggiornaElenco(): Promise<void> {

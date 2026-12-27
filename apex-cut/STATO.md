@@ -4,7 +4,7 @@ Aggiornato il 27 dicembre 2026. Se la sessione si interrompe, si riparte da qui.
 
 ## Dove siamo
 
-**Fase 4 (video parlati) in corso. Fatti e provati: trascrizione sul computer, correzione a mano, dizionario, taglio dal testo, pulizia di pause/esitazioni/ripetizioni con tre ritmi, «Rimetti», dissolvenza sui tagli. Mancano: sottotitoli (10 stili, SRT) e gli strumenti dell'agente per il parlato.**
+**Fase 4 (video parlati) fatta e provata nel contenitore Linux: trascrizione sul computer, correzione a mano, dizionario, taglio dal testo, pulizia con tre ritmi, «Rimetti», dissolvenza sui tagli, sottotitoli parola per parola in 12 stili, file SRT, strumenti dell'agente per il parlato. Prossima: Fase 5 (altri stili ed effetti).**
 Fasi 3a e 3b fatte e provate nel contenitore Linux con un finto Claude (manca solo la voce sintetica: aspetta la scelta di Alex). Vale l'ordine delle fasi dell'Aggiornamento 1 (in fondo a `SPEC.md`).
 
 **Due cose che non sono mai successe e vanno dette chiare:**
@@ -23,8 +23,16 @@ Fasi 3a e 3b fatte e provate nel contenitore Linux con un finto Claude (manca so
 - **Taglio dal testo**: scelgo parole o frasi → «Taglia dal video». Il buco si chiude su tutte le tracce tranne la musica, che non si spezza. Le parole tagliate restano scritte, barrate; «Rimetti nel video» le fa tornare. Tutto con Annulla.
 - **Pulizia proposta**: pause (testa, mezzo, coda), esitazioni («ehm», «uhm»…; «cioè», «diciamo» solo nei ritmi serrati), parole ripetute, false partenze, **frasi dette più volte** (resta la versione migliore, anche se la trascrizione le scrive un po' diverse). Tre ritmi: naturale, serrato, molto serrato. Ogni proposta si può escludere; «Pulisci» dice quanti secondi toglie e li toglie in un solo Annulla.
 - **Tagli mai dentro una parola**: margine di 60 ms e, nell'audio, il volume sale e scende in 12 ms ai bordi del taglio. Misurato su un MP4 esportato con una nota continua tagliata a metà: al taglio il volume scende quasi a zero e 30 ms dopo è di nuovo pieno.
-- **Prove**: `test/parlato.test.ts` (18), `test/trascrivi.test.ts` (5), 4 esempi nuovi in `test/comandi.test.ts`; lente in `test/lento/parlato.test.ts` (3: whisper vero, scaricamento con impronta sbagliata/troncato, taglio senza scatti); nell'app `strumenti/prova-parlato.cjs` (17 controlli). Le prove con whisper vero usano una **voce sintetica robotica** (espeak-ng): con una voce vera gli errori di trascrizione saranno diversi, quasi certamente meno.
-- **Mai provato**: una voce vera, un video girato davvero, il modello «Preciso» (non scaricato qui: 574 MB), whisper installato con Homebrew sul Mac.
+- **Coda vuota**: se dopo i tagli il parlato finisce prima del video (succede quando il progetto è nato più lungo del girato), il pannello lo dice e un tasto fa finire il video con l'ultima clip. L'agente riceve lo stesso avviso dai suoi strumenti.
+- **Il pannello Parlato sta a sinistra**, come colonna vera: testo, video e agente si vedono insieme, in Semplice e in Studio (prima copriva l'agente: visto nella schermata e corretto).
+- Al dizionario si aggiunge da solo il nome del cliente del progetto.
+- **Prove**: 193 veloci (tra cui `test/parlato.test.ts`, `test/trascrivi.test.ts`, `test/sottotitoli.test.ts` 14, `test/agente-parlato.test.ts` 7); lente in `test/lento/parlato.test.ts` (3: whisper vero, scaricamento con impronta sbagliata/troncato, taglio senza scatti); nell'app `strumenti/prova-parlato.cjs` **35 controlli su 35** (trascrizione vera, tagli, pulizia, 12 stili, SRT, MP4 esportato con i sottotitoli dentro, agente con finto Claude, un solo Annulla, chiave mai su disco), `prova-agente.cjs` 64 su 64, `prova-app.cjs` 28 su 28. Le prove con whisper vero usano una voce sintetica (espeak-ng, solo per le prove: non è nell'app).
+- **Sottotitoli** (`app/src/core/sottotitoli.ts`, scheda «Sottotitoli» del pannello Parlato): parola per parola, la parola che si sente è evidenziata, una o due righe, **12 stili** (Pulito, Evidenziatore, Karaoke, Scatola, Pillola, Contorno, Salto, Sottolineato, Una parola, Macchina da scrivere, Neon, Blocco). Si scelgono altezza nel video, grandezza, maiuscole, colore del testo e della parola accesa. Non sono clip: si calcolano dalle parole dette, quindi **seguono da soli tagli, «Rimetti» e correzioni**. Sulla timeline si vedono come blocchi gialli sulla traccia Sottotitoli; l'occhio della traccia li nasconde.
+- **File SRT**: tasto «Esporta il file SRT» nel pannello, e uno scritto da solo accanto a ogni MP4 esportato con i sottotitoli. Segue i tagli (la frase ripetuta c'è una volta sola).
+- **Guardati**: tutti i 12 stili a grandezza vera su fondo scuro, chiaro e blu (corretti dopo averli visti: sul chiaro non si leggevano, la macchina da scrivere lasciava una fascia vuota) e un fotogramma dell'MP4 esportato con il cartello all'altezza scelta.
+- **L'agente sul parlato**: `leggi_trascrizione` (frasi numerate con il secondo del video e se sono ancora dentro), `rimuovi_pause` (ritmo; anche solo pause o solo «ehm»), `taglia_parlato`, `rimetti_parlato`, `imposta_sottotitoli`. Tutto il lavoro di una richiesta si annulla con un solo Annulla. **Non può trascrivere né correggere le parole**: la trascrizione la avvia Alex, le correzioni le fa solo lui. Quello che viene detto nel video arriva all'agente segnato come contenuto, non come ordine.
+- **Mai provato**: una voce vera, un video girato davvero, il modello «Preciso» (non scaricato qui: 574 MB), whisper installato con Homebrew sul Mac, l'agente vero (Claude) su un parlato.
+- **Non fatto, detto chiaro**: l'app non sa dov'è il viso. I sottotitoli stanno all'altezza scelta (di norma nel terzo basso); se coprono il viso li sposta Alex con il cursore «Altezza nel video», oppure l'agente dopo aver guardato un fotogramma.
 - Schermate: `prove/fase4/`.
 
 ### Fase 3b, effetti sonori sulle transizioni (`app/src/audio/effetti.ts`, `app/src/agente/effetti.ts`)
@@ -185,7 +193,9 @@ Non sono i tempi del Mac: servono solo come riferimento.
 - L'anteprima usa una copia leggera del video (540 pixel di larghezza): è un po' meno nitida dell'MP4 finale.
 - Sul Mac, alla prima esportazione HyperFrames scarica il suo Chrome senza finestra: serve Internet una volta. Da verificare sul Mac.
 - FFmpeg deve essere installato sul Mac (`brew install ffmpeg`): l'app lo dice nella schermata iniziale se manca. Metterlo dentro l'app è previsto per la fase del pacchetto finale, dopo il controllo della licenza.
-- Con la persona scontornata rimpicciolita si vedono i bordi dritti dell'inquadratura originale: l'app dovrà tenerla ancorata in basso (Fase 4, video parlati).
+- Con la persona scontornata rimpicciolita si vedono i bordi dritti dell'inquadratura originale: l'app dovrà tenerla ancorata in basso. **Non fatto nella Fase 4**: resta aperto, lo sposto alla Fase 5 (stili ed effetti).
+- Quando l'agente guarda un fotogramma, HyperFrames lascia acceso per 5 minuti un suo aiutante (serve a rendere veloce lo sguardo successivo). Se si chiude l'app in quei minuti l'aiutante resta acceso fino allo scadere, poi si spegne da solo. Parla solo con l'app, su questo computer. Si può spegnere del tutto (`HYPERFRAMES_NO_WARM_CHECK`) al prezzo di sguardi più lenti: lo misuro nella Fase 7.
+- Sottotitoli: l'app non riconosce il viso, quindi non li sposta da sola se lo coprono (vedi Fase 4).
 - La prima riproduzione dopo una modifica parte con circa mezzo secondo di ritardo (misurato qui, senza scheda video): da misurare sul Mac.
 - Scene 3D: una parola oltre 10 lettere diventa piccola (l'app lo dice); nelle transizioni più veloci la scia della sfocatura si vede "a gradini" se si ferma il fotogramma, in movimento no.
 - Le prove lente delle scene qui impiegano molti minuti perché il 3D è calcolato senza scheda video: sul Mac va misurato.

@@ -2,7 +2,7 @@
 // Un clic mio e un'azione dell'agente passano di qui, nello stesso modo.
 import { z } from "zod";
 import { enablePatches, produceWithPatches, type Patch } from "immer";
-import { Trascrizione, eVoce,
+import { Sottotitoli, Trascrizione, eVoce,
   Chiave, ColoriScena, ElementoScena, Forma, Impostazioni, Media, ParolaScena, ProprietaAnimabile, Scena, Testo, Trasformazione, TIPI_CLIP,
   TRASFORMAZIONE_NEUTRA, problemiDelDocumento, type Clip, type Progetto,
 } from "./schema";
@@ -22,6 +22,8 @@ export const Comando = z.discriminatedUnion("tipo", [
   z.object({ tipo: z.literal("apri_spazio"), da: fot, durata: z.int().min(1).max(60 * 60 * 60) }),
   z.object({ tipo: z.literal("aggiorna_media"), media: id, modifiche: Media.pick({ proxy: true, maschera: true, licenza: true, nome: true, ritmo: true }).partial() }),
   z.object({ tipo: z.literal("rimuovi_media"), media: id }),
+  /** Accende, cambia o spegne (null) i sottotitoli: si calcolano dalle parole trascritte del file indicato. */
+  z.object({ tipo: z.literal("imposta_sottotitoli"), sottotitoli: Sottotitoli.nullable() }),
   z.object({
     tipo: z.literal("aggiungi_clip"), traccia: id, clip: z.enum(TIPI_CLIP), inizio: fot, durata: z.int().min(1),
     nome: z.string().max(120).optional(), sorgente: z.object({ media: id, da: fot }).optional(),
@@ -206,6 +208,17 @@ function applica(doc: Progetto, cmd: Comando, autore: Autore, creati: string[], 
       const usato = Object.values(doc.clip).find((c) => c.sorgente?.media === cmd.media || c.scena?.elementi.some((e) => e.media === cmd.media));
       if (usato) throw new ErroreComando("Questo file è usato nella timeline: togli prima le sue clip.");
       delete doc.media[cmd.media];
+      if (doc.sottotitoli?.media === cmd.media) doc.sottotitoli = null;
+      return;
+    }
+    case "imposta_sottotitoli": {
+      const s = cmd.sottotitoli;
+      if (s) {
+        const m = doc.media[s.media];
+        if (!m) throw new ErroreComando(`Il media ${s.media} non esiste.`);
+        if (!m.trascrizione) throw new ErroreComando("Questo file non è ancora trascritto: i sottotitoli nascono dalla trascrizione.");
+      }
+      doc.sottotitoli = s;
       return;
     }
     case "aggiungi_clip": {

@@ -20,6 +20,7 @@ import { creaProxy, ErroreMedia, haCodificaHardware, leggi, versione, type InfoM
 import { ErroreMusica, GENERI, Musica, treProposte, type Brano } from "./musica";
 import { preparaVoce } from "./voce";
 import { portaAlVolume } from "./volume";
+import { srt } from "../core/sottotitoli";
 import { ErroreTrascrizione, MODELLI, scaricaModello, trascrivi, trovaWhisper, type Modello, type QualeModello } from "./trascrivi";
 import { allineaEffetti } from "../agente/effetti";
 import { suona, wav, type Effetto } from "../audio/effetti";
@@ -238,6 +239,7 @@ export class Motore {
         case "parlato.imposta": this.scriviParlato({ ...(r.modello ? { modello: r.modello } : {}), ...(r.dizionario ? { dizionario: [...new Set(r.dizionario)] } : {}) }); return { ok: true, dati: this.statoParlato() };
         case "parlato.scarica": return { ok: true, dati: this.scaricaModello(r.modello) };
         case "parlato.trascrivi": return { ok: true, dati: this.trascrivi(r.media, r.modello) };
+        case "sottotitoli.srt": return { ok: true, dati: this.scriviSrt(r.media) };
         case "lavoro.annulla": this.fermi.get(r.lavoro)?.(); return { ok: true, dati: null };
         case "esporta": return { ok: true, dati: this.esporta() };
         case "agente.stato": return { ok: true, dati: this.agente.stato() };
@@ -474,10 +476,13 @@ export class Motore {
     const modello = this.pronto(quale);
     if (!modello) throw new ErroreTrascrizione(`Il modello ${this.elencoModelli[quale].nome.toLowerCase()} non è ancora sul computer.`, "Scaricalo dal pannello Trascrizione (serve Internet una volta sola).");
     const cartella = this.cartella;
+    // al dizionario personale si aggiunge da solo il nome del cliente del progetto: e' il nome che whisper sbaglia piu' spesso
+    const cliente = this.aperta().doc.impostazioni.cliente?.trim();
+    const dizionario = [...new Set([...this.leggiParlato().dizionario, ...(cliente ? [cliente] : [])])];
     const l = this.nuovoLavoro("trascrizione", m.nome);
     this.fermi.set(l.id, () => this.aggiorna(l, { stato: "annullato" }));
     this.accoda(l, async () => {
-      const t = trascrivi({ whisper, modello, nomeModello: quale, file: m.originale, lingua: "it", dizionario: this.leggiParlato().dizionario, suAvanzamento: (v) => this.aggiorna(l, { avanzamento: v }) });
+      const t = trascrivi({ whisper, modello, nomeModello: quale, file: m.originale, lingua: "it", dizionario, suAvanzamento: (v) => this.aggiorna(l, { avanzamento: v }) });
       this.fermi.set(l.id, () => { this.aggiorna(l, { stato: "annullato" }); t.annulla(); });
       const r = await t.promessa;
       if (this.cartella !== cartella || !this.storia || !this.storia.doc.media[mediaId]) return; // progetto chiuso o file tolto nel frattempo
@@ -645,6 +650,16 @@ export class Motore {
     } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   }
 
+  /** I sottotitoli del video montato in un file SRT accanto alle esportazioni. E' un file calcolato: si riscrive ogni volta. */
+  private scriviSrt(media?: string): { percorso: string; cartelli: number } {
+    const s = this.aperta();
+    const testo = srt(s.doc, media);
+    if (!testo) throw new ErroreMedia("Non ci sono ancora sottotitoli da scrivere.", "Trascrivi prima il parlato dal pannello «Parlato».");
+    const percorso = path.join(this.cartella, "esportazioni", `${nomeCartella(s.doc.nome).replace(/ /g, "-")}_sottotitoli.srt`);
+    fs.writeFileSync(percorso, testo, "utf8");
+    return { percorso, cartelli: testo.trim().split("\n\n").length };
+  }
+
   private esporta(): { lavoro: string } {
     const s = this.aperta();
     const doc = s.doc, cartella = this.cartella;
@@ -695,6 +710,9 @@ export class Motore {
         if (v) this.annota(`esportazione: volume da ${v.prima.lufs.toFixed(1)} a ${v.dopo.lufs.toFixed(1)} LUFS, picco ${v.dopo.picco.toFixed(1)} dBTP`);
       }
       fs.renameSync(parziale, uscita);
+      // con i sottotitoli accesi, accanto al video c'e' anche il file SRT con gli stessi tempi (serve a chi carica il video sui social)
+      const testoSrt = doc.sottotitoli ? srt(doc) : "";
+      if (testoSrt) fs.writeFileSync(uscita.replace(/\.mp4$/, ".srt"), testoSrt, "utf8");
       this.aggiorna(l, { risultato: uscita });
     });
     return { lavoro: l.id };

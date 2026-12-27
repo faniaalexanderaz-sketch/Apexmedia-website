@@ -59,6 +59,8 @@ export const Richiesta = z.discriminatedUnion("tipo", [
   z.object({ tipo: z.literal("parlato.stato") }),
   z.object({ tipo: z.literal("parlato.imposta"), modello: z.enum(["veloce", "preciso"]).optional(), dizionario: z.array(z.string().trim().min(1).max(60)).max(200).optional() }),
   z.object({ tipo: z.literal("parlato.scarica"), modello: z.enum(["veloce", "preciso"]) }),
+  /** Scrive i sottotitoli in un file SRT nella cartella delle esportazioni. */
+  z.object({ tipo: z.literal("sottotitoli.srt"), media: z.string().regex(/^m\d+$/).optional() }),
   z.object({ tipo: z.literal("parlato.trascrivi"), media: z.string().regex(/^m\d+$/), modello: z.enum(["veloce", "preciso"]).optional() }),
 ]);
 export type Richiesta = z.infer<typeof Richiesta>;

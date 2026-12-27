@@ -103,7 +103,7 @@ export function Editor() {
   }, []);
 
   return (
-    <div className={`editor modo-${modo}${presentazione ? " presentazione" : ""}`}>
+    <div className={`editor modo-${modo}${presentazione ? " presentazione" : ""}${parlatoAperto ? " con-parlato" : ""}`}>
       <header className="barra-alta">
         <button className="tasto piccolo scuro" onClick={() => void chiudiProgetto()} title="Torna ai progetti"><Icona nome="casa" misura={14} /> Progetti</button>
         <h1 className="titolo-progetto">{nome}</h1>

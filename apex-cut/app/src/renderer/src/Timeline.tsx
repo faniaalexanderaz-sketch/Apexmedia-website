@@ -1,6 +1,7 @@
 // Timeline: 12 tracce, testina, clip da spostare, accorciare, tagliare.
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Clip, Progetto, Traccia } from "../../core/schema";
+import { cartelli } from "../../core/sottotitoli";
 import type { RuoloCursore } from "../../agente/strumenti";
 import { COLORE_RUOLO, lavora } from "./Agente";
 import { Icona } from "./Icona";
@@ -58,6 +59,8 @@ export function Timeline() {
   const fps = doc.impostazioni.fps;
   const durata = doc.impostazioni.durata;
 
+  // i sottotitoli non sono clip: si calcolano dalle parole dette. Qui si vedono soltanto.
+  const sottotitoli = useMemo(() => cartelli(doc), [doc]);
   const ultimaFine = useMemo(() => Object.values(doc.clip).reduce((m, c) => Math.max(m, c.inizio + c.durata), 0), [doc.clip]);
   const totale = Math.max(durata, ultimaFine) + fps * 2;
   const larghezza = Math.ceil(totale * zoom);
@@ -202,6 +205,11 @@ export function Timeline() {
             {doc.tracce.map((t) => (
               <div key={t.id} className={`pista${t.bloccata ? " bloccata" : ""}${(eAudio(t) ? t.muta : t.nascosta) ? " spenta" : ""}`} style={{ height: ALTEZZA }}
                 onPointerDown={(e) => { if (e.target === e.currentTarget) useStato.setState({ selezione: null }); }}>
+                {t.tipo === "sottotitoli" && sottotitoli.map((c, i) => (
+                  <div key={i} className="cartello" style={{ left: c.da * zoom, width: Math.max(2, (c.a - c.da) * zoom - 1) }} title={c.righe.map((r) => r.map((w) => w.t).join(" ")).join(" / ")}>
+                    <span className="clip-nome">{c.righe.map((r) => r.map((w) => w.t).join(" ")).join(" ")}</span>
+                  </div>
+                ))}
                 {(perTraccia.get(t.id) ?? []).map((c) => {
                   const b = bozza?.clip === c.id ? bozza : c;
                   return (

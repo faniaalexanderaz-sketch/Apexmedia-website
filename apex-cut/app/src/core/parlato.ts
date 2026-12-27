@@ -105,11 +105,13 @@ function somiglianza(a: string[], b: string[]): number {
  * Cosa si puo' togliere dal parlato con questo ritmo. Sono proposte: decido io quali applicare,
  * e ogni taglio resta recuperabile. `fine` e' la durata del file in ms.
  */
-export function proposte(parole: ReadonlyArray<Parola>, ritmo: Ritmo, fine: number): Proposta[] {
+export function proposte(parole: ReadonlyArray<Parola>, ritmo: Ritmo, fine: number, solo?: ReadonlySet<Motivo>): Proposta[] {
   const out: Proposta[] = [];
   if (!parole.length) return out;
   const via = new Set<number>(); // parole gia' tolte da una proposta
   const togli = (motivo: Motivo, i: number, j: number): void => {
+    // un tipo di taglio non richiesto non si propone e non "copre" gli altri: l'«ehm» dentro una frase ripetuta resta da togliere
+    if (solo && !solo.has(motivo)) return;
     for (let k = i; k <= j; k++) via.add(k);
     const [da, a] = trattoDelleParole(parole, i, j, fine);
     if (a > da) out.push({ motivo, da, a, parole: [i, j], testo: testoDi(parole, i, j) });
@@ -178,7 +180,7 @@ export function proposte(parole: ReadonlyArray<Parola>, ritmo: Ritmo, fine: numb
     if (taglioA - taglioDa < 40 || out.some((o) => o.da < taglioA && o.a > taglioDa)) return;
     out.push({ motivo: "pausa", da: Math.round(taglioDa), a: Math.round(taglioA), parole: null, testo: `${((taglioA - taglioDa) / 1000).toFixed(1).replace(".", ",")} s di silenzio` });
   };
-  if (restano.length) {
+  if (restano.length && (!solo || solo.has("pausa"))) {
     pausa(0, restano[0]!.p.da, regola.testa, "testa");
     for (let k = 0; k + 1 < restano.length; k++) {
       // solo tra parole vicine: se in mezzo ho tolto parole, la pausa la decide gia' quel taglio
@@ -268,4 +270,11 @@ export function rimetti(doc: Progetto, media: string, ms: number): Array<
   if (n < 1) return null;
   const daAllungare = tutte.filter((c) => c.inizio === qui && c.sorgente!.da === dopo.da);
   return [{ tipo: "apri_spazio", da: qui, durata: n }, ...daAllungare.map((c) => ({ tipo: "ridimensiona_clip" as const, clip: c.id, lato: "inizio" as const, fotogramma: qui }))];
+}
+
+/** I comandi per togliere dal video dei tratti del file (ms): dal fondo verso l'inizio, cosi' i tempi non si spostano sotto i piedi. */
+export function comandiTaglio(doc: Progetto, media: string, tratti: ReadonlyArray<readonly [number, number]>): Array<{ tipo: "togli_tratto"; da: number; a: number }> {
+  const pezzi = pezziDi(doc, media), fps = doc.impostazioni.fps;
+  const sulTempo = unisci(tratti).flatMap(([da, a]) => trattiSulVideo(pezzi, da, a, fps));
+  return unisci(sulTempo).sort((x, y) => y[0] - x[0]).map(([da, a]) => ({ tipo: "togli_tratto" as const, da, a }));
 }

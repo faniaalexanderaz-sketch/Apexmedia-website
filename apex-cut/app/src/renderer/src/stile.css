@@ -416,8 +416,16 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .92em; }
 .voce-leggio kbd { margin-left: 8px; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,.18); font: inherit; font-size: 11px; font-weight: 500; }
 
 /* ---------- Parlato: trascrizione e tagli dal testo ---------- */
-.banco { position: relative; }
-.parlato { position: absolute; top: 0; right: 0; bottom: 0; z-index: 6; width: min(440px, 100%); display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 0; background: var(--piano); border-left: 1px solid var(--linea); box-shadow: -12px 0 28px rgba(0,0,0,.35); overflow-y: auto; }
+/* Il pannello sta a sinistra, come colonna vera: testo, video e agente si vedono insieme (prima copriva l'agente). */
+.parlato { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 0; min-width: 0; min-height: 0; background: var(--piano); border-right: 1px solid var(--linea); overflow-y: auto; }
+.editor.con-parlato .banco { grid-template-columns: 400px minmax(0, 1fr) 340px; }
+.editor.con-parlato .banco > .libreria, .editor.con-parlato .banco > .ispettore { display: none; }
+.editor.con-parlato .banco > .parlato { order: -1; }
+.editor.modo-semplice.con-parlato { grid-template-columns: 400px minmax(0, 1fr) 400px; }
+.editor.modo-semplice.con-parlato > .banco > .parlato { grid-column: 1; grid-row: 2; order: 0; }
+.editor.modo-semplice.con-parlato > .banco > .anteprima { grid-column: 2; grid-row: 2; }
+.editor.modo-semplice.con-parlato > .banco > .agente { grid-column: 3; grid-row: 2 / 4; }
+.editor.modo-semplice.con-parlato > .timeline { grid-column: 1 / 3; grid-row: 3; }
 .parlato header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .parlato h2 { font-size: 16px; }
 .parlato header p { margin: 3px 0 0; color: var(--tenue); font-size: 12px; line-height: 1.35; }
@@ -452,3 +460,22 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .92em; }
 .parlato-testo .parola.scelta { background: rgba(255,216,77,.28); color: #fff; }
 .parola-campo { padding: 1px 4px; border: 1px solid var(--giallo); border-radius: 4px; background: #111; color: #fff; font: inherit; }
 .parlato footer { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0 14px; background: var(--piano); border-top: 1px solid var(--linea); }
+.parlato-schede { align-self: flex-start; }
+.sottotitoli { display: flex; flex-direction: column; gap: 12px; padding-bottom: 16px; }
+.riga-spunta { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+.sottotitoli-stili { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.sottotitoli-stili .stile { padding: 9px 6px; border: 1px solid var(--linea); border-radius: 8px; background: var(--rialzo); color: var(--testo); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.sottotitoli-stili .stile:hover { border-color: #555; }
+.sottotitoli-stili .stile.scelto { border-color: var(--viola-chiaro); background: rgba(91,46,255,.22); color: #fff; }
+.sottotitoli-stili .stile:focus-visible { outline: 2px solid var(--giallo); outline-offset: 1px; }
+.sottotitoli-riga { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 13px; }
+.sottotitoli .campo { margin: 0; }
+.sottotitoli .colore { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.sottotitoli .colore input { width: 30px; height: 24px; padding: 0; border: 1px solid var(--linea); border-radius: 4px; background: none; }
+
+/* i cartelli dei sottotitoli sulla timeline: si guardano, non si spostano (seguono le parole dette) */
+.cartello { position: absolute; top: 5px; bottom: 5px; border-radius: 3px; background: rgba(255, 216, 77, .2); box-shadow: inset 0 0 0 1px rgba(255, 216, 77, .55); color: #F6F5F1; font-size: 10px; display: flex; align-items: center; padding: 0 5px; overflow: hidden; pointer-events: none; }
+.pista.spenta .cartello { opacity: .35; }
+.parlato-coda { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; background: rgba(255, 216, 77, .1); box-shadow: inset 0 0 0 1px rgba(255, 216, 77, .4); font-size: 12px; line-height: 1.35; }
+.parlato-coda span { flex: 1; }
+.parlato-coda .tasto { white-space: nowrap; }

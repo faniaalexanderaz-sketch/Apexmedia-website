@@ -213,6 +213,33 @@ export const Impostazioni = z.object({
 });
 export type Impostazioni = z.infer<typeof Impostazioni>;
 
+/** Gli stili dei sottotitoli. I dettagli di ognuno stanno in `sottotitoli.ts`. */
+export const STILI_SOTTOTITOLI = [
+  "pulito", "evidenziatore", "karaoke", "scatola", "pillola", "contorno",
+  "salto", "sottolineato", "una_parola", "macchina", "neon", "blocco",
+] as const;
+export type StileSottotitoli = (typeof STILI_SOTTOTITOLI)[number];
+
+/**
+ * I sottotitoli non sono clip: si calcolano dalle parole trascritte di un file e seguono da soli tagli e correzioni.
+ * Qui c'e' solo come devono apparire.
+ */
+export const Sottotitoli = z.object({
+  /** Il file trascritto da cui vengono le parole. */
+  media: idElem,
+  stile: z.enum(STILI_SOTTOTITOLI),
+  righe: z.union([z.literal(1), z.literal(2)]),
+  /** Altezza del centro del testo: 0 in cima, 1 in fondo. */
+  posizione: z.number().min(0.05).max(0.95),
+  /** 1 = grandezza normale dello stile. */
+  grandezza: z.number().min(0.5).max(2),
+  maiuscole: z.boolean(),
+  colore,
+  /** Il colore della parola che si sta dicendo. */
+  accento: colore,
+});
+export type Sottotitoli = z.infer<typeof Sottotitoli>;
+
 export const Progetto = z.object({
   versione: z.literal(VERSIONE_DOCUMENTO),
   id: idElem,
@@ -224,6 +251,7 @@ export const Progetto = z.object({
   tracce: z.array(Traccia),
   clip: z.record(idElem, Clip),
   segnaposti: z.array(Segnaposto),
+  sottotitoli: Sottotitoli.nullable().default(null),
 });
 export type Progetto = z.infer<typeof Progetto>;
 
@@ -257,6 +285,7 @@ export function progettoVuoto(id: string, nome: string): Progetto {
     tracce: TRACCE_PREDEFINITE.map((t, i) => ({ id: `t${i + 1}`, ...t, bloccata: false, muta: false, nascosta: false })),
     clip: {},
     segnaposti: [],
+    sottotitoli: null,
   };
 }
 
@@ -271,6 +300,7 @@ export function problemiDelDocumento(doc: Progetto): string[] {
   const tracce = new Map(doc.tracce.map((t) => [t.id, t]));
   if (tracce.size !== doc.tracce.length) problemi.push("Due tracce hanno lo stesso identificativo.");
   for (const [id, m] of Object.entries(doc.media)) if (m.id !== id) problemi.push(`Media ${id}: identificativo incoerente.`);
+  if (doc.sottotitoli && !doc.media[doc.sottotitoli.media]) problemi.push("I sottotitoli puntano a un file che non c'è più.");
   for (const [id, c] of Object.entries(doc.clip)) {
     if (c.id !== id) problemi.push(`Clip ${id}: identificativo incoerente.`);
     const tr = tracce.get(c.traccia);
