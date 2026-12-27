@@ -105,7 +105,9 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .92em; }
 .palco { display: grid; place-items: center; min-height: 0; overflow: hidden; }
 .tela { position: relative; background: #000; box-shadow: 0 10px 40px rgba(0,0,0,.5); overflow: hidden; }
 .tela .lettore { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.tela .lettore.in-arrivo { visibility: hidden; }
+/* la pagina nuova si prepara dietro quella vecchia, trasparente ma non "nascosta": con visibility:hidden il browser non carica video e scene */
+.tela .lettore { z-index: 2; }
+.tela .lettore.in-arrivo { z-index: 1; opacity: 0; pointer-events: none; }
 .trasporto { display: flex; align-items: center; justify-content: center; gap: 8px; border-top: 1px solid var(--linea); position: relative; }
 .orologio { margin-left: 14px; font: 700 13px/1 ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; }
 .orologio i { font-style: normal; font-weight: 400; color: var(--tenue); }

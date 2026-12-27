@@ -9,7 +9,7 @@ import { createRequire } from "node:module";
 import { Motore } from "../../src/motore/motore";
 import type { Evento, Lavoro, StatoProgetto } from "../../src/core/protocollo";
 import type { Scena } from "../../src/core/schema";
-import { TAVOLOZZE, scenaPredefinita } from "../../src/scena/modelli";
+import { TAVOLOZZE, liberaLaParola, scenaPredefinita } from "../../src/scena/modelli";
 import { TRANSIZIONI } from "../../src/scena/transizioni";
 import { documentoConScene, fotogrammi, immagineDiProva, preparaMotoreScene, radice, scriviCartella } from "./aiuto-scene";
 
@@ -52,13 +52,14 @@ function foglio(file: string, immagini: string[], colonne: number): void {
 function treScene(): Array<{ scena: Scena; durata: number }> {
   const a = scenaPredefinita(11, "Fatture", "I like non pagano le", [], 30);
   a.ambiente = "stanza"; a.colori = { ...TAVOLOZZE[0]!.colori }; a.camera = "orbita";
+  a.elementi = a.elementi.filter((e) => e.z < 0.5); // il primo piano di questa scena lo decido qui sotto: ritaglio ed etichetta
   a.elementi.push({ id: "r1", tipo: "ritaglio", media: "m1", solido: null, testo: null, colore: "#FFFFFF", x: -0.75, y: -1, z: 0.93, scala: 0.75, rotazione: -4, entrata: "sale", ritardo: 6, moto: "ondeggia" });
   a.elementi.push({ id: "t1", tipo: "etichetta", media: null, solido: null, testo: "+38% contatti", colore: "#FFD84D", x: 0.6, y: -0.82, z: 0.9, scala: 0.6, rotazione: -6, entrata: "timbro", ritardo: 20, moto: "ondeggia" });
   const b = scenaPredefinita(22, "Clienti", "Servono persone che diventano", [], 30);
   b.ambiente = "fondale"; b.colori = { ...TAVOLOZZE[1]!.colori }; b.camera = "spinta"; b.entrata = "frustata";
   const c = scenaPredefinita(33, "Subito", "Scrivici adesso e partiamo", [], 30);
   c.ambiente = "aperto"; c.colori = { ...TAVOLOZZE[4]!.colori }; c.camera = "gru"; c.entrata = "sipario";
-  return [{ scena: a, durata: 60 }, { scena: b, durata: 60 }, { scena: c, durata: 60 }];
+  return [{ scena: a, durata: 60 }, { scena: liberaLaParola(b), durata: 60 }, { scena: liberaLaParola(c), durata: 60 }];
 }
 
 beforeAll(() => {

@@ -32,6 +32,7 @@ function controlla(nome, ok, dettaglio = "") { esiti.push({ nome, ok }); console
   w.on("pageerror", (e) => errori.push(e.message));
   // l'unico errore atteso e' quello della prova "niente Internet" qui sotto
   w.on("console", (m) => { if (m.type() === "error" && !m.text().includes("example.com")) errori.push(m.text()); });
+  if (process.env.DIAGNOSI) w.on("console", async (m) => { if (m.type() === "warning") console.log("  avviso:", m.text().slice(0, 200), JSON.stringify(await Promise.all(m.args().slice(1).map((a) => a.jsonValue().catch(() => "?")))).slice(0, 500)); });
   const foto = (nome) => w.screenshot({ path: path.join(OUT, nome) });
   const stato = () => w.evaluate(() => document.querySelector(".orologio")?.textContent ?? "");
   const nClip = () => w.locator(".clip").count();
@@ -131,6 +132,11 @@ function controlla(nome, ok, dettaglio = "") { esiti.push({ nome, ok }); console
   let scene = conScene();
   controlla("due scene collage attaccate, con camera e transizione diverse", scene.length === 2 && scene[0].inizio === 150 && scene[1].inizio === 210 && scene[0].scena.camera !== scene[1].scena.camera && scene[1].scena.entrata !== "taglio" && scene[0].scena.parola.testo === "Fatture" && scene[0].scena.frase === "I like non pagano le",
     scene.map((c) => `${c.scena.parola.testo}: ${c.scena.ambiente}, ${c.scena.camera}, ${c.scena.entrata}`).join(" | "));
+  await w.waitForFunction(() => { const l = [...document.querySelectorAll(".tela hyperframes-player")]; return l.length === 1 && !l[0].classList.contains("in-arrivo") && l[0].assetsReady; }, null, { timeout: 30000 }).catch(() => {});
+  await w.waitForTimeout(500);
+  await foto("02-scena.png");
+  const mostrato = await w.evaluate(() => document.querySelector(".tela hyperframes-player:not(.in-arrivo)")?.currentTime ?? -1);
+  controlla("dopo una modifica l'anteprima resta sul fotogramma della testina", Math.abs(mostrato - 5) < 0.02, `mostra ${mostrato.toFixed(2)} s, testina a 5 s`);
   const elementiPrima = scene[1].scena.elementi.length;
   await w.click("button:has-text('Etichetta')");
   await w.waitForTimeout(400);
@@ -140,16 +146,39 @@ function controlla(nome, ok, dettaglio = "") { esiti.push({ nome, ok }); console
   controlla("aggiungo un'etichetta alla scena e un Annulla la toglie", conEtichetta === elementiPrima + 1 && conScene()[1].scena.elementi.length === elementiPrima, `${elementiPrima} → ${conEtichetta} → ${conScene()[1].scena.elementi.length}`);
   await w.keyboard.press("Escape");
   await w.evaluate(() => document.activeElement?.blur?.());
+  // l'anteprima con le scene 3D deve essere pronta in un tempo ragionevole dopo l'ultima modifica
+  const t0 = Date.now();
+  const anteprimaPronta = await w.waitForFunction(() => { const l = [...document.querySelectorAll(".tela hyperframes-player")]; return l.length === 1 && !l[0].classList.contains("in-arrivo") && l[0].assetsReady; }, null, { timeout: 30000 }).then(() => true, () => false);
+  controlla("l'anteprima con le scene 3D e' pronta", anteprimaPronta, `${((Date.now() - t0) / 1000).toFixed(1)} s dopo l'ultima modifica`);
 
   // riproduzione
   await w.keyboard.press("Home");
   await w.waitForTimeout(1500);
   await w.keyboard.press("Space");
-  await w.waitForTimeout(2000);
+  if (process.env.DIAGNOSI) {
+    const passi = [];
+    for (let i = 0; i < 10; i++) { await w.waitForTimeout(200); passi.push(await w.evaluate(() => { const l = document.querySelector(".tela hyperframes-player:not(.in-arrivo)"); return l ? l.currentTime.toFixed(2) + (l.paused ? "f" : "") : "-"; })); }
+    console.log("  tempo ogni 0,2 s:", passi.join(" "));
+  } else await w.waitForTimeout(2000);
   await w.keyboard.press("Space");
   const dopo = await stato();
   const sec = Number(dopo.slice(3, 5)) + Number(dopo.slice(6, 8)) / 30;
   controlla("Spazio riproduce e ferma", sec > 0.8 && sec < 3.5, `fermo a ${dopo.slice(0, 8)}`);
+  if (process.env.DIAGNOSI) console.log("  lettori:", await w.evaluate(() => [...document.querySelectorAll(".tela hyperframes-player")].map((e) => e.className + " t=" + e.currentTime.toFixed(2) + (e.paused ? " fermo" : " suona") + " pronto=" + e.ready).join(" ; ")));
+  if (process.env.DIAGNOSI) { await w.waitForTimeout(9000); console.log("  dopo 9 s:", await w.evaluate(() => [...document.querySelectorAll(".tela hyperframes-player")].map((e) => e.className + " t=" + e.currentTime.toFixed(2) + (e.paused ? " fermo" : " suona") + " materiali=" + e.assetsReady).join(" ; "))); }
+  if (process.env.DIAGNOSI) {
+    // seconda e terza partenza: da zero dopo essere stati altrove, e da fermo senza spostarsi
+    for (const giro of ["dopo Home", "senza spostarsi"]) {
+      if (giro === "dopo Home") { await w.keyboard.press("Home"); await w.waitForTimeout(1500); }
+      await w.keyboard.press("Space");
+      const passi = [];
+      for (let i = 0; i < 8; i++) { await w.waitForTimeout(200); passi.push(await w.evaluate(() => document.querySelector(".tela hyperframes-player:not(.in-arrivo)").currentTime.toFixed(2))); }
+      await w.keyboard.press("Space");
+      console.log(`  partenza ${giro}:`, passi.join(" "));
+      await w.waitForTimeout(800);
+    }
+  }
+  if (process.env.FINO_A === "riproduzione") { await app.close(); process.exit(esiti.some((e) => !e.ok) ? 1 : 0); }
 
   // confronto anteprima / esportazione sugli stessi fotogrammi
   const fotogrammi = [45, 100, 180, 240]; // 45 e 100 sul video, 180 e 240 dentro le due scene 3D

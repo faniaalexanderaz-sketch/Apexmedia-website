@@ -7,7 +7,7 @@ import { tempo } from "./util";
 
 interface Lettore extends HTMLElement {
   play(): void; pause(): void; seek(t: number): void;
-  readonly currentTime: number; readonly paused: boolean; readonly ready: boolean;
+  readonly currentTime: number; readonly paused: boolean; readonly ready: boolean; readonly assetsReady?: boolean;
 }
 
 export function Anteprima() {
@@ -50,22 +50,36 @@ export function Anteprima() {
     nuovo.className = "lettore in-arrivo";
     inArrivo.current = nuovo;
     let vivo = true;
+    // Il cambio avviene solo quando la pagina nuova ha caricato tutto (video, immagini, scene 3D):
+    // prima di allora il lettore rimanda la riproduzione e ignora gli spostamenti.
+    const scambia = () => {
+      if (!vivo || inArrivo.current !== nuovo) return;
+      const vecchio = attivo.current;
+      const suonava = vecchio ? !vecchio.paused : useStato.getState().inRiproduzione;
+      vecchio?.pause();
+      attivo.current = nuovo;
+      inArrivo.current = null;
+      nuovo.className = "lettore";
+      vecchio?.remove();
+      setCarica(false);
+      if (suonava) nuovo.play();
+    };
     const pronto = () => {
       if (!vivo || inArrivo.current !== nuovo) return;
-      const s = useStato.getState();
-      nuovo.seek(s.fotogramma / fps);
-      window.setTimeout(() => {
-        if (!vivo || inArrivo.current !== nuovo) return;
+      let partito = false;
+      const via = () => {
+        if (partito || !vivo || inArrivo.current !== nuovo) return;
+        partito = true;
+        // un solo spostamento, a materiali pronti, poi il tempo di disegnare il fotogramma
         const vecchio = attivo.current;
-        const suonava = vecchio ? !vecchio.paused : false;
-        vecchio?.pause();
-        attivo.current = nuovo;
-        inArrivo.current = null;
-        nuovo.className = "lettore";
-        vecchio?.remove();
-        setCarica(false);
-        if (suonava) nuovo.play();
-      }, 120);
+        nuovo.seek(vecchio && !vecchio.paused ? vecchio.currentTime : useStato.getState().fotogramma / fps);
+        window.setTimeout(scambia, 120);
+      };
+      if (nuovo.assetsReady !== false) via();
+      else {
+        nuovo.addEventListener("assetsready", via, { once: true });
+        window.setTimeout(via, 8000); // se qualcosa non arriva, la pagina si mostra comunque
+      }
     };
     nuovo.addEventListener("ready", pronto, { once: true });
     contenitore.appendChild(nuovo);
@@ -96,7 +110,8 @@ export function Anteprima() {
     };
     regia.pausa = () => {
       const l = attivo.current;
-      if (l && !l.paused) {
+      if (l && l.paused) { if (l.assetsReady === false) l.pause(); } // annulla una partenza rimandata
+      else if (l) {
         l.pause();
         const f = Math.max(0, Math.min(imp.durata - 1, Math.round(l.currentTime * fps)));
         useStato.setState({ fotogramma: f });
@@ -117,7 +132,9 @@ export function Anteprima() {
       if (l) {
         const f = Math.min(imp.durata - 1, Math.round(l.currentTime * fps));
         if (f !== useStato.getState().fotogramma) useStato.setState({ fotogramma: f });
-        if (l.paused || f >= imp.durata - 1) { regia.pausa(); useStato.setState({ inRiproduzione: false }); return; }
+        // "fermo" con i materiali ancora in arrivo vuol dire che sta per partire, non che ha finito
+        const inAttesa = l.paused && l.assetsReady === false;
+        if (!inAttesa && (l.paused || f >= imp.durata - 1)) { regia.pausa(); useStato.setState({ inRiproduzione: false }); return; }
       }
       giro = requestAnimationFrame(passo);
     };

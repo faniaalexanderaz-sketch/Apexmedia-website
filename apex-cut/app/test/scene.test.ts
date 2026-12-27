@@ -36,7 +36,9 @@ describe("scena nel documento", () => {
       const s = scenaPredefinita(seme, "Parola", "frase");
       expect(tavolozzaDi(s.colori)?.id).not.toBe("bianco_nero"); // il bianco e nero solo se lo si chiede
       expect(s.elementi.length).toBeGreaterThanOrEqual(3);
-      expect(coperture(s, 1080, 1920)).toEqual([]); // gli oggetti di contorno non coprono mai la parola
+      // gli oggetti di contorno non coprono mai la parola: in nessun formato, con nessuna camera, per tutto il movimento
+      for (const [l, a] of [[1080, 1920], [1080, 1350], [1080, 1080], [1920, 1080]] as const) expect(coperture(s, l, a), `seme ${seme} ${s.camera} ${l}x${a}`).toEqual([]);
+      for (const e of s.elementi) if (e.z > 0.5) expect(e.entrata, "in primo piano niente caduta davanti alla parola").not.toBe("cade");
     }
   });
 

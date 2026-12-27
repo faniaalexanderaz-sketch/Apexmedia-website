@@ -244,8 +244,8 @@ export function avvia(canvas: HTMLCanvasElement, dati: SceneDaDisegnare): Motore
       mondo.add(tappeto);
     }
     if (s.ambiente === "aperto") {
-      // all'aperto: cielo pieno, un sole di carta e sagome lontane che scorrono piu' piano del set
-      const sole = new THREE.Mesh(new THREE.CircleGeometry(11, 64), new THREE.MeshBasicMaterial({ color: s.colori.carta }));
+      // all'aperto: cielo pieno, un sole piu' chiaro del cielo (mai del colore della parola) e sagome lontane che scorrono piu' piano del set
+      const sole = new THREE.Mesh(new THREE.CircleGeometry(11, 64), new THREE.MeshBasicMaterial({ color: tinta(s.colori.parete, 0.13) }));
       sole.position.set(mescola(-9, 9, r()), mescola(11, 15, r()), fondo + 0.5);
       mondo.add(sole);
       for (let i = 0; i < 9; i++) {

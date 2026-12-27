@@ -202,19 +202,22 @@ export function postoElemento(g: Geometria, e: ElementoScena, proporzione: numbe
  */
 export function coperture(scena: Scena, larghezza: number, altezza: number, proporzioni: Record<string, number> = {}): string[] {
   const g = geometria(larghezza, altezza);
-  const cam = camera(g, scena, 100, 50, RIPOSO, 30);
-  const pts = angoliBlocco().filter((p) => p.z > 0).map((p) => proietta(cam, p));
-  const bx0 = Math.min(...pts.map((p) => p.x)), bx1 = Math.max(...pts.map((p) => p.x));
-  const by0 = Math.min(...pts.map((p) => p.y)), by1 = Math.max(...pts.map((p) => p.y));
-  const fuori: string[] = [];
-  scena.elementi.forEach((e, i) => {
-    const prop = proporzioni[e.id] ?? (e.tipo === "etichetta" ? 2.6 : 1);
-    const p = postoElemento(g, e, prop, i, scena.seme);
-    if (p.z < BASAMENTO.profondita / 2) return; // dietro il blocco: non lo copre
-    const a = proietta(cam, new Vector3(p.x - p.larghezza / 2, p.y + p.altezza / 2, p.z));
-    const b = proietta(cam, new Vector3(p.x + p.larghezza / 2, p.y - p.altezza / 2, p.z));
-    const ix = Math.min(b.x, bx1) - Math.max(a.x, bx0), iy = Math.min(b.y, by1) - Math.max(a.y, by0);
-    if (ix > 0 && iy > 0 && ix * iy > (bx1 - bx0) * (by1 - by0) * 0.04) fuori.push(e.id);
-  });
-  return fuori;
+  const fuori = new Set<string>();
+  // la camera si muove: un elemento vicino puo' passare davanti alla parola solo all'inizio o alla fine
+  for (const istante of [4, 25, 50, 75, 96]) {
+    const cam = camera(g, scena, 100, istante, RIPOSO, 30);
+    const pts = angoliBlocco().filter((p) => p.z > 0).map((p) => proietta(cam, p));
+    const bx0 = Math.min(...pts.map((p) => p.x)), bx1 = Math.max(...pts.map((p) => p.x));
+    const by0 = Math.min(...pts.map((p) => p.y)), by1 = Math.max(...pts.map((p) => p.y));
+    scena.elementi.forEach((e, i) => {
+      const prop = proporzioni[e.id] ?? (e.tipo === "etichetta" ? 2.6 : 1);
+      const p = postoElemento(g, e, prop, i, scena.seme);
+      if (p.z < BASAMENTO.profondita / 2) return; // dietro il blocco: non lo copre
+      const a = proietta(cam, new Vector3(p.x - p.larghezza / 2, p.y + p.altezza / 2, p.z));
+      const b = proietta(cam, new Vector3(p.x + p.larghezza / 2, p.y - p.altezza / 2, p.z));
+      const ix = Math.min(b.x, bx1) - Math.max(a.x, bx0), iy = Math.min(b.y, by1) - Math.max(a.y, by0);
+      if (ix > 0 && iy > 0 && ix * iy > (bx1 - bx0) * (by1 - by0) * 0.04) fuori.add(e.id);
+    });
+  }
+  return scena.elementi.filter((e) => fuori.has(e.id)).map((e) => e.id);
 }

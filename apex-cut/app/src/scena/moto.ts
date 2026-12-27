@@ -34,7 +34,9 @@ export function posaCamera(tipo: Scena["camera"], u: number, seme: number, energ
     case "spinta":
       return { azimut: v * mescola(-0.06, 0.06, u) * e, elevazione: 0.1 - 0.03 * u, distanza: 1 + (0.13 - 0.25 * u) * e, rollio: respiro * 0.3, dx: 0, dy: 0 };
     case "gru":
-      return { azimut: v * mescola(-0.08, 0.08, u) * e, elevazione: mescola(-0.02, 0.2, u) * e + 0.02, distanza: 1 - 0.04 * u, rollio: respiro * 0.3, dx: 0, dy: mescola(-1.8, 1.8, u) * e };
+      // la gru parte all'altezza normale e sale: scendendo sotto, gli oggetti in primo piano salirebbero
+      // nell'inquadratura fino a coprire la parola
+      return { azimut: v * mescola(-0.08, 0.08, u) * e, elevazione: 0.09 + 0.15 * u * e, distanza: 1 - 0.04 * u, rollio: respiro * 0.3, dx: 0, dy: 2.8 * u * e };
     case "dondolo":
       return { azimut: Math.sin(u * Math.PI * 2 + fase) * 0.13 * e + v * mescola(-0.06, 0.06, u), elevazione: 0.1 + Math.sin(u * Math.PI * 3 + fase) * 0.03 * e, distanza: 1 - 0.06 * u * e, rollio: Math.sin(u * Math.PI * 3 + fase) * 0.035 * e, dx: 0, dy: 0 };
   }

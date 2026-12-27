@@ -4,10 +4,34 @@ Aggiornato il 27 dicembre 2026. Se la sessione si interrompe, si riparte da qui.
 
 ## Dove siamo
 
-**Fase 1 (base solida): fatta e provata nel contenitore Linux. Da provare sul Mac.**
-Vale l'ordine delle fasi dell'Aggiornamento 1 (in fondo a `SPEC.md`). Prossimo passo: Fase 2, motore collage.
+**Fase 2 (motore collage): fatta e provata nel contenitore Linux. Da provare sul Mac.**
+Vale l'ordine delle fasi dell'Aggiornamento 1 (in fondo a `SPEC.md`). Prossimo passo: Fase 3, l'agente.
 
 ## Fatto e provato
+
+### Fase 2: motore collage (`app/src/scena/`)
+
+- **Scena collage**: una clip sulla traccia Scene. Dentro ha un set 3D vero: pavimento e pareti (o fondale da studio, o esterno), basamento, **parola gigante con spessore reale**, frase su una striscia di carta, oggetti con volume, etichette di carta, **ritagli** (immagini della libreria con bordo di carta e ombra che seguono la sagoma).
+- **Camera che non sta mai ferma**: gira attorno, scorre di lato, si avvicina, sale dall'alto, dondola. A ogni secondo un colpo sulla parola e un elemento che entra: almeno un'azione al secondo.
+- **12 transizioni** tra scene attaccate (frustata, tuffo, risucchio, girata del set, caduta, spinta di lato, striscia di carta, strappo, lampo, avvitamento, frustata in alto, taglio netto) con sfocatura di movimento vera. Una transizione = un file: aggiungerne una costa un file solo.
+- **Colori pieni**: 7 tavolozze a colori (la prima è Apex) più il bianco e nero, che non viene mai proposto da solo.
+- **Regole rispettate in automatico**: prima immagine già leggibile; parola e frase fuori dalle zone coperte da Instagram e TikTok in 9:16, 4:5, 1:1 e 16:9; avviso "copre la parola" se un elemento ci passa davanti; scene in fila mai con la stessa transizione, camera o tavolozza.
+- **Nell'app**: tasto «Scena collage» in libreria; pannello per cambiare parola, frase, colori, ambiente, camera, movimento, transizione, spessore, materiale ed elementi (posizione, grandezza, entrata, movimento); «Prova un altro aspetto». Tutto annullabile.
+- Anteprima ed esportazione disegnano le scene con la stessa funzione; in anteprima a metà risoluzione.
+
+**Prove passate (Fase 2):**
+- Test veloci: 79 su 79 (di cui 33 sulle scene: documento, comandi, movimenti, ogni transizione, inquadratura in 4 formati, pagina sicura anche con testo ostile, nessun orologio né caso senza seme nel codice).
+- `npm run test:lento`: 93 test su 93, poi le prove lente delle scene rifatte dopo l'ultima correzione (9 su 9) (i veloci più le prove sui fotogrammi veri: tre scene in verticale, prima immagine leggibile, colori pieni, mai ferma, bordo di carta, stesso risultato a ogni giro, 4 formati, ogni transizione prima e dopo il taglio, MP4 esportato dal motore).
+- `npm run prova`: 28 controlli su 28 nell'app vera. Con le scene: due scene create dal tasto, parola e frase cambiate, etichetta aggiunta e tolta con un Annulla, anteprima che resta sul fotogramma giusto dopo una modifica, MP4 di 15 s esportato. Anteprima contro MP4 dentro le scene: somiglianza 0,978 e 0,983 (`prove/fase2/anteprima-vs-mp4-scena.png`).
+- Difetto trovato dalla prova e corretto: premendo Spazio mentre l'anteprima stava ancora caricando una scena, il tasto e il video andavano fuori passo. Ora la pagina nuova si prepara dietro quella vecchia e la sostituisce solo quando è completa.
+- Altro difetto trovato guardando i fotogrammi e corretto: con la camera «gru» un oggetto in primo piano passava davanti alla frase. Ora la gru sale soltanto e gli oggetti proposti in automatico vengono controllati per tutto il movimento, in tutti e 4 i formati con ogni camera (200 scene per formato nei test).
+- Ricerca di chiavi API in tutti i file: nessuna.
+- Da guardare: `prove/fase2/app-pannello-scena.png`, `prove/fase2/scene-verticale.png`, `prove/fase2/transizioni.png`, `prove/fase2/formato-*.png`, video `prove/fase2/due-scene.mp4`.
+
+**Non ancora fatto in questa fase (arriva dopo):**
+- Il reel di riferimento e il `kit/` non sono arrivati: lo stile è costruito sulla descrizione scritta. Va allineato quando arrivano.
+- "Viso mai coperto": vale quando c'è una persona in video; si applica nella Fase 4 (video parlati). Oggi una scena è un set pieno che copre il video sotto.
+- Le scene si creano a mano dal pannello: comandi rapidi (`/collage`), idee, voce e musica sono la Fase 3.
 
 ### Fase 1: base solida (`app/`)
 
@@ -49,7 +73,7 @@ Non sono i tempi del Mac: servono solo come riferimento.
 | Scontorno integrato di HyperFrames (scartato) | 84 s, con pezzi di sfondo rimasti |
 | Codifica del video trasparente (WebM) di 5 s | 23 s |
 
-## Manca per chiudere le Fasi 0 e 1
+## Manca per chiudere le Fasi 0, 1 e 2
 
 - Eseguire sul MacBook i comandi in fondo e leggere i tempi veri.
 - Creare e aprire `Apex Cut.app` sul Mac (`npm run app`).
@@ -68,7 +92,10 @@ Non sono i tempi del Mac: servono solo come riferimento.
 - L'anteprima usa una copia leggera del video (540 pixel di larghezza): è un po' meno nitida dell'MP4 finale.
 - Sul Mac, alla prima esportazione HyperFrames scarica il suo Chrome senza finestra: serve Internet una volta. Da verificare sul Mac.
 - FFmpeg deve essere installato sul Mac (`brew install ffmpeg`): l'app lo dice nella schermata iniziale se manca. Metterlo dentro l'app è previsto per la fase del pacchetto finale, dopo il controllo della licenza.
-- Con la persona scontornata rimpicciolita si vedono i bordi dritti dell'inquadratura originale: l'app dovrà tenerla ancorata in basso (Fase 2).
+- Con la persona scontornata rimpicciolita si vedono i bordi dritti dell'inquadratura originale: l'app dovrà tenerla ancorata in basso (Fase 4, video parlati).
+- La prima riproduzione dopo una modifica parte con circa mezzo secondo di ritardo (misurato qui, senza scheda video): da misurare sul Mac.
+- Scene 3D: una parola oltre 10 lettere diventa piccola (l'app lo dice); nelle transizioni più veloci la scia della sfocatura si vede "a gradini" se si ferma il fotogramma, in movimento no.
+- Le prove lente delle scene qui impiegano molti minuti perché il 3D è calcolato senza scheda video: sul Mac va misurato.
 - Dentro Electron, nel contenitore, lo scontorno è lento perché la grafica è emulata. Sul Mac userà la scheda video: da misurare.
 
 ## Comandi per il Mac

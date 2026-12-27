@@ -2,6 +2,7 @@
 // Funzioni pure: stesso seme, stessa scena.
 import type { ColoriScena, ElementoScena, Scena } from "../core/schema";
 import { AMBIENTI, CAMERE } from "../core/schema";
+import { coperture } from "./disposizione";
 import { caso } from "./matematica";
 import { TRANSIZIONI } from "./transizioni";
 
@@ -44,12 +45,31 @@ export function scenaPredefinita(seme: number, parola: string, frase: string, pr
   const usabili = TRANSIZIONI.filter((t) => t.id !== "taglio").map((t) => t.id);
   const entrata = scegli(usabili, r, [ultima?.entrata, penultima?.entrata].filter((x): x is string => !!x));
   const ambiente = scegli(AMBIENTI, r, ultima ? [ultima.ambiente] : []);
-  return {
+  return liberaLaParola({
     modello: "collage", seme, ambiente, colori: { ...tav.colori },
     parola: { testo: parola.slice(0, 24), spessore: 0.45 + r() * 0.35, materiale: "opaco" },
     frase: frase.slice(0, 120), camera: cam, energia: 1, entrata, durataEntrata: Math.round(fps * 0.4),
     elementi: elementiDiContorno(seme, tav, fps),
-  };
+  });
+}
+
+const FORMATI_DI_CONTROLLO: ReadonlyArray<readonly [number, number]> = [[1080, 1920], [1080, 1350], [1080, 1080], [1920, 1080]];
+
+/**
+ * Gli oggetti di contorno non devono mai passare davanti a parola e frase, in nessun formato e in nessun
+ * momento del movimento di camera. Chi ci passa viene allontanato e rimpicciolito; se non basta, tolto.
+ */
+export function liberaLaParola(scena: Scena): Scena {
+  const elementi = scena.elementi.map((e) => ({ ...e }));
+  const s = { ...scena, elementi };
+  const copre = (): Set<string> => new Set(FORMATI_DI_CONTROLLO.flatMap(([l, a]) => coperture(s, l, a)));
+  for (let giro = 0; giro < 5; giro++) {
+    const c = copre();
+    if (!c.size) return s;
+    for (const e of elementi) if (c.has(e.id)) { e.z = Math.max(0.6, e.z - 0.07); e.scala = Math.max(0.4, e.scala * 0.9); e.x = e.x < 0 ? Math.max(-1, e.x - 0.1) : Math.min(1, e.x + 0.1); }
+  }
+  const c = copre();
+  return { ...s, elementi: elementi.filter((e) => !c.has(e.id)) };
 }
 
 export function tavolozzaDi(colori: ColoriScena): Tavolozza | undefined {
@@ -64,6 +84,8 @@ export function elementiDiContorno(seme: number, tav: Tavolozza, fps: number): E
   const r = caso(seme + 900);
   const solidi = ["sfera", "cubo", "anello", "cono", "moneta", "pillola", "cilindro"] as const;
   const entrate = ["cade", "sale", "spunta", "gira", "scivola"] as const;
+  // in primo piano niente caduta dall'alto: passerebbe davanti alla parola e alla frase mentre entra
+  const entrateDavanti = ["sale", "spunta", "gira", "scivola"] as const;
   const moti = ["galleggia", "ruota", "ondeggia", "pulsa"] as const;
   // posti fissi ai bordi dell'inquadratura, mescolati dal seme
   // primo piano in basso (passano vicini alla camera), poi in alto contro la parete e ai lati: mai sulla parola
@@ -77,7 +99,7 @@ export function elementiDiContorno(seme: number, tav: Tavolozza, fps: number): E
     out.push({
       id: `p${i + 1}`, tipo: "solido", media: null, solido: scegli(solidi, r, out.map((e) => e.solido!)), testo: null,
       colore: tav.accenti[i % tav.accenti.length]!, x: p.x, y: p.y, z: p.z, scala: p.z > 0.5 ? 0.9 + r() * 0.45 : 1.2 + r() * 1.1, rotazione: Math.round((r() - 0.5) * 40),
-      entrata: scegli(entrate, r), ritardo: Math.round(fps * (0.25 + i * 0.55)), moto: p.y <= -1 ? scegli(["ruota", "pulsa", "ondeggia"] as const, r) : scegli(moti, r),
+      entrata: scegli(p.z > 0.5 ? entrateDavanti : entrate, r), ritardo: Math.round(fps * (0.25 + i * 0.55)), moto: p.y <= -1 ? scegli(["ruota", "pulsa", "ondeggia"] as const, r) : scegli(moti, r),
     });
   }
   return out;
