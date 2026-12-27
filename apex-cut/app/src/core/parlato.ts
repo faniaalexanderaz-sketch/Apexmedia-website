@@ -117,7 +117,8 @@ export function proposte(parole: ReadonlyArray<Parola>, ritmo: Ritmo, fine: numb
 
   // 1. frasi ripetute e false partenze: tengo la versione migliore (a parita', l'ultima detta)
   const gruppi = frasi(parole);
-  const nude = gruppi.map(([i, j]) => parole.slice(i, j + 1).map((p) => nuda(p.t)).filter(Boolean));
+  // per il confronto le esitazioni non contano: «ehm, oggi ti spiego» e «oggi ti spiego» sono la stessa frase
+  const nude = gruppi.map(([i, j]) => parole.slice(i, j + 1).map((p) => nuda(p.t)).filter((p) => p && !ESITAZIONI.has(p)));
   const voto = (k: number): number => {
     const [i, j] = gruppi[k]!;
     const pezzi = parole.slice(i, j + 1);
@@ -132,7 +133,8 @@ export function proposte(parole: ReadonlyArray<Parola>, ritmo: Ritmo, fine: numb
       // falsa partenza: un inizio lasciato a meta' e subito ripreso
       const inizio = Math.min(a.length, b.length);
       if (m === k + 1 && a.length >= 2 && a.length < b.length && a.length <= 6 && a.every((p, x) => p === b[x]) && inizio >= 2) { togli("falsa partenza", gruppi[k]![0], gruppi[k]![1]); break; }
-      if (a.length >= 3 && b.length >= 3 && somiglianza(a, b) >= 0.8) {
+      // nelle frasi lunghe tollero qualche parola diversa in piu': due riprese non vengono mai trascritte identiche
+      if (a.length >= 3 && b.length >= 3 && somiglianza(a, b) >= (inizio >= 6 ? 0.72 : 0.8)) {
         // la stessa frase due volte: tolgo la peggiore
         const peggiore = voto(k) > voto(m) + 0.03 ? m : k;
         togli("ripetizione", gruppi[peggiore]![0], gruppi[peggiore]![1]);
@@ -237,4 +239,33 @@ export function trattiSulVideo(pezzi: ReadonlyArray<Pezzo>, da: number, a: numbe
     out.push([Math.round(p.inizio + x - p.da), Math.round(p.inizio + y - p.da)]);
   }
   return unisci(out).filter(([x, y]) => y > x);
+}
+
+/**
+ * I comandi per rimettere il pezzo tagliato che contiene questo istante del file (ms): si riapre lo spazio
+ * e le clip accanto si riallungano sulla stessa sorgente. null se quell'istante si sente gia' (o il file non e' nella timeline).
+ */
+export function rimetti(doc: Progetto, media: string, ms: number): Array<
+  | { tipo: "apri_spazio"; da: number; durata: number }
+  | { tipo: "ridimensiona_clip"; clip: string; lato: "inizio" | "fine"; fotogramma: number }
+> | null {
+  const fps = doc.impostazioni.fps, f = (ms / 1000) * fps;
+  const pezzi = pezziDi(doc, media);
+  const m = doc.media[media];
+  if (!pezzi.length || !m || pezzi.some((p) => f >= p.da && f < p.da + p.durata)) return null;
+  const tutte = Object.values(doc.clip).filter((c) => c.sorgente?.media === media);
+  const prima = [...pezzi].reverse().find((p) => p.da + p.durata <= f), dopo = pezzi.find((p) => p.da > f);
+  if (prima) {
+    // il buco sta dopo `prima`: fino all'inizio del pezzo seguente, o fino alla fine del file
+    const fineSorgente = prima.da + prima.durata, n = (dopo ? dopo.da : m.durata) - fineSorgente, qui = prima.inizio + prima.durata;
+    if (n < 1) return null;
+    const daAllungare = tutte.filter((c) => c.inizio + c.durata === qui && c.sorgente!.da + c.durata === fineSorgente);
+    return [{ tipo: "apri_spazio", da: qui, durata: n }, ...daAllungare.map((c) => ({ tipo: "ridimensiona_clip" as const, clip: c.id, lato: "fine" as const, fotogramma: qui + n }))];
+  }
+  if (!dopo) return null;
+  // il buco sta in testa: prima del primo pezzo
+  const n = dopo.da, qui = dopo.inizio;
+  if (n < 1) return null;
+  const daAllungare = tutte.filter((c) => c.inizio === qui && c.sorgente!.da === dopo.da);
+  return [{ tipo: "apri_spazio", da: qui, durata: n }, ...daAllungare.map((c) => ({ tipo: "ridimensiona_clip" as const, clip: c.id, lato: "inizio" as const, fotogramma: qui }))];
 }

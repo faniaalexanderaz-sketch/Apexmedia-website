@@ -7,6 +7,8 @@ import { abbassamenti } from "../audio/ritmo";
 
 /** Quanto resta della musica mentre qualcuno parla (0,28 = circa 11 dB in meno). */
 export const SOTTO_IL_PARLATO = 0.28;
+/** Dissolvenza del volume ai bordi di un parlato tagliato (secondi): abbastanza per togliere lo scatto, troppo poco per sentirla. */
+export const SFUMA_TAGLIO = 0.012;
 
 /** In anteprima le scene 3D si disegnano a meta' risoluzione: stessi movimenti, meno lavoro per il Mac. */
 export const SCALA_SCENE_ANTEPRIMA = 0.5;
@@ -93,7 +95,13 @@ export function compila(doc: Progetto, op: OpzioniCompila): string {
       if (tr.muta) continue;
       const m = doc.media[c.sorgente!.media]!;
       // la musica si abbassa da sola dove c'e' il parlato: una curva di volume vera, non un taglio secco
-      const curva = c.abbassa ? abbassamenti(parlato.map(([a, b]) => [(a - c.inizio) / fps, (b - c.inizio) / fps]), dur / fps, c.volume, c.volume * SOTTO_IL_PARLATO) : [];
+      let curva = c.abbassa ? abbassamenti(parlato.map(([a, b]) => [(a - c.inizio) / fps, (b - c.inizio) / fps]), dur / fps, c.volume, c.volume * SOTTO_IL_PARLATO) : [];
+      // dove un parlato e' stato tagliato (la clip non parte dall'inizio del file, o non arriva alla fine)
+      // il volume sale e scende in pochi millisecondi: cosi' al taglio non si sente lo scatto
+      if (!curva.length && tr.tipo === "voce" && dur / fps > SFUMA_TAGLIO * 4) {
+        const s = dur / fps, entra = c.sorgente!.da > 0, esce = c.sorgente!.da + c.durata < m.durata && fine === c.inizio + c.durata;
+        if (entra || esce) curva = [{ t: 0, v: entra ? 0 : c.volume }, ...(entra ? [{ t: SFUMA_TAGLIO, v: c.volume }] : []), ...(esce ? [{ t: Math.round((s - SFUMA_TAGLIO) * 1000) / 1000, v: c.volume }] : []), { t: Math.round(s * 1000) / 1000, v: esce ? 0 : c.volume }];
+      }
       const automazione = curva.length ? ` data-automation='${JSON.stringify({ version: 1, lanes: [{ target: "volume", points: curva }] })}'` : "";
       corpo.push(`<audio id="a-${c.id}" src="${sicuro(op.percorso(m, "audio"))}" ${tempi} data-media-start="${sec(c.sorgente!.da)}" data-volume="${num(c.volume)}"${automazione}></audio>`);
       continue;

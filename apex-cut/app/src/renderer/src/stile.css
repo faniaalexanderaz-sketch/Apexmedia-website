@@ -414,3 +414,41 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .92em; }
 .voce-livello { width: min(320px, 80%); height: 8px; border-radius: 4px; background: var(--rialzo); overflow: hidden; }
 .voce-livello i { display: block; height: 100%; border-radius: 4px; background: var(--giallo); transition: width .06s linear; }
 .voce-leggio kbd { margin-left: 8px; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,.18); font: inherit; font-size: 11px; font-weight: 500; }
+
+/* ---------- Parlato: trascrizione e tagli dal testo ---------- */
+.banco { position: relative; }
+.parlato { position: absolute; top: 0; right: 0; bottom: 0; z-index: 6; width: min(440px, 100%); display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 0; background: var(--piano); border-left: 1px solid var(--linea); box-shadow: -12px 0 28px rgba(0,0,0,.35); overflow-y: auto; }
+.parlato header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.parlato h2 { font-size: 16px; }
+.parlato header p { margin: 3px 0 0; color: var(--tenue); font-size: 12px; line-height: 1.35; }
+.parlato-vuoto { color: #C9C6BE; }
+.parlato-nota { color: var(--tenue); font-size: 11px; }
+.parlato-prepara { display: flex; flex-direction: column; gap: 10px; }
+.parlato-prepara code { padding: 1px 5px; border-radius: 4px; background: rgba(255,255,255,.12); user-select: text; }
+.parlato-modelli { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.parlato-modello { display: flex; flex-direction: column; gap: 3px; padding: 10px; border: 1px solid var(--linea); border-radius: 8px; cursor: pointer; font-size: 12px; }
+.parlato-modello input { position: absolute; opacity: 0; pointer-events: none; }
+.parlato-modello strong { font-size: 13px; }
+.parlato-modello.scelto { border-color: var(--viola-chiaro, #8B6BFF); background: rgba(91,46,255,.16); }
+.parlato-modello:focus-within { outline: 2px solid var(--giallo); outline-offset: 1px; }
+.parlato-lavoro { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+.parlato-lavoro .barra { flex: 1; height: 6px; border-radius: 3px; background: var(--rialzo); overflow: hidden; }
+.parlato-lavoro .barra i { display: block; height: 100%; background: var(--giallo); }
+.parlato-pulizia { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.parlato-pulizia .campo { flex: 0 0 150px; margin: 0; }
+.parlato-proposte { list-style: none; margin: 0; padding: 0; max-height: 132px; overflow-y: auto; border: 1px solid var(--linea); border-radius: 8px; }
+.parlato-proposte li + li { border-top: 1px solid var(--linea); }
+.parlato-proposte label { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 5px 8px; font-size: 12px; cursor: pointer; }
+.parlato-cosa { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.parlato-motivo { padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; background: var(--rialzo); color: #D8D5CD; }
+.parlato-motivo.m-esitazione, .parlato-motivo.m-ripetizione, .parlato-motivo.m-falsa-partenza { background: rgba(255,216,77,.2); color: var(--giallo); }
+.parlato-testo { flex: 1; min-height: 120px; padding: 10px 0; line-height: 1.9; font-size: 15px; }
+.parlato-testo .parola { display: inline; margin: 0; padding: 2px 3px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.parlato-testo .parola:hover { background: rgba(255,255,255,.1); }
+.parlato-testo .parola:focus-visible { outline: 2px solid var(--giallo); }
+.parlato-testo .parola.proposta { text-decoration: underline wavy var(--giallo); text-underline-offset: 4px; }
+.parlato-testo .parola.tagliata { color: #7C7972; text-decoration: line-through; }
+.parlato-testo .parola.adesso { background: var(--viola); color: #fff; }
+.parlato-testo .parola.scelta { background: rgba(255,216,77,.28); color: #fff; }
+.parola-campo { padding: 1px 4px; border: 1px solid var(--giallo); border-radius: 4px; background: #111; color: #fff; font: inherit; }
+.parlato footer { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0 14px; background: var(--piano); border-top: 1px solid var(--linea); }

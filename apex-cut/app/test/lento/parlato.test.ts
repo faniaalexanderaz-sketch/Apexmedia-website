@@ -143,3 +143,53 @@ describe.skipIf(!PRONTO)("parlato con whisper vero", () => {
     await new Promise((fatto) => server.close(fatto));
   }, 60000);
 });
+
+describe.skipIf(process.env["LENTO"] !== "1")("tagli senza scatti nell'MP4 esportato", () => {
+  let cartella = "";
+  let m2: Motore;
+  const ev: Evento[] = [];
+  const doc2 = () => ([...ev].reverse().find((e) => e.tipo === "stato")?.stato as StatoProgetto).doc;
+  const lav = () => ([...ev].reverse().find((e) => e.tipo === "lavori") as { lavori: Lavoro[] } | undefined)?.lavori ?? [];
+  const si = async (r: unknown): Promise<void> => { const x = await m2.gestisci(r); if (!x.ok) throw new Error(x.errore.messaggio); };
+  afterAll(async () => { await m2?.ferma(); if (cartella) fs.rmSync(cartella, { recursive: true, force: true }); });
+
+  it("un suono continuo tagliato a metà: nel punto del taglio il volume scende a zero e risale, per pochi millesimi", async () => {
+    cartella = fs.mkdtempSync(path.join(os.tmpdir(), "apex-taglio-"));
+    const grezzo = path.join(cartella, "nota.mp4");
+    // il caso peggiore per uno scatto: una nota fissa, tagliata in un punto qualsiasi dell'onda
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "color=c=0x224466:s=540x960:r=30:d=6", "-f", "lavfi", "-i", "sine=frequency=220:duration=6", "-af", "volume=0.5", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", grezzo]);
+    m2 = new Motore({
+      cartellaProgetti: path.join(cartella, "Progetti"), dati: path.join(cartella, "dati"), risorse: path.join(radice, "risorse"), gsap: require.resolve("gsap/dist/gsap.min.js"),
+      hyperframes: { programma: process.execPath, argomenti: [path.join(radice, "node_modules/hyperframes/bin/hyperframes.mjs")] }, invia: (e) => ev.push(e),
+    });
+    await m2.avvia();
+    await si({ tipo: "progetti.nuovo", nome: "Taglio", larghezza: 540, altezza: 960, secondi: 6 });
+    await si({ tipo: "media.importa", percorsi: [grezzo] });
+    await m2.codaVuota();
+    const m = Object.values(doc2().media)[0]!;
+    const tr = (tipo: string): string => doc2().tracce.find((x) => x.tipo === tipo)!.id;
+    await si({ tipo: "comando", comando: { tipo: "aggiungi_clip", traccia: tr("video"), clip: "video", inizio: 0, durata: 180, sorgente: { media: m.id, da: 0 } } });
+    await si({ tipo: "comando", comando: { tipo: "aggiungi_clip", traccia: tr("voce"), clip: "audio", inizio: 0, durata: 180, sorgente: { media: m.id, da: 0 } } });
+    await si({ tipo: "comando", comando: { tipo: "togli_tratto", da: 60, a: 97 } }); // via da 2,000 a 3,233 s: il taglio cade a 2 s
+    expect(doc2().impostazioni.durata).toBe(143);
+    await si({ tipo: "esporta" });
+    await m2.codaVuota();
+    const l = lav().filter((x) => x.tipo === "esportazione").at(-1)!;
+    expect(l.messaggio).toBeNull();
+    const pcm = execFileSync("ffmpeg", ["-v", "error", "-i", l.risultato!, "-vn", "-ac", "1", "-ar", "48000", "-f", "s16le", "-"], { maxBuffer: 64e6 });
+    const campioni = new Int16Array(pcm.buffer, pcm.byteOffset, pcm.byteLength >> 1);
+    /** Volume medio (0..1) in una finestra di 4 ms centrata su t secondi. */
+    const forza = (t: number): number => { const c = Math.round(t * 48000); let s = 0; for (let i = c - 96; i < c + 96; i++) s += (campioni[i]! / 32768) ** 2; return Math.sqrt(s / 192); };
+    const lontano = forza(1.5), dopo = forza(2.5);
+    let minimo = 1, dove = 0;
+    for (let t = 1.95; t <= 2.05; t += 0.001) { const f = forza(t); if (f < minimo) { minimo = f; dove = t; } }
+    console.log(`TAGLIO: lontano ${lontano.toFixed(3)}, dopo ${dopo.toFixed(3)}, minimo ${minimo.toFixed(4)} a ${dove.toFixed(3)} s; a 1,97 ${forza(1.97).toFixed(3)}, a 2,03 ${forza(2.03).toFixed(3)}`);
+    expect(lontano).toBeGreaterThan(0.05);
+    expect(Math.abs(dopo / lontano - 1)).toBeLessThan(0.15);
+    expect(minimo).toBeLessThan(lontano * 0.2); // al taglio si scende quasi a zero
+    expect(Math.abs(dove - 2)).toBeLessThan(0.02);
+    // e dura poco: a 30 ms dal taglio il volume e' di nuovo pieno
+    expect(forza(1.97)).toBeGreaterThan(lontano * 0.85);
+    expect(forza(2.03)).toBeGreaterThan(lontano * 0.85);
+  }, 600000);
+});

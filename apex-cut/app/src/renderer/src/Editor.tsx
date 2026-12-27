@@ -1,6 +1,7 @@
 // La sala di montaggio: libreria a sinistra, anteprima al centro, proprieta' a destra, timeline sotto.
 import { useEffect } from "react";
 import { Agente } from "./Agente";
+import { Parlato } from "./Parlato";
 import { Anteprima } from "./Anteprima";
 import { Icona } from "./Icona";
 import { Ispettore } from "./Ispettore";
@@ -71,6 +72,7 @@ export function Editor() {
   const esportaInCorso = useStato((s) => s.lavori.some((l) => l.tipo === "esportazione" && (l.stato === "in corso" || l.stato === "in coda")));
   const modo = useStato((s) => s.modo);
   const presentazione = useStato((s) => s.presentazione);
+  const parlatoAperto = useStato((s) => s.parlatoAperto);
 
   useEffect(() => {
     const tasto = (e: KeyboardEvent) => {
@@ -115,6 +117,7 @@ export function Editor() {
         <button className="tasto piccolo scuro" disabled={!puoAnnullare} onClick={() => void annulla()} title="Annulla (⌘Z)"><Icona nome="annulla" misura={14} /> Annulla</button>
         <button className="tasto piccolo scuro" disabled={!puoRipetere} onClick={() => void ripeti()} title="Ripeti (⇧⌘Z)"><Icona nome="ripeti" misura={14} /> Ripeti</button>
         <button className="tasto piccolo scuro" onClick={tagliaAllaTestina} title="Taglia alla testina la clip scelta; senza scelta, tutto quello che c'è sotto (S)"><Icona nome="forbici" misura={14} /> Taglia</button>
+        <button className={parlatoAperto ? "tasto piccolo scuro accesa" : "tasto piccolo scuro"} aria-pressed={parlatoAperto} onClick={() => useStato.setState({ parlatoAperto: !parlatoAperto })} title="Leggi quello che è stato detto, correggi le parole e taglia dal testo"><Icona nome="testo" misura={14} /> Parlato</button>
         <button className="tasto piccolo scuro" onClick={() => useStato.setState({ voceAperta: true })} title="Registra la voce leggendo le frasi a schermo"><Icona nome="microfono" misura={14} /> Voce</button>
         <button className="tasto principale piccolo" disabled={esportaInCorso} onClick={() => void esporta()} title="Esporta il video (⌘E)"><Icona nome="esporta" misura={14} /> {esportaInCorso ? "Esporto…" : "Esporta"}</button>
       </header>
@@ -123,6 +126,7 @@ export function Editor() {
         <Anteprima />
         {modo === "studio" && <Ispettore />}
         <Agente />
+        <Parlato />
       </div>
       <Timeline />
       <Lavori />

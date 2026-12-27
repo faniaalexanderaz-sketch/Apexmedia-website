@@ -1,6 +1,7 @@
 // Il parlato: pause, esitazioni, ripetizioni, false partenze, e i tagli che chiudono il buco senza spezzare le parole.
 import { describe, expect, it } from "vitest";
-import { MARGINE, frasi, nuda, pezziDi, presente, proposte, rifinisci, sulVideo, trattiSulVideo, trattoDelleParole, unisci } from "../src/core/parlato";
+import { compila } from "../src/core/compila";
+import { MARGINE, frasi, nuda, pezziDi, presente, proposte, rifinisci, rimetti, sulVideo, trattiSulVideo, trattoDelleParole, unisci } from "../src/core/parlato";
 import { esegui, ErroreComando, type Comando } from "../src/core/comandi";
 import { annulla, fai, nuovaStoria } from "../src/core/storia";
 import { problemiDelDocumento, progettoVuoto, serializza, type Parola, type Progetto } from "../src/core/schema";
@@ -94,6 +95,17 @@ describe("cosa si può togliere", () => {
     expect(pr2[0]!.parole).toEqual([11, 20]);
   });
 
+  it("due riprese scritte un po' diverse (come le sente la trascrizione) sono la stessa frase; due frasi diverse no", () => {
+    // la prima ripresa ha «ehm» e due parole storpiate: 8 parole su 10 uguali
+    const p = detto("Ehm, oggi ti spiego perché i like non pagano le fatture. Oggi ti stiego perché i like non pagano le fattove. Scrivimi e ti mostro come si fa.", { 11: 1500, 21: 400 });
+    const rip = proposte(p, "serrato", 30000).filter((x) => x.motivo === "ripetizione");
+    expect(rip).toHaveLength(1);
+    expect(rip[0]!.parole).toEqual([0, 10]); // via la prima, con il suo «ehm»
+    // stessa lunghezza e stesso attacco, ma dicono altro: restano tutte e due
+    const diverse = detto("Oggi ti spiego perché i like non pagano le fatture. Oggi ti mostro come i clienti arrivano dal sito.", { 10: 600 });
+    expect(proposte(diverse, "serrato", 30000).filter((x) => x.motivo === "ripetizione")).toEqual([]);
+  });
+
   it("falsa partenza: un inizio lasciato a metà e ripreso subito sparisce", () => {
     const p = detto("Oggi ti. Oggi ti spiego come trovare clienti. Poi vediamo.");
     const pr = proposte(p, "naturale", p.at(-1)!.a);
@@ -157,6 +169,63 @@ describe("dal testo alla timeline", () => {
     for (const f of [0, 89, 90, 149, 150, 299]) expect(sulVideo(pezzi, ((f + 30) / 30) * 1000, 30)).toBe(f);
     expect(doc.impostazioni.durata).toBe(300);
     expect(doc.segnaposti[0]!.t).toBe(200);
+  });
+
+  it("«Rimetti»: il pezzo tagliato torna intero, in mezzo, in testa e in coda, e ogni parola si risente", () => {
+    const intero = parlato();
+    const parole: Parola[] = [{ t: "uno", da: 1100, a: 1500 }, { t: "due", da: 4000, a: 4500 }, { t: "tre", da: 9000, a: 9600 }];
+    const applica = (doc: Progetto, cmd: Comando[]): Progetto => cmd.reduce((d, c) => esegui(d, c).doc, doc);
+    // in mezzo
+    let doc = esegui(intero, { tipo: "togli_tratto", da: 80, a: 110 }).doc; // toglie «due» (sorgente 110-140)
+    expect(presente(pezziDi(doc, "m1"), parole[1]!, 30)).toBe(false);
+    expect(rimetti(doc, "m1", 1200)).toBeNull(); // «uno» si sente gia'
+    doc = applica(doc, rimetti(doc, "m1", 4200)!);
+    expect(problemiDelDocumento(doc)).toEqual([]);
+    expect(pezziDi(doc, "m1").reduce((s, p) => s + p.durata, 0)).toBe(300);
+    expect(doc.impostazioni.durata).toBe(300);
+    for (const f of [0, 79, 80, 109, 110, 299]) expect(sulVideo(pezziDi(doc, "m1"), ((f + 30) / 30) * 1000, 30)).toBe(f);
+    // in testa: il video ora parte da «due»
+    doc = esegui(intero, { tipo: "togli_tratto", da: 0, a: 60 }).doc;
+    expect(presente(pezziDi(doc, "m1"), parole[0]!, 30)).toBe(false);
+    doc = applica(doc, rimetti(doc, "m1", 1200)!);
+    expect(problemiDelDocumento(doc)).toEqual([]);
+    // la clip partiva gia' dal fotogramma 30 del file: tornano anche quei 30 (tutto quello che c'e' prima nel file)
+    expect(clip(doc, "video")[0]).toMatchObject({ inizio: 0, durata: 330 });
+    expect(clip(doc, "video")[0]!.sorgente!.da).toBe(0);
+    expect(clip(doc, "voce")[0]).toMatchObject({ inizio: 0, durata: 330 });
+    expect(presente(pezziDi(doc, "m1"), parole[0]!, 30)).toBe(true);
+    // in coda
+    doc = esegui(intero, { tipo: "togli_tratto", da: 200, a: 300 }).doc;
+    expect(presente(pezziDi(doc, "m1"), parole[2]!, 30)).toBe(false);
+    doc = applica(doc, rimetti(doc, "m1", 9100)!);
+    expect(problemiDelDocumento(doc)).toEqual([]);
+    expect(presente(pezziDi(doc, "m1"), parole[2]!, 30)).toBe(true);
+    expect(clip(doc, "video")[0]!.durata).toBe(570); // fino alla fine del file: 600 - 30
+    expect(rimetti(doc, "senza", 100)).toBeNull();
+  });
+
+  it("ai bordi di un taglio la voce sale e scende in 12 millesimi: niente scatti; un file intero non viene toccato", () => {
+    const pagina = (d: Progetto): string => compila(d, { modo: "esportazione", percorso: (m) => `originali/${m.id}.m4a`, vendor: "vendor", font: [] });
+    const curve = (d: Progetto): Array<Array<{ t: number; v: number }>> => {
+      const voce = clip(d, "voce").map((c) => c.id);
+      return [...pagina(d).matchAll(/<audio id="a-([^"]+)"[^>]*?(?:data-automation='([^']+)')?><\/audio>/g)].filter((m) => voce.includes(m[1]!))
+        .map((m) => (m[2] ? (JSON.parse(m[2]) as { lanes: Array<{ target: string; points: Array<{ t: number; v: number }> }> }).lanes[0]!.points : []));
+    };
+    const tagliato = esegui(parlato(), { tipo: "togli_tratto", da: 80, a: 110 }).doc;
+    const v = clip(tagliato, "voce")[0]!.volume;
+    // primo pezzo: 80 fotogrammi (2,667 s), secondo: 190 (6,333 s); tutti e due hanno un taglio da ogni lato
+    expect(curve(tagliato)).toEqual([
+      [{ t: 0, v: 0 }, { t: 0.012, v }, { t: 2.655, v }, { t: 2.667, v: 0 }],
+      [{ t: 0, v: 0 }, { t: 0.012, v }, { t: 6.321, v }, { t: 6.333, v: 0 }],
+    ]);
+    // un parlato usato tutto intero, dall'inizio alla fine del file: nessuna curva
+    let intero = progettoVuoto("p2", "Intero");
+    intero = esegui(intero, { tipo: "aggiungi_media", media: { tipo: "audio", nome: "voce.wav", originale: "/v/voce.wav", proxy: null, durata: 90, larghezza: 0, altezza: 0, haAudio: true, maschera: null, licenza: null, ritmo: null, logo: false } }).doc;
+    intero = esegui(intero, { tipo: "aggiungi_clip", traccia: intero.tracce.find((x) => x.tipo === "voce")!.id, clip: "audio", inizio: 0, durata: 90, sorgente: { media: "m1", da: 0 } }).doc;
+    expect(curve(intero)).toEqual([[]]);
+    // tagliato solo in coda: sale subito, scende alla fine
+    const coda = esegui(intero, { tipo: "togli_tratto", da: 60, a: 90 }).doc;
+    expect(curve(coda)).toEqual([[{ t: 0, v: 1 }, { t: 1.988, v: 1 }, { t: 2, v: 0 }]]);
   });
 
   it("clip tutte dentro il tratto spariscono, quelle che iniziano dentro perdono la testa; traccia bloccata: non si taglia", () => {

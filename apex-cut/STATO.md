@@ -4,14 +4,28 @@ Aggiornato il 27 dicembre 2026. Se la sessione si interrompe, si riparte da qui.
 
 ## Dove siamo
 
-**Fase 3a (l'agente che monta) e Fase 3b (musica, loghi, voce registrata, effetti sonori, volume finale): fatti e provati nel contenitore Linux con un finto Claude. Da provare sul Mac con la chiave vera.**
-Vale l'ordine delle fasi dell'Aggiornamento 1 (in fondo a `SPEC.md`). Della Fase 3 manca solo la voce sintetica (quando Alex sceglie il servizio). Prossimo passo: Fase 4, video parlati.
+**Fase 4 (video parlati) in corso. Fatti e provati: trascrizione sul computer, correzione a mano, dizionario, taglio dal testo, pulizia di pause/esitazioni/ripetizioni con tre ritmi, «Rimetti», dissolvenza sui tagli. Mancano: sottotitoli (10 stili, SRT) e gli strumenti dell'agente per il parlato.**
+Fasi 3a e 3b fatte e provate nel contenitore Linux con un finto Claude (manca solo la voce sintetica: aspetta la scelta di Alex). Vale l'ordine delle fasi dell'Aggiornamento 1 (in fondo a `SPEC.md`).
 
 **Due cose che non sono mai successe e vanno dette chiare:**
 1. Claude vero non è mai stato chiamato: nel contenitore non c'è una chiave. Tutte le prove dell'agente usano un finto Claude che risponde sullo stesso computer. Il primo video con Claude vero lo fa Alex.
 2. Niente è mai stato aperto su un Mac.
 
 ## Fatto e provato
+
+### Fase 4, video parlati: trascrizione e tagli dal testo (`app/src/core/parlato.ts`, `app/src/motore/trascrivi.ts`, `app/src/renderer/src/Parlato.tsx`)
+
+- **Trascrizione sul computer, niente in rete**: whisper.cpp (MIT). Sul Mac si installa con `brew install whisper-cpp`; se manca, il pannello lo dice con il comando da copiare. Italiano, tempi di ogni parola (millesimi del file), salvata dentro il progetto (`media.trascrizione`).
+- **Due modelli a scelta**: «Veloce» (small, 190 MB) e «Preciso» (large-v3-turbo, 574 MB). Si scaricano solo quando lo chiedi, da Hugging Face (deposito ufficiale di whisper.cpp), e si usano solo se dimensione e impronta SHA-256 sono quelle attese. Il tempo viene **misurato sul computer** alla prima trascrizione e mostrato («qui X s per ogni minuto di parlato»). Qui (4 processori, niente scheda video): veloce 72 s per minuto di parlato, a freddo. Sul Mac va misurato: lo fa l'app da sola.
+- **Dizionario personale** (parte con «Apex Media»): nomi e termini passati al modello come esempio. Sta nei dati dell'app, non nel progetto.
+- **L'audio viene spezzato nei silenzi lunghi** prima di trascrivere: senza, whisper saltava la frase detta due volte (provato). I silenzi si misurano con FFmpeg e servono anche a rimettere le pause tra le parole (whisper le nasconde dentro le parole).
+- **Pannello «Parlato»** (tasto in alto): clic su una parola → la testina ci va; la parola che si sente è evidenziata; Maiusc+clic sceglie un tratto; doppio clic corregge la parola (solo a mano: l'agente non può cambiare le parole dette).
+- **Taglio dal testo**: scelgo parole o frasi → «Taglia dal video». Il buco si chiude su tutte le tracce tranne la musica, che non si spezza. Le parole tagliate restano scritte, barrate; «Rimetti nel video» le fa tornare. Tutto con Annulla.
+- **Pulizia proposta**: pause (testa, mezzo, coda), esitazioni («ehm», «uhm»…; «cioè», «diciamo» solo nei ritmi serrati), parole ripetute, false partenze, **frasi dette più volte** (resta la versione migliore, anche se la trascrizione le scrive un po' diverse). Tre ritmi: naturale, serrato, molto serrato. Ogni proposta si può escludere; «Pulisci» dice quanti secondi toglie e li toglie in un solo Annulla.
+- **Tagli mai dentro una parola**: margine di 60 ms e, nell'audio, il volume sale e scende in 12 ms ai bordi del taglio. Misurato su un MP4 esportato con una nota continua tagliata a metà: al taglio il volume scende quasi a zero e 30 ms dopo è di nuovo pieno.
+- **Prove**: `test/parlato.test.ts` (18), `test/trascrivi.test.ts` (5), 4 esempi nuovi in `test/comandi.test.ts`; lente in `test/lento/parlato.test.ts` (3: whisper vero, scaricamento con impronta sbagliata/troncato, taglio senza scatti); nell'app `strumenti/prova-parlato.cjs` (17 controlli). Le prove con whisper vero usano una **voce sintetica robotica** (espeak-ng): con una voce vera gli errori di trascrizione saranno diversi, quasi certamente meno.
+- **Mai provato**: una voce vera, un video girato davvero, il modello «Preciso» (non scaricato qui: 574 MB), whisper installato con Homebrew sul Mac.
+- Schermate: `prove/fase4/`.
 
 ### Fase 3b, effetti sonori sulle transizioni (`app/src/audio/effetti.ts`, `app/src/agente/effetti.ts`)
 - **Generati dal codice**: quattro suoni brevi (soffio, risucchio, strappo di carta, lampo), nessun file esterno e quindi nessuna licenza da controllare. Sono sempre identici a ogni esportazione.

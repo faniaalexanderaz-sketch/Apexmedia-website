@@ -2,7 +2,7 @@
 import { create } from "zustand";
 import type { Comando } from "../../core/comandi";
 import type { Problema } from "../../agente/qualita";
-import type { Evento, Lavoro, Sistema, StatoProgetto, VoceElenco } from "../../core/protocollo";
+import type { Evento, Lavoro, Sistema, StatoParlato, StatoProgetto, VoceElenco } from "../../core/protocollo";
 import type { AvvisoEsportazione } from "../../agente/musica";
 import type { Impostazioni, StatoAgente } from "../../motore/agente";
 import type { Brano } from "../../motore/musica";
@@ -40,6 +40,7 @@ interface Stato {
   /** Avvisi da leggere prima di esportare (brani senza licenza, loghi senza motivo). */
   avvisiEsportazione: AvvisoEsportazione[] | null;
   voceAperta: boolean;
+  parlatoAperto: boolean;
 }
 
 export interface LibreriaMusica { brani: Brano[]; ascolto: string; generi: string[]; saltati?: string[] }
@@ -49,7 +50,7 @@ export interface StatoChiave { presente: boolean; protetta: boolean }
 export const useStato = create<Stato>(() => ({
   sistema: null, elenco: [], progetto: null, lavori: [], motoreAttivo: true,
   selezione: null, fotogramma: 0, inRiproduzione: false, zoom: 4, avviso: null,
-  agente: null, chiave: null, impostazioniAperte: false, presentazione: false, modo: "semplice", problemi: null, musica: null, indirizzoLoghi: null, avvisiEsportazione: null, voceAperta: false,
+  agente: null, chiave: null, impostazioniAperte: false, presentazione: false, modo: "semplice", problemi: null, musica: null, indirizzoLoghi: null, avvisiEsportazione: null, voceAperta: false, parlatoAperto: false,
 }));
 
 const imposta = useStato.setState;
@@ -160,6 +161,13 @@ export async function tagliSulRitmo(): Promise<void> {
   if (!r.fatto) avvisa("Tagli non spostati", r.motivo ?? null);
   else avvisa(r.spostati ? `${r.spostati} ${r.spostati === 1 ? "taglio spostato" : "tagli spostati"} sulla battuta` : "I tagli erano già sul ritmo", null, "info");
 }
+export const parlatoStato = (): Promise<StatoParlato | null> => esegui<StatoParlato>({ tipo: "parlato.stato" });
+export const parlatoImposta = (modifiche: { modello?: "veloce" | "preciso"; dizionario?: string[] }): Promise<StatoParlato | null> => esegui<StatoParlato>({ tipo: "parlato.imposta", ...modifiche });
+export const parlatoScarica = (modello: "veloce" | "preciso"): Promise<unknown> => esegui({ tipo: "parlato.scarica", modello });
+export async function parlatoTrascrivi(media: string): Promise<boolean> {
+  return (await esegui<{ lavoro: string }>({ tipo: "parlato.trascrivi", media })) !== null;
+}
+
 export const annullaLavoro = (lavoro: string): Promise<unknown> => esegui({ tipo: "lavoro.annulla", lavoro });
 
 export async function aggiornaElenco(): Promise<void> {

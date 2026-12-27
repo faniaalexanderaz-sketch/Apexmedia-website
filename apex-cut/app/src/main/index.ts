@@ -102,6 +102,9 @@ function avviaMotore(): void {
     loghi: path.join(app.getPath("userData"), "loghi"),
     // solo per le prove automatiche, mai nell'app installata: un finto server di Claude sullo stesso computer
     indirizzoProva: !app.isPackaged && /^http:\/\/127\.0\.0\.1:\d+$/.test(process.env["APEX_CUT_CLAUDE_PROVA"] ?? "") ? process.env["APEX_CUT_CLAUDE_PROVA"] : null,
+    // i modelli di trascrizione stanno tra i dati dell'app; solo nelle prove automatiche si puo' indicare un'altra cartella o un altro programma
+    modelli: !app.isPackaged && process.env["APEX_CUT_MODELLI"] ? path.resolve(process.env["APEX_CUT_MODELLI"]) : path.join(app.getPath("userData"), "modelli"),
+    ...(!app.isPackaged && process.env["APEX_CUT_WHISPER"] ? { whisper: path.resolve(process.env["APEX_CUT_WHISPER"]) } : {}),
     risorse: cartellaRisorse(),
     gsap: path.join(moduli, "gsap", "dist", "gsap.min.js"),
     hyperframes: { programma: process.execPath, argomenti: [path.join(moduli, "hyperframes", "bin", "hyperframes.mjs")], ambiente: { ELECTRON_RUN_AS_NODE: "1" } },
