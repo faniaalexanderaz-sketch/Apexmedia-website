@@ -13,7 +13,8 @@
     "test": "vitest run",
     "tipi": "tsc --noEmit -p tsconfig.json",
     "app": "electron-vite build && electron-builder --mac --x64 --dir",
-    "test:lento": "LENTO=1 vitest run"
+    "test:lento": "LENTO=1 vitest run",
+    "prova": "electron-vite build && node strumenti/prova-app.cjs"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
@@ -39,5 +40,35 @@
     "three": "^0.188.0",
     "zod": "^4.6.7",
     "zustand": "^5.1.1"
+  },
+  "build": {
+    "appId": "eu.infoapex.apexcut",
+    "productName": "Apex Cut",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "out/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "risorse",
+        "to": "risorse"
+      }
+    ],
+    "asar": false,
+    "mac": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.video",
+      "identity": null
+    }
   }
 }

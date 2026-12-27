@@ -1,0 +1,270 @@
+// Processo principale: apre la finestra, tiene vivo il motore e fa passare solo i messaggi previsti.
+import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, session, shell, utilityProcess, type IpcMainInvokeEvent, type MenuItemConstructorOptions, type UtilityProcess } from "electron";
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { Richiesta, type Evento, type Risposta } from "../core/protocollo";
+
+const SVILUPPO = !app.isPackaged && Boolean(process.env["ELECTRON_RENDERER_URL"]);
+const MAC = process.platform === "darwin";
+const ESTENSIONI = ["mp4", "mov", "m4v", "webm", "mkv", "mp3", "wav", "m4a", "aac", "png", "jpg", "jpeg", "webp"];
+
+app.setName("Apex Cut");
+// l'anteprima deve poter suonare appena premo Spazio, senza altri clic
+app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required");
+
+let finestra: BrowserWindow | null = null;
+let motore: UtilityProcess | null = null;
+let motorePronto: Promise<void> = Promise.resolve();
+let inChiusura = false;
+let ultimaCartella: string | null = null;
+let nRichiesta = 0;
+const attese = new Map<number, (r: Risposta) => void>();
+const riavvii: number[] = [];
+
+function cartellaProgetti(): string {
+  const scelta = process.env["APEX_CUT_PROGETTI"];
+  if (scelta) return path.resolve(scelta);
+  try { return path.join(app.getPath("videos"), "Apex Cut"); } catch { return path.join(app.getPath("home"), "Apex Cut"); }
+}
+
+function cartellaRisorse(): string {
+  return app.isPackaged ? path.join(process.resourcesPath, "risorse") : path.join(app.getAppPath(), "risorse");
+}
+
+/** Un'app aperta dal Dock non vede i programmi installati con Homebrew: aggiungo le loro cartelle. */
+function percorsoProgrammi(): string {
+  const extra = MAC ? ["/usr/local/bin", "/opt/homebrew/bin"] : [];
+  return [...extra, ...(process.env["PATH"] ?? "").split(path.delimiter)].filter((v, i, a) => v && a.indexOf(v) === i).join(path.delimiter);
+}
+
+function manda(evento: Evento): void {
+  if (finestra && !finestra.isDestroyed()) finestra.webContents.send("apex:evento", evento);
+}
+
+// ---------- motore ----------
+
+function avviaMotore(): void {
+  const moduli = path.join(app.getAppPath(), "node_modules");
+  const conf = {
+    cartellaProgetti: cartellaProgetti(),
+    risorse: cartellaRisorse(),
+    gsap: path.join(moduli, "gsap", "dist", "gsap.min.js"),
+    hyperframes: { programma: process.execPath, argomenti: [path.join(moduli, "hyperframes", "bin", "hyperframes.mjs")], ambiente: { ELECTRON_RUN_AS_NODE: "1" } },
+  };
+  let pronto: () => void = () => {};
+  motorePronto = new Promise<void>((ok) => { pronto = ok; });
+  const figlio = utilityProcess.fork(path.join(__dirname, "motore.js"), [], {
+    serviceName: "Apex Cut motore",
+    stdio: "ignore",
+    env: { ...process.env, PATH: percorsoProgrammi(), APEX_CUT_MOTORE: JSON.stringify(conf) },
+  });
+  motore = figlio;
+  figlio.on("message", (m: { pronto?: boolean; evento?: Evento; id?: number; risposta?: Risposta }) => {
+    if (m.pronto) return pronto();
+    if (m.evento) {
+      if (m.evento.tipo === "stato") ultimaCartella = m.evento.stato?.cartella ?? null;
+      return manda(m.evento);
+    }
+    if (typeof m.id === "number" && m.risposta) { attese.get(m.id)?.(m.risposta); attese.delete(m.id); }
+  });
+  figlio.on("exit", () => {
+    if (motore !== figlio) return;
+    motore = null;
+    for (const rispondi of attese.values()) rispondi({ ok: false, errore: { messaggio: "Il motore si è fermato mentre lavorava.", cosaFare: "Lo sto riavviando: riprova tra un momento. Il progetto è salvato." } });
+    attese.clear();
+    if (inChiusura) return;
+    const ora = Date.now();
+    riavvii.push(ora);
+    while (riavvii.length && ora - riavvii[0]! > 60_000) riavvii.shift();
+    if (riavvii.length > 3) {
+      return manda({ tipo: "motore", attivo: false, messaggio: "Il motore non riparte. Chiudi e riapri Apex Cut: il progetto è salvato." });
+    }
+    manda({ tipo: "motore", attivo: false, messaggio: "Il motore si è fermato. Lo riavvio…" });
+    const daRiaprire = ultimaCartella;
+    avviaMotore();
+    void motorePronto.then(async () => {
+      if (daRiaprire) await chiediMotore({ tipo: "progetti.apri", cartella: daRiaprire });
+      manda({ tipo: "motore", attivo: true, messaggio: daRiaprire ? "Motore riavviato. Il progetto è di nuovo aperto." : "Motore riavviato." });
+    });
+  });
+}
+
+async function chiediMotore(richiesta: Richiesta | { domanda: "errori" }): Promise<Risposta> {
+  await motorePronto;
+  const m = motore;
+  if (!m) return { ok: false, errore: { messaggio: "Il motore non è attivo.", cosaFare: "Chiudi e riapri Apex Cut." } };
+  const id = ++nRichiesta;
+  return new Promise<Risposta>((ok) => {
+    attese.set(id, ok);
+    m.postMessage("domanda" in richiesta ? { id, domanda: richiesta.domanda } : { id, richiesta });
+  });
+}
+
+// ---------- finestra ----------
+
+const cartellaPagina = path.join(__dirname, "../renderer");
+
+function daLaFinestra(e: IpcMainInvokeEvent): boolean {
+  return Boolean(finestra && !finestra.isDestroyed() && e.senderFrame === finestra.webContents.mainFrame);
+}
+
+function creaFinestra(): void {
+  finestra = new BrowserWindow({
+    width: 1440, height: 900, minWidth: 1100, minHeight: 700,
+    title: "Apex Cut",
+    backgroundColor: "#111111",
+    show: false,
+    titleBarStyle: MAC ? "hiddenInset" : "default",
+    webPreferences: {
+      preload: path.join(__dirname, "../preload/index.js"),
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+      webSecurity: true,
+      webviewTag: false,
+      spellcheck: false,
+    },
+  });
+  finestra.once("ready-to-show", () => finestra?.show());
+  finestra.on("closed", () => { finestra = null; });
+  if (SVILUPPO) void finestra.loadURL(process.env["ELECTRON_RENDERER_URL"]!);
+  else void finestra.loadFile(path.join(cartellaPagina, "index.html"));
+}
+
+function voceMenu(voce: string): () => void {
+  return () => { if (finestra && !finestra.isDestroyed()) finestra.webContents.send("apex:menu", voce); };
+}
+
+function creaMenu(): void {
+  const modello: MenuItemConstructorOptions[] = [
+    ...(MAC ? [{
+      label: "Apex Cut",
+      submenu: [
+        { role: "about", label: "Informazioni su Apex Cut" },
+        { type: "separator" },
+        { role: "hide", label: "Nascondi Apex Cut" },
+        { role: "hideOthers", label: "Nascondi altre" },
+        { role: "unhide", label: "Mostra tutte" },
+        { type: "separator" },
+        { role: "quit", label: "Esci da Apex Cut" },
+      ],
+    } as MenuItemConstructorOptions] : []),
+    {
+      label: "File",
+      submenu: [
+        { label: "Nuovo progetto", accelerator: "CmdOrCtrl+N", click: voceMenu("nuovo") },
+        { label: "Importa file…", accelerator: "CmdOrCtrl+I", click: voceMenu("importa") },
+        { type: "separator" },
+        { label: "Esporta video", accelerator: "CmdOrCtrl+E", click: voceMenu("esporta") },
+        { type: "separator" },
+        { label: "Torna ai progetti", accelerator: "CmdOrCtrl+W", click: voceMenu("chiudi") },
+        ...(MAC ? [] : [{ type: "separator" } as MenuItemConstructorOptions, { role: "quit", label: "Esci" } as MenuItemConstructorOptions]),
+      ],
+    },
+    {
+      label: "Modifica",
+      submenu: [
+        { label: "Annulla", accelerator: "CmdOrCtrl+Z", click: voceMenu("annulla") },
+        { label: "Ripeti", accelerator: "Shift+CmdOrCtrl+Z", click: voceMenu("ripeti") },
+        { type: "separator" },
+        { role: "cut", label: "Taglia" },
+        { role: "copy", label: "Copia" },
+        { role: "paste", label: "Incolla" },
+        { role: "selectAll", label: "Seleziona tutto" },
+      ],
+    },
+    {
+      label: "Vista",
+      submenu: [
+        { role: "togglefullscreen", label: "Schermo intero" },
+        ...(app.isPackaged ? [] : [{ type: "separator" } as MenuItemConstructorOptions, { role: "toggleDevTools", label: "Strumenti di sviluppo" } as MenuItemConstructorOptions]),
+      ],
+    },
+    { label: "Finestra", submenu: [{ role: "minimize", label: "Riduci" }, { role: "zoom", label: "Ingrandisci" }] },
+  ];
+  Menu.setApplicationMenu(Menu.buildFromTemplate(modello));
+}
+
+/** La pagina puo' leggere solo i propri file e parlare solo con l'anteprima locale: niente Internet. */
+function chiudiLaRete(): void {
+  const s = session.defaultSession;
+  s.setPermissionRequestHandler((_wc, _permesso, rispondi) => rispondi(false));
+  const radice = pathToFileURL(cartellaPagina).href.replace(/\/?$/, "/");
+  s.webRequest.onBeforeRequest((dettagli, rispondi) => {
+    const u = dettagli.url;
+    let ok = false;
+    if (u.startsWith("file:")) ok = u.startsWith(radice);
+    else if (u.startsWith("devtools:") || u.startsWith("data:") || u.startsWith("blob:") || u.startsWith("chrome-extension:")) ok = true;
+    else if (/^http:\/\/127\.0\.0\.1:\d+\//.test(u)) ok = true;
+    else if (SVILUPPO && /^(http|ws):\/\/(localhost|127\.0\.0\.1)[:/]/.test(u)) ok = true;
+    rispondi({ cancel: !ok });
+  });
+}
+
+// ---------- messaggi dalla finestra ----------
+
+function registraMessaggi(): void {
+  ipcMain.handle("apex:motore", async (e, grezzo: unknown): Promise<Risposta> => {
+    if (!daLaFinestra(e)) return { ok: false, errore: { messaggio: "Richiesta non valida.", cosaFare: null } };
+    const letto = Richiesta.safeParse(grezzo);
+    if (!letto.success) return { ok: false, errore: { messaggio: "Richiesta non valida.", cosaFare: null } };
+    return chiediMotore(letto.data);
+  });
+
+  ipcMain.handle("apex:scegli-file", async (e): Promise<Risposta> => {
+    if (!daLaFinestra(e) || !finestra) return { ok: false, errore: { messaggio: "Richiesta non valida.", cosaFare: null } };
+    const scelta = await dialog.showOpenDialog(finestra, {
+      title: "Importa video, audio o immagini",
+      buttonLabel: "Importa",
+      properties: ["openFile", "multiSelections"],
+      filters: [{ name: "Video, audio e immagini", extensions: ESTENSIONI }],
+    });
+    if (scelta.canceled || scelta.filePaths.length === 0) return { ok: true, dati: { lavori: [] } };
+    return chiediMotore({ tipo: "media.importa", percorsi: scelta.filePaths.slice(0, 50) });
+  });
+
+  ipcMain.handle("apex:mostra", (e, percorso: unknown): boolean => {
+    if (!daLaFinestra(e) || typeof percorso !== "string") return false;
+    try {
+      const vero = fs.realpathSync(percorso);
+      const base = fs.realpathSync(cartellaProgetti());
+      if (!vero.startsWith(base + path.sep)) return false;
+      shell.showItemInFolder(vero);
+      return true;
+    } catch { return false; }
+  });
+
+  ipcMain.handle("apex:copia-errori", async (e): Promise<number> => {
+    if (!daLaFinestra(e)) return 0;
+    const r = await chiediMotore({ domanda: "errori" });
+    const righe = r.ok && Array.isArray(r.dati) ? (r.dati as string[]) : [];
+    clipboard.writeText([
+      `Apex Cut ${app.getVersion()} · Electron ${process.versions.electron} · ${process.platform} ${process.arch}`,
+      righe.length ? righe.join("\n") : "Nessun errore registrato.",
+    ].join("\n"));
+    return righe.length;
+  });
+}
+
+// ---------- avvio ----------
+
+if (!app.requestSingleInstanceLock()) app.quit();
+else {
+  app.on("second-instance", () => { if (finestra) { if (finestra.isMinimized()) finestra.restore(); finestra.focus(); } });
+  app.on("web-contents-created", (_e, contenuti) => {
+    contenuti.on("will-navigate", (ev) => ev.preventDefault());
+    contenuti.on("will-attach-webview", (ev) => ev.preventDefault());
+    contenuti.setWindowOpenHandler(() => ({ action: "deny" }));
+  });
+  app.on("before-quit", () => { inChiusura = true; motore?.kill(); });
+  app.on("window-all-closed", () => { if (!MAC) app.quit(); });
+  app.on("activate", () => { if (!finestra) creaFinestra(); });
+  void app.whenReady().then(() => {
+    chiudiLaRete();
+    registraMessaggi();
+    creaMenu();
+    avviaMotore();
+    creaFinestra();
+  });
+}

@@ -5,7 +5,12 @@ import type { Progetto } from "./schema";
 export const Richiesta = z.discriminatedUnion("tipo", [
   z.object({ tipo: z.literal("sistema") }),
   z.object({ tipo: z.literal("progetti.elenco") }),
-  z.object({ tipo: z.literal("progetti.nuovo"), nome: z.string().trim().min(1).max(80) }),
+  z.object({
+    tipo: z.literal("progetti.nuovo"), nome: z.string().trim().min(1).max(80),
+    larghezza: z.int().min(16).max(7680).optional(), altezza: z.int().min(16).max(7680).optional(),
+    /** Durata in secondi. */
+    secondi: z.number().min(1).max(3600).optional(),
+  }),
   z.object({ tipo: z.literal("progetti.apri"), cartella: z.string().min(1).max(1000) }),
   z.object({ tipo: z.literal("progetti.chiudi") }),
   z.object({ tipo: z.literal("comando"), comando: z.unknown(), gruppo: z.string().max(60).optional() }),

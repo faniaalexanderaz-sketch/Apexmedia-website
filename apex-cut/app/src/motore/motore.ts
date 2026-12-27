@@ -99,7 +99,7 @@ export class Motore {
       switch (r.tipo) {
         case "sistema": return { ok: true, dati: await this.sistema() };
         case "progetti.elenco": return { ok: true, dati: this.elenco() };
-        case "progetti.nuovo": return { ok: true, dati: this.nuovo(r.nome) };
+        case "progetti.nuovo": return { ok: true, dati: this.nuovo(r.nome, r) };
         case "progetti.apri": return { ok: true, dati: this.apri(r.cartella) };
         case "progetti.chiudi": this.storia = null; this.cartella = ""; this.op.invia({ tipo: "stato", stato: null }); return { ok: true, dati: null };
         case "comando": return { ok: true, dati: this.comando(r.comando, r.gruppo) };
@@ -136,12 +136,15 @@ export class Motore {
       .sort((a, b) => b.modificato - a.modificato);
   }
 
-  private nuovo(nome: string): StatoProgetto {
+  private nuovo(nome: string, scelte: { larghezza?: number; altezza?: number; secondi?: number } = {}): StatoProgetto {
     const base = nomeCartella(nome);
     let cartella = path.join(this.op.cartellaProgetti, base);
     for (let i = 2; fs.existsSync(cartella); i++) cartella = path.join(this.op.cartellaProgetti, `${base} ${i}`);
     creaCartelle(cartella);
     const doc = progettoVuoto(crypto.randomBytes(6).toString("hex"), nome);
+    if (scelte.larghezza) doc.impostazioni.larghezza = scelte.larghezza;
+    if (scelte.altezza) doc.impostazioni.altezza = scelte.altezza;
+    if (scelte.secondi) doc.impostazioni.durata = Math.max(1, Math.round(scelte.secondi * doc.impostazioni.fps));
     salva(cartella, doc);
     return this.apri(cartella);
   }

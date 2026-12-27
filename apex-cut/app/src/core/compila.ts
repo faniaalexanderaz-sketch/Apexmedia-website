@@ -135,8 +135,38 @@ const tl = gsap.timeline({ paused: true });
 ${moto.join("\n")}
 tl.set({}, {}, ${sec(durata)});
 window.__timelines["main"] = tl;
-</script>
+</script>${op.modo === "anteprima" ? guardiaAnteprima(fps) : ""}
 </body>
 </html>
 `;
+}
+
+/**
+ * Solo nell'anteprima. Da fermo, dopo spostamenti molto rapidi, il browser puo' lasciare sullo schermo il
+ * fotogramma di uno spostamento precedente anche se il video dichiara il tempo giusto. Questa guardia
+ * confronta il fotogramma davvero mostrato con quello chiesto e, se serve, lo richiede di nuovo.
+ * Non cambia il disegno: l'esportazione non ne ha bisogno perche' cattura un fotogramma alla volta.
+ */
+function guardiaAnteprima(fps: number): string {
+  return `
+<script>
+(function () {
+  if (!("requestVideoFrameCallback" in HTMLVideoElement.prototype)) return;
+  var soglia = ${(0.6 / fps).toFixed(5)};
+  document.querySelectorAll("video").forEach(function (v) {
+    var mostrato = -1, prove = 0, obiettivo = -1, attesa = 0;
+    (function giro() { v.requestVideoFrameCallback(function (_ora, dati) { mostrato = dati.mediaTime; giro(); }); })();
+    function controlla() {
+      clearTimeout(attesa);
+      attesa = setTimeout(function () {
+        if (!v.paused || v.seeking) return;
+        if (Math.abs(v.currentTime - obiettivo) > 0.0001) { obiettivo = v.currentTime; prove = 0; }
+        if (Math.abs(mostrato - v.currentTime) > soglia && prove < 3) { prove += 1; v.currentTime = v.currentTime; }
+      }, 180);
+    }
+    v.addEventListener("seeked", controlla);
+    v.addEventListener("pause", controlla);
+  });
+})();
+</script>`;
 }
