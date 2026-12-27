@@ -1,0 +1,243 @@
+// Il documento di progetto: unica fonte di verita' del montaggio.
+// Tutti i tempi sono in FOTOGRAMMI interi (mai secondi con la virgola): cosi' i tagli sono esatti.
+import { z } from "zod";
+
+export const VERSIONE_DOCUMENTO = 1;
+
+const fot = z.int().min(0); // numero di fotogrammi
+const colore = z.string().regex(/^#[0-9a-fA-F]{6}$/);
+const idElem = z.string().min(1).max(40);
+
+export const TIPI_TRACCIA = [
+  "sottotitoli", "parola", "scene", "grafica", "camera", "persona",
+  "sfondo", "video", "luce", "effetti", "voce", "musica",
+] as const;
+export const TipoTraccia = z.enum(TIPI_TRACCIA);
+export type TipoTraccia = z.infer<typeof TipoTraccia>;
+
+export const Traccia = z.object({
+  id: idElem,
+  tipo: TipoTraccia,
+  nome: z.string().min(1).max(40),
+  colore,
+  bloccata: z.boolean(),
+  muta: z.boolean(),
+  nascosta: z.boolean(),
+});
+export type Traccia = z.infer<typeof Traccia>;
+
+export const Media = z.object({
+  id: idElem,
+  tipo: z.enum(["video", "audio", "immagine"]),
+  nome: z.string().min(1).max(200),
+  /** Percorso del file originale: non viene mai modificato ne' cancellato. */
+  originale: z.string().min(1),
+  /** Copia leggera per l'anteprima, relativa alla cartella del progetto. */
+  proxy: z.string().nullable(),
+  /** Durata in fotogrammi del progetto (0 per le immagini). */
+  durata: fot,
+  larghezza: z.int().min(0),
+  altezza: z.int().min(0),
+  haAudio: z.boolean(),
+  /** Video con canale alfa della persona scontornata, relativo alla cartella del progetto. */
+  maschera: z.string().nullable(),
+  licenza: z.string().max(300).nullable(),
+});
+export type Media = z.infer<typeof Media>;
+
+export const Trasformazione = z.object({
+  x: z.number().min(-10000).max(10000), // spostamento in pixel dal centro
+  y: z.number().min(-10000).max(10000),
+  scala: z.number().min(0.01).max(50),
+  rotazione: z.number().min(-3600).max(3600), // gradi
+  opacita: z.number().min(0).max(1),
+});
+export type Trasformazione = z.infer<typeof Trasformazione>;
+
+export const TRASFORMAZIONE_NEUTRA: Trasformazione = { x: 0, y: 0, scala: 1, rotazione: 0, opacita: 1 };
+
+export const Testo = z.object({
+  contenuto: z.string().max(2000),
+  font: z.string().min(1).max(120),
+  peso: z.int().min(100).max(900),
+  dimensione: z.number().min(4).max(2000),
+  colore,
+  allineamento: z.enum(["sinistra", "centro", "destra"]),
+  maiuscole: z.boolean(),
+  interlinea: z.number().min(0.5).max(4),
+  spaziatura: z.number().min(-50).max(200),
+});
+export type Testo = z.infer<typeof Testo>;
+
+export const Forma = z.object({
+  tipo: z.enum(["rettangolo", "cerchio"]),
+  larghezza: z.number().min(1).max(10000),
+  altezza: z.number().min(1).max(10000),
+  colore,
+});
+export type Forma = z.infer<typeof Forma>;
+
+const PROPRIETA_ANIMABILI = ["x", "y", "scala", "rotazione", "opacita"] as const;
+export const ProprietaAnimabile = z.enum(PROPRIETA_ANIMABILI);
+export type ProprietaAnimabile = z.infer<typeof ProprietaAnimabile>;
+
+export const Chiave = z.object({
+  /** Fotogramma relativo all'inizio della clip. */
+  t: fot,
+  valore: z.number(),
+  /** Nome di una curva di GSAP, per esempio "expo.out". */
+  curva: z.string().min(1).max(60),
+});
+export type Chiave = z.infer<typeof Chiave>;
+
+export const TIPI_CLIP = ["video", "persona", "audio", "immagine", "testo", "forma"] as const;
+
+export const Clip = z.object({
+  id: idElem,
+  traccia: idElem,
+  tipo: z.enum(TIPI_CLIP),
+  nome: z.string().max(120),
+  inizio: fot,
+  durata: z.int().min(1),
+  /** Per video, persona, audio e immagine: da quale media e da quale fotogramma della sorgente. */
+  sorgente: z.object({ media: idElem, da: fot }).nullable(),
+  trasformazione: Trasformazione,
+  volume: z.number().min(0).max(2),
+  testo: Testo.nullable(),
+  forma: Forma.nullable(),
+  chiavi: z.partialRecord(ProprietaAnimabile, z.array(Chiave)),
+  /** Bloccata da me: l'agente non la puo' toccare. */
+  bloccata: z.boolean(),
+});
+export type Clip = z.infer<typeof Clip>;
+
+export const Segnaposto = z.object({ id: idElem, t: fot, nome: z.string().max(80), colore });
+export type Segnaposto = z.infer<typeof Segnaposto>;
+
+export const Impostazioni = z.object({
+  larghezza: z.int().min(16).max(7680),
+  altezza: z.int().min(16).max(7680),
+  fps: z.union([z.literal(24), z.literal(25), z.literal(30), z.literal(60)]),
+  /** Durata del video in fotogrammi. */
+  durata: z.int().min(1).max(60 * 60 * 60),
+  sfondo: colore,
+  stile: z.string().max(60).nullable(),
+  cliente: z.string().max(60).nullable(),
+});
+export type Impostazioni = z.infer<typeof Impostazioni>;
+
+export const Progetto = z.object({
+  versione: z.literal(VERSIONE_DOCUMENTO),
+  id: idElem,
+  nome: z.string().min(1).max(120),
+  /** Contatore per generare gli id: rende ripetibile ogni comando. */
+  contatore: z.int().min(0),
+  impostazioni: Impostazioni,
+  media: z.record(idElem, Media),
+  tracce: z.array(Traccia),
+  clip: z.record(idElem, Clip),
+  segnaposti: z.array(Segnaposto),
+});
+export type Progetto = z.infer<typeof Progetto>;
+
+/** Le 12 tracce della modalita' Studio, dall'alto (davanti) al basso (dietro). */
+export const TRACCE_PREDEFINITE: ReadonlyArray<Pick<Traccia, "tipo" | "nome" | "colore">> = [
+  { tipo: "sottotitoli", nome: "Sottotitoli", colore: "#E8C547" },
+  { tipo: "parola", nome: "Parola chiave", colore: "#E07A5F" },
+  { tipo: "scene", nome: "Scene", colore: "#8E7DBE" },
+  { tipo: "grafica", nome: "Grafica", colore: "#5FA8D3" },
+  { tipo: "camera", nome: "Camera", colore: "#9AA5B1" },
+  { tipo: "persona", nome: "Persona scontornata", colore: "#6BBF8A" },
+  { tipo: "sfondo", nome: "Sfondo", colore: "#7A8B99" },
+  { tipo: "video", nome: "Video", colore: "#4F86C6" },
+  { tipo: "luce", nome: "Luce", colore: "#D9B26F" },
+  { tipo: "effetti", nome: "Effetti sonori", colore: "#C97BB6" },
+  { tipo: "voce", nome: "Voce", colore: "#57B8A5" },
+  { tipo: "musica", nome: "Musica", colore: "#B58863" },
+];
+
+/** Tracce che contengono suono e non immagine. */
+export const TRACCE_AUDIO: ReadonlySet<TipoTraccia> = new Set(["effetti", "voce", "musica"]);
+
+export function progettoVuoto(id: string, nome: string): Progetto {
+  return {
+    versione: VERSIONE_DOCUMENTO,
+    id,
+    nome,
+    contatore: 0,
+    impostazioni: { larghezza: 1080, altezza: 1920, fps: 30, durata: 30 * 10, sfondo: "#F6F5F1", stile: null, cliente: null },
+    media: {},
+    tracce: TRACCE_PREDEFINITE.map((t, i) => ({ id: `t${i + 1}`, ...t, bloccata: false, muta: false, nascosta: false })),
+    clip: {},
+    segnaposti: [],
+  };
+}
+
+/**
+ * Controlli che lo schema da solo non puo' fare: riferimenti, limiti della sorgente, ordine.
+ * Restituisce l'elenco dei problemi in italiano (vuoto = documento valido).
+ */
+export function problemiDelDocumento(doc: Progetto): string[] {
+  const esito = Progetto.safeParse(doc);
+  if (!esito.success) return esito.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`);
+  const problemi: string[] = [];
+  const tracce = new Map(doc.tracce.map((t) => [t.id, t]));
+  if (tracce.size !== doc.tracce.length) problemi.push("Due tracce hanno lo stesso identificativo.");
+  for (const [id, m] of Object.entries(doc.media)) if (m.id !== id) problemi.push(`Media ${id}: identificativo incoerente.`);
+  for (const [id, c] of Object.entries(doc.clip)) {
+    if (c.id !== id) problemi.push(`Clip ${id}: identificativo incoerente.`);
+    const tr = tracce.get(c.traccia);
+    if (!tr) { problemi.push(`Clip ${id}: la traccia ${c.traccia} non esiste.`); continue; }
+    const serveSorgente = c.tipo === "video" || c.tipo === "persona" || c.tipo === "audio" || c.tipo === "immagine";
+    if (serveSorgente !== (c.sorgente !== null)) problemi.push(`Clip ${id}: sorgente ${serveSorgente ? "mancante" : "non prevista"}.`);
+    if ((c.tipo === "testo") !== (c.testo !== null)) problemi.push(`Clip ${id}: testo ${c.tipo === "testo" ? "mancante" : "non previsto"}.`);
+    if ((c.tipo === "forma") !== (c.forma !== null)) problemi.push(`Clip ${id}: forma ${c.tipo === "forma" ? "mancante" : "non prevista"}.`);
+    if (TRACCE_AUDIO.has(tr.tipo) !== (c.tipo === "audio")) problemi.push(`Clip ${id}: una clip di tipo ${c.tipo} non puo' stare sulla traccia ${tr.nome}.`);
+    if (c.sorgente) {
+      const m = doc.media[c.sorgente.media];
+      if (!m) problemi.push(`Clip ${id}: il media ${c.sorgente.media} non esiste.`);
+      else {
+        if (c.tipo === "persona" && !m.maschera) problemi.push(`Clip ${id}: il media non ha lo scontorno.`);
+        if (m.tipo !== "immagine" && c.sorgente.da + c.durata > m.durata) problemi.push(`Clip ${id}: esce dalla fine del file sorgente.`);
+      }
+    }
+    for (const [prop, chiavi] of Object.entries(c.chiavi)) {
+      if (!chiavi) continue;
+      for (let i = 0; i < chiavi.length; i++) {
+        if (chiavi[i]!.t > c.durata) problemi.push(`Clip ${id}: fotogramma chiave di ${prop} oltre la fine.`);
+        if (i > 0 && chiavi[i]!.t <= chiavi[i - 1]!.t) problemi.push(`Clip ${id}: fotogrammi chiave di ${prop} non in ordine.`);
+      }
+    }
+  }
+  // Sulla stessa traccia due clip non si sovrappongono mai.
+  const perTraccia = new Map<string, Clip[]>();
+  for (const c of Object.values(doc.clip)) perTraccia.set(c.traccia, [...(perTraccia.get(c.traccia) ?? []), c]);
+  for (const [tid, lista] of perTraccia) {
+    lista.sort((a, b) => a.inizio - b.inizio);
+    for (let i = 1; i < lista.length; i++) {
+      if (lista[i]!.inizio < lista[i - 1]!.inizio + lista[i - 1]!.durata) {
+        problemi.push(`Le clip ${lista[i - 1]!.id} e ${lista[i]!.id} si sovrappongono sulla traccia ${tracce.get(tid)?.nome ?? tid}.`);
+      }
+    }
+  }
+  const segn = new Set(doc.segnaposti.map((s) => s.id));
+  if (segn.size !== doc.segnaposti.length) problemi.push("Due segnaposti hanno lo stesso identificativo.");
+  return problemi;
+}
+
+/**
+ * Trasforma il documento in testo sempre nello stesso modo (chiavi in ordine alfabetico):
+ * due documenti uguali danno lo stesso testo, qualunque sia la strada con cui ci si e' arrivati.
+ * Si usa per salvare su disco e per confrontare.
+ */
+export function serializza(doc: Progetto, spazi = 0): string {
+  const ordina = (v: unknown): unknown => {
+    if (Array.isArray(v)) return v.map(ordina);
+    if (v && typeof v === "object") {
+      const o = v as Record<string, unknown>;
+      return Object.fromEntries(Object.keys(o).sort().map((k) => [k, ordina(o[k])]));
+    }
+    return v;
+  };
+  return JSON.stringify(ordina(doc), null, spazi);
+}

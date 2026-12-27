@@ -1,0 +1,293 @@
+// I comandi: l'unico modo di modificare il documento.
+// Un clic mio e un'azione dell'agente passano di qui, nello stesso modo.
+import { z } from "zod";
+import { enablePatches, produceWithPatches, type Patch } from "immer";
+import {
+  Chiave, Forma, Impostazioni, Media, ProprietaAnimabile, Testo, Trasformazione, TIPI_CLIP,
+  TRASFORMAZIONE_NEUTRA, problemiDelDocumento, type Clip, type Progetto,
+} from "./schema";
+
+enablePatches();
+
+const fot = z.int().min(0);
+const id = z.string().min(1).max(40);
+
+/** Ogni comando ha un nome in italiano e parametri con schema rigoroso. */
+export const Comando = z.discriminatedUnion("tipo", [
+  z.object({ tipo: z.literal("aggiungi_media"), media: Media.omit({ id: true }) }),
+  z.object({ tipo: z.literal("aggiorna_media"), media: id, modifiche: Media.pick({ proxy: true, maschera: true, licenza: true, nome: true }).partial() }),
+  z.object({ tipo: z.literal("rimuovi_media"), media: id }),
+  z.object({
+    tipo: z.literal("aggiungi_clip"), traccia: id, clip: z.enum(TIPI_CLIP), inizio: fot, durata: z.int().min(1),
+    nome: z.string().max(120).optional(), sorgente: z.object({ media: id, da: fot }).optional(),
+    testo: Testo.optional(), forma: Forma.optional(), trasformazione: Trasformazione.partial().optional(),
+  }),
+  z.object({ tipo: z.literal("rimuovi_clip"), clip: id }),
+  z.object({ tipo: z.literal("sposta_clip"), clip: id, inizio: fot, traccia: id.optional() }),
+  z.object({ tipo: z.literal("ridimensiona_clip"), clip: id, lato: z.enum(["inizio", "fine"]), fotogramma: fot }),
+  z.object({ tipo: z.literal("taglia_clip"), clip: id, fotogramma: fot }),
+  z.object({ tipo: z.literal("duplica_clip"), clip: id, inizio: fot }),
+  z.object({ tipo: z.literal("imposta_trasformazione"), clip: id, trasformazione: Trasformazione.partial() }),
+  z.object({ tipo: z.literal("imposta_testo"), clip: id, testo: Testo.partial() }),
+  z.object({ tipo: z.literal("imposta_forma"), clip: id, forma: Forma.partial() }),
+  z.object({ tipo: z.literal("imposta_volume"), clip: id, volume: z.number().min(0).max(2) }),
+  z.object({ tipo: z.literal("rinomina_clip"), clip: id, nome: z.string().max(120) }),
+  z.object({ tipo: z.literal("imposta_chiavi"), clip: id, proprieta: ProprietaAnimabile, chiavi: z.array(Chiave).max(200) }),
+  z.object({ tipo: z.literal("blocca_clip"), clip: id, bloccata: z.boolean() }),
+  z.object({ tipo: z.literal("imposta_traccia"), traccia: id, modifiche: z.object({ nome: z.string().min(1).max(40), bloccata: z.boolean(), muta: z.boolean(), nascosta: z.boolean() }).partial() }),
+  z.object({ tipo: z.literal("imposta_progetto"), modifiche: Impostazioni.partial().extend({ nome: z.string().min(1).max(120).optional() }) }),
+  z.object({ tipo: z.literal("aggiungi_segnaposto"), t: fot, nome: z.string().max(80), colore: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional() }),
+  z.object({ tipo: z.literal("rimuovi_segnaposto"), segnaposto: id }),
+]);
+export type Comando = z.infer<typeof Comando>;
+export type TipoComando = Comando["tipo"];
+
+export type Autore = "utente" | "agente";
+
+export class ErroreComando extends Error {
+  constructor(messaggio: string) { super(messaggio); this.name = "ErroreComando"; }
+}
+
+export interface Esito {
+  doc: Progetto;
+  avanti: Patch[];
+  indietro: Patch[];
+  /** Identificativi creati dal comando (clip, media, segnaposti). */
+  creati: string[];
+  /** Clip toccate: servono ai cursori del montaggio in diretta. */
+  toccati: string[];
+}
+
+function nuovoId(doc: Progetto, prefisso: string): string {
+  doc.contatore += 1;
+  return `${prefisso}${doc.contatore}`;
+}
+
+function clipDi(doc: Progetto, clipId: string): Clip {
+  const c = doc.clip[clipId];
+  if (!c) throw new ErroreComando(`La clip ${clipId} non esiste.`);
+  return c;
+}
+
+function tracciaDi(doc: Progetto, tracciaId: string) {
+  const t = doc.tracce.find((x) => x.id === tracciaId);
+  if (!t) throw new ErroreComando(`La traccia ${tracciaId} non esiste.`);
+  return t;
+}
+
+/** Chi puo' modificare cosa: tracce bloccate per tutti, clip bloccate solo per l'agente. */
+function verificaPermesso(doc: Progetto, clip: Clip, autore: Autore): void {
+  if (tracciaDi(doc, clip.traccia).bloccata) throw new ErroreComando(`La traccia "${tracciaDi(doc, clip.traccia).nome}" è bloccata.`);
+  if (autore === "agente" && clip.bloccata) throw new ErroreComando(`La clip "${clip.nome || clip.id}" è bloccata: l'agente non può modificarla.`);
+}
+
+function applica(doc: Progetto, cmd: Comando, autore: Autore, creati: string[], toccati: string[]): void {
+  switch (cmd.tipo) {
+    case "aggiungi_media": {
+      const mid = nuovoId(doc, "m");
+      doc.media[mid] = { id: mid, ...cmd.media };
+      creati.push(mid);
+      return;
+    }
+    case "aggiorna_media": {
+      const m = doc.media[cmd.media];
+      if (!m) throw new ErroreComando(`Il media ${cmd.media} non esiste.`);
+      Object.assign(m, cmd.modifiche);
+      return;
+    }
+    case "rimuovi_media": {
+      if (!doc.media[cmd.media]) throw new ErroreComando(`Il media ${cmd.media} non esiste.`);
+      const usato = Object.values(doc.clip).find((c) => c.sorgente?.media === cmd.media);
+      if (usato) throw new ErroreComando("Questo file è usato nella timeline: togli prima le sue clip.");
+      delete doc.media[cmd.media];
+      return;
+    }
+    case "aggiungi_clip": {
+      const tr = tracciaDi(doc, cmd.traccia);
+      if (tr.bloccata) throw new ErroreComando(`La traccia "${tr.nome}" è bloccata.`);
+      const cid = nuovoId(doc, "c");
+      doc.clip[cid] = {
+        id: cid, traccia: cmd.traccia, tipo: cmd.clip, nome: cmd.nome ?? "", inizio: cmd.inizio, durata: cmd.durata,
+        sorgente: cmd.sorgente ?? null,
+        trasformazione: { ...TRASFORMAZIONE_NEUTRA, ...cmd.trasformazione },
+        volume: 1, testo: cmd.testo ?? null, forma: cmd.forma ?? null, chiavi: {}, bloccata: false,
+      };
+      creati.push(cid); toccati.push(cid);
+      return;
+    }
+    case "rimuovi_clip": {
+      verificaPermesso(doc, clipDi(doc, cmd.clip), autore);
+      delete doc.clip[cmd.clip];
+      toccati.push(cmd.clip);
+      return;
+    }
+    case "sposta_clip": {
+      const c = clipDi(doc, cmd.clip);
+      verificaPermesso(doc, c, autore);
+      if (cmd.traccia && cmd.traccia !== c.traccia) {
+        const nuova = tracciaDi(doc, cmd.traccia);
+        if (nuova.bloccata) throw new ErroreComando(`La traccia "${nuova.nome}" è bloccata.`);
+        c.traccia = cmd.traccia;
+      }
+      c.inizio = cmd.inizio;
+      toccati.push(c.id);
+      return;
+    }
+    case "ridimensiona_clip": {
+      const c = clipDi(doc, cmd.clip);
+      verificaPermesso(doc, c, autore);
+      const fine = c.inizio + c.durata;
+      if (cmd.lato === "fine") {
+        if (cmd.fotogramma <= c.inizio) throw new ErroreComando("La clip deve durare almeno un fotogramma.");
+        c.durata = cmd.fotogramma - c.inizio;
+      } else {
+        if (cmd.fotogramma >= fine) throw new ErroreComando("La clip deve durare almeno un fotogramma.");
+        const delta = cmd.fotogramma - c.inizio;
+        if (c.sorgente && doc.media[c.sorgente.media]?.tipo !== "immagine") {
+          if (c.sorgente.da + delta < 0) throw new ErroreComando("Non c'è altro materiale prima di questo punto nel file sorgente.");
+          c.sorgente.da += delta;
+        }
+        c.inizio = cmd.fotogramma;
+        c.durata = fine - cmd.fotogramma;
+        // i fotogrammi chiave restano agganciati allo stesso istante del video
+        for (const chiavi of Object.values(c.chiavi)) {
+          if (!chiavi) continue;
+          const tenute = chiavi.map((k) => ({ ...k, t: k.t - delta })).filter((k) => k.t >= 0);
+          chiavi.splice(0, chiavi.length, ...tenute);
+        }
+      }
+      for (const [prop, chiavi] of Object.entries(c.chiavi)) {
+        if (chiavi) c.chiavi[prop as ProprietaAnimabile] = chiavi.filter((k) => k.t <= c.durata);
+      }
+      toccati.push(c.id);
+      return;
+    }
+    case "taglia_clip": {
+      const c = clipDi(doc, cmd.clip);
+      verificaPermesso(doc, c, autore);
+      const taglio = cmd.fotogramma - c.inizio;
+      if (taglio <= 0 || taglio >= c.durata) throw new ErroreComando("Il taglio deve cadere dentro la clip.");
+      const cid = nuovoId(doc, "c");
+      const seconda: Clip = JSON.parse(JSON.stringify(c));
+      seconda.id = cid;
+      seconda.inizio = cmd.fotogramma;
+      seconda.durata = c.durata - taglio;
+      if (seconda.sorgente && doc.media[seconda.sorgente.media]?.tipo !== "immagine") seconda.sorgente.da += taglio;
+      for (const prop of Object.keys(c.chiavi) as ProprietaAnimabile[]) {
+        const chiavi = c.chiavi[prop] ?? [];
+        seconda.chiavi[prop] = chiavi.filter((k) => k.t >= taglio).map((k) => ({ ...k, t: k.t - taglio }));
+        c.chiavi[prop] = chiavi.filter((k) => k.t <= taglio);
+      }
+      c.durata = taglio;
+      doc.clip[cid] = seconda;
+      creati.push(cid); toccati.push(c.id, cid);
+      return;
+    }
+    case "duplica_clip": {
+      const c = clipDi(doc, cmd.clip);
+      if (tracciaDi(doc, c.traccia).bloccata) throw new ErroreComando(`La traccia "${tracciaDi(doc, c.traccia).nome}" è bloccata.`);
+      const cid = nuovoId(doc, "c");
+      const copia: Clip = JSON.parse(JSON.stringify(c));
+      copia.id = cid; copia.inizio = cmd.inizio; copia.bloccata = false;
+      doc.clip[cid] = copia;
+      creati.push(cid); toccati.push(cid);
+      return;
+    }
+    case "imposta_trasformazione": {
+      const c = clipDi(doc, cmd.clip);
+      verificaPermesso(doc, c, autore);
+      Object.assign(c.trasformazione, cmd.trasformazione);
+      toccati.push(c.id);
+      return;
+    }
+    case "imposta_testo": {
+      const c = clipDi(doc, cmd.clip);
+      verificaPermesso(doc, c, autore);
+      if (!c.testo) throw new ErroreComando("Questa clip non è un testo.");
+      Object.assign(c.testo, cmd.testo);
+      toccati.push(c.id);
+      return;
+    }
+    case "imposta_forma": {
+      const c = clipDi(doc, cmd.clip);
+      verificaPermesso(doc, c, autore);
+      if (!c.forma) throw new ErroreComando("Questa clip non è una forma.");
+      Object.assign(c.forma, cmd.forma);
+      toccati.push(c.id);
+      return;
+    }
+    case "imposta_volume": {
+      const c = clipDi(doc, cmd.clip);
+      verificaPermesso(doc, c, autore);
+      c.volume = cmd.volume;
+      toccati.push(c.id);
+      return;
+    }
+    case "rinomina_clip": {
+      const c = clipDi(doc, cmd.clip);
+      verificaPermesso(doc, c, autore);
+      c.nome = cmd.nome;
+      toccati.push(c.id);
+      return;
+    }
+    case "imposta_chiavi": {
+      const c = clipDi(doc, cmd.clip);
+      verificaPermesso(doc, c, autore);
+      if (cmd.chiavi.length === 0) delete c.chiavi[cmd.proprieta];
+      else c.chiavi[cmd.proprieta] = [...cmd.chiavi].sort((a, b) => a.t - b.t);
+      toccati.push(c.id);
+      return;
+    }
+    case "blocca_clip": {
+      if (autore === "agente") throw new ErroreComando("Solo tu puoi bloccare o sbloccare una clip.");
+      clipDi(doc, cmd.clip).bloccata = cmd.bloccata;
+      return;
+    }
+    case "imposta_traccia": {
+      const t = tracciaDi(doc, cmd.traccia);
+      if (autore === "agente" && cmd.modifiche.bloccata !== undefined) throw new ErroreComando("Solo tu puoi bloccare o sbloccare una traccia.");
+      Object.assign(t, cmd.modifiche);
+      return;
+    }
+    case "imposta_progetto": {
+      const { nome, ...imp } = cmd.modifiche;
+      if (nome !== undefined) doc.nome = nome;
+      Object.assign(doc.impostazioni, imp);
+      return;
+    }
+    case "aggiungi_segnaposto": {
+      const sid = nuovoId(doc, "s");
+      doc.segnaposti.push({ id: sid, t: cmd.t, nome: cmd.nome, colore: cmd.colore ?? "#5B2EFF" });
+      doc.segnaposti.sort((a, b) => a.t - b.t);
+      creati.push(sid);
+      return;
+    }
+    case "rimuovi_segnaposto": {
+      const i = doc.segnaposti.findIndex((s) => s.id === cmd.segnaposto);
+      if (i < 0) throw new ErroreComando(`Il segnaposto ${cmd.segnaposto} non esiste.`);
+      doc.segnaposti.splice(i, 1);
+      return;
+    }
+  }
+}
+
+/**
+ * Valida ed esegue un comando. Non modifica mai il documento ricevuto:
+ * restituisce quello nuovo, piu' le istruzioni per annullare e ripetere.
+ * Se il comando o il risultato non sono validi lancia ErroreComando e non cambia nulla.
+ */
+export function esegui(doc: Progetto, comando: unknown, autore: Autore = "utente"): Esito {
+  const letto = Comando.safeParse(comando);
+  if (!letto.success) {
+    const primo = letto.error.issues[0];
+    throw new ErroreComando(`Comando non valido${primo ? ` (${primo.path.join(".")}: ${primo.message})` : ""}.`);
+  }
+  const creati: string[] = [];
+  const toccati: string[] = [];
+  const [nuovo, avanti, indietro] = produceWithPatches(doc, (bozza) => {
+    applica(bozza as Progetto, letto.data, autore, creati, toccati);
+  });
+  const problemi = problemiDelDocumento(nuovo);
+  if (problemi.length > 0) throw new ErroreComando(problemi[0]!);
+  return { doc: nuovo, avanti, indietro, creati, toccati };
+}
