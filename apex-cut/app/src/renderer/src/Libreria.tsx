@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { Media } from "../../core/schema";
 import { Icona } from "./Icona";
 import { annullaLavoro, comando, importaDaFinestra, importaPercorsi, nuovoGruppo, useStato } from "./stato";
+import { aggiungiScena } from "./SchedaScena";
 import { primoPostoLibero, secondi, tracciaDiTipo } from "./util";
 
 async function allunga(fine: number, gruppo: string): Promise<void> {
@@ -101,6 +102,7 @@ export function Libreria() {
         <button className="tasto piccolo" onClick={() => void importaDaFinestra()}><Icona nome="piu" misura={14} /> Importa</button>
       </div>
       <div className="aggiungi-riga">
+        <button className="tasto piccolo viola" onClick={() => void aggiungiScena()} title="Set 3D con parola gigante, frase e oggetti: la camera non sta mai ferma"><Icona nome="scena" misura={14} /> Scena collage</button>
         <button className="tasto piccolo scuro" onClick={() => void aggiungiTesto()}><Icona nome="testo" misura={14} /> Testo</button>
         <button className="tasto piccolo scuro" onClick={() => void aggiungiForma()}><Icona nome="forma" misura={14} /> Forma</button>
       </div>

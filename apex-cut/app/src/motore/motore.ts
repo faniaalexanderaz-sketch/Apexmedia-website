@@ -304,6 +304,7 @@ export class Motore {
       if (rel === "index.html") { res.setHeader("Content-Type", MIME[".html"]!); return void res.end(await this.paginaAnteprima()); }
       let file: string | null = null;
       if (rel === "vendor/gsap.min.js") file = this.op.gsap;
+      else if (rel === "vendor/apex-scena.js") file = path.join(this.op.risorse, "scena", "apex-scena.js");
       else if (rel.startsWith("font/")) file = path.join(this.op.risorse, "font", path.basename(rel));
       else if (rel.startsWith("media/")) {
         const p = path.resolve(this.cartella, rel.slice(6));
@@ -344,8 +345,13 @@ export class Motore {
       fs.mkdirSync(path.join(dir, "originali"), { recursive: true });
       fs.mkdirSync(path.join(dir, "vendor"), { recursive: true });
       fs.copyFileSync(this.op.gsap, path.join(dir, "vendor", "gsap.min.js"));
+      if (Object.values(doc.clip).some((c) => c.tipo === "scena")) {
+        const scena = path.join(this.op.risorse, "scena", "apex-scena.js");
+        if (!fs.existsSync(scena)) throw new ErroreMedia("Manca il motore delle scene.", "L'app non è stata preparata fino in fondo. Rilancia la preparazione (npm run build) e riprova.");
+        fs.copyFileSync(scena, path.join(dir, "vendor", "apex-scena.js"));
+      }
       fs.cpSync(path.join(this.op.risorse, "font"), path.join(dir, "font"), { recursive: true });
-      const usati = new Set(Object.values(doc.clip).map((c) => c.sorgente?.media).filter(Boolean));
+      const usati = new Set<string | undefined>(Object.values(doc.clip).flatMap((c) => [c.sorgente?.media, ...(c.scena?.elementi.map((e) => e.media ?? undefined) ?? [])]).filter(Boolean));
       for (const m of Object.values(doc.media)) {
         if (!usati.has(m.id)) continue;
         if (!fs.existsSync(m.originale)) throw new ErroreMedia(`Non trovo più "${m.nome}".`, "Il file originale è stato spostato o il disco è scollegato. Rimettilo al suo posto e riprova l'esportazione.");

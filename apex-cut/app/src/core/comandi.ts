@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { enablePatches, produceWithPatches, type Patch } from "immer";
 import {
-  Chiave, Forma, Impostazioni, Media, ProprietaAnimabile, Testo, Trasformazione, TIPI_CLIP,
+  Chiave, ColoriScena, ElementoScena, Forma, Impostazioni, Media, ParolaScena, ProprietaAnimabile, Scena, Testo, Trasformazione, TIPI_CLIP,
   TRASFORMAZIONE_NEUTRA, problemiDelDocumento, type Clip, type Progetto,
 } from "./schema";
 
@@ -20,7 +20,7 @@ export const Comando = z.discriminatedUnion("tipo", [
   z.object({
     tipo: z.literal("aggiungi_clip"), traccia: id, clip: z.enum(TIPI_CLIP), inizio: fot, durata: z.int().min(1),
     nome: z.string().max(120).optional(), sorgente: z.object({ media: id, da: fot }).optional(),
-    testo: Testo.optional(), forma: Forma.optional(), trasformazione: Trasformazione.partial().optional(),
+    testo: Testo.optional(), forma: Forma.optional(), scena: Scena.optional(), trasformazione: Trasformazione.partial().optional(),
   }),
   z.object({ tipo: z.literal("rimuovi_clip"), clip: id }),
   z.object({ tipo: z.literal("sposta_clip"), clip: id, inizio: fot, traccia: id.optional() }),
@@ -30,6 +30,13 @@ export const Comando = z.discriminatedUnion("tipo", [
   z.object({ tipo: z.literal("imposta_trasformazione"), clip: id, trasformazione: Trasformazione.partial() }),
   z.object({ tipo: z.literal("imposta_testo"), clip: id, testo: Testo.partial() }),
   z.object({ tipo: z.literal("imposta_forma"), clip: id, forma: Forma.partial() }),
+  z.object({
+    tipo: z.literal("imposta_scena"), clip: id,
+    scena: Scena.omit({ elementi: true, colori: true, parola: true, modello: true }).partial().extend({ colori: ColoriScena.partial().optional(), parola: ParolaScena.partial().optional() }),
+  }),
+  z.object({ tipo: z.literal("aggiungi_elemento_scena"), clip: id, elemento: ElementoScena.omit({ id: true }) }),
+  z.object({ tipo: z.literal("imposta_elemento_scena"), clip: id, elemento: id, modifiche: ElementoScena.omit({ id: true, tipo: true }).partial() }),
+  z.object({ tipo: z.literal("rimuovi_elemento_scena"), clip: id, elemento: id }),
   z.object({ tipo: z.literal("imposta_volume"), clip: id, volume: z.number().min(0).max(2) }),
   z.object({ tipo: z.literal("rinomina_clip"), clip: id, nome: z.string().max(120) }),
   z.object({ tipo: z.literal("imposta_chiavi"), clip: id, proprieta: ProprietaAnimabile, chiavi: z.array(Chiave).max(200) }),
@@ -97,7 +104,7 @@ function applica(doc: Progetto, cmd: Comando, autore: Autore, creati: string[], 
     }
     case "rimuovi_media": {
       if (!doc.media[cmd.media]) throw new ErroreComando(`Il media ${cmd.media} non esiste.`);
-      const usato = Object.values(doc.clip).find((c) => c.sorgente?.media === cmd.media);
+      const usato = Object.values(doc.clip).find((c) => c.sorgente?.media === cmd.media || c.scena?.elementi.some((e) => e.media === cmd.media));
       if (usato) throw new ErroreComando("Questo file è usato nella timeline: togli prima le sue clip.");
       delete doc.media[cmd.media];
       return;
@@ -110,7 +117,7 @@ function applica(doc: Progetto, cmd: Comando, autore: Autore, creati: string[], 
         id: cid, traccia: cmd.traccia, tipo: cmd.clip, nome: cmd.nome ?? "", inizio: cmd.inizio, durata: cmd.durata,
         sorgente: cmd.sorgente ?? null,
         trasformazione: { ...TRASFORMAZIONE_NEUTRA, ...cmd.trasformazione },
-        volume: 1, testo: cmd.testo ?? null, forma: cmd.forma ?? null, chiavi: {}, bloccata: false,
+        volume: 1, testo: cmd.testo ?? null, forma: cmd.forma ?? null, scena: cmd.scena ?? null, chiavi: {}, bloccata: false,
       };
       creati.push(cid); toccati.push(cid);
       return;
@@ -213,6 +220,46 @@ function applica(doc: Progetto, cmd: Comando, autore: Autore, creati: string[], 
       verificaPermesso(doc, c, autore);
       if (!c.forma) throw new ErroreComando("Questa clip non è una forma.");
       Object.assign(c.forma, cmd.forma);
+      toccati.push(c.id);
+      return;
+    }
+    case "imposta_scena": {
+      const c = clipDi(doc, cmd.clip);
+      verificaPermesso(doc, c, autore);
+      if (!c.scena) throw new ErroreComando("Questa clip non è una scena.");
+      const { colori, parola, ...resto } = cmd.scena;
+      Object.assign(c.scena, resto);
+      if (colori) Object.assign(c.scena.colori, colori);
+      if (parola) Object.assign(c.scena.parola, parola);
+      toccati.push(c.id);
+      return;
+    }
+    case "aggiungi_elemento_scena": {
+      const c = clipDi(doc, cmd.clip);
+      verificaPermesso(doc, c, autore);
+      if (!c.scena) throw new ErroreComando("Questa clip non è una scena.");
+      if (c.scena.elementi.length >= 12) throw new ErroreComando("Una scena tiene al massimo 12 elementi: oltre diventa confusa.");
+      let eid = nuovoId(doc, "e");
+      while (c.scena.elementi.some((x) => x.id === eid)) eid = nuovoId(doc, "e");
+      c.scena.elementi.push({ id: eid, ...cmd.elemento });
+      creati.push(eid); toccati.push(c.id);
+      return;
+    }
+    case "imposta_elemento_scena": {
+      const c = clipDi(doc, cmd.clip);
+      verificaPermesso(doc, c, autore);
+      const e = c.scena?.elementi.find((x) => x.id === cmd.elemento);
+      if (!e) throw new ErroreComando(`L'elemento ${cmd.elemento} non esiste in questa scena.`);
+      Object.assign(e, cmd.modifiche);
+      toccati.push(c.id);
+      return;
+    }
+    case "rimuovi_elemento_scena": {
+      const c = clipDi(doc, cmd.clip);
+      verificaPermesso(doc, c, autore);
+      const i = c.scena ? c.scena.elementi.findIndex((x) => x.id === cmd.elemento) : -1;
+      if (i < 0) throw new ErroreComando(`L'elemento ${cmd.elemento} non esiste in questa scena.`);
+      c.scena!.elementi.splice(i, 1);
       toccati.push(c.id);
       return;
     }

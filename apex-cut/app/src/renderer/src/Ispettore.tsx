@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import type { Clip } from "../../core/schema";
 import { Icona } from "./Icona";
 import { comando, nuovoGruppo, useStato } from "./stato";
+import { SchedaScena } from "./SchedaScena";
 import { primoPostoLibero, secondi } from "./util";
 
 function Numero({ etichetta, valore, min, max, passo = 1, unita, suCambio }: { etichetta: string; valore: number; min: number; max: number; passo?: number; unita?: string; suCambio: (v: number) => void }) {
@@ -82,12 +83,13 @@ function DatiClip({ clip }: { clip: Clip }) {
   const tr = clip.trasformazione;
   const sposta = (trasformazione: Partial<Clip["trasformazione"]>) => void comando({ tipo: "imposta_trasformazione", clip: clip.id, trasformazione });
   const traccia = doc.tracce.find((t) => t.id === clip.traccia);
-  const visiva = clip.tipo !== "audio";
+  const visiva = clip.tipo !== "audio" && clip.tipo !== "scena"; // la scena riempie il fotogramma: si muove la camera, non il riquadro
   const suona = clip.tipo === "audio";
   return (
     <>
-      <div className="pannello-testa"><h2>{clip.tipo === "testo" ? "Testo" : clip.tipo === "forma" ? "Forma" : clip.tipo === "audio" ? "Audio" : clip.tipo === "immagine" ? "Immagine" : "Video"}</h2></div>
+      <div className="pannello-testa"><h2>{clip.tipo === "scena" ? "Scena collage" : clip.tipo === "testo" ? "Testo" : clip.tipo === "forma" ? "Forma" : clip.tipo === "audio" ? "Audio" : clip.tipo === "immagine" ? "Immagine" : "Video"}</h2></div>
       <p className="ispettore-info">{traccia?.nome} · da {secondi(clip.inizio, fps)} · dura {secondi(clip.durata, fps)}</p>
+      {clip.tipo === "scena" && clip.scena && <SchedaScena clip={clip} />}
       {clip.tipo === "testo" && clip.testo && <Scritta clip={clip} />}
       {clip.tipo === "forma" && clip.forma && (
         <fieldset>

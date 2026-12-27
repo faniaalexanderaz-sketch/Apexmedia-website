@@ -109,6 +109,37 @@ function controlla(nome, ok, dettaglio = "") { esiti.push({ nome, ok }); console
   const cartella = path.join(progetti, fs.readdirSync(progetti)[0]);
   const doc = JSON.parse(fs.readFileSync(path.join(cartella, "progetto.json"), "utf8"));
   controlla("il progetto e' salvato sul disco", Object.keys(doc.clip).length === 3 && doc.impostazioni.durata === 450);
+  const cartellaProgetto = cartella;
+
+  // scene collage: due scene attaccate a 5 secondi, cambio la parola, aggiungo un'etichetta, un Annulla la toglie
+  await w.keyboard.press("Home");
+  for (let i = 0; i < 15; i++) await w.keyboard.press("Shift+ArrowRight");
+  await w.click("button:has-text('Scena collage')");
+  await w.waitForFunction(() => document.querySelectorAll(".clip.tipo-scena").length === 1);
+  await w.fill(".ispettore input[type=text]", "Fatture");
+  await w.locator(".ispettore input[type=text]").first().blur();
+  await w.waitForFunction(() => [...document.querySelectorAll(".clip.tipo-scena .clip-nome")].some((e) => e.textContent === "FATTURE"));
+  await w.fill(".ispettore textarea", "I like non pagano le");
+  await w.locator(".ispettore textarea").blur();
+  await w.click("button:has-text('Scena collage')");
+  await w.waitForFunction(() => document.querySelectorAll(".clip.tipo-scena").length === 2);
+  await w.fill(".ispettore input[type=text]", "Clienti");
+  await w.locator(".ispettore input[type=text]").first().blur();
+  await w.waitForFunction(() => [...document.querySelectorAll(".clip.tipo-scena .clip-nome")].some((e) => e.textContent === "CLIENTI"));
+  const conScene = () => Object.values(JSON.parse(fs.readFileSync(path.join(cartella, "progetto.json"), "utf8")).clip).filter((c) => c.tipo === "scena").sort((a, b) => a.inizio - b.inizio);
+  await w.waitForTimeout(400);
+  let scene = conScene();
+  controlla("due scene collage attaccate, con camera e transizione diverse", scene.length === 2 && scene[0].inizio === 150 && scene[1].inizio === 210 && scene[0].scena.camera !== scene[1].scena.camera && scene[1].scena.entrata !== "taglio" && scene[0].scena.parola.testo === "Fatture" && scene[0].scena.frase === "I like non pagano le",
+    scene.map((c) => `${c.scena.parola.testo}: ${c.scena.ambiente}, ${c.scena.camera}, ${c.scena.entrata}`).join(" | "));
+  const elementiPrima = scene[1].scena.elementi.length;
+  await w.click("button:has-text('Etichetta')");
+  await w.waitForTimeout(400);
+  const conEtichetta = conScene()[1].scena.elementi.length;
+  await w.click("button:has-text('Annulla')");
+  await w.waitForTimeout(400);
+  controlla("aggiungo un'etichetta alla scena e un Annulla la toglie", conEtichetta === elementiPrima + 1 && conScene()[1].scena.elementi.length === elementiPrima, `${elementiPrima} → ${conEtichetta} → ${conScene()[1].scena.elementi.length}`);
+  await w.keyboard.press("Escape");
+  await w.evaluate(() => document.activeElement?.blur?.());
 
   // riproduzione
   await w.keyboard.press("Home");
@@ -121,7 +152,7 @@ function controlla(nome, ok, dettaglio = "") { esiti.push({ nome, ok }); console
   controlla("Spazio riproduce e ferma", sec > 0.8 && sec < 3.5, `fermo a ${dopo.slice(0, 8)}`);
 
   // confronto anteprima / esportazione sugli stessi fotogrammi
-  const fotogrammi = [45, 100];
+  const fotogrammi = [45, 100, 180, 240]; // 45 e 100 sul video, 180 e 240 dentro le due scene 3D
   for (const f of fotogrammi) {
     await w.keyboard.press("Home");
     for (let i = 0; i < Math.floor(f / 10); i++) await w.keyboard.press("Shift+ArrowRight");
@@ -154,10 +185,21 @@ function controlla(nome, ok, dettaglio = "") { esiti.push({ nome, ok }); console
     execFileSync("ffmpeg", ["-v", "error", "-y", "-i", uscita, "-vf", `select=eq(n\\,${f}),scale=${dim[0]}:${dim[1]}`, "-frames:v", "1", esp]);
     const r = spawnSync("ffmpeg", ["-hide_banner", "-i", ant, "-i", esp, "-lavfi", "[0:v]format=yuv420p[a];[1:v]format=yuv420p[b];[a][b]ssim", "-f", "null", "-"]).stderr.toString();
     const ssim = Number(/All:([\d.]+)/.exec(r)?.[1] ?? 0);
-    controlla(`fotogramma ${f}: anteprima uguale all'esportazione`, ssim > 0.93, `somiglianza ${ssim.toFixed(3)}`);
+    // le scene 3D in anteprima sono a meta' risoluzione: stessa immagine, bordi un po' piu' morbidi
+    controlla(`fotogramma ${f}: anteprima uguale all'esportazione`, ssim > (f >= 150 ? 0.9 : 0.93), `somiglianza ${ssim.toFixed(3)}`);
     execFileSync("ffmpeg", ["-v", "error", "-y", "-i", ant, "-i", esp, "-filter_complex", "hstack", path.join(OUT, `confronto-${f}.png`)]);
   }
   await foto("03-esportato.png");
+  {
+    // nel fotogramma 180 dell'MP4 si vede davvero la scena: la parola nel suo colore, nella meta' alta
+    const c = conScene()[0].scena.colori;
+    const rgb = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+    const buf = execFileSync("ffmpeg", ["-v", "error", "-i", uscita, "-vf", "select=eq(n\\,180),scale=108:192:flags=area", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], { maxBuffer: 1 << 26 });
+    const [r, g, b] = rgb(c.parola);
+    let si = 0, tot = 0;
+    for (let y = 26; y < 96; y++) for (let x = 6; x < 102; x++) { const i = (y * 108 + x) * 3; tot++; if (Math.abs(buf[i] - r) + Math.abs(buf[i + 1] - g) + Math.abs(buf[i + 2] - b) < 90) si++; }
+    controlla("nell'MP4 la parola 3D della scena riempie il suo riquadro", si / tot > 0.08, `${Math.round((si / tot) * 100)}% del riquadro`);
+  }
 
   // l'originale non e' stato toccato
   const poi = fs.statSync(video);
@@ -168,17 +210,17 @@ function controlla(nome, ok, dettaglio = "") { esiti.push({ nome, ok }); console
   if (pid) process.kill(pid, "SIGKILL");
   await w.waitForSelector("text=Motore riavviato", { timeout: 30000 }).catch(() => {});
   await w.click("button:has-text('Forma')");
-  const ripartito = await w.waitForFunction(() => document.querySelectorAll(".clip").length === 4, null, { timeout: 15000 }).then(() => true, () => false);
+  const ripartito = await w.waitForFunction(() => document.querySelectorAll(".clip").length === 6, null, { timeout: 15000 }).then(() => true, () => false);
   controlla("se il motore si ferma, riparte da solo con il progetto aperto", pid > 0 && ripartito, `motore ${pid}`);
-  if (ripartito) { await w.click("button:has-text('Annulla')"); await w.waitForFunction(() => document.querySelectorAll(".clip").length === 3); }
+  if (ripartito) { await w.click("button:has-text('Annulla')"); await w.waitForFunction(() => document.querySelectorAll(".clip").length === 5); }
 
   // chiudo e riapro: tutto come prima
   await w.click("button:has-text('Progetti')");
   await w.waitForSelector(".riga-progetto");
   await w.click(".riga-progetto");
   await w.waitForSelector(".editor");
-  await w.waitForFunction(() => document.querySelectorAll(".clip").length === 3);
-  controlla("riapro il progetto e ritrovo tutto", true);
+  await w.waitForFunction(() => document.querySelectorAll(".clip").length === 5 && document.querySelectorAll(".clip.tipo-scena").length === 2);
+  controlla("riapro il progetto e ritrovo tutto, scene comprese", true);
 
   controlla("nessun errore nella finestra", errori.length === 0, errori.slice(0, 3).join(" | "));
   await app.close();

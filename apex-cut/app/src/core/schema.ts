@@ -1,6 +1,7 @@
 // Il documento di progetto: unica fonte di verita' del montaggio.
 // Tutti i tempi sono in FOTOGRAMMI interi (mai secondi con la virgola): cosi' i tagli sono esatti.
 import { z } from "zod";
+import { esisteTransizione } from "../scena/transizioni";
 
 export const VERSIONE_DOCUMENTO = 1;
 
@@ -90,7 +91,72 @@ export const Chiave = z.object({
 });
 export type Chiave = z.infer<typeof Chiave>;
 
-export const TIPI_CLIP = ["video", "persona", "audio", "immagine", "testo", "forma"] as const;
+// ---------- scena collage ----------
+// Una scena e' un piccolo set 3D: stanza, parola gigante con spessore, frase su una striscia di carta,
+// ritagli e oggetti su piani separati, camera sempre in movimento. Tutto e' descritto da dati, mai da codice libero.
+
+export const AMBIENTI = ["stanza", "fondale", "aperto"] as const;
+export const CAMERE = ["orbita", "carrello", "spinta", "gru", "dondolo"] as const;
+export const SOLIDI = ["cubo", "sfera", "cilindro", "cono", "moneta", "anello", "pillola"] as const;
+export const ENTRATE_ELEMENTO = ["cade", "sale", "scivola", "spunta", "gira", "timbro"] as const;
+export const MOTI = ["fermo", "ondeggia", "ruota", "galleggia", "pulsa"] as const;
+export const MATERIALI = ["opaco", "lucido", "metallo"] as const;
+
+export const ElementoScena = z.object({
+  id: idElem,
+  tipo: z.enum(["ritaglio", "solido", "etichetta"]),
+  /** Ritaglio: immagine della libreria. */
+  media: idElem.nullable(),
+  /** Solido: quale forma con volume. */
+  solido: z.enum(SOLIDI).nullable(),
+  /** Etichetta: scritta su un cartellino di carta. */
+  testo: z.string().max(60).nullable(),
+  colore,
+  /** Posizione nell'inquadratura: -1 sinistra, 1 destra. */
+  x: z.number().min(-1.5).max(1.5),
+  /** -1 pavimento, 1 in alto. */
+  y: z.number().min(-1.5).max(1.5),
+  /** Profondita': 0 contro la parete, 1 in primo piano. */
+  z: z.number().min(0).max(1),
+  scala: z.number().min(0.05).max(5),
+  rotazione: z.number().min(-360).max(360),
+  entrata: z.enum(ENTRATE_ELEMENTO),
+  /** Fotogrammi dall'inizio della scena. */
+  ritardo: fot,
+  moto: z.enum(MOTI),
+});
+export type ElementoScena = z.infer<typeof ElementoScena>;
+
+export const ColoriScena = z.object({ parete: colore, pavimento: colore, parola: colore, fianco: colore, carta: colore, inchiostro: colore });
+export type ColoriScena = z.infer<typeof ColoriScena>;
+
+export const ParolaScena = z.object({
+  testo: z.string().max(24),
+  /** Spessore dell'estrusione: 0 piatta, 1 molto profonda. */
+  spessore: z.number().min(0).max(1),
+  materiale: z.enum(MATERIALI),
+});
+
+export const Scena = z.object({
+  modello: z.literal("collage"),
+  /** Seme delle variazioni: stesso seme, stessa scena. */
+  seme: z.int().min(0).max(999999),
+  ambiente: z.enum(AMBIENTI),
+  colori: ColoriScena,
+  parola: ParolaScena,
+  frase: z.string().max(120),
+  camera: z.enum(CAMERE),
+  /** Quanto si muove la camera: 0.3 appena, 1 normale, 2 molto. */
+  energia: z.number().min(0.3).max(2),
+  /** Come si entra in questa scena dalla precedente. */
+  entrata: z.string().refine(esisteTransizione, "Transizione sconosciuta."),
+  /** Durata della transizione in fotogrammi (meta' sulla scena prima, meta' su questa). */
+  durataEntrata: z.int().min(0).max(40),
+  elementi: z.array(ElementoScena).max(12),
+});
+export type Scena = z.infer<typeof Scena>;
+
+export const TIPI_CLIP = ["video", "persona", "audio", "immagine", "testo", "forma", "scena"] as const;
 
 export const Clip = z.object({
   id: idElem,
@@ -105,6 +171,8 @@ export const Clip = z.object({
   volume: z.number().min(0).max(2),
   testo: Testo.nullable(),
   forma: Forma.nullable(),
+  /** Solo per le clip di tipo scena. I progetti salvati prima delle scene non hanno questo campo. */
+  scena: Scena.nullable().default(null),
   chiavi: z.partialRecord(ProprietaAnimabile, z.array(Chiave)),
   /** Bloccata da me: l'agente non la puo' toccare. */
   bloccata: z.boolean(),
@@ -192,6 +260,22 @@ export function problemiDelDocumento(doc: Progetto): string[] {
     if (serveSorgente !== (c.sorgente !== null)) problemi.push(`Clip ${id}: sorgente ${serveSorgente ? "mancante" : "non prevista"}.`);
     if ((c.tipo === "testo") !== (c.testo !== null)) problemi.push(`Clip ${id}: testo ${c.tipo === "testo" ? "mancante" : "non previsto"}.`);
     if ((c.tipo === "forma") !== (c.forma !== null)) problemi.push(`Clip ${id}: forma ${c.tipo === "forma" ? "mancante" : "non prevista"}.`);
+    if ((c.tipo === "scena") !== (c.scena !== null)) problemi.push(`Clip ${id}: scena ${c.tipo === "scena" ? "mancante" : "non prevista"}.`);
+    if ((c.tipo === "scena") !== (tr.tipo === "scene")) problemi.push(`Clip ${id}: le scene stanno solo sulla traccia Scene, e li' non ci sta altro.`);
+    if (c.scena) {
+      const visti = new Set<string>();
+      for (const e of c.scena.elementi) {
+        if (visti.has(e.id)) problemi.push(`Clip ${id}: due elementi della scena hanno lo stesso identificativo.`);
+        visti.add(e.id);
+        if (e.tipo === "ritaglio") {
+          const m = e.media ? doc.media[e.media] : undefined;
+          if (!m) problemi.push(`Clip ${id}: il ritaglio ${e.id} usa un'immagine che non esiste.`);
+          else if (m.tipo !== "immagine") problemi.push(`Clip ${id}: il ritaglio ${e.id} deve usare un'immagine.`);
+        }
+        if (e.tipo === "solido" && !e.solido) problemi.push(`Clip ${id}: l'oggetto ${e.id} non ha una forma.`);
+        if (e.tipo === "etichetta" && !e.testo) problemi.push(`Clip ${id}: l'etichetta ${e.id} e' vuota.`);
+      }
+    }
     if (TRACCE_AUDIO.has(tr.tipo) !== (c.tipo === "audio")) problemi.push(`Clip ${id}: una clip di tipo ${c.tipo} non puo' stare sulla traccia ${tr.nome}.`);
     if (c.sorgente) {
       const m = doc.media[c.sorgente.media];

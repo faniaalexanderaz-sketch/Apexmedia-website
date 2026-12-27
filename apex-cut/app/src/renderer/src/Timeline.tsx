@@ -186,7 +186,7 @@ export function Timeline() {
                       onPointerDown={(e) => prendi(e, c, "sposta")}
                       onKeyDown={(e) => { if (e.key === "Enter") useStato.setState({ selezione: c.id }); }}>
                       <i className="maniglia sx" onPointerDown={(e) => prendi(e, c, "inizio")} />
-                      <span className="clip-nome">{c.bloccata && <Icona nome="lucchetto" misura={11} />}{c.tipo === "testo" ? (c.testo?.contenuto || "Testo") : (c.nome || c.tipo)}</span>
+                      <span className="clip-nome">{c.bloccata && <Icona nome="lucchetto" misura={11} />}{c.tipo === "scena" ? (c.scena?.parola.testo.toLocaleUpperCase("it") || "Scena") : c.tipo === "testo" ? (c.testo?.contenuto || "Testo") : (c.nome || c.tipo)}</span>
                       <i className="maniglia dx" onPointerDown={(e) => prendi(e, c, "fine")} />
                     </div>
                   );

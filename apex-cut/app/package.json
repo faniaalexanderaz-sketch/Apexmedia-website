@@ -7,24 +7,27 @@
   "author": "Apex Media",
   "main": "out/main/index.js",
   "scripts": {
-    "dev": "electron-vite dev",
-    "build": "electron-vite build",
+    "dev": "node strumenti/scena-build.mjs && electron-vite dev",
+    "build": "node strumenti/scena-build.mjs && electron-vite build",
     "start": "electron-vite preview",
     "test": "vitest run",
     "tipi": "tsc --noEmit -p tsconfig.json",
-    "app": "electron-vite build && electron-builder --mac --x64 --dir",
-    "test:lento": "LENTO=1 vitest run",
-    "prova": "electron-vite build && node strumenti/prova-app.cjs"
+    "app": "node strumenti/scena-build.mjs && electron-vite build && electron-builder --mac --x64 --dir",
+    "test:lento": "node strumenti/scena-build.mjs && LENTO=1 vitest run",
+    "prova": "node strumenti/scena-build.mjs && electron-vite build && node strumenti/prova-app.cjs",
+    "scena": "node strumenti/scena-build.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^6.4.0",
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
     "electron-vite": "^6.0.0",
     "fast-check": "^5.0.1",
+    "opentype.js": "^1.3.4",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"

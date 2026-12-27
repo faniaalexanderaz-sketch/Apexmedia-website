@@ -2,13 +2,17 @@
 // Anteprima ed esportazione usano QUESTA funzione: quello che si vede e' quello che esce.
 // Funzione pura: stesso documento, stessa pagina. Nessun orologio, nessun numero casuale.
 import { TRACCE_AUDIO, type Clip, type Media, type Progetto, type ProprietaAnimabile } from "./schema";
+import type { SceneDaDisegnare } from "../scena/motore3d";
+
+/** In anteprima le scene 3D si disegnano a meta' risoluzione: stessi movimenti, meno lavoro per il Mac. */
+export const SCALA_SCENE_ANTEPRIMA = 0.5;
 
 export interface OpzioniCompila {
   /** "anteprima" usa le copie leggere, "esportazione" gli originali. */
   modo: "anteprima" | "esportazione";
   /** Indirizzo (relativo alla pagina) del file da usare per un media. */
   percorso: (media: Media, uso: "video" | "persona" | "audio" | "immagine") => string;
-  /** Cartella (relativa alla pagina) con gsap.min.js. */
+  /** Cartella (relativa alla pagina) con gsap.min.js e apex-scena.js. */
   vendor: string;
   /** Font disponibili: famiglia -> file per peso. */
   font: ReadonlyArray<{ famiglia: string; peso: number; url: string; formato: "woff2" | "truetype" | "opentype" }>;
@@ -41,7 +45,35 @@ export function compila(doc: Progetto, op: OpzioniCompila): string {
   const stato: string[] = []; // valori iniziali
   const moto: string[] = []; // fotogrammi chiave
 
+  // Scene collage: tutte in un solo strato 3D, all'altezza della traccia Scene.
+  const sceneVisibili = Object.values(doc.clip)
+    .filter((c) => c.tipo === "scena" && c.scena && !tracce.get(c.traccia)!.nascosta && c.inizio < durata)
+    .sort((a, b) => a.inizio - b.inizio || a.id.localeCompare(b.id));
+  const scene: SceneDaDisegnare = {
+    larghezza: W, altezza: H, fps, scalaPixel: op.modo === "anteprima" ? SCALA_SCENE_ANTEPRIMA : 1,
+    scene: sceneVisibili.map((c) => {
+      const fine = Math.min(c.inizio + c.durata, durata);
+      const dopo = sceneVisibili.find((x) => x.inizio === fine && x.id !== c.id);
+      const immagini: SceneDaDisegnare["scene"][number]["immagini"] = {};
+      for (const e of c.scena!.elementi) {
+        const m = e.media ? doc.media[e.media] : undefined;
+        if (e.tipo === "ritaglio" && m) immagini[m.id] = { url: op.percorso(m, "immagine"), larghezza: m.larghezza, altezza: m.altezza };
+      }
+      return {
+        id: c.id, inizio: c.inizio, durata: fine - c.inizio, scena: c.scena!, immagini,
+        prima: sceneVisibili.some((x) => x.id !== c.id && Math.min(x.inizio + x.durata, durata) === c.inizio),
+        dopo: dopo ? { entrata: dopo.scena!.entrata, durataEntrata: dopo.scena!.durataEntrata, seme: dopo.scena!.seme, durata: Math.min(dopo.inizio + dopo.durata, durata) - dopo.inizio, colori: dopo.scena!.colori } : null,
+      };
+    }),
+  };
+  const ciSonoScene = scene.scene.length > 0;
+  if (ciSonoScene) {
+    const z = tracce.get(sceneVisibili[0]!.traccia)!.z;
+    corpo.push(`<canvas id="ac-scene" class="ac-strato" style="z-index:${z};width:100%;height:100%;visibility:hidden"></canvas>`);
+  }
+
   for (const c of clipInOrdine(doc)) {
+    if (c.tipo === "scena") continue; // gia' nello strato 3D
     const tr = tracce.get(c.traccia)!;
     const fine = Math.min(c.inizio + c.durata, durata);
     if (c.inizio >= durata || fine <= c.inizio) continue; // fuori dal video
@@ -110,7 +142,7 @@ export function compila(doc: Progetto, op: OpzioniCompila): string {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=${W}, height=${H}">
 <title>${sicuro(doc.nome)}</title>
-<script src="${sicuro(op.vendor)}/gsap.min.js"></script>
+<script src="${sicuro(op.vendor)}/gsap.min.js"></script>${ciSonoScene ? `\n<script src="${sicuro(op.vendor)}/apex-scena.js"></script>` : ""}
 <style>
 ${fontCss}
 html,body{margin:0;background:${sfondo}}
@@ -129,9 +161,12 @@ html,body{margin:0;background:${sfondo}}
 <div id="ac-sfondo"></div>
 ${corpo.join("\n")}
 </div>
-<script>
+${ciSonoScene ? `<script type="application/json" id="ac-scene-dati">${datiSicuri(scene)}</script>\n` : ""}<script>
 ${stato.join("\n")}
-const tl = gsap.timeline({ paused: true });
+${ciSonoScene ? `const scene3d = ApexScena.avvia(document.getElementById("ac-scene"), JSON.parse(document.getElementById("ac-scene-dati").textContent));
+const tl = gsap.timeline({ paused: true, onUpdate: function () { scene3d.disegna(tl.time()); } });
+window.addEventListener("hf-seek", function (e) { scene3d.disegna(e.detail && typeof e.detail.time === "number" ? e.detail.time : tl.time()); });
+scene3d.disegna(0);` : "const tl = gsap.timeline({ paused: true });"}
 ${moto.join("\n")}
 tl.set({}, {}, ${sec(durata)});
 window.__timelines["main"] = tl;
@@ -139,6 +174,11 @@ window.__timelines["main"] = tl;
 </body>
 </html>
 `;
+}
+
+/** Dati dentro la pagina: mai codice. Il testo dell'utente non puo' chiudere il blocco ne' aprirne un altro. */
+function datiSicuri(dati: unknown): string {
+  return JSON.stringify(dati).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
 }
 
 /**
