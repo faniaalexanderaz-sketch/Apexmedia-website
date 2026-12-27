@@ -33,10 +33,10 @@ jobs:
           chmod +x risorse/bin/ffmpeg risorse/bin/ffprobe
           risorse/bin/ffmpeg -version | head -1
           risorse/bin/ffprobe -version | head -1
+      - uses: astral-sh/setup-uv@v5
       - name: Python del motore video dentro l'app
         run: |
-          python3 -m pip install --quiet uv
-          python3 -m uv python install 3.12 --install-dir "$RUNNER_TEMP/py"
+          uv python install 3.12 --install-dir "$RUNNER_TEMP/py"
           rm -rf risorse/python
           cp -R "$(ls -d "$RUNNER_TEMP"/py/cpython-3.12*/ | head -1)" risorse/python
           rm -f risorse/python/lib/python3.12/EXTERNALLY-MANAGED
