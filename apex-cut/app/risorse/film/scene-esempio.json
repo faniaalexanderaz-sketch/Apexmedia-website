@@ -1,0 +1,9 @@
+{"accento":"#FF3A2D","carta":"#F1EEE8","inchiostro":"#0E0D10",
+ "scene":[
+  {"modello": "cerchio_testo_dietro", "fondo": "carta", "clip": "win", "sec": 2.0, "grande": "clienti", "testo": [["Vuoi più", 0], ["clienti?", 1]], "durata": 1.1, "entra": "zoom", "esci": "frusta"},
+  {"modello": "primo_piano_testo_dietro", "fondo": "accento", "clip": "wow", "sec": 0.8, "grande": "guarda", "testo": [["e intanto lui", 0], ["guarda altrove", 1]], "durata": 1.0, "entra": "frusta", "esci": "frusta"},
+  {"modello": "luogo_testo_in_mezzo", "fondo": "empty", "clip": "sad", "sec": 0.7, "grande": "vuoto", "testo": [["il tuo locale è", 0], ["vuoto", 1]], "durata": 1.0, "entra": "frusta", "esci": "zoom"},
+  {"modello": "parola_luminosa", "fondo": "inchiostro", "clip": "nope", "sec": 1.5, "grande": "tre secondi", "testo": [["hai solo", 0], ["tre secondi", 1]], "durata": 0.9, "entra": "zoom", "esci": "sale"},
+  {"modello": "oggetto_gigante", "fondo": "inchiostro", "clip": "pizza", "sec": 1.6, "grande": "fame", "testo": [["prima viene la", 0], ["fame", 1]], "durata": 1.1, "entra": "sale", "esci": "zoom"},
+  {"modello": "clip_piena", "fondo": "full", "sec": 1.9, "grande": "pieno", "testo": [["e il sabato", 0], ["è pieno", 1]], "durata": 0.9, "entra": "zoom", "esci": "zoom"}
+ ]}

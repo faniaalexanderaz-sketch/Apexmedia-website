@@ -317,3 +317,41 @@ Provato solo con Claude e Higgsfield finti (`prova-reel.cjs` 22 su 22): mai col 
 
 Non ancora fatto: dettatura dentro l'app (per ora quella del Mac), timeline per ritoccare il reel del motore nuovo, clip video generate,
 archivio delle immagini già pagate, personaggi fissi con immagine di riferimento.
+
+## Rifacimento: il motore dello stile nuovo (27/12/2026, passo 1 di 6)
+
+Alex ha mandato un prompt nuovo che vale sugli altri ("si rifà il cuore"): basta funzioni, si rifà il modo in cui l'app crea i video.
+L'agente non scrive più codice di animazione: compila solo `scene.json`, il video lo disegna un motore fisso. Si procede un passo
+alla volta e ci si ferma a ogni passo per il suo ok: 1 motore da solo (fatto), 2 le altre 6 scene, 3 voce, musica e tagli a tempo
+(reel di 15 s con le clip del pacchetto), 4 schermata unica e percorso automatico, 5 Higgsfield per le clip nuove con conferma del
+costo, 6 video veri dei clienti ritagliati con Vision. Il pacchetto (clip, campioni, prompt) sta in `kit-alex/stile/`, fuori da git.
+
+Lo stile, in breve: 1080x1920 a 30 fotogrammi; livelli sempre in quest'ordine: fondo, forma piena, parola gigante trasparente,
+persona ritagliata che copre la parola, sottotitolo davanti, grana. Persone ritagliate pulite, senza contorno bianco. Sottotitolo a
+due righe (leggera piccola + pesante grande), mai in riquadri. Tre colori per video (carta, inchiostro, un colore acceso).
+Scene da 0,6 a 1,3 s, micro transizioni `frusta`, `zoom`, `sale`. Carattere Inter Tight (ExtraBold e Light).
+
+Fatto al passo 1:
+
+- `app/risorse/film/stile.py`: il motore di riferimento di Alex portato nell'app. Legge `scene.json` (esempio in
+  `risorse/film/scene-esempio.json`: tre colori + elenco di scene con `modello`, `fondo`, `clip`, `sec`, `grande`, `testo`, `durata`,
+  `entra`, `esci`). Sei modelli: `cerchio_testo_dietro`, `primo_piano_testo_dietro`, `luogo_testo_in_mezzo`, `parola_luminosa`,
+  `oggetto_gigante`, `clip_piena`. Due comandi: `campioni` (un fotogramma fermo per scena) e `video`.
+- In più rispetto al riferimento, senza cambiare l'immagine: la maschera di ogni fotogramma di clip si calcola una volta e resta su
+  disco (`<lavoro>/ritagli`, pochi MB); ogni scena è un pezzo di video a parte (`<lavoro>/scene`), quindi cambiarne una rifà solo quella;
+  i fotogrammi si disegnano su più processori e solo dove la persona e l'alone ci sono davvero.
+- `strumenti/prova-stile.cjs`: prova il motore con clip finte e stampa i tempi. Gira nella costruzione per Mac e, da solo, nel flusso
+  `.github/workflows/apex-cut-motore-stile.yml` (Mac Intel, parte quando cambia il motore).
+
+Controlli: fotogramma per fotogramma contro lo `stile.py` di Alex, a piena misura e senza codifica (60 fotogrammi, fermi e in
+movimento): differenza media al massimo 0,003 su 255, massima 2. `misura.py` dà gli stessi numeri sui due video (5 cambi, 1,0 s per
+inquadratura, movimento 11,1, fermo più lungo 0,03 s, saturazione 0,39).
+
+Tempi sulla macchina di prova (Linux, 4 processori), video di 6 s con le clip vere: 14-17 s da zero (lo `stile.py` di riferimento, sulla
+stessa macchina: 90 s); cambio di una scena 4 s; niente di cambiato 0,2 s.
+
+Non ancora fatto, e da decidere con Alex: il motore gira sul processore (Python, come quello di prima), non sulla scheda grafica. Il suo
+prompt chiede WebGL (l'app è Electron); l'anteprima a 540x960 e la codifica con VideoToolbox non ci sono ancora. Il motore non è ancora
+collegato alla finestra: `fai.py`, `regista.py` e la schermata "Crea un reel" usano ancora lo stile vecchio (bordo bianco, etichette
+gialle) finché non si arriva ai passi 3 e 4. Mancano anche: i controlli sui campi sbagliati di `scene.json` (il video non deve mai
+bloccarsi) e una prova con fotogrammi di riferimento, da aggiungere al passo 2 prima di toccare il disegno.
