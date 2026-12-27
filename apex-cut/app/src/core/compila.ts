@@ -1,0 +1,142 @@
+// Dal documento alla pagina HyperFrames.
+// Anteprima ed esportazione usano QUESTA funzione: quello che si vede e' quello che esce.
+// Funzione pura: stesso documento, stessa pagina. Nessun orologio, nessun numero casuale.
+import { TRACCE_AUDIO, type Clip, type Media, type Progetto, type ProprietaAnimabile } from "./schema";
+
+export interface OpzioniCompila {
+  /** "anteprima" usa le copie leggere, "esportazione" gli originali. */
+  modo: "anteprima" | "esportazione";
+  /** Indirizzo (relativo alla pagina) del file da usare per un media. */
+  percorso: (media: Media, uso: "video" | "persona" | "audio" | "immagine") => string;
+  /** Cartella (relativa alla pagina) con gsap.min.js. */
+  vendor: string;
+  /** Font disponibili: famiglia -> file per peso. */
+  font: ReadonlyArray<{ famiglia: string; peso: number; url: string; formato: "woff2" | "truetype" | "opentype" }>;
+}
+
+const PROP_GSAP: Record<ProprietaAnimabile, string> = { x: "x", y: "y", scala: "scale", rotazione: "rotation", opacita: "opacity" };
+
+/** Il testo dell'utente o di una trascrizione e' sempre contenuto, mai codice. */
+export function sicuro(testo: string): string {
+  return testo.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function num(n: number): string {
+  return Number.isInteger(n) ? String(n) : String(Math.round(n * 100000) / 100000);
+}
+
+/** Clip nell'ordine di disegno: dalla traccia piu' in basso a quella piu' in alto. */
+export function clipInOrdine(doc: Progetto): Clip[] {
+  const posto = new Map(doc.tracce.map((t, i) => [t.id, i]));
+  return Object.values(doc.clip).sort(
+    (a, b) => (posto.get(b.traccia)! - posto.get(a.traccia)!) || a.inizio - b.inizio || a.id.localeCompare(b.id),
+  );
+}
+
+export function compila(doc: Progetto, op: OpzioniCompila): string {
+  const { larghezza: W, altezza: H, fps, durata, sfondo } = doc.impostazioni;
+  const sec = (f: number) => num(f / fps);
+  const tracce = new Map(doc.tracce.map((t, i) => [t.id, { ...t, z: doc.tracce.length - i, indice: i }]));
+  const corpo: string[] = [];
+  const stato: string[] = []; // valori iniziali
+  const moto: string[] = []; // fotogrammi chiave
+
+  for (const c of clipInOrdine(doc)) {
+    const tr = tracce.get(c.traccia)!;
+    const fine = Math.min(c.inizio + c.durata, durata);
+    if (c.inizio >= durata || fine <= c.inizio) continue; // fuori dal video
+    const dur = fine - c.inizio;
+    const tempi = `data-start="${sec(c.inizio)}" data-duration="${sec(dur)}" data-track-index="${tr.indice}"`;
+
+    if (c.tipo === "audio") {
+      if (tr.muta) continue;
+      const m = doc.media[c.sorgente!.media]!;
+      corpo.push(`<audio id="a-${c.id}" src="${sicuro(op.percorso(m, "audio"))}" ${tempi} data-media-start="${sec(c.sorgente!.da)}" data-volume="${num(c.volume)}"></audio>`);
+      continue;
+    }
+    if (tr.nascosta) continue;
+
+    const z = `z-index:${tr.z}`;
+    const bersaglio = `#i-${c.id}`;
+    if (c.tipo === "video" || c.tipo === "persona") {
+      const m = doc.media[c.sorgente!.media]!;
+      // Il contenitore non ha tempi: e' lui che si muove. Il video ha i tempi e non si tocca.
+      corpo.push(
+        `<div class="ac-strato" style="${z}"><div class="ac-mossa" id="i-${c.id}">` +
+          `<video id="v-${c.id}" src="${sicuro(op.percorso(m, c.tipo))}" ${tempi} data-media-start="${sec(c.sorgente!.da)}" muted playsinline></video>` +
+          `</div></div>`,
+      );
+    } else if (c.tipo === "immagine") {
+      const m = doc.media[c.sorgente!.media]!;
+      corpo.push(`<div class="clip ac-strato" id="k-${c.id}" style="${z}" ${tempi}><div class="ac-mossa ac-centro" id="i-${c.id}"><img src="${sicuro(op.percorso(m, "immagine"))}" alt=""></div></div>`);
+    } else if (c.tipo === "testo") {
+      const t = c.testo!;
+      const stile = [
+        `font-family:'${t.font.replace(/['\\]/g, "")}',sans-serif`, `font-weight:${t.peso}`, `font-size:${num(t.dimensione)}px`,
+        `color:${t.colore}`, `line-height:${num(t.interlinea)}`, `letter-spacing:${num(t.spaziatura)}px`,
+        `text-align:${t.allineamento === "sinistra" ? "left" : t.allineamento === "destra" ? "right" : "center"}`,
+        t.maiuscole ? "text-transform:uppercase" : "",
+      ].filter(Boolean).join(";");
+      corpo.push(`<div class="clip ac-strato" id="k-${c.id}" style="${z}" ${tempi}><div class="ac-mossa ac-centro" id="i-${c.id}"><div class="ac-testo" style="${stile}">${sicuro(t.contenuto)}</div></div></div>`);
+    } else if (c.tipo === "forma") {
+      const f = c.forma!;
+      const stile = `width:${num(f.larghezza)}px;height:${num(f.altezza)}px;background:${f.colore};${f.tipo === "cerchio" ? "border-radius:50%" : ""}`;
+      corpo.push(`<div class="clip ac-strato" id="k-${c.id}" style="${z}" ${tempi}><div class="ac-mossa ac-centro" id="i-${c.id}"><div style="${stile}"></div></div></div>`);
+    }
+
+    // Valori iniziali: se una proprieta' ha fotogrammi chiave, parte dal primo.
+    const tf = c.trasformazione;
+    const iniz: Record<string, number> = { x: tf.x, y: tf.y, scale: tf.scala, rotation: tf.rotazione, opacity: tf.opacita };
+    for (const prop of Object.keys(c.chiavi).sort() as ProprietaAnimabile[]) {
+      const chiavi = c.chiavi[prop];
+      if (!chiavi || chiavi.length === 0) continue;
+      const g = PROP_GSAP[prop];
+      iniz[g] = chiavi[0]!.valore;
+      for (let i = 1; i < chiavi.length; i++) {
+        const a = chiavi[i - 1]!, b = chiavi[i]!;
+        moto.push(`tl.fromTo(${JSON.stringify(bersaglio)},{${g}:${num(a.valore)}},{${g}:${num(b.valore)},duration:${sec(b.t - a.t)},ease:${JSON.stringify(b.curva)},immediateRender:false},${sec(c.inizio + a.t)});`);
+      }
+    }
+    stato.push(`gsap.set(${JSON.stringify(bersaglio)},{x:${num(iniz.x!)},y:${num(iniz.y!)},scale:${num(iniz.scale!)},rotation:${num(iniz.rotation!)},opacity:${num(iniz.opacity!)}});`);
+  }
+
+  const fontCss = op.font
+    .map((f) => `@font-face{font-family:'${f.famiglia.replace(/['\\]/g, "")}';src:url("${sicuro(f.url)}") format("${f.formato}");font-weight:${f.peso};font-display:block}`)
+    .join("\n");
+
+  return `<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=${W}, height=${H}">
+<title>${sicuro(doc.nome)}</title>
+<script src="${sicuro(op.vendor)}/gsap.min.js"></script>
+<style>
+${fontCss}
+html,body{margin:0;background:${sfondo}}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+#ac-sfondo{position:absolute;inset:0;background:${sfondo};z-index:0}
+.ac-strato{position:absolute;inset:0;pointer-events:none}
+.ac-mossa{position:absolute;inset:0}
+.ac-centro{display:flex;align-items:center;justify-content:center}
+.ac-strato video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ac-strato img{max-width:100%;max-height:100%;display:block}
+.ac-testo{display:block;max-width:${Math.round(W * 0.9)}px;white-space:pre-wrap;overflow-wrap:break-word;margin:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="${W}" data-height="${H}" data-duration="${sec(durata)}" data-fps="${fps}" data-modo="${op.modo}">
+<div id="ac-sfondo"></div>
+${corpo.join("\n")}
+</div>
+<script>
+${stato.join("\n")}
+const tl = gsap.timeline({ paused: true });
+${moto.join("\n")}
+tl.set({}, {}, ${sec(durata)});
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
+`;
+}
