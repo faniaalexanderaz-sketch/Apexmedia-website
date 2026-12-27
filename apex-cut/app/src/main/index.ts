@@ -98,6 +98,7 @@ function avviaMotore(): void {
   const conf = {
     cartellaProgetti: cartellaProgetti(),
     dati: path.join(app.getPath("userData"), "agente"),
+    musica: path.join(app.getPath("userData"), "musica"),
     // solo per le prove automatiche, mai nell'app installata: un finto server di Claude sullo stesso computer
     indirizzoProva: !app.isPackaged && /^http:\/\/127\.0\.0\.1:\d+$/.test(process.env["APEX_CUT_CLAUDE_PROVA"] ?? "") ? process.env["APEX_CUT_CLAUDE_PROVA"] : null,
     risorse: cartellaRisorse(),
@@ -283,8 +284,17 @@ function registraMessaggi(): void {
     return { ok: false, errore: { messaggio: "Richiesta non valida.", cosaFare: null } };
   });
 
-  ipcMain.handle("apex:scegli-file", async (e): Promise<Risposta> => {
+  ipcMain.handle("apex:scegli-file", async (e, uso: unknown): Promise<Risposta> => {
     if (!daLaFinestra(e) || !finestra) return { ok: false, errore: { messaggio: "Richiesta non valida.", cosaFare: null } };
+    if (uso === "musica") {
+      // brani per la libreria musicale: vengono copiati nella cartella dell'app, gli originali restano dove sono
+      const brani = await dialog.showOpenDialog(finestra, {
+        title: "Aggiungi brani alla libreria musicale", buttonLabel: "Aggiungi", properties: ["openFile", "multiSelections"],
+        filters: [{ name: "Musica", extensions: ["mp3", "wav", "m4a", "aac"] }],
+      });
+      if (brani.canceled || brani.filePaths.length === 0) return chiediMotore({ tipo: "musica.elenco" });
+      return chiediMotore({ tipo: "musica.aggiungi", percorsi: brani.filePaths.slice(0, 30) });
+    }
     const scelta = await dialog.showOpenDialog(finestra, {
       title: "Importa video, audio o immagini",
       buttonLabel: "Importa",

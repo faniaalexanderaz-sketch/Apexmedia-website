@@ -24,6 +24,9 @@ const TAVOLE = [
 ].map(([parola, frase, tavolozza]) => ({ parola, frase, tavolozza }));
 const scena = (t) => ({ parola: t.parola, frase: t.frase, durata_secondi: 3.75, tavolozza: t.tavolozza, ambiente: null, camera: null, transizione: null, dopo: null });
 
+/** I testi dei risultati degli strumenti nell'ultimo messaggio (quello che "Claude" ha appena ricevuto). */
+const risultati = (corpo) => { const m = corpo.messages.at(-1); return Array.isArray(m.content) ? m.content.filter((b) => b.type === "tool_result").map((b) => (typeof b.content === "string" ? b.content : (b.content ?? []).filter((x) => x.type === "text").map((x) => x.text).join(""))) : []; };
+
 /** Cosa "risponde Claude" in questa prova: dipende dalla richiesta e da quanti giri sono gia' passati. */
 function regia(stato) {
   return (corpo) => {
@@ -36,7 +39,7 @@ function regia(stato) {
     stato.richieste.push({ richiesta, giro, modello: corpo.model });
 
     if (richiesta.startsWith("/collage")) {
-      if (giro === 0) return { blocchi: [{ type: "text", text: "Ecco le tavole: otto scene, dal problema alla chiamata finale." }, { type: "tool_use", name: "proponi_tavole", input: { titolo: "I like non pagano le fatture", tavole: TAVOLE } }] };
+      if (giro === 0) return { blocchi: [{ type: "text", text: "Ecco le tavole: otto scene, dal problema alla chiamata finale." }, { type: "tool_use", name: "proponi_tavole", input: { titolo: "I like non pagano le fatture", tavole: TAVOLE, musica: null } }] };
       return { blocchi: [] };
     }
     if (richiesta.startsWith("Le tavole vanno bene")) {
@@ -47,8 +50,13 @@ function regia(stato) {
         { type: "tool_use", name: "aggiungi_oggetto_3d", input: { scena: id[5], forma: "moneta", colore: "#FFD84D", x: 0.85, y: -0.95, profondita: 0.9, grandezza: 0.45, entrata: "cade", ritardo_secondi: 1.2, moto: "ruota" } },
         { type: "tool_use", name: "modifica_scena", input: { scena: id[7], parola: null, frase: null, tavolozza: null, ambiente: "fondale", camera: "spinta", energia: 0.6, transizione: null, spessore: null, materiale: null } },
       ] };
-      if (giro === 3) return { blocchi: [{ type: "tool_use", name: "controlla_qualita", input: {} }] };
-      if (giro === 4) return { blocchi: [{ type: "tool_use", name: "guarda_fotogrammi", input: { secondi: [1.5, 27.5] } }] };
+      if (giro === 3) {
+        const brano = (/\((b[0-9a-f]{10})\)/.exec(richiesta) ?? [])[1]; // il brano scelto da Alex nelle tavole
+        stato.branoScelto = brano ?? null;
+        return { blocchi: brano ? [{ type: "tool_use", name: "imposta_musica", input: { brano, volume: null } }, { type: "tool_use", name: "aggancia_al_ritmo", input: {} }] : [{ type: "tool_use", name: "elenca_musica", input: {} }] };
+      }
+      if (giro === 4) return { blocchi: [{ type: "tool_use", name: "controlla_qualita", input: {} }] };
+      if (giro === 5) return { blocchi: [{ type: "tool_use", name: "guarda_fotogrammi", input: { secondi: [1.5, 27.5] } }] };
       stato.immagini = (JSON.stringify(corpo.messages.at(-1)).match(/"type":"image"/g) ?? []).length;
       return { blocchi: [{ type: "text", text: "Fatto: otto scene a colori, 30 secondi, dalla domanda alla chiamata finale." }], uso: { input_tokens: 900, output_tokens: 160, cache_read_input_tokens: 14000 } };
     }
@@ -59,9 +67,19 @@ function regia(stato) {
           { type: "text", text: "Aumento il movimento e allungo." },
           ...s.map((x) => ({ type: "tool_use", name: "modifica_scena", input: { scena: x.id, parola: null, frase: null, tavolozza: null, ambiente: null, camera: null, energia: 1.7, transizione: null, spessore: null, materiale: null } })),
           { type: "tool_use", name: "disponi_scene", input: { scene: s.map((x) => ({ scena: x.id, durata_secondi: x.durata + 10 / s.length })) } },
+          { type: "tool_use", name: "elenca_musica", input: {} },
         ] };
       }
-      return { blocchi: [{ type: "text", text: "Più movimento in tutte le scene e 10 secondi in più. La musica non è ancora collegata: non l'ho cambiata." }] };
+      if (giro === 1) {
+        // "cambia musica": un brano diverso da quello che suona, preso dall'elenco vero appena letto
+        const elenco = JSON.parse(risultati(corpo).find((t) => t.includes('"brani"')) ?? '{"brani":[]}');
+        const altro = elenco.brani.find((b) => b.titolo !== elenco.in_uso && !b.licenza) ?? elenco.brani.find((b) => b.titolo !== elenco.in_uso);
+        stato.cambio = { da: elenco.in_uso, a: altro?.titolo ?? null };
+        if (!altro) return { blocchi: [{ type: "text", text: "Più movimento e 10 secondi in più. In libreria non c'è un altro brano: la musica resta quella." }] };
+        return { blocchi: [{ type: "tool_use", name: "imposta_musica", input: { brano: altro.id, volume: null } }, { type: "tool_use", name: "aggancia_al_ritmo", input: {} }] };
+      }
+      const avviso = risultati(corpo).some((t) => t.includes("attenzione")) ? " Occhio: questo brano non ha la licenza scritta." : "";
+      return { blocchi: [{ type: "text", text: `Più movimento in tutte le scene, 10 secondi in più e musica nuova: «${stato.cambio.a}».${avviso}` }] };
     }
     if (richiesta.includes("lentissimo")) return { attesa: 6000, blocchi: [{ type: "text", text: "Non dovevo arrivare qui." }] };
     if (richiesta.includes("credito")) {
@@ -123,6 +141,39 @@ function regia(stato) {
   controlla("nemmeno il motore la restituisce", !viaMotore.includes("sk-ant") && viaMotore.includes('"chiave":true'));
   await w.click(".impostazioni header .tasto-icona");
 
+  // ---------- libreria musicale: tre brani miei, con ritmo misurato e licenza ----------
+  const cartellaBrani = path.join(OUT, "brani");
+  fs.mkdirSync(cartellaBrani);
+  const BRANI = [["Notte in città", 120, 110], ["Asfalto", 100, 82], ["Colpo secco", 140, 147]];
+  for (const [titolo, bpm, nota] of BRANI) {
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", `sine=frequency=${nota}:duration=45`, "-f", "lavfi", "-i", "sine=frequency=60:duration=45",
+      "-filter_complex", `[0:a]volume=0.25[a];[1:a]volume='if(lt(mod(t+0.25,${60 / bpm}),0.06),1,0)':eval=frame[b];[a][b]amix=inputs=2:normalize=0`, "-ar", "44100", path.join(cartellaBrani, `${titolo}.wav`)]);
+  }
+  const aggiunti = await w.evaluate((percorsi) => window.apex.chiedi({ tipo: "musica.aggiungi", percorsi }), [...BRANI.map(([t]) => path.join(cartellaBrani, `${t}.wav`)), path.join(cartellaBrani, "non-c-è.mp3")]);
+  const misurati = aggiunti.ok ? aggiunti.dati.brani : [];
+  controlla("i miei brani entrano in libreria con il ritmo misurato; un file che non c'è viene saltato e detto", misurati.length === 3 && aggiunti.dati.saltati.length === 1 && BRANI.every(([t, bpm]) => { const b = misurati.find((x) => x.titolo === t); return b && b.ritmoSicuro && Math.abs(b.bpm - bpm) < 1; }), misurati.map((b) => `${b.titolo} ${Math.round(b.bpm)} bpm`).join(" · "));
+  const libreria = () => JSON.parse(fs.readFileSync(path.join(dati, "musica", "brani.json"), "utf8"));
+  await w.click(".inizio-testa button:has-text('Impostazioni')");
+  await w.waitForSelector(".brano-libreria");
+  const rigaBrano = (titolo) => w.locator(".brano-libreria").filter({ has: w.locator(`input[aria-label="Titolo"][value="${titolo}"]`) });
+  await rigaBrano("Notte in città").locator("select").selectOption("elettronica");
+  await rigaBrano("Notte in città").locator("input[aria-label='Licenza']").fill("Abbonamento di prova 2026");
+  await rigaBrano("Notte in città").locator("input[aria-label='Licenza']").press("Enter");
+  await rigaBrano("Asfalto").locator("select").selectOption("rock");
+  await rigaBrano("Asfalto").locator("input[aria-label='Licenza']").fill("Comprato per la prova");
+  await rigaBrano("Asfalto").locator("input[aria-label='Licenza']").press("Enter");
+  await rigaBrano("Colpo secco").locator("select").selectOption("trap");
+  await w.waitForFunction(() => document.querySelectorAll(".bollino.ok").length === 2);
+  const salvati = libreria();
+  controlla("genere e licenza si scrivono dalle Impostazioni; chi non ha licenza è segnato", salvati.filter((b) => b.licenza).length === 2 && new Set(salvati.map((b) => b.genere)).size === 3 && (await w.locator(".bollino.manca").count()) === 1 && (await w.textContent(".musica-azioni")).includes("1 brano senza licenza"));
+  await rigaBrano("Asfalto").locator(".ascolta").click();
+  const suona = await w.waitForSelector(".ascolta.accesa", { timeout: 8000 }).then(() => true, () => false);
+  const ascolto = await w.evaluate(async (id) => { const m = (await window.apex.chiedi({ tipo: "musica.elenco" })).dati; const r = await fetch(m.ascolto + id); return { stato: r.status, tipo: r.headers.get("content-type"), byte: (await r.arrayBuffer()).byteLength }; }, salvati[0].id);
+  controlla("un brano si può ascoltare prima di sceglierlo", suona && ascolto.stato === 200 && ascolto.tipo === "audio/wav" && ascolto.byte > 1e6, `suona: ${suona}, ${ascolto.tipo}, ${Math.round(ascolto.byte / 1e6)} MB`);
+  if (suona) await rigaBrano("Asfalto").locator(".ascolta").click();
+  await foto("02b-musica.png");
+  await w.click(".impostazioni header .tasto-icona");
+
   // ---------- da un'idea al video ----------
   await w.fill("#campo-video", "/");
   await w.waitForSelector(".menu-rapidi.chiaro li");
@@ -136,6 +187,9 @@ function regia(stato) {
   await fermo();
   controlla("l'agente propone le tavole e aspetta: niente viene montato prima del sì", (await w.locator(".tavola").count()) === 8 && (await nScene()) === 0 && (await w.locator(".passi li.attivo").textContent()).includes("Tavole"));
   controlla("il progetto prende nome, cliente e durata scelti", documento().nome === "i like non pagano le fatture" && documento().impostazioni.cliente === "Apex Media" && (await orologio()).includes("00:30:00"), documento().nome);
+  const proposti = await w.locator(".scelta-musica .brano strong").allTextContents();
+  controlla("con le tavole arrivano tre brani di genere diverso (prima quelli con licenza) e «Nessuna musica»", proposti.length === 4 && proposti[3] === "Nessuna musica" && proposti[2] === "Colpo secco" && (await w.locator(".scelta-musica .ascolta").count()) === 3, proposti.join(" · "));
+  await w.locator(".scelta-musica .brano", { hasText: "Asfalto" }).click();
   await foto("04-tavole.png");
 
   // ---------- montaggio in diretta ----------
@@ -164,6 +218,12 @@ function regia(stato) {
   controlla("a fine montaggio ci sono 8 scene a colori per 30 secondi", montate.length === 8 && montate.at(-1).inizio + montate.at(-1).durata === 900 && new Set(montate.map((c) => c.scena.colori.parete)).size >= 3, `${montate.length} scene, ${new Set(montate.map((c) => c.scena.colori.parete)).size} colori di fondo`);
   controlla("camere e transizioni variano da una scena all'altra", montate.every((c, i) => i === 0 || c.scena.camera !== montate[i - 1].scena.camera) && new Set(montate.map((c) => c.scena.entrata)).size >= 3, montate.map((c) => c.scena.camera).join(" "));
   controlla("l'agente ha guardato fotogrammi veri del video", stato.immagini === 2, `${stato.immagini} immagini`);
+  const musicaDoc = () => { const d = documento(), t = d.tracce.find((x) => x.tipo === "musica"); return Object.values(d.clip).filter((c) => c.traccia === t.id).sort((a, b) => a.inizio - b.inizio).map((c) => ({ ...c, media: d.media[c.sorgente.media] })); };
+  const m1 = musicaDoc();
+  controlla("la musica scelta nelle tavole è nel video per tutta la durata e si abbassa sul parlato", m1.length === 1 && m1[0].media.nome === "Asfalto" && m1[0].inizio === 0 && m1[0].durata === 900 && m1[0].abbassa === true && m1[0].media.licenza === "Comprato per la prova", m1.map((c) => `${c.media.nome} ${c.inizio}-${c.inizio + c.durata}`).join(", "));
+  const sulBattito = (clipMusica) => { const r = clipMusica.media.ritmo, passo = (60 / r.bpm) * 30; return sceneDoc().slice(1).map((c) => { const k = (c.inizio - r.primo * 30) / passo; return Math.abs(k - Math.round(k)) * passo; }); };
+  const scarti = sulBattito(m1[0]);
+  controlla("i tagli tra le scene cadono sulle battute del brano", scarti.every((x) => x <= 0.51) && (await w.locator(".registro li:has-text('Tagli sul ritmo')").count()) >= 1, `scarto massimo ${Math.max(...scarti).toFixed(2)} fotogrammi a ${Math.round(m1[0].media.ritmo.bpm)} bpm`);
   const t1 = await orologio(); await pausa(1400); const t2 = await orologio();
   controlla("alla fine il video parte da solo", t1 !== t2 || (await w.locator(".tasto-tondo[aria-label='Ferma']").count()) === 1, `${t1.slice(0, 8)} → ${t2.slice(0, 8)}`);
   await w.keyboard.press("Space");
@@ -175,18 +235,20 @@ function regia(stato) {
   controlla("montaggio completo con il modello di regia", stato.richieste.filter((r) => r.richiesta.startsWith("Le tavole")).every((r) => r.modello === "claude-opus-5-6"));
 
   // ---------- modifica a parole + un solo Annulla ----------
-  const prima = { durata: documento().impostazioni.durata, energia: sceneDoc().map((c) => c.scena.energia) };
+  const fotografia = () => ({ durata: documento().impostazioni.durata, energia: sceneDoc().map((c) => c.scena.energia), tagli: sceneDoc().map((c) => c.inizio), musica: musicaDoc().map((c) => [c.media.nome, c.inizio, c.durata]) });
+  const prima = fotografia();
   await scrivi("più dinamico, cambia musica, allungalo di 10 secondi");
   await w.waitForSelector(".agente-fase:not(.fase-fermo)");
   await fermo();
-  const dopo = { durata: documento().impostazioni.durata, energia: sceneDoc().map((c) => c.scena.energia) };
+  const dopo = fotografia();
   controlla("«più dinamico… allungalo di 10 secondi» succede davvero", dopo.durata === prima.durata + 300 && dopo.energia.every((e) => e === 1.7) && (await orologio()).includes("00:40:00"), `${prima.durata / 30} s → ${dopo.durata / 30} s`);
-  controlla("dice chiaramente quello che non ha potuto fare (la musica)", (await w.locator(".msg-agente").last().textContent()).includes("musica non è ancora collegata"));
+  controlla("«cambia musica» mette davvero un altro brano, per tutti i 40 secondi, con i tagli sul suo ritmo", dopo.musica.length === 1 && dopo.musica[0][0] === "Colpo secco" && dopo.musica[0][2] === 1200 && sulBattito(musicaDoc()[0]).every((x) => x <= 0.51), `${stato.cambio?.da} → ${dopo.musica.map((x) => x[0]).join(", ")}`);
+  controlla("l'agente avvisa che il brano nuovo non ha la licenza", (await w.locator(".msg-agente").last().textContent()).includes("non ha la licenza"));
   controlla("i ritocchi usano il modello rapido", stato.richieste.filter((r) => r.richiesta.includes("più dinamico")).every((r) => r.modello === "claude-sonnet-5-6"));
   await w.click(".barra-alta button:has-text('Annulla')");
   await w.waitForFunction(() => document.querySelector(".orologio").textContent.includes("00:30:00"));
-  const tornato = { durata: documento().impostazioni.durata, energia: sceneDoc().map((c) => c.scena.energia) };
-  controlla("un solo Annulla toglie tutta la richiesta", JSON.stringify(tornato) === JSON.stringify(prima) && (await nScene()) === 8);
+  const tornato = fotografia();
+  controlla("un solo Annulla toglie tutta la richiesta: durata, movimento, tagli e musica di prima", JSON.stringify(tornato) === JSON.stringify(prima) && (await nScene()) === 8, tornato.musica.map((x) => x[0]).join(", "));
 
   // ---------- Ferma ----------
   await scrivi("fai un controllo lentissimo");
@@ -220,6 +282,32 @@ function regia(stato) {
   controlla("Studio mostra anche libreria e proprietà", (await w.locator(".ispettore").count()) === 1 && (await w.locator(".agente").count()) === 1);
   await foto("09-studio.png");
 
+  // ---------- musica a mano: usa un brano, avviso prima di esportare, tagli sul ritmo, abbassamento ----------
+  await w.click(".timeline .clip.tipo-audio");
+  controlla("la clip della musica ha la spunta «Si abbassa quando si parla»", await w.isChecked(".ispettore label:has-text('Si abbassa quando si parla') input"));
+  await w.click(".barra-alta button:has-text('Esporta')");
+  const partita = await w.waitForSelector(".stato-lavoro button:has-text('Ferma')", { timeout: 20000 }).then(() => true, () => false);
+  controlla("con la licenza scritta l'esportazione parte senza avvisi", partita && (await w.locator(".prima-di-esportare[open]").count()) === 0);
+  if (partita) { await w.click(".stato-lavoro button:has-text('Ferma')"); await w.waitForSelector(".stato-lavoro:has-text('Esportazione fermata')", { timeout: 30000 }); }
+  await w.click(".agente .pannello-testa .tasto-icona");
+  await w.waitForSelector(".impostazioni[open] .brano-libreria");
+  await rigaBrano("Colpo secco").locator("button:has-text('Usa nel video')").click();
+  await w.waitForFunction(() => document.querySelector(".avviso")?.textContent.includes("Colpo secco"));
+  await w.click(".impostazioni button:has-text('Tagli sul ritmo')");
+  await pausa(400);
+  await w.click(".impostazioni header .tasto-icona");
+  const m3 = musicaDoc();
+  controlla("«Usa nel video» mette il brano senza passare dall'agente e i tagli seguono il suo ritmo", m3.length === 1 && m3[0].media.nome === "Colpo secco" && sulBattito(m3[0]).every((x) => x <= 0.51), `${m3[0].media.nome}, scarto ${Math.max(...sulBattito(m3[0])).toFixed(2)}`);
+  await w.click(".barra-alta button:has-text('Esporta')");
+  await w.waitForSelector(".prima-di-esportare[open]", { timeout: 10000 });
+  controlla("brano senza licenza: prima di esportare l'app avvisa e lascia scegliere", (await w.textContent(".prima-di-esportare")).includes("Colpo secco") && (await w.textContent(".prima-di-esportare")).includes("bloccare un'inserzione") && (await w.locator(".prima-di-esportare button").count()) === 3);
+  await foto("09b-prima-di-esportare.png");
+  await w.click(".prima-di-esportare button:has-text('Annulla')");
+  await w.click(".barra-alta button:has-text('Annulla')"); // tagli sul ritmo
+  await w.click(".barra-alta button:has-text('Annulla')"); // brano messo a mano: un solo Annulla
+  await pausa(400);
+  controlla("un Annulla toglie il brano messo a mano e torna quello di prima", musicaDoc().map((c) => c.media.nome).join() === "Asfalto");
+
   // ---------- preferenze del cliente ----------
   await w.click(".agente .pannello-testa .tasto-icona");
   await w.waitForSelector(".impostazioni[open]");
@@ -237,6 +325,8 @@ function regia(stato) {
   // ---------- esportazione del video montato dall'agente ----------
   if (process.env.ESPORTA) {
     await w.click(".barra-alta button:has-text('Esporta')");
+    await pausa(600);
+    if (await w.locator(".prima-di-esportare[open]").count()) await w.click(".prima-di-esportare button:has-text('Esporta lo stesso')");
     await w.waitForSelector(".stato-lavoro:has-text('Esportato')", { timeout: 3600000 });
     const mp4 = fs.readdirSync(path.join(progetti, fs.readdirSync(progetti)[0], "esportazioni")).find((f) => f.endsWith(".mp4"));
     const file = path.join(progetti, fs.readdirSync(progetti)[0], "esportazioni", mp4);

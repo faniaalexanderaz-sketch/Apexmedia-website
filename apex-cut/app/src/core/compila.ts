@@ -3,6 +3,10 @@
 // Funzione pura: stesso documento, stessa pagina. Nessun orologio, nessun numero casuale.
 import { TRACCE_AUDIO, type Clip, type Media, type Progetto, type ProprietaAnimabile } from "./schema";
 import type { SceneDaDisegnare } from "../scena/motore3d";
+import { abbassamenti } from "../audio/ritmo";
+
+/** Quanto resta della musica mentre qualcuno parla (0,28 = circa 11 dB in meno). */
+export const SOTTO_IL_PARLATO = 0.28;
 
 /** In anteprima le scene 3D si disegnano a meta' risoluzione: stessi movimenti, meno lavoro per il Mac. */
 export const SCALA_SCENE_ANTEPRIMA = 0.5;
@@ -45,6 +49,11 @@ export function compila(doc: Progetto, op: OpzioniCompila): string {
   const stato: string[] = []; // valori iniziali
   const moto: string[] = []; // fotogrammi chiave
 
+  // Dove si parla (fotogrammi): le clip sulla traccia Voce che si sentono davvero.
+  const parlato: Array<[number, number]> = Object.values(doc.clip)
+    .filter((c) => c.tipo === "audio" && c.volume > 0 && tracce.get(c.traccia)!.tipo === "voce" && !tracce.get(c.traccia)!.muta && c.inizio < durata)
+    .map((c) => [c.inizio, Math.min(c.inizio + c.durata, durata)]);
+
   // Scene collage: tutte in un solo strato 3D, all'altezza della traccia Scene.
   const sceneVisibili = Object.values(doc.clip)
     .filter((c) => c.tipo === "scena" && c.scena && !tracce.get(c.traccia)!.nascosta && c.inizio < durata)
@@ -83,7 +92,10 @@ export function compila(doc: Progetto, op: OpzioniCompila): string {
     if (c.tipo === "audio") {
       if (tr.muta) continue;
       const m = doc.media[c.sorgente!.media]!;
-      corpo.push(`<audio id="a-${c.id}" src="${sicuro(op.percorso(m, "audio"))}" ${tempi} data-media-start="${sec(c.sorgente!.da)}" data-volume="${num(c.volume)}"></audio>`);
+      // la musica si abbassa da sola dove c'e' il parlato: una curva di volume vera, non un taglio secco
+      const curva = c.abbassa ? abbassamenti(parlato.map(([a, b]) => [(a - c.inizio) / fps, (b - c.inizio) / fps]), dur / fps, c.volume, c.volume * SOTTO_IL_PARLATO) : [];
+      const automazione = curva.length ? ` data-automation='${JSON.stringify({ version: 1, lanes: [{ target: "volume", points: curva }] })}'` : "";
+      corpo.push(`<audio id="a-${c.id}" src="${sicuro(op.percorso(m, "audio"))}" ${tempi} data-media-start="${sec(c.sorgente!.da)}" data-volume="${num(c.volume)}"${automazione}></audio>`);
       continue;
     }
     if (tr.nascosta) continue;

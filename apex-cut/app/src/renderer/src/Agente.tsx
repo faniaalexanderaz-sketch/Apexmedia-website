@@ -27,7 +27,31 @@ function Durata({ da }: { da: number }) {
   return <>{Math.floor(s / 60)}:{String(s % 60).padStart(2, "0")}</>;
 }
 
+/** Un tasto per sentire un brano della libreria. Ne suona uno alla volta. */
+export function Ascolta({ id, titolo }: { id: string; titolo: string }) {
+  const base = useStato((s) => s.musica?.ascolto);
+  const [suona, setSuona] = useState(false);
+  const audio = useRef<HTMLAudioElement | null>(null);
+  useEffect(() => () => { audio.current?.pause(); }, []);
+  if (!base) return null;
+  function premi() {
+    if (suona) { audio.current?.pause(); return; }
+    document.querySelectorAll("audio").forEach((a) => a.pause());
+    audio.current ??= Object.assign(new Audio(base + id), { onpause: () => setSuona(false), onplay: () => setSuona(true), onended: () => setSuona(false) });
+    audio.current.currentTime = 0;
+    void audio.current.play().catch(() => setSuona(false));
+  }
+  return <button type="button" className={suona ? "tasto-icona ascolta accesa" : "tasto-icona ascolta"} onClick={premi} aria-label={suona ? `Ferma ${titolo}` : `Ascolta ${titolo}`} title={suona ? "Ferma" : "Ascolta"}><Icona nome={suona ? "pausa" : "riproduci"} misura={14} /></button>;
+}
+
 function Tavole({ p, attiva }: { p: Extract<Proposta, { tipo: "tavole" }>; attiva: boolean }) {
+  const brani = p.musica ?? []; // le tavole salvate prima della musica non hanno questo campo
+  const [scelto, setScelto] = useState<string | null>(brani[0]?.id ?? null);
+  function approva() {
+    const b = brani.find((x) => x.id === scelto);
+    const musica = b ? ` Musica: «${b.titolo}» (${b.id}).` : brani.length ? " Senza musica." : "";
+    void chiediAgente(`Le tavole vanno bene: monta il video.${musica}`);
+  }
   return (
     <div className="proposta">
       <strong className="proposta-titolo">{p.titolo}</strong>
@@ -43,9 +67,27 @@ function Tavole({ p, attiva }: { p: Extract<Proposta, { tipo: "tavole" }>; attiv
           );
         })}
       </ol>
+      {brani.length > 0 ? (
+        <fieldset className="scelta-musica" disabled={!attiva}>
+          <legend>Musica: ascolta e scegli</legend>
+          {brani.map((b) => (
+            <label key={b.id} className={scelto === b.id ? "brano scelto" : "brano"}>
+              <input type="radio" name={`musica-${p.titolo}`} checked={scelto === b.id} onChange={() => setScelto(b.id)} />
+              <span className="brano-testo"><strong>{b.titolo}</strong><small>{b.genere}{b.bpm ? ` · ${b.bpm} bpm` : ""}{b.licenza ? "" : " · licenza da scrivere"}</small></span>
+              <Ascolta id={b.id} titolo={b.titolo} />
+            </label>
+          ))}
+          <label className={scelto === null ? "brano scelto" : "brano"}>
+            <input type="radio" name={`musica-${p.titolo}`} checked={scelto === null} onChange={() => setScelto(null)} />
+            <span className="brano-testo"><strong>Nessuna musica</strong></span>
+          </label>
+        </fieldset>
+      ) : attiva && (
+        <p className="proposta-nota senza-brani">Nessun brano in libreria: il video esce senza musica. <button className="collegamento" onClick={() => useStato.setState({ impostazioniAperte: true })}>Aggiungi i tuoi brani</button></p>
+      )}
       {attiva && (
         <div className="proposta-azioni">
-          <button className="tasto principale piccolo" onClick={() => void chiediAgente("Le tavole vanno bene: monta il video.")}>Approva e monta</button>
+          <button className="tasto principale piccolo" onClick={approva}>Approva e monta</button>
           <span className="proposta-nota">Oppure scrivi qui sotto cosa cambiare.</span>
         </div>
       )}
@@ -72,7 +114,8 @@ function Scelte({ p, attiva }: { p: Extract<Proposta, { tipo: "scelte" }>; attiv
 function Messaggio({ m, attiva, presentazione }: { m: MessaggioChat; attiva: boolean; presentazione: boolean }) {
   return (
     <li className={`msg msg-${m.chi}`}>
-      {m.testo && <p>{m.testo}</p>}
+      {/* il codice del brano serve all'agente, non a chi legge */}
+      {m.testo && <p>{m.chi === "utente" ? m.testo.replace(/ \(b[0-9a-f]{10}\)/g, "") : m.testo}</p>}
       {m.proposta?.tipo === "tavole" && <Tavole p={m.proposta} attiva={attiva} />}
       {m.proposta?.tipo === "scelte" && <Scelte p={m.proposta} attiva={attiva} />}
       {m.chi === "agente" && m.costo !== null && m.costo > 0 && !presentazione && <span className="msg-costo">{dollari(m.costo)}</span>}

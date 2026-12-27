@@ -5,7 +5,7 @@ import { annulla, fai, nuovaStoria, ripeti, type Storia } from "../src/core/stor
 import { problemiDelDocumento, progettoVuoto, serializza, type Progetto } from "../src/core/schema";
 
 const TESTO = { contenuto: "CLIENTI", font: "Anton", peso: 400, dimensione: 320, colore: "#111111", allineamento: "centro" as const, maiuscole: true, interlinea: 1, spaziatura: 0 };
-const VIDEO = { tipo: "video" as const, nome: "grezzo è pronto.mp4", originale: "/Video/grezzo è pronto.mp4", proxy: null, durata: 900, larghezza: 1080, altezza: 1920, haAudio: true, maschera: "maschere/m1.webm", licenza: null };
+const VIDEO = { tipo: "video" as const, nome: "grezzo è pronto.mp4", originale: "/Video/grezzo è pronto.mp4", proxy: null, durata: 900, larghezza: 1080, altezza: 1920, haAudio: true, maschera: "maschere/m1.webm", licenza: null, ritmo: null, logo: false };
 
 /** Progetto di partenza con un video, la persona, un testo, una forma e la voce. */
 function base(): Progetto {

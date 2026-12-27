@@ -40,6 +40,14 @@ export const Richiesta = z.discriminatedUnion("tipo", [
     }).partial(),
   }),
   z.object({ tipo: z.literal("controlla") }),
+  // libreria musicale (solo brani di Alex) e avvisi prima di esportare
+  z.object({ tipo: z.literal("musica.elenco") }),
+  z.object({ tipo: z.literal("musica.aggiungi"), percorsi: z.array(z.string().min(1).max(2000)).min(1).max(30) }),
+  z.object({ tipo: z.literal("musica.modifica"), id: z.string().max(20), modifiche: z.object({ titolo: z.string().min(1).max(120), genere: z.string().max(20), licenza: z.string().max(300) }).partial() }),
+  z.object({ tipo: z.literal("musica.rimuovi"), id: z.string().max(20) }),
+  z.object({ tipo: z.literal("musica.usa"), id: z.string().max(20) }),
+  z.object({ tipo: z.literal("musica.ritmo") }),
+  z.object({ tipo: z.literal("esporta.avvisi") }),
 ]);
 export type Richiesta = z.infer<typeof Richiesta>;
 

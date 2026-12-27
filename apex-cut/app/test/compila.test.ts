@@ -15,7 +15,7 @@ const OP: OpzioniCompila = {
 function progetto(): Progetto {
   let doc = progettoVuoto("p1", "Prova <b>");
   const fa = (c: Comando) => { doc = esegui(doc, c).doc; };
-  fa({ tipo: "aggiungi_media", media: { tipo: "video", nome: "a.mp4", originale: "/v/a.mp4", proxy: "proxy/m1.mp4", durata: 900, larghezza: 1080, altezza: 1920, haAudio: true, maschera: "maschere/m1.webm", licenza: null } });
+  fa({ tipo: "aggiungi_media", media: { tipo: "video", nome: "a.mp4", originale: "/v/a.mp4", proxy: "proxy/m1.mp4", durata: 900, larghezza: 1080, altezza: 1920, haAudio: true, maschera: "maschere/m1.webm", licenza: null, ritmo: null, logo: false } });
   fa({ tipo: "imposta_progetto", modifiche: { durata: 150 } });
   fa({ tipo: "aggiungi_clip", traccia: "t8", clip: "video", inizio: 0, durata: 42, sorgente: { media: "m1", da: 30 } });
   fa({ tipo: "aggiungi_clip", traccia: "t6", clip: "persona", inizio: 42, durata: 108, sorgente: { media: "m1", da: 72 } });

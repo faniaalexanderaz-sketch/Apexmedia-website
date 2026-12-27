@@ -4,14 +4,26 @@ Aggiornato il 27 dicembre 2026. Se la sessione si interrompe, si riparte da qui.
 
 ## Dove siamo
 
-**Fase 3a (l'agente che monta): fatta e provata nel contenitore Linux con un finto Claude. Da provare sul Mac con la chiave vera.**
-Vale l'ordine delle fasi dell'Aggiornamento 1 (in fondo a `SPEC.md`). Prossimo passo: Fase 3b (voce, musica, loghi), poi Fase 4.
+**Fase 3a (l'agente che monta) e musica della Fase 3b: fatte e provate nel contenitore Linux con un finto Claude. Da provare sul Mac con la chiave vera.**
+Vale l'ordine delle fasi dell'Aggiornamento 1 (in fondo a `SPEC.md`). Prossimo passo: resto della Fase 3b (loghi, voce), poi Fase 4.
 
 **Due cose che non sono mai successe e vanno dette chiare:**
 1. Claude vero non è mai stato chiamato: nel contenitore non c'è una chiave. Tutte le prove dell'agente usano un finto Claude che risponde sullo stesso computer. Il primo video con Claude vero lo fa Alex.
 2. Niente è mai stato aperto su un Mac.
 
 ## Fatto e provato
+
+### Fase 3b, musica (`app/src/audio/ritmo.ts`, `app/src/motore/musica.ts`, `app/src/agente/musica.ts`)
+- **Libreria musicale, solo brani di Alex** (Impostazioni → Musica): «Aggiungi brani» copia mp3, wav, m4a o aac nella cartella dell'app (l'originale non viene toccato), misura durata e battute al minuto, e per ogni brano si scrivono titolo, genere e **licenza**. Un bollino giallo segna chi non ce l'ha. Ogni brano si ascolta con ▶.
+- **Tre brani prima di montare**: con le tavole arrivano tre brani di genere diverso (prima quelli con licenza e ritmo chiaro) più «Nessuna musica». Si ascoltano, se ne sceglie uno, «Approva e monta». Libreria vuota: l'app lo dice e monta senza musica. L'agente non può inventare brani: ha solo `elenca_musica`, `imposta_musica`, `togli_musica`, `aggancia_al_ritmo`.
+- **La musica si abbassa quando si parla**: ogni clip di musica ha la spunta «Si abbassa quando si parla». Dove sulla traccia Voce c'è una clip, il volume scende al 28% in un quarto di secondo e risale dopo. **Misurato sull'MP4 esportato**: sotto la voce la musica è 8–14 dB più bassa, prima e dopo è uguale (`test/lento/musica.test.ts`).
+- **Tagli sul ritmo**: i tagli tra le scene si spostano sulla battuta più vicina (al massimo 0,4 s), la durata totale non cambia. Lo fa l'agente dopo aver messo la musica e c'è il tasto «Tagli sul ritmo». Se il brano non ha un battito chiaro l'app lo dice e non sposta niente.
+- **«Cambia musica»** mette davvero un altro brano e **un solo Annulla** riporta durata, movimento, tagli e musica di prima (provato nell'app con «più dinamico, cambia musica, allungalo di 10 secondi»).
+- **Licenze**: se un brano in uso non ha la licenza scritta, «Esporta» si ferma e avvisa (Esporta lo stesso / Annulla / Scrivi la licenza). L'agente lo dice in chat quando sceglie un brano senza licenza.
+- «Usa nel video» nelle Impostazioni mette un brano senza passare dall'agente (non costa niente).
+- In modalità Semplice l'agente ora occupa tutta l'altezza a destra: tavole e scelta della musica si leggono senza scorrere.
+- Prove: 136 veloci, 46 controlli nell'app vera (`strumenti/prova-agente.cjs`), 28 sulle funzioni di prima (`strumenti/prova-app.cjs`), 2 lente sulla musica con file veri.
+- Limiti detti chiari: il ritmo è misurato sui primi 90 secondi e vale per brani a tempo costante; i brani di prova sono suoni generati (un colpo regolare), **nessun brano vero è mai stato analizzato**: il primo lo carica Alex. L'ascolto con ▶ nel contenitore è stato provato senza scheda audio (parte, ma nessuno l'ha sentito).
 
 ### Fase 3a: l'agente (`app/src/agente/`, `app/src/motore/agente.ts`, `app/src/renderer/src/Agente.tsx`)
 
@@ -39,7 +51,7 @@ Vale l'ordine delle fasi dell'Aggiornamento 1 (in fondo a `SPEC.md`). Prossimo p
 
 **Non ancora fatto (Fase 3b, arriva subito dopo):**
 - **Voce**: registrazione, voce sintetica italiana in 2 versioni, nessuna voce. Per la voce sintetica serve una scelta di Alex (servizio a pagamento con chiave, o voce gratuita sul Mac di qualità più bassa).
-- **Musica**: 3 brani proposti, musica che si abbassa sul parlato, tagli sul ritmo, licenze. Oggi l'agente, se gli chiedi di cambiare musica, risponde che non è ancora collegata.
+- **Effetti sonori** sulle transizioni, pulizia della voce e volume finale a -14 LUFS: non ancora fatti.
 - **Loghi**: sezione nel kit del cliente con «Perché possiamo usarlo».
 - `/prodotto` parte dalle foto già in libreria: non c'è ancora l'allegato dalla schermata iniziale.
 - Il reel di riferimento e il `kit/` (con `logo.svg`) non sono arrivati.

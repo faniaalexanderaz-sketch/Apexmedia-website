@@ -69,6 +69,7 @@ export interface Officina {
   comando(comando: Comando, gruppo: string, ruolo: RuoloCursore): Esito;
   fotogrammi(secondi: number[]): Promise<string[]>;
   registraErrore(riga: string): void;
+  musica: Banco["musica"];
 }
 
 export interface OpzioniAgente {
@@ -309,7 +310,7 @@ export class Agente {
       return d;
     };
     return {
-      doc, selezione, testina,
+      doc, selezione, testina, musica: this.officina.musica,
       comando: async (comando, ruolo, riga) => {
         await this.passo();
         doc();

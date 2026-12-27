@@ -6,6 +6,7 @@ import { AMBIENTI, CAMERE, ENTRATE_ELEMENTO, MATERIALI, MOTI, SOLIDI, type Clip,
 import { coperture } from "../scena/disposizione";
 import { TAVOLOZZE, scenaPredefinita, tavolozzaDi, type Precedente } from "../scena/modelli";
 import { TRANSIZIONI } from "../scena/transizioni";
+import { VOLUME_MUSICA, comandoSulRitmo, mettiMusica, musicaDelProgetto, type BranoInfo } from "./musica";
 import { NON_CONTROLLATO, controlla, sceneInOrdine } from "./qualita";
 
 /** I cursori del montaggio in diretta: uno per mestiere. Si muovono solo quando parte un comando vero. */
@@ -16,7 +17,10 @@ export interface Scelta { titolo: string; descrizione: string }
 export interface Tavola { parola: string; frase: string; tavolozza: string }
 export type Proposta =
   | { tipo: "scelte"; domanda: string; scelte: Scelta[] }
-  | { tipo: "tavole"; titolo: string; tavole: Tavola[] };
+  | { tipo: "tavole"; titolo: string; tavole: Tavola[]; musica: BranoProposto[] };
+
+/** Un brano della libreria da far ascoltare prima di montare. */
+export interface BranoProposto { id: string; titolo: string; genere: string; bpm: number; secondi: number; licenza: boolean }
 
 /** Quello che uno strumento puo' fare. Lo fornisce il motore; nei test e' un banco finto. */
 export interface Banco {
@@ -30,6 +34,8 @@ export interface Banco {
   selezione: string | null;
   /** Posizione della testina, in fotogrammi. */
   testina: number;
+  /** La libreria musicale di Alex: i soli brani che si possono usare. */
+  musica: { elenco(): BranoInfo[]; file(id: string): string | null; proposte(esclusi?: string[]): BranoInfo[] };
 }
 
 export interface Risultato { testo: string; immagini?: string[]; errore?: boolean; proposta?: Proposta }
@@ -103,7 +109,7 @@ export function riassunto(doc: Progetto, selezione: string | null, testina: numb
   return JSON.stringify({
     nome: doc.nome, cliente: imp.cliente,
     formato: `${imp.larghezza}x${imp.altezza}`, fps: imp.fps, durata_secondi: sec(doc, imp.durata),
-    testina_secondi: sec(doc, testina), selezione,
+    testina_secondi: sec(doc, testina), selezione, musica: musicaDelProgetto(doc)?.titolo ?? null,
     scene: scene.map((c) => ({
       id: c.id, inizio: sec(doc, c.inizio), durata: sec(doc, c.durata), parola: c.scena!.parola.testo, frase: c.scena!.frase,
       tavolozza: tavolozzaDi(c.scena!.colori)?.id ?? "personalizzata", ambiente: c.scena!.ambiente, camera: c.scena!.camera, energia: c.scena!.energia,
@@ -117,6 +123,8 @@ export function riassunto(doc: Progetto, selezione: string | null, testina: numb
     libreria: Object.values(doc.media).map((m) => ({ id: m.id, nome: m.nome, tipo: m.tipo, durata_secondi: sec(doc, m.durata), licenza: m.licenza })),
   });
 }
+
+const perModello = (x: BranoInfo): BranoProposto => ({ id: x.id, titolo: x.titolo, genere: x.genere, bpm: x.ritmoSicuro ? Math.round(x.bpm) : 0, secondi: Math.round(x.secondi), licenza: Boolean(x.licenza.trim()) });
 
 function definisci<S extends z.ZodType>(nome: string, descrizione: string, schema: S, esegui: (ingresso: z.infer<S>, banco: Banco) => Promise<Risultato> | Risultato): Strumento {
   return { nome, descrizione, schema, esegui: esegui as Strumento["esegui"] };
@@ -372,9 +380,50 @@ export const STRUMENTI: ReadonlyArray<Strumento> = [
     z.object({ domanda: z.string().trim().min(3).max(160), scelte: z.array(z.object({ titolo: z.string().trim().min(2).max(60), descrizione: z.string().trim().max(200) })).min(2).max(5) }),
     (i) => ({ testo: "Scelte mostrate all'utente. Fermati qui e aspetta.", proposta: { tipo: "scelte", domanda: i.domanda, scelte: i.scelte } })),
 
-  definisci("proponi_tavole", "Mostra all'utente le tavole del video (una per scena: parola, frase, colori) da approvare PRIMA di montare, e poi FERMATI. Non usarlo se l'utente ha attivato 'crea senza chiedere'.",
-    z.object({ titolo: z.string().trim().min(2).max(80), tavole: z.array(z.object({ parola: parolaZ, frase: fraseZ, tavolozza: z.enum(idTavolozze) })).min(2).max(20) }),
-    (i) => ({ testo: "Tavole mostrate all'utente. Fermati qui e aspetta che approvi o chieda modifiche.", proposta: { tipo: "tavole", titolo: i.titolo, tavole: i.tavole } })),
+  definisci("elenca_musica", "Elenca i brani della libreria musicale dell'utente (gli unici che puoi usare) e dice quale suona adesso nel progetto. Non esistono altri brani: non inventarne.",
+    z.object({}),
+    (_i, b) => ({ testo: JSON.stringify({ in_uso: musicaDelProgetto(b.doc())?.titolo ?? null, brani: b.musica.elenco().map(perModello), ...(b.musica.elenco().length ? {} : { nota: "La libreria è vuota: di' all'utente di aggiungere i suoi brani in Impostazioni, sezione Musica, e monta senza musica." }) }) })),
+
+  definisci("imposta_musica", "Mette un brano della libreria come musica del video, per tutta la durata, al posto di quella che c'era. Si abbassa da sola quando c'è una voce. Dopo, usa aggancia_al_ritmo.",
+    z.object({ brano: z.string().regex(/^b[0-9a-f]{10}$/).describe("Id del brano, da elenca_musica."), volume: z.number().min(0.05).max(1).nullable().describe("Lascia null per il volume giusto sotto una voce.") }),
+    async (i, b) => {
+      const brano = b.musica.elenco().find((x) => x.id === i.brano), file = b.musica.file(i.brano);
+      if (!brano || !file) throw new ErroreStrumento("Questo brano non è nella libreria. Usa elenca_musica per vedere quelli che ci sono.");
+      await mettiMusica(b.doc, (c, riga) => b.comando(c, "Audio", riga), brano, file, i.volume ?? VOLUME_MUSICA);
+      return { testo: JSON.stringify({ musica: brano.titolo, bpm: brano.ritmoSicuro ? brano.bpm : null, ...(brano.licenza.trim() ? {} : { attenzione: "Questo brano non ha la licenza scritta: dillo all'utente in una riga." }) }) };
+    }),
+
+  definisci("togli_musica", "Toglie la musica dal video (la traccia Musica resta vuota).",
+    z.object({}),
+    async (_i, b) => {
+      const t = b.doc().tracce.find((x) => x.tipo === "musica");
+      const clip = Object.values(b.doc().clip).filter((c) => c.traccia === t?.id);
+      for (const c of clip) await b.comando({ tipo: "rimuovi_clip", clip: c.id }, "Audio", "Musica tolta");
+      return { testo: clip.length ? "Fatto." : "Non c'era musica." };
+    }),
+
+  definisci("aggancia_al_ritmo", "Sposta i tagli tra le scene sulla battuta più vicina della musica. Usalo dopo imposta_musica e dopo ogni cambio di durata delle scene. La durata totale non cambia.",
+    z.object({}),
+    async (_i, b) => {
+      const r = comandoSulRitmo(b.doc());
+      if ("motivo" in r) return { testo: JSON.stringify({ fatto: false, motivo: r.motivo }) };
+      if (r.spostati) await b.comando(r.comando, "Tagli", `Tagli sul ritmo (${Math.round(r.bpm)} battute al minuto)`);
+      return { testo: JSON.stringify({ fatto: true, tagli_spostati: r.spostati }) };
+    }),
+
+  definisci("proponi_tavole", "Mostra all'utente le tavole del video (una per scena: parola, frase, colori) da approvare PRIMA di montare, insieme a tre brani della sua libreria da ascoltare, e poi FERMATI. Non usarlo se l'utente ha attivato 'crea senza chiedere'.",
+    z.object({
+      titolo: z.string().trim().min(2).max(80), tavole: z.array(z.object({ parola: parolaZ, frase: fraseZ, tavolozza: z.enum(idTavolozze) })).min(2).max(20),
+      musica: z.array(z.string().regex(/^b[0-9a-f]{10}$/)).max(3).nullable().describe("Fino a tre id di brani da proporre, di genere diverso (da elenca_musica). Lascia null: l'app ne sceglie tre da sola."),
+    }),
+    (i, b) => {
+      const libreria = b.musica.elenco();
+      const scelti = i.musica?.length ? i.musica.map((id) => libreria.find((x) => x.id === id)).filter((x) => x !== undefined) : b.musica.proposte();
+      return {
+        testo: `Tavole mostrate all'utente${scelti.length ? ` con ${scelti.length} brani da ascoltare` : " (la libreria musicale è vuota: nessun brano proposto)"}. Fermati qui e aspetta che approvi o chieda modifiche.`,
+        proposta: { tipo: "tavole", titolo: i.titolo, tavole: i.tavole, musica: scelti.map(perModello) },
+      };
+    }),
 ];
 
 /** Dopo aver messo o spostato un elemento: se copre parola o frase lo dice subito, cosi' l'agente lo corregge. */

@@ -9,12 +9,15 @@ import { giro, perRegistro, spiega, verificaChiave, type OpzioniCiclo } from "..
 import { leggiConfig } from "../src/agente/config";
 import { aggiungi, costo, dollari, leggiRegistro, limiteRaggiunto, registroVuoto, stima } from "../src/agente/costi";
 import { ISTRUZIONI, RAPIDI, leggiRapido } from "../src/agente/istruzioni";
+import { avvisiEsportazione, comandoSulRitmo, musicaDelProgetto, type BranoInfo } from "../src/agente/musica";
 import { contrasto, controlla } from "../src/agente/qualita";
 import { Fermato, RUOLI, STRUMENTI, perApi, riassunto, usa, type Banco } from "../src/agente/strumenti";
 import { ErroreComando, esegui } from "../src/core/comandi";
 import { progettoVuoto, type Progetto } from "../src/core/schema";
 import { annulla, fai, nuovaStoria, type Storia } from "../src/core/storia";
 import { Agente, type StatoAgente } from "../src/motore/agente";
+import { treProposte } from "../src/motore/musica";
+import { compila } from "../src/core/compila";
 import { scenaPredefinita } from "../src/scena/modelli";
 import { fintoClaude, type Battuta, type FintoClaude } from "./aiuto-claude";
 
@@ -22,6 +25,17 @@ const radice = path.resolve(__dirname, "..");
 const config = leggiConfig(fs.readFileSync(path.join(radice, "risorse/agente/modelli.json"), "utf8"));
 // chiave finta, valida solo per il finto server: se comparisse in un file scritto dall'app la prova fallisce
 const CHIAVE = "sk-ant-prova-NONVERA-0123456789abcdefghij";
+
+// libreria musicale finta: quattro brani, tre generi, uno senza licenza e uno senza battito chiaro
+const LIBRERIA: BranoInfo[] = [
+  { id: "b00000000a1", titolo: "Notte in città", genere: "elettronica", licenza: "Abbonamento Artlist 2026", secondi: 95, bpm: 120, primo: 0.2, ritmoSicuro: true },
+  { id: "b00000000a2", titolo: "Colpo secco", genere: "trap", licenza: "", secondi: 12, bpm: 140, primo: 0.1, ritmoSicuro: true },
+  { id: "b00000000a3", titolo: "Asfalto", genere: "rock", licenza: "Acquistato su Epidemic Sound", secondi: 70, bpm: 128, primo: 0.37, ritmoSicuro: true },
+  { id: "b00000000a4", titolo: "Nebbia", genere: "elettronica", licenza: "Autore: amico, con permesso scritto", secondi: 60, bpm: 0, primo: 0, ritmoSicuro: false },
+];
+const musicaFinta = (brani: BranoInfo[] = LIBRERIA): Banco["musica"] => ({
+  elenco: () => brani, file: (id) => (brani.some((b) => b.id === id) ? `/libreria/${id}.mp3` : null), proposte: (esclusi) => treProposte(brani, esclusi),
+});
 
 function banco(doc: Progetto, gruppo = "g1") {
   let storia = nuovaStoria(doc);
@@ -32,7 +46,7 @@ function banco(doc: Progetto, gruppo = "g1") {
     comando: async (c, ruolo, riga) => { const r = fai(storia, c, { autore: "agente", gruppo, ruolo }); storia = r.storia; righe.push({ ruolo, riga }); return r.esito; },
     fotogrammi: async (s) => s.map(() => "/9j/AAAA"),
     ricorda: (n) => { note.push(n); return storia.doc.impostazioni.cliente; },
-    selezione: null, testina: 0,
+    selezione: null, testina: 0, musica: musicaFinta(),
   };
   return { b, storia: () => storia, imposta: (s: Storia) => { storia = s; }, righe, note };
 }
@@ -205,6 +219,106 @@ describe("strumenti", () => {
     const inFila = Object.values(x.b.doc().clip).sort((a, b2) => a.inizio - b2.inizio);
     expect(inFila.every((c, k) => c.inizio === (k === 0 ? 0 : inFila[k - 1]!.inizio + inFila[k - 1]!.durata))).toBe(true);
   });
+  it("musica: elenco, brano per tutta la durata che si abbassa sul parlato, cambio brano, licenza mancante segnalata", async () => {
+    const x = banco(progettoVuoto("p1", "Prova"));
+    for (let k = 0; k < 8; k++) await usa("crea_scena", scena(`S${k}`, "", { durata_secondi: 3.75 }), x.b);
+    const elenco = JSON.parse((await usa("elenca_musica", {}, x.b)).testo) as { in_uso: string | null; brani: Array<{ id: string; licenza: boolean; bpm: number }> };
+    expect(elenco.in_uso).toBeNull();
+    expect(elenco.brani.map((b) => [b.id, b.licenza, b.bpm])).toEqual([["b00000000a1", true, 120], ["b00000000a2", false, 140], ["b00000000a3", true, 128], ["b00000000a4", true, 0]]);
+
+    const r1 = JSON.parse((await usa("imposta_musica", { brano: "b00000000a1", volume: null }, x.b)).testo) as Record<string, unknown>;
+    expect(r1).toEqual({ musica: "Notte in città", bpm: 120 });
+    const musica = (): Progetto["clip"][string][] => { const t = x.b.doc().tracce.find((t2) => t2.tipo === "musica")!; return Object.values(x.b.doc().clip).filter((c) => c.traccia === t.id).sort((a, b2) => a.inizio - b2.inizio); };
+    expect(musica().map((c) => [c.inizio, c.durata, c.abbassa, c.volume])).toEqual([[0, 900, true, 0.55]]);
+    expect(musicaDelProgetto(x.b.doc())?.titolo).toBe("Notte in città");
+    expect(Object.values(x.b.doc().media)[0]!.ritmo).toEqual({ bpm: 120, primo: 0.2 });
+
+    // un brano di 12 secondi su un video di 30: riparte fino alla fine; quello di prima sparisce; licenza mancante detta all'agente
+    const r2 = JSON.parse((await usa("imposta_musica", { brano: "b00000000a2", volume: 0.4 }, x.b)).testo) as { attenzione?: string };
+    expect(r2.attenzione).toContain("licenza");
+    expect(musica().map((c) => [c.inizio, c.durata, c.nome, c.volume])).toEqual([[0, 360, "Colpo secco", 0.4], [360, 360, "Colpo secco", 0.4], [720, 180, "Colpo secco", 0.4]]);
+    expect(x.righe.filter((r) => r.ruolo === "Audio").length).toBeGreaterThanOrEqual(5);
+
+    const sbagliato = await usa("imposta_musica", { brano: "b0000000zzz", volume: null }, x.b);
+    expect(sbagliato.errore).toBe(true);
+    const assente = await usa("imposta_musica", { brano: "b00000000ff", volume: null }, x.b);
+    expect(assente.errore).toBe(true);
+    expect(assente.testo).toContain("non è nella libreria");
+
+    await usa("togli_musica", {}, x.b);
+    expect(musica()).toHaveLength(0);
+    // un solo Annulla (stesso gruppo) riporta tutto a prima della richiesta
+    expect(Object.keys(annulla(x.storia()).doc.clip)).toHaveLength(0);
+  });
+  it("tagli sul ritmo: cadono sulle battute, la durata totale resta, senza musica o senza battito non tocca niente", async () => {
+    const x = banco(progettoVuoto("p1", "Prova"));
+    for (let k = 0; k < 8; k++) await usa("crea_scena", scena(`S${k}`, "", { durata_secondi: 3.75 }), x.b);
+    const tagli = (): number[] => Object.values(x.b.doc().clip).filter((c) => c.tipo === "scena").sort((a, b2) => a.inizio - b2.inizio).slice(1).map((c) => c.inizio);
+    const prima = tagli();
+    expect(JSON.parse((await usa("aggancia_al_ritmo", {}, x.b)).testo)).toMatchObject({ fatto: false });
+    expect(tagli()).toEqual(prima);
+
+    await usa("imposta_musica", { brano: "b00000000a4", volume: null }, x.b); // battito non chiaro
+    expect(JSON.parse((await usa("aggancia_al_ritmo", {}, x.b)).testo)).toMatchObject({ fatto: false });
+    expect(tagli()).toEqual(prima);
+
+    await usa("imposta_musica", { brano: "b00000000a3", volume: null }, x.b); // 128 battute al minuto, prima a 0,37 s
+    const r = JSON.parse((await usa("aggancia_al_ritmo", {}, x.b)).testo) as { fatto: boolean; tagli_spostati: number };
+    expect(r.fatto).toBe(true);
+    expect(r.tagli_spostati).toBeGreaterThan(0);
+    const periodo = (60 / 128) * 30;
+    for (const t of tagli()) { const k = (t - 0.37 * 30) / periodo; expect(Math.abs(k - Math.round(k)) * periodo).toBeLessThanOrEqual(0.5); }
+    const scene = Object.values(x.b.doc().clip).filter((c) => c.tipo === "scena").sort((a, b2) => a.inizio - b2.inizio);
+    expect(scene.at(-1)!.inizio + scene.at(-1)!.durata).toBe(900);
+    expect(scene.every((c, k) => c.inizio === (k ? scene[k - 1]!.inizio + scene[k - 1]!.durata : 0))).toBe(true);
+    expect(comandoSulRitmo(x.b.doc())).toMatchObject({ spostati: 0 }); // rifarlo non cambia piu' niente
+  });
+  it("le tavole arrivano con tre brani di genere diverso da ascoltare; con la libreria vuota lo dice", async () => {
+    const x = banco(progettoVuoto("p1", "Prova"));
+    const tavole = [{ parola: "UNO", frase: "prima", tavolozza: "apex" }, { parola: "DUE", frase: "seconda", tavolozza: "corallo" }];
+    const r = await usa("proponi_tavole", { titolo: "Prova", tavole, musica: null }, x.b);
+    if (r.proposta?.tipo !== "tavole") throw new Error("manca la proposta");
+    expect(r.proposta.musica.map((m) => m.titolo)).toEqual(["Asfalto", "Notte in città", "Colpo secco"]); // prima chi ha licenza e battito, poi generi diversi
+    expect(new Set(r.proposta.musica.map((m) => m.genere)).size).toBe(3);
+    expect(treProposte(LIBRERIA, ["b00000000a3"]).map((m) => m.titolo)).not.toContain("Asfalto");
+    const vuoto = { ...x.b, musica: musicaFinta([]) };
+    const r2 = await usa("proponi_tavole", { titolo: "Prova", tavole, musica: null }, vuoto);
+    expect(r2.proposta).toMatchObject({ musica: [] });
+    expect(r2.testo).toContain("libreria musicale è vuota");
+    expect(JSON.parse((await usa("elenca_musica", {}, vuoto)).testo).nota).toContain("Impostazioni");
+  });
+  it("prima di esportare avvisa per i brani senza licenza, guardando la licenza scritta adesso in libreria", async () => {
+    const x = banco(progettoVuoto("p1", "Prova"));
+    await usa("crea_scena", scena("UNO", ""), x.b);
+    expect(avvisiEsportazione(x.b.doc(), () => undefined)).toEqual([]);
+    await usa("imposta_musica", { brano: "b00000000a2", volume: null }, x.b);
+    const avvisi = avvisiEsportazione(x.b.doc(), () => undefined);
+    expect(avvisi).toHaveLength(1);
+    expect(avvisi[0]).toMatchObject({ tipo: "musica", nome: "Colpo secco" });
+    expect(avvisiEsportazione(x.b.doc(), () => "Comprato oggi")).toEqual([]); // la licenza e' stata scritta dopo, in libreria
+    await usa("imposta_musica", { brano: "b00000000a1", volume: null }, x.b);
+    expect(avvisiEsportazione(x.b.doc(), () => undefined)).toEqual([]);
+    expect(avvisiEsportazione(x.b.doc(), () => "")).toHaveLength(1); // e se in libreria e' stata cancellata, avvisa
+  });
+  it("nella pagina del video la musica ha la curva che la abbassa dove c'è la voce", async () => {
+    const x = banco(progettoVuoto("p1", "Prova"));
+    await usa("crea_scena", scena("UNO", "", { durata_secondi: 10 }), x.b);
+    await usa("imposta_musica", { brano: "b00000000a1", volume: null }, x.b);
+    const pagina = (): string => compila(x.b.doc(), { modo: "esportazione", percorso: (m) => `originali/${m.id}.mp3`, vendor: "vendor", font: [] });
+    expect(pagina()).not.toContain("data-automation"); // nessuno parla: volume fisso
+    const voce = x.b.doc().tracce.find((t) => t.tipo === "voce")!;
+    await x.b.comando({ tipo: "aggiungi_media", media: { tipo: "audio", nome: "voce.wav", originale: "/v/voce.wav", proxy: null, durata: 90, larghezza: 0, altezza: 0, haAudio: true, maschera: null, licenza: null, ritmo: null, logo: false } }, "Audio", "voce");
+    const mVoce = Object.values(x.b.doc().media).find((m) => m.nome === "voce.wav")!.id;
+    await x.b.comando({ tipo: "aggiungi_clip", traccia: voce.id, clip: "audio", inizio: 60, durata: 90, sorgente: { media: mVoce, da: 0 } }, "Audio", "voce");
+    const curva = /data-automation='([^']+)'/.exec(pagina());
+    expect(curva).not.toBeNull();
+    const punti = (JSON.parse(curva![1]!) as { version: number; lanes: Array<{ target: string; points: Array<{ t: number; v: number }> }> }).lanes[0]!;
+    expect(punti.target).toBe("volume");
+    expect(punti.points).toEqual([{ t: 0, v: 0.55 }, { t: 1.75, v: 0.55 }, { t: 2, v: 0.154 }, { t: 5, v: 0.154 }, { t: 5.45, v: 0.55 }]);
+    // traccia Voce muta: la musica torna piena
+    await x.b.comando({ tipo: "imposta_traccia", traccia: voce.id, modifiche: { muta: true } }, "Audio", "muta");
+    expect(pagina()).not.toContain("data-automation");
+  });
   it("parametri sbagliati tornano al modello come errore leggibile, senza toccare il progetto", async () => {
     const x = banco(progettoVuoto("p1", "Prova"));
     const prima = JSON.stringify(x.b.doc());
@@ -359,7 +473,7 @@ describe("giro con Claude (finto, in locale)", () => {
 
   it("le proposte fermano il giro e aspettano l'utente", async () => {
     claude.copione([
-      { blocchi: [{ type: "tool_use", name: "proponi_tavole", input: { titolo: "I like non pagano", tavole: SEI.map(([parola, frase]) => ({ parola, frase, tavolozza: "apex" })) } }] },
+      { blocchi: [{ type: "tool_use", name: "proponi_tavole", input: { titolo: "I like non pagano", tavole: SEI.map(([parola, frase]) => ({ parola, frase, tavolozza: "apex" })), musica: null } }] },
       { blocchi: [{ type: "text", text: "Ecco le tavole." }] },
     ]);
     const x = banco(progettoVuoto("p1", "Prova"));
@@ -467,7 +581,7 @@ describe("l'agente dentro il motore", () => {
       {
         doc: () => storia?.doc ?? null, cartella: () => path.join(base, "progetto"),
         comando: (c, gruppo, ruolo) => { const r = fai(storia!, c, { autore: "agente", gruppo, ruolo }); storia = r.storia; return r.esito; },
-        fotogrammi: async (s) => s.map(() => "/9j/AAAA"), registraErrore: (r) => errori.push(r),
+        fotogrammi: async (s) => s.map(() => "/9j/AAAA"), registraErrore: (r) => errori.push(r), musica: musicaFinta(),
       },
     );
   }
@@ -644,7 +758,7 @@ describe("l'agente dentro il motore", () => {
 
   it("le tavole si mostrano e si approvano; 'crea senza chiedere' arriva al modello", async () => {
     const tavole = SEI.map(([parola, frase]) => ({ parola, frase, tavolozza: "apex" }));
-    claude.copione([{ blocchi: [{ type: "text", text: "Ecco le tavole." }, { type: "tool_use", name: "proponi_tavole", input: { titolo: "I like non pagano", tavole } }] }, { blocchi: [] }]);
+    claude.copione([{ blocchi: [{ type: "text", text: "Ecco le tavole." }, { type: "tool_use", name: "proponi_tavole", input: { titolo: "I like non pagano", tavole, musica: null } }] }, { blocchi: [] }]);
     agente.chiedi("/collage i like non pagano le fatture", null, 0);
     await finito();
     expect(agente.stato().messaggi.at(-1)).toMatchObject({ chi: "agente", proposta: { tipo: "tavole", tavole } });

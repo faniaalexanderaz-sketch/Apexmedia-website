@@ -42,7 +42,12 @@ export const Media = z.object({
   haAudio: z.boolean(),
   /** Video con canale alfa della persona scontornata, relativo alla cartella del progetto. */
   maschera: z.string().nullable(),
+  /** Per la musica: la licenza del brano. Per un logo: perche' possiamo usarlo. Vuoto = avviso prima di esportare. */
   licenza: z.string().max(300).nullable(),
+  /** Per la musica: battute al minuto e secondo della prima battuta, cosi' i tagli possono cadere sul ritmo. */
+  ritmo: z.object({ bpm: z.number().min(30).max(300), primo: z.number().min(0).max(10) }).nullable().default(null),
+  /** Vero per i loghi ufficiali caricati da me nel kit del cliente. */
+  logo: z.boolean().default(false),
 });
 export type Media = z.infer<typeof Media>;
 
@@ -169,6 +174,8 @@ export const Clip = z.object({
   sorgente: z.object({ media: idElem, da: fot }).nullable(),
   trasformazione: Trasformazione,
   volume: z.number().min(0).max(2),
+  /** Per la musica: si abbassa da sola quando sulla traccia Voce c'e' qualcosa. */
+  abbassa: z.boolean().default(false),
   testo: Testo.nullable(),
   forma: Forma.nullable(),
   /** Solo per le clip di tipo scena. I progetti salvati prima delle scene non hanno questo campo. */

@@ -15,12 +15,13 @@ const id = z.string().min(1).max(40);
 /** Ogni comando ha un nome in italiano e parametri con schema rigoroso. */
 export const Comando = z.discriminatedUnion("tipo", [
   z.object({ tipo: z.literal("aggiungi_media"), media: Media.omit({ id: true }) }),
-  z.object({ tipo: z.literal("aggiorna_media"), media: id, modifiche: Media.pick({ proxy: true, maschera: true, licenza: true, nome: true }).partial() }),
+  z.object({ tipo: z.literal("aggiorna_media"), media: id, modifiche: Media.pick({ proxy: true, maschera: true, licenza: true, nome: true, ritmo: true }).partial() }),
   z.object({ tipo: z.literal("rimuovi_media"), media: id }),
   z.object({
     tipo: z.literal("aggiungi_clip"), traccia: id, clip: z.enum(TIPI_CLIP), inizio: fot, durata: z.int().min(1),
     nome: z.string().max(120).optional(), sorgente: z.object({ media: id, da: fot }).optional(),
     testo: Testo.optional(), forma: Forma.optional(), scena: Scena.optional(), trasformazione: Trasformazione.partial().optional(),
+    volume: z.number().min(0).max(2).optional(), abbassa: z.boolean().optional(),
   }),
   z.object({ tipo: z.literal("rimuovi_clip"), clip: id }),
   z.object({ tipo: z.literal("sposta_clip"), clip: id, inizio: fot, traccia: id.optional() }),
@@ -40,6 +41,7 @@ export const Comando = z.discriminatedUnion("tipo", [
   /** Rimette in fila le scene, una attaccata all'altra, nell'ordine e con le durate date. Un passo solo. */
   z.object({ tipo: z.literal("disponi_scene"), scene: z.array(z.object({ clip: id, durata: z.int().min(1) })).min(1).max(80), da: fot.optional() }),
   z.object({ tipo: z.literal("imposta_volume"), clip: id, volume: z.number().min(0).max(2) }),
+  z.object({ tipo: z.literal("imposta_abbassa"), clip: id, abbassa: z.boolean() }),
   z.object({ tipo: z.literal("rinomina_clip"), clip: id, nome: z.string().max(120) }),
   z.object({ tipo: z.literal("imposta_chiavi"), clip: id, proprieta: ProprietaAnimabile, chiavi: z.array(Chiave).max(200) }),
   z.object({ tipo: z.literal("blocca_clip"), clip: id, bloccata: z.boolean() }),
@@ -119,7 +121,7 @@ function applica(doc: Progetto, cmd: Comando, autore: Autore, creati: string[], 
         id: cid, traccia: cmd.traccia, tipo: cmd.clip, nome: cmd.nome ?? "", inizio: cmd.inizio, durata: cmd.durata,
         sorgente: cmd.sorgente ?? null,
         trasformazione: { ...TRASFORMAZIONE_NEUTRA, ...cmd.trasformazione },
-        volume: 1, testo: cmd.testo ?? null, forma: cmd.forma ?? null, scena: cmd.scena ?? null, chiavi: {}, bloccata: false,
+        volume: cmd.volume ?? 1, abbassa: cmd.abbassa ?? false, testo: cmd.testo ?? null, forma: cmd.forma ?? null, scena: cmd.scena ?? null, chiavi: {}, bloccata: false,
       };
       creati.push(cid); toccati.push(cid);
       return;
@@ -278,6 +280,14 @@ function applica(doc: Progetto, cmd: Comando, autore: Autore, creati: string[], 
         t += voce.durata;
         toccati.push(c.id);
       }
+      return;
+    }
+    case "imposta_abbassa": {
+      const c = clipDi(doc, cmd.clip);
+      verificaPermesso(doc, c, autore);
+      if (c.tipo !== "audio") throw new ErroreComando("Solo una clip audio puo' abbassarsi sul parlato.");
+      c.abbassa = cmd.abbassa;
+      toccati.push(c.id);
       return;
     }
     case "imposta_volume": {

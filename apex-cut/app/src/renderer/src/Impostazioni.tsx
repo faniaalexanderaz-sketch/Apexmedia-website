@@ -2,8 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 import { dollari } from "../../agente/costi";
 import type { Cliente } from "../../motore/agente";
+import type { Brano } from "../../motore/musica";
+import { Ascolta } from "./Agente";
 import { Icona } from "./Icona";
-import { cambiaImpostazioni, rimuoviChiave, salvaChiave, useStato, verificaChiave } from "./stato";
+import { aggiungiBrani, cambiaImpostazioni, caricaMusica, modificaBrano, rimuoviBrano, rimuoviChiave, salvaChiave, tagliSulRitmo, usaBrano, useStato, verificaChiave } from "./stato";
+import { tempo } from "./util";
 
 function Chiave() {
   const chiave = useStato((s) => s.chiave);
@@ -141,6 +144,60 @@ function Clienti() {
   );
 }
 
+/** Un campo di testo che salva quando esco o premo Invio (non a ogni lettera). */
+function CampoBrano({ valore, etichetta, segnaposto, vuotoNo, salva }: { valore: string; etichetta: string; segnaposto?: string; vuotoNo?: boolean; salva: (v: string) => void }) {
+  const [v, setV] = useState(valore);
+  useEffect(() => setV(valore), [valore]);
+  const conferma = (): void => { const t = v.trim(); if (t === valore) return; if (!t && vuotoNo) return setV(valore); salva(t); };
+  return <input type="text" value={v} aria-label={etichetta} placeholder={segnaposto} maxLength={etichetta === "Licenza" ? 300 : 120} onChange={(e) => setV(e.target.value)} onBlur={conferma} onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }} />;
+}
+
+function RigaBrano({ b, generi, aperto }: { b: Brano; generi: string[]; aperto: boolean }) {
+  const [conferma, setConferma] = useState(false);
+  return (
+    <li className="brano-libreria">
+      <div className="brano-riga">
+        <Ascolta id={b.id} titolo={b.titolo} />
+        <CampoBrano valore={b.titolo} etichetta="Titolo" vuotoNo salva={(titolo) => void modificaBrano(b.id, { titolo })} />
+        <select value={b.genere} aria-label="Genere" onChange={(e) => void modificaBrano(b.id, { genere: e.target.value as Brano["genere"] })}>
+          {generi.map((g) => <option key={g} value={g}>{g}</option>)}
+        </select>
+        <span className="brano-dati" title={b.ritmoSicuro ? "Battute al minuto misurate" : "Battito non chiaro: i tagli non si agganciano a questo brano"}>{tempo(Math.round(b.secondi * 30), 30).slice(0, 5)} · {b.ritmoSicuro ? `${Math.round(b.bpm)} bpm` : "ritmo incerto"}</span>
+      </div>
+      <div className="brano-riga">
+        <span className={b.licenza.trim() ? "bollino ok" : "bollino manca"}>{b.licenza.trim() ? "Licenza" : "Manca la licenza"}</span>
+        <CampoBrano valore={b.licenza} etichetta="Licenza" segnaposto="Da dove viene e perché puoi usarlo (es. abbonamento Artlist, 2026)" salva={(licenza) => void modificaBrano(b.id, { licenza })} />
+        {aperto && <button className="tasto piccolo scuro" onClick={() => void usaBrano(b.id)} title="Mette questo brano nel video aperto">Usa nel video</button>}
+        {conferma
+          ? <button className="tasto piccolo pericolo" onClick={() => void rimuoviBrano(b.id)} onBlur={() => setConferma(false)} autoFocus>Togli davvero</button>
+          : <button className="tasto-icona" onClick={() => setConferma(true)} title="Togli dalla libreria (il tuo file originale resta dov'è)" aria-label={`Togli ${b.titolo} dalla libreria`}><Icona nome="cestino" misura={14} /></button>}
+      </div>
+    </li>
+  );
+}
+
+function Musica() {
+  const musica = useStato((s) => s.musica);
+  const aperto = useStato((s) => s.progetto !== null);
+  const [attesa, setAttesa] = useState(false);
+  useEffect(() => { void caricaMusica(); }, []); // ogni volta che apro le impostazioni: l'elenco vero, com'e' adesso
+  const brani = musica?.brani ?? [];
+  const senza = brani.filter((b) => !b.licenza.trim()).length;
+  return (
+    <section>
+      <h3>Musica</h3>
+      <p>Solo i tuoi brani. L'app li copia nella sua cartella, misura il ritmo e li propone prima di montare. Scrivi per ognuno la licenza: un brano senza diritti può far bloccare un'inserzione.</p>
+      {brani.length === 0 && <p className="tenue">Nessun brano. Aggiungi file mp3, wav, m4a o aac che hai il diritto di usare.</p>}
+      <ul className="libreria-musica">{brani.map((b) => <RigaBrano key={b.id} b={b} generi={musica?.generi ?? []} aperto={aperto} />)}</ul>
+      <div className="musica-azioni">
+        <button className="tasto piccolo principale" disabled={attesa} onClick={() => { setAttesa(true); void aggiungiBrani().finally(() => setAttesa(false)); }}><Icona nome="piu" misura={14} /> {attesa ? "Leggo i brani…" : "Aggiungi brani"}</button>
+        {aperto && <button className="tasto piccolo scuro" onClick={() => void tagliSulRitmo()} title="Sposta i tagli tra le scene sulla battuta più vicina della musica del video">Tagli sul ritmo</button>}
+        {senza > 0 && <span className="tenue">{senza === 1 ? "1 brano senza licenza" : `${senza} brani senza licenza`}</span>}
+      </div>
+    </section>
+  );
+}
+
 export function Impostazioni() {
   const aperte = useStato((s) => s.impostazioniAperte);
   const pronto = useStato((s) => s.agente !== null);
@@ -161,6 +218,7 @@ export function Impostazioni() {
             <button className="tasto-icona" onClick={() => useStato.setState({ impostazioniAperte: false })} aria-label="Chiudi le impostazioni">×</button>
           </header>
           <Chiave />
+          <Musica />
           {pronto && <><Spesa /><Lavoro /><Clienti /></>}
         </div>
       )}

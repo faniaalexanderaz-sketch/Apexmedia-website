@@ -119,6 +119,12 @@ function DatiClip({ clip }: { clip: Clip }) {
         <fieldset>
           <legend>Suono</legend>
           <Numero etichetta="Volume" valore={Math.round(clip.volume * 100)} min={0} max={200} unita="%" suCambio={(v) => void comando({ tipo: "imposta_volume", clip: clip.id, volume: v / 100 })} />
+          {clip.tipo === "audio" && (
+            <label className="campo spunta" title="Quando sulla traccia Voce c'è qualcuno che parla, questa clip scende da sola e poi torna su">
+              <input type="checkbox" checked={clip.abbassa} onChange={(e) => void comando({ tipo: "imposta_abbassa", clip: clip.id, abbassa: e.target.checked })} />
+              <span>Si abbassa quando si parla</span>
+            </label>
+          )}
         </fieldset>
       )}
       <div className="ispettore-azioni">

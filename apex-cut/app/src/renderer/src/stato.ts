@@ -3,7 +3,9 @@ import { create } from "zustand";
 import type { Comando } from "../../core/comandi";
 import type { Problema } from "../../agente/qualita";
 import type { Evento, Lavoro, Sistema, StatoProgetto, VoceElenco } from "../../core/protocollo";
+import type { AvvisoEsportazione } from "../../agente/musica";
 import type { Impostazioni, StatoAgente } from "../../motore/agente";
+import type { Brano } from "../../motore/musica";
 import { chiedi, scegliFile } from "./ponte";
 
 export interface Avviso { testo: string; cosaFare: string | null; tipo: "errore" | "info"; n: number }
@@ -31,14 +33,20 @@ interface Stato {
   modo: "semplice" | "studio";
   /** Esito dell'ultimo controllo di qualita' chiesto a mano. */
   problemi: Problema[] | null;
+  /** La libreria musicale: solo i miei brani, con licenza e ritmo. */
+  musica: LibreriaMusica | null;
+  /** Avvisi da leggere prima di esportare (brani senza licenza, loghi senza motivo). */
+  avvisiEsportazione: AvvisoEsportazione[] | null;
 }
+
+export interface LibreriaMusica { brani: Brano[]; ascolto: string; generi: string[]; saltati?: string[] }
 
 export interface StatoChiave { presente: boolean; protetta: boolean }
 
 export const useStato = create<Stato>(() => ({
   sistema: null, elenco: [], progetto: null, lavori: [], motoreAttivo: true,
   selezione: null, fotogramma: 0, inRiproduzione: false, zoom: 4, avviso: null,
-  agente: null, chiave: null, impostazioniAperte: false, presentazione: false, modo: "semplice", problemi: null,
+  agente: null, chiave: null, impostazioniAperte: false, presentazione: false, modo: "semplice", problemi: null, musica: null, avvisiEsportazione: null,
 }));
 
 const imposta = useStato.setState;
@@ -78,7 +86,55 @@ export async function comando(c: Comando, gruppo?: string): Promise<string[] | n
 
 export const annulla = (): Promise<unknown> => esegui({ tipo: "annulla" });
 export const ripeti = (): Promise<unknown> => esegui({ tipo: "ripeti" });
-export const esporta = (): Promise<unknown> => esegui({ tipo: "esporta" });
+/** Esporta. Se c'e' qualcosa da sapere prima (brano senza licenza, logo senza motivo) lo mostra e aspetta la mia scelta. */
+export async function esporta(lostesso = false): Promise<void> {
+  if (!lostesso) {
+    const avvisi = await esegui<AvvisoEsportazione[]>({ tipo: "esporta.avvisi" });
+    if (avvisi === null) return;
+    if (avvisi.length) { imposta({ avvisiEsportazione: avvisi }); return; }
+  }
+  imposta({ avvisiEsportazione: null });
+  await esegui({ tipo: "esporta" });
+}
+
+// ---------- musica ----------
+
+export async function caricaMusica(): Promise<void> {
+  const m = await esegui<LibreriaMusica>({ tipo: "musica.elenco" });
+  if (m) imposta({ musica: m });
+}
+
+export async function aggiungiBrani(): Promise<void> {
+  const r = await scegliFile("musica");
+  if (!r.ok) return avvisa(r.errore.messaggio, r.errore.cosaFare);
+  const m = r.dati as LibreriaMusica;
+  imposta({ musica: m });
+  if (m.saltati?.length) avvisa(`Non ho aggiunto ${m.saltati.length === 1 ? "un file" : `${m.saltati.length} file`}.`, m.saltati.join(" · "));
+}
+
+export async function modificaBrano(id: string, modifiche: Partial<Pick<Brano, "titolo" | "genere" | "licenza">>): Promise<void> {
+  const m = await esegui<LibreriaMusica>({ tipo: "musica.modifica", id, modifiche });
+  if (m) imposta({ musica: m });
+}
+
+export async function rimuoviBrano(id: string): Promise<void> {
+  const m = await esegui<LibreriaMusica>({ tipo: "musica.rimuovi", id });
+  if (m) imposta({ musica: m });
+}
+
+/** Mette il brano nel video aperto, senza passare dall'agente (non costa niente). Un Annulla lo toglie. */
+export async function usaBrano(id: string): Promise<boolean> {
+  const r = await esegui<{ titolo: string }>({ tipo: "musica.usa", id });
+  if (r) avvisa(`Musica: «${r.titolo}»`, "Si abbassa da sola quando c'è una voce. Un Annulla la toglie.", "info");
+  return r !== null;
+}
+
+export async function tagliSulRitmo(): Promise<void> {
+  const r = await esegui<{ fatto: boolean; motivo?: string; spostati?: number }>({ tipo: "musica.ritmo" });
+  if (!r) return;
+  if (!r.fatto) avvisa("Tagli non spostati", r.motivo ?? null);
+  else avvisa(r.spostati ? `${r.spostati} ${r.spostati === 1 ? "taglio spostato" : "tagli spostati"} sulla battuta` : "I tagli erano già sul ritmo", null, "info");
+}
 export const annullaLavoro = (lavoro: string): Promise<unknown> => esegui({ tipo: "lavoro.annulla", lavoro });
 
 export async function aggiornaElenco(): Promise<void> {
@@ -212,5 +268,6 @@ export function collega(): void {
   void esegui<Sistema>({ tipo: "sistema" }).then((s) => { if (s) imposta({ sistema: s }); });
   void esegui<StatoAgente>({ tipo: "agente.stato" }).then((a) => { if (a && !useStato.getState().agente) imposta({ agente: a }); });
   void leggiChiave();
+  void caricaMusica();
   void aggiornaElenco();
 }

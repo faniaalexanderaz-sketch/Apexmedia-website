@@ -5,6 +5,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
+import { avvisiEsportazione, comandoSulRitmo, mettiMusica, type AvvisoEsportazione } from "../agente/musica";
 import { controlla } from "../agente/qualita";
 import type { RuoloCursore } from "../agente/strumenti";
 import { compila, type OpzioniCompila } from "../core/compila";
@@ -15,6 +16,7 @@ import { annulla, fai, nuovaStoria, puoAnnullare, puoRipetere, ripeti, type Stor
 import { Agente, ErroreAgenteLeggibile } from "./agente";
 import { apri, creaCartelle, ErroreArchivio, FILE_PROGETTO, salva, salvaVersione, spazioOccupato, svuotaCache } from "./archivio";
 import { creaProxy, ErroreMedia, haCodificaHardware, leggi, versione, type InfoMedia } from "./media";
+import { ErroreMusica, GENERI, Musica, treProposte, type Brano } from "./musica";
 
 export interface OpzioniMotore {
   /** Dove stanno i progetti (sul Mac: Filmati/Apex Cut). */
@@ -27,6 +29,8 @@ export interface OpzioniMotore {
   hyperframes: { programma: string; argomenti: string[]; ambiente?: Record<string, string> };
   /** Cartella dei dati dell'app: impostazioni dell'agente e conto delle spese. Mai la chiave. */
   dati: string;
+  /** Cartella della libreria musicale (i brani di Alex, copiati qui). Se manca: dentro `dati`. */
+  musica?: string;
   /** Solo per le prove: finto server di Claude sul computer stesso. */
   indirizzoProva?: string | null;
   invia: (evento: Evento) => void;
@@ -35,7 +39,7 @@ export interface OpzioniMotore {
 const OGNI_QUANTI_VERSIONE = 20;
 const MIME: Record<string, string> = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mp4": "video/mp4", ".webm": "video/webm", ".mov": "video/quicktime",
-  ".m4a": "audio/mp4", ".mp3": "audio/mpeg", ".wav": "audio/wav", ".woff2": "font/woff2", ".ttf": "font/ttf", ".otf": "font/otf",
+  ".m4a": "audio/mp4", ".aac": "audio/aac", ".mp3": "audio/mpeg", ".wav": "audio/wav", ".woff2": "font/woff2", ".ttf": "font/ttf", ".otf": "font/otf",
   ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
 };
 const FONT_INCLUSI: OpzioniCompila["font"] = [
@@ -48,7 +52,7 @@ function leggibile(e: unknown): ErroreLeggibile {
   if (e instanceof ErroreComando) return { messaggio: e.message, cosaFare: null };
   if (e instanceof ErroreAgenteLeggibile) return { messaggio: e.message, cosaFare: e.cosaFare };
   if (e instanceof ErroreFotogrammi) return { messaggio: e.message, cosaFare: null };
-  if (e instanceof ErroreArchivio || e instanceof ErroreMedia) return { messaggio: e.message, cosaFare: e.cosaFare || null };
+  if (e instanceof ErroreArchivio || e instanceof ErroreMedia || e instanceof ErroreMusica) return { messaggio: e.message, cosaFare: e.cosaFare || null };
   return { messaggio: "Qualcosa non ha funzionato.", cosaFare: "Riprova. Se succede ancora, usa \"Copia dettagli errore\" nelle Impostazioni e incollali a Claude." };
 }
 
@@ -91,6 +95,8 @@ export class Motore {
   readonly registroErrori: string[] = [];
 
   readonly agente: Agente;
+  readonly musica: Musica;
+  private readonly cartellaMusica: string;
 
   constructor(private readonly op: OpzioniMotore) {
     this.agente = new Agente(
@@ -101,8 +107,45 @@ export class Motore {
         comando: (comando, gruppo, ruolo) => this.comandoAgente(comando, gruppo, ruolo),
         fotogrammi: (secondi) => this.fotogrammi(secondi),
         registraErrore: (riga) => this.annota(riga),
+        musica: { elenco: () => this.musica.elenco(), file: (id) => this.musica.file(id), proposte: (esclusi) => treProposte(this.musica.elenco(), esclusi) },
       },
     );
+    this.cartellaMusica = op.musica ?? path.join(op.dati, "musica");
+    this.musica = new Musica(this.cartellaMusica);
+  }
+
+  /** La libreria musicale e l'indirizzo da cui la finestra puo' ascoltare un brano. */
+  private libreriaMusica(): { brani: Brano[]; ascolto: string; generi: readonly string[] } {
+    return { brani: this.musica.elenco(), ascolto: `http://127.0.0.1:${this.porta}/${this.segreto}/musica/`, generi: GENERI };
+  }
+
+  private async aggiungiBrani(percorsi: string[]): Promise<ReturnType<Motore["libreriaMusica"]> & { saltati: string[] }> {
+    const saltati: string[] = [];
+    for (const p of percorsi) {
+      try { await this.musica.aggiungi(p); } catch (e) { saltati.push(`${path.basename(p)}: ${e instanceof Error ? e.message : "non letto"}`); }
+    }
+    return { ...this.libreriaMusica(), saltati };
+  }
+
+  /** Metto io un brano nel progetto (tasto «Usa questo»): un solo Annulla lo toglie. */
+  private async usaBrano(id: string): Promise<{ titolo: string }> {
+    const brano = this.musica.trova(id), file = this.musica.file(id);
+    if (!brano || !file) throw new ErroreComando("Questo brano non è più in libreria.");
+    const gruppo = `musica-${crypto.randomBytes(4).toString("hex")}`;
+    await mettiMusica(() => this.aperta().doc, (c) => { const { storia, esito } = fai(this.aperta(), c, { autore: "utente", gruppo, quando: new Date().toISOString() }); this.cambia(storia); return esito; }, brano, file);
+    return { titolo: brano.titolo };
+  }
+
+  private sulRitmo(): { fatto: boolean; motivo?: string; spostati?: number } {
+    const r = comandoSulRitmo(this.aperta().doc);
+    if ("motivo" in r) return { fatto: false, motivo: r.motivo };
+    if (r.spostati) this.comando(r.comando);
+    return { fatto: true, spostati: r.spostati };
+  }
+
+  private avvisi(): AvvisoEsportazione[] {
+    const cartella = this.cartellaMusica + path.sep;
+    return avvisiEsportazione(this.aperta().doc, (file) => (file.startsWith(cartella) ? this.musica.trova(path.basename(file, path.extname(file)))?.licenza ?? null : undefined));
   }
 
   private annota(riga: string): void {
@@ -149,6 +192,13 @@ export class Motore {
         case "agente.verifica": return { ok: true, dati: await this.agente.verifica() };
         case "agente.impostazioni": return { ok: true, dati: this.agente.cambiaImpostazioni(r.modifiche) };
         case "controlla": return { ok: true, dati: controlla(this.aperta().doc) };
+        case "musica.elenco": return { ok: true, dati: this.libreriaMusica() };
+        case "musica.aggiungi": return { ok: true, dati: await this.aggiungiBrani(r.percorsi) };
+        case "musica.modifica": this.musica.modifica(r.id, r.modifiche as Partial<Pick<Brano, "titolo" | "genere" | "licenza">>); return { ok: true, dati: this.libreriaMusica() };
+        case "musica.rimuovi": this.musica.rimuovi(r.id); return { ok: true, dati: this.libreriaMusica() };
+        case "musica.usa": return { ok: true, dati: await this.usaBrano(r.id) };
+        case "musica.ritmo": return { ok: true, dati: this.sulRitmo() };
+        case "esporta.avvisi": return { ok: true, dati: this.avvisi() };
         case "cache.svuota": { this.aperta(); const liberati = svuotaCache(this.cartella); this.pubblica(); return { ok: true, dati: liberati }; }
       }
     } catch (e) {
@@ -312,7 +362,7 @@ export class Motore {
         if (this.cartella !== cartella || !this.storia) return;
         const media: Omit<Media, "id"> = {
           tipo: info.tipo, nome: path.basename(origine), originale: origine, proxy,
-          durata: Math.floor(info.secondi * fps), larghezza: info.larghezza, altezza: info.altezza, haAudio: info.haAudio, maschera: null, licenza: null,
+          durata: Math.floor(info.secondi * fps), larghezza: info.larghezza, altezza: info.altezza, haAudio: info.haAudio, maschera: null, licenza: null, ritmo: null, logo: false,
         };
         const { storia, esito } = fai(this.storia, { tipo: "aggiungi_media", media }, { quando: new Date().toISOString() });
         this.cambia(storia);
@@ -347,20 +397,22 @@ export class Motore {
   private async servi(req: http.IncomingMessage, res: http.ServerResponse): Promise<void> {
     try {
       const url = decodeURIComponent((req.url ?? "").split("?")[0]!);
-      const prefisso = `/${this.segreto}/anteprima/`;
-      if (req.method !== "GET" || !url.startsWith(prefisso) || !this.storia) { res.statusCode = 403; return void res.end(); }
-      const rel = url.slice(prefisso.length);
+      const prefisso = `/${this.segreto}/anteprima/`, ascolto = `/${this.segreto}/musica/`;
+      const perAscolto = url.startsWith(ascolto); // un brano della libreria, da sentire prima di sceglierlo
+      if (req.method !== "GET" || (!perAscolto && (!url.startsWith(prefisso) || !this.storia))) { res.statusCode = 403; return void res.end(); }
+      const rel = perAscolto ? "" : url.slice(prefisso.length);
       res.setHeader("Cache-Control", "no-store");
       if (rel === "index.html") { res.setHeader("Content-Type", MIME[".html"]!); return void res.end(await this.paginaAnteprima()); }
       let file: string | null = null;
-      if (rel === "vendor/gsap.min.js") file = this.op.gsap;
+      if (perAscolto) file = this.musica.file(url.slice(ascolto.length)); // solo brani in elenco: l'id non e' un percorso
+      else if (rel === "vendor/gsap.min.js") file = this.op.gsap;
       else if (rel === "vendor/apex-scena.js") file = path.join(this.op.risorse, "scena", "apex-scena.js");
       else if (rel.startsWith("font/")) file = path.join(this.op.risorse, "font", path.basename(rel));
       else if (rel.startsWith("media/")) {
         const p = path.resolve(this.cartella, rel.slice(6));
         if (p.startsWith(path.resolve(this.cartella) + path.sep)) file = p; // mai fuori dalla cartella del progetto
       } else if (rel.startsWith("originali/")) {
-        const m = this.storia.doc.media[path.basename(rel, path.extname(rel))];
+        const m = this.storia!.doc.media[path.basename(rel, path.extname(rel))];
         if (m) file = m.originale; // solo file che il progetto conosce
       }
       if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) { res.statusCode = 404; return void res.end(); }

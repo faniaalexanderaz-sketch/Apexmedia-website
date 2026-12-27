@@ -335,3 +335,43 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .92em; }
 .cliente ul { list-style: none; margin: 4px 0 8px; padding: 0; }
 .cliente li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 0 2px 10px; border-left: 2px solid var(--viola-chiaro); margin-bottom: 4px; }
 .cliente p { margin: 4px 0 8px; }
+
+/* ---------- musica: scelta nelle tavole, libreria nelle impostazioni, avviso prima di esportare ---------- */
+.scelta-musica { margin: 10px 0 0; padding: 0; border: 0; min-width: 0; }
+.scelta-musica legend { padding: 0; margin-bottom: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--tenue); }
+.scelta-musica:disabled { opacity: .6; }
+.brano { display: flex; align-items: center; gap: 8px; padding: 6px 8px; margin-bottom: 4px; border: 1px solid var(--linea); border-radius: 8px; background: var(--piano); cursor: pointer; }
+.brano.scelto { border-color: var(--giallo); background: #2B2A22; }
+.brano input { accent-color: var(--giallo); margin: 0; }
+.brano-testo { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.brano-testo strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.brano-testo small { color: var(--tenue); font-size: 11px; }
+.ascolta { flex: none; border: 1px solid var(--linea); border-radius: 50%; }
+.ascolta.accesa { background: var(--giallo); color: #111; border-color: var(--giallo); }
+.senza-brani { margin: 10px 0 0; }
+.libreria-musica { list-style: none; margin: 0 0 10px; padding: 0; }
+.brano-libreria { padding: 8px 10px; margin-bottom: 8px; border: 1px solid var(--linea); border-radius: 8px; }
+.brano-riga { display: flex; align-items: center; gap: 8px; }
+.brano-riga + .brano-riga { margin-top: 6px; }
+.brano-riga input[type="text"] { flex: 1; }
+.brano-riga select { background: var(--fondo); border: 1px solid var(--linea); border-radius: 6px; padding: 6px 8px; color: var(--testo); }
+.brano-dati { flex: none; color: var(--tenue); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bollino { flex: none; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.bollino.ok { background: #1F3A2A; color: #9BE2B4; }
+.bollino.manca { background: var(--giallo); color: #111; }
+.musica-azioni { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.prima-di-esportare { width: min(480px, calc(100vw - 48px)); padding: 20px 22px; border: 1px solid #444; border-radius: 14px; background: var(--piano); color: var(--testo); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.prima-di-esportare::backdrop { background: rgba(0,0,0,.55); }
+.prima-di-esportare h2 { font-size: 18px; margin: 0 0 10px; }
+.prima-di-esportare ul { margin: 0 0 10px; padding-left: 18px; }
+.prima-di-esportare li { margin-bottom: 6px; }
+.prima-di-esportare p { margin: 0 0 14px; color: var(--tenue); font-size: 12px; }
+.dialogo-azioni { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+/* Semplice: l'agente occupa tutta l'altezza a destra (tavole e scelta della musica si leggono senza scorrere), la timeline sta sotto il video */
+.editor.modo-semplice { grid-template-columns: minmax(0, 1fr) 400px; }
+.editor.modo-semplice > * { grid-column: 1 / -1; }
+.editor.modo-semplice > .banco { display: contents; }
+.editor.modo-semplice > .banco > .anteprima { grid-column: 1; grid-row: 2; }
+.editor.modo-semplice > .banco > .agente { grid-column: 2; grid-row: 2 / 4; }
+.editor.modo-semplice > .timeline { grid-column: 1; grid-row: 3; }
