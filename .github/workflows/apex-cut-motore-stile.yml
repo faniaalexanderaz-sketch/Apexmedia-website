@@ -1,0 +1,48 @@
+# Prova e cronometra il motore dello stile nuovo di Apex Cut (risorse/film/stile.py) su un Mac Intel, senza costruire l'app.
+# Parte quando cambia il motore o la sua prova. Usa clip finte: nessun file di Alex.
+name: Apex Cut · motore dello stile su Mac
+on:
+  push:
+    branches: [claude/youthful-bohr-4av4py]
+    paths:
+      - apex-cut/app/risorse/film/stile.py
+      - apex-cut/app/strumenti/prova-stile.cjs
+      - .github/workflows/apex-cut-motore-stile.yml
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apex-cut/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: ffmpeg e ffprobe (gli stessi che finiscono dentro l'app)
+        run: |
+          mkdir -p "$RUNNER_TEMP/ff" && cd "$RUNNER_TEMP/ff"
+          npm init -y > /dev/null
+          npm install --no-save ffmpeg-static ffprobe-static > /dev/null
+          mkdir -p bin
+          cp node_modules/ffmpeg-static/ffmpeg bin/ffmpeg
+          cp node_modules/ffprobe-static/bin/darwin/x64/ffprobe bin/ffprobe
+          chmod +x bin/ffmpeg bin/ffprobe
+          bin/ffmpeg -version | head -1
+      - uses: astral-sh/setup-uv@v5
+      - name: Python come quello dentro l'app
+        run: |
+          uv python install 3.12 --install-dir "$RUNNER_TEMP/py"
+          CASA="$(ls -d "$RUNNER_TEMP"/py/cpython-3.12*/ | head -1)"
+          rm -f "$CASA/lib/python3.12/EXTERNALLY-MANAGED"
+          "$CASA/bin/python3" -m pip install --quiet --no-cache-dir --only-binary :all: numpy scipy opencv-python-headless pillow
+          "$CASA/bin/python3" -I -c "import cv2, numpy, PIL; print('python', cv2.__version__, numpy.__version__, PIL.__version__)"
+          echo "PY=$CASA/bin/python3" >> "$GITHUB_ENV"
+          sysctl -n machdep.cpu.brand_string hw.ncpu hw.physicalcpu
+      - name: Il motore dello stile gira, e quanto ci mette
+        run: PATH="$RUNNER_TEMP/ff/bin:$PATH" node strumenti/prova-stile.cjs "$PY" "$RUNNER_TEMP/prova-stile"
+      - name: Ancora una volta (per vedere quanto oscilla)
+        run: PATH="$RUNNER_TEMP/ff/bin:$PATH" node strumenti/prova-stile.cjs "$PY" "$RUNNER_TEMP/prova-stile-2"

@@ -47,6 +47,8 @@ jobs:
           du -sh risorse/python
       - name: Il motore video gira su questo Mac
         run: PATH="$PWD/risorse/bin:$PATH" node strumenti/prova-film.cjs "$PWD/risorse/python/bin/python3" "$RUNNER_TEMP/prova-film"
+      - name: Il motore dello stile nuovo gira su questo Mac
+        run: PATH="$PWD/risorse/bin:$PATH" node strumenti/prova-stile.cjs "$PWD/risorse/python/bin/python3" "$RUNNER_TEMP/prova-stile"
       - name: Prove veloci
         run: npx vitest run
       - name: Costruzione
