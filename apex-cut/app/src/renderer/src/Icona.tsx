@@ -26,6 +26,8 @@ const TRATTI: Record<string, string> = {
   immagine: "M3.500 5h17v14h-17zM3.500 16l5-5 4 4 3-3 5 5M15.500 9.500a1.250 1.250 0 1 0 0-2.500 1.250 1.250 0 0 0 0 2.500z",
   scena: "M3.500 17.500l8.500 3.500 8.500-3.500M3.500 17.500V8.500L12 5l8.500 3.500v9M12 5v9.500M7 12.500v4M17 12.500v4",
   copia: "M8.500 8.500h11v11h-11zM5 15.500H4.500v-11h11V5",
+  ingranaggio: "M12 8.750a3.250 3.250 0 1 0 0 6.500 3.250 3.250 0 0 0 0-6.500zM12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100",
+  schermo: "M3 5h18v12H3zM8.500 20.500h7M12 17v3.500",
 };
 
 export function Icona({ nome, misura = 16, pieno = false }: { nome: keyof typeof TRATTI | string; misura?: number; pieno?: boolean }) {

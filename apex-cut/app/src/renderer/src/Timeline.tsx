@@ -1,6 +1,8 @@
 // Timeline: 12 tracce, testina, clip da spostare, accorciare, tagliare.
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Clip, Progetto, Traccia } from "../../core/schema";
+import type { RuoloCursore } from "../../agente/strumenti";
+import { COLORE_RUOLO, lavora } from "./Agente";
 import { Icona } from "./Icona";
 import { comando, regia, useStato, vaiA } from "./stato";
 import { eAudio, tempo } from "./util";
@@ -49,6 +51,8 @@ export function Timeline() {
   const fotogramma = useStato((s) => s.fotogramma);
   const zoom = useStato((s) => s.zoom);
   const inRiproduzione = useStato((s) => s.inRiproduzione);
+  const agente = useStato((s) => s.agente);
+  const presentazione = useStato((s) => s.presentazione);
   const [bozza, setBozza] = useState<Bozza | null>(null);
   const scorri = useRef<HTMLDivElement>(null);
   const fps = doc.impostazioni.fps;
@@ -75,6 +79,27 @@ export function Timeline() {
     const x = fotogramma * zoom;
     if (x > el.scrollLeft + el.clientWidth - 40 || x < el.scrollLeft) el.scrollLeft = Math.max(0, x - 80);
   }, [fotogramma, zoom, inRiproduzione]);
+
+  // Cursori del montaggio in diretta: ognuno sta sull'ultima modifica vera fatta da quel mestiere.
+  // Si spostano solo quando il motore esegue un comando: niente movimenti a vuoto.
+  const alLavoro = lavora(agente);
+  const cursori = useMemo(() => {
+    if (!agente || !alLavoro) return [];
+    const ultimo = Math.max(0, ...Object.values(agente.cursori).map((c) => c?.n ?? 0));
+    return (Object.entries(agente.cursori) as [RuoloCursore, NonNullable<(typeof agente.cursori)[RuoloCursore]>][]).map(([ruolo, c]) => {
+      const clip = c.clip ? doc.clip[c.clip] : undefined;
+      const riga = clip ? Math.max(0, doc.tracce.findIndex((t) => t.id === clip.traccia)) : 0;
+      return { ruolo, x: (clip ? clip.inizio : c.fotogramma) * zoom, y: 24 + riga * ALTEZZA, attivo: c.n === ultimo };
+    });
+  }, [agente, alLavoro, doc.clip, doc.tracce, zoom]);
+
+  // la timeline segue il cursore che ha appena lavorato
+  const xAttivo = cursori.find((c) => c.attivo)?.x;
+  useEffect(() => {
+    const el = scorri.current;
+    if (!el || xAttivo === undefined) return;
+    if (xAttivo > el.scrollLeft + el.clientWidth - 140 || xAttivo < el.scrollLeft + 20) el.scrollTo({ left: Math.max(0, xAttivo - el.clientWidth / 2), behavior: "smooth" });
+  }, [xAttivo]);
 
   function fotogrammaDa(e: { clientX: number }): number {
     const el = scorri.current!;
@@ -186,7 +211,7 @@ export function Timeline() {
                       onPointerDown={(e) => prendi(e, c, "sposta")}
                       onKeyDown={(e) => { if (e.key === "Enter") useStato.setState({ selezione: c.id }); }}>
                       <i className="maniglia sx" onPointerDown={(e) => prendi(e, c, "inizio")} />
-                      <span className="clip-nome">{c.bloccata && <Icona nome="lucchetto" misura={11} />}{c.tipo === "scena" ? (c.scena?.parola.testo.toLocaleUpperCase("it") || "Scena") : c.tipo === "testo" ? (c.testo?.contenuto || "Testo") : (c.nome || c.tipo)}</span>
+                      <span className="clip-nome">{c.bloccata && <Icona nome="lucchetto" misura={11} />}{c.tipo === "scena" ? (c.scena?.parola.testo.toLocaleUpperCase("it") || "Scena") : c.tipo === "testo" ? (c.testo?.contenuto || "Testo") : presentazione ? c.tipo : (c.nome || c.tipo)}</span>
                       <i className="maniglia dx" onPointerDown={(e) => prendi(e, c, "fine")} />
                     </div>
                   );
@@ -194,6 +219,13 @@ export function Timeline() {
               </div>
             ))}
             <div className="fine-video" style={{ left: durata * zoom, width: Math.max(0, larghezza - durata * zoom) }} title="Qui finisce il video" />
+            {cursori.map((c, i) => (
+              // ogni mestiere ha la sua riga per il nome: due cursori sulla stessa clip restano leggibili
+              <div key={c.ruolo} className={c.attivo ? "cursore attivo" : "cursore"} style={{ transform: `translate(${c.x}px, ${c.y}px)`, color: COLORE_RUOLO[c.ruolo], ["--riga" as string]: i % 3 }} data-ruolo={c.ruolo}>
+                <svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M1 1v14l4-3.500 2.700 5.500 2.300-1.100-2.700-5.400H13z" fill="currentColor" stroke="#111" strokeWidth="1" /></svg>
+                <span>{c.ruolo}</span>
+              </div>
+            ))}
             <div className="testina" style={{ left: fotogramma * zoom }}><i /></div>
           </div>
         </div>

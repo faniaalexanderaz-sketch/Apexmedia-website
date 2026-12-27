@@ -11,7 +11,9 @@ interface Lettore extends HTMLElement {
 }
 
 export function Anteprima() {
-  const url = useStato((s) => s.progetto!.anteprima);
+  const urlVero = useStato((s) => s.progetto!.anteprima);
+  const agenteMonta = useStato((s) => s.agente?.fase === "monta");
+  const [url, setUrl] = useState(urlVero);
   const imp = useStato((s) => s.progetto!.doc.impostazioni);
   const fotogramma = useStato((s) => s.fotogramma);
   const inRiproduzione = useStato((s) => s.inRiproduzione);
@@ -22,6 +24,14 @@ export function Anteprima() {
   const [misura, setMisura] = useState({ l: 0, a: 0 });
   const [carica, setCarica] = useState(true);
   const fps = imp.fps;
+
+  // Mentre l'agente monta arrivano molte modifiche al secondo: la pagina si ricarica quando si ferma un attimo,
+  // cosi' il computer non prepara decine di anteprime che nessuno vedrebbe.
+  useEffect(() => {
+    if (!agenteMonta) return setUrl(urlVero);
+    const t = window.setTimeout(() => setUrl(urlVero), 600);
+    return () => window.clearTimeout(t);
+  }, [urlVero, agenteMonta]);
 
   // la tela occupa tutto lo spazio che c'e', mantenendo le proporzioni del video
   useLayoutEffect(() => {

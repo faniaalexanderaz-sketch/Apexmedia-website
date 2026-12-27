@@ -25,7 +25,7 @@ function controlla(nome, ok, dettaglio = "") { esiti.push({ nome, ok }); console
   const app = await _electron.launch({
     executablePath: path.join(APP, "node_modules", "electron", "dist", LINUX ? "electron" : "Electron.app/Contents/MacOS/Electron"),
     args: [APP, ...(LINUX ? ["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] : [])],
-    env: { ...process.env, APEX_CUT_PROGETTI: progetti }, timeout: 60000,
+    env: { ...process.env, APEX_CUT_PROGETTI: progetti, APEX_CUT_DATI: path.join(OUT, "dati") }, timeout: 60000,
   });
   const errori = [];
   const w = await app.firstWindow();
@@ -49,7 +49,7 @@ function controlla(nome, ok, dettaglio = "") { esiti.push({ nome, ok }); console
   await foto("01-inizio.png");
   await w.fill("#campo-video", "Prova automatica");
   await w.click("text=15 s");
-  await w.click("button:has-text('Crea progetto')");
+  await w.click("button:has-text('Monta a mano')");
   await w.waitForSelector(".editor");
   controlla("nuovo progetto di 15 secondi", (await stato()).includes("00:15:00"), await stato());
 

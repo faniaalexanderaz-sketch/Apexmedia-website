@@ -56,7 +56,7 @@ export function scriviCartella(doc: Progetto, dir: string): void {
 /** Cattura fotogrammi esatti (secondi) e restituisce i file PNG nell'ordine chiesto. */
 export function fotogrammi(dir: string, uscita: string, secondi: number[]): string[] {
   fs.rmSync(uscita, { recursive: true, force: true });
-  const esito = spawnSync(process.execPath, [HF, "snapshot", dir, "--output", uscita, "--at", secondi.join(","), "--no-end", "--keep", "--timeout", "120000"], { encoding: "utf8", timeout: 600000 });
+  const esito = spawnSync(process.execPath, [HF, "snapshot", dir, "--output", uscita, "--at", secondi.join(","), "--no-end", "--keep", "--timeout", "120000"], { encoding: "utf8", timeout: 1100000 });
   if (esito.status !== 0) throw new Error(`snapshot fallito:\n${esito.stdout}\n${esito.stderr}`);
   return secondi.map((s) => path.join(uscita, `at-${String(Math.round(s * 1000) / 1000)}s.png`));
 }

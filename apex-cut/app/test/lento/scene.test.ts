@@ -163,7 +163,7 @@ describe("esportazione con le scene", () => {
   it("il progetto con tre scene esce in MP4 uguale ai fotogrammi catturati", async () => {
     const eventi: Evento[] = [];
     const motore = new Motore({
-      cartellaProgetti: path.join(base, "Progetti"), risorse: path.join(radice, "risorse"), gsap: require.resolve("gsap/dist/gsap.min.js"),
+      cartellaProgetti: path.join(base, "Progetti"), dati: path.join(base, "dati"), risorse: path.join(radice, "risorse"), gsap: require.resolve("gsap/dist/gsap.min.js"),
       hyperframes: { programma: process.execPath, argomenti: [path.join(radice, "node_modules/hyperframes/bin/hyperframes.mjs")] },
       invia: (e) => eventi.push(e),
     });

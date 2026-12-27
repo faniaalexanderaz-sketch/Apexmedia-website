@@ -1,11 +1,13 @@
 // Processo principale: apre la finestra, tiene vivo il motore e fa passare solo i messaggi previsti.
-import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, session, shell, utilityProcess, type IpcMainInvokeEvent, type MenuItemConstructorOptions, type UtilityProcess } from "electron";
+import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, safeStorage, session, shell, utilityProcess, type IpcMainInvokeEvent, type MenuItemConstructorOptions, type UtilityProcess } from "electron";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { Richiesta, type Evento, type Risposta } from "../core/protocollo";
 
 const SVILUPPO = !app.isPackaged && Boolean(process.env["ELECTRON_RENDERER_URL"]);
+// Solo per le prove automatiche: impostazioni e conto delle spese in una cartella a parte, cosi' non toccano quelle vere.
+if (!app.isPackaged && process.env["APEX_CUT_DATI"]) app.setPath("userData", path.resolve(process.env["APEX_CUT_DATI"]));
 const MAC = process.platform === "darwin";
 const ESTENSIONI = ["mp4", "mov", "m4v", "webm", "mkv", "mp3", "wav", "m4a", "aac", "png", "jpg", "jpeg", "webp"];
 
@@ -38,6 +40,53 @@ function percorsoProgrammi(): string {
   return [...extra, ...(process.env["PATH"] ?? "").split(path.delimiter)].filter((v, i, a) => v && a.indexOf(v) === i).join(path.delimiter);
 }
 
+// ---------- chiave API ----------
+// La chiave sta su disco solo cifrata dal Portachiavi di macOS (safeStorage). In chiaro esiste soltanto in memoria:
+// qui, per il tempo di passarla al motore, e nel motore. Non va mai nei log, nei progetti o verso la finestra.
+
+const fileChiave = (): string => path.join(app.getPath("userData"), "chiave.bin");
+let chiaveInMemoria: string | null = null;
+
+/**
+ * C'e' un portachiavi vero? Su macOS e' il Portachiavi di sistema. Il cifrario "basic_text" di Linux
+ * non protegge davvero: li' la chiave resta solo in memoria e non viene scritta su disco.
+ */
+async function portachiaviVero(): Promise<boolean> {
+  try { if (!(await safeStorage.isAsyncEncryptionAvailable())) return false; } catch { return false; }
+  return process.platform !== "linux" || safeStorage.getSelectedStorageBackend() !== "basic_text";
+}
+
+async function caricaChiave(): Promise<string | null> {
+  if (chiaveInMemoria) return chiaveInMemoria;
+  try {
+    if (!fs.existsSync(fileChiave()) || !(await portachiaviVero())) return null;
+    const letto = await safeStorage.decryptStringAsync(fs.readFileSync(fileChiave()));
+    // il sistema ha cambiato la sua chiave di cifratura: riscrivo il file con quella nuova
+    if (letto.shouldReEncrypt) fs.writeFileSync(fileChiave(), await safeStorage.encryptStringAsync(letto.result), { mode: 0o600 });
+    chiaveInMemoria = letto.result;
+    return chiaveInMemoria;
+  } catch { return null; }
+}
+
+async function salvaChiave(chiave: string): Promise<{ protetta: boolean }> {
+  let protetta = false;
+  if (await portachiaviVero()) {
+    const file = fileChiave();
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, await safeStorage.encryptStringAsync(chiave), { mode: 0o600 });
+    protetta = true;
+  }
+  chiaveInMemoria = chiave;
+  motore?.postMessage({ chiave });
+  return { protetta };
+}
+
+function rimuoviChiave(): void {
+  chiaveInMemoria = null;
+  fs.rmSync(fileChiave(), { force: true });
+  motore?.postMessage({ chiave: null });
+}
+
 function manda(evento: Evento): void {
   if (finestra && !finestra.isDestroyed()) finestra.webContents.send("apex:evento", evento);
 }
@@ -48,6 +97,9 @@ function avviaMotore(): void {
   const moduli = path.join(app.getAppPath(), "node_modules");
   const conf = {
     cartellaProgetti: cartellaProgetti(),
+    dati: path.join(app.getPath("userData"), "agente"),
+    // solo per le prove automatiche, mai nell'app installata: un finto server di Claude sullo stesso computer
+    indirizzoProva: !app.isPackaged && /^http:\/\/127\.0\.0\.1:\d+$/.test(process.env["APEX_CUT_CLAUDE_PROVA"] ?? "") ? process.env["APEX_CUT_CLAUDE_PROVA"] : null,
     risorse: cartellaRisorse(),
     gsap: path.join(moduli, "gsap", "dist", "gsap.min.js"),
     hyperframes: { programma: process.execPath, argomenti: [path.join(moduli, "hyperframes", "bin", "hyperframes.mjs")], ambiente: { ELECTRON_RUN_AS_NODE: "1" } },
@@ -61,7 +113,7 @@ function avviaMotore(): void {
   });
   motore = figlio;
   figlio.on("message", (m: { pronto?: boolean; evento?: Evento; id?: number; risposta?: Risposta }) => {
-    if (m.pronto) return pronto();
+    if (m.pronto) { void caricaChiave().then((chiave) => { if (motore === figlio) figlio.postMessage({ chiave }); }); return pronto(); }
     if (m.evento) {
       if (m.evento.tipo === "stato") ultimaCartella = m.evento.stato?.cartella ?? null;
       return manda(m.evento);
@@ -210,6 +262,25 @@ function registraMessaggi(): void {
     const letto = Richiesta.safeParse(grezzo);
     if (!letto.success) return { ok: false, errore: { messaggio: "Richiesta non valida.", cosaFare: null } };
     return chiediMotore(letto.data);
+  });
+
+  // La finestra consegna la chiave una volta e non la rivede piu': qui non esiste un messaggio per leggerla.
+  ipcMain.handle("apex:chiave", async (e, grezzo: unknown): Promise<Risposta> => {
+    if (!daLaFinestra(e)) return { ok: false, errore: { messaggio: "Richiesta non valida.", cosaFare: null } };
+    const r = grezzo as { azione?: unknown; chiave?: unknown } | null;
+    if (r?.azione === "stato") return { ok: true, dati: { presente: (await caricaChiave()) !== null, protetta: await portachiaviVero() } };
+    if (r?.azione === "rimuovi") { rimuoviChiave(); return { ok: true, dati: { presente: false, protetta: await portachiaviVero() } }; }
+    if (r?.azione === "salva") {
+      const chiave = typeof r.chiave === "string" ? r.chiave.trim() : "";
+      if (!/^sk-ant-[A-Za-z0-9_-]{20,400}$/.test(chiave)) {
+        return { ok: false, errore: { messaggio: "Questa non sembra una chiave di Claude.", cosaFare: "Le chiavi iniziano con sk-ant-. Copiala intera da console.anthropic.com, sezione API keys." } };
+      }
+      try {
+        const { protetta } = await salvaChiave(chiave);
+        return { ok: true, dati: { presente: true, protetta } };
+      } catch { return { ok: false, errore: { messaggio: "Non sono riuscito a salvare la chiave nel Portachiavi.", cosaFare: "Riprova. Se macOS chiede il permesso di usare il Portachiavi, consenti." } }; }
+    }
+    return { ok: false, errore: { messaggio: "Richiesta non valida.", cosaFare: null } };
   });
 
   ipcMain.handle("apex:scegli-file", async (e): Promise<Risposta> => {

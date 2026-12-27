@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Editor } from "./Editor";
+import { Impostazioni } from "./Impostazioni";
 import { Inizio } from "./Inizio";
 import { chiudiAvviso, useStato } from "./stato";
 
@@ -27,6 +28,7 @@ export function App() {
   return (
     <>
       {aperto ? <Editor /> : <Inizio />}
+      <Impostazioni />
       <Avviso />
     </>
   );

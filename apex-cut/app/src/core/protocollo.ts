@@ -1,5 +1,6 @@
 // Messaggi tra finestra e motore. Solo questi, tutti validati: niente altro passa.
 import { z } from "zod";
+import type { StatoAgente } from "../motore/agente";
 import type { Progetto } from "./schema";
 
 export const Richiesta = z.discriminatedUnion("tipo", [
@@ -10,6 +11,7 @@ export const Richiesta = z.discriminatedUnion("tipo", [
     larghezza: z.int().min(16).max(7680).optional(), altezza: z.int().min(16).max(7680).optional(),
     /** Durata in secondi. */
     secondi: z.number().min(1).max(3600).optional(),
+    cliente: z.string().trim().max(60).nullable().optional(),
   }),
   z.object({ tipo: z.literal("progetti.apri"), cartella: z.string().min(1).max(1000) }),
   z.object({ tipo: z.literal("progetti.chiudi") }),
@@ -20,6 +22,24 @@ export const Richiesta = z.discriminatedUnion("tipo", [
   z.object({ tipo: z.literal("lavoro.annulla"), lavoro: z.string().max(40) }),
   z.object({ tipo: z.literal("esporta") }),
   z.object({ tipo: z.literal("cache.svuota") }),
+  // ---------- agente ----------
+  z.object({ tipo: z.literal("agente.stato") }),
+  z.object({ tipo: z.literal("agente.chiedi"), testo: z.string().trim().min(1).max(4000), selezione: z.string().max(40).nullable(), fotogramma: z.int().min(0) }),
+  z.object({ tipo: z.literal("agente.pausa") }),
+  z.object({ tipo: z.literal("agente.riprendi") }),
+  z.object({ tipo: z.literal("agente.ferma") }),
+  z.object({ tipo: z.literal("agente.pulisci") }),
+  z.object({ tipo: z.literal("agente.verifica") }),
+  z.object({
+    tipo: z.literal("agente.impostazioni"),
+    modifiche: z.object({
+      limiti: z.object({ perVideo: z.number().min(0).max(1000), perMese: z.number().min(0).max(10000) }),
+      velocita: z.enum(["normale", "rapida", "immediata"]),
+      senzaChiedere: z.boolean(),
+      clienti: z.array(z.object({ nome: z.string().trim().min(1).max(60), preferenze: z.array(z.string().trim().min(1).max(160)).max(60) })).max(100),
+    }).partial(),
+  }),
+  z.object({ tipo: z.literal("controlla") }),
 ]);
 export type Richiesta = z.infer<typeof Richiesta>;
 
@@ -66,6 +86,7 @@ export type Risposta =
   | { ok: false; errore: ErroreLeggibile };
 
 export type Evento =
+  | { tipo: "agente"; stato: StatoAgente }
   | { tipo: "stato"; stato: StatoProgetto | null }
   | { tipo: "lavori"; lavori: Lavoro[] }
   | { tipo: "motore"; attivo: boolean; messaggio: string | null };

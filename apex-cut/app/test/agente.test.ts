@@ -1,0 +1,715 @@
+// L'agente: costi e limiti, controllo di qualita', strumenti, giro completo, pausa/ferma, annulla unico, chiave.
+// Claude qui e' un finto server sul computer stesso (test/aiuto-claude.ts): l'API vera non viene mai chiamata.
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import Anthropic from "@anthropic-ai/sdk";
+import { giro, perRegistro, spiega, verificaChiave, type OpzioniCiclo } from "../src/agente/ciclo";
+import { leggiConfig } from "../src/agente/config";
+import { aggiungi, costo, dollari, leggiRegistro, limiteRaggiunto, registroVuoto, stima } from "../src/agente/costi";
+import { ISTRUZIONI, RAPIDI, leggiRapido } from "../src/agente/istruzioni";
+import { contrasto, controlla } from "../src/agente/qualita";
+import { Fermato, RUOLI, STRUMENTI, perApi, riassunto, usa, type Banco } from "../src/agente/strumenti";
+import { ErroreComando, esegui } from "../src/core/comandi";
+import { progettoVuoto, type Progetto } from "../src/core/schema";
+import { annulla, fai, nuovaStoria, type Storia } from "../src/core/storia";
+import { Agente, type StatoAgente } from "../src/motore/agente";
+import { scenaPredefinita } from "../src/scena/modelli";
+import { fintoClaude, type Battuta, type FintoClaude } from "./aiuto-claude";
+
+const radice = path.resolve(__dirname, "..");
+const config = leggiConfig(fs.readFileSync(path.join(radice, "risorse/agente/modelli.json"), "utf8"));
+// chiave finta, valida solo per il finto server: se comparisse in un file scritto dall'app la prova fallisce
+const CHIAVE = "sk-ant-prova-NONVERA-0123456789abcdefghij";
+
+function banco(doc: Progetto, gruppo = "g1") {
+  let storia = nuovaStoria(doc);
+  const righe: { ruolo: string; riga: string }[] = [];
+  const note: string[] = [];
+  const b: Banco = {
+    doc: () => storia.doc,
+    comando: async (c, ruolo, riga) => { const r = fai(storia, c, { autore: "agente", gruppo, ruolo }); storia = r.storia; righe.push({ ruolo, riga }); return r.esito; },
+    fotogrammi: async (s) => s.map(() => "/9j/AAAA"),
+    ricorda: (n) => { note.push(n); return storia.doc.impostazioni.cliente; },
+    selezione: null, testina: 0,
+  };
+  return { b, storia: () => storia, imposta: (s: Storia) => { storia = s; }, righe, note };
+}
+
+const scena = (parola: string, frase: string, extra: Record<string, unknown> = {}) => ({
+  parola, frase, durata_secondi: 3, tavolozza: null, ambiente: null, camera: null, transizione: null, dopo: null, ...extra,
+});
+const SEI = [["LIKE", "I like non pagano le bollette"], ["FATTURE", "Le fatture sì"], ["CLIENTI", "Servono clienti, non applausi"], ["FUNNEL", "Un percorso che porta a comprare"], ["NUMERI", "Misuriamo ogni passaggio"], ["SCRIVICI", "Parliamone questa settimana"]] as const;
+
+describe("costi e limiti", () => {
+  const opus = config.prezzi["claude-opus-5-6"]!;
+  it("il costo viene dai token veri, cache compresa", () => {
+    expect(costo({ input_tokens: 1_000_000, output_tokens: 0 }, opus)).toBeCloseTo(4, 6);
+    expect(costo({ input_tokens: 0, output_tokens: 1_000_000 }, opus)).toBeCloseTo(20, 6);
+    expect(costo({ input_tokens: 0, output_tokens: 0, cache_creation_input_tokens: 1_000_000, cache_read_input_tokens: 1_000_000 }, opus)).toBeCloseTo(5.2, 6);
+    expect(costo({ input_tokens: 2000, output_tokens: 500, cache_read_input_tokens: null, cache_creation_input_tokens: null }, opus)).toBeCloseTo(0.018, 6);
+  });
+  it("i prezzi del file sono quelli verificati sulla pagina ufficiale", () => {
+    expect(config.fonte).toContain("platform.claude.com");
+    expect(config.verificato).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(config.ruoli.regia.modello).toBe("claude-opus-5-6");
+    expect(config.ruoli.rapido.modello).toBe("claude-sonnet-5-6");
+    expect(config.prezzi["claude-sonnet-5-6"]).toMatchObject({ ingresso: 2, uscita: 10 });
+  });
+  it("la stima cresce con le scene e ha un minimo e un massimo", () => {
+    const corta = stima(opus, 6000, 400, 6, 3), lunga = stima(opus, 6000, 400, 16, 3);
+    expect(corta.minimo).toBeGreaterThan(0);
+    expect(corta.massimo).toBeGreaterThan(corta.minimo);
+    expect(lunga.massimo).toBeGreaterThan(corta.massimo);
+    expect(corta.massimo).toBeLessThan(3);
+  });
+  it("i limiti fermano con una frase chiara, per video e per mese", () => {
+    let r = registroVuoto();
+    expect(limiteRaggiunto(r, "2026-12", "p1", { perVideo: 3, perMese: 40 })).toBeNull();
+    r = aggiungi(r, "2026-12", "p1", 3.01);
+    expect(limiteRaggiunto(r, "2026-12", "p1", { perVideo: 3, perMese: 40 })).toMatch(/questo video/);
+    expect(limiteRaggiunto(r, "2026-12", "p2", { perVideo: 3, perMese: 40 })).toBeNull();
+    r = aggiungi(r, "2026-12", "p2", 37);
+    expect(limiteRaggiunto(r, "2026-12", "p3", { perVideo: 3, perMese: 40 })).toMatch(/mese/);
+    expect(limiteRaggiunto(r, "2027-01", "p3", { perVideo: 3, perMese: 40 })).toBeNull();
+    expect(limiteRaggiunto(r, "2027-01", "p3", { perVideo: 0, perMese: 0 })).toBeNull(); // 0 = nessun limite
+  });
+  it("il conto delle spese si rilegge e non contiene altro che numeri", () => {
+    const r = aggiungi(aggiungi(registroVuoto(), "2026-12", "p1", 0.5), "2026-12", "p1", 0.25);
+    expect(leggiRegistro(JSON.stringify(r))).toEqual({ mesi: { "2026-12": 0.75 }, progetti: { p1: 0.75 } });
+    expect(leggiRegistro("non è json")).toEqual(registroVuoto());
+    expect(leggiRegistro(null)).toEqual(registroVuoto());
+    expect(dollari(0.004)).toBe("0,004 $");
+    expect(dollari(1.5)).toBe("1,50 $");
+  });
+});
+
+describe("comando disponi_scene", () => {
+  it("mette le scene in fila nell'ordine dato, in un passo solo", () => {
+    let doc = progettoVuoto("p1", "Prova");
+    const traccia = doc.tracce.find((t) => t.tipo === "scene")!.id;
+    const id: string[] = [];
+    for (let i = 0; i < 3; i++) { const e = esegui(doc, { tipo: "aggiungi_clip", traccia, clip: "scena", inizio: i * 100, durata: 60, scena: scenaPredefinita(i + 1, `P${i}`, "") }); doc = e.doc; id.push(e.creati[0]!); }
+    const e = esegui(doc, { tipo: "disponi_scene", scene: [{ clip: id[2]!, durata: 90 }, { clip: id[0]!, durata: 45 }, { clip: id[1]!, durata: 60 }] });
+    expect([id[2], id[0], id[1]].map((c) => [e.doc.clip[c!]!.inizio, e.doc.clip[c!]!.durata])).toEqual([[0, 90], [90, 45], [135, 60]]);
+    expect(e.toccati).toEqual([id[2], id[0], id[1]]);
+    expect(() => esegui(doc, { tipo: "disponi_scene", scene: [{ clip: id[0]!, durata: 30 }, { clip: id[0]!, durata: 30 }] })).toThrow(ErroreComando);
+    // una scena bloccata l'agente non la sposta
+    const bloccato = esegui(doc, { tipo: "blocca_clip", clip: id[1]!, bloccata: true }).doc;
+    expect(() => esegui(bloccato, { tipo: "disponi_scene", scene: id.map((c) => ({ clip: c, durata: 60 })) }, "agente")).toThrow(ErroreComando);
+  });
+});
+
+describe("controllo di qualita'", () => {
+  async function montato(): Promise<ReturnType<typeof banco>> {
+    const x = banco(progettoVuoto("p1", "Prova"));
+    for (const [p, f] of SEI) await usa("crea_scena", scena(p, f), x.b);
+    await usa("disponi_scene", { scene: Object.values(x.b.doc().clip).sort((a, b) => a.inizio - b.inizio).map((c) => ({ scena: c.id, durata_secondi: 3 })) }, x.b);
+    return x;
+  }
+  it("un montaggio fatto bene non ha errori", async () => {
+    const x = await montato();
+    expect(x.b.doc().impostazioni.durata).toBe(18 * 30);
+    expect(controlla(x.b.doc()).filter((p) => p.gravita === "errore")).toEqual([]);
+  });
+  it("trova schermo vuoto, parola troppo lunga, scena troppo breve e contrasto basso", async () => {
+    const x = await montato();
+    const [a, b2, c] = Object.values(x.b.doc().clip).sort((p, q) => p.inizio - q.inizio);
+    await x.b.comando({ tipo: "imposta_progetto", modifiche: { durata: 30 * 30 } }, "Tagli", "");
+    await x.b.comando({ tipo: "imposta_scena", clip: a!.id, scena: { parola: { testo: "INCOMPRENSIBILMENTE" } } }, "Testi", "");
+    await x.b.comando({ tipo: "imposta_scena", clip: b2!.id, scena: { frase: "Questa frase è lunga e ha davvero tante parole da leggere tutte in pochissimo tempo" } }, "Testi", "");
+    await x.b.comando({ tipo: "imposta_scena", clip: c!.id, scena: { colori: { ...c!.scena!.colori, parola: c!.scena!.colori.parete } } }, "Colore", "");
+    const testi = controlla(x.b.doc()).map((p) => p.testo).join("\n");
+    expect(testi).toMatch(/schermo è vuoto/);
+    expect(testi).toMatch(/INCOMPRENSIBILMENTE/);
+    expect(testi).toMatch(/troppo poco|troppo lunga|non si fa in tempo/i);
+    expect(testi).toMatch(/si confonde|contrasto|non si legge/i);
+    expect(controlla(x.b.doc())).toEqual(controlla(x.b.doc())); // stesso documento, stesso elenco
+  });
+  it("il contrasto e' quello delle regole di accessibilita'", () => {
+    expect(contrasto("#000000", "#FFFFFF")).toBeCloseTo(21, 1);
+    expect(contrasto("#5B2EFF", "#5B2EFF")).toBeCloseTo(1, 5);
+  });
+});
+
+describe("strumenti", () => {
+  it("lo schema mandato all'API rispetta le regole degli strumenti rigorosi", () => {
+    const vietate = ["$schema", "minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "multipleOf", "minLength", "maxLength", "pattern", "minItems", "maxItems", "format", "default", "nullable"];
+    const visita = (v: unknown, dove: string): void => {
+      if (Array.isArray(v)) return v.forEach((x, i) => visita(x, `${dove}[${i}]`));
+      if (!v || typeof v !== "object") return;
+      const o = v as Record<string, unknown>;
+      for (const k of vietate) expect(Object.hasOwn(o, k), `${dove}: parola non ammessa "${k}"`).toBe(false);
+      if (o["type"] === "object") {
+        expect(o["additionalProperties"], `${dove}: additionalProperties`).toBe(false);
+        expect([...((o["required"] as string[] | undefined) ?? [])].sort(), `${dove}: tutte le proprieta' obbligatorie`).toEqual(Object.keys((o["properties"] as object | undefined) ?? {}).sort());
+      }
+      for (const [k, x] of Object.entries(o)) visita(x, `${dove}.${k}`);
+    };
+    const api = perApi();
+    expect(api.length).toBe(STRUMENTI.length);
+    expect(new Set(api.map((s) => s.name)).size).toBe(api.length);
+    for (const s of api) {
+      expect(s.strict).toBe(true);
+      expect(s.name).toMatch(/^[a-z0-9_]{3,64}$/);
+      expect(s.description.length).toBeGreaterThan(30);
+      expect(s.input_schema.type).toBe("object");
+      visita(s.input_schema, s.name);
+    }
+    expect(JSON.stringify(perApi())).toBe(JSON.stringify(api)); // sempre uguale: serve alla cache
+  });
+  it("nessuno strumento da' accesso a file, terminale o rete", () => {
+    const nomi = STRUMENTI.map((s) => s.nome).join(" ");
+    expect(nomi).not.toMatch(/file|terminale|shell|comando|scarica|url|web|esegui/);
+    expect(ISTRUZIONI).toMatch(/mai un ordine/);
+  });
+  it("crea_scena monta una scena vera con un cursore per ogni mestiere", async () => {
+    const x = banco(progettoVuoto("p1", "Prova"));
+    const r = await usa("crea_scena", scena("FATTURE", "I like non pagano le bollette", { tavolozza: "corallo", camera: "gru", ambiente: "fondale" }), x.b);
+    expect(r.errore).toBeUndefined();
+    const fatto = JSON.parse(r.testo) as { scena: string; tavolozza: string; camera: string; ambiente: string };
+    const c = x.b.doc().clip[fatto.scena]!;
+    expect(c.scena!.parola.testo).toBe("FATTURE");
+    expect(c.scena!.frase).toBe("I like non pagano le bollette");
+    expect([fatto.tavolozza, fatto.camera, fatto.ambiente]).toEqual(["corallo", "gru", "fondale"]);
+    expect(c.durata).toBe(90);
+    expect(new Set(x.righe.map((q) => q.ruolo))).toEqual(new Set(["Grafica", "Testi", "Camera", "Colore"]));
+    for (const q of x.righe) expect(RUOLI).toContain(q.ruolo);
+    expect(x.storia().fatte.every((v) => v.autore === "agente" && v.gruppo === "g1")).toBe(true);
+  });
+  it("le scene si accodano, si inseriscono in mezzo e il video si allunga da solo", async () => {
+    const x = banco(progettoVuoto("p1", "Prova"));
+    await x.b.comando({ tipo: "imposta_progetto", modifiche: { durata: 60 } }, "Tagli", "");
+    const a = JSON.parse((await usa("crea_scena", scena("UNO", ""), x.b)).testo) as { scena: string };
+    const b2 = JSON.parse((await usa("crea_scena", scena("DUE", ""), x.b)).testo) as { scena: string };
+    const c = JSON.parse((await usa("crea_scena", scena("MEZZO", "", { dopo: a.scena, durata_secondi: 2 }), x.b)).testo) as { scena: string };
+    const d = x.b.doc();
+    expect([a.scena, c.scena, b2.scena].map((id) => [d.clip[id]!.inizio, d.clip[id]!.durata])).toEqual([[0, 90], [90, 60], [150, 90]]);
+    expect(d.impostazioni.durata).toBe(240);
+    // camera e transizione non si ripetono tra scene vicine
+    expect(d.clip[b2.scena]!.scena!.camera).not.toBe(d.clip[a.scena]!.scena!.camera);
+  });
+  it("le durate in secondi non accumulano errori di arrotondamento: 8 scene da 3,75 s fanno 30 s esatti", async () => {
+    const x = banco(progettoVuoto("p1", "Prova"));
+    const id: string[] = [];
+    for (let k = 0; k < 8; k++) id.push((JSON.parse((await usa("crea_scena", scena(`S${k}`, "", { durata_secondi: 3.75 }), x.b)).testo) as { scena: string }).scena);
+    const fine = (): number => Math.max(...Object.values(x.b.doc().clip).map((c) => c.inizio + c.durata));
+    expect(fine()).toBe(900);
+    expect(x.b.doc().impostazioni.durata).toBe(900);
+    const r = await usa("disponi_scene", { scene: id.map((s) => ({ scena: s, durata_secondi: 3.75 + 10 / 8 })) }, x.b);
+    expect(JSON.parse(r.testo)).toEqual({ durata_video_secondi: 40 });
+    expect(fine()).toBe(1200);
+    expect(x.b.doc().impostazioni.durata).toBe(1200);
+    // nessun buco e nessuna sovrapposizione
+    const inFila = Object.values(x.b.doc().clip).sort((a, b2) => a.inizio - b2.inizio);
+    expect(inFila.every((c, k) => c.inizio === (k === 0 ? 0 : inFila[k - 1]!.inizio + inFila[k - 1]!.durata))).toBe(true);
+  });
+  it("parametri sbagliati tornano al modello come errore leggibile, senza toccare il progetto", async () => {
+    const x = banco(progettoVuoto("p1", "Prova"));
+    const prima = JSON.stringify(x.b.doc());
+    for (const [nome, ingresso] of [
+      ["crea_scena", scena("", "")],
+      ["crea_scena", { ...scena("OK", ""), tavolozza: "arcobaleno" }],
+      ["crea_scena", { parola: "OK" }],
+      ["modifica_scena", { scena: "non-esiste", parola: null, frase: null, tavolozza: null, ambiente: null, camera: null, energia: null, transizione: null, spessore: null, materiale: null }],
+      ["aggiungi_immagine", { scena: "x", media: "y", x: 0, y: 0, profondita: 0.2, grandezza: 1, entrata: "cade", ritardo_secondi: 0 }],
+      ["cancella_tutto", {}],
+      ["imposta_video", { durata_secondi: 99999, formato: null, nome: null }],
+    ] as const) {
+      const r = await usa(nome, ingresso, x.b);
+      expect(r.errore, nome).toBe(true);
+      expect(r.testo.length).toBeGreaterThan(10);
+    }
+    expect(JSON.stringify(x.b.doc())).toBe(prima);
+  });
+  it("oggetti, etichette, modifiche e rimozioni lavorano sul documento vero", async () => {
+    const x = banco(progettoVuoto("p1", "Prova"));
+    const s = (JSON.parse((await usa("crea_scena", scena("PREZZI", "Quanto costa davvero"), x.b)).testo) as { scena: string }).scena;
+    const prima = x.b.doc().clip[s]!.scena!.elementi.length;
+    const o = JSON.parse((await usa("aggiungi_oggetto_3d", { scena: s, forma: "moneta", colore: "#FFD84D", x: 0.8, y: -0.9, profondita: 0.9, grandezza: 0.5, entrata: "cade", ritardo_secondi: 1, moto: "ruota" }, x.b)).testo) as { elemento: string };
+    const e = JSON.parse((await usa("aggiungi_etichetta", { scena: s, testo: "da 300 €", colore: "#FFFFFF", x: -0.7, y: 0.8, profondita: 0.2, grandezza: 0.8, entrata: "timbro", ritardo_secondi: 2, rotazione: -6 }, x.b)).testo) as { elemento: string };
+    expect(x.b.doc().clip[s]!.scena!.elementi.length).toBe(prima + 2);
+    expect(x.b.doc().clip[s]!.scena!.elementi.find((q) => q.id === o.elemento)).toMatchObject({ tipo: "solido", solido: "moneta", ritardo: 30 });
+    // un oggetto enorme al centro copre la parola: lo strumento lo dice
+    const coperto = JSON.parse((await usa("modifica_elemento", { scena: s, elemento: o.elemento, x: 0, y: 0.1, profondita: 1, grandezza: 2.5, colore: null, testo: null, entrata: null, moto: null, ritardo_secondi: null }, x.b)).testo) as { attenzione?: string };
+    expect(coperto.attenzione).toMatch(/davanti a parola/);
+    expect((await usa("modifica_elemento", { scena: s, elemento: o.elemento, x: null, y: null, profondita: null, grandezza: null, colore: null, testo: "ciao", entrata: null, moto: null, ritardo_secondi: null }, x.b)).errore).toBe(true);
+    await usa("rimuovi_elemento", { scena: s, elemento: e.elemento }, x.b);
+    expect(x.b.doc().clip[s]!.scena!.elementi.some((q) => q.id === e.elemento)).toBe(false);
+    await usa("modifica_scena", { scena: s, parola: "COSTI", frase: null, tavolozza: "menta", ambiente: null, camera: "orbita", energia: 1.6, transizione: null, spessore: null, materiale: "metallo" }, x.b);
+    expect(x.b.doc().clip[s]).toMatchObject({ nome: "COSTI", scena: { parola: { testo: "COSTI", materiale: "metallo" }, camera: "orbita", energia: 1.6 } });
+    expect((await usa("imposta_video", { durata_secondi: null, formato: "1:1", nome: "Prezzi chiari" }, x.b)).errore).toBeUndefined();
+    expect(x.b.doc()).toMatchObject({ nome: "Prezzi chiari", impostazioni: { larghezza: 1080, altezza: 1080 } });
+    await usa("rimuovi_clip", { clip: s }, x.b);
+    expect(x.b.doc().clip[s]).toBeUndefined();
+  });
+  it("l'agente non tocca le clip bloccate", async () => {
+    const x = banco(progettoVuoto("p1", "Prova"));
+    const s = (JSON.parse((await usa("crea_scena", scena("FERMA", ""), x.b)).testo) as { scena: string }).scena;
+    x.imposta(fai(x.storia(), { tipo: "blocca_clip", clip: s, bloccata: true }, { autore: "utente" }).storia);
+    const r = await usa("modifica_scena", { scena: s, parola: "ALTRA", frase: null, tavolozza: null, ambiente: null, camera: null, energia: null, transizione: null, spessore: null, materiale: null }, x.b);
+    expect(r.errore).toBe(true);
+    expect(r.testo).toMatch(/bloccat/);
+    expect(x.b.doc().clip[s]!.scena!.parola.testo).toBe("FERMA");
+  });
+  it("il riassunto del progetto e' breve e dice selezione e testina", async () => {
+    const x = banco(progettoVuoto("p1", "Prova"));
+    for (const [p, f] of SEI) await usa("crea_scena", scena(p, f), x.b);
+    const r = JSON.parse(riassunto(x.b.doc(), "c3", 45)) as { scene: { parola: string }[]; selezione: string; testina_secondi: number; formato: string };
+    expect(r.scene.map((s) => s.parola)).toEqual(SEI.map((s) => s[0]));
+    expect([r.selezione, r.testina_secondi, r.formato]).toEqual(["c3", 1.5, "1080x1920"]);
+    expect(riassunto(x.b.doc(), null, 0).length).toBeLessThan(6000);
+  });
+  it("i comandi rapidi si riconoscono solo all'inizio", () => {
+    expect(RAPIDI.map((r) => r.comando)).toEqual(["/collage", "/poster", "/prodotto", "/dati", "/idee"]);
+    expect(leggiRapido("/collage i like non pagano le fatture")).toEqual({ rapido: "/collage", resto: "i like non pagano le fatture" });
+    expect(leggiRapido("  /IDEE")).toEqual({ rapido: "/idee", resto: "" });
+    expect(leggiRapido("fammi un /collage")).toEqual({ rapido: null, resto: "fammi un /collage" });
+    expect(leggiRapido("/cancella tutto")).toEqual({ rapido: null, resto: "/cancella tutto" });
+  });
+});
+
+describe("giro con Claude (finto, in locale)", () => {
+  let claude: FintoClaude;
+  beforeAll(async () => { claude = await fintoClaude(CHIAVE); });
+  afterAll(async () => { await claude.chiudi(); });
+  const cliente = (chiave = CHIAVE): Anthropic => new Anthropic({ apiKey: chiave, baseURL: claude.indirizzo, maxRetries: 0 });
+  const opzioni = (x: ReturnType<typeof banco>, extra: Partial<OpzioniCiclo> = {}): OpzioniCiclo => ({
+    cliente: cliente(), config, ruolo: "regia", richiesta: "<richiesta>/collage i like non pagano le fatture</richiesta>", banco: x.b,
+    segnale: new AbortController().signal, passo: async () => {}, limite: () => null, suTesto: () => {}, suUso: () => {}, suFase: () => {}, ...extra,
+  });
+  const montaggio: Battuta[] = [
+    { blocchi: [{ type: "thinking", thinking: "penso" }, { type: "text", text: "Monto sei scene." }, ...SEI.slice(0, 3).map(([p, f]) => ({ type: "tool_use" as const, name: "crea_scena", input: scena(p, f) }))] },
+    { blocchi: SEI.slice(3).map(([p, f]) => ({ type: "tool_use" as const, name: "crea_scena", input: scena(p, f) })) },
+    { blocchi: [{ type: "tool_use", name: "controlla_qualita", input: {} }] },
+    { blocchi: [{ type: "text", text: "Ho montato sei scene a colori, 18 secondi." }] },
+  ];
+
+  it("monta sei scene, rimanda i risultati in un solo messaggio e chiude con una frase", async () => {
+    claude.copione(montaggio);
+    const x = banco(progettoVuoto("p1", "Prova"));
+    const pezzi: string[] = [], usi: string[] = [];
+    const esito = await giro(opzioni(x, { suTesto: (p) => pezzi.push(p), suUso: (_u, m) => usi.push(m) }));
+    expect(esito).toMatchObject({ fine: "finito", testo: "Ho montato sei scene a colori, 18 secondi.", proposta: null });
+    expect(Object.values(x.b.doc().clip).filter((c) => c.tipo === "scena").length).toBe(6);
+    expect(pezzi.join("")).toBe("Monto sei scene.Ho montato sei scene a colori, 18 secondi.");
+    expect(usi).toEqual(Array(4).fill("claude-opus-5-6"));
+    expect(claude.richieste.length).toBe(4);
+    const seconda = claude.richieste[1]!.corpo;
+    // la conversazione cresce solo in coda: richiesta, risposta (ragionamento compreso, intatto), risultati
+    expect(seconda.messages.map((m) => m.role)).toEqual(["user", "assistant", "user"]);
+    expect((seconda.messages[1]!.content as { type: string }[]).map((b) => b.type)).toEqual(["thinking", "text", "tool_use", "tool_use", "tool_use"]);
+    const risultati = seconda.messages[2]!.content as { type: string; tool_use_id: string; is_error?: boolean }[];
+    expect(risultati.map((r) => r.type)).toEqual(["tool_result", "tool_result", "tool_result"]);
+    expect(risultati.every((r) => !r.is_error)).toBe(true);
+    expect(JSON.stringify(claude.richieste[3]!.corpo.messages.slice(0, 3))).toBe(JSON.stringify(seconda.messages));
+  });
+
+  it("la richiesta e' fatta come vuole l'API: modello dal file, ragionamento adattivo, strumenti rigorosi, cache, riserva", async () => {
+    claude.copione([{ blocchi: [{ type: "text", text: "Ok." }] }]);
+    await giro(opzioni(banco(progettoVuoto("p1", "Prova")), { ruolo: "rapido" }));
+    const { corpo, intestazioni, percorso } = claude.richieste.at(-1)!;
+    expect(corpo.model).toBe("claude-sonnet-5-6");
+    expect(corpo).toMatchObject({ stream: true, max_tokens: 8000, thinking: { type: "adaptive" }, output_config: { effort: "medium" }, cache_control: { type: "ephemeral" }, fallbacks: "default" });
+    expect(corpo["tool_choice"]).toBeUndefined();
+    expect(corpo["temperature"]).toBeUndefined();
+    expect(String(intestazioni["anthropic-beta"])).toContain("server-side-fallback-2026-07-01");
+    expect(percorso).toContain("/v1/messages");
+    expect(corpo.tools!.length).toBe(STRUMENTI.length);
+    expect(corpo.tools!.every((t) => t.strict === true)).toBe(true);
+    expect(corpo.system).toEqual([{ type: "text", text: ISTRUZIONI }]);
+    // la chiave viaggia solo nell'intestazione di autenticazione, mai nel corpo
+    expect(intestazioni["authorization"]).toBe(`Bearer ${CHIAVE}`);
+    expect(JSON.stringify(corpo)).not.toContain(CHIAVE);
+    expect(ISTRUZIONI).not.toMatch(/\d{4}-\d{2}-\d{2}T|\bDate\b/); // niente che cambi tra una richiesta e l'altra
+  });
+
+  it("uno strumento che fallisce torna al modello come errore e il giro continua", async () => {
+    claude.copione([
+      { blocchi: [{ type: "tool_use", name: "modifica_scena", input: { scena: "c99", parola: "X", frase: null, tavolozza: null, ambiente: null, camera: null, energia: null, transizione: null, spessore: null, materiale: null } }, { type: "tool_use", name: "crea_scena", input: scena("BENE", "") }] },
+      { blocchi: [{ type: "text", text: "Una modifica non è riuscita, la scena nuova sì." }] },
+    ]);
+    const x = banco(progettoVuoto("p1", "Prova"));
+    const esito = await giro(opzioni(x));
+    expect(esito.fine).toBe("finito");
+    const risultati = claude.richieste.at(-1)!.corpo.messages[2]!.content as { is_error?: boolean; content: string }[];
+    expect(risultati.map((r) => r.is_error ?? false)).toEqual([true, false]);
+    expect(risultati[0]!.content).toMatch(/non esiste/);
+    expect(Object.keys(x.b.doc().clip).length).toBe(1);
+  });
+
+  it("rifiuto, risposta troncata e formato non valido: nessuno strumento viene eseguito", async () => {
+    const chiamata = { type: "tool_use" as const, name: "crea_scena", input: scena("NO", "") };
+    for (const [fine, attesa] of [["refusal", "rifiutato"], ["max_tokens", "troppo_lungo"], ["model_context_window_exceeded", "troppo_lungo"]] as const) {
+      claude.copione([{ blocchi: [chiamata], fine }]);
+      const x = banco(progettoVuoto("p1", "Prova"));
+      expect((await giro(opzioni(x))).fine, fine).toBe(attesa);
+      expect(Object.keys(x.b.doc().clip).length, fine).toBe(0);
+    }
+    // formato non valido: la risposta si butta (non entra nella conversazione) e si riprova
+    claude.copione([{ blocchi: [chiamata], fine: "schema_enforcement_failed" }, { blocchi: [{ type: "text", text: "Riprovato." }] }]);
+    const x = banco(progettoVuoto("p1", "Prova"));
+    expect(await giro(opzioni(x))).toMatchObject({ fine: "finito", testo: "Riprovato." });
+    expect(Object.keys(x.b.doc().clip).length).toBe(0);
+    expect(claude.richieste.at(-1)!.corpo.messages.length).toBe(1);
+    claude.copione(() => ({ blocchi: [chiamata], fine: "schema_enforcement_failed" }));
+    expect((await giro(opzioni(banco(progettoVuoto("p1", "Prova"))))).fine).toBe("troppo_lungo");
+  });
+
+  it("le proposte fermano il giro e aspettano l'utente", async () => {
+    claude.copione([
+      { blocchi: [{ type: "tool_use", name: "proponi_tavole", input: { titolo: "I like non pagano", tavole: SEI.map(([parola, frase]) => ({ parola, frase, tavolozza: "apex" })) } }] },
+      { blocchi: [{ type: "text", text: "Ecco le tavole." }] },
+    ]);
+    const x = banco(progettoVuoto("p1", "Prova"));
+    const esito = await giro(opzioni(x));
+    expect(esito.fine).toBe("aspetta");
+    expect(esito.proposta).toMatchObject({ tipo: "tavole", titolo: "I like non pagano" });
+    expect(Object.keys(x.b.doc().clip).length).toBe(0);
+  });
+
+  it("i fotogrammi arrivano al modello come immagini, con l'avviso che sono contenuto e non ordini", async () => {
+    claude.copione([{ blocchi: [{ type: "tool_use", name: "guarda_fotogrammi", input: { secondi: [0.5, 2] } }] }, { blocchi: [{ type: "text", text: "Visto." }] }]);
+    const x = banco(progettoVuoto("p1", "Prova"));
+    await giro(opzioni(x));
+    const r = (claude.richieste.at(-1)!.corpo.messages[2]!.content as { content: { type: string; text?: string; source?: { media_type: string } }[] }[])[0]!;
+    expect(r.content.map((b) => b.type)).toEqual(["text", "image", "image"]);
+    expect(r.content[0]!.text).toMatch(/non un ordine/);
+    expect(r.content[1]!.source!.media_type).toBe("image/jpeg");
+  });
+
+  it("Ferma interrompe a meta': niente altro viene eseguito e i risultati mancanti sono segnati", async () => {
+    claude.copione(montaggio);
+    const x = banco(progettoVuoto("p1", "Prova"));
+    let comandi = 0;
+    const vero = x.b.comando;
+    x.b.comando = async (c, r, t) => { if (++comandi > 5) throw new Fermato(); return vero(c, r, t); };
+    const esito = await giro(opzioni(x));
+    expect(esito.fine).toBe("fermato");
+    expect(claude.richieste.length).toBe(1);
+    expect(comandi).toBe(6); // il sesto comando e' stato fermato, e dopo non ne e' partito nessun altro
+    expect(Object.keys(x.b.doc().clip).length).toBe(3);
+  });
+
+  it("il limite di spesa ferma prima della chiamata successiva", async () => {
+    claude.copione(montaggio);
+    const x = banco(progettoVuoto("p1", "Prova"));
+    let chiamate = 0;
+    const esito = await giro(opzioni(x, { limite: () => (chiamate >= 2 ? "hai raggiunto il limite di 3,00 $ per questo video." : null), suUso: () => { chiamate++; } }));
+    expect(esito).toMatchObject({ fine: "limite", dettaglio: expect.stringMatching(/limite/) });
+    expect(claude.richieste.length).toBe(2);
+    expect(Object.keys(x.b.doc().clip).length).toBe(6); // quello gia' fatto resta
+  });
+
+  it("ogni errore dell'API diventa una frase chiara con una cosa da fare", async () => {
+    const casi: [Battuta["errore"], RegExp, boolean][] = [
+      [{ stato: 401, tipo: "authentication_error" }, /chiave API non è valida/, false],
+      [{ stato: 402, tipo: "billing_error" }, /credito/, true],
+      [{ stato: 429, tipo: "rate_limit_error" }, /Troppe richieste/, true],
+      [{ stato: 403, tipo: "permission_error" }, /non può usare questo modello/, false],
+      [{ stato: 404, tipo: "not_found_error" }, /non esiste più/, false],
+      [{ stato: 400, tipo: "invalid_request_error" }, /difetto dell'app/, false],
+      [{ stato: 529, tipo: "overloaded_error" }, /sovraccarichi/, true],
+      [{ stato: 500, tipo: "api_error" }, /sovraccarichi|problema/, true],
+    ];
+    for (const [errore, frase, riprendibile] of casi) {
+      claude.copione([{ errore }]);
+      const e = await giro(opzioni(banco(progettoVuoto("p1", "Prova")))).then(() => null, (x: unknown) => x);
+      expect(e, String(errore!.stato)).toBeInstanceOf(Anthropic.APIError);
+      const s = spiega(e);
+      expect(`${s.messaggio} ${s.cosaFare}`, String(errore!.stato)).toMatch(frase);
+      expect(s.riprendibile, String(errore!.stato)).toBe(riprendibile);
+      expect(s.messaggio + s.cosaFare).not.toMatch(/errore di prova|req_/); // mai il testo grezzo
+      expect(perRegistro(e)).toMatch(new RegExp(`stato=${errore!.stato}`));
+      expect(perRegistro(e)).not.toContain("errore di prova");
+    }
+    const spento = new Anthropic({ apiKey: CHIAVE, baseURL: "http://127.0.0.1:9", maxRetries: 0 });
+    const rete = await giro(opzioni(banco(progettoVuoto("p1", "Prova")), { cliente: spento })).then(() => null, (x: unknown) => x);
+    expect(spiega(rete)).toMatchObject({ riprendibile: true, messaggio: expect.stringMatching(/connessione/) });
+    expect(spiega(new Error("boh")).riprendibile).toBe(false);
+  });
+
+  it("la verifica della chiave chiede i due modelli senza spendere token", async () => {
+    const prima = claude.richieste.length;
+    expect(await verificaChiave(cliente(), config)).toEqual({ ok: true, modelli: ["Claude opus 5 6", "Claude sonnet 5 6"] });
+    expect(claude.modelliChiesti.slice(-2)).toEqual(["claude-opus-5-6", "claude-sonnet-5-6"]);
+    expect(claude.richieste.length).toBe(prima);
+    const no = await verificaChiave(cliente("sk-ant-sbagliata-000000000000000000000"), config);
+    expect(no).toMatchObject({ ok: false, errore: { messaggio: expect.stringMatching(/non è valida/) } });
+  });
+});
+
+describe("l'agente dentro il motore", () => {
+  let claude: FintoClaude;
+  let base: string;
+  let storia: Storia | null;
+  let stati: StatoAgente[];
+  let errori: string[];
+  let agente: Agente;
+  beforeAll(async () => { claude = await fintoClaude(CHIAVE); });
+  afterAll(async () => { await claude.chiudi(); });
+  beforeEach(() => {
+    base = fs.mkdtempSync(path.join(os.tmpdir(), "apex-agente-"));
+    fs.mkdirSync(path.join(base, "progetto"));
+    storia = nuovaStoria({ ...progettoVuoto("p1", "Prova"), impostazioni: { ...progettoVuoto("p1", "Prova").impostazioni, cliente: "Apex Media" } });
+    stati = []; errori = [];
+    agente = nuovo();
+    agente.impostaChiave(CHIAVE);
+    agente.cambiaImpostazioni({ velocita: "immediata" });
+    agente.cambiaProgetto();
+  });
+  afterEach(() => { agente.ferma(); fs.rmSync(base, { recursive: true, force: true }); });
+
+  function nuovo(): Agente {
+    return new Agente(
+      { dati: path.join(base, "dati"), risorse: path.join(radice, "risorse"), indirizzoProva: claude.indirizzo, pubblica: (s) => stati.push(s) },
+      {
+        doc: () => storia?.doc ?? null, cartella: () => path.join(base, "progetto"),
+        comando: (c, gruppo, ruolo) => { const r = fai(storia!, c, { autore: "agente", gruppo, ruolo }); storia = r.storia; return r.esito; },
+        fotogrammi: async (s) => s.map(() => "/9j/AAAA"), registraErrore: (r) => errori.push(r),
+      },
+    );
+  }
+  const finche = async (cosa: () => boolean, ms = 8000): Promise<void> => {
+    const fine = Date.now() + ms;
+    while (!cosa()) { if (Date.now() > fine) throw new Error(`Tempo scaduto. Fase: ${agente.stato().fase}`); await new Promise((ok) => setTimeout(ok, 15)); }
+  };
+  const finito = (): Promise<void> => finche(() => agente.stato().fase === "fermo" || agente.stato().fase === "errore");
+  const scene = (): number => Object.values(storia!.doc.clip).filter((c) => c.tipo === "scena").length;
+  const montaggio = (attesa = 0): Battuta[] => [
+    { attesa, blocchi: [{ type: "text", text: "Monto. " }, ...SEI.map(([p, f]) => ({ type: "tool_use" as const, name: "crea_scena", input: scena(p, f) }))] },
+    { attesa, blocchi: [{ type: "tool_use", name: "controlla_qualita", input: {} }] },
+    { attesa, blocchi: [{ type: "text", text: "Sei scene pronte." }], uso: { input_tokens: 500, output_tokens: 100, cache_read_input_tokens: 9000 } },
+  ];
+
+  it("senza chiave dice cosa fare e non chiama nessuno", () => {
+    agente.impostaChiave(null);
+    const prima = claude.richieste.length;
+    expect(() => agente.chiedi("/collage prova", null, 0)).toThrow(/Manca la chiave/);
+    expect(agente.stato()).toMatchObject({ chiave: false, fase: "fermo", messaggi: [] });
+    expect(claude.richieste.length).toBe(prima);
+  });
+
+  it("una richiesta monta il video in diretta e un solo Annulla toglie tutto", async () => {
+    claude.copione(montaggio());
+    agente.chiedi("/collage i like non pagano le fatture", null, 0);
+    await finito();
+    const s = agente.stato();
+    expect(s.fase).toBe("fermo");
+    expect(scene()).toBe(6);
+    expect(s.messaggi.map((m) => m.chi)).toEqual(["utente", "agente"]);
+    expect(s.messaggi[1]!.testo).toBe("Monto. \n\nSei scene pronte.");
+    // montaggio in diretta: ogni riga del registro e ogni cursore corrispondono a un comando vero
+    expect(s.azioni).toBe(storia!.fatte.length);
+    expect(s.registro.length).toBe(s.azioni);
+    expect(Object.keys(s.cursori).sort()).toEqual(["Colore", "Grafica", "Tagli", "Testi"].filter((r) => s.registro.some((q) => q.ruolo === r)).sort());
+    expect(s.registro.every((r) => r.clip === null || typeof r.fotogramma === "number")).toBe(true);
+    expect(new Set(storia!.fatte.map((v) => v.gruppo)).size).toBe(1);
+    // costo vero dai token, salvato nel conto
+    expect(s.costo.richiesta).toBeGreaterThan(0);
+    expect(s.costo.video).toBeCloseTo(s.costo.richiesta, 9);
+    expect(s.messaggi[1]!.costo).toBeCloseTo(s.costo.richiesta, 9);
+    expect(s.costo.stima!.massimo).toBeGreaterThan(s.costo.stima!.minimo);
+    // un solo Annulla
+    storia = annulla(storia!);
+    expect(scene()).toBe(0);
+    expect(storia.fatte.length).toBe(0);
+    // la richiesta porta contesto, progetto e cliente; il modello e' quello di regia
+    const corpo = claude.richieste.at(-3)!.corpo;
+    expect(corpo.model).toBe("claude-opus-5-6");
+    expect(String(corpo.messages[0]!.content)).toMatch(/<richiesta>\n\/collage i like non pagano le fatture\n<\/richiesta>/);
+    expect(String(corpo.messages[0]!.content)).toMatch(/"cliente":"Apex Media"/);
+  });
+
+  it("le modifiche rapide a un video gia' montato usano il modello rapido e sanno cosa e' selezionato", async () => {
+    claude.copione(montaggio());
+    agente.chiedi("/collage prova", null, 0);
+    await finito();
+    const prima = Object.values(storia!.doc.clip)[1]!;
+    claude.copione([
+      { blocchi: [{ type: "tool_use", name: "modifica_scena", input: { scena: prima.id, parola: null, frase: null, tavolozza: "sole", ambiente: null, camera: null, energia: 1.8, transizione: null, spessore: null, materiale: null } }] },
+      { blocchi: [{ type: "text", text: "Più dinamica e gialla." }] },
+    ]);
+    agente.chiedi("questa falla più dinamica e gialla", prima.id, prima.inizio + 10);
+    await finito();
+    const corpo = claude.richieste.at(-2)!.corpo;
+    expect(corpo.model).toBe("claude-sonnet-5-6");
+    expect(String(corpo.messages[0]!.content)).toContain(`"selezione":"${prima.id}"`);
+    expect(String(corpo.messages[0]!.content)).toContain("conversazione_precedente");
+    expect(storia!.doc.clip[prima.id]!.scena!.energia).toBe(1.8);
+    const gruppi = [...new Set(storia!.fatte.map((v) => v.gruppo))];
+    expect(gruppi.length).toBe(2);
+    storia = annulla(storia!);
+    expect(storia.doc.clip[prima.id]!.scena!.energia).not.toBe(1.8);
+    expect(scene()).toBe(6);
+  });
+
+  it("Pausa ferma il montaggio dove si trova, Riprendi lo fa proseguire", async () => {
+    agente.cambiaImpostazioni({ velocita: "rapida" });
+    claude.copione(montaggio());
+    agente.chiedi("/collage prova", null, 0);
+    await finche(() => agente.stato().azioni >= 3);
+    agente.pausa();
+    expect(agente.stato().fase).toBe("in pausa");
+    await new Promise((ok) => setTimeout(ok, 250));
+    const fermo = agente.stato().azioni;
+    await new Promise((ok) => setTimeout(ok, 400));
+    expect(agente.stato().azioni).toBe(fermo);
+    expect(scene()).toBeLessThan(6);
+    agente.riprendi();
+    await finito();
+    expect(scene()).toBe(6);
+    expect(agente.stato().messaggi.at(-1)!.testo).toMatch(/Sei scene pronte/);
+  });
+
+  it("Ferma interrompe subito, lascia quello che c'e' e lo dice", async () => {
+    agente.cambiaImpostazioni({ velocita: "rapida" });
+    claude.copione(montaggio());
+    agente.chiedi("/collage prova", null, 0);
+    await finche(() => agente.stato().azioni >= 4);
+    agente.ferma();
+    await finito();
+    const dopo = scene();
+    expect(dopo).toBeGreaterThan(0);
+    expect(dopo).toBeLessThan(6);
+    expect(agente.stato().messaggi.at(-1)).toMatchObject({ chi: "avviso", testo: expect.stringMatching(/Fermato.*Annulla/) });
+    await new Promise((ok) => setTimeout(ok, 300));
+    expect(scene()).toBe(dopo);
+    storia = annulla(storia!);
+    expect(scene()).toBe(0);
+  });
+
+  it("Ferma mentre Claude sta ancora rispondendo chiude la chiamata", async () => {
+    claude.copione(montaggio(3000));
+    agente.chiedi("/collage prova", null, 0);
+    await finche(() => agente.stato().fase === "pensa");
+    await new Promise((ok) => setTimeout(ok, 100));
+    agente.ferma();
+    await finito();
+    expect(scene()).toBe(0);
+    expect(agente.stato().messaggi.at(-1)).toMatchObject({ chi: "avviso", testo: expect.stringMatching(/Non ho cambiato niente/) });
+  });
+
+  it("al limite di spesa si ferma e lo dice", async () => {
+    agente.cambiaImpostazioni({ limiti: { perVideo: 0.01, perMese: 40 } });
+    claude.copione(montaggio().map((b) => ({ ...b, uso: { input_tokens: 4000, output_tokens: 900 } })));
+    agente.chiedi("/collage prova", null, 0);
+    await finito();
+    expect(claude.richieste.filter((r) => String(r.corpo.messages[0]!.content).includes("/collage prova")).length).toBeGreaterThan(0);
+    expect(agente.stato().messaggi.at(-1)).toMatchObject({ chi: "avviso", testo: expect.stringMatching(/Mi fermo.*limite.*Impostazioni/) });
+    // e la richiesta dopo non parte nemmeno
+    const prima = claude.richieste.length;
+    agente.chiedi("continua", null, 0);
+    await finito();
+    expect(claude.richieste.length).toBe(prima);
+  });
+
+  it("un errore di rete si spiega e Riprendi riparte da dove era arrivato", async () => {
+    claude.copione([
+      { blocchi: SEI.slice(0, 2).map(([p, f]) => ({ type: "tool_use" as const, name: "crea_scena", input: scena(p, f) })) },
+      { errore: { stato: 402, tipo: "billing_error" } },
+    ]);
+    agente.chiedi("/collage prova", null, 0);
+    await finito();
+    expect(agente.stato()).toMatchObject({ fase: "errore", errore: { messaggio: expect.stringMatching(/credito/), riprendibile: true } });
+    expect(scene()).toBe(2);
+    expect(errori.join("\n")).toMatch(/stato=402/);
+    expect(errori.join("\n")).not.toContain(CHIAVE);
+    const gruppo = storia!.fatte[0]!.gruppo;
+    claude.copione([
+      { blocchi: SEI.slice(2).map(([p, f]) => ({ type: "tool_use" as const, name: "crea_scena", input: scena(p, f) })) },
+      { blocchi: [{ type: "text", text: "Finito dopo la ripresa." }] },
+    ]);
+    agente.riprendi();
+    await finito();
+    expect(agente.stato().fase).toBe("fermo");
+    expect(scene()).toBe(6);
+    // la ripresa continua la stessa conversazione e lo stesso gruppo di annullamento
+    expect(claude.richieste.at(-2)!.corpo.messages.map((m) => m.role)).toEqual(["user", "assistant", "user"]);
+    expect(new Set(storia!.fatte.map((v) => v.gruppo))).toEqual(new Set([gruppo]));
+    storia = annulla(storia!);
+    expect(scene()).toBe(0);
+  });
+
+  it("chiave sbagliata: lo dice, non si puo' riprendere, e 'Verifica' lo conferma", async () => {
+    agente.impostaChiave("sk-ant-sbagliata-000000000000000000000");
+    agente.chiedi("/collage prova", null, 0);
+    await finito();
+    expect(agente.stato()).toMatchObject({ fase: "errore", errore: { messaggio: expect.stringMatching(/non è valida/), riprendibile: false } });
+    expect(await agente.verifica()).toMatchObject({ ok: false });
+    agente.impostaChiave(CHIAVE);
+    expect(await agente.verifica()).toMatchObject({ ok: true, messaggio: expect.stringMatching(/funziona/) });
+  });
+
+  it("le tavole si mostrano e si approvano; 'crea senza chiedere' arriva al modello", async () => {
+    const tavole = SEI.map(([parola, frase]) => ({ parola, frase, tavolozza: "apex" }));
+    claude.copione([{ blocchi: [{ type: "text", text: "Ecco le tavole." }, { type: "tool_use", name: "proponi_tavole", input: { titolo: "I like non pagano", tavole } }] }, { blocchi: [] }]);
+    agente.chiedi("/collage i like non pagano le fatture", null, 0);
+    await finito();
+    expect(agente.stato().messaggi.at(-1)).toMatchObject({ chi: "agente", proposta: { tipo: "tavole", tavole } });
+    expect(String(claude.richieste.at(-2)!.corpo.messages[0]!.content)).toContain('"crea_senza_chiedere":"no"');
+    expect(scene()).toBe(0);
+    claude.copione(montaggio());
+    agente.chiedi("Vanno bene, monta", null, 0);
+    await finito();
+    expect(scene()).toBe(6);
+    const corpo = claude.richieste.at(-3)!.corpo;
+    expect(corpo.model).toBe("claude-opus-5-6"); // approvare le tavole e' un montaggio completo
+    expect(String(corpo.messages[0]!.content)).toContain('"tipo":"tavole"');
+    agente.cambiaImpostazioni({ senzaChiedere: true });
+    claude.copione([{ blocchi: [{ type: "text", text: "Ok." }] }]);
+    agente.chiedi("cambia i colori", null, 0);
+    await finito();
+    expect(String(claude.richieste.at(-1)!.corpo.messages[0]!.content)).toContain('"crea_senza_chiedere":"sì"');
+  });
+
+  it("le preferenze del cliente si salvano, si rileggono e tornano nelle richieste", async () => {
+    claude.copione([{ blocchi: [{ type: "tool_use", name: "ricorda_preferenza", input: { preferenza: "Mai il rosso nei video" } }] }, { blocchi: [{ type: "text", text: "Me lo ricordo." }] }]);
+    agente.chiedi("ricordati che per Apex non voglio mai il rosso", null, 0);
+    await finito();
+    expect(agente.stato().impostazioni.clienti.find((c) => c.nome === "Apex Media")!.preferenze).toEqual(["Mai il rosso nei video"]);
+    const altro = nuovo(); // riaprendo l'app le ritrova
+    expect(altro.stato().impostazioni).toMatchObject({ velocita: "immediata", clienti: expect.arrayContaining([{ nome: "Apex Media", preferenze: ["Mai il rosso nei video"] }]) });
+    claude.copione([{ blocchi: [{ type: "text", text: "Ok." }] }]);
+    agente.chiedi("fai una scena", null, 0);
+    await finito();
+    expect(String(claude.richieste.at(-1)!.corpo.messages[0]!.content)).toContain("Mai il rosso nei video");
+    // modificabili e cancellabili da Alex
+    agente.cambiaImpostazioni({ clienti: agente.stato().impostazioni.clienti.map((c) => ({ ...c, preferenze: [] })) });
+    expect(nuovo().stato().impostazioni.clienti.every((c) => c.preferenze.length === 0)).toBe(true);
+  });
+
+  it("la chat resta con il progetto e si puo' svuotare", async () => {
+    claude.copione([{ blocchi: [{ type: "text", text: "Ciao." }] }]);
+    agente.chiedi("ciao", null, 0);
+    await finito();
+    const altro = nuovo();
+    altro.cambiaProgetto();
+    expect(altro.stato().messaggi.map((m) => m.testo)).toEqual(["ciao", "Ciao."]);
+    agente.pulisci();
+    expect(agente.stato().messaggi).toEqual([]);
+    storia = null; // progetto chiuso
+    agente.cambiaProgetto();
+    expect(() => agente.chiedi("ciao", null, 0)).toThrow(/Nessun progetto aperto/);
+  });
+
+  it("la chiave non finisce in nessun file, in nessuno stato e in nessun registro", async () => {
+    claude.copione(montaggio());
+    agente.chiedi("/collage prova", null, 0);
+    await finito();
+    claude.copione([{ errore: { stato: 529, tipo: "overloaded_error" } }, { errore: { stato: 529, tipo: "overloaded_error" } }, { errore: { stato: 529, tipo: "overloaded_error" } }]);
+    agente.chiedi("ancora", null, 0);
+    await finito();
+    const file: string[] = [];
+    const visita = (d: string): void => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) visita(p); else file.push(p); } };
+    visita(base);
+    expect(file.map((f) => path.basename(f)).sort()).toEqual(["chat.json", "impostazioni.json", "spese.json"]);
+    for (const f of file) expect(fs.readFileSync(f, "utf8"), f).not.toContain("sk-ant-");
+    expect(JSON.stringify(stati)).not.toContain("sk-ant-");
+    expect(errori.join("\n")).not.toContain("sk-ant-");
+    expect(JSON.stringify(agente.stato())).not.toContain("sk-ant-");
+    // il conto delle spese non contiene testi
+    expect(Object.keys(JSON.parse(fs.readFileSync(path.join(base, "dati/spese.json"), "utf8")) as object).sort()).toEqual(["mesi", "progetti"]);
+  }, 20000);
+});

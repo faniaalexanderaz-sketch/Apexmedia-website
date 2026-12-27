@@ -37,6 +37,8 @@ export const Comando = z.discriminatedUnion("tipo", [
   z.object({ tipo: z.literal("aggiungi_elemento_scena"), clip: id, elemento: ElementoScena.omit({ id: true }) }),
   z.object({ tipo: z.literal("imposta_elemento_scena"), clip: id, elemento: id, modifiche: ElementoScena.omit({ id: true, tipo: true }).partial() }),
   z.object({ tipo: z.literal("rimuovi_elemento_scena"), clip: id, elemento: id }),
+  /** Rimette in fila le scene, una attaccata all'altra, nell'ordine e con le durate date. Un passo solo. */
+  z.object({ tipo: z.literal("disponi_scene"), scene: z.array(z.object({ clip: id, durata: z.int().min(1) })).min(1).max(80), da: fot.optional() }),
   z.object({ tipo: z.literal("imposta_volume"), clip: id, volume: z.number().min(0).max(2) }),
   z.object({ tipo: z.literal("rinomina_clip"), clip: id, nome: z.string().max(120) }),
   z.object({ tipo: z.literal("imposta_chiavi"), clip: id, proprieta: ProprietaAnimabile, chiavi: z.array(Chiave).max(200) }),
@@ -261,6 +263,21 @@ function applica(doc: Progetto, cmd: Comando, autore: Autore, creati: string[], 
       if (i < 0) throw new ErroreComando(`L'elemento ${cmd.elemento} non esiste in questa scena.`);
       c.scena!.elementi.splice(i, 1);
       toccati.push(c.id);
+      return;
+    }
+    case "disponi_scene": {
+      const visti = new Set<string>();
+      let t = cmd.da ?? 0;
+      for (const voce of cmd.scene) {
+        const c = clipDi(doc, voce.clip);
+        verificaPermesso(doc, c, autore);
+        if (!c.scena) throw new ErroreComando(`La clip ${voce.clip} non è una scena.`);
+        if (visti.has(c.id)) throw new ErroreComando(`La scena ${voce.clip} compare due volte.`);
+        visti.add(c.id);
+        c.inizio = t; c.durata = voce.durata;
+        t += voce.durata;
+        toccati.push(c.id);
+      }
       return;
     }
     case "imposta_volume": {

@@ -16,6 +16,12 @@ const apex = {
     ipcRenderer.on("apex:menu", g);
     return () => ipcRenderer.removeListener("apex:menu", g);
   },
+  /** La chiave si puo' solo consegnare, togliere o chiedere se c'e'. Non esiste un modo per rileggerla. */
+  chiave: {
+    salva: (chiave: string): Promise<unknown> => ipcRenderer.invoke("apex:chiave", { azione: "salva", chiave }),
+    rimuovi: (): Promise<unknown> => ipcRenderer.invoke("apex:chiave", { azione: "rimuovi" }),
+    stato: (): Promise<unknown> => ipcRenderer.invoke("apex:chiave", { azione: "stato" }),
+  },
   scegliFile: (): Promise<unknown> => ipcRenderer.invoke("apex:scegli-file"),
   percorsoDi: (file: File): string => webUtils.getPathForFile(file),
   mostraNelFinder: (percorso: string): Promise<unknown> => ipcRenderer.invoke("apex:mostra", percorso),

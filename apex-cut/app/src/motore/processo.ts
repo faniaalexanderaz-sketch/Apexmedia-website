@@ -10,7 +10,9 @@ delete process.env["APEX_CUT_MOTORE"];
 const motore = new Motore({ ...conf, invia: (evento) => porta.postMessage({ evento }) });
 
 porta.on("message", (e) => {
-  const m = e.data as { id?: unknown; richiesta?: unknown; domanda?: unknown };
+  const m = e.data as { id?: unknown; richiesta?: unknown; domanda?: unknown; chiave?: unknown };
+  // la chiave arriva solo dal processo principale, su un messaggio a parte: non passa mai dalla finestra ne' dai log
+  if (m && "chiave" in m) return void motore.agente.impostaChiave(typeof m.chiave === "string" ? m.chiave : null);
   if (typeof m?.id !== "number") return;
   if (m.domanda === "errori") return void porta.postMessage({ id: m.id, risposta: { ok: true, dati: motore.registroErrori.slice(-50) } });
   void motore.gestisci(m.richiesta).then((risposta) => porta.postMessage({ id: m.id, risposta }));

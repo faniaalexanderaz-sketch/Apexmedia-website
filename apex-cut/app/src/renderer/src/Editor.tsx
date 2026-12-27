@@ -1,5 +1,6 @@
 // La sala di montaggio: libreria a sinistra, anteprima al centro, proprieta' a destra, timeline sotto.
 import { useEffect } from "react";
+import { Agente } from "./Agente";
 import { Anteprima } from "./Anteprima";
 import { Icona } from "./Icona";
 import { Ispettore } from "./Ispettore";
@@ -34,6 +35,7 @@ function Lavori() {
   const lavori = useStato((s) => s.lavori);
   const spazio = useStato((s) => s.progetto!.spazio);
   const motoreAttivo = useStato((s) => s.motoreAttivo);
+  const presentazione = useStato((s) => s.presentazione);
   const esportazioni = lavori.filter((l) => l.tipo === "esportazione");
   const ultima = esportazioni[esportazioni.length - 1];
   return (
@@ -41,20 +43,20 @@ function Lavori() {
       {!motoreAttivo && <span className="stato-errore">Motore fermo</span>}
       {ultima && (ultima.stato === "in corso" || ultima.stato === "in coda") && (
         <span className="stato-lavoro">
-          Esporto {ultima.nome}… {Math.round(ultima.avanzamento * 100)}%
+          Esporto {presentazione ? "il video" : ultima.nome}… {Math.round(ultima.avanzamento * 100)}%
           <span className="barra"><i style={{ width: `${ultima.avanzamento * 100}%` }} /></span>
           <button className="tasto piccolo scuro" onClick={() => void annullaLavoro(ultima.id)}>Ferma</button>
         </span>
       )}
       {ultima && ultima.stato === "finito" && ultima.risultato && (
         <span className="stato-lavoro">
-          Esportato: {ultima.nome}
+          Esportato{presentazione ? "" : `: ${ultima.nome}`}
           <button className="tasto piccolo scuro" onClick={() => void window.apex.mostraNelFinder(ultima.risultato!)}><Icona nome="cartella" misura={14} /> Mostra nel Finder</button>
         </span>
       )}
       {ultima && ultima.stato === "annullato" && <span className="stato-lavoro">Esportazione fermata.</span>}
       <span className="stato-spazio">
-        Il progetto occupa {peso(spazio)}
+        {!presentazione && <>Il progetto occupa {peso(spazio)}</>}
         <button className="tasto piccolo scuro" onClick={() => void svuotaCache()} title="Cancella solo le copie leggere e i file temporanei. Originali e progetto restano.">Svuota cache</button>
         <button className="tasto piccolo scuro" onClick={() => void window.apex.copiaErrori().then(() => avvisa("Dettagli copiati.", "Incollali a Claude per farti aiutare. Non contengono chiavi né contenuti dei clienti.", "info"))}>Copia dettagli errore</button>
       </span>
@@ -67,6 +69,8 @@ export function Editor() {
   const puoAnnullare = useStato((s) => s.progetto!.puoAnnullare);
   const puoRipetere = useStato((s) => s.progetto!.puoRipetere);
   const esportaInCorso = useStato((s) => s.lavori.some((l) => l.tipo === "esportazione" && (l.stato === "in corso" || l.stato === "in coda")));
+  const modo = useStato((s) => s.modo);
+  const presentazione = useStato((s) => s.presentazione);
 
   useEffect(() => {
     const tasto = (e: KeyboardEvent) => {
@@ -97,21 +101,27 @@ export function Editor() {
   }, []);
 
   return (
-    <div className="editor">
+    <div className={`editor modo-${modo}${presentazione ? " presentazione" : ""}`}>
       <header className="barra-alta">
         <button className="tasto piccolo scuro" onClick={() => void chiudiProgetto()} title="Torna ai progetti"><Icona nome="casa" misura={14} /> Progetti</button>
         <h1 className="titolo-progetto">{nome}</h1>
         <span className="salvato" title="Ogni modifica viene salvata subito">Salvato</span>
         <div className="spazio" />
+        <div className="interruttore" role="group" aria-label="Modalità di lavoro">
+          <button aria-pressed={modo === "semplice"} onClick={() => useStato.setState({ modo: "semplice" })} title="Solo anteprima, agente e timeline">Semplice</button>
+          <button aria-pressed={modo === "studio"} onClick={() => useStato.setState({ modo: "studio" })} title="Anche libreria e proprietà: per ritoccare tutto a mano">Studio</button>
+        </div>
+        <button className={presentazione ? "tasto piccolo scuro accesa" : "tasto piccolo scuro"} aria-pressed={presentazione} onClick={() => useStato.setState({ presentazione: !presentazione })} title="Presentazione: nasconde costi, nomi dei file e dati dei clienti"><Icona nome="schermo" misura={14} /> Presentazione</button>
         <button className="tasto piccolo scuro" disabled={!puoAnnullare} onClick={() => void annulla()} title="Annulla (⌘Z)"><Icona nome="annulla" misura={14} /> Annulla</button>
         <button className="tasto piccolo scuro" disabled={!puoRipetere} onClick={() => void ripeti()} title="Ripeti (⇧⌘Z)"><Icona nome="ripeti" misura={14} /> Ripeti</button>
         <button className="tasto piccolo scuro" onClick={tagliaAllaTestina} title="Taglia alla testina la clip scelta; senza scelta, tutto quello che c'è sotto (S)"><Icona nome="forbici" misura={14} /> Taglia</button>
         <button className="tasto principale piccolo" disabled={esportaInCorso} onClick={() => void esporta()} title="Esporta il video (⌘E)"><Icona nome="esporta" misura={14} /> {esportaInCorso ? "Esporto…" : "Esporta"}</button>
       </header>
       <div className="banco">
-        <Libreria />
+        {modo === "studio" && <Libreria />}
         <Anteprima />
-        <Ispettore />
+        {modo === "studio" && <Ispettore />}
+        <Agente />
       </div>
       <Timeline />
       <Lavori />

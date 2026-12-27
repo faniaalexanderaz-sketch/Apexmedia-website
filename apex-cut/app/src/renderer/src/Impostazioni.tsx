@@ -1,0 +1,169 @@
+// Impostazioni: chiave API (si consegna e non si rilegge piu'), limiti di spesa, modo di lavorare, clienti.
+import { useEffect, useRef, useState } from "react";
+import { dollari } from "../../agente/costi";
+import type { Cliente } from "../../motore/agente";
+import { Icona } from "./Icona";
+import { cambiaImpostazioni, rimuoviChiave, salvaChiave, useStato, verificaChiave } from "./stato";
+
+function Chiave() {
+  const chiave = useStato((s) => s.chiave);
+  const [valore, setValore] = useState("");
+  const [esito, setEsito] = useState<{ ok: boolean; messaggio: string } | null>(null);
+  const [attesa, setAttesa] = useState(false);
+
+  async function salva(): Promise<void> {
+    if (!valore.trim() || attesa) return;
+    setAttesa(true);
+    const r = await salvaChiave(valore);
+    // la chiave esce subito dal campo: da qui in poi la finestra non la conosce piu'
+    if (r.ok) setValore("");
+    setEsito(r);
+    setAttesa(false);
+  }
+  async function verifica(): Promise<void> {
+    setAttesa(true);
+    setEsito({ ok: true, messaggio: "Controllo…" });
+    setEsito(await verificaChiave());
+    setAttesa(false);
+  }
+
+  return (
+    <section>
+      <h3>Chiave API di Claude</h3>
+      <p className={chiave?.presente ? "stato-chiave ok" : "stato-chiave"}>
+        {!chiave ? "…" : !chiave.presente ? "Nessuna chiave inserita. Senza chiave puoi montare a mano; l'agente resta spento."
+          : chiave.protetta ? "Chiave inserita, protetta dal Portachiavi del Mac." : "Chiave inserita, tenuta solo in memoria fino alla chiusura (su questo computer il Portachiavi non è disponibile)."}
+      </p>
+      <form className="riga-chiave" onSubmit={(e) => { e.preventDefault(); void salva(); }}>
+        <input type="password" autoComplete="off" spellCheck={false} value={valore} onChange={(e) => setValore(e.target.value)} placeholder={chiave?.presente ? "Incolla una chiave nuova per sostituirla" : "Incolla qui la chiave (inizia con sk-ant-)"} aria-label="Chiave API" />
+        <button type="submit" className="tasto principale piccolo" disabled={!valore.trim() || attesa}>Salva</button>
+      </form>
+      <div className="riga-tasti">
+        <button className="tasto piccolo scuro" disabled={!chiave?.presente || attesa} onClick={() => void verifica()}>Verifica che funzioni</button>
+        <button className="tasto piccolo scuro pericolo" disabled={!chiave?.presente || attesa} onClick={() => { void rimuoviChiave(); setEsito({ ok: true, messaggio: "Chiave rimossa da questo computer." }); }}>Rimuovi</button>
+      </div>
+      {esito && <p className={esito.ok ? "esito ok" : "esito errore"} role="status">{esito.messaggio}</p>}
+      <ul className="note">
+        <li>La chiave si crea su console.anthropic.com, sezione «API keys». Si paga a consumo, con il credito caricato lì.</li>
+        <li>Una volta salvata non si può più rileggere da qui: resta nel Portachiavi e non finisce nei progetti, nei registri o nei file.</li>
+        <li>Il modello principale (Opus 5.6) richiede che Anthropic conservi i dati delle richieste per 30 giorni.</li>
+        <li>Se il modello principale rifiuta una richiesta per le sue regole, risponde un modello di riserva scelto da Anthropic.</li>
+      </ul>
+    </section>
+  );
+}
+
+function Spesa() {
+  const a = useStato((s) => s.agente)!;
+  const [video, setVideo] = useState(String(a.impostazioni.limiti.perVideo));
+  const [mese, setMese] = useState(String(a.impostazioni.limiti.perMese));
+  const numero = (t: string, max: number): number | null => { const n = Number(t.replace(",", ".")); return Number.isFinite(n) && n >= 0 && n <= max ? n : null; };
+  const salva = (): void => {
+    const v = numero(video, 1000), m = numero(mese, 10000);
+    if (v === null || m === null) { setVideo(String(a.impostazioni.limiti.perVideo)); setMese(String(a.impostazioni.limiti.perMese)); return; }
+    if (v !== a.impostazioni.limiti.perVideo || m !== a.impostazioni.limiti.perMese) void cambiaImpostazioni({ limiti: { perVideo: v, perMese: m } });
+  };
+  return (
+    <section>
+      <h3>Limiti di spesa</h3>
+      <p>Quando un limite è raggiunto l'agente si ferma e te lo dice. Scrivi 0 per non avere limite.</p>
+      <div className="riga-limiti">
+        <label>Per ogni video<span><input inputMode="decimal" value={video} onChange={(e) => setVideo(e.target.value)} onBlur={salva} /> $</span></label>
+        <label>Al mese<span><input inputMode="decimal" value={mese} onChange={(e) => setMese(e.target.value)} onBlur={salva} /> $</span></label>
+      </div>
+      <p className="tenue">Speso questo mese: {dollari(a.costo.mese)}. I costi sono in dollari, calcolati dai consumi veri con i prezzi ufficiali di Anthropic verificati il {a.prezziVerificati.split("-").reverse().join("/")}.</p>
+    </section>
+  );
+}
+
+function Lavoro() {
+  const a = useStato((s) => s.agente)!;
+  const presentazione = useStato((s) => s.presentazione);
+  return (
+    <section>
+      <h3>Come lavora</h3>
+      <label className="riga-spunta">
+        <input type="checkbox" checked={a.impostazioni.senzaChiedere} onChange={(e) => void cambiaImpostazioni({ senzaChiedere: e.target.checked })} />
+        <span><strong>Crea senza chiedere</strong><small>Salta l'approvazione delle tavole e monta subito.</small></span>
+      </label>
+      <label className="riga-spunta">
+        <input type="checkbox" checked={presentazione} onChange={(e) => useStato.setState({ presentazione: e.target.checked })} />
+        <span><strong>Modalità Presentazione</strong><small>Nasconde costi, nomi dei file e dati dei clienti: per mostrare l'app a qualcuno.</small></span>
+      </label>
+    </section>
+  );
+}
+
+function Clienti() {
+  const clienti = useStato((s) => s.agente!.impostazioni.clienti);
+  const [nuovo, setNuovo] = useState("");
+  const [nota, setNota] = useState<Record<string, string>>({});
+  const salva = (c: Cliente[]): void => void cambiaImpostazioni({ clienti: c });
+  return (
+    <section>
+      <h3>Clienti e preferenze</h3>
+      <p>Quello che l'agente ricorda per ogni cliente. Puoi leggere, aggiungere e cancellare tutto.</p>
+      {clienti.map((c) => (
+        <div key={c.nome} className="cliente">
+          <div className="cliente-testa">
+            <strong>{c.nome}</strong>
+            <button className="tasto-icona" onClick={() => salva(clienti.filter((x) => x.nome !== c.nome))} title={`Togli ${c.nome} e le sue preferenze`} aria-label={`Togli il cliente ${c.nome}`}><Icona nome="cestino" misura={14} /></button>
+          </div>
+          {c.preferenze.length === 0 && <p className="tenue">Nessuna preferenza salvata.</p>}
+          <ul>
+            {c.preferenze.map((p, i) => (
+              <li key={i}><span>{p}</span><button className="tasto-icona" onClick={() => salva(clienti.map((x) => (x.nome === c.nome ? { ...x, preferenze: x.preferenze.filter((_, k) => k !== i) } : x)))} aria-label={`Cancella la preferenza: ${p}`}>×</button></li>
+            ))}
+          </ul>
+          <form onSubmit={(e) => {
+            e.preventDefault();
+            const t = (nota[c.nome] ?? "").trim();
+            if (!t) return;
+            salva(clienti.map((x) => (x.nome === c.nome ? { ...x, preferenze: [...x.preferenze, t.slice(0, 160)] } : x)));
+            setNota({ ...nota, [c.nome]: "" });
+          }}>
+            <input value={nota[c.nome] ?? ""} maxLength={160} onChange={(e) => setNota({ ...nota, [c.nome]: e.target.value })} placeholder="Aggiungi una preferenza (es. mai il rosso)" aria-label={`Nuova preferenza per ${c.nome}`} />
+            <button type="submit" className="tasto piccolo scuro" disabled={!(nota[c.nome] ?? "").trim()}>Aggiungi</button>
+          </form>
+        </div>
+      ))}
+      <form className="cliente-nuovo" onSubmit={(e) => {
+        e.preventDefault();
+        const n = nuovo.trim();
+        if (!n || clienti.some((c) => c.nome.toLowerCase() === n.toLowerCase())) return;
+        salva([...clienti, { nome: n, preferenze: [] }]);
+        setNuovo("");
+      }}>
+        <input value={nuovo} maxLength={60} onChange={(e) => setNuovo(e.target.value)} placeholder="Nome di un nuovo cliente" aria-label="Nome di un nuovo cliente" />
+        <button type="submit" className="tasto piccolo scuro" disabled={!nuovo.trim()}>Aggiungi cliente</button>
+      </form>
+    </section>
+  );
+}
+
+export function Impostazioni() {
+  const aperte = useStato((s) => s.impostazioniAperte);
+  const pronto = useStato((s) => s.agente !== null);
+  const finestra = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const el = finestra.current;
+    if (!el) return;
+    if (aperte && !el.open) el.showModal();
+    if (!aperte && el.open) el.close();
+  }, [aperte]);
+  return (
+    <dialog ref={finestra} className="impostazioni" aria-label="Impostazioni" onClose={() => useStato.setState({ impostazioniAperte: false })}
+      onPointerDown={(e) => { if (e.target === e.currentTarget) useStato.setState({ impostazioniAperte: false }); }}>
+      {aperte && (
+        <div className="impostazioni-dentro">
+          <header>
+            <h2>Impostazioni</h2>
+            <button className="tasto-icona" onClick={() => useStato.setState({ impostazioniAperte: false })} aria-label="Chiudi le impostazioni">×</button>
+          </header>
+          <Chiave />
+          {pronto && <><Spesa /><Lavoro /><Clienti /></>}
+        </div>
+      )}
+    </dialog>
+  );
+}

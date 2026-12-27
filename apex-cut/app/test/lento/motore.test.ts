@@ -20,7 +20,7 @@ const ok = async (r: unknown) => { const x = await motore.gestisci(r); if (!x.ok
 
 function nuovoMotore() {
   return new Motore({
-    cartellaProgetti: path.join(base, "Progetti è qui"), risorse: path.join(radice, "risorse"), gsap: require.resolve("gsap/dist/gsap.min.js"),
+    cartellaProgetti: path.join(base, "Progetti è qui"), dati: path.join(base, "dati"), risorse: path.join(radice, "risorse"), gsap: require.resolve("gsap/dist/gsap.min.js"),
     hyperframes: { programma: process.execPath, argomenti: [path.join(radice, "node_modules/hyperframes/bin/hyperframes.mjs")] },
     invia: (e) => eventi.push(e),
   });

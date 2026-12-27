@@ -84,6 +84,8 @@ export function Libreria() {
   const fps = useStato((s) => s.progetto!.doc.impostazioni.fps);
   const lavori = useStato((s) => s.lavori);
   const [sopra, setSopra] = useState(false);
+  const presentazione = useStato((s) => s.presentazione);
+  const NOMI = { video: "Video", audio: "Audio", immagine: "Immagine" } as const;
   const elenco = Object.values(media);
   const inCorso = lavori.filter((l) => l.tipo === "proxy" && (l.stato === "in coda" || l.stato === "in corso"));
 
@@ -109,17 +111,17 @@ export function Libreria() {
       <ul className="media-elenco">
         {inCorso.map((l) => (
           <li key={l.id} className="media-voce in-lavoro">
-            <div className="media-nome">{l.nome}</div>
+            <div className="media-nome">{presentazione ? "File in arrivo" : l.nome}</div>
             <div className="media-info">{l.stato === "in coda" ? "In attesa…" : `Preparo la copia leggera… ${Math.round(l.avanzamento * 100)}%`}</div>
             <div className="barra"><i style={{ width: `${l.avanzamento * 100}%` }} /></div>
             <button className="tasto-icona media-azione" onClick={() => void annullaLavoro(l.id)} title="Ferma l'importazione" aria-label={`Ferma l'importazione di ${l.nome}`}><Icona nome="chiudi" misura={14} /></button>
           </li>
         ))}
-        {elenco.map((m) => (
+        {elenco.map((m, i) => (
           <li key={m.id} className="media-voce">
             <span className="media-icona"><Icona nome={ICONA_TIPO[m.tipo]} /></span>
             <div className="media-testo">
-              <div className="media-nome" title={m.originale}>{m.nome}</div>
+              <div className="media-nome" title={presentazione ? undefined : m.originale}>{presentazione ? `${NOMI[m.tipo]} ${i + 1}` : m.nome}</div>
               <div className="media-info">{m.tipo === "immagine" ? `${m.larghezza}×${m.altezza}` : secondi(m.durata, fps)}{m.tipo === "video" ? ` · ${m.larghezza}×${m.altezza}` : ""}</div>
             </div>
             <button className="tasto-icona media-azione" onClick={() => void aggiungiAllaTimeline(m)} title="Aggiungi al montaggio, dalla testina" aria-label={`Aggiungi ${m.nome} al montaggio`}><Icona nome="piu" /></button>

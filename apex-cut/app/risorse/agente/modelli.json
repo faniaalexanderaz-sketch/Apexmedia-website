@@ -1,0 +1,14 @@
+{
+  "_nota": "Modelli e prezzi dell'agente. Prezzi in dollari per milione di token, presi dalla pagina ufficiale di Anthropic. Se cambiano, aggiorna qui i numeri e la data.",
+  "fonte": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "verificato": "2026-12-27",
+  "ruoli": {
+    "regia": { "modello": "claude-opus-5-6", "sforzo": "high", "maxToken": 16000 },
+    "rapido": { "modello": "claude-sonnet-5-6", "sforzo": "medium", "maxToken": 8000 }
+  },
+  "prezzi": {
+    "claude-opus-5-6": { "ingresso": 4, "uscita": 20, "scritturaCache": 5, "letturaCache": 0.2 },
+    "claude-sonnet-5-6": { "ingresso": 2, "uscita": 10, "scritturaCache": 2.5, "letturaCache": 0.1 }
+  },
+  "limiti": { "perVideo": 3, "perMese": 40 }
+}

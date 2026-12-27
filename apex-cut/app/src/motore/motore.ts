@@ -5,11 +5,14 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
+import { controlla } from "../agente/qualita";
+import type { RuoloCursore } from "../agente/strumenti";
 import { compila, type OpzioniCompila } from "../core/compila";
-import { ErroreComando } from "../core/comandi";
+import { ErroreComando, type Comando, type Esito } from "../core/comandi";
 import { Richiesta, type ErroreLeggibile, type Evento, type Lavoro, type Risposta, type Sistema, type StatoProgetto, type VoceElenco } from "../core/protocollo";
 import { progettoVuoto, type Media, type Progetto } from "../core/schema";
 import { annulla, fai, nuovaStoria, puoAnnullare, puoRipetere, ripeti, type Storia } from "../core/storia";
+import { Agente, ErroreAgenteLeggibile } from "./agente";
 import { apri, creaCartelle, ErroreArchivio, FILE_PROGETTO, salva, salvaVersione, spazioOccupato, svuotaCache } from "./archivio";
 import { creaProxy, ErroreMedia, haCodificaHardware, leggi, versione, type InfoMedia } from "./media";
 
@@ -22,6 +25,10 @@ export interface OpzioniMotore {
   gsap: string;
   /** Comando per lanciare la CLI di HyperFrames: [programma, ...argomenti]. */
   hyperframes: { programma: string; argomenti: string[]; ambiente?: Record<string, string> };
+  /** Cartella dei dati dell'app: impostazioni dell'agente e conto delle spese. Mai la chiave. */
+  dati: string;
+  /** Solo per le prove: finto server di Claude sul computer stesso. */
+  indirizzoProva?: string | null;
   invia: (evento: Evento) => void;
 }
 
@@ -39,6 +46,8 @@ const FONT_INCLUSI: OpzioniCompila["font"] = [
 
 function leggibile(e: unknown): ErroreLeggibile {
   if (e instanceof ErroreComando) return { messaggio: e.message, cosaFare: null };
+  if (e instanceof ErroreAgenteLeggibile) return { messaggio: e.message, cosaFare: e.cosaFare };
+  if (e instanceof ErroreFotogrammi) return { messaggio: e.message, cosaFare: null };
   if (e instanceof ErroreArchivio || e instanceof ErroreMedia) return { messaggio: e.message, cosaFare: e.cosaFare || null };
   return { messaggio: "Qualcosa non ha funzionato.", cosaFare: "Riprova. Se succede ancora, usa \"Copia dettagli errore\" nelle Impostazioni e incollali a Claude." };
 }
@@ -53,6 +62,11 @@ function copiaDiLavoro(origine: string, dest: string, nome: string): void {
     throw new ErroreMedia(`Non c'è abbastanza spazio per preparare "${nome}".`, `Servono circa ${(serve / 1e9 + 1).toFixed(1)} GB liberi. Libera spazio (Impostazioni → Svuota cache) e riprova.`);
   }
   fs.copyFileSync(origine, dest);
+}
+
+/** I fotogrammi chiesti dall'agente non sono arrivati. Il messaggio torna all'agente, che si regola. */
+export class ErroreFotogrammi extends Error {
+  constructor(messaggio: string) { super(messaggio); this.name = "ErroreFotogrammi"; }
 }
 
 export function nomeCartella(nome: string): string {
@@ -76,7 +90,25 @@ export class Motore {
   /** Ultimi errori, senza contenuti dei clienti: solo tipo di operazione e messaggio. */
   readonly registroErrori: string[] = [];
 
-  constructor(private readonly op: OpzioniMotore) {}
+  readonly agente: Agente;
+
+  constructor(private readonly op: OpzioniMotore) {
+    this.agente = new Agente(
+      { dati: op.dati, risorse: op.risorse, indirizzoProva: op.indirizzoProva ?? null, pubblica: (stato) => op.invia({ tipo: "agente", stato }) },
+      {
+        doc: () => this.storia?.doc ?? null,
+        cartella: () => this.cartella,
+        comando: (comando, gruppo, ruolo) => this.comandoAgente(comando, gruppo, ruolo),
+        fotogrammi: (secondi) => this.fotogrammi(secondi),
+        registraErrore: (riga) => this.annota(riga),
+      },
+    );
+  }
+
+  private annota(riga: string): void {
+    this.registroErrori.push(riga);
+    if (this.registroErrori.length > 100) this.registroErrori.shift();
+  }
 
   async avvia(): Promise<void> {
     fs.mkdirSync(this.op.cartellaProgetti, { recursive: true });
@@ -101,19 +133,27 @@ export class Motore {
         case "progetti.elenco": return { ok: true, dati: this.elenco() };
         case "progetti.nuovo": return { ok: true, dati: this.nuovo(r.nome, r) };
         case "progetti.apri": return { ok: true, dati: this.apri(r.cartella) };
-        case "progetti.chiudi": this.storia = null; this.cartella = ""; this.op.invia({ tipo: "stato", stato: null }); return { ok: true, dati: null };
+        case "progetti.chiudi": this.storia = null; this.cartella = ""; this.agente.cambiaProgetto(); this.op.invia({ tipo: "stato", stato: null }); return { ok: true, dati: null };
         case "comando": return { ok: true, dati: this.comando(r.comando, r.gruppo) };
         case "annulla": this.cambia(annulla(this.aperta())); return { ok: true, dati: null };
         case "ripeti": this.cambia(ripeti(this.aperta())); return { ok: true, dati: null };
         case "media.importa": return { ok: true, dati: this.importa(r.percorsi) };
         case "lavoro.annulla": this.fermi.get(r.lavoro)?.(); return { ok: true, dati: null };
         case "esporta": return { ok: true, dati: this.esporta() };
+        case "agente.stato": return { ok: true, dati: this.agente.stato() };
+        case "agente.chiedi": this.agente.chiedi(r.testo, r.selezione, r.fotogramma); return { ok: true, dati: null };
+        case "agente.pausa": this.agente.pausa(); return { ok: true, dati: null };
+        case "agente.riprendi": this.agente.riprendi(); return { ok: true, dati: null };
+        case "agente.ferma": this.agente.ferma(); return { ok: true, dati: null };
+        case "agente.pulisci": this.agente.pulisci(); return { ok: true, dati: null };
+        case "agente.verifica": return { ok: true, dati: await this.agente.verifica() };
+        case "agente.impostazioni": return { ok: true, dati: this.agente.cambiaImpostazioni(r.modifiche) };
+        case "controlla": return { ok: true, dati: controlla(this.aperta().doc) };
         case "cache.svuota": { this.aperta(); const liberati = svuotaCache(this.cartella); this.pubblica(); return { ok: true, dati: liberati }; }
       }
     } catch (e) {
       const err = leggibile(e);
-      this.registroErrori.push(`${r.tipo}: ${e instanceof Error ? `${e.name}: ${err.messaggio}` : "errore sconosciuto"}`);
-      if (this.registroErrori.length > 100) this.registroErrori.shift();
+      this.annota(`${r.tipo}: ${e instanceof Error ? `${e.name}: ${err.messaggio}` : "errore sconosciuto"}`);
       return { ok: false, errore: err };
     }
   }
@@ -136,7 +176,7 @@ export class Motore {
       .sort((a, b) => b.modificato - a.modificato);
   }
 
-  private nuovo(nome: string, scelte: { larghezza?: number; altezza?: number; secondi?: number } = {}): StatoProgetto {
+  private nuovo(nome: string, scelte: { larghezza?: number; altezza?: number; secondi?: number; cliente?: string | null } = {}): StatoProgetto {
     const base = nomeCartella(nome);
     let cartella = path.join(this.op.cartellaProgetti, base);
     for (let i = 2; fs.existsSync(cartella); i++) cartella = path.join(this.op.cartellaProgetti, `${base} ${i}`);
@@ -145,6 +185,7 @@ export class Motore {
     if (scelte.larghezza) doc.impostazioni.larghezza = scelte.larghezza;
     if (scelte.altezza) doc.impostazioni.altezza = scelte.altezza;
     if (scelte.secondi) doc.impostazioni.durata = Math.max(1, Math.round(scelte.secondi * doc.impostazioni.fps));
+    if (scelte.cliente) doc.impostazioni.cliente = scelte.cliente;
     salva(cartella, doc);
     return this.apri(cartella);
   }
@@ -157,7 +198,9 @@ export class Motore {
     this.avviso = esito.messaggio;
     this.dalUltimaVersione = 0;
     salvaVersione(cartella, esito.doc, this.etichetta());
-    return this.pubblica();
+    const stato = this.pubblica();
+    this.agente.cambiaProgetto();
+    return stato;
   }
 
   private etichetta(): string {
@@ -170,6 +213,13 @@ export class Motore {
     const { storia, esito } = fai(this.aperta(), comando, { autore: "utente", gruppo, quando: new Date().toISOString() });
     this.cambia(storia);
     return { creati: esito.creati };
+  }
+
+  /** Un comando dell'agente: stesso percorso dei miei, ma segnato come suo (rispetta le clip bloccate) e nel gruppo della richiesta. */
+  private comandoAgente(comando: Comando, gruppo: string, ruolo: RuoloCursore): Esito {
+    const { storia, esito } = fai(this.aperta(), comando, { autore: "agente", gruppo, ruolo, quando: new Date().toISOString() });
+    this.cambia(storia);
+    return esito;
   }
 
   /** Ogni cambiamento del documento passa di qui: salva subito, poi avvisa la finestra. */
@@ -332,32 +382,65 @@ export class Motore {
     } catch { res.statusCode = 500; res.end(); }
   }
 
+  /**
+   * Cartella di lavoro con la pagina e una copia di lavoro dei file veri. Su APFS la copia e' un "clone":
+   * istantanea e senza occupare spazio. Gli originali restano dove sono e nessuno li apre in scrittura.
+   */
+  private preparaCartella(doc: Progetto, dir: string): void {
+    fs.rmSync(dir, { recursive: true, force: true });
+    fs.mkdirSync(path.join(dir, "originali"), { recursive: true });
+    fs.mkdirSync(path.join(dir, "vendor"), { recursive: true });
+    fs.copyFileSync(this.op.gsap, path.join(dir, "vendor", "gsap.min.js"));
+    if (Object.values(doc.clip).some((c) => c.tipo === "scena")) {
+      const scena = path.join(this.op.risorse, "scena", "apex-scena.js");
+      if (!fs.existsSync(scena)) throw new ErroreMedia("Manca il motore delle scene.", "L'app non è stata preparata fino in fondo. Rilancia la preparazione (npm run build) e riprova.");
+      fs.copyFileSync(scena, path.join(dir, "vendor", "apex-scena.js"));
+    }
+    fs.cpSync(path.join(this.op.risorse, "font"), path.join(dir, "font"), { recursive: true });
+    const usati = new Set<string | undefined>(Object.values(doc.clip).flatMap((c) => [c.sorgente?.media, ...(c.scena?.elementi.map((e) => e.media ?? undefined) ?? [])]).filter(Boolean));
+    for (const m of Object.values(doc.media)) {
+      if (!usati.has(m.id)) continue;
+      if (!fs.existsSync(m.originale)) throw new ErroreMedia(`Non trovo più "${m.nome}".`, "Il file originale è stato spostato o il disco è scollegato. Rimettilo al suo posto e riprova.");
+      copiaDiLavoro(m.originale, path.join(dir, "originali", `${m.id}${path.extname(m.originale).toLowerCase()}`), m.nome);
+    }
+    fs.writeFileSync(path.join(dir, "index.html"), this.pagina(doc, "esportazione"));
+  }
+
+  /** Fotogrammi veri del video (gli stessi dell'esportazione), rimpiccioliti: e' cosi' che l'agente "guarda". */
+  private async fotogrammi(secondi: number[]): Promise<string[]> {
+    const doc = this.aperta().doc;
+    const dir = path.join(this.cartella, "cache", "fotogrammi");
+    const uscita = path.join(dir, "_scatti");
+    try {
+      try { this.preparaCartella(doc, dir); } catch (e) { throw new ErroreFotogrammi(e instanceof ErroreMedia ? e.message : "Non riesco a preparare i fotogrammi."); }
+      const { programma, argomenti, ambiente } = this.op.hyperframes;
+      const tempi = secondi.map((s) => Math.round(s * 1000) / 1000);
+      const lancia = (prog: string, arg: string[], env?: NodeJS.ProcessEnv): Promise<number | null> => new Promise((ok) => {
+        const f = spawn(prog, arg, { env, stdio: "ignore" });
+        const t = setTimeout(() => f.kill("SIGKILL"), 240_000);
+        f.on("close", (c) => { clearTimeout(t); ok(c); }); f.on("error", () => { clearTimeout(t); ok(-1); });
+      });
+      const codice = await lancia(programma, [...argomenti, "snapshot", dir, "--output", uscita, "--at", tempi.join(","), "--no-end", "--keep", "--timeout", "120000"], { ...process.env, ...ambiente, HYPERFRAMES_NO_TELEMETRY: "1" });
+      if (codice !== 0) throw new ErroreFotogrammi("Non sono riuscito a catturare i fotogrammi.");
+      const lato = doc.impostazioni.larghezza >= doc.impostazioni.altezza ? "scale=640:-2" : "scale=-2:640";
+      const immagini: string[] = [];
+      for (const t of tempi) {
+        const png = path.join(uscita, `at-${String(t)}s.png`), jpg = path.join(uscita, `at-${String(t)}s.jpg`);
+        if (!fs.existsSync(png) || (await lancia("ffmpeg", ["-v", "error", "-y", "-i", png, "-vf", lato, "-q:v", "5", jpg])) !== 0) throw new ErroreFotogrammi("Non sono riuscito a preparare i fotogrammi.");
+        immagini.push(fs.readFileSync(jpg).toString("base64"));
+      }
+      return immagini;
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  }
+
   private esporta(): { lavoro: string } {
     const s = this.aperta();
     const doc = s.doc, cartella = this.cartella;
     const nomeFile = `${nomeCartella(doc.nome).replace(/ /g, "-")}_${doc.impostazioni.larghezza}x${doc.impostazioni.altezza}_v${String(fs.readdirSync(path.join(cartella, "esportazioni")).filter((n) => n.endsWith(".mp4")).length + 1)}.mp4`;
     const l = this.nuovoLavoro("esportazione", nomeFile);
     this.accoda(l, async () => {
-      // cartella di lavoro con la pagina e una copia di lavoro dei file veri. Su APFS la copia e' un "clone":
-      // istantanea e senza occupare spazio. Gli originali restano dove sono e nessuno li apre in scrittura.
       const dir = path.join(cartella, "cache", "esporta");
-      fs.rmSync(dir, { recursive: true, force: true });
-      fs.mkdirSync(path.join(dir, "originali"), { recursive: true });
-      fs.mkdirSync(path.join(dir, "vendor"), { recursive: true });
-      fs.copyFileSync(this.op.gsap, path.join(dir, "vendor", "gsap.min.js"));
-      if (Object.values(doc.clip).some((c) => c.tipo === "scena")) {
-        const scena = path.join(this.op.risorse, "scena", "apex-scena.js");
-        if (!fs.existsSync(scena)) throw new ErroreMedia("Manca il motore delle scene.", "L'app non è stata preparata fino in fondo. Rilancia la preparazione (npm run build) e riprova.");
-        fs.copyFileSync(scena, path.join(dir, "vendor", "apex-scena.js"));
-      }
-      fs.cpSync(path.join(this.op.risorse, "font"), path.join(dir, "font"), { recursive: true });
-      const usati = new Set<string | undefined>(Object.values(doc.clip).flatMap((c) => [c.sorgente?.media, ...(c.scena?.elementi.map((e) => e.media ?? undefined) ?? [])]).filter(Boolean));
-      for (const m of Object.values(doc.media)) {
-        if (!usati.has(m.id)) continue;
-        if (!fs.existsSync(m.originale)) throw new ErroreMedia(`Non trovo più "${m.nome}".`, "Il file originale è stato spostato o il disco è scollegato. Rimettilo al suo posto e riprova l'esportazione.");
-        copiaDiLavoro(m.originale, path.join(dir, "originali", `${m.id}${path.extname(m.originale).toLowerCase()}`), m.nome);
-      }
-      fs.writeFileSync(path.join(dir, "index.html"), this.pagina(doc, "esportazione"));
+      this.preparaCartella(doc, dir);
       const uscita = path.join(cartella, "esportazioni", nomeFile);
       const parziale = `${uscita}.parziale.mp4`;
       const { programma, argomenti, ambiente } = this.op.hyperframes;

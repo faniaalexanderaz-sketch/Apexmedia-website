@@ -1,7 +1,9 @@
 // Stato della finestra. Il documento vero sta nel motore: qui arriva solo una copia da mostrare.
 import { create } from "zustand";
 import type { Comando } from "../../core/comandi";
+import type { Problema } from "../../agente/qualita";
 import type { Evento, Lavoro, Sistema, StatoProgetto, VoceElenco } from "../../core/protocollo";
+import type { Impostazioni, StatoAgente } from "../../motore/agente";
 import { chiedi, scegliFile } from "./ponte";
 
 export interface Avviso { testo: string; cosaFare: string | null; tipo: "errore" | "info"; n: number }
@@ -18,11 +20,25 @@ interface Stato {
   /** Pixel per fotogramma nella timeline. */
   zoom: number;
   avviso: Avviso | null;
+  /** Stato dell'agente, come lo manda il motore. */
+  agente: StatoAgente | null;
+  /** La chiave c'e'? E' protetta dal Portachiavi? La chiave in se' qui non arriva mai. */
+  chiave: StatoChiave | null;
+  impostazioniAperte: boolean;
+  /** Presentazione: nasconde costi, nomi dei file e dati dei clienti. */
+  presentazione: boolean;
+  /** Semplice: solo anteprima, agente e timeline. Studio: anche libreria e proprieta'. */
+  modo: "semplice" | "studio";
+  /** Esito dell'ultimo controllo di qualita' chiesto a mano. */
+  problemi: Problema[] | null;
 }
+
+export interface StatoChiave { presente: boolean; protetta: boolean }
 
 export const useStato = create<Stato>(() => ({
   sistema: null, elenco: [], progetto: null, lavori: [], motoreAttivo: true,
   selezione: null, fotogramma: 0, inRiproduzione: false, zoom: 4, avviso: null,
+  agente: null, chiave: null, impostazioniAperte: false, presentazione: false, modo: "semplice", problemi: null,
 }));
 
 const imposta = useStato.setState;
@@ -76,20 +92,72 @@ function adatta(durata: number): void {
   imposta({ zoom: Math.max(0.5, Math.min(20, larghezza / (durata * 1.05))), fotogramma: 0, selezione: null, inRiproduzione: false });
 }
 
+/** Un progetto con video o audio importati si apre in Studio; uno fatto di sole scene in Semplice. */
+const modoPer = (p: StatoProgetto): Stato["modo"] => (Object.keys(p.doc.media).length > 0 ? "studio" : "semplice");
+
 export async function apriProgetto(cartella: string): Promise<void> {
   const p = await esegui<StatoProgetto>({ tipo: "progetti.apri", cartella });
-  if (p) { imposta({ progetto: p }); adatta(p.doc.impostazioni.durata); if (p.avviso) avvisa(p.avviso, null, "info"); }
+  if (p) { imposta({ progetto: p, modo: modoPer(p), problemi: null }); adatta(p.doc.impostazioni.durata); if (p.avviso) avvisa(p.avviso, null, "info"); }
 }
 
-export async function nuovoProgetto(nome: string, larghezza: number, altezza: number, secondi: number): Promise<void> {
-  const p = await esegui<StatoProgetto>({ tipo: "progetti.nuovo", nome, larghezza, altezza, secondi });
-  if (p) { imposta({ progetto: p }); adatta(p.doc.impostazioni.durata); }
+export async function nuovoProgetto(nome: string, larghezza: number, altezza: number, secondi: number, cliente: string | null = null, modo: Stato["modo"] = "studio"): Promise<boolean> {
+  const p = await esegui<StatoProgetto>({ tipo: "progetti.nuovo", nome, larghezza, altezza, secondi, cliente });
+  if (p) { imposta({ progetto: p, modo, problemi: null }); adatta(p.doc.impostazioni.durata); }
+  return p !== null;
+}
+
+// ---------- agente ----------
+
+/** Manda una richiesta all'agente: sa cosa e' selezionato e dove sta la testina. */
+export async function chiediAgente(testo: string): Promise<boolean> {
+  const s = useStato.getState();
+  return (await esegui({ tipo: "agente.chiedi", testo, selezione: s.selezione, fotogramma: s.fotogramma })) !== null;
+}
+export const pausaAgente = (): Promise<unknown> => esegui({ tipo: "agente.pausa" });
+export const riprendiAgente = (): Promise<unknown> => esegui({ tipo: "agente.riprendi" });
+export const fermaAgente = (): Promise<unknown> => esegui({ tipo: "agente.ferma" });
+export const pulisciChat = (): Promise<unknown> => esegui({ tipo: "agente.pulisci" });
+export const cambiaImpostazioni = (modifiche: Partial<Impostazioni>): Promise<unknown> => esegui({ tipo: "agente.impostazioni", modifiche });
+
+export async function controllaVideo(): Promise<void> {
+  const p = await esegui<Problema[]>({ tipo: "controlla" });
+  if (p) imposta({ problemi: p });
+}
+
+export async function leggiChiave(): Promise<void> {
+  const r = (await window.apex.chiave.stato()) as { ok: boolean; dati?: StatoChiave };
+  if (r.ok && r.dati) imposta({ chiave: r.dati });
+}
+/** Consegna la chiave all'app. Da qui in poi la finestra non puo' piu' rileggerla. */
+export async function salvaChiave(chiave: string): Promise<{ ok: boolean; messaggio: string }> {
+  const r = (await window.apex.chiave.salva(chiave)) as { ok: boolean; dati?: StatoChiave; errore?: { messaggio: string; cosaFare: string | null } };
+  if (!r.ok || !r.dati) return { ok: false, messaggio: `${r.errore?.messaggio ?? "Non sono riuscito a salvare la chiave."} ${r.errore?.cosaFare ?? ""}`.trim() };
+  imposta({ chiave: r.dati });
+  return { ok: true, messaggio: r.dati.protetta ? "Chiave salvata e protetta dal Portachiavi." : "Chiave tenuta solo in memoria: su questo computer il Portachiavi non è disponibile, alla chiusura andrà reinserita." };
+}
+export async function rimuoviChiave(): Promise<void> {
+  const r = (await window.apex.chiave.rimuovi()) as { ok: boolean; dati?: StatoChiave };
+  if (r.ok && r.dati) imposta({ chiave: r.dati });
+}
+export async function verificaChiave(): Promise<{ ok: boolean; messaggio: string }> {
+  const r = await chiedi<{ ok: boolean; messaggio: string; cosaFare: string | null }>({ tipo: "agente.verifica" });
+  if (!r.ok) return { ok: false, messaggio: `${r.errore.messaggio} ${r.errore.cosaFare ?? ""}`.trim() };
+  return { ok: r.dati.ok, messaggio: `${r.dati.messaggio} ${r.dati.cosaFare ?? ""}`.trim() };
+}
+
+/** Va al punto di una riga del registro o di un problema: testina li' e clip scelta. */
+export function vaiAlPunto(clip: string | null, fotogramma: number): void {
+  const doc = useStato.getState().progetto?.doc;
+  if (!doc) return;
+  regia.pausa();
+  imposta({ selezione: clip && doc.clip[clip] ? clip : null });
+  vaiA(fotogramma);
 }
 
 export async function chiudiProgetto(): Promise<void> {
   regia.pausa();
   await esegui({ tipo: "progetti.chiudi" });
-  imposta({ progetto: null, selezione: null, fotogramma: 0, inRiproduzione: false, lavori: [] });
+  imposta({ progetto: null, selezione: null, fotogramma: 0, inRiproduzione: false, lavori: [], problemi: null });
   await aggiornaElenco();
 }
 
@@ -119,6 +187,15 @@ export function collega(): void {
         selezione: p && s.selezione && p.doc.clip[s.selezione] ? s.selezione : null,
         fotogramma: p ? Math.min(s.fotogramma, p.doc.impostazioni.durata - 1) : 0,
       });
+    } else if (e.tipo === "agente") {
+      const prima = useStato.getState().agente;
+      imposta({ agente: e.stato });
+      // a montaggio finito il video parte da solo dall'inizio (non dopo un Ferma, un errore o una proposta da approvare)
+      const lavorava = prima && (prima.fase === "monta" || prima.fase === "pensa");
+      const ultimo = e.stato.messaggi[e.stato.messaggi.length - 1];
+      if (lavorava && e.stato.fase === "fermo" && e.stato.azioni > 0 && ultimo?.chi === "agente" && !ultimo.proposta) {
+        window.setTimeout(() => { if (useStato.getState().progetto) { vaiA(0); regia.riproduci(); } }, 400);
+      }
     } else if (e.tipo === "lavori") {
       const prima = useStato.getState().lavori;
       for (const l of e.lavori) {
@@ -133,5 +210,7 @@ export function collega(): void {
     }
   });
   void esegui<Sistema>({ tipo: "sistema" }).then((s) => { if (s) imposta({ sistema: s }); });
+  void esegui<StatoAgente>({ tipo: "agente.stato" }).then((a) => { if (a && !useStato.getState().agente) imposta({ agente: a }); });
+  void leggiChiave();
   void aggiornaElenco();
 }

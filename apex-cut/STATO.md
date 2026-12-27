@@ -4,10 +4,45 @@ Aggiornato il 27 dicembre 2026. Se la sessione si interrompe, si riparte da qui.
 
 ## Dove siamo
 
-**Fase 2 (motore collage): fatta e provata nel contenitore Linux. Da provare sul Mac.**
-Vale l'ordine delle fasi dell'Aggiornamento 1 (in fondo a `SPEC.md`). Prossimo passo: Fase 3, l'agente.
+**Fase 3a (l'agente che monta): fatta e provata nel contenitore Linux con un finto Claude. Da provare sul Mac con la chiave vera.**
+Vale l'ordine delle fasi dell'Aggiornamento 1 (in fondo a `SPEC.md`). Prossimo passo: Fase 3b (voce, musica, loghi), poi Fase 4.
+
+**Due cose che non sono mai successe e vanno dette chiare:**
+1. Claude vero non è mai stato chiamato: nel contenitore non c'è una chiave. Tutte le prove dell'agente usano un finto Claude che risponde sullo stesso computer. Il primo video con Claude vero lo fa Alex.
+2. Niente è mai stato aperto su un Mac.
 
 ## Fatto e provato
+
+### Fase 3a: l'agente (`app/src/agente/`, `app/src/motore/agente.ts`, `app/src/renderer/src/Agente.tsx`)
+
+- **Da un'idea al video**: la schermata iniziale è un campo «Che video vuoi creare?» con formato, durata e cliente. «Crea il video» apre il progetto e passa l'idea all'agente. Restano «Monta a mano» e «Parti da un video girato».
+- **Comandi rapidi**: scrivendo `/` compaiono `/collage`, `/poster`, `/prodotto`, `/dati`, `/idee` (sia all'inizio sia nella chat). `/idee` propone 5 idee, ognuna con il tasto «Crea».
+- **Tavole da approvare**: prima di montare l'agente mostra le scene ferme (parola, frase, colori). «Approva e monta» fa partire il montaggio; oppure si scrive cosa cambiare. Con «Crea senza chiedere» (Impostazioni) salta questo passaggio.
+- **Montaggio in diretta**: la timeline si riempie mentre guardi. Cursori colorati con il nome del mestiere (Tagli, Testi, Grafica, Camera, Colore, Audio, Effetti sonori, Controllo) che si muovono solo quando la modifica è avvenuta davvero. Registro in diretta: un clic porta la timeline in quel punto. Barra di stato con fase, modifiche, tempo, costo. Pausa, Riprendi, Ferma sempre visibili. Velocità normale, rapida, immediata. Alla fine il video parte da solo.
+- **Modifiche a parole**: «più dinamico», «allungalo di 10 secondi», «cambia la parola della scena prima»… L'agente capisce «questa» e «qui» da selezione e testina. Una richiesta = un solo Annulla. Le clip bloccate non le tocca.
+- **Guarda il video**: l'agente chiede fotogrammi veri del montaggio (stessa strada dell'esportazione) e li guarda prima di dire «finito».
+- **Controllo automatico** («Controlla il video»): durata, buchi, scene ferme troppo a lungo, due transizioni uguali in fila, contrasto di parola e frase, elementi che coprono la parola nei 4 formati. Dice anche quello che non sa ancora controllare.
+- **Costi**: stima prima di un montaggio completo, costo vero dopo (dai token), per richiesta, per video e per mese. Limiti per video e mensili nelle Impostazioni: al limite l'agente si ferma e lo dice. Prezzi e modelli in `app/risorse/agente/modelli.json`.
+- **Errori**: rete, chiave sbagliata, credito finito, troppe richieste, servizio sovraccarico: messaggio chiaro, cosa fare, tasto «Riprendi» che riparte da dove era arrivato.
+- **Chiave API**: si inserisce in Impostazioni, va nel Portachiavi di macOS, non si può rileggere. «Verifica che funzioni» la prova davvero. Senza chiave l'app resta usabile a mano.
+- **Clienti e preferenze**: Apex Media e Bagnarino già in elenco; per ognuno un elenco di preferenze leggibile, modificabile e cancellabile, che l'agente rispetta e può aggiornare.
+- **Semplice / Studio**: Semplice mostra anteprima, timeline e agente; Studio aggiunge libreria e proprietà.
+- **Presentazione**: nasconde costi, nomi dei file e cliente.
+
+**Prove passate (Fase 3a):**
+- Test veloci: 120 su 120 (di cui 42 sull'agente: costi e limiti, strumenti, controllo qualità, ciclo con il finto Claude, un solo Annulla, pausa, ferma, limite, ripresa dopo credito finito, chiave sbagliata, tavole, preferenze, chat salvata, chiave mai in file, stato o registri).
+- `node strumenti/prova-agente.cjs` nell'app vera: 34 controlli su 34. Chiave salvata e non rileggibile, 5 comandi rapidi, tavole in attesa del sì, 8 scene montate in diretta con cursori e registro, Pausa che ferma davvero, video che parte da solo, costo a schermo, «più dinamico… allungalo di 10 secondi» (30 s → 40 s) e un solo Annulla che riporta tutto a prima, Ferma, credito finito e Riprendi, controllo, Presentazione, Studio, preferenze e limiti salvati, chiave assente da tutti i file.
+- `npm run prova` (le funzioni di prima): 28 controlli su 28 nell'app vera, compresa l'esportazione dell'MP4.
+- `npm run test:lento`: 134 su 135 al primo giro: l'unico fallito (le 12 transizioni fotogramma per fotogramma) aveva sforato il tempo massimo di 10 minuti perché la macchina di prova non ha scheda grafica; rifatto da solo con più tempo, passa (592 s). Non è un difetto dell'app.
+- Difetti trovati dalle prove e corretti: la schermata iniziale andava in un ciclo all'avvio; il Portachiavi usava una funzione di Electron in via di ritiro; otto scene da 3,75 s facevano 30,13 s invece di 30.
+- Da guardare: `prove/fase3/*.png`.
+
+**Non ancora fatto (Fase 3b, arriva subito dopo):**
+- **Voce**: registrazione, voce sintetica italiana in 2 versioni, nessuna voce. Per la voce sintetica serve una scelta di Alex (servizio a pagamento con chiave, o voce gratuita sul Mac di qualità più bassa).
+- **Musica**: 3 brani proposti, musica che si abbassa sul parlato, tagli sul ritmo, licenze. Oggi l'agente, se gli chiedi di cambiare musica, risponde che non è ancora collegata.
+- **Loghi**: sezione nel kit del cliente con «Perché possiamo usarlo».
+- `/prodotto` parte dalle foto già in libreria: non c'è ancora l'allegato dalla schermata iniziale.
+- Il reel di riferimento e il `kit/` (con `logo.svg`) non sono arrivati.
 
 ### Fase 2: motore collage (`app/src/scena/`)
 
