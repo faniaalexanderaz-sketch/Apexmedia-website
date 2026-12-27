@@ -306,3 +306,14 @@ costo in crediti → "Genera" (modello `text2speech_v2`, motore `elevenlabs`, in
 
 Non ancora fatto: clip generate da Higgsfield dentro questo percorso (oggi i file li sceglie Alex), agente che scrive il copione,
 prova su un Mac vero dell'app installata.
+
+## Tutto da solo (27/12/2026, versione 0.3.0)
+
+In "Crea un reel" c'è la casella "Che video vuoi?": Alex scrive l'idea, `Agente.scriviReel` (una chiamata a Claude, regole in
+`REGOLE_REEL` di `src/motore/agente.ts`) scrive le frasi della voce e le immagini da generare, `Higgsfield.preventivoPacchetto` dà il costo
+totale (voce + immagini), e dopo un clic `generaPacchetto` genera tutto insieme e `Film.autoVai` monta. Le immagini sono foto
+(`nano_banana_3`, 0,5 crediti l'una), non clip video: un reel costa circa 4 crediti invece di 18.
+Provato solo con Claude e Higgsfield finti (`prova-reel.cjs` 22 su 22): mai col conto vero di Alex.
+
+Non ancora fatto: dettatura dentro l'app (per ora quella del Mac), timeline per ritoccare il reel del motore nuovo, clip video generate,
+archivio delle immagini già pagate, personaggi fissi con immagine di riferimento.

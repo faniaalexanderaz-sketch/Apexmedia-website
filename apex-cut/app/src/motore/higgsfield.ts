@@ -334,6 +334,51 @@ export class Higgsfield {
   }
   generaVoce(idPreventivo: string): Promise<Generato> { return this.genera(idPreventivo, "audio"); }
 
+  // ---------- pacchetto: voce e immagini di un reel, un solo preventivo e un solo clic ----------
+  private pacchetti = new Map<string, { voce: Record<string, unknown>; foto: { params: Record<string, unknown>; tipo: "persona" | "ambiente" }[]; costoVoce: number; costoFoto: number; totale: number; saldo: number }>();
+
+  async preventivoPacchetto(testo: string, voce: string, foto: { tipo: "persona" | "ambiente"; richiesta: string }[]): Promise<Preventivo> {
+    const v = this.elencoVoci.find((x) => x.id === voce) ?? (await this.voci()).find((x) => x.id === voce);
+    if (!v) throw new ErroreHiggsfield("Questa voce non è più nel tuo account Higgsfield.", "Scegline un'altra dall'elenco.");
+    const cfg = this.op.config;
+    const pv: Record<string, unknown> = { model: cfg.voce.modello, variant: cfg.voce.variante, voice_type: v.sua ? "element" : "preset", voice_id: v.id, prompt: testo, use_unlim: false };
+    const pf = foto.map((f) => ({ tipo: f.tipo, params: { model: cfg.modelli.foto, prompt: f.richiesta, aspect_ratio: "9:16", use_case: "people_lifestyle", count: 1, use_unlim: false } as Record<string, unknown> }));
+    const leggi = (r: { dati: unknown }): number => {
+      const c = numeroCrediti(r.dati, /cost|credits?_?(required|total|needed)?$|price|total/i);
+      if (c === null) throw new ErroreHiggsfield("Non sono riuscito a leggere il costo dalla risposta di Higgsfield.", "Non genero niente senza sapere il costo. Riprova tra poco.");
+      return c;
+    };
+    const costoVoce = leggi(await this.chiama(cfg.strumenti.costoAudio, { params: pv, context: "Quote the voice-over of a reel before asking the user to confirm." }));
+    const costoFoto = pf.length ? leggi(await this.chiama(cfg.strumenti.costoFoto, { params: pf[0]!.params, context: "Quote one image of a reel before asking the user to confirm." })) : 0;
+    const totale = Math.round((costoVoce + costoFoto * pf.length) * 100) / 100;
+    const saldo = (await this.leggiSaldo()) ?? 0;
+    const p: Preventivo = { id: crypto.randomBytes(8).toString("hex"), richiesta: `Voce «${v.nome}» (${costoVoce}) + ${pf.length} immagini (${costoFoto} l'una)`, modello: `${cfg.voce.variante} + ${cfg.modelli.foto}`, costo: totale, saldo, dopo: Math.round((saldo - totale) * 100) / 100 };
+    this.pacchetti.clear();
+    this.pacchetti.set(p.id, { voce: pv, foto: pf, costoVoce, costoFoto, totale, saldo });
+    setTimeout(() => this.pacchetti.delete(p.id), 15 * 60_000).unref();
+    return p;
+  }
+
+  /** Genera tutto il pacchetto approvato: voce e immagini insieme. La voce e' obbligatoria; un'immagine rifiutata si salta e si dice. */
+  async generaPacchetto(id: string, suPasso: (fatti: number, totale: number) => void): Promise<{ voce: string; foto: { file: string; tipo: "persona" | "ambiente" }[]; saltate: string[] }> {
+    const k = this.pacchetti.get(id);
+    if (!k) throw new ErroreHiggsfield("Il preventivo è scaduto.", "Chiedi di nuovo il costo e conferma entro 15 minuti.");
+    this.pacchetti.delete(id);
+    if (k.totale > k.saldo) throw new ErroreHiggsfield(`Crediti insufficienti: servono ${k.totale}, ne hai ${k.saldo}.`, "Ricarica i crediti su Higgsfield.");
+    let fatti = 0; const totale = 1 + k.foto.length;
+    const uno = async (params: Record<string, unknown>, tipo: "foto" | "audio", costo: number): Promise<Generato> => {
+      try { return await this.inviaEAspetta(params, tipo, { richiesta: String(params["prompt"]).slice(0, 200), modello: String(params["model"]), costo }); }
+      finally { fatti++; suPasso(fatti, totale); }
+    };
+    const [voce, ...foto] = await Promise.allSettled([uno(k.voce, "audio", k.costoVoce), ...k.foto.map((f) => uno(f.params, "foto", k.costoFoto))]);
+    void this.leggiSaldo().catch(() => { /* si rilegge dopo */ });
+    if (voce!.status === "rejected") throw voce!.reason;
+    const buone: { file: string; tipo: "persona" | "ambiente" }[] = [], saltate: string[] = [];
+    foto.forEach((f, i) => { if (f.status === "fulfilled") buone.push({ file: f.value.file, tipo: k.foto[i]!.tipo }); else saltate.push(f.reason instanceof Error ? f.reason.message : "immagine non generata"); });
+    if (buone.length === 0) throw new ErroreHiggsfield("Nessuna immagine è stata generata.", saltate[0] ?? "Riprova.");
+    return { voce: voce!.value.file, foto: buone, saltate };
+  }
+
   /** Genera la foto di un preventivo gia' mostrato e approvato. Senza preventivo valido non parte niente. */
   generaFoto(idPreventivo: string): Promise<Generato> { return this.genera(idPreventivo, "foto"); }
   private async genera(idPreventivo: string, tipo: "foto" | "audio"): Promise<Generato> {
@@ -341,6 +386,11 @@ export class Higgsfield {
     if (!p || !params) throw new ErroreHiggsfield("Il preventivo è scaduto.", "Chiedi di nuovo il costo e conferma entro 10 minuti.");
     this.preventivi.delete(idPreventivo); this.parametri.delete(idPreventivo);
     if (p.costo > p.saldo) throw new ErroreHiggsfield(`Crediti insufficienti: servono ${p.costo}, ne hai ${p.saldo}.`, "Ricarica i crediti su Higgsfield oppure scegli qualcosa che costa meno.");
+    const fatto = await this.inviaEAspetta(params, tipo, p);
+    void this.leggiSaldo().catch(() => { /* il saldo si rilegge al prossimo giro */ });
+    return fatto;
+  }
+  private async inviaEAspetta(params: Record<string, unknown>, tipo: "foto" | "audio", p: { richiesta: string; modello: string; costo: number }): Promise<Generato> {
     let risposta: { dati: unknown; testo: string };
     try {
       risposta = await this.chiama(tipo === "foto" ? this.op.config.strumenti.foto : this.op.config.strumenti.audio, { params, context: "Generate what the user approved after seeing its cost." }, 120);
@@ -357,7 +407,6 @@ export class Higgsfield {
     const voce: LavoroPagato = { lavoro, richiesta: p.richiesta, modello: p.modello, costo: p.costo, tipo, quando: new Date().toISOString(), stato: "in corso", file: null, motivo: null };
     this.scriviLavoro(voce);            // subito su disco, prima di aspettare
     const fatto = await this.aspettaEScarica(voce);
-    void this.leggiSaldo().catch(() => { /* il saldo si rilegge al prossimo giro */ });
     return fatto;
   }
 

@@ -55,6 +55,10 @@ export const Richiesta = z.discriminatedUnion("tipo", [
   /** Parte solo con l'identificativo di un preventivo appena mostrato: e' il clic di conferma di Alex. */
   z.object({ tipo: z.literal("higgsfield.foto.genera"), preventivo: z.string().regex(/^[0-9a-f]{16}$/) }),
   // voce del reel: elenco delle voci, costo, e generazione solo dopo il clic sul preventivo
+  // tutto da solo: dall'idea al preventivo (non spende), poi il clic che genera e monta
+  z.object({ tipo: z.literal("film.auto.prepara"), idea: z.string().trim().min(5).max(2000), voce: z.string().regex(/^[0-9a-f-]{36}$/) }),
+  z.object({ tipo: z.literal("film.auto.vai") }),
+  z.object({ tipo: z.literal("film.auto.annulla") }),
   z.object({ tipo: z.literal("film.voci") }),
   z.object({ tipo: z.literal("film.voce.preventivo"), voce: z.string().regex(/^[0-9a-f-]{36}$/) }),
   z.object({ tipo: z.literal("film.voce.genera"), preventivo: z.string().regex(/^[0-9a-f]{16}$/) }),

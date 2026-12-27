@@ -20,7 +20,17 @@ export interface LavoroFilm {
   avvisi: string[];
   errore: string | null;
 }
+/** Il percorso automatico: idea -> copione -> preventivo -> (clic) -> voce e immagini -> montaggio. */
+export interface Automatico {
+  fase: "fermo" | "scrivo" | "conto" | "pronto" | "genero" | "errore";
+  messaggio: string;
+  /** Voce + immagini: costo in crediti, saldo e quanto resta. Si genera solo dopo il clic. */
+  preventivo: { id: string; richiesta: string; costo: number; saldo: number; dopo: number } | null;
+  immagini: number;
+  errore: string | null; cosaFare: string | null;
+}
 export interface StatoFilm {
+  auto: Automatico;
   /** Il motore video e' pronto su questo computer. Se no, `manca` dice cosa fare. */
   pronto: boolean;
   manca: string | null;
@@ -47,6 +57,10 @@ export interface OpzioniFilm {
   /** Il Python da usare, se non e' quello incluso nell'app. */
   python?: string | null;
   pubblica: (stato: StatoFilm) => void;
+  /** Chi scrive il copione (Claude) e chi genera voce e immagini (Higgsfield). */
+  scrivi: (idea: string) => Promise<{ righe: string[]; clip: { tipo: TipoClip; richiesta: string }[]; chiusura: string }>;
+  preventivo: (testo: string, voce: string, foto: { tipo: TipoClip; richiesta: string }[]) => Promise<{ id: string; richiesta: string; costo: number; saldo: number; dopo: number }>;
+  genera: (id: string, suPasso: (fatti: number, totale: number) => void) => Promise<{ voce: string; foto: { file: string; tipo: TipoClip }[]; saltate: string[] }>;
   annota: (riga: string) => void;
   indirizzo: () => string;
 }
@@ -54,6 +68,9 @@ export interface OpzioniFilm {
 export class Film {
   private bozza: Bozza = { testo: "", voce: null, clip: [], musica: null, logo: null, marchio: "APEX MEDIA", chiusura: "" };
   private lavoro: LavoroFilm = { ...FERMO };
+  private auto: Automatico = { fase: "fermo", messaggio: "", preventivo: null, immagini: 0, errore: null, cosaFare: null };
+  private giro = 0;
+  private ultimo: { voce: string; clip: { tipo: TipoClip; richiesta: string }[] } | null = null;
   private figlio: ChildProcess | null = null;
   private pronto = false;
   private manca: string | null = "Sto controllando il motore video…";
@@ -100,7 +117,7 @@ export class Film {
   stato(): StatoFilm {
     const b = this.bozza, n = (f: string | null): string | null => (f ? path.basename(f) : null);
     return {
-      pronto: this.pronto, manca: this.manca,
+      auto: this.auto, pronto: this.pronto, manca: this.manca,
       bozza: { testo: b.testo, voce: n(b.voce), clip: b.clip.map((c) => ({ nome: path.basename(c.file), tipo: c.tipo })), musica: n(b.musica), logo: n(b.logo), marchio: b.marchio, chiusura: b.chiusura },
       lavoro: this.lavoro, fatti: this.fatti(), cartella: this.cartellaReel, indirizzo: this.op.indirizzo(),
     };
@@ -120,7 +137,17 @@ export class Film {
   }
 
   scrivi(m: { testo?: string | undefined; marchio?: string | undefined; chiusura?: string | undefined }): StatoFilm {
+    const cambiato = m.testo !== undefined && m.testo !== this.bozza.testo;
     if (m.testo !== undefined) this.bozza.testo = m.testo;
+    // testo corretto dopo il preventivo: la voce deve dire il testo nuovo, quindi il costo si richiede di nuovo
+    if (cambiato && this.auto.fase === "pronto" && this.ultimo) {
+      const mio = ++this.giro, u = this.ultimo;
+      this.auto = { ...this.auto, fase: "conto", messaggio: "Ricalcolo il costo col testo nuovo…", preventivo: null };
+      void (async () => {
+        const p = await this.op.preventivo(this.testoDaDire(), u.voce, u.clip);
+        if (mio === this.giro) { this.auto = { ...this.auto, fase: "pronto", messaggio: "", preventivo: p }; this.pubblica(true); }
+      })().catch((e) => { if (mio === this.giro) this.fallito(e); });
+    }
     if (m.marchio !== undefined) this.bozza.marchio = m.marchio;
     if (m.chiusura !== undefined) this.bozza.chiusura = m.chiusura;
     this.salva();
@@ -210,6 +237,63 @@ export class Film {
     };
     figlio.on("close", fine);
     figlio.on("error", () => fine(-1));
+    this.pubblica(true);
+    return this.stato();
+  }
+
+  private fallito(e: unknown): void {
+    const x = e as { message?: string; cosaFare?: string | null };
+    const noto = e instanceof Error && typeof x.cosaFare !== "undefined";
+    if (!noto) this.op.annota(`film: automatico ${e instanceof Error ? e.name : "errore"}`);
+    this.auto = { ...this.auto, fase: "errore", messaggio: "", errore: noto ? x.message! : "Qualcosa è andato storto mentre preparavo il video.", cosaFare: noto ? x.cosaFare ?? null : "Riprova." };
+    this.pubblica(true);
+  }
+
+  /** Dall'idea al preventivo: Claude scrive voce e immagini, Higgsfield dice quanto costa. Non spende crediti. */
+  autoPrepara(idea: string, voce: string): StatoFilm {
+    if (this.figlio || this.auto.fase === "scrivo" || this.auto.fase === "conto" || this.auto.fase === "genero") throw new ErroreFilm("Sto già lavorando a un reel.", "Aspetta che finisca, oppure annullalo.");
+    if (!this.pronto) throw new ErroreFilm("Il motore video non è pronto.", this.manca);
+    const mio = ++this.giro;
+    this.auto = { fase: "scrivo", messaggio: "Scrivo il testo e scelgo le immagini…", preventivo: null, immagini: 0, errore: null, cosaFare: null };
+    void (async () => {
+      const c = await this.op.scrivi(idea);
+      if (mio !== this.giro) return;
+      this.bozza.testo = c.righe.join("\n"); this.bozza.chiusura = c.chiusura || this.bozza.chiusura;
+      this.auto = { ...this.auto, fase: "conto", messaggio: "Chiedo il costo a Higgsfield…", immagini: c.clip.length };
+      this.salva();
+      this.ultimo = { voce, clip: c.clip };
+      const p = await this.op.preventivo(this.testoDaDire(), voce, c.clip);
+      if (mio !== this.giro) return;
+      this.auto = { ...this.auto, fase: "pronto", messaggio: "", preventivo: p };
+      this.pubblica(true);
+    })().catch((e) => { if (mio === this.giro) this.fallito(e); });
+    this.pubblica(true);
+    return this.stato();
+  }
+
+  /** Dopo il clic sul preventivo: genera voce e immagini, le mette nel reel e lo monta. */
+  autoVai(): StatoFilm {
+    const p = this.auto.preventivo;
+    if (this.auto.fase !== "pronto" || !p) throw new ErroreFilm("Non c'è un preventivo da confermare.", "Scrivi l'idea e premi «Prepara il video».");
+    const mio = ++this.giro;
+    this.auto = { ...this.auto, fase: "genero", messaggio: "Genero la voce e le immagini…", preventivo: null };
+    void (async () => {
+      const g = await this.op.genera(p.id, (fatti, totale) => { this.auto = { ...this.auto, messaggio: `Genero la voce e le immagini: ${fatti} di ${totale}` }; this.pubblica(); });
+      // i file generati sono pagati: entrano nella bozza anche se nel frattempo e' stato premuto Annulla
+      this.bozza.voce = g.voce; this.bozza.clip = g.foto.map((f) => ({ file: f.file, tipo: f.tipo }));
+      this.salva();
+      if (mio !== this.giro) return;
+      this.auto = { fase: "fermo", messaggio: "", preventivo: null, immagini: 0, errore: null, cosaFare: null };
+      this.crea(false);
+      if (g.saltate.length) { this.lavoro.avvisi = [`${g.saltate.length} immagini non generate: ${g.saltate[0]}`]; this.pubblica(true); }
+    })().catch((e) => { if (mio === this.giro) this.fallito(e); });
+    this.pubblica(true);
+    return this.stato();
+  }
+
+  autoAnnulla(): StatoFilm {
+    this.giro++;
+    this.auto = { fase: "fermo", messaggio: "", preventivo: null, immagini: 0, errore: null, cosaFare: null };
     this.pubblica(true);
     return this.stato();
   }

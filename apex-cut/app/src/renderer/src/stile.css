@@ -564,3 +564,6 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .92em; }
 .reel-fatti small { color: var(--tenue); white-space: nowrap; }
 .reel-scelta { padding: 7px 10px; border-radius: 6px; border: 1px solid var(--linea); background: var(--piano); color: var(--testo); font: inherit; font-size: 13px; max-width: 240px; }
 .reel-costo { font-size: 13px; color: var(--giallo); }
+.reel-auto { display: grid; gap: 10px; padding: 16px; border-radius: 12px; background: var(--piano); border: 1px solid var(--viola); }
+.reel-auto .reel-etichetta { margin-top: 0; font-size: 18px; }
+.reel textarea.reel-idea { min-height: 86px; font-size: 16px; background: var(--fondo); }

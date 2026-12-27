@@ -146,6 +146,9 @@ export class Motore {
     this.film = new Film({
       dati: op.dati, risorse: op.risorse, cartellaProgetti: op.cartellaProgetti, python: op.python ?? null,
       pubblica: (stato) => op.invia({ tipo: "film", stato }), annota: (riga) => this.annota(riga),
+      scrivi: (idea) => this.agente.scriviReel(idea),
+      preventivo: (testo, voce, foto) => this.higgsfield.preventivoPacchetto(testo, voce, foto),
+      genera: (id, suPasso) => this.higgsfield.generaPacchetto(id, suPasso),
       indirizzo: () => `http://127.0.0.1:${this.porta}/${this.segreto}/reel/`,
     });
     const cfg = leggiConfig(path.join(op.risorse, "higgsfield.json"));
@@ -273,6 +276,9 @@ export class Motore {
         case "film.togli": return { ok: true, dati: this.film.togli(r.cosa, r.indice ?? 0) };
         case "film.genere": return { ok: true, dati: this.film.tipo(r.indice, r.genere) };
         case "film.crea": return { ok: true, dati: this.film.crea(r.anteprima) };
+        case "film.auto.prepara": return { ok: true, dati: this.film.autoPrepara(r.idea, r.voce) };
+        case "film.auto.vai": return { ok: true, dati: this.film.autoVai() };
+        case "film.auto.annulla": return { ok: true, dati: this.film.autoAnnulla() };
         case "film.voci": return { ok: true, dati: await this.higgsfield.voci() };
         case "film.voce.preventivo": return { ok: true, dati: await this.higgsfield.preventivoVoce(this.film.testoDaDire(), r.voce) };
         case "film.voce.genera": { const g = await this.higgsfield.generaVoce(r.preventivo); return { ok: true, dati: this.film.aggiungi("voce", [g.file]) }; }

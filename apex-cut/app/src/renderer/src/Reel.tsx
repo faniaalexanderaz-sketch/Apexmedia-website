@@ -40,7 +40,12 @@ export function Reel() {
   const finito = s?.lavoro.stato === "finito" ? s.lavoro.risultato : null;
   useEffect(() => { if (finito) setVedi(finito); }, [finito]);
 
+  const [idea, setIdea] = useState("");
+  // quando il copione arriva (o cambia per conto suo) lo ricarico nel campo del testo
+  const faseAuto = s?.auto.fase;
+  useEffect(() => { if (faseAuto === "conto") setTesto((t) => (salvataggio.current ? t : null)); }, [faseAuto]);
   if (!s) return <main className="reel"><p className="reel-nota">Carico…</p></main>;
+  const a = s.auto, occupato = a.fase === "scrivo" || a.fase === "conto" || a.fase === "genero";
   const b = s.bozza, l = s.lavoro, lavora = l.stato === "in corso";
   const scrivi = (t: string): void => {
     setTesto(t);
@@ -67,7 +72,37 @@ export function Reel() {
       {s.manca && <p className="reel-nota errore" role="alert">{s.manca}</p>}
       <div className="reel-corpo">
         <section className="reel-sinistra">
-          <label className="reel-etichetta" htmlFor="reel-testo">1. Il testo della voce <small>una frase per riga · metti tra *asterischi* la parola che deve comparire gigante</small></label>
+          <div className="reel-auto" data-prova="reel-auto">
+            <label className="reel-etichetta" htmlFor="reel-idea">Che video vuoi? <small>scrivilo come lo diresti a voce (per dettare sul Mac: premi due volte il tasto fn). Testo, voce, immagini e montaggio li faccio io.</small></label>
+            <textarea id="reel-idea" data-prova="reel-idea" className="reel-idea" value={idea} onChange={(e) => setIdea(e.target.value)} placeholder="Es. Un video che spiega perché un locale con belle foto su Google lavora più di uno bravo ma invisibile" maxLength={2000} disabled={a.fase !== "fermo" && a.fase !== "errore" && a.fase !== "pronto"} />
+            <div className="reel-riga">
+              {voci && voci.length > 0 && (
+                <select className="reel-scelta" aria-label="Voce" value={voce} disabled={occupato} onChange={(e) => { setVoce(e.target.value); window.localStorage.setItem("apex-voce", e.target.value); }}>
+                  {voci.map((v) => <option key={v.id} value={v.id}>{v.sua ? "★ " : ""}{v.nome}</option>)}
+                </select>
+              )}
+              {a.fase === "pronto" && a.preventivo ? (
+                <>
+                  <button className="tasto principale" data-prova="reel-auto-vai" disabled={a.preventivo.dopo < 0} onClick={() => void film({ tipo: "film.auto.vai" })}>Genera e monta · {a.preventivo.costo} crediti</button>
+                  <button className="tasto scuro" onClick={() => void film({ tipo: "film.auto.annulla" })}>Annulla</button>
+                </>
+              ) : occupato ? (
+                <>
+                  <span className="reel-costo" role="status" data-prova="reel-auto-passo">{a.messaggio}</span>
+                  <button className="tasto piccolo scuro" onClick={() => void film({ tipo: "film.auto.annulla" })}>Annulla</button>
+                </>
+              ) : (
+                <button className="tasto principale" data-prova="reel-auto-prepara" disabled={!collegato || !voce || idea.trim().length < 5 || lavora || !s.pronto} onClick={() => { window.localStorage.setItem("apex-voce", voce); if (salvataggio.current) window.clearTimeout(salvataggio.current); salvataggio.current = null; void film({ tipo: "film.auto.prepara", idea: idea.trim(), voce }); }}>Prepara il video</button>
+              )}
+            </div>
+            {a.fase === "pronto" && a.preventivo && (
+              <p className="reel-nota" data-prova="reel-auto-costo">{a.preventivo.richiesta}. Hai {a.preventivo.saldo} crediti, dopo ne restano {a.preventivo.dopo}. Il testo è qui sotto: puoi correggerlo prima di generare.{a.preventivo.dopo < 0 ? " Non bastano: ricarica su Higgsfield." : ""}</p>
+            )}
+            {a.fase === "errore" && <p className="reel-nota errore" role="alert" data-prova="reel-auto-errore">{a.errore} {a.cosaFare}</p>}
+            {!collegato && <p className="reel-nota">Serve Higgsfield collegato (Impostazioni → Higgsfield → Collega) e la chiave di Claude (Impostazioni).</p>}
+          </div>
+
+          <label className="reel-etichetta" htmlFor="reel-testo">Oppure a mano · 1. Il testo della voce <small>una frase per riga · metti tra *asterischi* la parola che deve comparire gigante</small></label>
           <textarea id="reel-testo" data-prova="reel-testo" value={testo ?? ""} onChange={(e) => scrivi(e.target.value)} placeholder={ESEMPIO} maxLength={6000} spellCheck={false} />
 
           <div className="reel-etichetta">2. La voce <small>la registrazione dello stesso testo: le pause le stringo io</small></div>
