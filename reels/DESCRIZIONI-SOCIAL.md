@@ -3945,3 +3945,61 @@ Trattamento olistico per il benessere, non è una prestazione sanitaria.
 
 #massaggio #alessandria #cervicale #massaggioschiena #relax
 ```
+
+## 130. Essenza d'Oriente: togli l'altra scarpa, 3 punti nuovi · ALTRA SCARPA (cliente Essenza d'Oriente)
+
+File: `essenza-altra-scarpa/renders/essenza-altra-scarpa-9x16.mp4`.
+
+```text
+Togli l'altra scarpa: ci sono altri tre punti da provare.
+
+Il secondo dito, sotto il mignolo, il bordo interno del piede. Secondo la riflessologia corrispondono agli occhi, alla spalla e alla colonna vertebrale.
+
+Quale dei tre hai sentito di più?
+
+Da Essenza d'Oriente ci pensiamo noi, per 40 minuti. Riflessologia plantare: 35 €. Prenoti online e paghi in sede.
+
+Via San Lorenzo 46, Alessandria. Tutti i giorni dalle 9:30 alle 22:30.
+
+Trattamento olistico per il benessere, non è una prestazione sanitaria.
+
+#riflessologiaplantare #alessandria #massaggi #benessere #relax
+```
+
+## 131. Essenza d'Oriente: conosci il tuo piede? Quiz in 5 punti · QUIZ (cliente Essenza d'Oriente)
+
+File: `essenza-quiz/renders/essenza-quiz-9x16.mp4`.
+
+```text
+Conosci il tuo piede? Cinque punti, tre secondi per rispondere.
+
+Alluce, secondo dito, tallone, arco, sotto il mignolo: ognuno, secondo la riflessologia, corrisponde a una zona del corpo.
+
+Quante ne hai indovinate su 5?
+
+Riflessologia plantare, 40 minuti: 35 €. Prenoti online e paghi in sede.
+
+Essenza d'Oriente, via San Lorenzo 46, Alessandria. Tutti i giorni dalle 9:30 alle 22:30.
+
+Trattamento olistico per il benessere, non è una prestazione sanitaria.
+
+#riflessologiaplantare #alessandria #quiz #benessere #relax
+```
+
+## 132. Essenza d'Oriente: alza le spalle · SPALLE (cliente Essenza d'Oriente)
+
+File: `essenza-spalle/renders/essenza-spalle-9x16.mp4`.
+
+```text
+Alza le spalle fino alle orecchie. Tieni. Adesso lasciale cadere. Erano già alte, vero?
+
+Ora stringi tra collo e spalla: da 1 a 10, quanto è duro?
+
+Massaggio cervicale e schiena con oli essenziali, 60 minuti: 60 €. Prenoti online e paghi in sede.
+
+Essenza d'Oriente, via San Lorenzo 46, Alessandria. Tutti i giorni dalle 9:30 alle 22:30.
+
+Trattamento olistico per il benessere, non è una prestazione sanitaria.
+
+#massaggio #alessandria #cervicale #spalle #relax
+```
