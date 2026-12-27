@@ -2,8 +2,8 @@
 // Un clic mio e un'azione dell'agente passano di qui, nello stesso modo.
 import { z } from "zod";
 import { enablePatches, produceWithPatches, type Patch } from "immer";
-import { Sottotitoli, Trascrizione, eVoce,
-  Chiave, ColoriScena, ElementoScena, Forma, Impostazioni, Media, ParolaScena, ProprietaAnimabile, Scena, Testo, Trasformazione, TIPI_CLIP,
+import { MATERIALI, Sottotitoli, Trascrizione, eVoce,
+  Chiave, ColoriScena, ElementoScena, Forma, Impostazioni, Media, ParolaScena, ProprietaAnimabile, Scena, Testo, Trasformazione, TIPI_CLIP, TRAME,
   TRASFORMAZIONE_NEUTRA, problemiDelDocumento, type Clip, type Progetto,
 } from "./schema";
 
@@ -40,7 +40,23 @@ export const Comando = z.discriminatedUnion("tipo", [
   z.object({ tipo: z.literal("imposta_forma"), clip: id, forma: Forma.partial() }),
   z.object({
     tipo: z.literal("imposta_scena"), clip: id,
-    scena: Scena.omit({ elementi: true, colori: true, parola: true, modello: true }).partial().extend({ colori: ColoriScena.partial().optional(), parola: ParolaScena.partial().optional() }),
+    scena: Scena.omit({ elementi: true, colori: true, parola: true, modello: true }).partial().extend({
+      // i campi con un valore predefinito vanno ridichiarati senza: altrimenti ogni modifica li riporterebbe al predefinito
+      trama: z.enum(TRAME).optional(), colori: ColoriScena.partial().optional(), parola: ParolaScena.partial().extend({ conta: z.boolean().optional() }).optional(),
+    }),
+  }),
+  /**
+   * Cambia il vestito di una scena in un passo solo: set, colori, camera, entrata e oggetti di contorno.
+   * Parola, frase, durata e gli elementi di contenuto (immagini, etichette, numeri, grafici, telefoni) non si toccano.
+   */
+  z.object({
+    tipo: z.literal("vesti_scena"), clip: id,
+    aspetto: Scena.pick({ ambiente: true, camera: true, energia: true, entrata: true, durataEntrata: true }).extend({
+      trama: z.enum(TRAME), colori: ColoriScena, spessore: z.number().min(0).max(1), materiale: z.enum(MATERIALI), conta: z.boolean(),
+    }),
+    contorno: z.array(ElementoScena.omit({ id: true })).max(8),
+    /** Elementi di contenuto che cambiano solo colore, per restare in tinta. */
+    tinte: z.array(z.object({ elemento: id, colore: z.string().regex(/^#[0-9a-fA-F]{6}$/) })).max(12),
   }),
   z.object({ tipo: z.literal("aggiungi_elemento_scena"), clip: id, elemento: ElementoScena.omit({ id: true }) }),
   z.object({ tipo: z.literal("imposta_elemento_scena"), clip: id, elemento: id, modifiche: ElementoScena.omit({ id: true, tipo: true }).partial() }),
@@ -346,6 +362,27 @@ function applica(doc: Progetto, cmd: Comando, autore: Autore, creati: string[], 
       Object.assign(c.scena, resto);
       if (colori) Object.assign(c.scena.colori, colori);
       if (parola) Object.assign(c.scena.parola, parola);
+      toccati.push(c.id);
+      return;
+    }
+    case "vesti_scena": {
+      const c = clipDi(doc, cmd.clip);
+      verificaPermesso(doc, c, autore);
+      if (!c.scena) throw new ErroreComando("Questa clip non è una scena.");
+      if (cmd.contorno.some((e) => e.tipo !== "solido" || !e.solido)) throw new ErroreComando("Il contorno di una scena è fatto solo di oggetti con una forma.");
+      const { colori, spessore, materiale, conta, ...resto } = cmd.aspetto;
+      Object.assign(c.scena, resto);
+      c.scena.colori = { ...colori };
+      Object.assign(c.scena.parola, { spessore, materiale, conta });
+      const contenuto = c.scena.elementi.filter((e) => e.tipo !== "solido");
+      for (const t of cmd.tinte) { const e = contenuto.find((x) => x.id === t.elemento); if (e) e.colore = t.colore; }
+      c.scena.elementi = contenuto;
+      for (const e of cmd.contorno.slice(0, Math.max(0, 12 - contenuto.length))) {
+        let eid = nuovoId(doc, "e");
+        while (c.scena.elementi.some((x) => x.id === eid)) eid = nuovoId(doc, "e");
+        c.scena.elementi.push({ id: eid, ...e });
+        creati.push(eid);
+      }
       toccati.push(c.id);
       return;
     }

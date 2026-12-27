@@ -6,7 +6,8 @@ import { coperture } from "./disposizione";
 import { caso } from "./matematica";
 import { TRANSIZIONI } from "./transizioni";
 
-export interface Tavolozza { id: string; nome: string; colori: ColoriScena; accenti: string[] }
+/** `aMano`: non viene mai proposta in automatico a una scena nuova (la sceglie chi fa il video, o uno stile). */
+export interface Tavolozza { id: string; nome: string; colori: ColoriScena; accenti: string[]; aMano?: boolean }
 
 /** Colori pieni. La prima e' quella di Apex Media. Il bianco e nero esiste solo se lo si chiede. */
 export const TAVOLOZZE: ReadonlyArray<Tavolozza> = [
@@ -17,11 +18,20 @@ export const TAVOLOZZE: ReadonlyArray<Tavolozza> = [
   { id: "cielo", nome: "Cielo", colori: { parete: "#2D7FF9", pavimento: "#1859C9", parola: "#FFFFFF", fianco: "#FF7A1A", carta: "#F4F8FF", inchiostro: "#0D1B33" }, accenti: ["#FF7A1A", "#FFE14D", "#F4F8FF"] },
   { id: "fucsia", nome: "Fucsia", colori: { parete: "#F0288C", pavimento: "#BF1A6B", parola: "#C8FF3D", fianco: "#62B800", carta: "#FFF5FA", inchiostro: "#240A1A" }, accenti: ["#C8FF3D", "#31D0FF", "#FFF5FA"] },
   { id: "notte", nome: "Notte", colori: { parete: "#1B1464", pavimento: "#100B45", parola: "#FF5A4E", fianco: "#B82A24", carta: "#F6F5F1", inchiostro: "#111111" }, accenti: ["#FFD84D", "#31D0FF", "#F6F5F1"] },
-  { id: "bianco_nero", nome: "Bianco e nero", colori: { parete: "#E9E7E1", pavimento: "#C9C6BE", parola: "#111111", fianco: "#4A4A4A", carta: "#FFFFFF", inchiostro: "#111111" }, accenti: ["#111111", "#FFFFFF", "#8A8A85"] },
+  { id: "terracotta", nome: "Terracotta", colori: { parete: "#C8643C", pavimento: "#8E4326", parola: "#F6E7CF", fianco: "#E0B46A", carta: "#FBF3E4", inchiostro: "#2A1A12" }, accenti: ["#E0B46A", "#5F6F3A", "#FBF3E4"] },
+  { id: "oliva", nome: "Oliva", colori: { parete: "#66773A", pavimento: "#47552A", parola: "#F6E7CF", fianco: "#D98A3D", carta: "#FBF3E4", inchiostro: "#1F2414" }, accenti: ["#D98A3D", "#F6E7CF", "#B5482E"] },
+  { id: "bianco_nero", nome: "Bianco e nero", colori: { parete: "#E9E7E1", pavimento: "#C9C6BE", parola: "#111111", fianco: "#4A4A4A", carta: "#FFFFFF", inchiostro: "#111111" }, accenti: ["#111111", "#FFFFFF", "#8A8A85"], aMano: true },
+  // le tavolozze degli stili: chiare o scure, con un solo accento
+  { id: "manifesto", nome: "Manifesto", colori: { parete: "#F6F5F1", pavimento: "#E6E3DA", parola: "#111111", fianco: "#5B2EFF", carta: "#FFFFFF", inchiostro: "#111111" }, accenti: ["#5B2EFF", "#111111", "#5B2EFF"], aMano: true },
+  { id: "buio", nome: "Buio", colori: { parete: "#08080B", pavimento: "#15151B", parola: "#FFFFFF", fianco: "#9C9CA8", carta: "#F6F5F1", inchiostro: "#111111" }, accenti: ["#FFFFFF", "#9C9CA8", "#FFD84D"], aMano: true },
+  { id: "rivista", nome: "Rivista", colori: { parete: "#F3EEE4", pavimento: "#E2DACB", parola: "#D2261C", fianco: "#111111", carta: "#FFFFFF", inchiostro: "#111111" }, accenti: ["#111111", "#D2261C", "#FFFFFF"], aMano: true },
+  { id: "prova", nome: "Prova", colori: { parete: "#0E2A47", pavimento: "#0A1F36", parola: "#3DF5A6", fianco: "#17A974", carta: "#F4F8FF", inchiostro: "#0D1B33" }, accenti: ["#3DF5A6", "#FFD84D", "#F4F8FF"], aMano: true },
+  { id: "studio", nome: "Studio", colori: { parete: "#ECEEF2", pavimento: "#D6DAE2", parola: "#14161C", fianco: "#5B2EFF", carta: "#FFFFFF", inchiostro: "#14161C" }, accenti: ["#5B2EFF", "#14161C", "#FFFFFF"], aMano: true },
+  { id: "diretto", nome: "Diretto", colori: { parete: "#111111", pavimento: "#000000", parola: "#FFD84D", fianco: "#F29B1D", carta: "#FFFFFF", inchiostro: "#111111" }, accenti: ["#FFD84D", "#FFFFFF", "#FF5A4E"], aMano: true },
 ];
 
-/** Tavolozze proposte in automatico: il bianco e nero resta fuori, si sceglie a mano. */
-const A_COLORI = TAVOLOZZE.filter((t) => t.id !== "bianco_nero");
+/** Tavolozze proposte in automatico: il bianco e nero e quelle degli stili restano fuori, si scelgono a mano. */
+const A_COLORI = TAVOLOZZE.filter((t) => !t.aMano);
 
 const scegli = <T,>(lista: ReadonlyArray<T>, r: () => number, evita: ReadonlyArray<T> = []): T => {
   const buone = lista.filter((x) => !evita.includes(x));
@@ -44,10 +54,11 @@ export function scenaPredefinita(seme: number, parola: string, frase: string, pr
   // mai la stessa transizione due volte di fila (la regola chiede "mai tre": qui si sta larghi)
   const usabili = TRANSIZIONI.filter((t) => t.id !== "taglio").map((t) => t.id);
   const entrata = scegli(usabili, r, [ultima?.entrata, penultima?.entrata].filter((x): x is string => !!x));
-  const ambiente = scegli(AMBIENTI, r, ultima ? [ultima.ambiente] : []);
+  // il buio non viene mai proposto da solo: lo sceglie chi fa il video, o uno stile
+  const ambiente = scegli(AMBIENTI.filter((a) => a !== "buio"), r, ultima ? [ultima.ambiente] : []);
   return liberaLaParola({
-    modello: "collage", seme, ambiente, colori: { ...tav.colori },
-    parola: { testo: parola.slice(0, 24), spessore: 0.45 + r() * 0.35, materiale: "opaco" },
+    modello: "collage", seme, ambiente, trama: "liscia", colori: { ...tav.colori },
+    parola: { testo: parola.slice(0, 24), spessore: 0.45 + r() * 0.35, materiale: "opaco", conta: false },
     frase: frase.slice(0, 120), camera: cam, energia: 1, entrata, durataEntrata: Math.round(fps * 0.4),
     elementi: elementiDiContorno(seme, tav, fps),
   });

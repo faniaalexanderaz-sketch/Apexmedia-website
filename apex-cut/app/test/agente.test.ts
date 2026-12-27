@@ -17,12 +17,13 @@ import { VOLUME_EFFETTI, effettiAttesi, effettiDelProgetto, effettoDi } from "..
 import { CULMINE } from "../src/audio/effetti";
 import { Fermato, RUOLI, STRUMENTI, perApi, riassunto, usa, type Banco } from "../src/agente/strumenti";
 import { ErroreComando, esegui } from "../src/core/comandi";
-import { progettoVuoto, type Progetto } from "../src/core/schema";
+import { problemiDelDocumento, progettoVuoto, type Progetto } from "../src/core/schema";
 import { annulla, fai, nuovaStoria, type Storia } from "../src/core/storia";
 import { Agente, type StatoAgente } from "../src/motore/agente";
 import { treProposte } from "../src/motore/musica";
 import { compila } from "../src/core/compila";
 import { scenaPredefinita } from "../src/scena/modelli";
+import { ingombri, tagliati } from "../src/scena/disposizione";
 import { fintoClaude, type Battuta, type FintoClaude } from "./aiuto-claude";
 
 const radice = path.resolve(__dirname, "..");
@@ -388,7 +389,7 @@ describe("strumenti", () => {
     // una scena nuova in fondo: l'effetto arriva da solo; un taglio netto: il suo suono sparisce
     await usa("crea_scena", scena("S5", "", { durata_secondi: 3, transizione: "caduta" }), x.b);
     expect(effetti()).toHaveLength(5);
-    await usa("modifica_scena", { scena: scene()[1]!.id, parola: null, frase: null, tavolozza: null, ambiente: null, camera: null, energia: null, transizione: "taglio", spessore: null, materiale: null }, x.b);
+    await usa("modifica_scena", { scena: scene()[1]!.id, parola: null, frase: null, tavolozza: null, ambiente: null, camera: null, energia: null, transizione: "taglio", spessore: null, materiale: null, superfici: null, numero_che_sale: null }, x.b);
     expect(effetti()).toHaveLength(4);
     expect(effetti().some((e) => e.segue === scene()[1]!.id)).toBe(false);
     // riordinare e allungare: i suoni restano sui loro tagli
@@ -511,7 +512,7 @@ describe("strumenti", () => {
       ["crea_scena", scena("", "")],
       ["crea_scena", { ...scena("OK", ""), tavolozza: "arcobaleno" }],
       ["crea_scena", { parola: "OK" }],
-      ["modifica_scena", { scena: "non-esiste", parola: null, frase: null, tavolozza: null, ambiente: null, camera: null, energia: null, transizione: null, spessore: null, materiale: null }],
+      ["modifica_scena", { scena: "non-esiste", parola: null, frase: null, tavolozza: null, ambiente: null, camera: null, energia: null, transizione: null, spessore: null, materiale: null, superfici: null, numero_che_sale: null }],
       ["aggiungi_immagine", { scena: "x", media: "y", x: 0, y: 0, profondita: 0.2, grandezza: 1, entrata: "cade", ritardo_secondi: 0 }],
       ["cancella_tutto", {}],
       ["imposta_video", { durata_secondi: 99999, formato: null, nome: null }],
@@ -536,18 +537,86 @@ describe("strumenti", () => {
     expect((await usa("modifica_elemento", { scena: s, elemento: o.elemento, x: null, y: null, profondita: null, grandezza: null, colore: null, testo: "ciao", entrata: null, moto: null, ritardo_secondi: null }, x.b)).errore).toBe(true);
     await usa("rimuovi_elemento", { scena: s, elemento: e.elemento }, x.b);
     expect(x.b.doc().clip[s]!.scena!.elementi.some((q) => q.id === e.elemento)).toBe(false);
-    await usa("modifica_scena", { scena: s, parola: "COSTI", frase: null, tavolozza: "menta", ambiente: null, camera: "orbita", energia: 1.6, transizione: null, spessore: null, materiale: "metallo" }, x.b);
+    await usa("modifica_scena", { scena: s, parola: "COSTI", frase: null, tavolozza: "menta", ambiente: null, camera: "orbita", energia: 1.6, transizione: null, spessore: null, materiale: "metallo", superfici: null, numero_che_sale: null }, x.b);
     expect(x.b.doc().clip[s]).toMatchObject({ nome: "COSTI", scena: { parola: { testo: "COSTI", materiale: "metallo" }, camera: "orbita", energia: 1.6 } });
     expect((await usa("imposta_video", { durata_secondi: null, formato: "1:1", nome: "Prezzi chiari" }, x.b)).errore).toBeUndefined();
     expect(x.b.doc()).toMatchObject({ nome: "Prezzi chiari", impostazioni: { larghezza: 1080, altezza: 1080 } });
     await usa("rimuovi_clip", { clip: s }, x.b);
     expect(x.b.doc().clip[s]).toBeUndefined();
   });
+  it("numeri che salgono, grafici e telefoni: solo con i numeri dati, un grafico per scena, immagini solo dalla libreria", async () => {
+    const x = banco(progettoVuoto("p1", "Prova"));
+    const s = (JSON.parse((await usa("crea_scena", scena("+38%", "Richieste in tre mesi"), x.b)).testo) as { scena: string }).scena;
+    const posto = { x: -0.8, y: 0.9, profondita: 0.1, grandezza: 0.8, entrata: "timbro", ritardo_secondi: 1 };
+    const n = JSON.parse((await usa("aggiungi_numero", { scena: s, da: 0, a: 1200, decimali: 0, prima: "", dopo: " €", colore: "#FFFFFF", ...posto }, x.b)).testo) as { elemento: string };
+    expect(x.b.doc().clip[s]!.scena!.elementi.find((e) => e.id === n.elemento)).toMatchObject({ tipo: "contatore", numero: { da: 0, a: 1200, decimali: 0, prefisso: "", suffisso: " €" }, ritardo: 30 });
+    const voci = [{ nome: "Gen", valore: 12 }, { nome: "Feb", valore: 19 }, { nome: "Mar", valore: 31 }];
+    const g = JSON.parse((await usa("aggiungi_grafico", { scena: s, voci, colore: "#FFD84D", ...posto, x: 0.8, entrata: "sale" }, x.b)).testo) as { elemento: string };
+    expect(x.b.doc().clip[s]!.scena!.elementi.find((e) => e.id === g.elemento)).toMatchObject({ tipo: "barre", moto: "fermo", valori: [{ etichetta: "Gen", valore: 12 }, { etichetta: "Feb", valore: 19 }, { etichetta: "Mar", valore: 31 }] });
+    // il grafico si e' fatto posto: nessun oggetto di contorno gli passa davanti
+    expect(ingombri(x.b.doc().clip[s]!.scena!, 1080, 1920)).toEqual([]);
+    // un secondo grafico nella stessa scena no; una voce sola non e' un grafico; i valori negativi non entrano
+    expect((await usa("aggiungi_grafico", { scena: s, voci, colore: "#FFD84D", ...posto }, x.b)).testo).toMatch(/uno per scena/);
+    expect((await usa("aggiungi_grafico", { scena: s, voci: voci.slice(0, 1), colore: "#FFD84D", ...posto }, x.b)).errore).toBe(true);
+    expect((await usa("aggiungi_grafico", { scena: s, voci: [{ nome: "A", valore: -1 }, { nome: "B", valore: 2 }], colore: "#FFD84D", ...posto }, x.b)).errore).toBe(true);
+    // il telefono: senza immagine resta colorato; con un'immagine che non c'e' si ferma
+    const t = JSON.parse((await usa("aggiungi_telefono", { scena: s, media: null, colore: "#5B2EFF", ...posto, entrata: "sale" }, x.b)).testo) as { elemento: string };
+    expect(x.b.doc().clip[s]!.scena!.elementi.find((e) => e.id === t.elemento)).toMatchObject({ tipo: "telefono", media: null, moto: "galleggia" });
+    const manca = await usa("aggiungi_telefono", { scena: s, media: "m9", colore: "#5B2EFF", ...posto }, x.b);
+    expect([manca.errore, manca.testo]).toEqual([true, expect.stringMatching(/non c'è un'immagine/)]);
+    // il numero dentro la parola sale solo se c'e' un numero
+    await usa("modifica_scena", { scena: s, parola: null, frase: null, tavolozza: null, ambiente: "buio", camera: null, energia: null, transizione: null, spessore: null, materiale: null, superfici: "griglia", numero_che_sale: true }, x.b);
+    expect(x.b.doc().clip[s]!.scena).toMatchObject({ ambiente: "buio", trama: "griglia", parola: { testo: "+38%", conta: true } });
+    const s2 = (JSON.parse((await usa("crea_scena", scena("CLIENTI", ""), x.b)).testo) as { scena: string }).scena;
+    const no = await usa("modifica_scena", { scena: s2, parola: null, frase: null, tavolozza: null, ambiente: null, camera: null, energia: null, transizione: null, spessore: null, materiale: null, superfici: null, numero_che_sale: true }, x.b);
+    expect([no.errore, no.testo]).toEqual([true, expect.stringMatching(/non c'è un numero/)]);
+    // un contenuto in primo piano e una camera che gira: l'app tiene il contenuto dentro l'inquadratura e lo dice
+    const s3 = (JSON.parse((await usa("crea_scena", scena("PROVA", "guarda qui"), x.b)).testo) as { scena: string }).scena;
+    await usa("modifica_scena", { scena: s3, parola: null, frase: null, tavolozza: null, ambiente: null, camera: "orbita", energia: null, transizione: null, spessore: null, materiale: null, superfici: null, numero_che_sale: null }, x.b);
+    await usa("aggiungi_telefono", { scena: s3, media: null, colore: "#5B2EFF", x: 0.5, y: -1, profondita: 0.8, grandezza: 0.45, entrata: "sale", ritardo_secondi: 0.3 }, x.b);
+    const dentro = (): string[] => tagliati(x.b.doc().clip[s3]!.scena!, 1080, 1920);
+    expect(dentro()).toEqual([]);
+    expect(x.b.doc().clip[s3]!.scena!.camera).not.toBe("orbita");
+    const gira = await usa("modifica_scena", { scena: s3, parola: null, frase: null, tavolozza: null, ambiente: null, camera: "orbita", energia: null, transizione: null, spessore: null, materiale: null, superfici: null, numero_che_sale: null }, x.b);
+    expect(gira.testo).toContain("camera_usata");
+    expect(dentro()).toEqual([]);
+    expect(x.b.doc().clip[s3]!.scena!.camera).not.toBe("orbita");
+    // cambiare solo la superficie non spegne il numero che sale (i campi con un valore predefinito non tornano indietro)
+    await usa("modifica_scena", { scena: s, parola: null, frase: null, tavolozza: null, ambiente: null, camera: null, energia: null, transizione: null, spessore: null, materiale: null, superfici: "carta", numero_che_sale: null }, x.b);
+    expect(x.b.doc().clip[s]!.scena).toMatchObject({ trama: "carta", ambiente: "buio", parola: { conta: true } });
+    await usa("modifica_scena", { scena: s, parola: null, frase: "Richieste arrivate", tavolozza: null, ambiente: null, camera: null, energia: null, transizione: null, spessore: null, materiale: null, superfici: null, numero_che_sale: null }, x.b);
+    expect(x.b.doc().clip[s]!.scena).toMatchObject({ trama: "carta", frase: "Richieste arrivate", parola: { conta: true } });
+    expect(problemiDelDocumento(x.b.doc())).toEqual([]);
+  });
+  it("applica_stile veste tutto il video in un Annulla solo; le scene create dopo nascono nello stesso stile", async () => {
+    const x = banco(progettoVuoto("p1", "Prova"));
+    for (const [p, f] of SEI) await usa("crea_scena", scena(p, f), x.b);
+    const prima = structuredClone(x.b.doc());
+    const scene = (): Progetto["clip"][string][] => Object.values(x.b.doc().clip).filter((c) => c.tipo === "scena").sort((a, b2) => a.inizio - b2.inizio);
+    expect(JSON.parse(riassunto(x.b.doc(), null, 0)).stile).toBeNull();
+    const y = banco(x.b.doc(), "g-stile");
+    const r = JSON.parse((await usa("applica_stile", { stile: "notte" }, y.b)).testo) as { stile: string; scene_rivestite: number; durata_consigliata_per_scena_secondi: number[]; suoni: boolean };
+    expect(r).toMatchObject({ stile: "notte", scene_rivestite: 6, suoni: false });
+    const vestite = Object.values(y.b.doc().clip).filter((c) => c.tipo === "scena").sort((a, b2) => a.inizio - b2.inizio);
+    expect(vestite.map((c) => [c.scena!.parola.testo, c.scena!.frase, c.inizio, c.durata])).toEqual(scene().map((c) => [c.scena!.parola.testo, c.scena!.frase, c.inizio, c.durata]));
+    for (const c of vestite) expect(c.scena).toMatchObject({ ambiente: "buio", colori: { parola: "#FFFFFF" } });
+    expect(JSON.parse(riassunto(y.b.doc(), null, 0)).stile).toBe("notte");
+    expect(y.righe.at(-1)!.riga).toMatch(/Stile del video: Notte/);
+    // tutto in un gruppo: un Annulla riporta il video com'era
+    expect(annulla(y.storia())!.doc).toEqual(prima);
+    // una scena nuova segue lo stile; quello che l'agente chiede a mano vince
+    const nuova = JSON.parse((await usa("crea_scena", scena("ORA", "Si parte"), y.b)).testo) as { scena: string; tavolozza: string; ambiente: string };
+    expect([nuova.tavolozza, nuova.ambiente]).toEqual(["buio", "buio"]);
+    const altra = JSON.parse((await usa("crea_scena", scena("SOLE", "", { tavolozza: "sole", ambiente: "aperto" }), y.b)).testo) as { tavolozza: string; ambiente: string };
+    expect([altra.tavolozza, altra.ambiente]).toEqual(["sole", "aperto"]);
+    expect((await usa("applica_stile", { stile: "inventato" }, y.b)).errore).toBe(true);
+    expect(problemiDelDocumento(y.b.doc())).toEqual([]);
+  });
   it("l'agente non tocca le clip bloccate", async () => {
     const x = banco(progettoVuoto("p1", "Prova"));
     const s = (JSON.parse((await usa("crea_scena", scena("FERMA", ""), x.b)).testo) as { scena: string }).scena;
     x.imposta(fai(x.storia(), { tipo: "blocca_clip", clip: s, bloccata: true }, { autore: "utente" }).storia);
-    const r = await usa("modifica_scena", { scena: s, parola: "ALTRA", frase: null, tavolozza: null, ambiente: null, camera: null, energia: null, transizione: null, spessore: null, materiale: null }, x.b);
+    const r = await usa("modifica_scena", { scena: s, parola: "ALTRA", frase: null, tavolozza: null, ambiente: null, camera: null, energia: null, transizione: null, spessore: null, materiale: null, superfici: null, numero_che_sale: null }, x.b);
     expect(r.errore).toBe(true);
     expect(r.testo).toMatch(/bloccat/);
     expect(x.b.doc().clip[s]!.scena!.parola.testo).toBe("FERMA");
@@ -626,7 +695,7 @@ describe("giro con Claude (finto, in locale)", () => {
 
   it("uno strumento che fallisce torna al modello come errore e il giro continua", async () => {
     claude.copione([
-      { blocchi: [{ type: "tool_use", name: "modifica_scena", input: { scena: "c99", parola: "X", frase: null, tavolozza: null, ambiente: null, camera: null, energia: null, transizione: null, spessore: null, materiale: null } }, { type: "tool_use", name: "crea_scena", input: scena("BENE", "") }] },
+      { blocchi: [{ type: "tool_use", name: "modifica_scena", input: { scena: "c99", parola: "X", frase: null, tavolozza: null, ambiente: null, camera: null, energia: null, transizione: null, spessore: null, materiale: null, superfici: null, numero_che_sale: null } }, { type: "tool_use", name: "crea_scena", input: scena("BENE", "") }] },
       { blocchi: [{ type: "text", text: "Una modifica non è riuscita, la scena nuova sì." }] },
     ]);
     const x = banco(progettoVuoto("p1", "Prova"));
@@ -827,7 +896,7 @@ describe("l'agente dentro il motore", () => {
     await finito();
     const prima = Object.values(storia!.doc.clip)[1]!;
     claude.copione([
-      { blocchi: [{ type: "tool_use", name: "modifica_scena", input: { scena: prima.id, parola: null, frase: null, tavolozza: "sole", ambiente: null, camera: null, energia: 1.8, transizione: null, spessore: null, materiale: null } }] },
+      { blocchi: [{ type: "tool_use", name: "modifica_scena", input: { scena: prima.id, parola: null, frase: null, tavolozza: "sole", ambiente: null, camera: null, energia: 1.8, transizione: null, spessore: null, materiale: null, superfici: null, numero_che_sale: null } }] },
       { blocchi: [{ type: "text", text: "Più dinamica e gialla." }] },
     ]);
     agente.chiedi("questa falla più dinamica e gialla", prima.id, prima.inizio + 10);

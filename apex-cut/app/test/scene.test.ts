@@ -7,7 +7,7 @@ import { compila } from "../src/core/compila";
 import { ErroreComando, esegui } from "../src/core/comandi";
 import { CAMERE, ENTRATE_ELEMENTO, MOTI, Scena, problemiDelDocumento, progettoVuoto, type ElementoScena, type Progetto } from "../src/core/schema";
 import { annulla, fai, nuovaStoria } from "../src/core/storia";
-import { MISURA, angoliBlocco, camera, coperture, geometria, postoElemento, proietta, proporzioneImmagine, proporzioniElementi, statoTransizione, zonaSicura } from "../src/scena/disposizione";
+import { MISURA, angoliBlocco, camera, cameraPerContenuti, coperture, ingombri, tagliati, geometria, postoElemento, proietta, proporzioneImmagine, proporzioniElementi, statoTransizione, zonaSicura } from "../src/scena/disposizione";
 import { caso } from "../src/scena/matematica";
 import { TAVOLOZZE, scenaPredefinita, tavolozzaDi } from "../src/scena/modelli";
 import { battito, entrataElemento, motoElemento, posaCamera } from "../src/scena/moto";
@@ -156,7 +156,7 @@ describe("movimenti", () => {
 
 describe("transizioni: una per file, provate tutte in automatico", () => {
   it("ce ne sono almeno 12, con nomi diversi", () => {
-    expect(TRANSIZIONI.length).toBeGreaterThanOrEqual(12);
+    expect(TRANSIZIONI.length).toBeGreaterThanOrEqual(23);
     expect(new Set(TRANSIZIONI.map((t) => t.id)).size).toBe(TRANSIZIONI.length);
     expect(new Set(TRANSIZIONI.map((t) => t.nome)).size).toBe(TRANSIZIONI.length);
     const file = fs.readdirSync(path.resolve(__dirname, "../src/scena/transizioni")).filter((f) => f.endsWith(".ts") && f !== "index.ts" && f !== "tipi.ts");
@@ -170,7 +170,7 @@ describe("transizioni: una per file, provate tutte in automatico", () => {
         expect(transizione(t.id, 1, verso)).toEqual(RIPOSO);
         for (let p = -0.99; p < 1; p += 0.01) {
           const s = transizione(t.id, p, verso);
-          for (const v of [s.azimut, s.elevazione, s.distanza, s.rollio, s.rotMondo, s.xMondo, s.yMondo, s.scalaMondo, s.telo.posizione, s.telo.opacita]) expect(Number.isFinite(v)).toBe(true);
+          for (const v of [s.azimut, s.elevazione, s.distanza, s.rollio, s.rotMondo, s.xMondo, s.yMondo, s.scalaMondo, s.telo.posizione, s.telo.opacita, s.filtro.forza]) expect(Number.isFinite(v)).toBe(true);
           expect(s.distanza).toBeGreaterThan(0.05);
           expect(transizione(t.id, p, verso)).toEqual(s); // stessa domanda, stessa risposta
         }
@@ -180,7 +180,8 @@ describe("transizioni: una per file, provate tutte in automatico", () => {
           const s = transizione(t.id, p, verso);
           const coperto = (s.telo.tipo === "pieno" && s.telo.opacita > 0.9) || (s.telo.tipo !== "nessuno" && s.telo.tipo !== "pieno" && Math.abs(s.telo.posizione) < 0.05);
           const mosso = Math.abs(s.azimut) > 0.5 || Math.abs(s.elevazione) > 0.4 || Math.abs(s.distanza - 1) > 0.5 || Math.abs(s.rollio) > 0.8 || Math.abs(s.rotMondo) > 1.2 || Math.abs(s.xMondo) > 15 || Math.abs(s.yMondo) > 15;
-          expect(coperto || mosso, `${t.id} a p=${p}: il taglio si vedrebbe`).toBe(true);
+          const filtrato = s.filtro.tipo !== "nessuno" && s.filtro.forza > 0.9; // le digitali: sul taglio l'immagine e' tutta trattata
+          expect(coperto || mosso || filtrato, `${t.id} a p=${p}: il taglio si vedrebbe`).toBe(true);
         }
         // appena iniziata e quasi finita e' vicina al riposo: niente scatti all'inizio e alla fine
         for (const p of [-0.97, 0.97]) {
@@ -188,6 +189,7 @@ describe("transizioni: una per file, provate tutte in automatico", () => {
           expect(Math.abs(s.azimut) + Math.abs(s.elevazione) + Math.abs(s.distanza - 1) + Math.abs(s.rollio) + Math.abs(s.rotMondo) + Math.abs(s.xMondo) / 30 + Math.abs(s.yMondo) / 30).toBeLessThan(0.06);
           if (s.telo.tipo !== "nessuno" && s.telo.tipo !== "pieno") expect(Math.abs(s.telo.posizione)).toBeGreaterThan(0.9);
           if (s.telo.tipo === "pieno") expect(s.telo.opacita).toBeLessThan(0.05);
+          expect(s.filtro.forza).toBeLessThan(0.05);
         }
       }
     });
@@ -326,5 +328,166 @@ describe("pagina del video", () => {
       expect(codice, f).not.toMatch(/Date\.now|performance\.now|Math\.random|new Date\(|requestAnimationFrame|setInterval|setTimeout/);
     }
     expect(TAVOLOZZE.length).toBeGreaterThanOrEqual(8);
+  });
+});
+
+describe("numeri, grafici, telefono, buio e superfici", () => {
+  it("il documento accetta i nuovi elementi solo se sono completi", () => {
+    const { doc, clip } = conScena();
+    const ok = (e: Partial<ElementoScena>) => esegui(doc, { tipo: "aggiungi_elemento_scena", clip, elemento: elemento({ solido: null, ...e }) }).doc;
+    const numero = { da: 0, a: 38, decimali: 0, prefisso: "+", suffisso: "%" };
+    const valori = [{ etichetta: "Prima", valore: 2 }, { etichetta: "Dopo", valore: 9 }];
+    expect(problemiDelDocumento(ok({ tipo: "contatore", numero }))).toEqual([]);
+    expect(problemiDelDocumento(ok({ tipo: "barre", valori }))).toEqual([]);
+    expect(problemiDelDocumento(ok({ tipo: "telefono" }))).toEqual([]);
+    expect(() => ok({ tipo: "contatore" })).toThrow(/non ha un numero/);
+    expect(() => ok({ tipo: "barre" })).toThrow(/non ha valori/);
+    expect(() => ok({ tipo: "telefono", media: "m404" })).toThrow(/immagine che non esiste/);
+    // una voce sola, sette voci, un valore negativo: non sono un grafico
+    expect(() => ok({ tipo: "barre", valori: valori.slice(0, 1) })).toThrow();
+    expect(() => ok({ tipo: "barre", valori: Array.from({ length: 7 }, (_, i) => ({ etichetta: `v${i}`, valore: i })) })).toThrow();
+    expect(() => ok({ tipo: "barre", valori: [{ etichetta: "a", valore: -1 }, { etichetta: "b", valore: 1 }] })).toThrow();
+  });
+
+  it("cambiare una cosa della scena non riporta le altre al valore di partenza", () => {
+    const { doc, clip } = conScena();
+    let d = esegui(doc, { tipo: "imposta_scena", clip, scena: { ambiente: "buio", trama: "griglia", parola: { conta: true } } }).doc;
+    expect(d.clip[clip]!.scena).toMatchObject({ ambiente: "buio", trama: "griglia", parola: { conta: true, testo: "Fatture" } });
+    d = esegui(d, { tipo: "imposta_scena", clip, scena: { energia: 1.4 } }).doc;
+    d = esegui(d, { tipo: "imposta_scena", clip, scena: { parola: { spessore: 0.2 } } }).doc;
+    expect(d.clip[clip]!.scena).toMatchObject({ ambiente: "buio", trama: "griglia", energia: 1.4, parola: { conta: true, spessore: 0.2 } });
+    expect(problemiDelDocumento(d)).toEqual([]);
+  });
+
+  it("le scene salvate prima di questi pezzi si aprono ancora: superfici lisce, nessun numero che sale", () => {
+    const vecchia = JSON.parse(JSON.stringify(scenaPredefinita(5, "Vecchia", "di prima"))) as Record<string, unknown>;
+    delete vecchia["trama"];
+    delete (vecchia["parola"] as Record<string, unknown>)["conta"];
+    const letta = Scena.parse(vecchia);
+    expect([letta.trama, letta.parola.conta]).toEqual(["liscia", false]);
+  });
+
+  it("vestire una scena cambia il vestito e il contorno, e lascia stare parole e contenuti", () => {
+    const { doc, clip } = conScena();
+    let d = esegui(doc, { tipo: "aggiungi_elemento_scena", clip, elemento: elemento({ tipo: "etichetta", solido: null, testo: "da 300 €", colore: "#FFFFFF" }) }).doc;
+    const etichetta = d.clip[clip]!.scena!.elementi.find((e) => e.tipo === "etichetta")!;
+    const aspetto = { ambiente: "buio", trama: "carta", colori: TAVOLOZZE.find((t) => t.id === "buio")!.colori, camera: "spinta", energia: 0.5, entrata: "lampo", durataEntrata: 18, spessore: 0.4, materiale: "opaco", conta: false } as const;
+    d = esegui(d, { tipo: "vesti_scena", clip, aspetto, contorno: [elemento({ solido: "anello", colore: "#FFFFFF" })], tinte: [{ elemento: etichetta.id, colore: "#F6F5F1" }] }).doc;
+    const s = d.clip[clip]!.scena!;
+    expect(s).toMatchObject({ ambiente: "buio", trama: "carta", camera: "spinta", entrata: "lampo", frase: "I like non pagano le", parola: { testo: "Fatture", spessore: 0.4 } });
+    expect(s.elementi.map((e) => [e.tipo, e.solido ?? e.testo, e.colore])).toEqual([["etichetta", "da 300 €", "#F6F5F1"], ["solido", "anello", "#FFFFFF"]]);
+    expect(problemiDelDocumento(d)).toEqual([]);
+    // nel contorno entrano solo oggetti con una forma: un'immagine o un numero non passano di qui
+    expect(() => esegui(d, { tipo: "vesti_scena", clip, aspetto, contorno: [elemento({ tipo: "etichetta", solido: null, testo: "x" })], tinte: [] })).toThrow(/solo di oggetti/);
+  });
+
+  it("le tavolozze degli stili e il buio non vengono mai proposti da soli", () => {
+    for (let seme = 0; seme < 300; seme++) {
+      const s = scenaPredefinita(seme, "Parola", "frase");
+      expect(s.ambiente).not.toBe("buio");
+      expect(TAVOLOZZE.find((t) => t.id === tavolozzaDi(s.colori)?.id)?.aMano).toBeFalsy();
+      expect([s.trama, s.parola.conta]).toEqual(["liscia", false]);
+    }
+  });
+
+  it("un grafico alto in primo piano copre la parola e si sa; in fondo e di lato no", () => {
+    const sc = scenaPredefinita(8, "Dati", "tre mesi");
+    const valori = [{ etichetta: "Prima", valore: 2 }, { etichetta: "Dopo", valore: 9 }];
+    sc.elementi = [{ id: "g", ...elemento({ tipo: "barre", solido: null, valori, x: 0, y: 0.1, z: 1, scala: 2.5 }) }];
+    expect(coperture(sc, 1080, 1920)).toEqual(["g"]);
+    sc.elementi = [{ id: "g", ...elemento({ tipo: "barre", solido: null, valori, x: 0.9, y: 1, z: 0.05, scala: 0.6 }) }];
+    for (const [l, a] of FORMATI) expect(coperture(sc, l, a), `${l}x${a}`).toEqual([]);
+    // un grafico largo non esce mai dai bordi: si rimpicciolisce
+    const sei = Array.from({ length: 6 }, (_, i) => ({ etichetta: `m${i}`, valore: i + 1 }));
+    for (const [l, a] of FORMATI) {
+      const g = geometria(l, a);
+      const p = postoElemento(g, { id: "g", ...elemento({ tipo: "barre", solido: null, valori: sei, x: 1, y: -1, z: 1, scala: 2.5 }) }, 1.6, 0, 8);
+      const cam = camera(g, sc, 100, 50, RIPOSO, 30);
+      const dx = proietta(cam, new Vector3(p.x + p.larghezza / 2, p.y, p.z));
+      expect(dx.x, `${l}x${a}`).toBeLessThanOrEqual(1.02);
+    }
+  });
+});
+
+describe("contenuti dentro l'inquadratura", () => {
+  it("un grafico in primo piano attaccato al bordo, con la camera che si avvicina, esce: si sa; piu' piccolo e al centro no", () => {
+    const sc = { ...scenaPredefinita(2, "+38%", "richieste in tre mesi"), camera: "spinta" as const };
+    const valori = [{ etichetta: "Gen", valore: 12 }, { etichetta: "Feb", valore: 19 }, { etichetta: "Mar", valore: 31 }, { etichetta: "Apr", valore: 46 }];
+    sc.elementi = [{ id: "g", ...elemento({ tipo: "barre", solido: null, valori, x: 0.9, y: -1, z: 0.9, scala: 0.9 }) }];
+    expect(tagliati(sc, 1080, 1920)).toEqual(["g"]);
+    sc.elementi = [{ id: "g", ...elemento({ tipo: "barre", solido: null, valori, x: 0.55, y: -1, z: 0.8, scala: 0.6 }) }];
+    expect(tagliati(sc, 1080, 1920)).toEqual([]);
+    // gli oggetti di contorno possono uscire: non sono contenuti
+    sc.elementi = [{ id: "o", ...elemento({ x: 1, y: -1, z: 1, scala: 2 }) }];
+    expect(tagliati(sc, 1080, 1920)).toEqual([]);
+  });
+  it("in quadrato e in orizzontale non c'e' posto sotto la parola: un grafico in primo piano sul pavimento resta fuori, contro la parete no", () => {
+    const valori = [{ etichetta: "Prima", valore: 2 }, { etichetta: "Dopo", valore: 9 }];
+    for (const [l, a] of [[1080, 1080], [1920, 1080]] as const) {
+      const sc = { ...scenaPredefinita(2, "+38%", "x"), camera: "spinta" as const };
+      sc.elementi = [{ id: "g", ...elemento({ tipo: "barre", solido: null, valori, x: 0.9, y: -1, z: 0.9, scala: 0.9 }) }];
+      expect(tagliati(sc, l, a), `${l}x${a}`).toEqual(["g"]);
+      sc.elementi = [{ id: "g", ...elemento({ tipo: "barre", solido: null, valori, x: 0.8, y: 0.2, z: 0.1, scala: 0.7 }) }];
+      expect(tagliati(sc, l, a), `${l}x${a} parete`).toEqual([]);
+    }
+  });
+  it("in verticale etichette e numeri contro la parete restano dentro con tutte le camere; se escono, si sa", () => {
+    const fuori: string[] = [];
+    for (const cam of CAMERE) for (const [l, a] of FORMATI) for (const x of [-0.7, 0, 0.7]) {
+      const sc = { ...scenaPredefinita(11, "Prezzi", "chiari"), camera: cam };
+      sc.elementi = [
+        { id: "e", ...elemento({ tipo: "etichetta", solido: null, testo: "da 300 €", x, y: 0.6, z: 0.1, scala: 0.8 }) },
+        { id: "n", ...elemento({ tipo: "contatore", solido: null, numero: { da: 0, a: 1200, decimali: 0, prefisso: "", suffisso: " €" }, x, y: 0.3, z: 0.1, scala: 0.8 }) },
+      ];
+      const t = tagliati(sc, l, a);
+      if (a > l) expect(t, `${cam} ${l}x${a} x=${x}`).toEqual([]);
+      else if (t.length) fuori.push(`${cam} ${l}x${a} x=${x}`);
+    }
+    // nei formati larghi la camera che gira puo' portare fuori chi sta di lato: il controllo lo dice, non lo nasconde
+    for (const f of fuori) expect(f).toMatch(/1080x1080|1920x1080/);
+  });
+});
+
+describe("il contorno fa posto ai contenuti", () => {
+  it("un oggetto davanti a un grafico va tolto; uno dietro, o lontano, resta", () => {
+    const sc = { ...scenaPredefinita(2, "+38%", "x"), camera: "spinta" as const };
+    const valori = [{ etichetta: "Prima", valore: 2 }, { etichetta: "Dopo", valore: 9 }];
+    const grafico = { id: "g", ...elemento({ tipo: "barre", solido: null, valori, x: 0.4, y: -1, z: 0.8, scala: 0.6 }) };
+    sc.elementi = [grafico, { id: "davanti", ...elemento({ x: 0.4, y: -1, z: 0.95, scala: 1 }) }, { id: "dietro", ...elemento({ x: 0.4, y: -1, z: 0.6, scala: 1 }) }, { id: "lontano", ...elemento({ x: -0.9, y: 1, z: 0.1, scala: 1 }) }];
+    expect(ingombri(sc, 1080, 1920)).toEqual(["davanti"]);
+    // senza contenuti, o senza contorno, non c'e' niente da togliere
+    sc.elementi = sc.elementi.filter((e) => e.id !== "g");
+    expect(ingombri(sc, 1080, 1920)).toEqual([]);
+    sc.elementi = [grafico];
+    expect(ingombri(sc, 1080, 1920)).toEqual([]);
+  });
+});
+
+describe("la camera fa posto ai contenuti", () => {
+  const telefono = { id: "t", ...elemento({ tipo: "telefono", solido: null, x: 0.5, y: -1, z: 0.8, scala: 0.45 }) };
+  it("con la camera che gira un telefono in primo piano esce dai bordi: si passa a una che resta davanti", () => {
+    const sc = { ...scenaPredefinita(2, "+38%", "richieste in tre mesi"), camera: "orbita" as const, elementi: [telefono] };
+    expect(tagliati(sc, 1080, 1920)).toEqual(["t"]);
+    const altra = cameraPerContenuti(sc, 1080, 1920);
+    expect(altra).not.toBeNull();
+    expect(["spinta", "carrello", "dondolo"]).toContain(altra);
+    expect(tagliati({ ...sc, camera: altra! }, 1080, 1920)).toEqual([]);
+  });
+  it("se niente esce la camera non si tocca; tra le preferite si prende la prima che va bene", () => {
+    const sc = { ...scenaPredefinita(2, "+38%", "richieste in tre mesi"), camera: "spinta" as const, elementi: [telefono] };
+    expect(cameraPerContenuti(sc, 1080, 1920)).toBeNull();
+    const gira = { ...sc, camera: "orbita" as const };
+    expect(cameraPerContenuti(gira, 1080, 1920, {}, ["orbita", "gru", "dondolo"])).toBe("gru");
+    expect(cameraPerContenuti(gira, 1080, 1920, {}, ["orbita"])).toBe("spinta");
+    // senza contenuti non c'e' niente da proteggere
+    expect(cameraPerContenuti({ ...gira, elementi: [{ id: "o", ...elemento({ x: 1, y: -1, z: 1, scala: 2 }) }] }, 1080, 1920)).toBeNull();
+  });
+  it("il posto predefinito di telefono e grafico in verticale non copre parola e frase e non esce, con le camere che restano davanti", () => {
+    const grafico = { id: "g", ...elemento({ tipo: "barre", solido: null, valori: [{ etichetta: "Prima", valore: 2 }, { etichetta: "Dopo", valore: 9 }], x: -0.5, y: -1, z: 0.8, scala: 0.5 }) };
+    for (const cam of ["spinta", "carrello", "dondolo"] as const) for (const frase of ["x", "una frase lunga su due righe intere"]) {
+      const sc = { ...scenaPredefinita(2, "+38%", frase), camera: cam, elementi: [telefono, grafico] };
+      expect(coperture(sc, 1080, 1920), `${cam} copre`).toEqual([]);
+      expect(tagliati(sc, 1080, 1920), `${cam} esce`).toEqual([]);
+    }
   });
 });

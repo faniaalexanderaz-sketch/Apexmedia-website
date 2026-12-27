@@ -10,10 +10,10 @@ export const NOMI_EFFETTI: Record<Effetto, string> = { soffio: "Soffio", risucch
 /** Quale effetto accompagna una famiglia di transizione. Il taglio netto non ha suono. */
 export function effettoPerUso(uso: string): Effetto | null {
   switch (uso) {
-    case "movimento": return "soffio";
+    case "movimento": case "forme": return "soffio";
     case "profondita": return "risucchio";
     case "carta": return "carta";
-    case "luce": return "lampo";
+    case "luce": case "digitale": return "lampo";
     default: return null;
   }
 }

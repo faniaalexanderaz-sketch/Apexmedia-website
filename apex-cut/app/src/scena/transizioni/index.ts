@@ -13,7 +13,7 @@ export function transizione(id: string, p: number, verso: 1 | -1): StatoTransizi
   const t = PER_ID.get(id);
   if (!t || p <= -1 || p >= 1) return RIPOSO;
   const parte = t.calcola(p, verso);
-  return { ...RIPOSO, ...parte, telo: { ...RIPOSO.telo, ...parte.telo } };
+  return { ...RIPOSO, ...parte, telo: { ...RIPOSO.telo, ...parte.telo }, filtro: { ...RIPOSO.filtro, ...parte.filtro } };
 }
 
 export { RIPOSO, type StatoTransizione, type Transizione };

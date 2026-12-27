@@ -1,7 +1,7 @@
 // Il controllo prima di dire "finito": guarda il documento e dice cosa non va, in italiano.
 // Funzione pura: stesso documento, stesso elenco. Lo usano l'agente e il tasto "Controlla".
 import type { Clip, Progetto } from "../core/schema";
-import { coperture, proporzioniElementi, zonaSicura } from "../scena/disposizione";
+import { coperture, proporzioniElementi, tagliati, zonaSicura } from "../scena/disposizione";
 
 export interface Problema {
   gravita: "errore" | "avviso";
@@ -82,6 +82,8 @@ export function controlla(doc: Progetto): Problema[] {
     if (contrasto(s.colori.inchiostro, s.colori.carta) < 4.5) dire("errore", c, c.inizio, `La frase della scena «${parola}» si legge male: poco contrasto.`, "Scurisci l'inchiostro o schiarisci la carta.");
     const davanti = coperture(s, larghezza, altezza, proporzioniElementi(s, doc.media));
     if (davanti.length) dire("errore", c, c.inizio, `Nella scena «${parola}» ${davanti.length === 1 ? "un elemento passa" : `${davanti.length} elementi passano`} davanti a parola o frase.`, "Sposta o rimpicciolisci quell'elemento.");
+    const fuori = tagliati(s, larghezza, altezza, proporzioniElementi(s, doc.media));
+    if (fuori.length) dire("avviso", c, c.inizio, `Nella scena «${parola}» ${fuori.length === 1 ? "un elemento esce" : `${fuori.length} elementi escono`} dai bordi del video.`, "Avvicinalo al centro o rimpiccioliscilo.");
     const tre = i >= 2 && s.entrata !== "taglio" && scene[i - 1]!.scena!.entrata === s.entrata && scene[i - 2]!.scena!.entrata === s.entrata;
     if (tre) dire("avviso", c, c.inizio, "La stessa transizione tre volte di fila.", "Cambia la transizione di questa scena.");
     if (i > 0 && scene[i - 1]!.scena!.camera === s.camera && i > 1 && scene[i - 2]!.scena!.camera === s.camera) dire("avviso", c, c.inizio, "Lo stesso movimento di camera tre volte di fila.", "Cambia la camera di questa scena.");

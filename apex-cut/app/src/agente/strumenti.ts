@@ -2,9 +2,11 @@
 // gli stessi comandi di un clic. L'agente non ha altro modo di toccare il progetto: niente file, niente terminale.
 import { z } from "zod";
 import type { Comando, Esito } from "../core/comandi";
-import { AMBIENTI, CAMERE, ENTRATE_ELEMENTO, MATERIALI, MOTI, SOLIDI, type Clip, type Progetto, type Scena } from "../core/schema";
-import { coperture, proporzioniElementi } from "../scena/disposizione";
+import { AMBIENTI, CAMERE, ENTRATE_ELEMENTO, MATERIALI, MOTI, SOLIDI, TRAME, type Clip, type Progetto, type Scena } from "../core/schema";
+import { cameraPerContenuti, coperture, ingombri, proporzioniElementi, tagliati } from "../scena/disposizione";
 import { TAVOLOZZE, scenaPredefinita, tavolozzaDi, type Precedente } from "../scena/modelli";
+import { numeroNellaParola } from "../scena/numeri";
+import { STILI, comandiStile, stileDi, vesti } from "../scena/stili";
 import { TRANSIZIONI } from "../scena/transizioni";
 import type { LogoInfo } from "./loghi";
 import { voceDi } from "./voce";
@@ -133,7 +135,7 @@ export function riassunto(doc: Progetto, selezione: string | null, testina: numb
   const scene = sceneInOrdine(doc);
   const altre = Object.values(doc.clip).filter((c) => c.tipo !== "scena").sort((a, b) => a.inizio - b.inizio);
   return JSON.stringify({
-    nome: doc.nome, cliente: imp.cliente,
+    nome: doc.nome, cliente: imp.cliente, stile: stileDi(imp.stile)?.id ?? null,
     formato: `${imp.larghezza}x${imp.altezza}`, fps: imp.fps, durata_secondi: sec(doc, imp.durata),
     testina_secondi: sec(doc, testina), selezione, musica: musicaDelProgetto(doc)?.titolo ?? null, effetti_sonori: imp.effettiSonori,
     scene: scene.map((c) => ({
@@ -153,6 +155,8 @@ export function riassunto(doc: Progetto, selezione: string | null, testina: numb
 }
 
 const perModello = (x: BranoInfo): BranoProposto => ({ id: x.id, titolo: x.titolo, genere: x.genere, bpm: x.ritmoSicuro ? Math.round(x.bpm) : 0, secondi: Math.round(x.secondi), licenza: Boolean(x.licenza.trim()) });
+
+const idStili = STILI.map((s) => s.id) as [string, ...string[]];
 
 function definisci<S extends z.ZodType>(nome: string, descrizione: string, schema: S, esegui: (ingresso: z.infer<S>, banco: Banco) => Promise<Risultato> | Risultato): Strumento {
   return { nome, descrizione, schema, esegui: esegui as Strumento["esegui"] };
@@ -191,7 +195,10 @@ export const STRUMENTI: ReadonlyArray<Strumento> = [
       const dove = ancora ? prima.findIndex((c) => c.id === ancora.id) + 1 : prima.length;
       const durata = fotogrammiInFila(b, i.durata_secondi);
       const seme = (doc.contatore * 7919 + 104729) % 999983;
-      const base = scenaPredefinita(seme, i.parola, "", prima.slice(0, dove).map(precedente), doc.impostazioni.fps);
+      const libera = scenaPredefinita(seme, i.parola, "", prima.slice(0, dove).map(precedente), doc.impostazioni.fps);
+      // se il video ha uno stile, la scena nasce gia' vestita cosi'; quello che l'agente sceglie a mano vince comunque
+      const stile = stileDi(doc.impostazioni.stile);
+      const base = stile ? vesti(libera, stile, dove, prima[dove - 1]?.scena ?? null, doc.impostazioni.fps, [doc.impostazioni.larghezza, doc.impostazioni.altezza]) : libera;
       const inFondo = Math.max(0, ...Object.values(doc.clip).filter((c) => c.traccia === traccia.id).map((c) => c.inizio + c.durata));
       const esito = await b.comando({ tipo: "aggiungi_clip", traccia: traccia.id, clip: "scena", inizio: inFondo, durata, nome: i.parola, scena: base }, "Grafica", `Nuova scena «${i.parola}»`);
       const id = esito.creati[0]!;
@@ -221,21 +228,51 @@ export const STRUMENTI: ReadonlyArray<Strumento> = [
       transizione: z.enum(idTransizioni).nullable(),
       spessore: z.number().min(0).max(1).nullable().describe("Spessore della parola 3D: 0 piatta, 1 molto profonda."),
       materiale: z.enum(MATERIALI).nullable(),
+      superfici: z.enum(TRAME).nullable().describe("Pareti e pavimento: liscia, carta (ruvida, con le fibre), griglia (foglio a quadretti)."),
+      numero_che_sale: z.boolean().nullable().describe("true: il numero dentro la parola parte da zero e sale. Solo se la parola contiene un numero; nella prima scena non ha effetto."),
     }),
     async (i, b) => {
       const c = scenaDi(b.doc(), i.scena);
       const nome = i.parola ?? c.scena.parola.testo;
       let n = 0;
-      const testo: { frase?: string; parola?: { testo?: string; spessore?: number; materiale?: Scena["parola"]["materiale"] } } = {};
+      if (i.numero_che_sale && !numeroNellaParola(nome)) throw new ErroreStrumento(`Nella parola «${nome}» non c'è un numero da far salire.`);
+      const testo: { frase?: string; parola?: { testo?: string; spessore?: number; materiale?: Scena["parola"]["materiale"]; conta?: boolean } } = {};
       if (i.frase !== null && i.frase !== c.scena.frase) testo.frase = i.frase;
-      const parola = { ...(i.parola !== null && i.parola !== c.scena.parola.testo ? { testo: i.parola } : {}), ...(i.spessore !== null ? { spessore: i.spessore } : {}), ...(i.materiale !== null ? { materiale: i.materiale } : {}) };
+      const parola = { ...(i.parola !== null && i.parola !== c.scena.parola.testo ? { testo: i.parola } : {}), ...(i.spessore !== null ? { spessore: i.spessore } : {}), ...(i.materiale !== null ? { materiale: i.materiale } : {}), ...(i.numero_che_sale !== null && i.numero_che_sale !== c.scena.parola.conta ? { conta: i.numero_che_sale } : {}) };
       if (Object.keys(parola).length) testo.parola = parola;
       if (Object.keys(testo).length) { await b.comando({ tipo: "imposta_scena", clip: c.id, scena: testo }, "Testi", `Testo di «${nome}» cambiato`); n++; }
-      const regia = { ...(i.camera ? { camera: i.camera } : {}), ...(i.ambiente ? { ambiente: i.ambiente } : {}), ...(i.energia !== null ? { energia: i.energia } : {}), ...(i.transizione ? { entrata: i.transizione } : {}) };
+      const regia = { ...(i.camera ? { camera: i.camera } : {}), ...(i.ambiente ? { ambiente: i.ambiente } : {}), ...(i.superfici ? { trama: i.superfici } : {}), ...(i.energia !== null ? { energia: i.energia } : {}), ...(i.transizione ? { entrata: i.transizione } : {}) };
       if (Object.keys(regia).length) { await b.comando({ tipo: "imposta_scena", clip: c.id, scena: regia }, "Camera", `Regia di «${nome}»: ${Object.values(regia).join(", ")}`); n++; }
       if (i.tavolozza) { await b.comando({ tipo: "imposta_scena", clip: c.id, scena: { colori: coloriDi(i.tavolozza) } }, "Colore", `Colori di «${nome}»: ${i.tavolozza}`); n++; }
       if (i.parola !== null && i.parola !== c.nome) await b.comando({ tipo: "rinomina_clip", clip: c.id, nome: i.parola }, "Testi", `Scena rinominata «${i.parola}»`);
+      // una camera nuova non deve tagliare i contenuti (immagini, loghi, numeri, grafici, telefoni) sul bordo
+      if (i.camera) {
+        const ora = b.doc().clip[c.id]?.scena;
+        const { larghezza, altezza } = b.doc().impostazioni;
+        const prop = ora ? proporzioniElementi(ora, b.doc().media) : {};
+        if (ora && tagliati(ora, larghezza, altezza, prop).length) {
+          const altra = cameraPerContenuti(ora, larghezza, altezza, prop);
+          if (altra) {
+            await b.comando({ tipo: "imposta_scena", clip: c.id, scena: { camera: altra } }, "Camera", `Camera di «${nome}»: ${altra} al posto di ${i.camera}, che tagliava un contenuto sul bordo`);
+            return { testo: JSON.stringify({ fatto: true, camera_usata: altra, perche: `Con la camera «${i.camera}» un contenuto della scena usciva dai bordi del video. Se vuoi proprio quella camera, prima avvicina il contenuto al centro o rimpiccioliscilo.` }) };
+          }
+          return { testo: JSON.stringify({ fatto: true, esce_dal_bordo: "Con questa camera un contenuto della scena esce dai bordi del video. Avvicinalo al centro o rimpiccioliscilo con modifica_elemento." }) };
+        }
+      }
       return { testo: n ? "Fatto." : "Niente da cambiare: i valori erano già quelli." };
+    }),
+
+  definisci("applica_stile", "Veste TUTTO il video con uno stile completo in un colpo: colori, set, superfici, camera, entrate, oggetti di contorno, sottotitoli e suoni. Parole, frasi, durate, tagli, immagini, numeri e grafici restano come sono. Le scene create dopo nascono nello stesso stile. Usalo quando l'utente chiede uno stile o un'aria (\"più serio\", \"da inserzione\", \"artigianale\"), non per cambiare una scena sola.",
+    z.object({ stile: z.enum(idStili).describe(STILI.map((s) => `${s.id}: ${s.descrizione}. ${s.uso}`).join(" | ")) }),
+    async (i, b) => {
+      const stile = stileDi(i.stile)!;
+      const comandi = comandiStile(b.doc(), i.stile);
+      for (const c of comandi) {
+        const scena = c.tipo === "vesti_scena" ? b.doc().clip[c.clip]?.scena?.parola.testo : null;
+        await b.comando(c, c.tipo === "imposta_sottotitoli" ? "Testi" : c.tipo === "imposta_progetto" ? "Colore" : "Colore",
+          c.tipo === "vesti_scena" ? `«${scena}» nello stile ${stile.nome}` : c.tipo === "imposta_sottotitoli" ? `Sottotitoli: ${ASPETTI[stile.sottotitoli.stile].nome}` : `Stile del video: ${stile.nome}`);
+      }
+      return { testo: JSON.stringify({ stile: stile.id, scene_rivestite: comandi.filter((c) => c.tipo === "vesti_scena").length, durata_consigliata_per_scena_secondi: stile.ritmo, suoni: stile.effettiSonori }) };
     }),
 
   definisci("disponi_scene", "Rimette in fila le scene una attaccata all'altra, nell'ordine e con le durate che dai, partendo da zero. Serve per riordinare, allungare, accorciare. La durata del video diventa la somma. Elenca TUTTE le scene che devono restare.",
@@ -291,6 +328,54 @@ export const STRUMENTI: ReadonlyArray<Strumento> = [
     async (i, b) => {
       const c = scenaDi(b.doc(), i.scena);
       const e = await b.comando({ tipo: "aggiungi_elemento_scena", clip: c.id, elemento: { tipo: "etichetta", media: null, solido: null, testo: i.testo, colore: i.colore, x: i.x, y: i.y, z: i.profondita, scala: i.grandezza, rotazione: i.rotazione, entrata: i.entrata, ritardo: fot(b.doc(), i.ritardo_secondi), moto: "ondeggia" } }, "Testi", `Etichetta «${i.testo}» in «${c.scena.parola.testo}»`);
+      await faiPosto(b, c.id);
+      return avvisoCopertura(b, c.id, e.creati[0]!);
+    }),
+
+  definisci("aggiungi_numero", "Aggiunge a una scena un numero che sale su un cartellino (da 0 a 38, poi resta fermo sul valore). Solo numeri scritti dall'utente o presi dai suoi documenti: mai inventati, arrotondati o stimati.",
+    z.object({
+      scena: clipId, da: z.number().min(-1e9).max(1e9).describe("Valore di partenza, di solito 0."), a: z.number().min(-1e9).max(1e9).describe("Valore finale: il numero vero."),
+      decimali: z.number().int().min(0).max(2), prima: z.string().max(4).describe("Scritto prima del numero: \"+\", \"€ \" oppure vuoto."), dopo: z.string().max(8).describe("Scritto dopo: \"%\", \" €\", \" clienti\" oppure vuoto."),
+      colore: colore.describe("Colore del cartellino."), ...elemento,
+    }),
+    async (i, b) => {
+      const c = scenaDi(b.doc(), i.scena);
+      const e = await b.comando({ tipo: "aggiungi_elemento_scena", clip: c.id, elemento: {
+        tipo: "contatore", media: null, solido: null, testo: null, colore: i.colore, x: i.x, y: i.y, z: i.profondita, scala: i.grandezza, rotazione: -3, entrata: i.entrata, ritardo: fot(b.doc(), i.ritardo_secondi), moto: "ondeggia",
+        numero: { da: i.da, a: i.a, decimali: i.decimali, prefisso: i.prima, suffisso: i.dopo },
+      } }, "Grafica", `Numero ${i.prima}${i.a}${i.dopo} in «${c.scena.parola.testo}»`);
+      await faiPosto(b, c.id);
+      return avvisoCopertura(b, c.id, e.creati[0]!);
+    }),
+
+  definisci("aggiungi_grafico", "Aggiunge a una scena un grafico a colonne in 3D che cresce (da 2 a 6 voci, ognuna col suo valore scritto sopra). Solo numeri scritti dall'utente: mai inventati o stimati. Un grafico per scena.",
+    z.object({
+      scena: clipId,
+      voci: z.array(z.object({ nome: z.string().trim().max(12).describe("Nome corto sotto la colonna: \"Gen\", \"Prima\", \"2025\"."), valore: z.number().min(0).max(1e9) })).min(2).max(6),
+      colore: colore.describe("Colore delle colonne."), ...elemento,
+    }),
+    async (i, b) => {
+      const c = scenaDi(b.doc(), i.scena);
+      if (c.scena.elementi.some((x) => x.tipo === "barre")) throw new ErroreStrumento("In questa scena c'è già un grafico: uno per scena. Cambialo o mettilo in un'altra scena.");
+      const e = await b.comando({ tipo: "aggiungi_elemento_scena", clip: c.id, elemento: {
+        tipo: "barre", media: null, solido: null, testo: null, colore: i.colore, x: i.x, y: i.y, z: i.profondita, scala: i.grandezza, rotazione: 0, entrata: i.entrata, ritardo: fot(b.doc(), i.ritardo_secondi), moto: "fermo",
+        valori: i.voci.map((v) => ({ etichetta: v.nome, valore: v.valore })),
+      } }, "Grafica", `Grafico (${i.voci.length} voci) in «${c.scena.parola.testo}»`);
+      await faiPosto(b, c.id);
+      return avvisoCopertura(b, c.id, e.creati[0]!);
+    }),
+
+  definisci("aggiungi_telefono", "Aggiunge a una scena un telefono in 3D con un'immagine della libreria sullo schermo (uno screenshot, una foto del prodotto). Senza immagine lo schermo resta di un colore pieno. Non puoi creare l'immagine: solo quelle in libreria.",
+    z.object({ scena: clipId, media: clipId.nullable().describe("Identificativo di un'immagine in libreria, o null per lo schermo colorato."), colore: colore.describe("Colore dello schermo quando non c'è un'immagine."), ...elemento }),
+    async (i, b) => {
+      const c = scenaDi(b.doc(), i.scena);
+      const m = i.media ? b.doc().media[i.media] : undefined;
+      if (i.media && (!m || m.tipo !== "immagine")) throw new ErroreStrumento(`In libreria non c'è un'immagine con identificativo ${i.media}.`);
+      if (m?.logo) throw new ErroreStrumento("Questo è un logo: usa aggiungi_logo, che lo mette dritto e intatto.");
+      const e = await b.comando({ tipo: "aggiungi_elemento_scena", clip: c.id, elemento: {
+        tipo: "telefono", media: i.media, solido: null, testo: null, colore: i.colore, x: i.x, y: i.y, z: i.profondita, scala: i.grandezza, rotazione: -5, entrata: i.entrata, ritardo: fot(b.doc(), i.ritardo_secondi), moto: "galleggia",
+      } }, "Grafica", `Telefono${m ? ` con «${m.nome}»` : ""} in «${c.scena.parola.testo}»`);
+      await faiPosto(b, c.id);
       return avvisoCopertura(b, c.id, e.creati[0]!);
     }),
 
@@ -302,6 +387,7 @@ export const STRUMENTI: ReadonlyArray<Strumento> = [
       if (!m || m.tipo !== "immagine") throw new ErroreStrumento(`In libreria non c'è un'immagine con identificativo ${i.media}.`);
       if (m.logo) throw new ErroreStrumento("Questo è un logo: usa aggiungi_logo, che lo mette dritto e intatto.");
       const e = await b.comando({ tipo: "aggiungi_elemento_scena", clip: c.id, elemento: { tipo: "ritaglio", media: i.media, solido: null, testo: null, colore: "#FFFFFF", x: i.x, y: i.y, z: i.profondita, scala: i.grandezza, rotazione: -4, entrata: i.entrata, ritardo: fot(b.doc(), i.ritardo_secondi), moto: "ondeggia" } }, "Grafica", `Ritaglio «${m.nome}» in «${c.scena.parola.testo}»`);
+      await faiPosto(b, c.id);
       return avvisoCopertura(b, c.id, e.creati[0]!);
     }),
 
@@ -329,6 +415,7 @@ export const STRUMENTI: ReadonlyArray<Strumento> = [
         tipo: "ritaglio", media, solido: null, testo: null, colore: i.fondo === "scuro" ? "#111111" : "#FFFFFF", x: i.x, y: i.y, z: i.profondita, scala: i.grandezza, rotazione: 0,
         entrata: i.entrata, ritardo: fot(b.doc(), i.ritardo_secondi), moto: "fermo",
       } }, "Grafica", `Logo «${logo.nome}» in «${c.scena.parola.testo}»`);
+      await faiPosto(b, c.id);
       const esito = avvisoCopertura(b, c.id, e.creati[0]!);
       return logo.motivo.trim() ? esito : { testo: JSON.stringify({ ...(JSON.parse(esito.testo) as object), senza_motivo: "Per questo logo non è scritto perché possiamo usarlo: dillo all'utente in una riga." }) };
     }),
@@ -588,10 +675,31 @@ export const STRUMENTI: ReadonlyArray<Strumento> = [
 ];
 
 /** Dopo aver messo o spostato un elemento: se copre parola o frase lo dice subito, cosi' l'agente lo corregge. */
+/** Dopo aver messo un contenuto in una scena: gli oggetti di contorno che gli passano davanti escono (nello stesso passo annullabile). */
+async function faiPosto(b: Banco, clip: string): Promise<void> {
+  const scena = b.doc().clip[clip]?.scena;
+  if (!scena) return;
+  const { larghezza, altezza } = b.doc().impostazioni;
+  const via = ingombri(scena, larghezza, altezza, proporzioniElementi(scena, b.doc().media));
+  for (const id of via) await b.comando({ tipo: "rimuovi_elemento_scena", clip, elemento: id }, "Grafica", `Tolto da «${scena.parola.testo}» un oggetto di contorno che copriva un contenuto`);
+  // una camera che gira o sale porterebbe il contenuto fuori dai bordi: se ne prende una che resta davanti
+  const ora = b.doc().clip[clip]?.scena;
+  const altra = ora ? cameraPerContenuti(ora, larghezza, altezza, proporzioniElementi(ora, b.doc().media)) : null;
+  if (altra) await b.comando({ tipo: "imposta_scena", clip, scena: { camera: altra } }, "Camera", `Camera di «${scena.parola.testo}» cambiata: quella di prima tagliava un contenuto sul bordo`);
+}
+
 function avvisoCopertura(b: Banco, clip: string, elemento: string): Risultato {
   const scena = b.doc().clip[clip]?.scena;
-  const copre = scena ? Object.values(FORMATI).some(([l, a]) => coperture(scena, l, a, proporzioniElementi(scena, b.doc().media)).includes(elemento)) : false;
-  return { testo: JSON.stringify({ elemento, ...(copre ? { attenzione: "Così passa davanti a parola o frase in almeno un formato. Spostalo più in basso o di lato, o rimpiccioliscilo, con modifica_elemento." } : {}) }) };
+  const prop = scena ? proporzioniElementi(scena, b.doc().media) : {};
+  const copre = scena ? Object.values(FORMATI).some(([l, a]) => coperture(scena, l, a, prop).includes(elemento)) : false;
+  // il bordo si guarda nel formato del video: e' li' che si vedrebbe tagliato
+  const { larghezza, altezza } = b.doc().impostazioni;
+  const tagliato = scena ? tagliati(scena, larghezza, altezza, prop).includes(elemento) : false;
+  return { testo: JSON.stringify({
+    elemento,
+    ...(copre ? { attenzione: "Così passa davanti a parola o frase in almeno un formato. Spostalo più in basso o di lato, o rimpiccioliscilo, con modifica_elemento." } : {}),
+    ...(tagliato ? { esce_dal_bordo: "Così esce dai bordi del video mentre la camera si muove. Avvicinalo al centro (x verso 0) o rimpiccioliscilo, con modifica_elemento." } : {}),
+  }) };
 }
 
 const VIETATE = new Set(["$schema", "minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "multipleOf", "minLength", "maxLength", "pattern", "minItems", "maxItems", "format", "default"]);

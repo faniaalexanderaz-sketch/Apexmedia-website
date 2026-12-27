@@ -2,7 +2,9 @@
 import { useEffect, useState } from "react";
 import type { Clip } from "../../core/schema";
 import { Icona } from "./Icona";
-import { comando, nuovoGruppo, useStato } from "./stato";
+import { TAVOLOZZE } from "../../scena/modelli";
+import { STILI } from "../../scena/stili";
+import { applicaStile, comando, nuovoGruppo, useStato } from "./stato";
 import { SchedaScena } from "./SchedaScena";
 import { primoPostoLibero, secondi } from "./util";
 
@@ -148,9 +150,28 @@ function DatiVideo() {
   const [nome, setNome] = useState(doc.nome);
   useEffect(() => setNome(doc.nome), [doc.nome]);
   const fine = Object.values(doc.clip).reduce((m, c) => Math.max(m, c.inizio + c.durata), 0);
+  const [vestendo, setVestendo] = useState<string | null>(null);
   return (
     <>
       <div className="pannello-testa"><h2>Il video</h2></div>
+      <fieldset>
+        <legend>Stile</legend>
+        <div className="stili-video" role="radiogroup" aria-label="Stile del video">
+          {STILI.map((s) => {
+            const t = TAVOLOZZE.find((x) => x.id === s.tavolozze[0])!;
+            const scelto = imp.stile === s.id;
+            return (
+              <button key={s.id} role="radio" aria-checked={scelto} className={scelto ? "stile-video scelto" : "stile-video"} title={s.uso} disabled={vestendo !== null}
+                onClick={() => { setVestendo(s.id); void applicaStile(s.id).finally(() => setVestendo(null)); }}>
+                <span className="stile-video-colori" aria-hidden="true"><i style={{ background: t.colori.parete }} /><i style={{ background: t.colori.parola }} /><i style={{ background: t.accenti[0] }} /></span>
+                <span className="stile-video-nome">{s.nome}</span>
+                <span className="stile-video-cosa">{s.descrizione}</span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="ispettore-nota stretta">Un clic riveste tutte le scene: colori, set, camera, entrate, sottotitoli e suoni. Parole, tagli, immagini e numeri restano dove sono. Si annulla con ⌘Z.</p>
+      </fieldset>
       <fieldset>
         <legend>Impostazioni</legend>
         <label className="campo colonna">

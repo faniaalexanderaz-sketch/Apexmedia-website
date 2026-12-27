@@ -239,7 +239,7 @@ export function Agente() {
             </div>
             <ul>
               {problemi.map((p, i) => (
-                <li key={i} className={p.gravita}>
+                <li key={i} className={`voce-${p.gravita}`}>
                   <button onClick={() => vaiAlPunto(p.clip, p.fotogramma)}><b>{p.gravita === "errore" ? "Da correggere" : "Consiglio"}</b> {p.testo}<small>{p.rimedio}</small></button>
                 </li>
               ))}

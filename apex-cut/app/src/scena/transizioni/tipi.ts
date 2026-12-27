@@ -6,8 +6,12 @@
 // oppure il telo deve coprire tutto, cosi' il taglio non si vede.
 
 export interface Telo {
-  /** "sale" = striscia che attraversa dal basso, "diagonale" = strappo di traverso, "pieno" = lampo. */
-  tipo: "nessuno" | "sale" | "diagonale" | "pieno";
+  /**
+   * "sale" = striscia che attraversa dal basso, "diagonale" = strappo di traverso, "pieno" = lampo,
+   * "laterale" = tendina che attraversa di lato, "iride" = cerchio che si chiude e si riapre,
+   * "barre" = fasce che entrano alternate dai due lati, "griglia" = tessere che crescono in diagonale.
+   */
+  tipo: "nessuno" | "sale" | "diagonale" | "pieno" | "laterale" | "iride" | "barre" | "griglia";
   /** -1 fuori da dove entra, 0 copre tutto, 1 fuori dall'altra parte. */
   posizione: number;
   opacita: number;
@@ -30,9 +34,18 @@ export interface StatoTransizione {
   /** Scala di tutto il set (1 = normale). */
   scalaMondo: number;
   telo: Telo;
+  /** Trattamento dell'immagine finita (transizioni digitali): forza 0 = niente, 1 = al massimo, sul cambio di scena. */
+  filtro: Filtro;
 }
 
-export const USI = ["taglio", "movimento", "profondita", "carta", "luce"] as const;
+export interface Filtro {
+  /** "pixel" = mosaico, "colori" = i tre colori si separano, "disturbo" = righe che scappano di lato, "inverti" = negativo. */
+  tipo: "nessuno" | "pixel" | "colori" | "disturbo" | "inverti";
+  forza: number;
+}
+
+export const USI = ["taglio", "movimento", "profondita", "carta", "forme", "luce", "digitale"] as const;
+export const NOMI_USI: Record<(typeof USI)[number], string> = { taglio: "Nette", movimento: "Movimento", profondita: "Profondità", carta: "Carta", forme: "Forme", luce: "Luce", digitale: "Digitali" };
 
 export interface Transizione {
   /** Nome scritto nel documento: non cambiarlo dopo averla pubblicata. */
@@ -47,6 +60,7 @@ export interface Transizione {
 export const RIPOSO: StatoTransizione = {
   azimut: 0, elevazione: 0, distanza: 1, rollio: 0, rotMondo: 0, xMondo: 0, yMondo: 0, scalaMondo: 1,
   telo: { tipo: "nessuno", posizione: -1, opacita: 0, tinta: "carta" },
+  filtro: { tipo: "nessuno", forza: 0 },
 };
 
 /** Quanto e' uscita la scena vecchia: 0 → 1 accelerando (solo per p < 0). */
@@ -55,3 +69,5 @@ export const esce = (p: number): number => { const x = Math.min(1, Math.max(0, 1
 export const resta = (p: number): number => { const x = 1 - Math.min(1, Math.max(0, p)); return x * x * x; };
 /** Corsa del telo: attraversa a passo quasi costante, cosi' copre tutto solo attorno al taglio (p = 0). */
 export const teloPassa = (p: number): number => (p < 0 ? -Math.pow(-p, 1.3) : Math.pow(p, 1.3));
+/** Forza di un filtro: 0 ai bordi, 1 sul cambio di scena, con salita e discesa morbide. */
+export const culmine = (p: number, potenza = 2): number => Math.pow(1 - Math.min(1, Math.abs(p)), potenza);

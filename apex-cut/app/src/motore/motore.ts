@@ -23,6 +23,7 @@ import { portaAlVolume } from "./volume";
 import { srt } from "../core/sottotitoli";
 import { ErroreTrascrizione, MODELLI, scaricaModello, trascrivi, trovaWhisper, type Modello, type QualeModello } from "./trascrivi";
 import { allineaEffetti } from "../agente/effetti";
+import { comandiStile, stileDi } from "../scena/stili";
 import { suona, wav, type Effetto } from "../audio/effetti";
 import { mettiVoce, togliVoce } from "../agente/voce";
 
@@ -232,6 +233,7 @@ export class Motore {
         case "progetti.apri": return { ok: true, dati: this.apri(r.cartella) };
         case "progetti.chiudi": this.storia = null; this.cartella = ""; this.agente.cambiaProgetto(); this.op.invia({ tipo: "stato", stato: null }); return { ok: true, dati: null };
         case "comando": return { ok: true, dati: await this.comandoMio(r.comando, r.gruppo) };
+        case "stile.applica": return { ok: true, dati: await this.applicaStile(r.stile) };
         case "annulla": this.cambia(annulla(this.aperta())); return { ok: true, dati: null };
         case "ripeti": this.cambia(ripeti(this.aperta())); return { ok: true, dati: null };
         case "media.importa": return { ok: true, dati: this.importa(r.percorsi) };
@@ -334,6 +336,18 @@ export class Motore {
     const r = this.comando(comando, g);
     await this.effettiInLinea(g);
     return r;
+  }
+
+  /** Uno stile completo su tutto il video: le scene si rivestono tutte insieme, poi sottotitoli e suoni. Un solo Annulla. */
+  private async applicaStile(id: string): Promise<{ scene: number }> {
+    if (!stileDi(id)) throw new ErroreComando("Questo stile non esiste.");
+    const comandi = comandiStile(this.aperta().doc, id);
+    const gruppo = `stile-${crypto.randomBytes(4).toString("hex")}`;
+    let storia = this.aperta();
+    for (const c of comandi) storia = fai(storia, c, { autore: "utente", gruppo, quando: new Date().toISOString() }).storia;
+    this.cambia(storia);
+    await this.effettiInLinea(gruppo);
+    return { scene: comandi.filter((c) => c.tipo === "vesti_scena").length };
   }
 
   private effettiInLinea(gruppo: string): Promise<boolean> {

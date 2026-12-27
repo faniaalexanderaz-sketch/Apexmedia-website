@@ -4,6 +4,7 @@ import { Matrix4, PerspectiveCamera, Vector3 } from "three";
 import type { ElementoScena, Scena } from "../core/schema";
 import { caso, limita, mescola } from "./matematica";
 import { metaTransizione, posaCamera, versoDi, type PosaCamera } from "./moto";
+import { proporzioneBarre } from "./numeri";
 import { RIPOSO, transizione, type StatoTransizione } from "./transizioni";
 
 export const FOV = 35;
@@ -171,7 +172,7 @@ export function angoliBlocco(): Vector3[] {
 export interface PostoElemento { x: number; y: number; z: number; altezza: number; larghezza: number; fase: number }
 
 /** Misure di base di un elemento con scala 1. */
-export const MISURA = { ritaglio: 4.6, solido: 2.2, etichetta: 1.5 };
+export const MISURA = { ritaglio: 4.6, solido: 2.2, etichetta: 1.5, contatore: 1.9, barre: 4.2, telefono: 5.6 };
 /** Profondita' del primo piano: li' gli oggetti passano vicini alla camera e scorrono piu' veloci del fondo. */
 export const PRIMO_PIANO = 20;
 
@@ -184,10 +185,21 @@ export function proporzioneImmagine(larghezza: number, altezza: number, logo = f
   return logo ? (r + 2 * ARIA_LOGO) / (1 + 2 * ARIA_LOGO) : r;
 }
 
+/** Proporzione (larghezza / altezza) di un elemento quando non dipende da un'immagine. Il contatore e' una stima: quella vera dipende dalle cifre. */
+export function proporzioneElemento(e: ElementoScena): number {
+  switch (e.tipo) {
+    case "etichetta": return 2.6;
+    case "contatore": return 2.4;
+    case "barre": return proporzioneBarre(e.valori?.length ?? 3);
+    case "telefono": return 0.49;
+    default: return 1;
+  }
+}
+
 /** Le proporzioni vere dei ritagli di una scena, per i controlli di copertura. */
 export function proporzioniElementi(scena: Scena, media: Record<string, { larghezza: number; altezza: number; logo?: boolean } | undefined>): Record<string, number> {
   const p: Record<string, number> = {};
-  for (const e of scena.elementi) { const m = e.media ? media[e.media] : undefined; if (m) p[e.id] = proporzioneImmagine(m.larghezza, m.altezza, m.logo); }
+  for (const e of scena.elementi) { const m = e.media ? media[e.media] : undefined; if (m && e.tipo !== "telefono") p[e.id] = proporzioneImmagine(m.larghezza, m.altezza, m.logo); }
   return p;
 }
 
@@ -229,7 +241,7 @@ export function coperture(scena: Scena, larghezza: number, altezza: number, prop
     const bx0 = Math.min(...pts.map((p) => p.x)), bx1 = Math.max(...pts.map((p) => p.x));
     const by0 = Math.min(...pts.map((p) => p.y)), by1 = Math.max(...pts.map((p) => p.y));
     scena.elementi.forEach((e, i) => {
-      const prop = proporzioni[e.id] ?? (e.tipo === "etichetta" ? 2.6 : 1);
+      const prop = proporzioni[e.id] ?? proporzioneElemento(e);
       const p = postoElemento(g, e, prop, i, scena.seme);
       if (p.z < BASAMENTO.profondita / 2) return; // dietro il blocco: non lo copre
       const a = proietta(cam, new Vector3(p.x - p.larghezza / 2, p.y + p.altezza / 2, p.z));
@@ -239,4 +251,75 @@ export function coperture(scena: Scena, larghezza: number, altezza: number, prop
     });
   }
   return scena.elementi.filter((e) => fuori.has(e.id)).map((e) => e.id);
+}
+
+/**
+ * Contenuti (immagini, etichette, numeri, grafici, telefoni) che escono dai bordi del video dopo essere entrati:
+ * la camera si muove, e quello che sta vicino a un bordo puo' finire tagliato. Gli oggetti di contorno possono uscire, i contenuti no.
+ */
+export function tagliati(scena: Scena, larghezza: number, altezza: number, proporzioni: Record<string, number> = {}): string[] {
+  const g = geometria(larghezza, altezza);
+  const fuori = new Set<string>();
+  for (const istante of [25, 50, 75, 96]) {
+    const cam = camera(g, scena, 100, istante, RIPOSO, 30);
+    scena.elementi.forEach((e, i) => {
+      if (e.tipo === "solido") return;
+      const p = postoElemento(g, e, proporzioni[e.id] ?? proporzioneElemento(e), i, scena.seme);
+      const a = proietta(cam, new Vector3(p.x - p.larghezza / 2, p.y + p.altezza / 2, p.z));
+      const b = proietta(cam, new Vector3(p.x + p.larghezza / 2, p.y - p.altezza / 2, p.z));
+      if (!a.davanti || !b.davanti) { fuori.add(e.id); return; }
+      const w = Math.abs(b.x - a.x), h = Math.abs(b.y - a.y);
+      // fuori anche di poco (il 3% della sua misura) si vede che e' tagliato
+      const perso = Math.max(-Math.min(a.x, b.x) / w, (Math.max(a.x, b.x) - 1) / w, -Math.min(a.y, b.y) / h, (Math.max(a.y, b.y) - 1) / h);
+      if (perso > 0.03) fuori.add(e.id);
+    });
+  }
+  return scena.elementi.filter((e) => fuori.has(e.id)).map((e) => e.id);
+}
+
+/**
+ * Oggetti di contorno che passano davanti a un contenuto (immagine, etichetta, numero, grafico, telefono):
+ * il contenuto conta, il contorno no. Restituisce gli oggetti da togliere.
+ */
+export function ingombri(scena: Scena, larghezza: number, altezza: number, proporzioni: Record<string, number> = {}): string[] {
+  const g = geometria(larghezza, altezza);
+  const via = new Set<string>();
+  const posti = scena.elementi.map((e, i) => ({ e, p: postoElemento(g, e, proporzioni[e.id] ?? proporzioneElemento(e), i, scena.seme) }));
+  const contenuti = posti.filter((x) => x.e.tipo !== "solido"), contorno = posti.filter((x) => x.e.tipo === "solido");
+  if (!contenuti.length || !contorno.length) return [];
+  for (const istante of [25, 50, 75, 96]) {
+    const cam = camera(g, scena, 100, istante, RIPOSO, 30);
+    const riquadro = (p: PostoElemento): { x0: number; x1: number; y0: number; y1: number } | null => {
+      const a = proietta(cam, new Vector3(p.x - p.larghezza / 2, p.y + p.altezza / 2, p.z)), b = proietta(cam, new Vector3(p.x + p.larghezza / 2, p.y - p.altezza / 2, p.z));
+      return a.davanti && b.davanti ? { x0: Math.min(a.x, b.x), x1: Math.max(a.x, b.x), y0: Math.min(a.y, b.y), y1: Math.max(a.y, b.y) } : null;
+    };
+    for (const c of contenuti) {
+      const rc = riquadro(c.p);
+      if (!rc) continue;
+      for (const o of contorno) {
+        if (o.p.z <= c.p.z) continue; // dietro al contenuto: non lo copre
+        const ro = riquadro(o.p);
+        if (!ro) continue;
+        const ix = Math.min(rc.x1, ro.x1) - Math.max(rc.x0, ro.x0), iy = Math.min(rc.y1, ro.y1) - Math.max(rc.y0, ro.y0);
+        if (ix > 0 && iy > 0 && ix * iy > 0.08 * (rc.x1 - rc.x0) * (rc.y1 - rc.y0)) via.add(o.e.id);
+      }
+    }
+  }
+  return scena.elementi.filter((e) => via.has(e.id)).map((e) => e.id);
+}
+
+/** Le camere che restano davanti alla scena: non girano attorno e non salgono, quindi non portano fuori chi sta in primo piano. */
+const CAMERE_FERME = ["spinta", "carrello", "dondolo"] as const;
+
+/**
+ * Se un contenuto (grafico, telefono, immagine...) esce dai bordi per colpa della camera, la camera da usare al suo posto:
+ * la prima, tra quelle preferite e poi tra quelle che restano davanti, con cui niente esce. null = va bene cosi', o nessuna camera basta.
+ */
+export function cameraPerContenuti(scena: Scena, larghezza: number, altezza: number, proporzioni: Record<string, number> = {}, preferite: readonly Scena["camera"][] = []): Scena["camera"] | null {
+  if (!tagliati(scena, larghezza, altezza, proporzioni).length) return null;
+  for (const c of [...preferite, ...CAMERE_FERME]) {
+    if (c === scena.camera) continue;
+    if (!tagliati({ ...scena, camera: c }, larghezza, altezza, proporzioni).length) return c;
+  }
+  return null;
 }

@@ -69,7 +69,7 @@ export function compila(doc: Progetto, op: OpzioniCompila): string {
       const immagini: SceneDaDisegnare["scene"][number]["immagini"] = {};
       for (const e of c.scena!.elementi) {
         const m = e.media ? doc.media[e.media] : undefined;
-        if (e.tipo === "ritaglio" && m) immagini[m.id] = { url: op.percorso(m, "immagine"), larghezza: m.larghezza, altezza: m.altezza, ...(m.logo ? { logo: true } : {}) };
+        if ((e.tipo === "ritaglio" || e.tipo === "telefono") && m) immagini[m.id] = { url: op.percorso(m, "immagine"), larghezza: m.larghezza, altezza: m.altezza, ...(m.logo ? { logo: true } : {}) };
       }
       return {
         id: c.id, inizio: c.inizio, durata: fine - c.inizio, scena: c.scena!, immagini,

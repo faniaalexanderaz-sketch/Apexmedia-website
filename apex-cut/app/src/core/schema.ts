@@ -108,7 +108,10 @@ export type Chiave = z.infer<typeof Chiave>;
 // Una scena e' un piccolo set 3D: stanza, parola gigante con spessore, frase su una striscia di carta,
 // ritagli e oggetti su piani separati, camera sempre in movimento. Tutto e' descritto da dati, mai da codice libero.
 
-export const AMBIENTI = ["stanza", "fondale", "aperto"] as const;
+export const AMBIENTI = ["stanza", "fondale", "aperto", "buio"] as const;
+/** Come sono fatte le superfici del set: lisce, di carta ruvida (grana vera), a quadretti come un foglio millimetrato. */
+export const TRAME = ["liscia", "carta", "griglia"] as const;
+export const TIPI_ELEMENTO = ["ritaglio", "solido", "etichetta", "contatore", "barre", "telefono"] as const;
 export const CAMERE = ["orbita", "carrello", "spinta", "gru", "dondolo"] as const;
 export const SOLIDI = ["cubo", "sfera", "cilindro", "cono", "moneta", "anello", "pillola"] as const;
 export const ENTRATE_ELEMENTO = ["cade", "sale", "scivola", "spunta", "gira", "timbro"] as const;
@@ -117,8 +120,8 @@ export const MATERIALI = ["opaco", "lucido", "metallo"] as const;
 
 export const ElementoScena = z.object({
   id: idElem,
-  tipo: z.enum(["ritaglio", "solido", "etichetta"]),
-  /** Ritaglio: immagine della libreria. */
+  tipo: z.enum(TIPI_ELEMENTO),
+  /** Ritaglio: immagine della libreria. Telefono: l'immagine sullo schermo (senza, lo schermo e' del colore dell'elemento). */
   media: idElem.nullable(),
   /** Solido: quale forma con volume. */
   solido: z.enum(SOLIDI).nullable(),
@@ -137,6 +140,10 @@ export const ElementoScena = z.object({
   /** Fotogrammi dall'inizio della scena. */
   ritardo: fot,
   moto: z.enum(MOTI),
+  /** Contatore: un numero che sale da `da` ad `a` su un cartellino. Solo numeri veri, dati da chi fa il video. */
+  numero: z.object({ da: z.number().min(-1e9).max(1e9), a: z.number().min(-1e9).max(1e9), decimali: z.int().min(0).max(2), prefisso: z.string().max(4), suffisso: z.string().max(8) }).optional(),
+  /** Barre: grafico a colonne che cresce, da 2 a 6 voci. */
+  valori: z.array(z.object({ etichetta: z.string().max(12), valore: z.number().min(0).max(1e9) })).min(2).max(6).optional(),
 });
 export type ElementoScena = z.infer<typeof ElementoScena>;
 
@@ -148,6 +155,8 @@ export const ParolaScena = z.object({
   /** Spessore dell'estrusione: 0 piatta, 1 molto profonda. */
   spessore: z.number().min(0).max(1),
   materiale: z.enum(MATERIALI),
+  /** Se la parola contiene un numero ("+38%"), il numero sale da zero nel primo secondo. */
+  conta: z.boolean().default(false),
 });
 
 export const Scena = z.object({
@@ -155,6 +164,7 @@ export const Scena = z.object({
   /** Seme delle variazioni: stesso seme, stessa scena. */
   seme: z.int().min(0).max(999999),
   ambiente: z.enum(AMBIENTI),
+  trama: z.enum(TRAME).default("liscia"),
   colori: ColoriScena,
   parola: ParolaScena,
   frase: z.string().max(120),
@@ -321,6 +331,13 @@ export function problemiDelDocumento(doc: Progetto): string[] {
           if (!m) problemi.push(`Clip ${id}: il ritaglio ${e.id} usa un'immagine che non esiste.`);
           else if (m.tipo !== "immagine") problemi.push(`Clip ${id}: il ritaglio ${e.id} deve usare un'immagine.`);
         }
+        if (e.tipo === "telefono" && e.media) {
+          const m = doc.media[e.media];
+          if (!m) problemi.push(`Clip ${id}: il telefono ${e.id} usa un'immagine che non esiste.`);
+          else if (m.tipo !== "immagine") problemi.push(`Clip ${id}: sullo schermo del telefono ${e.id} va un'immagine.`);
+        }
+        if (e.tipo === "contatore" && !e.numero) problemi.push(`Clip ${id}: il contatore ${e.id} non ha un numero.`);
+        if (e.tipo === "barre" && !e.valori) problemi.push(`Clip ${id}: il grafico ${e.id} non ha valori.`);
         if (e.tipo === "solido" && !e.solido) problemi.push(`Clip ${id}: l'oggetto ${e.id} non ha una forma.`);
         if (e.tipo === "etichetta" && !e.testo) problemi.push(`Clip ${id}: l'etichetta ${e.id} e' vuota.`);
       }

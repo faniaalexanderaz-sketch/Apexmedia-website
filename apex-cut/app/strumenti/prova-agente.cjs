@@ -49,7 +49,7 @@ function regia(stato) {
       if (giro === 2) return { blocchi: [
         { type: "tool_use", name: "aggiungi_etichetta", input: { scena: id[2], testo: "persone vere", colore: "#FFFFFF", x: -0.75, y: 0.85, profondita: 0.2, grandezza: 0.8, entrata: "timbro", ritardo_secondi: 1, rotazione: -6 } },
         { type: "tool_use", name: "aggiungi_oggetto_3d", input: { scena: id[5], forma: "moneta", colore: "#FFD84D", x: 0.85, y: -0.95, profondita: 0.9, grandezza: 0.45, entrata: "cade", ritardo_secondi: 1.2, moto: "ruota" } },
-        { type: "tool_use", name: "modifica_scena", input: { scena: id[7], parola: null, frase: null, tavolozza: null, ambiente: "fondale", camera: "spinta", energia: 0.6, transizione: null, spessore: null, materiale: null } },
+        { type: "tool_use", name: "modifica_scena", input: { scena: id[7], parola: null, frase: null, tavolozza: null, ambiente: "fondale", camera: "spinta", energia: 0.6, transizione: null, spessore: null, materiale: null, superfici: null, numero_che_sale: null } },
         // il logo ufficiale del cliente (quello con il motivo scritto) nella scena finale
         ...loghi.filter((l) => l.motivo_scritto).slice(0, 1).map((l) => ({ type: "tool_use", name: "aggiungi_logo", input: { scena: id[7], logo: l.id, x: 0, y: -0.75, profondita: 0.85, grandezza: 0.9, entrata: "spunta", ritardo_secondi: 0.4, fondo: "chiaro" } })),
       ] };
@@ -72,7 +72,7 @@ function regia(stato) {
         const s = progetto.scene;
         return { blocchi: [
           { type: "text", text: "Aumento il movimento e allungo." },
-          ...s.map((x) => ({ type: "tool_use", name: "modifica_scena", input: { scena: x.id, parola: null, frase: null, tavolozza: null, ambiente: null, camera: null, energia: 1.7, transizione: null, spessore: null, materiale: null } })),
+          ...s.map((x) => ({ type: "tool_use", name: "modifica_scena", input: { scena: x.id, parola: null, frase: null, tavolozza: null, ambiente: null, camera: null, energia: 1.7, transizione: null, spessore: null, materiale: null, superfici: null, numero_che_sale: null } })),
           { type: "tool_use", name: "disponi_scene", input: { scene: s.map((x) => ({ scena: x.id, durata_secondi: x.durata + 10 / s.length })) } },
           { type: "tool_use", name: "elenca_musica", input: {} },
         ] };
@@ -99,7 +99,7 @@ function regia(stato) {
     }
     if (richiesta.includes("lentissimo")) return { attesa: 6000, blocchi: [{ type: "text", text: "Non dovevo arrivare qui." }] };
     if (richiesta.includes("credito")) {
-      if (giro === 0) return { blocchi: [{ type: "tool_use", name: "modifica_scena", input: { scena: progetto.scene[0].id, parola: "CUORI", frase: null, tavolozza: null, ambiente: null, camera: null, energia: null, transizione: null, spessore: null, materiale: null } }] };
+      if (giro === 0) return { blocchi: [{ type: "tool_use", name: "modifica_scena", input: { scena: progetto.scene[0].id, parola: "CUORI", frase: null, tavolozza: null, ambiente: null, camera: null, energia: null, transizione: null, spessore: null, materiale: null, superfici: null, numero_che_sale: null } }] };
       if (stato.senzaCredito) return { errore: { stato: 402, tipo: "billing_error" } };
       return { blocchi: [{ type: "text", text: "Ripreso e finito: la prima parola ora è CUORI." }] };
     }
@@ -107,6 +107,7 @@ function regia(stato) {
   };
 }
 
+let finestra = null;
 (async () => {
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
@@ -127,6 +128,7 @@ function regia(stato) {
   });
   const errori = [], console_ = [];
   const w = await app.firstWindow();
+  finestra = w;
   w.on("pageerror", (e) => errori.push(e.message));
   w.on("response", (r) => { if (r.status() >= 400) errori.push(`${r.status()} ${r.url().replace(/\/[0-9a-f]{32,}\//, "/…/")}`); });
   w.on("console", (m) => { console_.push(m.text()); if (m.type() === "error") errori.push(m.text()); });
@@ -269,7 +271,8 @@ function regia(stato) {
   controlla("il logo del kit è nella scena finale: dritto, fermo, con il motivo scritto", l1.length === 1 && l1[0].scena === "SCRIVICI" && l1[0].rotazione === 0 && l1[0].moto === "fermo" && l1[0].file.licenza === "È il marchio del cliente" && l1[0].file.originale === path.join(dati, "loghi", kit()[0].file), l1.map((l) => `${l.file.nome} in ${l.scena}`).join(", "));
   const effettiDoc = () => { const d = documento(); const t = d.tracce.find((x) => x.tipo === "effetti").id; return Object.values(d.clip).filter((c) => c.traccia === t && c.segue).map((c) => ({ ...c, scena: d.clip[c.segue], media: d.media[c.sorgente.media] })); };
   const e1 = effettiDoc();
-  const cambi = sceneDoc().slice(1).filter((c) => c.scena.entrata !== "taglio").length;
+  // i tagli netti (taglio, inversione) sono muti per scelta: il suono va solo sulle transizioni che si vedono muovere
+  const cambi = sceneDoc().slice(1).filter((c) => !["taglio", "inversione"].includes(c.scena.entrata)).length;
   const fileEffetti = fs.readdirSync(path.join(progetti, fs.readdirSync(progetti)[0], "effetti"));
   controlla("effetti sonori: un suono generato per ogni cambio di scena, a cavallo del taglio, discreto", e1.length === cambi && cambi >= 5 && e1.every((e) => e.inizio < e.scena.inizio && e.inizio + e.durata > e.scena.inizio && e.volume <= 0.35 && e.media.licenza === "Generato da Apex Cut") && fileEffetti.length >= 1 && fileEffetti.every((f) => /^(soffio|risucchio|carta|lampo)\.wav$/.test(f)), `${e1.length} suoni su ${cambi} cambi · ${fileEffetti.join(", ")}`);
   const musicaDoc = () => { const d = documento(), t = d.tracce.find((x) => x.tipo === "musica"); return Object.values(d.clip).filter((c) => c.traccia === t.id).sort((a, b) => a.inizio - b.inizio).map((c) => ({ ...c, media: d.media[c.sorgente.media] })); };
@@ -326,6 +329,8 @@ function regia(stato) {
   await w.click("button:has-text('Controlla il video')");
   await w.waitForSelector(".controllo");
   controlla("«Controlla il video» dà l'esito e dice cosa non sa ancora controllare", (await w.textContent(".controllo")).includes("livelli dell'audio"), (await w.textContent(".controllo-testa strong")));
+  const voci = await w.evaluate(() => { const a = document.querySelector(".agente").getBoundingClientRect(); return [...document.querySelectorAll(".controllo li")].map((li) => { const r = li.getBoundingClientRect(); return getComputedStyle(li).position !== "fixed" && r.left >= a.left - 1 && r.right <= a.right + 1; }); });
+  controlla("le voci del controllo stanno nel pannello dell'agente, non sopra la timeline", voci.every(Boolean), `${voci.length} voci`);
   await w.click(".barra-alta button:has-text('Presentazione')");
   const nascosto = await w.evaluate(() => ({ dollari: document.querySelector(".agente").textContent.includes("$"), cliente: document.querySelector(".agente").textContent.includes("Apex Media") }));
   controlla("Presentazione nasconde costi e cliente", !nascosto.dollari && !nascosto.cliente);
@@ -415,7 +420,8 @@ function regia(stato) {
   await w.waitForSelector(".voce-leggio", { timeout: 10000 });
   const fraseGrande = await w.textContent(".voce-frase-grande");
   let livelloMax = 0;
-  for (let k = 0; k < 28; k++) { await pausa(100); livelloMax = Math.max(livelloMax, Number(await w.getAttribute(".voce-livello", "aria-valuenow"))); }
+  // il microfono finto fa un bip al secondo: si ascolta finche' il misuratore lo sente, al massimo 8 secondi
+  for (let k = 0; k < 80 && (k < 28 || livelloMax <= 5); k++) { await pausa(100); livelloMax = Math.max(livelloMax, Number(await w.getAttribute(".voce-livello", "aria-valuenow"))); }
   await foto("17-voce-registro.png");
   controlla("mentre registro la frase è grande a schermo e il misuratore sente il microfono", fraseGrande === sceneDoc()[0].scena.frase && livelloMax > 5, `«${fraseGrande}» · livello ${livelloMax}`);
   await w.keyboard.press("Space"); // Spazio ferma
@@ -489,4 +495,12 @@ function regia(stato) {
   const falliti = esiti.filter((e) => !e.ok);
   console.log(`\n${esiti.length - falliti.length} su ${esiti.length} controlli passati. Immagini in ${OUT}`);
   process.exit(falliti.length ? 1 : 0);
-})().catch((e) => { console.error("PROVA INTERROTTA:", e.message.split("\n").slice(0, 6).join("\n")); process.exit(2); });
+})().catch(async (e) => {
+  console.error("PROVA INTERROTTA:", e.message.split("\n").slice(0, 6).join("\n"));
+  // una foto di com'era la finestra nel momento in cui la prova si e' fermata
+  await finestra?.screenshot({ path: path.join(OUT, "interrotta.png"), timeout: 10000 }).catch(() => {});
+  // e che cosa c'era sopra il punto in mezzo alla timeline (un avviso rimasto aperto copre i clic)
+  const sopra = await finestra?.evaluate(() => { const catena = []; for (let x = document.elementFromPoint(720, 790); x && x !== document.body; x = x.parentElement) catena.push(`${x.tagName.toLowerCase()}.${String(x.className).slice(0, 60)}`); return catena.join(" < "); }).catch(() => null);
+  if (sopra) console.error("Sopra la timeline:", sopra);
+  process.exit(2);
+});

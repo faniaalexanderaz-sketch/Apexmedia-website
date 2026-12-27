@@ -9,9 +9,10 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import type { ElementoScena, Scena } from "../core/schema";
 import antonJson from "../../risorse/font/anton.typeface.json";
 import jakartaJson from "../../risorse/font/plus-jakarta-sans-700.typeface.json";
-import { ARIA_LOGO, BASAMENTO, PAROLA, STANZA, camera, geometria, matriceMondo, postoElemento, proporzioneImmagine, statoTransizione, type Geometria, type Vicina } from "./disposizione";
+import { ARIA_LOGO, BASAMENTO, PAROLA, STANZA, camera, geometria, matriceMondo, postoElemento, proporzioneElemento, proporzioneImmagine, statoTransizione, type Geometria, type Vicina } from "./disposizione";
 import { caso, limita, mescola, rimbalzoMorbido } from "./matematica";
 import { battito, entrataElemento, motoElemento, versoDi } from "./moto";
+import { SALITA, crescitaColonna, durataCrescita, fretta, numeroNellaParola, parolaCheConta, scriviNumero, testoContatore, testoPiuLargo } from "./numeri";
 import type { StatoTransizione } from "./transizioni";
 
 export interface SceneDaDisegnare {
@@ -125,8 +126,104 @@ void main(){
   #include <colorspace_fragment>
 }`;
 
-interface ElementoVivo { dati: ElementoScena; gruppo: THREE.Group; x: number; y: number; z: number; fase: number; lato: number }
-interface LetteraViva { mesh: THREE.Mesh; x: number; indice: number; fase: number }
+// Filtro finale delle transizioni digitali: lavora sull'immagine gia' disegnata. Tutto dipende da `forza` e dal passo, mai dall'orologio.
+const FILTRO_VERT = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+const FILTRO_FRAG = `
+uniform sampler2D mappa; uniform int tipo; uniform float forza; uniform float aspetto; uniform float passo;
+varying vec2 vUv;
+float caso(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+void main(){
+  vec2 uv = vUv;
+  vec3 c;
+  if (tipo == 1) {
+    // mosaico: da nitido a tessere grandi un sesto dello schermo
+    float n = mix(220.0, 5.0, pow(forza, 0.55));
+    vec2 q = vec2(n, n / aspetto);
+    c = texture2D(mappa, (floor(uv * q) + 0.5) / q).rgb;
+  } else if (tipo == 2) {
+    // i tre colori si allontanano dal centro, ognuno con il suo ingrandimento
+    vec2 d = uv - 0.5;
+    float k = forza * forza;
+    c.r = texture2D(mappa, 0.5 + d * (1.0 - 0.42 * k) + vec2(0.16 * k, 0.0)).r;
+    c.g = texture2D(mappa, 0.5 + d * (1.0 + 0.10 * k)).g;
+    c.b = texture2D(mappa, 0.5 + d * (1.0 + 0.55 * k) - vec2(0.16 * k, 0.0)).b;
+    c = mix(c, vec3(dot(c, vec3(0.333))) + (c - dot(c, vec3(0.333))) * 1.6, k);
+  } else if (tipo == 3) {
+    // righe che scappano di lato: ogni fascia ha il suo spostamento, che cambia a scatti con il passo
+    float fascia = floor(uv.y * mix(14.0, 34.0, caso(vec2(passo, 3.0))));
+    float salto = (caso(vec2(fascia, passo)) - 0.5) * 2.0;
+    float soglia = 1.0 - forza;
+    float sposta = abs(salto) > soglia * 0.9 ? salto * forza * 0.9 : salto * forza * 0.08;
+    vec2 u = vec2(fract(uv.x + sposta), uv.y);
+    float sep = 0.03 * forza;
+    c = vec3(texture2D(mappa, vec2(fract(u.x + sep), u.y)).r, texture2D(mappa, u).g, texture2D(mappa, vec2(fract(u.x - sep), u.y)).b);
+    c *= 1.0 - 0.18 * forza * step(0.5, fract(uv.y * 160.0));
+  } else {
+    c = texture2D(mappa, uv).rgb;
+    if (tipo == 4) c = mix(c, vec3(1.0) - c, forza);
+  }
+  gl_FragColor = vec4(c, 1.0);
+  #include <colorspace_fragment>
+}`;
+const TIPI_FILTRO = { nessuno: 0, pixel: 1, colori: 2, disturbo: 3, inverti: 4 } as const;
+
+/** Quanti secondi impiega il numero di una parola a salire (solo con `parola.conta`). */
+const SALITA_PAROLA = 0.9;
+/** Lato di una piastrella della trama, in unita' di scena. */
+const PIASTRELLA = { carta: 14, griglia: 8 } as const;
+
+/**
+ * Trama delle superfici: una tela disegnata dal seme che moltiplica il colore pieno (bianco = colore com'e').
+ * "carta" e' una grana con fibre, "griglia" un foglio a quadretti. Stesso seme, stessa tela.
+ */
+function telaTrama(tipo: Scena["trama"], seme: number): THREE.CanvasTexture | null {
+  if (tipo === "liscia") return null;
+  const lato = 512;
+  const tela = document.createElement("canvas");
+  tela.width = lato; tela.height = lato;
+  const c = tela.getContext("2d")!;
+  const r = caso(seme + 4242);
+  if (tipo === "carta") {
+    const dati = c.createImageData(lato, lato);
+    for (let i = 0; i < dati.data.length; i += 4) {
+      const v = 255 - Math.floor(r() * r() * 52);
+      dati.data[i] = v; dati.data[i + 1] = v; dati.data[i + 2] = v; dati.data[i + 3] = 255;
+    }
+    c.putImageData(dati, 0, 0);
+    c.lineCap = "round";
+    for (let i = 0; i < 1100; i++) {
+      const x = r() * lato, y = r() * lato, a = r() * Math.PI, l = 5 + r() * 22;
+      c.strokeStyle = `rgba(0,0,0,${(0.03 + r() * 0.08).toFixed(3)})`;
+      c.lineWidth = 0.7 + r() * 1.1;
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke();
+    }
+  } else {
+    c.fillStyle = "#ffffff"; c.fillRect(0, 0, lato, lato);
+    const riga = (p: number, spessore: number, forza: number): void => {
+      c.fillStyle = `rgba(0,0,0,${forza})`;
+      c.fillRect(p - spessore / 2, 0, spessore, lato); c.fillRect(0, p - spessore / 2, lato, spessore);
+    };
+    for (let i = 0; i <= 8; i++) riga((i * lato) / 8, 2.5, 0.1);
+    for (const p of [0, lato / 2, lato]) riga(p, 6, 0.13);
+  }
+  const t = new THREE.CanvasTexture(tela);
+  t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
+/** Ripete la trama su una superficie di misure date (le coordinate della tela vanno da 0 a 1 su tutta la superficie). */
+function ripeti(geo: THREE.BufferGeometry, larga: number, alta: number, piastrella: number): void {
+  const uv = geo.getAttribute("uv");
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * (larga / piastrella), uv.getY(i) * (alta / piastrella));
+  uv.needsUpdate = true;
+}
+
+interface ElementoVivo { dati: ElementoScena; gruppo: THREE.Group; x: number; y: number; z: number; fase: number; lato: number; fretta: number; aggiorna?: (tau: number) => void }
+interface LetteraViva { mesh: THREE.Mesh; x: number; indice: number; fase: number; car: number }
+/** Una parola con il numero che sale: il testo finito, dove sta il numero e le forme delle dieci cifre. */
+interface Conta { testo: string; da: number; a: number; cifre: Map<string, THREE.BufferGeometry> }
 interface SetVivo {
   dati: SceneDaDisegnare["scene"][number];
   mondo: THREE.Group;
@@ -134,6 +231,7 @@ interface SetVivo {
   parola: THREE.Group;
   elementi: ElementoVivo[];
   luce: THREE.DirectionalLight;
+  conta: Conta | null;
 }
 
 export interface MotoreScene {
@@ -162,7 +260,8 @@ export function avvia(canvas: HTMLCanvasElement, dati: SceneDaDisegnare): Motore
   scena3d.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scena3d.environmentIntensity = 0.55;
   pmrem.dispose();
-  scena3d.add(new THREE.HemisphereLight(0xffffff, 0xf1eef8, 1.92));
+  const emisfero = new THREE.HemisphereLight(0xffffff, 0xf1eef8, 1.92);
+  scena3d.add(emisfero);
 
   const cam = new THREE.PerspectiveCamera();
   // Ogni campione si disegna qui, poi si fonde sullo schermo: media mobile = sfocatura di movimento vera.
@@ -174,7 +273,12 @@ export function avvia(canvas: HTMLCanvasElement, dati: SceneDaDisegnare): Motore
   scenaSomma.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), matSomma));
   const scenaFinale = new THREE.Scene();
   const matFinale = new THREE.MeshBasicMaterial({ map: somma.texture, depthTest: false, depthWrite: false, toneMapped: false });
-  scenaFinale.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), matFinale));
+  const quadroFinale: THREE.Mesh<THREE.PlaneGeometry, THREE.Material> = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), matFinale);
+  scenaFinale.add(quadroFinale);
+  const matFiltro = new THREE.ShaderMaterial({
+    uniforms: { mappa: { value: null as THREE.Texture | null }, tipo: { value: 0 }, forza: { value: 0 }, aspetto: { value: W / H }, passo: { value: 0 } },
+    vertexShader: FILTRO_VERT, fragmentShader: FILTRO_FRAG, depthTest: false, depthWrite: false, toneMapped: false,
+  });
 
   // Telo delle transizioni di carta e di luce: sta davanti a tutto, in coordinate dello schermo.
   const scenaTelo = new THREE.Scene();
@@ -183,6 +287,12 @@ export function avvia(canvas: HTMLCanvasElement, dati: SceneDaDisegnare): Motore
   const ombraTelo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), matOmbraTelo);
   const telo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), matTelo);
   scenaTelo.add(ombraTelo, telo);
+  // forme delle altre tende: disco e anello per il cerchio, tessere per barre e griglia (tutte dello stesso colore del telo)
+  const discoTelo = new THREE.Mesh(new THREE.CircleGeometry(1, 96), matTelo);
+  const anelloTelo = new THREE.Mesh(new THREE.RingGeometry(1, 40, 96, 1), matTelo);
+  const TESSERE = 84;
+  const tessere = Array.from({ length: TESSERE }, () => new THREE.Mesh(new THREE.PlaneGeometry(1, 1), matTelo));
+  scenaTelo.add(discoTelo, anelloTelo, ...tessere);
 
   renderer.shadowMap.autoUpdate = false;
   let setDelleOmbre: SetVivo | null = null;
@@ -196,24 +306,39 @@ export function avvia(canvas: HTMLCanvasElement, dati: SceneDaDisegnare): Motore
     const r = caso(s.seme + 101);
     const parete = new THREE.Color(s.colori.parete);
     const pavimento = new THREE.Color(s.colori.pavimento);
+    const buio = s.ambiente === "buio";
     const lato = s.ambiente === "stanza" ? STANZA.lato : 90;
-    const fondo = s.ambiente === "aperto" ? -70 : STANZA.parete;
+    const fondo = s.ambiente === "aperto" || buio ? -70 : STANZA.parete;
     const opaco = (c: THREE.ColorRepresentation) => new THREE.MeshLambertMaterial({ color: c });
-    const piano = (w: number, h: number, mat: THREE.Material) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.receiveShadow = true; return m; };
+    // le grandi superfici portano la trama (carta ruvida o quadretti); il resto resta liscio
+    const tela = telaTrama(s.trama, s.seme);
+    // le superfici chiare, in piena luce, uscirebbero bianche bruciate: si scuriscono quel tanto che basta perche' la luce
+    // le riporti al loro colore (la carta resta carta, e si vedono grana e quadretti). I colori pieni non cambiano.
+    const conTrama = (c: THREE.ColorRepresentation) => {
+      const col = new THREE.Color(c);
+      const luce = 0.2126 * col.r + 0.7152 * col.g + 0.0722 * col.b;
+      const u = limita((luce - 0.45) / 0.45, 0, 1);
+      return new THREE.MeshLambertMaterial({ color: col.multiplyScalar(1 - 0.3 * u * u * (3 - 2 * u)), map: tela });
+    };
+    const piano = (w: number, h: number, mat: THREE.Material, trama = false) => {
+      const geo = new THREE.PlaneGeometry(w, h);
+      if (trama && tela && s.trama !== "liscia") ripeti(geo, w, h, PIASTRELLA[s.trama]);
+      const m = new THREE.Mesh(geo, mat); m.receiveShadow = true; return m;
+    };
 
     const lungo = STANZA.davanti - fondo;
-    const terra = piano(lato * 2, lungo, opaco(s.ambiente === "fondale" ? parete : pavimento));
+    const terra = piano(lato * 2, lungo, conTrama(s.ambiente === "fondale" ? parete : pavimento), true);
     terra.rotation.x = -Math.PI / 2;
     terra.position.set(0, 0, fondo + lungo / 2);
     mondo.add(terra);
 
-    const muro = piano(lato * 2, STANZA.altezza, opaco(parete));
+    const muro = piano(lato * 2, STANZA.altezza, conTrama(parete), true);
     muro.position.set(0, STANZA.altezza / 2, fondo);
     mondo.add(muro);
 
     if (s.ambiente === "stanza") {
       for (const segno of [-1, 1]) {
-        const fianco = piano(lungo, STANZA.altezza, opaco(tinta(s.colori.parete, -0.07)));
+        const fianco = piano(lungo, STANZA.altezza, conTrama(tinta(s.colori.parete, -0.07)), true);
         fianco.rotation.y = -segno * Math.PI / 2;
         fianco.position.set(segno * lato, STANZA.altezza / 2, fondo + lungo / 2);
         mondo.add(fianco);
@@ -222,7 +347,9 @@ export function avvia(canvas: HTMLCanvasElement, dati: SceneDaDisegnare): Motore
       const zoccolo = new THREE.Mesh(new THREE.BoxGeometry(lato * 2, 0.5, 0.16), opaco(tinta(s.colori.parete, -0.16)));
       zoccolo.position.set(0, 0.25, fondo + 0.08);
       mondo.add(zoccolo);
-      const fasce = 3 + Math.floor(r() * 3);
+      // sui quadretti niente fasce: farebbero a pugni con le righe del foglio
+      const quante = 3 + Math.floor(r() * 3);
+      const fasce = s.trama === "griglia" ? 0 : quante;
       const scura = opaco(tinta(s.colori.parete, -0.05));
       for (let i = 0; i < fasce; i++) {
         const w = mescola(1.2, 3.4, r());
@@ -233,7 +360,9 @@ export function avvia(canvas: HTMLCanvasElement, dati: SceneDaDisegnare): Motore
     }
     if (s.ambiente === "fondale") {
       // fondale da studio: il pavimento sale nella parete con una curva, e un tappeto tondo sotto il set
-      const curva = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, lato * 2, 24, 1, true, Math.PI, Math.PI / 2), new THREE.MeshLambertMaterial({ color: parete, side: THREE.BackSide }));
+      const geoCurva = new THREE.CylinderGeometry(6, 6, lato * 2, 24, 1, true, Math.PI, Math.PI / 2);
+      if (tela && s.trama !== "liscia") ripeti(geoCurva, 6 * Math.PI / 2, lato * 2, PIASTRELLA[s.trama]);
+      const curva = new THREE.Mesh(geoCurva, new THREE.MeshLambertMaterial({ color: parete, map: tela, side: THREE.BackSide }));
       curva.rotation.z = Math.PI / 2;
       curva.position.set(0, 6, fondo + 6);
       curva.receiveShadow = true;
@@ -258,16 +387,17 @@ export function avvia(canvas: HTMLCanvasElement, dati: SceneDaDisegnare): Motore
       }
     }
     // un grande disco di carta sulla parete, dietro la parola: stacca il soggetto dal fondo
-    if (s.ambiente !== "aperto") {
+    if (s.ambiente !== "aperto" && !buio) {
       const disco = new THREE.Mesh(new THREE.CircleGeometry(mescola(5.5, 7, r()), 72), opaco(tinta(s.colori.parete, 0.07)));
       disco.position.set(mescola(-3, 3, r()), mescola(5.5, 8, r()), fondo + 0.06);
       disco.receiveShadow = true;
       mondo.add(disco);
     }
     // righe sul pavimento che puntano verso la camera: rendono evidente la profondita'
-    const righe = opaco(tinta(s.ambiente === "fondale" ? s.colori.parete : s.colori.pavimento, -0.045));
+    // (al buio sono appena piu' chiare del pavimento: si vedono solo dove arriva la luce)
+    const righe = opaco(tinta(s.ambiente === "fondale" ? s.colori.parete : s.colori.pavimento, buio ? 0.06 : -0.045));
     const passo = s.ambiente === "stanza" ? 5 : 7.5;
-    for (let x = -lato + passo / 2; x < lato; x += passo) {
+    for (let x = -lato + passo / 2; s.trama !== "griglia" && x < lato; x += passo) {
       const riga = piano(0.22, lungo, righe);
       riga.rotation.x = -Math.PI / 2;
       riga.position.set(x, 0.012, fondo + lungo / 2);
@@ -287,7 +417,11 @@ export function avvia(canvas: HTMLCanvasElement, dati: SceneDaDisegnare): Motore
     const spessore = mescola(PAROLA.spessoreMin, PAROLA.spessoreMax, s.parola.spessore);
     const spazio = 0.035;
     // misure a dimensione 1
-    const larghezze = [...testo].map((ch) => larghezzaTesto(ANTON, ch));
+    // con il numero che sale le cifre hanno tutte la stessa larghezza: cambiando cifra niente si sposta
+    const num = s.parola.conta && set.dati.inizio > 0 ? numeroNellaParola(testo) : null; // la prima immagine del video mostra gia' il numero vero
+    const passoCifra = Math.max(...[..."0123456789"].map((c) => larghezzaTesto(ANTON, c)));
+    const nelNumero = (i: number): boolean => num !== null && i >= num.inizio && i < num.fine;
+    const larghezze = [...testo].map((ch, i) => (nelNumero(i) && /\d/.test(ch) ? passoCifra : larghezzaTesto(ANTON, ch)));
     const larga = larghezze.reduce((a, b) => a + b, 0) + spazio * (larghezze.length - 1);
     const prova = new TextGeometry("H", { font: ANTON, size: 1, depth: 0.1, curveSegments: 4 });
     prova.computeBoundingBox();
@@ -300,15 +434,23 @@ export function avvia(canvas: HTMLCanvasElement, dati: SceneDaDisegnare): Motore
     const fianco = materiale(s.parola.materiale, s.colori.fianco);
     const r = caso(s.seme + 7);
     let x = -larga / 2;
+    // una lettera con il perno al centro della sua base: cosi' salta e si schiaccia da terra
+    const lettera = (ch: string): { geo: THREE.BufferGeometry; centroX: number } => {
+      const geo = new TextGeometry(ch, { font: ANTON, size: 1, depth: spessore / k, curveSegments: 8, bevelEnabled: true, bevelThickness: 0.018, bevelSize: 0.012, bevelSegments: 2 });
+      geo.computeBoundingBox();
+      const centroX = (geo.boundingBox!.min.x + geo.boundingBox!.max.x) / 2;
+      const centroZ = (geo.boundingBox!.min.z + geo.boundingBox!.max.z) / 2;
+      geo.translate(-centroX, 0, -centroZ);
+      return { geo, centroX };
+    };
+    if (num) set.conta = { testo, da: num.inizio, a: num.fine, cifre: new Map([..."0123456789"].map((c) => [c, lettera(c).geo])) };
     [...testo].forEach((ch, i) => {
       const w = larghezze[i]!;
       if (ch.trim()) {
-        const geo = new TextGeometry(ch, { font: ANTON, size: 1, depth: spessore / k, curveSegments: 8, bevelEnabled: true, bevelThickness: 0.018, bevelSize: 0.012, bevelSegments: 2 });
-        geo.computeBoundingBox();
-        const centroX = (geo.boundingBox!.min.x + geo.boundingBox!.max.x) / 2;
-        const centroZ = (geo.boundingBox!.min.z + geo.boundingBox!.max.z) / 2;
-        // il perno della lettera e' al centro della sua base: cosi' salta e si schiaccia da terra
-        geo.translate(-centroX, 0, -centroZ);
+        const fatta = lettera(ch);
+        const geo = fatta.geo;
+        // una cifra che cambia sta al centro del suo posto; le altre lettere dove le mette il font
+        const centroX = nelNumero(i) && /\d/.test(ch) ? w / 2 : fatta.centroX;
         const mesh = new THREE.Mesh(geo, [faccia, fianco]);
         mesh.castShadow = true; mesh.receiveShadow = true;
         const cx = (x + centroX) * k;
@@ -316,7 +458,7 @@ export function avvia(canvas: HTMLCanvasElement, dati: SceneDaDisegnare): Motore
         mesh.userData.k = k;
         mesh.userData.ky = k * allunga;
         set.parola.add(mesh);
-        set.lettere.push({ mesh, x: cx, indice: set.lettere.length, fase: r() * Math.PI * 2 });
+        set.lettere.push({ mesh, x: cx, indice: set.lettere.length, fase: r() * Math.PI * 2, car: i });
       }
       x += w + spazio;
     });
@@ -458,6 +600,156 @@ export function avvia(canvas: HTMLCanvasElement, dati: SceneDaDisegnare): Motore
     return { gruppo: gr, larga };
   }
 
+  /** Un numero che sale su un cartellino. Le cifre hanno tutte la stessa larghezza: mentre cambiano niente balla. */
+  function contatore(e: ElementoScena, alt: number, s: Scena): { gruppo: THREE.Group; larga: number; aggiorna: (tau: number) => void } {
+    const n = e.numero!;
+    const dim = alt * 0.6;
+    const passoCifra = Math.max(...[..."0123456789"].map((c) => larghezzaTesto(ANTON, c)));
+    const largo = (ch: string): number => (/\d/.test(ch) ? passoCifra : larghezzaTesto(ANTON, ch)) * dim;
+    const largaTesto = (t: string): number => [...t].reduce((a, ch) => a + largo(ch), 0);
+    const larga = largaTesto(testoPiuLargo(n)) + alt * 0.7;
+    const gr = new THREE.Group();
+    const carta = new THREE.Mesh(new THREE.ShapeGeometry(rettangoloTondo(larga, alt, alt * 0.14), 8), new THREE.MeshLambertMaterial({ color: e.colore, side: THREE.DoubleSide }));
+    carta.castShadow = true; carta.receiveShadow = true;
+    const mat = new THREE.MeshBasicMaterial({ color: chiaro(e.colore) ? s.colori.inchiostro : s.colori.carta, side: THREE.DoubleSide });
+    const forme = new Map<string, THREE.BufferGeometry>();
+    const forma = (ch: string): THREE.BufferGeometry => {
+      let g = forme.get(ch);
+      if (!g) {
+        g = new THREE.ShapeGeometry(ANTON.generateShapes(ch, dim), 6);
+        g.computeBoundingBox();
+        g.translate(-(g.boundingBox!.min.x + g.boundingBox!.max.x) / 2, 0, 0);
+        forme.set(ch, g);
+      }
+      return g;
+    };
+    const zero = forma("0");
+    const scritta = new THREE.Group();
+    scritta.position.set(0, -(zero.boundingBox!.max.y - zero.boundingBox!.min.y) / 2, 0.015);
+    gr.add(carta, scritta);
+    const pezzi: THREE.Mesh[] = [];
+    let mostrato = "";
+    const aggiorna = (tau: number): void => {
+      const testo = testoContatore(n, tau, dati.fps);
+      if (testo === mostrato) return;
+      mostrato = testo;
+      const car = [...testo];
+      let x = -largaTesto(testo) / 2;
+      car.forEach((ch, i) => {
+        let m = pezzi[i];
+        if (!m) { m = new THREE.Mesh(zero, mat); pezzi[i] = m; scritta.add(m); }
+        const w = largo(ch);
+        m.visible = ch.trim() !== "";
+        if (m.visible) { m.geometry = forma(ch); m.position.x = x + w / 2; }
+        x += w;
+      });
+      for (let i = car.length; i < pezzi.length; i++) pezzi[i]!.visible = false;
+    };
+    aggiorna(0);
+    return { gruppo: gr, larga, aggiorna };
+  }
+
+  /** Grafico a colonne che cresce: una base con i nomi, le colonne che salgono una dopo l'altra, il valore su un cartellino. */
+  function barre(e: ElementoScena, alt: number, s: Scena): { gruppo: THREE.Group; aggiorna: (tau: number) => void } {
+    const voci = e.valori!;
+    const u = alt / 4.2;
+    const bw = 0.85 * u, passo = 1.15 * u, larga = (voci.length * 0.85 + (voci.length - 1) * 0.3 + 0.7) * u;
+    const baseH = 0.62 * u, maxH = 2.6 * u, chipH = 0.5 * u, fondo = -alt / 2;
+    const gr = new THREE.Group();
+    // la base e' di carta, come la striscia della frase: si stacca da qualunque sfondo, anche scuro
+    const base = new THREE.Mesh(new RoundedBoxGeometry(larga, baseH, 1.1 * u, 3, 0.07 * u), new THREE.MeshLambertMaterial({ color: s.colori.carta }));
+    base.position.y = fondo + baseH / 2;
+    base.castShadow = true; base.receiveShadow = true;
+    gr.add(base);
+    const massimo = Math.max(...voci.map((v) => v.valore), 1e-9);
+    const interi = voci.every((v) => Number.isInteger(v.valore));
+    const sullaBase = chiaro(s.colori.carta) ? s.colori.inchiostro : "#FFFFFF";
+    const colonne = voci.map((v, i) => {
+      const x = (i - (voci.length - 1) / 2) * passo;
+      const alta = Math.max(0.02 * u, maxH * (v.valore / massimo));
+      const geo = new THREE.BoxGeometry(bw, 1, bw).translate(0, 0.5, 0);
+      const col = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? new THREE.Color(e.colore) : tinta(e.colore, 0.06), roughness: 0.5, metalness: 0.03 }));
+      col.position.set(x, fondo + baseH, 0);
+      col.castShadow = true; col.receiveShadow = true;
+      // il nome sotto, sulla faccia davanti della base: se e' lungo si stringe, non esce mai dal suo posto
+      const nome = v.etichetta.trim();
+      if (nome) {
+        const dim = 0.26 * u;
+        const scritta = testoPiatto(JAKARTA, [nome], dim, sullaBase);
+        const w = larghezzaTesto(JAKARTA, nome) * dim;
+        if (w > passo * 0.94) scritta.scale.x = (passo * 0.94) / w;
+        scritta.position.set(x, fondo + baseH / 2, 0.55 * u + 0.012);
+        gr.add(scritta);
+      }
+      // il valore su un cartellino di carta che sta sopra la colonna
+      const cifra = scriviNumero(v.valore, interi ? 0 : 1);
+      const dimV = 0.3 * u;
+      const cartellino = new THREE.Group();
+      const wc = larghezzaTesto(ANTON, cifra) * dimV + 0.34 * u;
+      const fogl = new THREE.Mesh(new THREE.ShapeGeometry(rettangoloTondo(wc, chipH, 0.08 * u), 6), new THREE.MeshLambertMaterial({ color: s.colori.carta, side: THREE.DoubleSide }));
+      fogl.castShadow = true;
+      const numero = testoPiatto(ANTON, [cifra], dimV, sullaBase);
+      numero.position.z = 0.012;
+      cartellino.add(fogl, numero);
+      cartellino.position.set(x, 0, bw / 2 + 0.02);
+      gr.add(col, cartellino);
+      return { col, cartellino, alta };
+    });
+    const aggiorna = (tau: number): void => {
+      const sec = tau / dati.fps;
+      colonne.forEach((c, i) => {
+        const k = crescitaColonna(i, sec);
+        c.col.scale.y = Math.max(0.001, c.alta * k);
+        c.col.visible = k > 0;
+        // il cartellino spunta quando la colonna e' quasi arrivata e resta appoggiato sopra
+        const spunta = limita((k - 0.75) / 0.25, 0, 1);
+        c.cartellino.visible = spunta > 0;
+        c.cartellino.scale.setScalar(Math.max(0.001, spunta));
+        c.cartellino.position.y = fondo + baseH + c.alta * k + 0.1 * u + chipH / 2;
+      });
+    };
+    aggiorna(0);
+    return { gruppo: gr, aggiorna };
+  }
+
+  /**
+   * Un telefono dal disegno originale (nessun marchio): una lastra con gli angoli tondi e lo schermo acceso.
+   * Sullo schermo va l'immagine scelta dalla libreria, riempita dall'alto; senza immagine resta del colore dell'elemento.
+   */
+  function telefono(e: ElementoScena, img: { url: string; larghezza: number; altezza: number } | undefined, alt: number): THREE.Group {
+    const gr = new THREE.Group();
+    const w = alt * 0.49, sp = alt * 0.04, raggio = alt * 0.06, smusso = sp * 0.2;
+    const corpo = new THREE.Mesh(
+      new THREE.ExtrudeGeometry(rettangoloTondo(w, alt, raggio), { depth: sp, bevelEnabled: true, bevelThickness: smusso, bevelSize: smusso, bevelSegments: 3, curveSegments: 10 }).translate(0, 0, -sp / 2),
+      new THREE.MeshStandardMaterial({ color: img ? "#17171B" : e.colore, roughness: 0.35, metalness: 0.4 }),
+    );
+    corpo.castShadow = true; corpo.receiveShadow = true;
+    const sw = w * 0.93, sh = alt * 0.965;
+    const geoSchermo = new THREE.ShapeGeometry(rettangoloTondo(sw, sh, raggio * 0.82), 10);
+    const pos = geoSchermo.getAttribute("position"), uv = geoSchermo.getAttribute("uv");
+    for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / sw + 0.5, pos.getY(i) / sh + 0.5);
+    const matSchermo = new THREE.MeshBasicMaterial({ color: img ? 0x0c0c10 : tinta(e.colore, 0.22), toneMapped: false });
+    const schermo = new THREE.Mesh(geoSchermo, matSchermo);
+    schermo.position.z = sp / 2 + smusso + 0.006;
+    const occhio = new THREE.Mesh(new THREE.CircleGeometry(alt * 0.011, 20), new THREE.MeshBasicMaterial({ color: 0x0a0a0c, toneMapped: false }));
+    occhio.position.set(0, sh / 2 - alt * 0.03, sp / 2 + smusso + 0.012);
+    gr.add(corpo, schermo, occhio);
+    if (img) attese.push(new Promise<void>((fatto) => {
+      caricatore.load(img.url, (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 8;
+        // l'immagine riempie lo schermo senza deformarsi: di una piu' alta si vede la parte in alto, di una piu' larga il centro
+        const ri = img.larghezza / Math.max(1, img.altezza), rs = sw / sh;
+        if (ri > rs) { tex.repeat.set(rs / ri, 1); tex.offset.set((1 - rs / ri) / 2, 0); }
+        else { tex.repeat.set(1, ri / rs); tex.offset.set(0, 1 - ri / rs); }
+        matSchermo.map = tex; matSchermo.color.set(0xffffff); matSchermo.needsUpdate = true;
+        fatto();
+        disegna(ultimoT);
+      }, undefined, () => fatto()); // immagine non trovata: resta lo schermo spento, mai un'immagine inventata
+    }));
+    return gr;
+  }
+
   function costruisci(d: SceneDaDisegnare["scene"][number]): SetVivo {
     const s = d.scena;
     const mondo = new THREE.Group();
@@ -474,7 +766,23 @@ export function avvia(canvas: HTMLCanvasElement, dati: SceneDaDisegnare): Motore
     luce.shadow.radius = 3.5;
     mondo.add(luce, luce.target);
 
-    const set: SetVivo = { dati: d, mondo, lettere: [], parola: new THREE.Group(), elementi: [], luce };
+    if (s.ambiente === "buio") {
+      // al buio: poca luce diffusa e un faro dall'alto che fa una pozza di luce sulla parola
+      luce.intensity = 0.3;
+      luce.castShadow = false;
+      const faro = new THREE.SpotLight(0xffffff, 3.6, 0, 0.5, 0.8, 0);
+      faro.position.set(-v * 5, 30, 20);
+      faro.target.position.set(0, 3.2, 0);
+      faro.castShadow = true;
+      faro.shadow.mapSize.set(2048, 2048);
+      Object.assign(faro.shadow.camera, { near: 5, far: 95 });
+      faro.shadow.bias = -0.0006;
+      faro.shadow.normalBias = 0.05;
+      faro.shadow.radius = 4;
+      mondo.add(faro, faro.target);
+    }
+
+    const set: SetVivo = { dati: d, mondo, lettere: [], parola: new THREE.Group(), elementi: [], luce, conta: null };
     stanza(s, mondo);
     basamentoEFrase(s, mondo);
     parolaConSpessore(s, set);
@@ -483,7 +791,22 @@ export function avvia(canvas: HTMLCanvasElement, dati: SceneDaDisegnare): Motore
     s.elementi.forEach((e, i) => {
       let gruppo: THREE.Group;
       let proporzione = 1;
-      if (e.tipo === "ritaglio") {
+      let aggiorna: ((tau: number) => void) | undefined;
+      if (e.tipo === "contatore") {
+        if (!e.numero) return;
+        const c = contatore(e, postoElemento(g, e, 1, i, s.seme).altezza, s);
+        gruppo = c.gruppo; aggiorna = c.aggiorna;
+        proporzione = c.larga / postoElemento(g, e, 1, i, s.seme).altezza;
+      } else if (e.tipo === "barre") {
+        if (!e.valori || e.valori.length < 2) return;
+        proporzione = proporzioneElemento(e);
+        const b = barre(e, postoElemento(g, e, proporzione, i, s.seme).altezza, s);
+        gruppo = b.gruppo; aggiorna = b.aggiorna;
+      } else if (e.tipo === "telefono") {
+        const img = e.media ? d.immagini[e.media] : undefined;
+        proporzione = proporzioneElemento(e);
+        gruppo = telefono(e, img && img.larghezza > 0 && img.altezza > 0 ? img : undefined, postoElemento(g, e, proporzione, i, s.seme).altezza);
+      } else if (e.tipo === "ritaglio") {
         const img = e.media ? d.immagini[e.media] : undefined;
         if (!img || img.larghezza < 1 || img.altezza < 1) return;
         proporzione = proporzioneImmagine(img.larghezza, img.altezza, img.logo);
@@ -504,7 +827,9 @@ export function avvia(canvas: HTMLCanvasElement, dati: SceneDaDisegnare): Motore
       perno.add(gruppo);
       gruppo.rotation.z = (e.rotazione * Math.PI) / 180;
       mondo.add(perno);
-      set.elementi.push({ dati: e, gruppo: perno, x: p.x, y: p.y, z: p.z, fase: p.fase, lato: p.x < 0 ? -1 : 1 });
+      const resto = (d.durata - e.ritardo) / dati.fps;
+      const corsa = e.tipo === "contatore" ? fretta(SALITA, resto) : e.tipo === "barre" ? fretta(durataCrescita(e.valori?.length ?? 2), resto) : 1;
+      set.elementi.push({ dati: e, gruppo: perno, x: p.x, y: p.y, z: p.z, fase: p.fase, lato: p.x < 0 ? -1 : 1, fretta: corsa, ...(aggiorna ? { aggiorna } : {}) });
     });
     mondo.visible = false;
     scena3d.add(mondo);
@@ -547,6 +872,17 @@ export function avvia(canvas: HTMLCanvasElement, dati: SceneDaDisegnare): Motore
       l.mesh.position.y = salto;
       l.mesh.rotation.z = Math.sin(sec * 1.7 + l.fase) * 0.012 * s.energia;
     }
+    // il numero dentro la parola sale da zero: ogni cifra prende la forma giusta per l'istante, le altre lettere non si toccano
+    if (set.conta) {
+      const adesso = parolaCheConta(set.conta.testo, (fLocale / (SALITA_PAROLA * fps)) * fretta(SALITA_PAROLA, set.dati.durata / fps));
+      for (const l of set.lettere) {
+        if (l.car < set.conta.da || l.car >= set.conta.a) continue;
+        const ch = adesso[l.car] ?? " ";
+        l.mesh.visible = ch !== " ";
+        const cifra = set.conta.cifre.get(ch);
+        if (cifra && l.mesh.geometry !== cifra) l.mesh.geometry = cifra;
+      }
+    }
 
     for (const e of set.elementi) {
       const ent = entrataElemento(e.dati.entrata, fLocale - e.dati.ritardo, fps, e.lato);
@@ -556,6 +892,8 @@ export function avvia(canvas: HTMLCanvasElement, dati: SceneDaDisegnare): Motore
       e.gruppo.position.set(e.x + ent.dx, e.y + ent.dy + m.dy, e.z + ent.dz);
       e.gruppo.rotation.set(0, ent.rotY + m.rotY, ent.rotZ + m.rotZ);
       e.gruppo.scale.setScalar(ent.scala * m.scala * (1 + b * 0.04));
+      // numeri e grafici accelerano quanto serve per arrivare e restare fermi da leggere, anche in una scena corta
+      e.aggiorna?.((fLocale - e.dati.ritardo) * e.fretta);
     }
     return t;
   }
@@ -570,8 +908,52 @@ export function avvia(canvas: HTMLCanvasElement, dati: SceneDaDisegnare): Motore
     matTelo.color.set(t.telo.tinta === "bianco" ? "#FFFFFF" : colori[t.telo.tinta]);
     matTelo.opacity = t.telo.opacita;
     const a = g.aspetto;
-    ombraTelo.visible = t.telo.tipo !== "pieno";
-    if (t.telo.tipo === "pieno") {
+    const pos = t.telo.posizione;
+    const aFogli = t.telo.tipo === "pieno" || t.telo.tipo === "sale" || t.telo.tipo === "diagonale" || t.telo.tipo === "laterale";
+    telo.visible = aFogli;
+    ombraTelo.visible = t.telo.tipo === "sale" || t.telo.tipo === "diagonale" || t.telo.tipo === "laterale";
+    discoTelo.visible = false; anelloTelo.visible = false;
+    for (const q of tessere) q.visible = false;
+    if (t.telo.tipo === "iride") {
+      // prima meta': un disco cresce dal centro fino agli angoli; seconda meta': si apre un foro sulla scena nuova
+      const raggio = Math.hypot(a, 1) * 1.04;
+      if (pos <= 0) { discoTelo.visible = true; discoTelo.scale.setScalar(Math.max(0.0001, (1 + pos) * raggio)); }
+      else { anelloTelo.visible = true; anelloTelo.scale.setScalar(Math.max(0.0001, pos * raggio)); }
+    } else if (t.telo.tipo === "barre") {
+      // fasce alternate: entrano da un lato, si chiudono, ripartono dal lato opposto (le prime leggermente in anticipo)
+      const n = a < 1 ? 7 : 5, alta = 2 / n;
+      for (let i = 0; i < n; i++) {
+        const lato = (i % 2 === 0 ? 1 : -1) * v;
+        const k = limita((1 - Math.abs(pos)) * 1.36 - 0.3 * (i / (n - 1)), 0, 1);
+        const larga = 2 * a * k;
+        if (larga <= 0) continue;
+        const q = tessere[i]!;
+        q.visible = true;
+        q.scale.set(larga, alta * 1.012, 1);
+        // in entrata e' appoggiata al lato da cui parte; in uscita a quello opposto
+        const appoggio = pos <= 0 ? -lato : lato;
+        q.position.set(appoggio * (a - larga / 2), 1 - alta * (i + 0.5), 0);
+        q.rotation.z = 0;
+      }
+    } else if (t.telo.tipo === "griglia") {
+      // tessere che crescono in diagonale e si ritirano nello stesso ordine
+      const colonne = a < 1 ? 6 : 10, righe = Math.min(Math.floor(TESSERE / colonne), Math.max(2, Math.round(colonne / a)));
+      const lw = (2 * a) / colonne, lh = 2 / righe;
+      for (let r = 0; r < righe; r++) for (let c = 0; c < colonne; c++) {
+        const d = ((v > 0 ? c : colonne - 1 - c) / (colonne - 1) + r / (righe - 1)) / 2; // 0 il primo angolo, 1 l'ultimo
+        const k = pos <= 0 ? limita((1 + pos) * 1.6 - 0.6 * d, 0, 1) : limita((1 - pos) * 1.6 - 0.6 * (1 - d), 0, 1);
+        if (k <= 0) continue;
+        const q = tessere[r * colonne + c]!;
+        q.visible = true;
+        q.scale.set(lw * k * 1.012, lh * k * 1.012, 1);
+        q.position.set(-a + lw * (c + 0.5), 1 - lh * (r + 0.5), 0);
+        q.rotation.z = (1 - k) * 0.6 * v;
+      }
+    } else if (t.telo.tipo === "laterale") {
+      const largo = 2 * a + 0.5;
+      telo.scale.set(largo, 2.4, 1); telo.rotation.z = -v * 0.035;
+      telo.position.set(v * pos * (a + largo / 2 + 0.1), 0, 0);
+    } else if (t.telo.tipo === "pieno") {
       telo.scale.set(2 * a, 2, 1); telo.position.set(0, 0, 0); telo.rotation.z = 0;
     } else if (t.telo.tipo === "sale") {
       const alto = 2.3;
@@ -600,8 +982,11 @@ export function avvia(canvas: HTMLCanvasElement, dati: SceneDaDisegnare): Motore
     // le ombre si ricalcolano una volta per fotogramma (e quando cambia il set), non a ogni campione
     if (set !== setDelleOmbre) { renderer.shadowMap.needsUpdate = true; setDelleOmbre = set; }
     const t = posa(set, fLocale);
+    const buio = set.dati.scena.ambiente === "buio";
+    emisfero.intensity = buio ? 0.42 : 1.92;
+    scena3d.environmentIntensity = buio ? 0.2 : 0.55;
     renderer.setRenderTarget(bersaglio);
-    renderer.setClearColor(set.dati.scena.colori.carta, 1);
+    renderer.setClearColor(buio ? set.dati.scena.colori.parete : set.dati.scena.colori.carta, 1);
     renderer.clear();
     renderer.render(scena3d, cam);
     disegnaTelo(set, t, fLocale);
@@ -634,6 +1019,15 @@ export function avvia(canvas: HTMLCanvasElement, dati: SceneDaDisegnare): Motore
       matFinale.map = somma.texture;
     }
     renderer.setRenderTarget(null);
+    // transizioni digitali: il filtro lavora sull'immagine finita, con la forza dell'istante esatto del fotogramma
+    const filtro = statoTransizione(set.dati.scena, set.dati.durata, fl, set.dati.prima, set.dati.dopo).filtro;
+    if (filtro.tipo !== "nessuno" && filtro.forza > 0.0005) {
+      matFiltro.uniforms.mappa!.value = matFinale.map;
+      matFiltro.uniforms.tipo!.value = TIPI_FILTRO[filtro.tipo];
+      matFiltro.uniforms.forza!.value = limita(filtro.forza, 0, 1);
+      matFiltro.uniforms.passo!.value = Math.floor(f / 2) + 1; // il disturbo cambia ogni due fotogrammi del video, sempre uguale a ogni esportazione
+      quadroFinale.material = matFiltro;
+    } else quadroFinale.material = matFinale;
     renderer.render(scenaFinale, camFinale);
   }
 

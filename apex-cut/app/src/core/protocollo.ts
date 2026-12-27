@@ -17,6 +17,8 @@ export const Richiesta = z.discriminatedUnion("tipo", [
   z.object({ tipo: z.literal("progetti.apri"), cartella: z.string().min(1).max(1000) }),
   z.object({ tipo: z.literal("progetti.chiudi") }),
   z.object({ tipo: z.literal("comando"), comando: z.unknown(), gruppo: z.string().max(60).optional() }),
+  /** Veste tutto il video con uno stile completo, in un solo passo annullabile. */
+  z.object({ tipo: z.literal("stile.applica"), stile: z.string().regex(/^[a-z_]{2,30}$/) }),
   z.object({ tipo: z.literal("annulla") }),
   z.object({ tipo: z.literal("ripeti") }),
   z.object({ tipo: z.literal("media.importa"), percorsi: z.array(z.string().min(1).max(2000)).min(1).max(50) }),

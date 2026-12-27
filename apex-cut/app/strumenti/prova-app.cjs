@@ -30,8 +30,10 @@ function controlla(nome, ok, dettaglio = "") { esiti.push({ nome, ok }); console
   const errori = [];
   const w = await app.firstWindow();
   w.on("pageerror", (e) => errori.push(e.message));
+  // di una risposta rifiutata si dice quale file era e dopo quale controllo (senza il codice segreto dell'indirizzo)
+  w.on("response", (r) => { if (r.status() >= 400) errori.push(`${r.status()} ${new URL(r.url()).pathname.split("/").slice(2).join("/")} dopo «${esiti.at(-1)?.nome ?? "avvio"}»`); });
   // l'unico errore atteso e' quello della prova "niente Internet" qui sotto
-  w.on("console", (m) => { if (m.type() === "error" && !m.text().includes("example.com")) errori.push(m.text()); });
+  w.on("console", (m) => { if (m.type() === "error" && !m.text().includes("example.com") && !m.text().startsWith("Failed to load resource")) errori.push(m.text()); });
   if (process.env.DIAGNOSI) w.on("console", async (m) => { if (m.type() === "warning") console.log("  avviso:", m.text().slice(0, 200), JSON.stringify(await Promise.all(m.args().slice(1).map((a) => a.jsonValue().catch(() => "?")))).slice(0, 500)); });
   const foto = (nome) => w.screenshot({ path: path.join(OUT, nome) });
   const stato = () => w.evaluate(() => document.querySelector(".orologio")?.textContent ?? "");
@@ -137,13 +139,16 @@ function controlla(nome, ok, dettaglio = "") { esiti.push({ nome, ok }); console
   await foto("02-scena.png");
   const mostrato = await w.evaluate(() => document.querySelector(".tela hyperframes-player:not(.in-arrivo)")?.currentTime ?? -1);
   controlla("dopo una modifica l'anteprima resta sul fotogramma della testina", Math.abs(mostrato - 5) < 0.02, `mostra ${mostrato.toFixed(2)} s, testina a 5 s`);
-  const elementiPrima = scene[1].scena.elementi.length;
+  // un contenuto nuovo si fa posto: se un oggetto di contorno gli starebbe davanti esce, quindi si contano le etichette, non gli elementi
+  const etichette = () => conScene()[1].scena.elementi.filter((e) => e.tipo === "etichetta").length;
+  const primaDellEtichetta = JSON.stringify(conScene()[1].scena.elementi);
+  const etichettePrima = etichette();
   await w.click("button:has-text('Etichetta')");
-  await w.waitForTimeout(400);
-  const conEtichetta = conScene()[1].scena.elementi.length;
+  await w.waitForTimeout(600);
+  const conEtichetta = etichette();
   await w.click("button:has-text('Annulla')");
-  await w.waitForTimeout(400);
-  controlla("aggiungo un'etichetta alla scena e un Annulla la toglie", conEtichetta === elementiPrima + 1 && conScene()[1].scena.elementi.length === elementiPrima, `${elementiPrima} → ${conEtichetta} → ${conScene()[1].scena.elementi.length}`);
+  await w.waitForTimeout(600);
+  controlla("aggiungo un'etichetta alla scena e un Annulla la toglie", conEtichetta === etichettePrima + 1 && JSON.stringify(conScene()[1].scena.elementi) === primaDellEtichetta, `${etichettePrima} → ${conEtichetta} → ${etichette()}`);
   await w.keyboard.press("Escape");
   await w.evaluate(() => document.activeElement?.blur?.());
   // l'anteprima con le scene 3D deve essere pronta in un tempo ragionevole dopo l'ultima modifica

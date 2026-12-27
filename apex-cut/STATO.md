@@ -4,14 +4,40 @@ Aggiornato il 27 dicembre 2026. Se la sessione si interrompe, si riparte da qui.
 
 ## Dove siamo
 
-**Fase 4 (video parlati) fatta e provata nel contenitore Linux: trascrizione sul computer, correzione a mano, dizionario, taglio dal testo, pulizia con tre ritmi, «Rimetti», dissolvenza sui tagli, sottotitoli parola per parola in 12 stili, file SRT, strumenti dell'agente per il parlato. Prossima: Fase 5 (altri stili ed effetti).**
-Fasi 3a e 3b fatte e provate nel contenitore Linux con un finto Claude (manca solo la voce sintetica: aspetta la scelta di Alex). Vale l'ordine delle fasi dell'Aggiornamento 1 (in fondo a `SPEC.md`).
+**Fase 5 (altri stili ed effetti) fatta in parte e provata nel contenitore Linux: 23 transizioni in 7 famiglie, 8 stili completi che si applicano con un clic, scene con numeri che salgono, grafici a colonne e telefono con la schermata, set buio e superfici di carta o a quadretti. Mancano ancora, della Fase 5: gli effetti sui video girati (bianco e nero, grana, vignettatura, zoom lento, rallentatore, fermo immagine), la persona scontornata ancorata in basso, le altre 17 transizioni per arrivare a 40, le animazioni di testo fuori dalle scene.**
+Fase 4 (video parlati) fatta e provata. Fasi 3a e 3b fatte e provate con un finto Claude (manca solo la voce sintetica: aspetta la scelta di Alex). Vale l'ordine delle fasi dell'Aggiornamento 1 (in fondo a `SPEC.md`).
 
 **Due cose che non sono mai successe e vanno dette chiare:**
 1. Claude vero non è mai stato chiamato: nel contenitore non c'è una chiave. Tutte le prove dell'agente usano un finto Claude che risponde sullo stesso computer. Il primo video con Claude vero lo fa Alex.
 2. Niente è mai stato aperto su un Mac.
 
 ## Fatto e provato
+
+### Fase 5: altri stili ed effetti (prima parte)
+
+**Cosa c'è**
+- **23 transizioni** (erano 12), in 7 famiglie: taglio, movimento, profondità, carta, forme, luce, digitale. Le 11 nuove: tendina, iride, barre, griglia, lampo di colore, lancio, scivolata, pixel, scomposizione dei colori, disturbo, inversione. Ognuna è un file solo in `app/src/scena/transizioni/`, entra da sola in elenco, nei test e nelle anteprime.
+- **8 stili completi** (`app/src/scena/stili.ts`): Manifesto, Apex, Notte, Editoriale, Prova, Prodotto, Diretto, Artigiano. Ogni stile decide colori, ambiente, superfici, camere, ritmo, transizioni, spessore e materiale della parola, quanti oggetti di contorno, stile dei sottotitoli, suoni sì o no. Si applica dal pannello «Il video» (riquadro «Stile») o dall'agente (`applica_stile`): parole, frasi, tagli, durate e contenuti (immagini, etichette, numeri, grafici, telefoni, loghi) non si toccano. Un solo Annulla riporta tutto com'era. Le scene nuove nascono già nello stile del video.
+- **Numeri e dati nelle scene**: il numero dentro la parola può salire da zero («+38%»); elementi nuovi «Numero che sale» (cartellino), «Grafico» a colonne (da 2 a 6 voci, cresce una colonna dopo l'altra, valore sopra) e «Telefono» (disegno originale senza marchi, sullo schermo un'immagine della libreria). In una scena corta numeri e grafici accelerano per arrivare al valore e restare fermi da leggere.
+- **Set nuovi**: ambiente «buio» con un faro; superfici «carta» e «a quadretti».
+- **Controlli nuovi**: un contenuto che esce dai bordi mentre la camera si muove viene segnalato (pannello della scena, «Controlla il video», risposta all'agente). Quando si aggiunge un contenuto, gli oggetti di contorno che gli passerebbero davanti escono e, se serve, la camera passa a una che resta davanti: tutto nello stesso Annulla.
+
+**Prove passate (contenitore Linux)**
+- `npx vitest run` in `app/`: 244 test su 244 (tra cui: numeri 10, stili 15, scene 56, agente 53).
+- `node strumenti/prova-stili.cjs` (app vera): 17 controlli su 17. Tre scene, numero che sale, cartellino, grafico e telefono dal pannello; ognuno degli 8 stili con un clic; un Annulla; scena nuova già nello stile.
+- `node strumenti/prova-app.cjs`: 28 su 28. `node strumenti/prova-parlato.cjs`: 35 su 35. `node strumenti/prova-agente.cjs`: 65 su 65.
+- Difetto vero trovato dalle prove e corretto: i «consigli» di «Controlla il video» comparivano come riquadro volante sopra la timeline e coprivano i clic (due stili con lo stesso nome).
+- La prova lunga (`npm run test:lento`) sul codice nuovo: in corso al momento del salvataggio; l'ultima completa, sulla Fase 4, è 216 su 216.
+- Schermate guardate una per una: `prove/fase5/` (numeri, grafico e telefono; stile Notte; stile Diretto; gli 8 stili sulla stessa scena; le 11 transizioni nuove a metà corsa).
+
+**Non fatto o non provato in questa parte**
+- Le transizioni sono 23, non 40. Mancano 17.
+- Gli effetti sui video girati (sfocatura, bagliore, grana, vignettatura, bianco e nero, due colori, aberrazione, tremolio, zoom lento, rallentatore, fermo immagine, contorno della persona, LUT) non ci sono ancora.
+- Gli stili oggi vestono le scene 3D e i sottotitoli. Il «trattamento della persona» (persona scontornata con cerchio dietro, ancorata in basso) non c'è: nessuno stile tocca i video girati.
+- Lo stile «Apex» usa i colori scritti nell'Aggiornamento 1 (carta, inchiostro, viola, giallo). Il sito infoapex.eu non l'ho aperto per estrarli e il logo non c'è: Alex deve confermare colori e font, e mandare il logo.
+- Nel set collage grafico e telefono stanno di fianco alla parola e restano piccoli (se più grandi coprono la frase). Uno schermo grande al centro chiede un modello di scena diverso («poster»), che non c'è ancora.
+- In formato quadrato e orizzontale lo spazio per grafico e telefono è poco: l'app li mette contro la parete e segnala se escono.
+- Niente di tutto questo è stato visto su un Mac, e l'agente vero (Claude) non ha mai usato gli strumenti nuovi.
 
 ### Fase 4, video parlati: trascrizione e tagli dal testo (`app/src/core/parlato.ts`, `app/src/motore/trascrivi.ts`, `app/src/renderer/src/Parlato.tsx`)
 
@@ -188,12 +214,14 @@ Non sono i tempi del Mac: servono solo come riferimento.
 
 ## Problemi noti
 
+- La prova dell'app una volta su tre giri ha visto due risposte «403» dal server dell'anteprima e poi non più: ora la prova scrive quale file e dopo quale controllo, per capirlo se torna.
+
 - Se cambio la frase scritta di una scena che ha già la voce, la voce dice ancora la frase di prima: va rifatta a mano (l'agente lo ricorda).
 - Se il motore si riavvia dopo un blocco, il progetto resta com'era ma la lista degli "Annulla" riparte da zero.
 - L'anteprima usa una copia leggera del video (540 pixel di larghezza): è un po' meno nitida dell'MP4 finale.
 - Sul Mac, alla prima esportazione HyperFrames scarica il suo Chrome senza finestra: serve Internet una volta. Da verificare sul Mac.
 - FFmpeg deve essere installato sul Mac (`brew install ffmpeg`): l'app lo dice nella schermata iniziale se manca. Metterlo dentro l'app è previsto per la fase del pacchetto finale, dopo il controllo della licenza.
-- Con la persona scontornata rimpicciolita si vedono i bordi dritti dell'inquadratura originale: l'app dovrà tenerla ancorata in basso. **Non fatto nella Fase 4**: resta aperto, lo sposto alla Fase 5 (stili ed effetti).
+- Con la persona scontornata rimpicciolita si vedono i bordi dritti dell'inquadratura originale: l'app dovrà tenerla ancorata in basso. **Non fatto**: resta aperto anche dopo la prima parte della Fase 5.
 - Quando l'agente guarda un fotogramma, HyperFrames lascia acceso per 5 minuti un suo aiutante (serve a rendere veloce lo sguardo successivo). Se si chiude l'app in quei minuti l'aiutante resta acceso fino allo scadere, poi si spegne da solo. Parla solo con l'app, su questo computer. Si può spegnere del tutto (`HYPERFRAMES_NO_WARM_CHECK`) al prezzo di sguardi più lenti: lo misuro nella Fase 7.
 - Sottotitoli: l'app non riconosce il viso, quindi non li sposta da sola se lo coprono (vedi Fase 4).
 - La prima riproduzione dopo una modifica parte con circa mezzo secondo di ritardo (misurato qui, senza scheda video): da misurare sul Mac.
