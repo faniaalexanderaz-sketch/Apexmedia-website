@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Apex Cut · prova del rischio</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./assets/vendor/three/build/three.module.js",
+          "three/addons/": "./assets/vendor/three/jsm/"
+        }
+      }
+    </script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/plus-jakarta-sans-latin-300-normal.woff2") format("woff2"); font-weight: 300; }
+      @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/plus-jakarta-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+      body { margin: 0; background: #f6f5f1; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      .pieno { position: absolute; inset: 0; }
+      #carta { background: #f6f5f1; z-index: 0; }
+      #grezzo-wrap { z-index: 1; }
+      video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #cerchio { z-index: 2; display: grid; place-items: center; }
+      #cerchio-forma { width: 940px; height: 940px; border-radius: 50%; background: #5b2eff; margin-top: 260px; }
+      #parola-wrap { z-index: 3; display: flex; justify-content: center; padding-top: 330px; box-sizing: border-box; }
+      #parola-maschera { overflow: hidden; height: 400px; }
+      #parola { margin: 0; font: 400 330px/400px "Anton", sans-serif; letter-spacing: 2px; color: #0b0d14; display: block; }
+      #persona-wrap { z-index: 4; opacity: 0; }
+      #persona-mossa { position: absolute; inset: 0; transform-origin: 50% 100%; }
+      #frase-wrap { z-index: 5; display: flex; justify-content: center; padding-top: 215px; box-sizing: border-box; }
+      #frase { margin: 0; font: 300 58px/1.1 "Plus Jakarta Sans", sans-serif; color: #0b0d14; display: block; letter-spacing: 1px; }
+      #tre { z-index: 6; width: 100%; height: 100%; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="5">
+      <div id="carta" class="pieno"></div>
+
+      <!-- Video grezzo a tutto schermo: visibile fino al taglio -->
+      <div id="grezzo-wrap" class="pieno">
+        <video id="grezzo" src="assets/persona.mp4" data-start="0" data-duration="5" data-media-start="0" data-track-index="0" muted playsinline></video>
+      </div>
+
+      <div id="cerchio" class="pieno"><div id="cerchio-forma"></div></div>
+
+      <div id="parola-wrap" class="pieno">
+        <div id="parola-maschera"><span id="parola">CLIENTI</span></div>
+      </div>
+
+      <!-- Persona scontornata: stesso video con canale alfa, sopra la parola -->
+      <div id="persona-wrap" class="pieno">
+        <div id="persona-mossa">
+          <video id="persona" src="assets/persona-mp.webm" data-start="0" data-duration="5" data-media-start="0" data-track-index="1" muted playsinline></video>
+        </div>
+      </div>
+
+      <div id="frase-wrap" class="pieno"><span id="frase">ti porto nuovi</span></div>
+
+      <canvas id="tre" class="pieno" width="1080" height="1920"></canvas>
+
+      <audio id="bip" src="assets/bip.m4a" data-start="0" data-duration="5" data-track-index="10" data-volume="1"></audio>
+    </div>
+
+    <script id="font3d" type="application/json">__FONT_JSON__</script>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { FontLoader } from "three/addons/loaders/FontLoader.js";
+      import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
+      import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+      const TAGLIO = 1.4;
+      const W = 1080, H = 1920;
+
+      // ---- scena 3D: tutto calcolato dallo stato, nessun orologio ----
+      const canvas = document.getElementById("tre");
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H, false);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      const scene = new THREE.Scene();
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      const camera = new THREE.PerspectiveCamera(28, W / H, 0.1, 100);
+      camera.position.set(0, 0, 12);
+      const luce = new THREE.DirectionalLight(0xffffff, 2.2);
+      luce.position.set(-3, 4, 6);
+      scene.add(luce);
+
+      const font = new FontLoader().parse(JSON.parse(document.getElementById("font3d").textContent));
+      const geo = new TextGeometry("SUBITO", { font, size: 1.0, depth: 0.42, curveSegments: 10, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.025, bevelSegments: 4 });
+      geo.computeBoundingBox();
+      const bb = geo.boundingBox;
+      geo.translate(-(bb.max.x + bb.min.x) / 2, -(bb.max.y + bb.min.y) / 2, -(bb.max.z + bb.min.z) / 2);
+      const testo3d = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xffd84d, metalness: 0.85, roughness: 0.24 }));
+      scene.add(testo3d);
+
+      const stato = { y: -5.2, ry: -1.9, rx: 0.5, scala: 0.6, visibile: 0 };
+      function disegna() {
+        testo3d.visible = stato.visibile > 0.001;
+        testo3d.position.y = stato.y;
+        testo3d.rotation.y = stato.ry;
+        testo3d.rotation.x = stato.rx;
+        testo3d.scale.setScalar(stato.scala);
+        renderer.render(scene, camera);
+      }
+
+      // ---- una sola timeline in pausa ----
+      const tl = gsap.timeline({ paused: true, onUpdate: disegna });
+      tl.set("#grezzo-wrap", { opacity: 1 }, 0);
+      tl.fromTo("#grezzo-wrap", { scale: 1 }, { scale: 1.08, duration: TAGLIO, ease: "power2.in" }, 0);
+      // taglio: via il grezzo, dentro carta + cerchio + parola + persona scontornata
+      tl.set("#grezzo-wrap", { opacity: 0 }, TAGLIO);
+      tl.set("#persona-wrap", { opacity: 1 }, TAGLIO);
+      tl.fromTo("#cerchio-forma", { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(1.6)" }, TAGLIO);
+      tl.fromTo("#parola", { yPercent: 105 }, { yPercent: 0, duration: 0.45, ease: "expo.out" }, TAGLIO + 0.08);
+      tl.fromTo("#persona-mossa", { scale: 0.9 }, { scale: 0.74, duration: 0.6, ease: "expo.out" }, TAGLIO);
+      tl.fromTo("#frase", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, TAGLIO + 0.25);
+      // testo 3D davanti alla persona
+      tl.set(stato, { visibile: 1 }, 2.6);
+      tl.to(stato, { y: -2.2, ry: -0.28, rx: 0.08, scala: 0.78, duration: 0.8, ease: "expo.out" }, 2.6);
+      tl.to(stato, { ry: 0.22, duration: 1.6, ease: "sine.inOut" }, 3.4);
+      tl.set({}, {}, 5);
+
+      window.addEventListener("hf-seek", disegna);
+      disegna();
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

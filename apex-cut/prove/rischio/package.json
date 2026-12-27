@@ -1,0 +1,18 @@
+{
+  "name": "apex-cut-prova-rischio",
+  "private": true,
+  "description": "Fase 0: prova del punto piu' rischioso (video, persona scontornata, testo dietro la persona, testo 3D).",
+  "scripts": {
+    "prova": "bash prova.sh"
+  },
+  "dependencies": {
+    "@hyperframes/core": "0.10.75",
+    "@hyperframes/player": "0.10.75",
+    "@mediapipe/tasks-vision": "1.5.0",
+    "electron": "45.8.2",
+    "gsap": "3.15.1",
+    "hyperframes": "0.10.75",
+    "opentype.js": "1.3.4",
+    "three": "0.188.0"
+  }
+}
