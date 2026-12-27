@@ -1,4 +1,4 @@
-# Costruisce Apex Cut per Mac Intel e lo pubblica come file da scaricare.
+# Costruisce Apex Cut per Mac Intel e lo lascia tra i risultati della costruzione (non pubblico).
 # Parte solo quando cambia apex-cut/RILASCIO (dentro c'e' il numero della versione).
 name: Apex Cut per Mac
 on:
@@ -6,7 +6,7 @@ on:
     branches: [claude/youthful-bohr-4av4py, main]
     paths: [apex-cut/RILASCIO]
 permissions:
-  contents: write
+  contents: read
 jobs:
   mac:
     runs-on: macos-15-intel
@@ -55,10 +55,9 @@ jobs:
             ${{ runner.temp }}/prova-app/*.png
             ${{ runner.temp }}/prova-higgsfield/*.png
           if-no-files-found: ignore
-      - name: Pubblica il file da scaricare
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          ls -la dist
-          gh release delete "${{ steps.v.outputs.tag }}" --yes --cleanup-tag || true
-          gh release create "${{ steps.v.outputs.tag }}" dist/Apex-Cut.dmg --target "$GITHUB_SHA" --title "Apex Cut ${{ steps.v.outputs.tag }}" --notes "Apex Cut per Mac Intel. Scarica Apex-Cut.dmg, aprilo e trascina Apex Cut in Applicazioni."
+      # niente pagina pubblica: il file resta tra i risultati di questa costruzione (serve l'accesso a GitHub per scaricarlo)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Apex-Cut-mac
+          path: apex-cut/app/dist/Apex-Cut.dmg
+          retention-days: 14
