@@ -10,7 +10,7 @@ import { controlla } from "../agente/qualita";
 import type { RuoloCursore } from "../agente/strumenti";
 import { compila, type OpzioniCompila } from "../core/compila";
 import { ErroreComando, type Comando, type Esito } from "../core/comandi";
-import { Richiesta, type ErroreLeggibile, type Evento, type Lavoro, type Risposta, type Sistema, type StatoProgetto, type VoceElenco } from "../core/protocollo";
+import { Richiesta, type ErroreLeggibile, type Evento, type Lavoro, type Risposta, type Sistema, type StatoParlato, type StatoProgetto, type VoceElenco } from "../core/protocollo";
 import { progettoVuoto, type Media, type Progetto } from "../core/schema";
 import { annulla, fai, nuovaStoria, puoAnnullare, puoRipetere, ripeti, type Storia } from "../core/storia";
 import { Agente, ErroreAgenteLeggibile } from "./agente";
@@ -20,6 +20,7 @@ import { creaProxy, ErroreMedia, haCodificaHardware, leggi, versione, type InfoM
 import { ErroreMusica, GENERI, Musica, treProposte, type Brano } from "./musica";
 import { preparaVoce } from "./voce";
 import { portaAlVolume } from "./volume";
+import { ErroreTrascrizione, MODELLI, scaricaModello, trascrivi, trovaWhisper, type Modello, type QualeModello } from "./trascrivi";
 import { allineaEffetti } from "../agente/effetti";
 import { suona, wav, type Effetto } from "../audio/effetti";
 import { mettiVoce, togliVoce } from "../agente/voce";
@@ -41,6 +42,12 @@ export interface OpzioniMotore {
   loghi?: string;
   /** Solo per le prove: finto server di Claude sul computer stesso. */
   indirizzoProva?: string | null;
+  /** Il programma whisper.cpp, se non va cercato nel sistema; la cartella dei modelli (se manca: dentro `dati`). */
+  whisper?: string | null;
+  modelli?: string;
+  /** Solo per le prove: da dove scaricare i modelli e quali. */
+  origineModelli?: string;
+  elencoModelli?: Record<QualeModello, Modello>;
   invia: (evento: Evento) => void;
 }
 
@@ -60,7 +67,7 @@ function leggibile(e: unknown): ErroreLeggibile {
   if (e instanceof ErroreComando) return { messaggio: e.message, cosaFare: null };
   if (e instanceof ErroreAgenteLeggibile) return { messaggio: e.message, cosaFare: e.cosaFare };
   if (e instanceof ErroreFotogrammi) return { messaggio: e.message, cosaFare: null };
-  if (e instanceof ErroreArchivio || e instanceof ErroreMedia || e instanceof ErroreMusica) return { messaggio: e.message, cosaFare: e.cosaFare || null };
+  if (e instanceof ErroreArchivio || e instanceof ErroreMedia || e instanceof ErroreMusica || e instanceof ErroreTrascrizione) return { messaggio: e.message, cosaFare: e.cosaFare || null };
   return { messaggio: "Qualcosa non ha funzionato.", cosaFare: "Riprova. Se succede ancora, usa \"Copia dettagli errore\" nelle Impostazioni e incollali a Claude." };
 }
 
@@ -227,6 +234,10 @@ export class Motore {
         case "annulla": this.cambia(annulla(this.aperta())); return { ok: true, dati: null };
         case "ripeti": this.cambia(ripeti(this.aperta())); return { ok: true, dati: null };
         case "media.importa": return { ok: true, dati: this.importa(r.percorsi) };
+        case "parlato.stato": return { ok: true, dati: this.statoParlato() };
+        case "parlato.imposta": this.scriviParlato({ ...(r.modello ? { modello: r.modello } : {}), ...(r.dizionario ? { dizionario: [...new Set(r.dizionario)] } : {}) }); return { ok: true, dati: this.statoParlato() };
+        case "parlato.scarica": return { ok: true, dati: this.scaricaModello(r.modello) };
+        case "parlato.trascrivi": return { ok: true, dati: this.trascrivi(r.media, r.modello) };
         case "lavoro.annulla": this.fermi.get(r.lavoro)?.(); return { ok: true, dati: null };
         case "esporta": return { ok: true, dati: this.esporta() };
         case "agente.stato": return { ok: true, dati: this.agente.stato() };
@@ -405,6 +416,82 @@ export class Motore {
   /** Aspetta che la coda sia vuota (usato dai test). */
   async codaVuota(): Promise<void> { let c; do { c = this.coda; await c; } while (c !== this.coda); }
 
+  // ---------- parlato: trascrizione sul computer ----------
+
+  private get cartellaModelli(): string { return this.op.modelli ?? path.join(this.op.dati, "modelli"); }
+  private get elencoModelli(): Record<QualeModello, Modello> { return this.op.elencoModelli ?? MODELLI; }
+
+  /** Scelte e misure del parlato: modello preferito, dizionario personale, tempi misurati su questo computer. Niente testi dei video. */
+  private leggiParlato(): { modello: QualeModello; dizionario: string[]; tempi: Partial<Record<QualeModello, number>> } {
+    const base = { modello: "veloce" as QualeModello, dizionario: ["Apex Media"], tempi: {} };
+    try {
+      const l = JSON.parse(fs.readFileSync(path.join(this.op.dati, "parlato.json"), "utf8")) as Partial<typeof base>;
+      return {
+        modello: l.modello === "preciso" ? "preciso" : "veloce",
+        dizionario: Array.isArray(l.dizionario) ? l.dizionario.filter((d): d is string => typeof d === "string").slice(0, 200) : base.dizionario,
+        tempi: typeof l.tempi === "object" && l.tempi ? l.tempi : {},
+      };
+    } catch { return base; }
+  }
+
+  private scriviParlato(modifiche: Partial<ReturnType<Motore["leggiParlato"]>>): void {
+    fs.mkdirSync(this.op.dati, { recursive: true });
+    const file = path.join(this.op.dati, "parlato.json");
+    fs.writeFileSync(`${file}.tmp`, JSON.stringify({ ...this.leggiParlato(), ...modifiche }, null, 2));
+    fs.renameSync(`${file}.tmp`, file);
+  }
+
+  private pronto(quale: QualeModello): string | null {
+    const m = this.elencoModelli[quale];
+    try { return fs.statSync(path.join(this.cartellaModelli, m.file)).size === m.byte ? path.join(this.cartellaModelli, m.file) : null; } catch { return null; }
+  }
+
+  private statoParlato(): StatoParlato {
+    const p = this.leggiParlato();
+    const di = (q: QualeModello): StatoParlato["modelli"][QualeModello] => ({ nome: this.elencoModelli[q].nome, megabyte: Math.round(this.elencoModelli[q].byte / 1e6), pronto: this.pronto(q) !== null, secondiPerMinuto: p.tempi[q] ?? null });
+    return { whisper: trovaWhisper(this.op.whisper) !== null, modello: p.modello, modelli: { veloce: di("veloce"), preciso: di("preciso") }, dizionario: p.dizionario };
+  }
+
+  /** Scarica un modello: parte solo quando lo chiedo io, e il file viene usato solo se e' proprio quello atteso. */
+  private scaricaModello(quale: QualeModello): { lavoro: string | null } {
+    if (this.pronto(quale)) return { lavoro: null };
+    const l = this.nuovoLavoro("modello", `Modello ${this.elencoModelli[quale].nome.toLowerCase()} (${Math.round(this.elencoModelli[quale].byte / 1e6)} MB)`);
+    const ferma = new AbortController();
+    this.fermi.set(l.id, () => { this.aggiorna(l, { stato: "annullato" }); ferma.abort(); });
+    this.accoda(l, async () => {
+      await scaricaModello(this.cartellaModelli, quale, { segnale: ferma.signal, suAvanzamento: (v) => this.aggiorna(l, { avanzamento: v }), ...(this.op.origineModelli ? { origine: this.op.origineModelli } : {}), modelli: this.elencoModelli });
+    });
+    return { lavoro: l.id };
+  }
+
+  /** Trascrive il parlato di un file del progetto. Il risultato entra nel documento con un comando: si annulla come tutto il resto. */
+  private trascrivi(mediaId: string, scelto?: QualeModello): { lavoro: string } {
+    const m = this.aperta().doc.media[mediaId];
+    if (!m || m.tipo === "immagine" || !m.haAudio) throw new ErroreTrascrizione("Questo file non ha un audio da trascrivere.");
+    const whisper = trovaWhisper(this.op.whisper);
+    if (!whisper) throw new ErroreTrascrizione("Manca il programma di trascrizione (whisper.cpp).", "Nel Terminale scrivi «brew install whisper-cpp», poi riprova.");
+    const quale = scelto ?? this.leggiParlato().modello;
+    const modello = this.pronto(quale);
+    if (!modello) throw new ErroreTrascrizione(`Il modello ${this.elencoModelli[quale].nome.toLowerCase()} non è ancora sul computer.`, "Scaricalo dal pannello Trascrizione (serve Internet una volta sola).");
+    const cartella = this.cartella;
+    const l = this.nuovoLavoro("trascrizione", m.nome);
+    this.fermi.set(l.id, () => this.aggiorna(l, { stato: "annullato" }));
+    this.accoda(l, async () => {
+      const t = trascrivi({ whisper, modello, nomeModello: quale, file: m.originale, lingua: "it", dizionario: this.leggiParlato().dizionario, suAvanzamento: (v) => this.aggiorna(l, { avanzamento: v }) });
+      this.fermi.set(l.id, () => { this.aggiorna(l, { stato: "annullato" }); t.annulla(); });
+      const r = await t.promessa;
+      if (this.cartella !== cartella || !this.storia || !this.storia.doc.media[mediaId]) return; // progetto chiuso o file tolto nel frattempo
+      if (!r.trascrizione.parole.length) throw new ErroreTrascrizione("Non ho trovato parole in questo file.", "Controlla che si senta qualcuno parlare.");
+      const { storia } = fai(this.storia, { tipo: "imposta_trascrizione", media: mediaId, trascrizione: r.trascrizione }, { quando: new Date().toISOString() });
+      this.cambia(storia);
+      // quanto ci ha messo su questo computer, per minuto di parlato: lo mostro accanto al modello
+      const minuti = m.durata / this.storia.doc.impostazioni.fps / 60;
+      if (minuti > 0.05) this.scriviParlato({ tempi: { ...this.leggiParlato().tempi, [quale]: Math.round(r.secondi / minuti) } });
+      this.aggiorna(l, { risultato: mediaId });
+    });
+    return { lavoro: l.id };
+  }
+
   // ---------- importazione ----------
 
   private importa(percorsi: string[]): { lavori: string[] } {
@@ -430,7 +517,7 @@ export class Motore {
           }
         }
         if (this.cartella !== cartella || !this.storia) return;
-        const media: Omit<Media, "id"> = {
+        const media: Omit<Media, "id" | "trascrizione"> = {
           tipo: info.tipo, nome: path.basename(origine), originale: origine, proxy,
           durata: Math.floor(info.secondi * fps), larghezza: info.larghezza, altezza: info.altezza, haAudio: info.haAudio, maschera: null, licenza: null, ritmo: null, logo: false,
         };

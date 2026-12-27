@@ -2,7 +2,7 @@
 // Un clic mio e un'azione dell'agente passano di qui, nello stesso modo.
 import { z } from "zod";
 import { enablePatches, produceWithPatches, type Patch } from "immer";
-import { eVoce,
+import { Trascrizione, eVoce,
   Chiave, ColoriScena, ElementoScena, Forma, Impostazioni, Media, ParolaScena, ProprietaAnimabile, Scena, Testo, Trasformazione, TIPI_CLIP,
   TRASFORMAZIONE_NEUTRA, problemiDelDocumento, type Clip, type Progetto,
 } from "./schema";
@@ -14,7 +14,12 @@ const id = z.string().min(1).max(40);
 
 /** Ogni comando ha un nome in italiano e parametri con schema rigoroso. */
 export const Comando = z.discriminatedUnion("tipo", [
-  z.object({ tipo: z.literal("aggiungi_media"), media: Media.omit({ id: true }) }),
+  z.object({ tipo: z.literal("aggiungi_media"), media: Media.omit({ id: true, trascrizione: true }) }),
+  // il parlato: le parole dette, le correzioni a mano e i tagli che chiudono il buco
+  z.object({ tipo: z.literal("imposta_trascrizione"), media: id, trascrizione: Trascrizione.nullable() }),
+  z.object({ tipo: z.literal("correggi_parola"), media: id, indice: fot, testo: z.string().trim().min(1).max(80) }),
+  z.object({ tipo: z.literal("togli_tratto"), da: fot, a: fot }),
+  z.object({ tipo: z.literal("apri_spazio"), da: fot, durata: z.int().min(1).max(60 * 60 * 60) }),
   z.object({ tipo: z.literal("aggiorna_media"), media: id, modifiche: Media.pick({ proxy: true, maschera: true, licenza: true, nome: true, ritmo: true }).partial() }),
   z.object({ tipo: z.literal("rimuovi_media"), media: id }),
   z.object({
@@ -102,8 +107,92 @@ function applica(doc: Progetto, cmd: Comando, autore: Autore, creati: string[], 
   switch (cmd.tipo) {
     case "aggiungi_media": {
       const mid = nuovoId(doc, "m");
-      doc.media[mid] = { id: mid, ...cmd.media };
+      doc.media[mid] = { id: mid, ...cmd.media, trascrizione: null };
       creati.push(mid);
+      return;
+    }
+    case "imposta_trascrizione": {
+      const m = doc.media[cmd.media];
+      if (!m) throw new ErroreComando(`Il media ${cmd.media} non esiste.`);
+      m.trascrizione = cmd.trascrizione;
+      return;
+    }
+    case "correggi_parola": {
+      // correggere come e' scritta una parola e' una scelta mia: l'agente non tocca le parole dette
+      if (autore === "agente") throw new ErroreComando("Le parole della trascrizione le correggo io: l'agente non cambia le parole dette.");
+      const parola = doc.media[cmd.media]?.trascrizione?.parole[cmd.indice];
+      if (!parola) throw new ErroreComando("Questa parola non esiste nella trascrizione.");
+      if (/\s/.test(cmd.testo.trim()) && cmd.testo.trim().split(/\s+/).length > 4) throw new ErroreComando("Una parola alla volta (al massimo un nome di poche parole, come «Apex Media»).");
+      parola.t = cmd.testo.trim();
+      return;
+    }
+    case "togli_tratto": {
+      // Toglie un tratto di tempo dal video e chiude il buco: tutto quello che viene dopo arriva prima.
+      // La musica resta dov'e' (non si spezza a ogni taglio del parlato).
+      const { da, a } = cmd;
+      if (a <= da) throw new ErroreComando("Il tratto da togliere deve durare almeno un fotogramma.");
+      const n = a - da;
+      const ferme = new Set(doc.tracce.filter((t) => t.tipo === "musica").map((t) => t.id));
+      for (const c of Object.values(doc.clip)) {
+        if (ferme.has(c.traccia)) continue;
+        const fine = c.inizio + c.durata;
+        if (fine <= da) continue;
+        verificaPermesso(doc, c, autore);
+        toccati.push(c.id);
+        const delFile = !!c.sorgente && doc.media[c.sorgente.media]?.tipo !== "immagine";
+        if (c.inizio >= a) { c.inizio -= n; continue; }
+        if (c.inizio >= da && fine <= a) { delete doc.clip[c.id]; continue; }
+        if (c.inizio < da && fine > a) {
+          if (!delFile) {
+            // testi, forme, scene: si accorciano e basta; i fotogrammi chiave dopo il taglio arrivano prima
+            const x = da - c.inizio, y = a - c.inizio;
+            for (const prop of Object.keys(c.chiavi) as ProprietaAnimabile[]) c.chiavi[prop] = (c.chiavi[prop] ?? []).filter((k) => k.t <= x || k.t >= y).map((k) => (k.t >= y ? { ...k, t: k.t - n } : k));
+            c.durata -= n;
+            continue;
+          }
+          // video e audio: restano due pezzi, quello prima e quello dopo il taglio
+          const taglio = a - c.inizio;
+          const cid = nuovoId(doc, "c");
+          const seconda: Clip = JSON.parse(JSON.stringify(c));
+          seconda.id = cid; seconda.inizio = da; seconda.durata = fine - a; seconda.sorgente!.da += taglio;
+          for (const prop of Object.keys(c.chiavi) as ProprietaAnimabile[]) {
+            const chiavi = c.chiavi[prop] ?? [];
+            seconda.chiavi[prop] = chiavi.filter((k) => k.t >= taglio).map((k) => ({ ...k, t: k.t - taglio }));
+            c.chiavi[prop] = chiavi.filter((k) => k.t <= da - c.inizio);
+          }
+          c.durata = da - c.inizio;
+          doc.clip[cid] = seconda;
+          creati.push(cid); toccati.push(cid);
+          continue;
+        }
+        if (c.inizio < da) { // finiva dentro il tratto
+          c.durata = da - c.inizio;
+          for (const prop of Object.keys(c.chiavi) as ProprietaAnimabile[]) c.chiavi[prop] = (c.chiavi[prop] ?? []).filter((k) => k.t <= c.durata);
+          continue;
+        }
+        // cominciava dentro il tratto: perde la testa
+        const taglio = a - c.inizio;
+        if (delFile) c.sorgente!.da += taglio;
+        for (const prop of Object.keys(c.chiavi) as ProprietaAnimabile[]) c.chiavi[prop] = (c.chiavi[prop] ?? []).filter((k) => k.t >= taglio).map((k) => ({ ...k, t: k.t - taglio }));
+        c.durata = fine - a; c.inizio = da;
+      }
+      // niente resta attaccato a una scena che non c'e' piu'
+      for (const s of Object.values(doc.clip)) if (s.segue && !doc.clip[s.segue]) { delete doc.clip[s.id]; toccati.push(s.id); }
+      for (const s of doc.segnaposti) s.t = s.t >= a ? s.t - n : Math.min(s.t, da);
+      const d = doc.impostazioni.durata;
+      doc.impostazioni.durata = Math.max(1, d - Math.max(0, Math.min(a, d) - Math.min(da, d)));
+      return;
+    }
+    case "apri_spazio": {
+      // Il contrario: apre un buco e sposta in la' tutto quello che viene dopo (per rimettere un pezzo tolto).
+      const ferme = new Set(doc.tracce.filter((t) => t.tipo === "musica").map((t) => t.id));
+      for (const c of Object.values(doc.clip)) {
+        if (ferme.has(c.traccia) || c.inizio < cmd.da) continue;
+        verificaPermesso(doc, c, autore);
+        c.inizio += cmd.durata; toccati.push(c.id);
+      }
+      for (const s of doc.segnaposti) if (s.t >= cmd.da) s.t += cmd.durata;
+      if (cmd.da <= doc.impostazioni.durata) doc.impostazioni.durata += cmd.durata;
       return;
     }
     case "aggiorna_media": {

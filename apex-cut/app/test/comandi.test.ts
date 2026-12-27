@@ -18,6 +18,7 @@ function base(): Progetto {
   fa({ tipo: "aggiungi_clip", traccia: "t4", clip: "forma", inizio: 0, durata: 90, forma: { tipo: "cerchio", larghezza: 900, altezza: 900, colore: "#5B2EFF" } });
   fa({ tipo: "aggiungi_clip", traccia: "t11", clip: "audio", inizio: 0, durata: 120, sorgente: { media: "m1", da: 30 } });
   fa({ tipo: "imposta_chiavi", clip: "c4", proprieta: "scala", chiavi: [{ t: 0, valore: 0.8, curva: "expo.out" }, { t: 20, valore: 1, curva: "expo.out" }, { t: 45, valore: 1.1, curva: "sine.inOut" }] });
+  fa({ tipo: "imposta_trascrizione", media: "m1", trascrizione: { modello: "prova", lingua: "it", parole: [{ t: "Ciao,", da: 1000, a: 1400 }, { t: "sono", da: 1450, a: 1700 }, { t: "Alex.", da: 1750, a: 2200 }] } });
   return doc;
 }
 
@@ -46,6 +47,10 @@ const ESEMPI: Comando[] = [
   { tipo: "imposta_traccia", traccia: "t2", modifiche: { muta: true, nome: "Titoli" } },
   { tipo: "imposta_progetto", modifiche: { nome: "Reel dicembre", durata: 900, sfondo: "#111111" } },
   { tipo: "aggiungi_segnaposto", t: 45, nome: "Pausa" },
+  { tipo: "imposta_trascrizione", media: "m1", trascrizione: null },
+  { tipo: "correggi_parola", media: "m1", indice: 2, testo: "Alex!" },
+  { tipo: "togli_tratto", da: 30, a: 70 },
+  { tipo: "apri_spazio", da: 40, durata: 25 },
 ];
 
 describe("ogni comando: esegui, annulla, ripeti", () => {

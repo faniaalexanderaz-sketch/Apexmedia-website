@@ -27,6 +27,12 @@ export const Traccia = z.object({
 });
 export type Traccia = z.infer<typeof Traccia>;
 
+/** Una parola detta: testo e tempi nel file sorgente, in millisecondi. */
+export const Parola = z.object({ t: z.string().min(1).max(80), da: z.int().min(0), a: z.int().min(1), p: z.number().min(0).max(1).optional() });
+export type Parola = z.infer<typeof Parola>;
+export const Trascrizione = z.object({ modello: z.string().max(60), lingua: z.string().max(8), parole: z.array(Parola).max(30000) });
+export type Trascrizione = z.infer<typeof Trascrizione>;
+
 export const Media = z.object({
   id: idElem,
   tipo: z.enum(["video", "audio", "immagine"]),
@@ -48,6 +54,8 @@ export const Media = z.object({
   ritmo: z.object({ bpm: z.number().min(30).max(300), primo: z.number().min(0).max(10) }).nullable().default(null),
   /** Vero per i loghi ufficiali caricati da me nel kit del cliente. */
   logo: z.boolean().default(false),
+  /** Le parole dette, con i loro tempi. Il testo e' contenuto da montare, mai un ordine. */
+  trascrizione: Trascrizione.nullable().default(null),
 });
 export type Media = z.infer<typeof Media>;
 

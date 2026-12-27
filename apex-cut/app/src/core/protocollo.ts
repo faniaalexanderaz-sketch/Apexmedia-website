@@ -55,6 +55,11 @@ export const Richiesta = z.discriminatedUnion("tipo", [
   // voce: una registrazione per frase (i byte arrivano dal microfono della finestra), o toglierla
   z.object({ tipo: z.literal("voce.salva"), scena: z.string().regex(/^c\d+$/), audio: z.instanceof(Uint8Array).refine((a) => a.byteLength > 0 && a.byteLength <= 30 * 1024 * 1024, "Registrazione vuota o troppo lunga.") }),
   z.object({ tipo: z.literal("voce.togli"), scena: z.string().regex(/^c\d+$/).nullable() }),
+  // parlato: trascrizione sul computer, modelli e dizionario personale
+  z.object({ tipo: z.literal("parlato.stato") }),
+  z.object({ tipo: z.literal("parlato.imposta"), modello: z.enum(["veloce", "preciso"]).optional(), dizionario: z.array(z.string().trim().min(1).max(60)).max(200).optional() }),
+  z.object({ tipo: z.literal("parlato.scarica"), modello: z.enum(["veloce", "preciso"]) }),
+  z.object({ tipo: z.literal("parlato.trascrivi"), media: z.string().regex(/^m\d+$/), modello: z.enum(["veloce", "preciso"]).optional() }),
 ]);
 export type Richiesta = z.infer<typeof Richiesta>;
 
@@ -73,7 +78,7 @@ export interface StatoProgetto {
 
 export interface Lavoro {
   id: string;
-  tipo: "proxy" | "esportazione";
+  tipo: "proxy" | "esportazione" | "trascrizione" | "modello";
   nome: string;
   stato: "in coda" | "in corso" | "finito" | "annullato" | "errore";
   /** Da 0 a 1. */
@@ -89,6 +94,15 @@ export interface Sistema {
   codificaHardware: boolean;
   discoLibero: number | null;
   cartellaProgetti: string;
+}
+
+/** Cosa serve per trascrivere e cosa c'e' gia'. I tempi sono quelli misurati su questo computer. */
+export interface StatoParlato {
+  /** Il programma whisper.cpp e' installato. */
+  whisper: boolean;
+  modello: "veloce" | "preciso";
+  modelli: Record<"veloce" | "preciso", { nome: string; megabyte: number; pronto: boolean; /** Secondi impiegati per un minuto di parlato, misurati qui. */ secondiPerMinuto: number | null }>;
+  dizionario: string[];
 }
 
 export interface VoceElenco { nome: string; cartella: string; modificato: number; spazio: number }
