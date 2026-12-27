@@ -20,7 +20,7 @@ Vale l'ordine delle fasi dell'Aggiornamento 1 (in fondo a `SPEC.md`). Della Fase
 - **Si accendono e si spengono in un punto**: spunta «Effetti sonori sui cambi di scena» nel pannello del progetto (modalità Studio, nessuna clip scelta), oppure lo fa l'agente («togli gli effetti»). L'agente li accende quando monta. Si può anche silenziare la traccia «Effetti sonori» o cambiare il volume di un singolo suono.
 - **Seguono il video da soli**: scene aggiunte, tolte, riordinate, allungate o con un'altra transizione rimettono a posto i suoni nello stesso Annulla della modifica.
 - **Misurato sull'MP4**: il suono sta attorno al cambio di scena (oltre 20 dB più del resto) e sparisce quando si spengono.
-- Prove: 146 veloci, 64 controlli nell'app vera, 3 lente su voce ed effetti con esportazione vera.
+- Prove: 146 veloci, 64 controlli nell'app vera, 28 sulle funzioni di prima, e tutta la suite lenta con esportazioni vere (166 prove in tutto, circa 20 minuti nel contenitore).
 - Limite detto chiaro: **i suoni li ho controllati con le misure, non con le orecchie** (qui non c'è un altoparlante). Se a Alex sembrano troppo forti, troppo deboli o brutti, si cambiano in un file solo.
 
 ### Fase 3b, voce e volume finale (`app/src/agente/voce.ts`, `app/src/motore/voce.ts`, `app/src/motore/volume.ts`, `app/src/renderer/src/Voce.tsx`)
