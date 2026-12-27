@@ -350,6 +350,16 @@ inquadratura, movimento 11,1, fermo più lungo 0,03 s, saturazione 0,39).
 Tempi sulla macchina di prova (Linux, 4 processori), video di 6 s con le clip vere: 14-17 s da zero (lo `stile.py` di riferimento, sulla
 stessa macchina: 90 s); cambio di una scena 4 s; niente di cambiato 0,2 s.
 
+Su un Mac Intel di GitHub (i7-8700B, 4 processori condivisi; clip finte delle stesse misure, quattro giri): video di 6 s in 33-57 s,
+cambio di una scena 7-12 s. Vuol dire un reel di 20 s in 2-3 minuti e mezzo: al limite dell'obiettivo di Alex (meno di 3 minuti).
+Il profilo (`strumenti/profilo-stile.py`) dice che non c'è un punto solo da sistemare: quel Mac è 2-4 volte più lento in ogni
+operazione, e con 4 processi non guadagna quasi niente. Un terzo del tempo va nelle transizioni (ogni fotogramma con la scia è disegnato
+8 volte). Provato e scartato: ingrandire il colore della persona a 8 bit (nessun guadagno). Da provare se si resta sul processore:
+bordo riflesso preparato una volta per fotogramma nelle transizioni (circa -20%).
+Conclusione: sul processore l'immagine è giusta ma la velocità su un Mac Intel è al limite e l'anteprima che scorre in diretta non si
+può avere. Proposta fatta ad Alex: rifare il disegno in WebGL (come chiede il suo prompt) usando questo motore come metro, fotogramma
+per fotogramma, prima di aggiungere le altre 6 scene.
+
 Non ancora fatto, e da decidere con Alex: il motore gira sul processore (Python, come quello di prima), non sulla scheda grafica. Il suo
 prompt chiede WebGL (l'app è Electron); l'anteprima a 540x960 e la codifica con VideoToolbox non ci sono ancora. Il motore non è ancora
 collegato alla finestra: `fai.py`, `regista.py` e la schermata "Crea un reel" usano ancora lo stile vecchio (bordo bianco, etichette
