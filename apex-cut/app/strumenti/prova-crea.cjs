@@ -238,12 +238,19 @@ function regia(messaggio, diversa) {
   await fase("errore", 60000);
   c("riaperta dopo una chiusura a metà: lo dice e propone «Riprendi»", (await w.isVisible('[data-prova="riprendi"]')) && /chiusa mentre generavo/.test(await w.textContent(".crea-costo.errore")));
   await w.screenshot({ path: path.join(OUT, "06-riprendi.png") });
-  // sul Mac chiave e gettoni tornano dal Portachiavi; qui (Linux di prova, senza portachiavi) non vengono mai scritti su disco, quindi si rimettono a mano
-  await w.evaluate((k) => window.apex.chiave.salva(k), CHIAVE);
-  const presto = await chiedi({ tipo: "crea.riprendi" });
-  c("senza Higgsfield collegato «Riprendi» non rimanda niente e dice perché", presto.ok === false && /Higgsfield/.test(presto.errore.messaggio), presto.ok ? "" : presto.errore.messaggio);
-  await chiedi({ tipo: "higgsfield.collega" });
-  await aspetta((s) => s.voci.collegato, 60000);
+  const portachiavi = (await chiedi({ tipo: "higgsfield.stato" })).dati.protetto === true;
+  if (portachiavi) {
+    // sul Mac chiave e gettoni tornano dal Portachiavi: Higgsfield si ricollega da solo, non c'e' niente da rimettere a mano
+    const tornato = await aspetta((s) => s.voci.collegato, 60000).then(() => true, () => false);
+    c("col Portachiavi Higgsfield torna collegato da solo alla riapertura", tornato);
+  } else {
+    // Linux di prova, senza portachiavi: chiave e gettoni non vengono mai scritti su disco, quindi si rimettono a mano
+    await w.evaluate((k) => window.apex.chiave.salva(k), CHIAVE);
+    const presto = await chiedi({ tipo: "crea.riprendi" });
+    c("senza Higgsfield collegato «Riprendi» non rimanda niente e dice perché", presto.ok === false && /Higgsfield/.test(presto.errore.messaggio), presto.ok ? "" : presto.errore.messaggio);
+    await chiedi({ tipo: "higgsfield.collega" });
+    await aspetta((s) => s.voci.collegato, 60000);
+  }
   let ultimo = "";
   for (let k = 0; k < 20; k++) {                                          // finche' i lavori pagati non sono scaricati, «Riprendi» aspetta
     const r = await chiedi({ tipo: "crea.riprendi" });

@@ -19,6 +19,8 @@ Vale `kit-alex/stile/apex-cut-stile/PROMPT-RIFACIMENTO.md` (fuori da git). Alex 
 - `npx vitest run`: 282 su 282 (25 sulla regia).
 - `node strumenti/prova-crea.cjs` (app vera, Claude e Higgsfield finti): 45 su 45. Con `PROVA_LUNGA=1` fa un reel da 20 secondi e stampa la riga `MISURE`.
 - Tempi misurati qui: reel di 18,4 s con 21 scene: anteprima 28 s, video finale 51 s, cambio di una scena 12 s (più 12 s per rifare il finale), «musica più forte» 6 s.
+- **Tempi su Mac Intel vero** (costruzione 0.4.0, i7-8700B con 4 processori, app costruita): reel di 18,4 s con 21 scene: anteprima 44 s, video finale 1 min 32 s (totale dal clic 2 min 16 s); cambio di una scena 12,7 s, più 16 s per rifare il finale. Sul Mac `prova-crea` dà 44 su 45: l'unico «NO» era un'attesa della prova valida solo senza Portachiavi (sul Mac Higgsfield si ricollega da solo e «Riprendi» funziona subito); la prova ora distingue i due casi.
+- Scaricamento privato della 0.4.0: artefatto `Apex-Cut-mac` della corsa 52201227569 (commit `2065139`).
 - Prove vecchie dopo il cambio di schermata: `prova-app` 28 su 28, `prova-higgsfield` 22 su 22, `prova-reel` 22 su 22.
 - Difetto vero trovato e corretto: dopo «Collega» strumenti e saldo di Higgsfield venivano riletti due volte, e nel mezzo una richiesta (l'elenco delle voci) poteva fallire.
 
