@@ -7,6 +7,7 @@ import type { AvvisoEsportazione } from "../../agente/musica";
 import type { Impostazioni, StatoAgente } from "../../motore/agente";
 import type { StatoHiggsfield } from "../../motore/higgsfield";
 import type { StatoFilm } from "../../motore/film";
+import type { StatoCrea } from "../../motore/crea";
 import type { Brano } from "../../motore/musica";
 import { chiedi, scegliFile } from "./ponte";
 
@@ -30,6 +31,11 @@ interface Stato {
   chiave: StatoChiave | null;
   higgsfield: StatoHiggsfield | null;
   film: StatoFilm | null;
+  /** Il percorso automatico: idea, costo, avanzamento, video. E' la schermata che si apre. */
+  crea: StatoCrea | null;
+  /** «Modifica a mano»: la schermata di prima, con progetti, timeline e pannelli. */
+  manuale: boolean;
+  clipAperte: boolean;
   reelAperto: boolean;
   impostazioniAperte: boolean;
   /** Presentazione: nasconde costi, nomi dei file e dati dei clienti. */
@@ -55,7 +61,7 @@ export interface StatoChiave { presente: boolean; protetta: boolean }
 export const useStato = create<Stato>(() => ({
   sistema: null, elenco: [], progetto: null, lavori: [], motoreAttivo: true,
   selezione: null, fotogramma: 0, inRiproduzione: false, zoom: 4, avviso: null,
-  agente: null, chiave: null, higgsfield: null, film: null, reelAperto: false, impostazioniAperte: false, presentazione: false, modo: "semplice", problemi: null, musica: null, indirizzoLoghi: null, avvisiEsportazione: null, voceAperta: false, parlatoAperto: false,
+  agente: null, chiave: null, higgsfield: null, film: null, crea: null, manuale: false, clipAperte: false, reelAperto: false, impostazioniAperte: false, presentazione: false, modo: "semplice", problemi: null, musica: null, indirizzoLoghi: null, avvisiEsportazione: null, voceAperta: false, parlatoAperto: false,
 }));
 
 const imposta = useStato.setState;
@@ -293,6 +299,8 @@ export function collega(): void {
       imposta({ higgsfield: e.stato });
     } else if (e.tipo === "film") {
       imposta({ film: e.stato });
+    } else if (e.tipo === "crea") {
+      imposta({ crea: e.stato });
     } else if (e.tipo === "agente") {
       const prima = useStato.getState().agente;
       imposta({ agente: e.stato });
@@ -321,6 +329,27 @@ export function collega(): void {
   void caricaMusica();
   void esegui<string>({ tipo: "loghi.indirizzo" }).then((indirizzoLoghi) => { if (indirizzoLoghi) imposta({ indirizzoLoghi }); });
   void aggiornaElenco();
+  void leggiCrea();
+}
+
+// ---------- il percorso automatico ----------
+export async function leggiCrea(): Promise<void> {
+  const r = await chiedi<StatoCrea>({ tipo: "crea.stato" });
+  if (r.ok) imposta({ crea: r.dati });
+}
+/** Una richiesta del percorso automatico: aggiorna la schermata e dice se e' andata. */
+export async function crea(richiesta: Extract<Parameters<typeof chiedi>[0], { tipo: `crea.${string}` }>): Promise<boolean> {
+  const r = await esegui<StatoCrea>(richiesta);
+  if (r) imposta({ crea: r });
+  return r !== null;
+}
+/** Le clip si scelgono dalla finestra del Mac: la pagina non vede i percorsi. */
+export async function scegliClip(): Promise<void> {
+  const r = (await window.apex.scegliClip()) as { ok: boolean; dati?: StatoCrea & { saltate?: string[] }; errore?: { messaggio: string; cosaFare: string | null } };
+  if (r.ok && r.dati) {
+    imposta({ crea: r.dati });
+    if (r.dati.saltate?.length) avvisa(`Non ho potuto aggiungere ${r.dati.saltate.length === 1 ? "una clip" : `${r.dati.saltate.length} clip`}.`, r.dati.saltate.slice(0, 3).join(" · "));
+  } else if (!r.ok && r.errore) avvisa(r.errore.messaggio, r.errore.cosaFare);
 }
 
 // ---------- reel col motore nuovo ----------

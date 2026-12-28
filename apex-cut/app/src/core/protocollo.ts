@@ -4,6 +4,7 @@ import { Logo } from "../agente/loghi";
 import type { StatoAgente } from "../motore/agente";
 import type { StatoHiggsfield } from "../motore/higgsfield";
 import type { StatoFilm } from "../motore/film";
+import type { StatoCrea } from "../motore/crea";
 import type { Progetto } from "./schema";
 
 export const Richiesta = z.discriminatedUnion("tipo", [
@@ -41,7 +42,7 @@ export const Richiesta = z.discriminatedUnion("tipo", [
       limiti: z.object({ perVideo: z.number().min(0).max(1000), perMese: z.number().min(0).max(10000) }),
       velocita: z.enum(["normale", "rapida", "immediata"]),
       senzaChiedere: z.boolean(),
-      clienti: z.array(z.object({ nome: z.string().trim().min(1).max(60), preferenze: z.array(z.string().trim().min(1).max(160)).max(60), loghi: z.array(Logo).max(20).default([]) })).max(100),
+      clienti: z.array(z.object({ nome: z.string().trim().min(1).max(60), preferenze: z.array(z.string().trim().min(1).max(160)).max(60), loghi: z.array(Logo).max(20).default([]), colore: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional() })).max(100),
     }).partial(),
   }),
   z.object({ tipo: z.literal("controlla") }),
@@ -83,6 +84,22 @@ export const Richiesta = z.discriminatedUnion("tipo", [
   /** Scrive i sottotitoli in un file SRT nella cartella delle esportazioni. */
   z.object({ tipo: z.literal("sottotitoli.srt"), media: z.string().regex(/^m\d+$/).optional() }),
   // reel col motore nuovo: bozza (testo e file scelti), creazione, annullamento
+  // il percorso automatico: scrivo un'idea, mi ritrovo il reel
+  z.object({ tipo: z.literal("crea.stato") }),
+  z.object({ tipo: z.literal("crea.vai"), idea: z.string().trim().min(1).max(2000), durata: z.union([z.literal(15), z.literal(20), z.literal(30)]), voce: z.enum(["uomo", "donna"]), cliente: z.string().trim().min(1).max(60) }),
+  z.object({ tipo: z.literal("crea.conferma") }),
+  z.object({ tipo: z.literal("crea.riduci") }),
+  z.object({ tipo: z.literal("crea.annulla") }),
+  z.object({ tipo: z.literal("crea.nuovo") }),
+  z.object({ tipo: z.literal("crea.riprendi") }),
+  z.object({ tipo: z.literal("crea.cambia"), testo: z.string().trim().min(1).max(600) }),
+  z.object({ tipo: z.literal("crea.rifai") }),
+  z.object({ tipo: z.literal("crea.scarica") }),
+  z.object({ tipo: z.literal("crea.scelte"), voci: z.object({ uomo: z.string().regex(/^[0-9a-zA-Z_-]{6,64}$/).nullable().optional(), donna: z.string().regex(/^[0-9a-zA-Z_-]{6,64}$/).nullable().optional() }).optional(),
+    soglia: z.number().min(0).max(100).optional(), perVideo: z.number().min(0).max(1000).optional(), perMese: z.number().min(0).max(100000).optional() }),
+  z.object({ tipo: z.literal("crea.clip.aggiungi"), percorsi: z.array(z.string().min(1).max(2000)).min(1).max(40) }),
+  z.object({ tipo: z.literal("crea.clip.modifica"), id: z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/), genere: z.enum(["persona", "oggetto", "luogo"]).optional(), descrizione: z.string().max(160).optional() }),
+  z.object({ tipo: z.literal("crea.clip.togli"), id: z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/) }),
   z.object({ tipo: z.literal("film.stato") }),
   z.object({ tipo: z.literal("film.scrivi"), testo: z.string().max(6000).optional(), marchio: z.string().max(24).optional(), chiusura: z.string().max(22).optional() }),
   z.object({ tipo: z.literal("film.aggiungi"), cosa: z.enum(["voce", "clip", "musica", "logo"]), percorsi: z.array(z.string().min(1).max(2000)).min(1).max(24), genere: z.enum(["persona", "ambiente"]).optional() }),
@@ -149,6 +166,7 @@ export type Evento =
   | { tipo: "agente"; stato: StatoAgente }
   | { tipo: "higgsfield"; stato: StatoHiggsfield }
   | { tipo: "film"; stato: StatoFilm }
+  | { tipo: "crea"; stato: StatoCrea }
   | { tipo: "stato"; stato: StatoProgetto | null }
   | { tipo: "lavori"; lavori: Lavoro[] }
   | { tipo: "motore"; attivo: boolean; messaggio: string | null };

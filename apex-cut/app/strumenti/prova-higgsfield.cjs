@@ -27,7 +27,7 @@ function tuttiIFile(dir) { return fs.existsSync(dir) ? fs.readdirSync(dir, { wit
   const w = await app.firstWindow();
   w.on("pageerror", (e) => errori.push(e.message));
   w.on("console", (m) => { if (m.type() === "error") errori.push(m.text()); });
-  await w.waitForSelector(".inizio");
+  await w.waitForSelector(".inizio"); await w.click('[data-prova="a-mano"]'); await w.waitForSelector("#campo-video");
   await w.click(".inizio button:has-text('Impostazioni')");
   await w.waitForSelector(".higgsfield");
   const testo = (sel) => w.locator(sel).innerText();

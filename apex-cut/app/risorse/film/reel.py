@@ -234,11 +234,11 @@ def main(argv=None):
     dire("voce", "Metto a tempo la voce")
     voluta = float(R["durata"]) - CHIUSURA_S if R.get("durata") else None
     if R.get("voce"):
-        st = os.stat(R["voce"]); firma = json.dumps([R["voce"], st.st_size, int(st.st_mtime), parole, voluta, 2]); voce = os.path.join(L, "voce.wav"); nota = voce + ".json"
         primo = 0; silenzi = []
         for s in R["scene"]:
             if s.get("silenzio") and primo: silenzi.append(primo)
             primo += len(parole_di(s))
+        st = os.stat(R["voce"]); firma = json.dumps([R["voce"], st.st_size, int(st.st_mtime), parole, voluta, silenzi[:1], 3]); voce = os.path.join(L, "voce.wav"); nota = voce + ".json"
         gia = json.load(open(nota, encoding="utf-8")) if os.path.exists(nota) and os.path.exists(voce) else {}
         if gia.get("firma") == firma: T, durata, vel = gia["tempi"], gia["durata"], gia["velocita"]              # stessa voce, stesso testo: non si rifa'
         else:

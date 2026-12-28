@@ -29,7 +29,7 @@ const F = (n) => path.join(OUT, "file", n);
     args: [APP, ...(LINUX ? ["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] : [])],
     env: { ...process.env, APEX_CUT_PROGETTI: path.join(OUT, "progetti"), APEX_CUT_DATI: path.join(OUT, "dati"), APEX_CUT_CLAUDE_PROVA: claude.indirizzo, ...(finto ? { APEX_CUT_HIGGSFIELD_PROVA: finto.indirizzo } : {}) } });
   const w = await app.firstWindow(); const errori = []; w.on("pageerror", (e) => errori.push(String(e)));
-  await w.click('[data-prova="apri-reel"]'); await w.waitForSelector('[data-prova="reel"]');
+  await w.click('[data-prova="a-mano"]'); await w.click('[data-prova="apri-reel"]'); await w.waitForSelector('[data-prova="reel"]');
   await w.waitForFunction(() => !document.body.innerText.includes("Sto controllando"), null, { timeout: 60000 });
   c("il motore video è pronto", !(await w.isVisible(".reel-nota.errore")), await w.isVisible(".reel-nota.errore") ? await w.textContent(".reel-nota.errore") : "");
   c("senza testo e senza clip non si può creare", await w.isDisabled('[data-prova="reel-crea"]'));

@@ -61,6 +61,7 @@ export function Inizio() {
         <span className="marchio">APEX CUT</span>
         <span className="marchio-sotto">Apex Media</span>
         <span className="spazio" />
+        <button className="tasto chiaro piccolo" data-prova="torna-crea" onClick={() => useStato.setState({ manuale: false })}><Icona nome="indietro" misura={14} /> Crea il video</button>
         <button className="tasto chiaro piccolo" onClick={() => useStato.setState({ impostazioniAperte: true })}><Icona nome="ingranaggio" misura={14} /> Impostazioni</button>
       </header>
 

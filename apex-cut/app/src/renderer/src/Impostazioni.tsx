@@ -218,6 +218,11 @@ function Clienti() {
             <strong>{c.nome}</strong>
             <button className="tasto-icona" onClick={() => salva(clienti.filter((x) => x.nome !== c.nome))} title={`Togli ${c.nome} e le sue preferenze`} aria-label={`Togli il cliente ${c.nome}`}><Icona nome="cestino" misura={14} /></button>
           </div>
+          <label className="cliente-colore">
+            <span>Colore del marchio nei reel</span>
+            <input type="color" value={c.colore ?? "#FF3A2D"} onChange={(e) => salva(clienti.map((x) => (x.nome === c.nome ? { ...x, colore: e.target.value } : x)))} aria-label={`Colore del marchio di ${c.nome}`} />
+            {c.colore ? <button type="button" className="collegamento" onClick={() => salva(clienti.map((x) => { if (x.nome !== c.nome) return x; const { colore: _via, ...resto } = x; return resto; }))}>usa quello di Apex</button> : <small>quello di Apex</small>}
+          </label>
           {c.preferenze.length === 0 && <p className="tenue">Nessuna preferenza salvata.</p>}
           <ul>
             {c.preferenze.map((p, i) => (

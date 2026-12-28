@@ -35,7 +35,7 @@ function colore(png) {
   const pronta = () => w.waitForFunction(() => { const l = [...document.querySelectorAll(".tela hyperframes-player")]; return l.length === 1 && !l[0].classList.contains("in-arrivo") && l[0].assetsReady !== false; }, null, { timeout: 30000 }).catch(() => {});
   const fotoAnteprima = async (nome) => { await pronta(); await w.waitForTimeout(900); const f = path.join(OUT, nome); await w.locator(".tela").screenshot({ path: f }); return f; };
 
-  await w.waitForSelector(".inizio");
+  await w.waitForSelector(".inizio"); await w.click('[data-prova="a-mano"]'); await w.waitForSelector("#campo-video");
   await w.fill("#campo-video", "Prova aspetto");
   await w.click("text=15 s");
   await w.click("button:has-text('Monta a mano')");

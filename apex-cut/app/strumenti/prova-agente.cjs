@@ -141,7 +141,7 @@ let finestra = null;
   const sceneDoc = () => Object.values(documento().clip).filter((c) => c.tipo === "scena").sort((a, b) => a.inizio - b.inizio);
 
   // ---------- chiave ----------
-  await w.waitForSelector(".inizio");
+  await w.waitForSelector(".inizio"); await w.click('[data-prova="a-mano"]'); await w.waitForSelector("#campo-video");
   controlla("senza chiave l'app lo dice e resta usabile a mano", (await w.locator(".inizio-nota:has-text('chiave API')").count()) === 1 && (await w.isEnabled("#campo-video")));
   await foto("01-inizio-senza-chiave.png");
   await w.click(".inizio-testa button:has-text('Impostazioni')");

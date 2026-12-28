@@ -1,6 +1,6 @@
 // Finto server Higgsfield per le prove: MCP su HTTP con accesso OAuth (registrazione, PKCE, gettoni che scadono e si rinnovano).
-// Le risposte di saldo e preventivo hanno la forma vista sul server vero il 27/12/2026; quelle di generazione e attesa sono una
-// ricostruzione dalla documentazione degli strumenti: vanno confermate con la prima generazione vera.
+// Le risposte di saldo, preventivo, invio di un lavoro e attesa hanno la forma vista sul server vero il 27/12/2026 (una foto
+// generata davvero). Per clip e voce la forma e' la stessa della foto: va confermata con la prima clip e la prima voce vere.
 const http = require("node:http");
 const crypto = require("node:crypto");
 const zlib = require("node:zlib");
@@ -15,7 +15,7 @@ function png(w, h, rgb) {            // un PNG vero, tinta unita
 
 function avvia(opzioni = {}) {
   const st = { crediti: opzioni.crediti ?? 13.42, registrazioni: 0, autorizzazioni: 0, gettoni: new Map(), rinnovi: 0, chiamate: [], generazioni: 0, attese: 0, codici: new Map(), rifiuta: false, lento: opzioni.attese ?? 1 };
-  const STRUMENTI = ["balance", "estimate_image_cost", "estimate_video_cost", "estimate_audio_cost", "generate_image", "generate_image_batch", "generate_video_batch", "generate_audio", "jobs_wait", "list_voices"]
+  const STRUMENTI = ["balance", "estimate_image_cost", "estimate_video_cost", "estimate_audio_cost", "generate_image", "generate_image_batch", "generate_video", "generate_video_batch", "generate_audio", "jobs_wait", "list_voices"]
     .map((name) => ({ name, description: name, inputSchema: { type: "object", properties: {} } }));
   const lavori = new Map();
   const server = http.createServer((req, res) => {
@@ -50,6 +50,7 @@ function avvia(opzioni = {}) {
         if (p.get("grant_type") === "refresh_token") { if (p.get("refresh_token") !== st.rinnovo) return json(400, { error: "invalid_grant" }); st.rinnovi++; return nuovo(); }
         return json(400, { error: "unsupported_grant_type" });
       }
+      if (u.pathname.startsWith("/file/") && u.pathname.endsWith(".mp4")) { res.writeHead(200, { "content-type": "video/mp4" }); return res.end(opzioni.clip ?? Buffer.alloc(0)); }
       if (u.pathname.startsWith("/file/") && u.pathname.endsWith(".wav")) { res.writeHead(200, { "content-type": "audio/wav" }); return res.end(opzioni.voce ?? Buffer.alloc(44)); }
       if (u.pathname.startsWith("/file/")) { res.writeHead(200, { "content-type": "image/png" }); return res.end(png(90, 160, [0, 255, 0])); }
       if (u.pathname === "/mcp") {
@@ -59,6 +60,7 @@ function avvia(opzioni = {}) {
         const m = JSON.parse(corpo);
         if (m.id === undefined) { res.writeHead(202); return res.end(); }
         const ok = (result) => json(200, { jsonrpc: "2.0", id: m.id, result });
+        const inviato = (id, richiesta) => ok({ content: [{ type: "text", text: `If the finished output is needed, call jobs_wait with these exact arguments. Otherwise report the submitted job IDs.\n${JSON.stringify({ jobs: [{ index: 0, job_id: id }] })}` }, { type: "text", text: `Submitted 1 job.\n- ${id}  ${JSON.stringify(String(richiesta ?? "").slice(0, 120))}` }], isError: false });
         const testo = (o, isError = false) => ok({ content: [{ type: "text", text: typeof o === "string" ? o : JSON.stringify(o) }], isError });
         if (m.method === "initialize") return ok({ protocolVersion: m.params.protocolVersion, capabilities: { tools: {} }, serverInfo: { name: "finto-higgsfield", version: "1" } });
         if (m.method === "tools/list") return ok({ tools: STRUMENTI });
@@ -67,6 +69,13 @@ function avvia(opzioni = {}) {
           if (name === "balance") return testo({ free_trial: { status: null, eligible: false }, credits: st.crediti, subscription_plan_type: "plus", parallel_upgrade_available: false, free_gens: [] });
           if (name === "estimate_image_cost") return testo({ cost: { credits: 0.5, credits_exact: 0.5 }, quote_ref: "quote:finto" });
           if (name === "list_voices") return testo("2 voice(s):\n- La mia voce (voice_id=11111111-1111-4111-8111-111111111111, voice_type=element)\n- Grady (voice_id=22222222-2222-4222-8222-222222222222, voice_type=preset)");
+          if (name === "estimate_video_cost") return testo({ cost: { credits: 3, credits_exact: 3 }, quote_ref: "quote:finto" });
+          if (name === "generate_video") {
+            if (st.crediti < 3) return testo("Insufficient credits", true);
+            st.generazioni++; st.crediti = Math.round((st.crediti - 3) * 100) / 100; const id = crypto.randomUUID(); lavori.set(id, 0); st.video = (st.video ?? new Set()).add(id);
+            if (st.rifiutaVideo) { st.rifiutati = (st.rifiutati ?? new Set()).add(id); st.rifiutaVideo = false; }
+            return inviato(id, a.params?.prompt);
+          }
           if (name === "estimate_audio_cost") return testo({ cost: { credits: 1.05, credits_exact: 1.05 }, quote_ref: "quote:finto" });
           if (name === "generate_audio") {
             if (st.crediti < 1.05) return testo("Insufficient credits", true);
@@ -80,9 +89,10 @@ function avvia(opzioni = {}) {
           }
           if (name === "jobs_wait") {
             st.attese++; const id = a.jobs[0].job_id; const giri = lavori.get(id) + 1; lavori.set(id, giri);
+            if (st.rifiutati?.has(id)) return testo({ all_terminal: true, jobs: [{ index: 0, job_id: id, status: "nsfw", error: "contenuto non ammesso" }] });
             if (opzioni.fallisce) return testo({ all_terminal: true, jobs: [{ index: 0, job_id: id, status: "nsfw", error: "contenuto non ammesso" }] });
             if (giri < st.lento) return testo({ all_terminal: false, poll_after_seconds: 1, jobs: [{ index: 0, job_id: id, status: "in_progress" }] });
-            return testo({ all_terminal: true, jobs: [{ index: 0, job_id: id, status: "completed", result_url: `${base}/file/${id}.${st.audio?.has(id) ? "wav" : "png"}`, file_name: "risultato" }] });
+            return testo({ summary: { total: 1, completed: 1, failed: 0, active: 0, errors: 0 }, all_terminal: true, jobs: [{ index: 0, job_id: id, status: "completed", type: st.audio?.has(id) ? "audio" : st.video?.has(id) ? "video" : "image", short_id: id.replace(/-/g, "").slice(0, 12), result_url: `${base}/file/${id}.${st.audio?.has(id) ? "wav" : st.video?.has(id) ? "mp4" : "png"}`, file_name: "risultato" }] });
           }
           return testo("unknown tool", true);
         }

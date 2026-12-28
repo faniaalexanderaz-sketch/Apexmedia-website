@@ -28,6 +28,9 @@ import { suona, wav, type Effetto } from "../audio/effetti";
 import { mettiVoce, togliVoce } from "../agente/voce";
 import { ErroreHiggsfield, Higgsfield, leggiConfig } from "./higgsfield";
 import { ErroreFilm, Film } from "./film";
+import { Crea, ErroreCrea } from "./crea";
+import { ArchivioClip, ErroreClip } from "./clip";
+import { ErroreRegia } from "../core/regia";
 
 export interface OpzioniMotore {
   /** Dove stanno i progetti (sul Mac: Filmati/Apex Cut). */
@@ -48,6 +51,8 @@ export interface OpzioniMotore {
   higgsfield?: { apri: (indirizzo: string) => void; salva: (segreti: string | null) => void; indirizzoProva?: string | null };
   /** Il Python del motore video, se non e' quello incluso nell'app (solo prove e sviluppo). */
   python?: string | null;
+  /** La cartella Download del Mac: li' finiscono i reel scaricati. Se manca: dentro i progetti. */
+  scaricati?: string;
   /** Solo per le prove: finto server di Claude sul computer stesso. */
   indirizzoProva?: string | null;
   /** Il programma whisper.cpp, se non va cercato nel sistema; la cartella dei modelli (se manca: dentro `dati`). */
@@ -77,6 +82,7 @@ function leggibile(e: unknown): ErroreLeggibile {
   if (e instanceof ErroreFotogrammi) return { messaggio: e.message, cosaFare: null };
   if (e instanceof ErroreHiggsfield) return { messaggio: e.message, cosaFare: e.cosaFare };
   if (e instanceof ErroreFilm) return { messaggio: e.message, cosaFare: e.cosaFare };
+  if (e instanceof ErroreCrea || e instanceof ErroreClip || e instanceof ErroreRegia) return { messaggio: e.message, cosaFare: e.cosaFare };
   if (e instanceof ErroreArchivio || e instanceof ErroreMedia || e instanceof ErroreMusica || e instanceof ErroreTrascrizione) return { messaggio: e.message, cosaFare: e.cosaFare || null };
   return { messaggio: "Qualcosa non ha funzionato.", cosaFare: "Riprova. Se succede ancora, usa \"Copia dettagli errore\" nelle Impostazioni e incollali a Claude." };
 }
@@ -123,6 +129,8 @@ export class Motore {
   readonly musica: Musica;
   readonly higgsfield: Higgsfield;
   readonly film: Film;
+  readonly crea: Crea;
+  readonly clip: ArchivioClip;
   private readonly cartellaMusica: string;
   private readonly cartellaLoghi: string;
 
@@ -155,7 +163,31 @@ export class Motore {
     this.higgsfield = new Higgsfield({
       dati: op.dati, config: op.higgsfield?.indirizzoProva ? { ...cfg, indirizzo: op.higgsfield.indirizzoProva } : cfg,
       apri: (u) => op.higgsfield?.apri(u), salva: (s) => op.higgsfield?.salva(s),
-      pubblica: (stato) => op.invia({ tipo: "higgsfield", stato }), annota: (riga) => this.annota(riga),
+      pubblica: (stato) => { op.invia({ tipo: "higgsfield", stato }); this.crea?.aggiorna(); }, annota: (riga) => this.annota(riga),
+    });
+    this.clip = new ArchivioClip(op.dati);
+    this.crea = new Crea({
+      dati: op.dati, risorse: op.risorse, python: op.python ?? null, scaricati: op.scaricati ?? path.join(op.cartellaProgetti, "Reel"), archivio: this.clip,
+      regista: {
+        pronto: () => this.agente.haChiave(),
+        scrivi: (r) => this.agente.scriviRegia(r),
+        cambia: (regia, richiesta, r) => this.agente.cambiaRegia(regia, richiesta, r),
+        descrivi: (clip) => this.agente.descriviClip(clip),
+        clienti: () => this.agente.clienti().map((c) => ({ nome: c.nome, preferenze: c.preferenze, colore: c.colore ?? null, logo: c.loghi[0] ? path.join(this.cartellaLoghi, c.loghi[0].file) : null })),
+      },
+      higgsfield: {
+        collegato: () => this.higgsfield.stato().collegato,
+        saldo: () => this.higgsfield.leggiSaldo(),
+        voci: () => this.higgsfield.voci(),
+        preventivo: (testo, voce, clip) => this.higgsfield.preventivoReel(testo, voce, clip),
+        genera: (id, suPasso) => this.higgsfield.generaReel(id, suPasso),
+        pagati: (da) => this.higgsfield.pagati(da),
+        inSospeso: (da) => this.higgsfield.inSospeso(da),
+        spesoNelMese: () => this.higgsfield.spesoNelMese(),
+      },
+      brani: () => this.musica.elenco().map((b) => ({ id: b.id, titolo: b.titolo, file: this.musica.file(b.id) ?? "" })).filter((b) => b.file),
+      pubblica: (stato) => op.invia({ tipo: "crea", stato }), annota: (riga) => this.annota(riga),
+      indirizzo: () => `http://127.0.0.1:${this.porta}/${this.segreto}/crea/`,
     });
   }
 
@@ -241,7 +273,7 @@ export class Motore {
 
   async ferma(): Promise<void> {
     for (const f of this.fermi.values()) f();
-    this.film.ferma();
+    this.film.ferma(); this.crea.ferma();
     await new Promise<void>((ok) => (this.server ? this.server.close(() => ok()) : ok()));
   }
 
@@ -270,6 +302,20 @@ export class Motore {
         case "lavoro.annulla": this.fermi.get(r.lavoro)?.(); return { ok: true, dati: null };
         case "esporta": return { ok: true, dati: this.esporta() };
         case "agente.stato": return { ok: true, dati: this.agente.stato() };
+        case "crea.stato": return { ok: true, dati: this.crea.stato() };
+        case "crea.vai": return { ok: true, dati: this.crea.crea({ idea: r.idea, durata: r.durata, voce: r.voce, cliente: r.cliente }) };
+        case "crea.conferma": return { ok: true, dati: this.crea.conferma() };
+        case "crea.riduci": return { ok: true, dati: this.crea.riduci() };
+        case "crea.annulla": return { ok: true, dati: this.crea.annulla() };
+        case "crea.nuovo": return { ok: true, dati: this.crea.nuovo() };
+        case "crea.riprendi": return { ok: true, dati: this.crea.riprendi() };
+        case "crea.cambia": return { ok: true, dati: this.crea.cambia(r.testo) };
+        case "crea.rifai": return { ok: true, dati: this.crea.rifai() };
+        case "crea.scarica": return { ok: true, dati: this.crea.scarica() };
+        case "crea.scelte": return { ok: true, dati: this.crea.scegli({ voci: r.voci, soglia: r.soglia, perVideo: r.perVideo, perMese: r.perMese }) };
+        case "crea.clip.aggiungi": return { ok: true, dati: await this.crea.aggiungiClip(r.percorsi) };
+        case "crea.clip.modifica": return { ok: true, dati: this.crea.modificaClip(r.id, { tipo: r.genere, descrizione: r.descrizione }) };
+        case "crea.clip.togli": return { ok: true, dati: this.crea.togliClip(r.id) };
         case "film.stato": return { ok: true, dati: this.film.stato() };
         case "film.scrivi": return { ok: true, dati: this.film.scrivi({ testo: r.testo, marchio: r.marchio, chiusura: r.chiusura }) };
         case "film.aggiungi": return { ok: true, dati: this.film.aggiungi(r.cosa, r.percorsi, r.genere ?? "persona") };
@@ -622,6 +668,8 @@ export class Motore {
       const vetrina = `/${this.segreto}/loghi/`;
       const reel = `/${this.segreto}/reel/`;
       if (req.method === "GET" && url.startsWith(reel)) return void this.manda(req, res, this.film.file(url.slice(reel.length))); // solo i reel in elenco
+      const crea = `/${this.segreto}/crea/`;
+      if (req.method === "GET" && url.startsWith(crea)) return void this.manda(req, res, this.crea.file(url.slice(crea.length))); // solo il video in lavorazione e le sue miniature
       const perAscolto = url.startsWith(ascolto); // un brano della libreria, da sentire prima di sceglierlo
       const perVetrina = url.startsWith(vetrina); // un logo del kit di un cliente, da vedere nelle Impostazioni
       if (req.method !== "GET" || (!perAscolto && !perVetrina && (!url.startsWith(prefisso) || !this.storia))) { res.statusCode = 403; return void res.end(); }

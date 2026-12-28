@@ -46,7 +46,7 @@ function controlla(nome, ok, dettaglio = "") { esiti.push({ nome, ok }); console
   const parole = () => w.locator(".parlato-testo .parola").allTextContents();
   const tagliate = () => w.locator(".parlato-testo .parola.tagliata").count();
 
-  await w.waitForSelector(".inizio");
+  await w.waitForSelector(".inizio"); await w.click('[data-prova="a-mano"]'); await w.waitForSelector("#campo-video");
   // la chiave (finta) si mette dalle Impostazioni, come farà Alex: serve più avanti, per la parte con l'agente
   await w.click(".inizio-testa button:has-text('Impostazioni')");
   await w.waitForSelector(".impostazioni[open]");

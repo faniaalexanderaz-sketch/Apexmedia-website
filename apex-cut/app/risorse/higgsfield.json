@@ -22,7 +22,8 @@
     "clipInsieme": "generate_video_batch",
     "audio": "generate_audio",
     "attesa": "jobs_wait",
-    "voci": "list_voices"
+    "voci": "list_voices",
+    "clip": "generate_video"
   },
   "voce": {
     "modello": "text2speech_v2",

@@ -10,6 +10,8 @@ import { leggiConfig, type ConfigAgente, type RuoloModello } from "../agente/con
 import { aggiungi, costo, leggiRegistro, limiteRaggiunto, meseDi, prezzoDi, stima, tokenDi, type Registro, type Stima, type Uso } from "../agente/costi";
 import { ISTRUZIONI, leggiRapido } from "../agente/istruzioni";
 import { Fermato, perApi, riassunto, type Banco, type Proposta, type RuoloCursore } from "../agente/strumenti";
+import { ISTRUZIONI_CAMBIO, ISTRUZIONI_CLIP, ISTRUZIONI_REGISTA, messaggioCambio, messaggioRegia, type RichiestaRegia } from "../agente/regista";
+import { leggiRegia, type Regia, type TipoClip } from "../core/regia";
 import type { Comando, Esito } from "../core/comandi";
 import type { Progetto } from "../core/schema";
 import { scriviAtomico } from "./archivio";
@@ -22,7 +24,11 @@ export type Velocita = (typeof VELOCITA)[number];
 /** Pausa tra un'azione e la successiva, in millisecondi: serve a far vedere il montaggio in diretta. */
 const RITMO: Record<Velocita, number> = { normale: 420, rapida: 110, immediata: 0 };
 
-export const Cliente = z.object({ nome: z.string().trim().min(1).max(60), preferenze: z.array(z.string().trim().min(1).max(160)).max(60), loghi: z.array(Logo).max(20).default([]) });
+export const Cliente = z.object({
+  nome: z.string().trim().min(1).max(60), preferenze: z.array(z.string().trim().min(1).max(160)).max(60), loghi: z.array(Logo).max(20).default([]),
+  /** Il colore del marchio: nei reel diventa il colore acceso. Senza, si usa quello di Apex Media. */
+  colore: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+});
 export type Cliente = z.infer<typeof Cliente>;
 
 export const Impostazioni = z.object({
@@ -223,6 +229,70 @@ export class Agente {
     if (!c) throw new ErroreAgenteLeggibile("Claude ha risposto in un formato che non riesco a leggere.", "Riprova: di solito al secondo tentativo va.");
     return c;
   }
+
+  // ---------- il regista dei reel: una chiamata sola, risponde con dati e basta ----------
+
+  /** Una chiamata senza strumenti: controlla i limiti di spesa, segna il costo, riconosce i rifiuti. Restituisce il testo. */
+  private async unaRisposta(ruolo: ConfigAgente["ruoli"][RuoloModello], sistema: string, contenuto: string | Anthropic.Beta.BetaContentBlockParam[], massimo: number, sforzo: "low" | "medium" = "medium"): Promise<string> {
+    const oltre = limiteRaggiunto(this.spese, meseDi(new Date()), "reel", { ...this.impostazioni.limiti, perVideo: 0 });
+    if (oltre) throw new ErroreAgenteLeggibile(`Mi fermo: ${oltre}`, "Puoi alzare il limite nelle Impostazioni.");
+    const flusso = this.cliente().beta.messages.stream({
+      model: ruolo.modello, max_tokens: massimo, system: [{ type: "text", text: sistema, cache_control: { type: "ephemeral" } }],
+      messages: [{ role: "user", content: contenuto }],
+      thinking: { type: "adaptive" }, output_config: { effort: sforzo },
+      betas: ["server-side-fallback-2026-07-01"], fallbacks: "default",
+    });
+    let risposta: Awaited<ReturnType<typeof flusso.finalMessage>>;
+    try { risposta = await flusso.finalMessage(); }
+    catch (e) { const x = spiega(e); throw new ErroreAgenteLeggibile(x.messaggio, x.cosaFare ?? "Riprova tra poco."); }
+    const prezzo = this.config.prezzi[risposta.model] ?? prezzoDi(this.config, ruolo.modello);
+    this.spese = aggiungi(this.spese, meseDi(new Date()), "reel", costo(risposta.usage as Uso, prezzo));
+    try { scriviAtomico(path.join(this.op.dati, "spese.json"), JSON.stringify(this.spese)); } catch { /* il conto resta in memoria */ }
+    this.manda();
+    if (risposta.stop_reason === "refusal") throw new ErroreAgenteLeggibile("Claude non ha voluto scrivere questo video.", "Cambia l'idea e riprova.");
+    return risposta.content.map((b) => (b.type === "text" ? b.text : "")).join("");
+  }
+
+  /** Come sopra, ma la risposta deve essere JSON: se non lo e', un secondo tentativo e poi basta. */
+  private async unJson(ruolo: ConfigAgente["ruoli"][RuoloModello], sistema: string, contenuto: string | Anthropic.Beta.BetaContentBlockParam[], massimo: number, sforzo: "low" | "medium" = "medium"): Promise<unknown> {
+    for (let giro = 0; giro < 2; giro++) {
+      const dati = leggiRegia(await this.unaRisposta(ruolo, sistema, contenuto, massimo, sforzo));
+      if (dati !== null) return dati;
+    }
+    throw new ErroreAgenteLeggibile("Claude ha risposto in un formato che non riesco a leggere.", "Riprova: di solito al tentativo dopo va.");
+  }
+
+  /** Dall'idea alla regia del reel: testo della voce e scene, come dati. Li corregge poi `sistemaRegia`. */
+  scriviRegia(r: RichiestaRegia): Promise<unknown> {
+    return this.unJson(this.config.ruoli.regia, ISTRUZIONI_REGISTA, messaggioRegia(r), 16000);
+  }
+
+  /** «Cambia qualcosa»: la regia di prima piu' la richiesta di Alex. Risponde solo con quello che cambia (vedi `applicaCambi`), col modello rapido. */
+  cambiaRegia(regia: Regia, richiesta: string, r: Pick<RichiestaRegia, "clip" | "maxNuove" | "brani">): Promise<unknown> {
+    return this.unJson(this.config.ruoli.rapido, ISTRUZIONI_CAMBIO, messaggioCambio(regia, richiesta, r), 6000, "low");
+  }
+
+  /** Guarda un fotogramma di ogni clip nuova e scrive tipo e descrizione, cosi' Alex non deve farlo a mano. */
+  async descriviClip(clip: { id: string; jpeg: Buffer }[]): Promise<{ id: string; tipo: TipoClip; descrizione: string }[]> {
+    if (clip.length === 0) return [];
+    const blocchi: Anthropic.Beta.BetaContentBlockParam[] = [];
+    for (const c of clip.slice(0, 16)) {
+      blocchi.push({ type: "text", text: `Clip "${c.id}":` });
+      blocchi.push({ type: "image", source: { type: "base64", media_type: "image/jpeg", data: c.jpeg.toString("base64") } });
+    }
+    const dati = await this.unJson(this.config.ruoli.rapido, ISTRUZIONI_CLIP, blocchi, 4000);
+    const righe = Array.isArray(dati) ? dati : Array.isArray((dati as { clip?: unknown }).clip) ? (dati as { clip: unknown[] }).clip : [];
+    const fatte: { id: string; tipo: TipoClip; descrizione: string }[] = [];
+    for (const x of righe) {
+      const o = x as { id?: unknown; tipo?: unknown; descrizione?: unknown };
+      if (typeof o?.id !== "string" || !clip.some((c) => c.id === o.id) || (o.tipo !== "persona" && o.tipo !== "oggetto" && o.tipo !== "luogo") || typeof o.descrizione !== "string") continue;
+      fatte.push({ id: o.id, tipo: o.tipo, descrizione: o.descrizione.replace(/\s+/g, " ").trim().slice(0, 160) });
+    }
+    return fatte;
+  }
+
+  haChiave(): boolean { return this.chiave !== null; }
+  clienti(): Cliente[] { return this.impostazioni.clienti; }
 
   async verifica(): Promise<{ ok: boolean; messaggio: string; cosaFare: string | null }> {
     const esito = await verificaChiave(this.cliente(), this.config);

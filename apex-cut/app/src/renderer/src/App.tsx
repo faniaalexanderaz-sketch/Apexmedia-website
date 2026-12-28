@@ -3,6 +3,7 @@ import { Editor } from "./Editor";
 import { Impostazioni } from "./Impostazioni";
 import { Voce } from "./Voce";
 import { Inizio } from "./Inizio";
+import { Crea } from "./Crea";
 import { Reel } from "./Reel";
 import { chiudiAvviso, esporta, useStato } from "./stato";
 
@@ -57,9 +58,11 @@ function PrimaDiEsportare() {
 export function App() {
   const aperto = useStato((s) => s.progetto !== null);
   const reel = useStato((s) => s.reelAperto);
+  const manuale = useStato((s) => s.manuale);
   return (
     <>
-      {aperto ? <Editor /> : reel ? <Reel /> : <Inizio />}
+      {/* si apre sempre su «Di cosa parla il video?»: timeline e pannelli stanno dietro «Modifica a mano» */}
+      {aperto ? <Editor /> : reel ? <Reel /> : manuale ? <Inizio /> : <Crea />}
       <Impostazioni />
       <PrimaDiEsportare />
       <Voce />

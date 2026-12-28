@@ -33,7 +33,7 @@ function controlla(nome, ok, dettaglio = "") { esiti.push({ nome, ok }); console
   const foto = async (nome) => { await pronta(); await w.waitForTimeout(700); await w.screenshot({ path: path.join(OUT, nome) }); };
   const fotoAnteprima = async (nome) => { await pronta(); await w.waitForTimeout(700); await w.locator(".tela").screenshot({ path: path.join(OUT, nome) }); };
 
-  await w.waitForSelector(".inizio");
+  await w.waitForSelector(".inizio"); await w.click('[data-prova="a-mano"]'); await w.waitForSelector("#campo-video");
   await w.fill("#campo-video", "Prova stili");
   await w.click("text=15 s");
   await w.click("button:has-text('Monta a mano')");

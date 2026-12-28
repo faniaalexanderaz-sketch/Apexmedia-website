@@ -20,6 +20,8 @@ export const ConfigHiggsfield = z.object({
   strumenti: z.object({
     saldo: z.string(), costoFoto: z.string(), costoClip: z.string(), costoAudio: z.string(),
     foto: z.string(), fotoInsieme: z.string(), clipInsieme: z.string(), audio: z.string(), attesa: z.string(), voci: z.string(),
+    /** Una clip sola per volta: cosi' ogni lavoro ha il suo identificativo salvato e si recupera da solo. */
+    clip: z.string().default("generate_video"),
   }),
 });
 export type ConfigHiggsfield = z.infer<typeof ConfigHiggsfield>;
@@ -41,6 +43,8 @@ export interface StatoHiggsfield {
 /** Una voce dell'account: `sua` = creata da Alex (per esempio la sua voce clonata). */
 export interface Voce { id: string; nome: string; sua: boolean }
 export interface Preventivo { id: string; richiesta: string; modello: string; costo: number; saldo: number; dopo: number }
+/** Il preventivo di un reel: la voce (0 se e' gia' pagata) piu' le clip nuove. */
+export interface PreventivoReel extends Preventivo { costoVoce: number; costoClip: number; clip: number }
 export interface Generato { id: string; file: string; lavoro: string; richiesta: string; modello: string; costo: number | null; quando: string; tipo: "foto" | "clip" | "audio" }
 /** Un lavoro pagato: si scrive su disco appena parte, cosi' riaprendo l'app si recupera invece di rifarlo. */
 interface LavoroPagato { lavoro: string; richiesta: string; modello: string; costo: number | null; tipo: Generato["tipo"]; quando: string; stato: "in corso" | "scaricato" | "fallito" | "incerto"; file: string | null; motivo: string | null }
@@ -64,7 +68,7 @@ export interface OpzioniHiggsfield {
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const ESTENSIONI: Record<string, string> = { "image/png": ".png", "image/jpeg": ".jpg", "image/webp": ".webp", "video/mp4": ".mp4", "video/webm": ".webm", "audio/mpeg": ".mp3", "audio/wav": ".wav", "audio/x-wav": ".wav" };
+const ESTENSIONI: Record<string, string> = { "image/png": ".png", "image/jpeg": ".jpg", "image/webp": ".webp", "video/mp4": ".mp4", "video/webm": ".webm", "audio/mpeg": ".mp3", "audio/mp3": ".mp3", "audio/wav": ".wav", "audio/x-wav": ".wav", "audio/wave": ".wav", "audio/mp4": ".m4a", "audio/x-m4a": ".m4a", "audio/aac": ".aac", "audio/ogg": ".ogg", "audio/flac": ".flac", "video/quicktime": ".mov" };
 
 /** Cerca dentro una risposta qualsiasi: i nomi dei campi cambiano, quindi si cerca per forma. */
 export function trova<T>(dato: unknown, prova: (chiave: string, valore: unknown) => T | undefined, chiave = "", fatti: T[] = []): T[] {
@@ -379,6 +383,69 @@ export class Higgsfield {
     return { voce: voce!.value.file, foto: buone, saltate };
   }
 
+  // ---------- il reel nuovo: voce e clip mancanti, un solo preventivo e un solo clic ----------
+  private reel = new Map<string, { voce: Record<string, unknown> | null; clip: Record<string, unknown>[]; costoVoce: number; costoClip: number; totale: number; saldo: number }>();
+
+  /** Quanto costano la voce (se serve) e le clip nuove (se servono). Non genera niente. */
+  async preventivoReel(testo: string | null, voce: string | null, clip: { richiesta: string }[]): Promise<PreventivoReel> {
+    const cfg = this.op.config;
+    const leggi = (r: { dati: unknown }): number => {
+      const c = numeroCrediti(r.dati, /cost|credits?_?(required|total|needed)?$|price|total/i);
+      if (c === null) throw new ErroreHiggsfield("Non sono riuscito a leggere il costo dalla risposta di Higgsfield.", "Non genero niente senza sapere il costo. Riprova tra poco.");
+      return c;
+    };
+    let pv: Record<string, unknown> | null = null, costoVoce = 0, nomeVoce = "";
+    if (testo !== null && voce !== null) {
+      const v = this.elencoVoci.find((x) => x.id === voce) ?? (await this.voci()).find((x) => x.id === voce);
+      if (!v) throw new ErroreHiggsfield("Questa voce non è più nel tuo account Higgsfield.", "Scegline un'altra.");
+      nomeVoce = v.nome;
+      pv = { model: cfg.voce.modello, variant: cfg.voce.variante, voice_type: v.sua ? "element" : "preset", voice_id: v.id, prompt: testo, use_unlim: false };
+      costoVoce = leggi(await this.chiama(cfg.strumenti.costoAudio, { params: pv, context: "Quote the voice-over of a reel before asking the user to confirm." }));
+    }
+    const pc = clip.map((c) => ({ model: cfg.modelli.clip, prompt: c.richiesta, aspect_ratio: cfg.clip.formato, duration: cfg.clip.secondi, resolution: cfg.clip.risoluzione, count: 1, use_unlim: false } as Record<string, unknown>));
+    const costoClip = pc.length ? leggi(await this.chiama(cfg.strumenti.costoClip, { params: pc[0]!, context: "Quote one short clip of a reel before asking the user to confirm." })) : 0;
+    const totale = Math.round((costoVoce + costoClip * pc.length) * 100) / 100;
+    const saldo = (await this.leggiSaldo()) ?? 0;
+    const p: PreventivoReel = {
+      id: crypto.randomBytes(8).toString("hex"), richiesta: [pv ? `voce «${nomeVoce}»` : "", pc.length ? `${pc.length} clip` : ""].filter(Boolean).join(" + "),
+      modello: [pv ? cfg.voce.variante : "", pc.length ? cfg.modelli.clip : ""].filter(Boolean).join(" + "), costo: totale, saldo, dopo: Math.round((saldo - totale) * 100) / 100,
+      costoVoce, costoClip, clip: pc.length,
+    };
+    this.reel.clear();
+    this.reel.set(p.id, { voce: pv, clip: pc, costoVoce, costoClip, totale, saldo });
+    setTimeout(() => this.reel.delete(p.id), 15 * 60_000).unref();
+    return p;
+  }
+
+  /** Genera quello che Alex ha appena approvato. Ogni lavoro si salva appena parte; una clip che fallisce non ferma le altre e si dice quale. */
+  async generaReel(id: string, suPasso: (fatti: number, totale: number) => void): Promise<{ voce: string | null; clip: (string | null)[]; motivi: string[] }> {
+    const k = this.reel.get(id);
+    if (!k) throw new ErroreHiggsfield("Il preventivo è scaduto.", "Chiedi di nuovo il costo e conferma entro 15 minuti.");
+    this.reel.delete(id);
+    if (k.totale > k.saldo) throw new ErroreHiggsfield(`Crediti insufficienti: servono ${k.totale}, ne hai ${k.saldo}.`, "Ricarica i crediti su Higgsfield, oppure premi «Riduci il costo».");
+    let fatti = 0; const totale = (k.voce ? 1 : 0) + k.clip.length;
+    const uno = async (params: Record<string, unknown>, tipo: "clip" | "audio", costo: number): Promise<Generato> => {
+      try { return await this.inviaEAspetta(params, tipo, { richiesta: String(params["prompt"]).slice(0, 200), modello: String(params["model"]), costo }); }
+      finally { fatti++; suPasso(fatti, totale); }
+    };
+    const voce = k.voce ? uno(k.voce, "audio", k.costoVoce) : null;
+    // le clip a due a due: il piano non ne fa partire tante insieme
+    const clip: (string | null)[] = k.clip.map(() => null), motivi: string[] = [];
+    let prossima = 0;
+    const fila = async (): Promise<void> => {
+      for (;;) {
+        const i = prossima++;
+        if (i >= k.clip.length) return;
+        try { clip[i] = (await uno(k.clip[i]!, "clip", k.costoClip)).file; }
+        catch (e) { motivi.push(e instanceof ErroreHiggsfield ? [e.message, /^Motivo: [^.]*\./.exec(e.cosaFare ?? "")?.[0]].filter(Boolean).join(" ") : "Higgsfield non l'ha consegnata."); }
+      }
+    };
+    const esiti = await Promise.allSettled([voce ?? Promise.resolve(null), fila(), fila()]);
+    void this.leggiSaldo().catch(() => { /* si rilegge dopo */ });
+    if (esiti[0].status === "rejected") throw esiti[0].reason;
+    return { voce: esiti[0].value ? esiti[0].value.file : null, clip, motivi };
+  }
+
   /** Genera la foto di un preventivo gia' mostrato e approvato. Senza preventivo valido non parte niente. */
   generaFoto(idPreventivo: string): Promise<Generato> { return this.genera(idPreventivo, "foto"); }
   private async genera(idPreventivo: string, tipo: "foto" | "audio"): Promise<Generato> {
@@ -390,10 +457,11 @@ export class Higgsfield {
     void this.leggiSaldo().catch(() => { /* il saldo si rilegge al prossimo giro */ });
     return fatto;
   }
-  private async inviaEAspetta(params: Record<string, unknown>, tipo: "foto" | "audio", p: { richiesta: string; modello: string; costo: number }): Promise<Generato> {
+  private async inviaEAspetta(params: Record<string, unknown>, tipo: "foto" | "audio" | "clip", p: { richiesta: string; modello: string; costo: number }): Promise<Generato> {
     let risposta: { dati: unknown; testo: string };
     try {
-      risposta = await this.chiama(tipo === "foto" ? this.op.config.strumenti.foto : this.op.config.strumenti.audio, { params, context: "Generate what the user approved after seeing its cost." }, 120);
+      const st = this.op.config.strumenti;
+      risposta = await this.chiama(tipo === "foto" ? st.foto : tipo === "clip" ? st.clip : st.audio, { params, context: "Generate what the user approved after seeing its cost." }, 120);
     } catch (e) {
       // un errore dichiarato dal server vuol dire che non e' partito niente; un silenzio no: in quel caso non si rispedisce
       if (e instanceof ErroreHiggsfield) throw e;
@@ -443,7 +511,7 @@ export class Higgsfield {
     const r = await fetch(u, { redirect: "follow", signal: AbortSignal.timeout(120_000) });
     if (!r.ok) throw new ErroreHiggsfield(`Non sono riuscito a scaricare il risultato (errore ${r.status}).`, "Riapri Apex Cut: riprovo a recuperarlo.");
     const tipo = (r.headers.get("content-type") ?? "").split(";")[0]!.trim().toLowerCase();
-    const est = ESTENSIONI[tipo] ?? (/\.(png|jpe?g|webp|mp4|webm|mp3|wav)$/i.exec(u.pathname)?.[0].toLowerCase() ?? null);
+    const est = ESTENSIONI[tipo] ?? (/\.(png|jpe?g|webp|mp4|mov|webm|mp3|wav|m4a|aac|ogg|flac)$/i.exec(u.pathname)?.[0].toLowerCase() ?? null);
     if (!est) throw new ErroreHiggsfield("Il risultato non è una foto, un video o un audio.");
     const dati = Buffer.from(await r.arrayBuffer());
     if (dati.byteLength === 0 || dati.byteLength > 400 * 1024 * 1024) throw new ErroreHiggsfield("Il file scaricato è vuoto o troppo grande.");
@@ -462,6 +530,17 @@ export class Higgsfield {
     fs.mkdirSync(path.dirname(this.fileLavori), { recursive: true });
     fs.writeFileSync(`${this.fileLavori}.parziale`, JSON.stringify(tutti, null, 1), { mode: 0o600 }); fs.renameSync(`${this.fileLavori}.parziale`, this.fileLavori);
   }
+  /** I risultati gia' pagati e scaricati da un certo momento in poi: per riprendere un reel interrotto senza pagare due volte. */
+  pagati(da: string): { tipo: Generato["tipo"]; richiesta: string; file: string }[] {
+    return this.lavori().filter((x) => x.stato === "scaricato" && x.file && x.quando >= da && fs.existsSync(x.file)).map((x) => ({ tipo: x.tipo, richiesta: x.richiesta, file: x.file! }));
+  }
+  /** Crediti spesi dall'app in questo mese (i lavori falliti non contano). */
+  spesoNelMese(): number {
+    const mese = new Date().toISOString().slice(0, 7);
+    return Math.round(this.lavori().filter((x) => x.stato !== "fallito" && x.quando.startsWith(mese)).reduce((s, x) => s + (x.costo ?? 0), 0) * 100) / 100;
+  }
+  /** Ci sono lavori pagati partiti e non ancora arrivati? */
+  inSospeso(da: string): number { return this.lavori().filter((x) => (x.stato === "in corso" || x.stato === "incerto") && x.quando >= da).length; }
   /** Alla riapertura: i lavori pagati e non ancora scaricati si recuperano, non si rifanno. */
   async recupera(): Promise<number> {
     let n = 0;

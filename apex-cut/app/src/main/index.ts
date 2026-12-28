@@ -186,6 +186,8 @@ function avviaMotore(): void {
     // il Python del motore video: nell'app installata e' incluso; in sviluppo e nelle prove si indica da fuori
     python: !app.isPackaged && process.env["APEX_CUT_PYTHON"] ? path.resolve(process.env["APEX_CUT_PYTHON"]) : null,
     higgsfieldProva: HIGGSFIELD_PROVA,
+    // i reel finiti vanno nella cartella Download (nelle prove automatiche: dove dice la prova)
+    scaricati: !app.isPackaged && process.env["APEX_CUT_SCARICATI"] ? path.resolve(process.env["APEX_CUT_SCARICATI"]) : app.getPath("downloads"),
     gsap: path.join(moduli, "gsap", "dist", "gsap.min.js"),
     hyperframes: { programma: process.execPath, argomenti: [path.join(moduli, "hyperframes", "bin", "hyperframes.mjs")], ambiente: { ELECTRON_RUN_AS_NODE: "1" } },
   };
@@ -458,6 +460,15 @@ function registraMessaggi(): void {
       if (scelti.canceled || scelti.filePaths.length === 0) return chiediMotore({ tipo: "film.stato" });
       return chiediMotore({ tipo: "film.aggiungi", cosa, percorsi: scelti.filePaths.slice(0, 24), ...(cosa === "clip" ? { genere: uso === "reel-persone" ? "persona" : "ambiente" } : {}) });
     }
+    if (uso === "clip") {
+      // le clip di Alex per i reel: si copiano nell'archivio dell'app, gli originali restano dove sono
+      const clip = await dialog.showOpenDialog(finestra, {
+        title: "Aggiungi le tue clip (persone e oggetti su fondo verde, luoghi a tutto schermo)", buttonLabel: "Aggiungi", properties: ["openFile", "multiSelections"],
+        filters: [{ name: "Video", extensions: ["mp4", "mov", "m4v", "webm"] }],
+      });
+      if (clip.canceled || clip.filePaths.length === 0) return chiediMotore({ tipo: "crea.stato" });
+      return chiediMotore({ tipo: "crea.clip.aggiungi", percorsi: clip.filePaths.slice(0, 40) });
+    }
     if (uso === "musica") {
       // brani per la libreria musicale: vengono copiati nella cartella dell'app, gli originali restano dove sono
       const brani = await dialog.showOpenDialog(finestra, {
@@ -484,7 +495,9 @@ function registraMessaggi(): void {
       const base = fs.realpathSync(cartellaProgetti());
       // anche l'archivio dei file generati con Higgsfield, che sta tra i dati dell'app
       const archivio = path.join(app.getPath("userData"), "agente", "higgsfield", "archivio");
-      if (!vero.startsWith(base + path.sep) && !(fs.existsSync(archivio) && vero.startsWith(fs.realpathSync(archivio) + path.sep))) return false;
+      // e i reel scaricati: solo i file che Apex Cut ha messo nella cartella Download
+      const scaricato = path.dirname(vero) === fs.realpathSync(app.getPath("downloads")) && /^ApexCut-[a-z0-9-]+\.mp4$/.test(path.basename(vero));
+      if (!scaricato && !vero.startsWith(base + path.sep) && !(fs.existsSync(archivio) && vero.startsWith(fs.realpathSync(archivio) + path.sep))) return false;
       shell.showItemInFolder(vero);
       return true;
     } catch { return false; }

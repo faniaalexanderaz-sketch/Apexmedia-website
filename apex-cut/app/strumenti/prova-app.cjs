@@ -47,7 +47,7 @@ function controlla(nome, ok, dettaglio = "") { esiti.push({ nome, ok }); console
   const finta = await w.evaluate(() => window.apex.chiedi({ tipo: "esegui", comando: "rm -rf /" }));
   controlla("i messaggi non previsti vengono rifiutati", finta.ok === false);
 
-  await w.waitForSelector(".inizio");
+  await w.waitForSelector(".inizio"); await w.click('[data-prova="a-mano"]'); await w.waitForSelector("#campo-video");
   await foto("01-inizio.png");
   await w.fill("#campo-video", "Prova automatica");
   await w.click("text=15 s");
