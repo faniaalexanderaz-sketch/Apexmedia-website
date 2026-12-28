@@ -22,8 +22,13 @@ Regole fisse del brief:
 
 ## Anteprima
 
-Progetto Vercel separato, senza variabili d'ambiente (quindi senza chiavi di pagamento e senza database):
-il progetto del sito vero ha le variabili valide anche per le anteprime e non va usato per le prove.
+Progetto Vercel separato `antica-fioreria-anteprima`, senza variabili d'ambiente (quindi senza chiavi di
+pagamento e senza database): il progetto del sito vero ha le variabili valide anche per le anteprime e non va
+usato per le prove. Online su https://antica-fioreria-anteprima.vercel.app/stile (non indicizzata).
+
+Si pubblica con `create_deployment` sul progetto `antica-fioreria-anteprima` (gitSource github, ramo e SHA
+completo del commit, `target: "production"`): il progetto non è collegato a GitHub, quindi un push non pubblica
+niente. Gli altri indirizzi `...-projects.vercel.app` chiedono l'accesso a Vercel: il link da mandare è il primo.
 
 ```bash
 npm run anteprima

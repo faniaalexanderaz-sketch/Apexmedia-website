@@ -227,7 +227,7 @@ ritagli. Titoli Boska Medium, testi Switzer: Fontshare vieta subset e archivi pu
 al build (`scripts/caratteri.mjs`) e non stanno nel repo. Ritagli dei 39 prodotti in `public/ritagli/` (rembg
 birefnet-general, misure in `scripts/ritagli/ritagli.json`). Anteprima: progetto Vercel `antica-fioreria-anteprima`
 (root directory `antica-fioreria`, senza collegamento GitHub e SENZA variabili d'ambiente: quelle del progetto vero
-valgono anche per le anteprime).
+valgono anche per le anteprime), online su antica-fioreria-anteprima.vercel.app/stile.
 
 ## Studio (`/studio`)
 
