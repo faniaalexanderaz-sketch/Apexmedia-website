@@ -210,6 +210,25 @@ Prodotti (conti, Under 35, carte, Platinum, prestiti, deposito, agevolazioni) SO
 in `src/lib/prestito.ts` con test. Dati SOLO in `credito-cittadella/data/`. Banner demo sempre visibile,
 sito `noindex`. Progetto Vercel `credito-cittadella` (root directory `credito-cittadella`).
 
+## Antica Fioreria del Centro, rifacimento (`antica-fioreria/`)
+
+Cliente vero: bottega di Alessandria, composizioni di fiori artificiali fatte a mano, e-commerce su
+anticafioreriadelcentro.it. Il sito in produzione è in `fioreria/` (progetto Vercel `apexmedia-website`, HTML
+statico + `api/` con Stripe, Neon, SendGrid): NON toccarlo senza via libera. Il rifacimento vive in
+`antica-fioreria/`: leggi `antica-fioreria/README.md` prima di toccarlo. Stato al 28/12/2026: fase 1, solo la
+tavola di stile `/stile` (HTML e CSS puri, niente framework), in attesa del via libera di Alex su carattere dei
+titoli (A Boska, B Mazius Display), neve nell'hero e architettura. Regole del brief: mai cambiare o mostrare le
+chiavi di pagamento, mai passare da prova a reale, database solo Postgres dallo Storage di Vercel (niente
+Supabase), solo anteprima e mai il dominio vero, mai inventare dati (`[DA CONFERMARE]`), mai rigenerare o
+ritoccare un prodotto con l'AI, niente pannello di amministrazione. Colori: gesso #F4F1EA, carta #FCFBF8, perla
+#E4E2DC, inchiostro #14110F, pietra #6B655D (non su perla), blu notte #0F1C33, melagrana #B3202A solo acquisto e
+offerte, ottone #B88A3E solo filetti. Angoli max 2 px, niente pillole, niente sfumature, ombre solo sotto i
+ritagli. Titoli Boska Medium, testi Switzer: Fontshare vieta subset e archivi pubblici, quindi i file si scaricano
+al build (`scripts/caratteri.mjs`) e non stanno nel repo. Ritagli dei 39 prodotti in `public/ritagli/` (rembg
+birefnet-general, misure in `scripts/ritagli/ritagli.json`). Anteprima: progetto Vercel `antica-fioreria-anteprima`
+(root directory `antica-fioreria`, senza collegamento GitHub e SENZA variabili d'ambiente: quelle del progetto vero
+valgono anche per le anteprime).
+
 ## Studio (`/studio`)
 
 L'area riservata del titolare: ufficio 3D degli agenti AI, conti, clienti e

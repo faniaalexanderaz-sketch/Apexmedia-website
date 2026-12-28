@@ -1,0 +1,456 @@
+{
+ "agrumi-oro": {
+  "a": 1076,
+  "baseC": 42.1,
+  "baseL": 37.8,
+  "l": 1079,
+  "larghezze": [
+   480,
+   960,
+   1079
+  ],
+  "oggettoL": 86.0
+ },
+ "anfora-girasoli": {
+  "a": 1770,
+  "baseC": 64.4,
+  "baseL": 36.2,
+  "l": 911,
+  "larghezze": [
+   480,
+   911
+  ],
+  "oggettoL": 66.9
+ },
+ "anfora-sole": {
+  "a": 982,
+  "baseC": 50.7,
+  "baseL": 67.5,
+  "l": 1553,
+  "larghezze": [
+   480,
+   960,
+   1440
+  ],
+  "oggettoL": 86.0
+ },
+ "autunno-in-tavola": {
+  "a": 800,
+  "baseC": 47.9,
+  "baseL": 53.1,
+  "l": 1400,
+  "larghezze": [
+   480,
+   960,
+   1400
+  ],
+  "oggettoL": 86.0
+ },
+ "bonsai-premium": {
+  "a": 1841,
+  "baseC": 59.7,
+  "baseL": 33.9,
+  "l": 1344,
+  "larghezze": [
+   480,
+   960,
+   1344
+  ],
+  "oggettoL": 86.0
+ },
+ "borsa-lavanda": {
+  "a": 1039,
+  "baseC": 54.9,
+  "baseL": 69.9,
+  "l": 1351,
+  "larghezze": [
+   480,
+   960,
+   1351
+  ],
+  "oggettoL": 86.0
+ },
+ "bosco-di-rose": {
+  "a": 1013,
+  "baseC": 51.9,
+  "baseL": 39.0,
+  "l": 1134,
+  "larghezze": [
+   480,
+   960,
+   1134
+  ],
+  "oggettoL": 86.0
+ },
+ "brezza-conchiglie": {
+  "a": 1020,
+  "baseC": 51.8,
+  "baseL": 45.1,
+  "l": 1074,
+  "larghezze": [
+   480,
+   960,
+   1074
+  ],
+  "oggettoL": 86.0
+ },
+ "brocca-maggio": {
+  "a": 1066,
+  "baseC": 54.7,
+  "baseL": 34.4,
+  "l": 924,
+  "larghezze": [
+   480,
+   924
+  ],
+  "oggettoL": 86.0
+ },
+ "cappello-fiorito": {
+  "a": 515,
+  "baseC": 40.6,
+  "baseL": 9.1,
+  "l": 748,
+  "larghezze": [
+   480,
+   748
+  ],
+  "oggettoL": 86.0
+ },
+ "casetta-welcome": {
+  "a": 1698,
+  "baseC": 44.7,
+  "baseL": 52.2,
+  "l": 912,
+  "larghezze": [
+   480,
+   912
+  ],
+  "oggettoL": 69.8
+ },
+ "cesta-maggio": {
+  "a": 700,
+  "baseC": 52.7,
+  "baseL": 62.2,
+  "l": 547,
+  "larghezze": [
+   480,
+   547
+  ],
+  "oggettoL": 86.0
+ },
+ "cesta-primavera": {
+  "a": 671,
+  "baseC": 49.6,
+  "baseL": 74.8,
+  "l": 524,
+  "larghezze": [
+   480,
+   524
+  ],
+  "oggettoL": 86.0
+ },
+ "coroncina-autunno": {
+  "a": 670,
+  "baseC": 90.8,
+  "baseL": 17.7,
+  "l": 1222,
+  "larghezze": [
+   480,
+   960,
+   1222
+  ],
+  "oggettoL": 86.0
+ },
+ "cristallo-autunno": {
+  "a": 1241,
+  "baseC": 50.0,
+  "baseL": 48.7,
+  "l": 1273,
+  "larghezze": [
+   480,
+   960,
+   1273
+  ],
+  "oggettoL": 86.0
+ },
+ "cuore-rose": {
+  "a": 619,
+  "baseC": 57.4,
+  "baseL": 37.8,
+  "l": 571,
+  "larghezze": [
+   480,
+   571
+  ],
+  "oggettoL": 86.0
+ },
+ "dame-fiorite": {
+  "a": 1227,
+  "baseC": 28.3,
+  "baseL": 34.3,
+  "l": 1387,
+  "larghezze": [
+   480,
+   960,
+   1387
+  ],
+  "oggettoL": 86.0
+ },
+ "fiamma-tropicale": {
+  "a": 1384,
+  "baseC": 43.3,
+  "baseL": 57.6,
+  "l": 1010,
+  "larghezze": [
+   480,
+   960,
+   1010
+  ],
+  "oggettoL": 86.0
+ },
+ "gatto-giardiniere": {
+  "a": 647,
+  "baseC": 43.4,
+  "baseL": 65.4,
+  "l": 489,
+  "larghezze": [
+   480,
+   489
+  ],
+  "oggettoL": 86.0
+ },
+ "girasoli-cannella": {
+  "a": 1210,
+  "baseC": 48.9,
+  "baseL": 35.8,
+  "l": 1290,
+  "larghezze": [
+   480,
+   960,
+   1290
+  ],
+  "oggettoL": 86.0
+ },
+ "malva-lavanda": {
+  "a": 1334,
+  "baseC": 54.4,
+  "baseL": 40.1,
+  "l": 1123,
+  "larghezze": [
+   480,
+   960,
+   1123
+  ],
+  "oggettoL": 86.0
+ },
+ "mezzanotte-in-fiore": {
+  "a": 1222,
+  "baseC": 49.3,
+  "baseL": 58.4,
+  "l": 1380,
+  "larghezze": [
+   480,
+   960,
+   1380
+  ],
+  "oggettoL": 86.0
+ },
+ "nautilus-ambra": {
+  "a": 1440,
+  "baseC": 84.2,
+  "baseL": 31.3,
+  "l": 1400,
+  "larghezze": [
+   480,
+   960,
+   1400
+  ],
+  "oggettoL": 86.0
+ },
+ "nodo-girasoli": {
+  "a": 1282,
+  "baseC": 64.4,
+  "baseL": 45.4,
+  "l": 863,
+  "larghezze": [
+   480,
+   863
+  ],
+  "oggettoL": 86.0
+ },
+ "nuvola-di-petali": {
+  "a": 883,
+  "baseC": 50.7,
+  "baseL": 33.4,
+  "l": 995,
+  "larghezze": [
+   480,
+   960,
+   995
+  ],
+  "oggettoL": 86.0
+ },
+ "orto": {
+  "a": 476,
+  "baseC": 42.2,
+  "baseL": 69.8,
+  "l": 573,
+  "larghezze": [
+   480,
+   573
+  ],
+  "oggettoL": 86.0
+ },
+ "pannello-verde": {
+  "a": 871,
+  "baseC": 43.4,
+  "baseL": 78.4,
+  "l": 1240,
+  "larghezze": [
+   480,
+   960,
+   1240
+  ],
+  "oggettoL": 86.0
+ },
+ "pettirosso-in-fiore": {
+  "a": 1286,
+  "baseC": 54.2,
+  "baseL": 21.9,
+  "l": 1258,
+  "larghezze": [
+   480,
+   960,
+   1258
+  ],
+  "oggettoL": 86.0
+ },
+ "pinguino-panda": {
+  "a": 864,
+  "baseC": 47.2,
+  "baseL": 81.4,
+  "l": 1199,
+  "larghezze": [
+   480,
+   960,
+   1199
+  ],
+  "oggettoL": 86.0
+ },
+ "provenza": {
+  "a": 800,
+  "baseC": 54.7,
+  "baseL": 27.3,
+  "l": 755,
+  "larghezze": [
+   480,
+   755
+  ],
+  "oggettoL": 86.0
+ },
+ "regina-capo": {
+  "a": 1239,
+  "baseC": 49.4,
+  "baseL": 33.0,
+  "l": 1392,
+  "larghezze": [
+   480,
+   960,
+   1392
+  ],
+  "oggettoL": 86.0
+ },
+ "scrigno-rose-sapone": {
+  "a": 1182,
+  "baseC": 50.1,
+  "baseL": 60.9,
+  "l": 1047,
+  "larghezze": [
+   480,
+   960,
+   1047
+  ],
+  "oggettoL": 86.0
+ },
+ "sole-agrumi": {
+  "a": 591,
+  "baseC": 49.0,
+  "baseL": 58.7,
+  "l": 623,
+  "larghezze": [
+   480,
+   623
+  ],
+  "oggettoL": 86.0
+ },
+ "sole-campagna": {
+  "a": 472,
+  "baseC": 64.3,
+  "baseL": 27.5,
+  "l": 487,
+  "larghezze": [
+   480,
+   487
+  ],
+  "oggettoL": 86.0
+ },
+ "sonno-angelo": {
+  "a": 911,
+  "baseC": 21.7,
+  "baseL": 20.8,
+  "l": 990,
+  "larghezze": [
+   480,
+   960,
+   990
+  ],
+  "oggettoL": 86.0
+ },
+ "tiffany": {
+  "a": 670,
+  "baseC": 48.8,
+  "baseL": 96.5,
+  "l": 682,
+  "larghezze": [
+   480,
+   682
+  ],
+  "oggettoL": 86.0
+ },
+ "trionfo-agrumi": {
+  "a": 833,
+  "baseC": 28.5,
+  "baseL": 16.1,
+  "l": 1854,
+  "larghezze": [
+   480,
+   960,
+   1440
+  ],
+  "oggettoL": 86.0
+ },
+ "trittico-di-rose": {
+  "a": 1029,
+  "baseC": 52.0,
+  "baseL": 87.9,
+  "l": 1313,
+  "larghezze": [
+   480,
+   960,
+   1313
+  ],
+  "oggettoL": 86.0
+ },
+ "zaffiro-lavanda": {
+  "a": 849,
+  "baseC": 67.9,
+  "baseL": 9.9,
+  "l": 1310,
+  "larghezze": [
+   480,
+   960,
+   1310
+  ],
+  "oggettoL": 86.0
+ }
+}

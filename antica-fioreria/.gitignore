@@ -1,0 +1,6 @@
+# Boska e Switzer (Fontshare): la licenza non permette di tenerli in un archivio pubblico.
+# Li scarica scripts/caratteri.mjs a ogni pubblicazione.
+public/caratteri/boska-*.woff2
+public/caratteri/switzer-*.woff2
+node_modules/
+.vercel/

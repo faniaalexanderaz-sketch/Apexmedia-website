@@ -1,0 +1,14 @@
+{
+  "name": "antica-fioreria",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rifacimento di anticafioreriadelcentro.it. Fase 1: tavola di stile.",
+  "scripts": {
+    "caratteri": "node scripts/caratteri.mjs",
+    "build": "node scripts/caratteri.mjs",
+    "anteprima": "node scripts/caratteri.mjs && npx serve@14 public -l 4173"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

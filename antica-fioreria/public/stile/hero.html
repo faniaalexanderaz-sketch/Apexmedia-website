@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hero · Tavola di stile · Antica Fioreria del Centro</title>
+<link rel="preload" href="/caratteri/boska-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/caratteri/switzer-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/variabili.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/componenti.css">
+<script>
+/* Solo per la tavola di stile: carattere, stagione e neve si scelgono dall'indirizzo. */
+(function () {
+  var p = new URLSearchParams(location.search), r = document.documentElement;
+  if (p.get('carattere') === 'b') r.dataset.carattere = 'b';
+  if (p.get('stagione') === 'base') r.dataset.stagione = 'base';
+  if (p.get('neve') === 'no') r.dataset.neve = 'no';
+})();
+</script>
+</head>
+<body>
+
+<p class="servizio">Spedizione assicurata in 48/72 ore, gratuita sopra 99&nbsp;€</p>
+
+<header class="testata">
+  <div class="contenitore testata__riga">
+    <a class="marchio" href="#" aria-label="Antica Fioreria del Centro, pagina iniziale">
+      <span class="marchio__nome">Antica Fioreria del Centro</span>
+      <span class="marchio__luogo">Alessandria, dal 1953</span>
+    </a>
+    <nav class="testata__voci" aria-label="Categorie">
+      <a href="#" data-solo="natale">Natale</a>
+      <a href="#">Regali</a>
+      <a href="#">Bouquet</a>
+      <a href="#">Decorazioni</a>
+      <a href="#">Su misura</a>
+    </nav>
+    <div class="testata__azioni">
+      <a class="solo-computer" href="#">Cerca</a>
+      <a class="solo-computer" href="#">Accedi</a>
+      <a href="#" aria-label="Carrello, nessun articolo">Carrello<span class="testata__conta" aria-hidden="true">0</span></a>
+      <button class="solo-telefono" type="button">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="vetrina su-notte">
+    <div class="luci" aria-hidden="true">
+      <span style="--s:0"><i></i><i></i><i></i></span><span style="--s:1"><i></i><i></i><i></i></span><span style="--s:2"><i></i><i></i><i></i></span><span style="--s:3"><i></i><i></i><i></i></span><span style="--s:4"><i></i><i></i><i></i></span><span style="--s:5"><i></i><i></i><i></i></span><span style="--s:6"><i></i><i></i><i></i></span><span style="--s:7"><i></i><i></i><i></i></span><span style="--s:8"><i></i><i></i><i></i></span><span style="--s:9"><i></i><i></i><i></i></span><span style="--s:10"><i></i><i></i><i></i></span><span style="--s:11"><i></i><i></i><i></i></span><span style="--s:12"><i></i><i></i><i></i></span><span style="--s:13"><i></i><i></i><i></i></span><span style="--s:14"><i></i><i></i><i></i></span><span style="--s:15"><i></i><i></i><i></i></span>
+    </div>
+    <div class="neve" aria-hidden="true">
+      <i style="--x:4%;--d:4px;--o:.7;--t:17s;--r:-3s;--v:18px"></i>
+      <i style="--x:13%;--d:3px;--o:.45;--t:23s;--r:-14s;--v:-12px"></i>
+      <i style="--x:22%;--d:5px;--o:.8;--t:15s;--r:-9s;--v:24px"></i>
+      <i style="--x:31%;--d:3px;--o:.5;--t:21s;--r:-1s;--v:-20px"></i>
+      <i style="--x:39%;--d:4px;--o:.65;--t:19s;--r:-16s;--v:14px"></i>
+      <i style="--x:47%;--d:3px;--o:.4;--t:25s;--r:-7s;--v:-10px"></i>
+      <i style="--x:55%;--d:5px;--o:.75;--t:16s;--r:-12s;--v:22px"></i>
+      <i style="--x:63%;--d:3px;--o:.5;--t:22s;--r:-5s;--v:-16px"></i>
+      <i style="--x:72%;--d:4px;--o:.6;--t:18s;--r:-10s;--v:12px"></i>
+      <i style="--x:81%;--d:3px;--o:.45;--t:24s;--r:-19s;--v:-14px"></i>
+      <i style="--x:89%;--d:5px;--o:.7;--t:16s;--r:-6s;--v:16px"></i>
+      <i style="--x:96%;--d:3px;--o:.5;--t:20s;--r:-13s;--v:-18px"></i>
+    </div>
+
+    <div class="vetrina__griglia">
+      <div class="vetrina__testi">
+        <h1 class="titolo-1">Composizioni di fiori artificiali fatte a mano ad Alessandria</h1>
+        <div class="vetrina__seguito">
+          <p class="vetrina__sotto"><span>Le prepariamo in bottega, una alla volta.</span> <span>Le spediamo in tutta Italia in 48/72 ore.</span></p>
+          <a class="pulsante pulsante--linea" href="#" data-solo="natale">Vedi le composizioni di Natale</a>
+          <a class="pulsante pulsante--linea" href="#" data-solo="base">Vedi tutte le composizioni</a>
+        </div>
+      </div>
+
+      <!-- Natale: in vetrina la composizione natalizia con il ritaglio più pulito -->
+      <div class="vetrina__pezzo" data-solo="natale">
+        <a class="oggetto oggetto--appoggia" href="#" style="--base-c:54.2%;--base-l:21.9%" aria-label="Pettirosso in Fiore, vai alla scheda">
+          <picture>
+            <source type="image/avif" srcset="/ritagli/pettirosso-in-fiore-480.avif 480w, /ritagli/pettirosso-in-fiore-960.avif 960w, /ritagli/pettirosso-in-fiore-1258.avif 1258w" sizes="(min-width: 75rem) 45vw, (min-width: 48rem) 30rem, 100vw">
+            <source type="image/webp" srcset="/ritagli/pettirosso-in-fiore-480.webp 480w, /ritagli/pettirosso-in-fiore-960.webp 960w, /ritagli/pettirosso-in-fiore-1258.webp 1258w" sizes="(min-width: 75rem) 45vw, (min-width: 48rem) 30rem, 100vw">
+            <img src="/ritagli/pettirosso-in-fiore-960.webp" width="1258" height="1286" alt="Calle bianche, un’amarillide arancio, una rosa e orchidee bianche in un vaso di ceramica con un pettirosso dipinto" fetchpriority="high" decoding="async">
+          </picture>
+        </a>
+        <article class="cartellino cartellino--appeso">
+          <h2 class="nome"><a href="#">Pettirosso in Fiore</a></h2>
+          <p class="dato">In foto: taglia L</p>
+          <p class="prezzo cartellino__prezzo">156,00&nbsp;€</p>
+          <button class="pulsante pulsante--acquisto pulsante--pieno" type="button">Aggiungi al carrello</button>
+        </article>
+      </div>
+
+      <!-- Versione base, dal 7 gennaio -->
+      <div class="vetrina__pezzo" data-solo="base">
+        <a class="oggetto oggetto--appoggia" href="#" style="--base-c:54%;--base-l:62%" aria-label="Borsa di Lavanda, vai alla scheda">
+          <picture>
+            <source type="image/avif" srcset="/ritagli/borsa-lavanda-480.avif 480w, /ritagli/borsa-lavanda-960.avif 960w, /ritagli/borsa-lavanda-1351.avif 1351w" sizes="(min-width: 75rem) 45vw, (min-width: 48rem) 30rem, 100vw">
+            <source type="image/webp" srcset="/ritagli/borsa-lavanda-480.webp 480w, /ritagli/borsa-lavanda-960.webp 960w, /ritagli/borsa-lavanda-1351.webp 1351w" sizes="(min-width: 75rem) 45vw, (min-width: 48rem) 30rem, 100vw">
+            <img src="/ritagli/borsa-lavanda-960.webp" width="1351" height="1039" alt="Borsa di paglia ricamata a paillettes lilla, piena di rose rosa, ortensia e lavanda" loading="lazy" decoding="async">
+          </picture>
+        </a>
+        <article class="cartellino cartellino--appeso">
+          <h2 class="nome"><a href="#">Borsa di Lavanda</a></h2>
+          <p class="dato">In foto: taglia XL</p>
+          <p class="prezzo cartellino__prezzo">95,00&nbsp;€</p>
+          <button class="pulsante pulsante--acquisto pulsante--pieno" type="button">Aggiungi al carrello</button>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

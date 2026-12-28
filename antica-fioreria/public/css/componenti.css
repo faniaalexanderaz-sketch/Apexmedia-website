@@ -1,0 +1,740 @@
+/* Componenti del sito. Angoli vivi (raggio massimo 2 px), nessuna sfumatura di fondo,
+   nessuna ombra tranne quelle sotto gli oggetti ritagliati. */
+
+/* ---------- Pulsanti ---------- */
+
+.pulsante {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 3.25rem;
+  padding: 0.75rem 1.75rem;
+  border: var(--bordo) solid transparent;
+  border-radius: var(--raggio);
+  background: transparent;
+  color: inherit;
+  font-family: var(--testo);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 120ms linear, color 120ms linear, border-color 120ms linear;
+}
+.pulsante--pieno {
+  width: 100%;
+}
+
+/* Acquisto: l'unico uso del rosso melagrana insieme ai prezzi in offerta */
+.pulsante--acquisto {
+  background: var(--melagrana);
+  color: var(--carta);
+}
+.pulsante--acquisto:hover,
+.pulsante--acquisto.is-passaggio {
+  background: var(--melagrana-premuto);
+}
+
+/* Acquisto su blu notte: gesso con testo inchiostro */
+.pulsante--acquisto-notte {
+  background: var(--gesso);
+  color: var(--inchiostro);
+}
+.pulsante--acquisto-notte:hover,
+.pulsante--acquisto-notte.is-passaggio {
+  background: var(--carta);
+  border-color: var(--ottone);
+}
+
+/* Secondario: tutte le azioni che non sono un acquisto */
+.pulsante--linea {
+  border-color: currentColor;
+}
+.pulsante--linea:hover,
+.pulsante--linea.is-passaggio {
+  background: var(--inchiostro);
+  border-color: var(--inchiostro);
+  color: var(--gesso);
+}
+.su-notte .pulsante--linea:hover,
+.su-notte .pulsante--linea.is-passaggio {
+  background: var(--gesso);
+  border-color: var(--gesso);
+  color: var(--inchiostro);
+}
+
+.pulsante[disabled],
+.pulsante[aria-disabled="true"] {
+  background: var(--perla);
+  border-color: var(--perla);
+  color: var(--pietra);
+  cursor: not-allowed;
+}
+
+.pulsante.is-fuoco {
+  outline: 2px solid var(--inchiostro);
+  outline-offset: 3px;
+}
+.su-notte .pulsante.is-fuoco {
+  outline-color: var(--gesso);
+}
+
+.collegamento {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+.collegamento:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- Oggetto ritagliato con le sue due ombre ---------- */
+/* --base-c: dove cade il centro della base (in % della larghezza del ritaglio)
+   --base-l: quanto è larga la base. Li calcola lo script dei ritagli. */
+
+.oggetto {
+  --base-c: 50%;
+  --base-l: 42%;
+  --sfoca-contatto: 5px;
+  --sfoca-ambiente: 20px;
+  position: relative;
+  display: block;
+  isolation: isolate;
+}
+.oggetto img {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+.oggetto::before,
+.oggetto::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: var(--base-c);
+  bottom: 0;
+  border-radius: 50%;
+  background: #0b0907;
+  pointer-events: none;
+}
+/* ombra d'ambiente: larga e chiara */
+.oggetto::before {
+  width: calc(var(--base-l) * 1.25 + 14%);
+  aspect-ratio: 6.5 / 1;
+  transform: translate(-50%, 44%);
+  filter: blur(var(--sfoca-ambiente));
+  opacity: 0.2;
+}
+/* ombra di contatto: stretta e scura */
+.oggetto::after {
+  width: calc(var(--base-l) * 0.98);
+  aspect-ratio: 15 / 1;
+  transform: translate(-50%, 40%);
+  filter: blur(var(--sfoca-contatto));
+  opacity: 0.62;
+}
+.oggetto--grande {
+  --sfoca-contatto: 9px;
+  --sfoca-ambiente: 38px;
+}
+.oggetto--piccolo {
+  --sfoca-contatto: 3px;
+  --sfoca-ambiente: 12px;
+}
+
+/* La composizione si appoggia: scende di 12 px e l'ombra si stringe, una volta sola.
+   Senza animazioni resta nello stato finale, già visibile. */
+@keyframes appoggia {
+  from {
+    transform: translateY(-12px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes ombra-contatto {
+  from {
+    transform: translate(-50%, 40%) scale(1.32, 1.5);
+    opacity: 0.24;
+  }
+  to {
+    transform: translate(-50%, 40%);
+    opacity: 0.62;
+  }
+}
+@keyframes ombra-ambiente {
+  from {
+    transform: translate(-50%, 44%) scale(1.12);
+    opacity: 0.12;
+  }
+  to {
+    transform: translate(-50%, 44%);
+    opacity: 0.2;
+  }
+}
+.oggetto--appoggia img {
+  animation: appoggia var(--appoggio) var(--curva) both;
+}
+.oggetto--appoggia::after {
+  animation: ombra-contatto var(--appoggio) var(--curva) both;
+}
+.oggetto--appoggia::before {
+  animation: ombra-ambiente var(--appoggio) var(--curva) both;
+}
+
+/* ---------- Etichetta prodotto (cartellino) ---------- */
+
+.cartellino {
+  --foro: var(--gesso);
+  position: relative;
+  display: grid;
+  gap: var(--s-3);
+  width: min(100%, 18.5rem);
+  padding: 2.5rem var(--s-5) var(--s-5);
+  border: var(--bordo) solid var(--ottone);
+  border-radius: var(--raggio);
+  background: var(--carta);
+  color: var(--inchiostro);
+}
+/* occhiello d'ottone del cartellino */
+.cartellino::before {
+  content: "";
+  position: absolute;
+  top: 0.8125rem;
+  left: var(--s-5);
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 1.5px solid var(--ottone);
+  border-radius: 50%;
+  background: var(--foro);
+}
+.cartellino .nome a {
+  text-decoration: none;
+}
+.cartellino .nome a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.cartellino .dato {
+  color: var(--pietra);
+}
+.cartellino__prezzo {
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+.cartellino .pulsante {
+  margin-top: var(--s-2);
+  padding-inline: var(--s-3);
+}
+/* filo che lega il cartellino alla composizione */
+.cartellino--appeso::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--s-5) + 0.3125rem);
+  bottom: calc(100% - 0.9rem);
+  width: 1px;
+  height: var(--filo-lungo, 3.5rem);
+  background: var(--ottone);
+  transform-origin: 50% 100%;
+  transform: rotate(var(--filo-giro, 24deg));
+}
+
+/* ---------- Scheda prodotto del catalogo ---------- */
+
+.scaffale {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-7) var(--canale);
+}
+@media (min-width: 48rem) {
+  .scaffale {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 72rem) {
+  .scaffale {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.scheda {
+  display: grid;
+  align-content: start;
+  gap: var(--s-1);
+}
+.scheda__campo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  margin-bottom: var(--s-3);
+  background: var(--perla);
+}
+/* il ritaglio poggia su una linea comune; i pezzi alti escono dal bordo in alto */
+.scheda__campo .oggetto {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  width: var(--oggetto-l, 84%);
+  margin-left: calc(var(--oggetto-l, 84%) / -2);
+}
+.scheda__campo .oggetto img {
+  transition: transform 180ms var(--curva);
+}
+.scheda__campo .oggetto::after {
+  transition: transform 180ms var(--curva), opacity 180ms var(--curva);
+}
+@media (hover: hover) {
+  .scheda__campo:hover .oggetto img,
+  .scheda__campo.is-passaggio .oggetto img {
+    transform: translateY(-6px);
+  }
+  .scheda__campo:hover .oggetto::after,
+  .scheda__campo.is-passaggio .oggetto::after {
+    transform: translate(-50%, 40%) scale(1.16, 1.25);
+    opacity: 0.4;
+  }
+}
+/* riserva: quando il ritaglio non è pulito si usa la foto originale in un riquadro netto */
+.scheda__campo--foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.scheda .nome a {
+  text-decoration: none;
+}
+.scheda .nome a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.scheda__prezzo {
+  font-size: 1.0625rem;
+}
+.scheda .dato {
+  color: var(--pietra);
+  margin-top: var(--s-1);
+}
+
+/* ---------- Selettore delle taglie ---------- */
+
+.taglie {
+  display: grid;
+  gap: var(--s-2);
+}
+.taglie legend {
+  margin-bottom: var(--s-3);
+  font-weight: 500;
+}
+.taglia {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+.taglia input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.taglia__corpo {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--s-4);
+  min-height: 4.5rem;
+  padding: var(--s-3) var(--s-4);
+  border: var(--bordo) solid var(--filo);
+  border-radius: var(--raggio);
+}
+.taglia:hover .taglia__corpo {
+  border-color: var(--inchiostro);
+}
+.taglia input:checked + .taglia__corpo {
+  border-color: var(--inchiostro);
+  outline: 1px solid var(--inchiostro);
+  outline-offset: -2px;
+  background: var(--carta);
+}
+.taglia input:focus-visible + .taglia__corpo {
+  outline: 2px solid var(--inchiostro);
+  outline-offset: 3px;
+}
+.taglia__sigla {
+  font-family: var(--titolo);
+  font-weight: var(--titolo-peso);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.taglia__testi {
+  display: grid;
+  gap: 0.125rem;
+}
+.taglia__nota {
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.taglia .dato {
+  color: var(--pietra);
+}
+.taglia__prezzo {
+  font-size: 1.0625rem;
+}
+
+.acquisto {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+}
+.acquisto__prezzo {
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+.acquisto__nota {
+  font-size: 0.9375rem;
+  color: var(--pietra);
+}
+
+/* ---------- Riga di servizio e testata ---------- */
+
+.servizio {
+  background: var(--notte);
+  color: var(--gesso);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: center;
+  padding: 0.5625rem var(--margine);
+  border-bottom: 1px solid var(--filo-notte);
+}
+
+.testata {
+  background: var(--gesso);
+}
+.testata__riga {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--canale);
+  min-height: 4.25rem;
+}
+.marchio {
+  display: inline-grid;
+  justify-self: start;
+  gap: 0.25rem;
+  text-decoration: none;
+  line-height: 1;
+}
+.marchio__nome {
+  font-family: var(--titolo);
+  font-weight: var(--titolo-peso);
+  font-size: 1.1875rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.marchio__luogo {
+  font-size: 0.75rem;
+  color: var(--pietra);
+}
+.su-notte .marchio__luogo {
+  color: var(--gesso-su-notte);
+}
+.testata__voci,
+.testata__azioni {
+  display: flex;
+  align-items: center;
+}
+.testata__voci {
+  display: none;
+  gap: clamp(1.25rem, 2.4vw, 2.25rem);
+}
+.testata__azioni {
+  justify-self: end;
+  gap: var(--s-5);
+}
+.testata__voci > *,
+.testata__azioni > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+.testata__voci > *:hover,
+.testata__azioni > *:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+.testata__conta {
+  margin-left: 0.4em;
+  font-variant-numeric: tabular-nums;
+}
+.testata__azioni > .solo-computer {
+  display: none;
+}
+@media (min-width: 64rem) {
+  .testata__riga {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    min-height: 5rem;
+  }
+  .marchio__nome {
+    font-size: 1.4375rem;
+  }
+  .testata__voci {
+    display: flex;
+  }
+  .testata__azioni > .solo-computer {
+    display: inline-flex;
+  }
+  .testata__azioni > .solo-telefono {
+    display: none;
+  }
+}
+
+/* ---------- Hero-vetrina ---------- */
+/* La composizione sta a sinistra ed esce dal bordo dello schermo e dal fondo blu.
+   La prima riga del titolo sporge verso i fiori, che la toccano. Il cartellino pende accanto al vaso.
+   Tutte le misure del computer derivano da --ogg (larghezza della composizione), così
+   titolo, fiori e cartellino restano legati a ogni larghezza di schermo. */
+
+.vetrina {
+  --ogg: clamp(30rem, 44.5vw, 46rem);
+  /* Tre misure che cambiano con la composizione in vetrina (nel sito vero stanno nel file delle stagioni) */
+  --ogg-alto: 1.022; /* altezza del ritaglio divisa per la larghezza */
+  --sporge: 0.19;    /* di quanto la prima riga del titolo sporge verso i fiori */
+  --esce: -0.75rem;  /* di quanto la composizione esce dal bordo sinistro */
+  position: relative;
+  background: var(--notte);
+  color: var(--gesso);
+  overflow-x: clip;
+  /* sotto resta lo spazio per la composizione e il cartellino che escono dal bordo */
+  margin-bottom: 21rem;
+}
+.vetrina__griglia {
+  position: relative;
+  display: flow-root; /* il margine negativo della composizione accorcia davvero il fondo blu */
+  padding-inline: var(--margine);
+}
+.vetrina__testi {
+  position: relative;
+  z-index: 1;
+  padding-top: 3.5rem;
+}
+.vetrina__seguito {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-4);
+  margin-top: var(--s-4);
+}
+.vetrina__sotto {
+  max-width: 22rem;
+}
+.vetrina__sotto span {
+  display: block;
+}
+.vetrina__pezzo {
+  position: relative;
+  z-index: 2;
+  width: calc(100% + var(--margine) + 0.75rem);
+  margin: 0.25rem 0 -5rem calc(var(--margine) * -1 - 0.75rem);
+}
+.vetrina__pezzo .oggetto {
+  --sfoca-contatto: 7px;
+  --sfoca-ambiente: 26px;
+}
+.vetrina__pezzo .cartellino {
+  --filo-lungo: 3.5rem;
+  --filo-giro: 14deg;
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 1.75rem);
+  left: calc(var(--margine) * 2 + 0.75rem);
+  width: 16.5rem;
+}
+
+@media (min-width: 48rem) {
+  .vetrina {
+    margin-bottom: 8rem;
+  }
+  .vetrina__pezzo {
+    width: 30rem;
+  }
+  .vetrina__pezzo .cartellino {
+    --foro: var(--notte);
+    --filo-giro: -40deg;
+    top: auto;
+    bottom: 0.75rem;
+    left: 97%;
+  }
+}
+
+@media (min-width: 75rem) {
+  .vetrina {
+    margin-bottom: 7.5rem;
+  }
+  .vetrina__griglia {
+    position: static;
+    min-height: calc(var(--ogg) * var(--ogg-alto) - 2.25rem);
+    padding-left: calc(var(--ogg) * 0.945);
+    padding-right: max(var(--margine), calc((100vw - var(--larghezza)) / 2));
+  }
+  .vetrina__testi {
+    max-width: 52rem;
+    padding-block: 5rem 4.5rem;
+  }
+  /* prima riga sporgente: "Composizioni" arriva a toccare la foglia */
+  .vetrina__testi .titolo-1 {
+    text-indent: calc(var(--ogg) * var(--sporge) * -1);
+  }
+  /* sottotitolo e azione rientrano: griglia asimmetrica, e lasciano posto al cartellino */
+  .vetrina__seguito {
+    gap: var(--s-5);
+    margin-top: var(--s-6);
+    margin-left: 43%;
+  }
+  .vetrina__sotto {
+    max-width: none;
+    font-size: 1.1875rem;
+    line-height: 1.5;
+  }
+  .vetrina__pezzo {
+    position: absolute;
+    left: var(--esce);
+    bottom: -4.5rem;
+    width: var(--ogg);
+    margin: 0;
+  }
+  .vetrina__pezzo .oggetto {
+    --sfoca-contatto: 10px;
+    --sfoca-ambiente: 40px;
+  }
+  .vetrina__pezzo .cartellino {
+    --filo-lungo: 4.5rem;
+    --filo-giro: -42deg;
+    width: 17.5rem;
+  }
+}
+
+/* ---------- Luci di Natale sotto la testata: solo CSS ---------- */
+
+.luci {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  height: 2rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+.luci span {
+  position: relative;
+  flex: 0 0 8.25rem;
+  height: 0.875rem;
+  margin-left: -1px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ottone) 55%, var(--notte));
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.luci i {
+  position: absolute;
+  width: 5px;
+  height: 9px;
+  margin-left: -2.5px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ottone) 45%, var(--notte));
+}
+.luci i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--ottone) 30%, var(--carta));
+  animation: accendi 2.4s ease-out both;
+  animation-delay: calc((var(--s, 0) * 3 + var(--b, 0)) * 110ms + 300ms);
+}
+.luci i:nth-child(1) {
+  --b: 0;
+  left: 20%;
+  top: 78%;
+}
+.luci i:nth-child(2) {
+  --b: 1;
+  left: 50%;
+  top: 100%;
+}
+.luci i:nth-child(3) {
+  --b: 2;
+  left: 80%;
+  top: 78%;
+}
+@keyframes accendi {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Neve: solo nell'hero, pochi fiocchi, sempre dietro titolo e prodotto ---------- */
+
+.neve {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  container-type: size;
+  pointer-events: none;
+}
+.neve i {
+  position: absolute;
+  top: -0.75rem;
+  left: var(--x);
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  background: var(--gesso);
+  opacity: 0;
+  animation: nevica var(--t) linear infinite;
+  animation-delay: var(--r);
+}
+@keyframes nevica {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: var(--o);
+  }
+  100% {
+    transform: translate3d(var(--v), 48rem, 0);
+    transform: translate3d(var(--v), calc(100cqh + 1.5rem), 0);
+    opacity: var(--o);
+  }
+}
+
+/* Interruttori di stagione (file di configurazione nel sito vero) */
+:root[data-neve="no"] .neve,
+:root[data-stagione="base"] .neve,
+:root[data-stagione="base"] .luci {
+  display: none;
+}
+:root[data-stagione="base"] .vetrina {
+  --ogg-alto: 0.769;
+  --sporge: 0;
+  --esce: 1.5rem;
+}
+:root[data-stagione="base"] [data-solo="natale"],
+:root:not([data-stagione="base"]) [data-solo="base"] {
+  display: none;
+}
