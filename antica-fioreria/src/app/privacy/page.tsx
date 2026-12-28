@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BOTTEGA } from "@/lib/bottega";
+import { BOTTEGA, indicizzabile } from "@/lib/bottega";
 import { Documento } from "@/componenti/Documento";
 
 export const metadata: Metadata = { title: "Informativa sulla privacy", alternates: { canonical: "/privacy" } };
@@ -34,7 +34,7 @@ export default function Pagina() {
       <p>Il carrello, il testo del biglietto e la scelta sui cookie restano invece nella memoria del tuo browser.</p>
 
       <h2>Per quanto tempo</h2>
-      <p>I dati degli ordini si conservano per il tempo richiesto dalle norme fiscali. Tempi esatti: [DA CONFERMARE]. L’iscrizione alla newsletter dura finché non chiedi di toglierla.</p>
+      <p>I dati degli ordini si conservano per il tempo richiesto dalle norme fiscali. {!indicizzabile() && "Tempi esatti: [DA CONFERMARE]. "}L’iscrizione alla newsletter dura finché non chiedi di toglierla.</p>
 
       <h2>Newsletter</h2>
       <p>Se ti iscrivi usiamo la tua email solo per le novità della bottega. Per non riceverla più rispondi a una delle nostre email o scrivi a <a href={`mailto:${BOTTEGA.email}`}>{BOTTEGA.email}</a>.</p>

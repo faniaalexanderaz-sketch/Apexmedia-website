@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
+      // la tavola di stile è materiale di lavoro: non si vede sul dominio vero
+      ...(indicizzabile ? [{ source: "/stile/:resto*", destination: "/", permanent: false }] : []),
       // Vecchi indirizzi delle composizioni: prodotto.html?p=<identificativo>. I parametri delle campagne restano attaccati.
       ...Object.entries(indirizzi as Record<string, string>).map(([id, slug]) => ({
         source: "/prodotto.html", has: [{ type: "query" as const, key: "p", value: id }], destination: `/composizioni/${slug}`, permanent: true,

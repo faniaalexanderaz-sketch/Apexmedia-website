@@ -3,9 +3,9 @@
    Si entra con un link mandato all'email usata per ordinare. Niente
    password da ricordare o da custodire. Il link vale 30 minuti, la
    sessione 30 giorni, in un cookie che il browser non può leggere
-   da script (HttpOnly). Tutto è firmato con ACCOUNT_SECRET, una
-   variabile dedicata su Vercel: se manca, l'area clienti resta
-   spenta e si usa «Segui il tuo ordine».
+   da script (HttpOnly). Tutto è firmato con ACCOUNT_SECRET, se
+   c'è, altrimenti con una chiave ricavata da quella del database.
+   Senza database l'area clienti resta spenta.
    L'area mostra solo numero, stato, data, articoli e totale degli
    ordini di quell'email: mai indirizzi, telefoni o biglietti.
    ============================================================= */
@@ -23,7 +23,11 @@ const GIORNI_SESSIONE = 30;
 
 function segreto() {
   var s = String(process.env.ACCOUNT_SECRET || '');
-  return s.length >= 24 ? s : null;
+  if (s.length >= 24) return s;
+  // senza variabile dedicata la chiave si ricava da quella del database,
+  // che è già segreta e resta sul server: non si può risalire all'originale
+  var db = String(process.env.DATABASE_URL || '');
+  return db ? crypto.createHmac('sha256', db).update('afc-area-clienti-v1').digest('hex') : null;
 }
 function firma(testo) {
   return crypto.createHmac('sha256', segreto()).update(testo).digest('base64url');

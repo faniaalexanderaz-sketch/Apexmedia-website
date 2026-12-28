@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BOTTEGA } from "@/lib/bottega";
+import { BOTTEGA, indicizzabile } from "@/lib/bottega";
 import { Documento } from "@/componenti/Documento";
 
 export const metadata: Metadata = { title: "Condizioni di vendita", alternates: { canonical: "/termini" } };
@@ -11,7 +11,7 @@ export default function Pagina() {
       verifica="Testo adeguato al nuovo sito: reso gratuito, contrassegno e ritiro in bottega. Prima di pubblicarlo sul dominio vero va fatto leggere a un consulente."
     >
       <h2>Chi vende</h2>
-      <p>{BOTTEGA.nome}, {BOTTEGA.via}, {BOTTEGA.citta}, P.IVA {BOTTEGA.partitaIva}. Ragione sociale, numero REA e PEC: [DA CONFERMARE]. Contatti: <a href={`mailto:${BOTTEGA.email}`}>{BOTTEGA.email}</a>, {BOTTEGA.telefono}.</p>
+      <p>{BOTTEGA.nome}, {BOTTEGA.via}, {BOTTEGA.citta}, P.IVA {BOTTEGA.partitaIva}. {!indicizzabile() && "Ragione sociale, numero REA e PEC: [DA CONFERMARE]. "}Contatti: <a href={`mailto:${BOTTEGA.email}`}>{BOTTEGA.email}</a>, {BOTTEGA.telefono}.</p>
 
       <h2>Prezzi e pagamento</h2>
       <p>I prezzi indicati sul sito sono in euro e comprensivi di IVA. Il pagamento avviene online al momento dell’ordine, con carta di credito o di debito, Apple Pay o Google Pay: l’ordine si considera confermato solo dopo il pagamento andato a buon fine. In alternativa puoi pagare in contrassegno, al corriere alla consegna, con un supplemento di 15,00&nbsp;€ che comprende la spedizione.</p>
