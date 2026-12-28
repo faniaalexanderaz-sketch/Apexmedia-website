@@ -8,8 +8,9 @@ il titolare non dà il via libera.
 
 **Fase 2 costruita, in anteprima.** Tutto il sito è rifatto (home, catalogo, scheda prodotto, carrello,
 pagamento, conferma, tracciamento, area clienti, su misura, pagine legali) e pubblicato solo in anteprima.
-Il dominio vero serve ancora il sito vecchio. Mancano: l'acquisto di prova (servono chiave Stripe di prova e
-database di prova nel progetto di anteprima), le risposte ai dati `[DA CONFERMARE]` e il via libera al cambio.
+**Online su anticafioreriadelcentro.it dal 28/12/2026** (progetto Vercel `apexmedia-website`, root directory
+`antica-fioreria`). Ritorno al sito vecchio: rollback a `dpl_4rnYxH9RAXYFBrkWEoW5DWLqKSwL`. Mancano: un ordine
+completo pagato di prova, le risposte ai dati `[DA CONFERMARE]` e la verifica dei testi legali.
 
 Scelte fatte (il titolare ha dato il via libera senza cambiarle): titoli Boska, niente neve (restano le luci
 a Natale), Next.js, biglietto in omaggio tutto l'anno, reso gratuito entro 14 giorni, contrassegno e aggiunte
@@ -19,7 +20,7 @@ Regole fisse del brief:
 
 - Non cambiare e non mostrare le chiavi di pagamento. Non passare da modalità di prova a modalità reale.
 - Database solo Postgres dallo Storage di Vercel. Niente Supabase.
-- Si pubblica solo in anteprima, mai sul dominio vero senza via libera.
+- Prima l'anteprima, poi il dominio vero.
 - Mai inventare un dato: dove manca si scrive `[DA CONFERMARE]`.
 - Mai rigenerare un prodotto con l'AI né modificarne forma, vaso o fiori.
 - Niente pannello di amministrazione nuovo. L'assistente automatico è tolto dalla vista, il codice resta in
@@ -54,7 +55,7 @@ sono attivi. Per l'acquisto di prova servono, **solo in questo progetto**:
 | `DATABASE_URL` | Postgres di prova creato dallo Storage di Vercel, non quello del sito vero |
 | `SENDGRID_API_KEY`, `SENDGRID_FROM`, `SENDGRID_FROM_NOME` | email di conferma |
 | `EMAIL_BOTTEGA` | dove arriva l'avviso a ogni ordine (se manca: info@anticafioreriadelcentro.it) |
-| `ACCOUNT_SECRET` | almeno 24 caratteri a caso: firma i link di accesso all'area clienti |
+| `ACCOUNT_SECRET` | facoltativa, almeno 24 caratteri a caso (senza, si ricava da `DATABASE_URL`): firma i link di accesso all'area clienti |
 | `ADMIN_PASSWORD` | accesso al pannello della bottega (`/admin.html`) |
 
 ## Sicurezza dei pagamenti

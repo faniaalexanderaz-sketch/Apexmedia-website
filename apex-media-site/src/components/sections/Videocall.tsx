@@ -6,7 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { site } from "@/data/site";
 import { festivo } from "@/lib/festivi";
-import { inviaRichiesta, telefonoValido } from "@/lib/richiesta";
+import { inviaConRisposta, inviaRichiesta, telefonoValido } from "@/lib/richiesta";
 import { track } from "@/lib/track";
 import {
   DURATA,
@@ -78,7 +78,8 @@ export function Videocall() {
   const [attivita, setAttivita] = useState("");
   const [telefono, setTelefono] = useState("");
   const [errore, setErrore] = useState("");
-  const [inviata, setInviata] = useState(false);
+  const [inviata, setInviata] = useState<false | "whatsapp" | "ricontatto">(false);
+  const [invio, setInvio] = useState(false);
   const titolo = useRef<HTMLHeadingElement>(null);
   const toccato = useRef(false);
 
@@ -131,34 +132,63 @@ export function Videocall() {
   ].join(" ");
   const linkWhatsapp = `${site.whatsappUrl}?text=${encodeURIComponent(testo)}`;
 
-  const invia = (ev: MouseEvent<HTMLAnchorElement>) => {
-    if (nome.trim().length < 2) {
-      ev.preventDefault();
-      return setErrore("Scrivi il tuo nome.");
-    }
-    if (attivita.trim().length < 2) {
-      ev.preventDefault();
-      return setErrore("Scrivi che attività hai.");
-    }
-    if (!telefonoValido(telefono)) {
-      ev.preventDefault();
-      return setErrore("Controlla il numero, oppure lascialo vuoto.");
-    }
-    setErrore("");
-    inviaRichiesta({
-      nome,
-      attivita,
-      telefono,
-      messaggio: `Serve: ${brevi.join(", ")}.`,
-      videochiamata: { giorno, ora: orario, mezzo: nomeMezzo },
-    });
+  const manca = () =>
+    nome.trim().length < 2
+      ? "Scrivi il tuo nome."
+      : attivita.trim().length < 2
+        ? "Scrivi che attività hai."
+        : "";
+  const richiesta = (nota = "") => ({
+    nome,
+    attivita,
+    telefono,
+    messaggio: `${nota}Serve: ${brevi.join(", ")}.`,
+    videochiamata: { giorno, ora: orario, mezzo: nomeMezzo },
+  });
+  const segna = (contatto: string) =>
     track("videochiamata_prenotata", {
       esigenze: esigenze.join(","),
       mezzo,
       orario,
+      contatto,
     });
+
+  // Senza WhatsApp: serve il numero e si aspetta la conferma del gestionale
+  const ricontattami = async () => {
+    if (invio) return;
+    if (manca()) return setErrore(manca());
+    if (!telefono.trim() || !telefonoValido(telefono)) {
+      document.getElementById(`${uid}-telefono`)?.focus();
+      return setErrore("Scrivi il tuo numero: ti ricontattiamo lì.");
+    }
+    setErrore("");
+    setInvio(true);
+    const ok = await inviaConRisposta(richiesta("Vuole essere ricontattato al telefono. "));
+    setInvio(false);
+    if (!ok)
+      return setErrore(
+        `Non siamo riusciti a inviare la richiesta. Riprova, oppure chiamaci al ${site.whatsappDisplay}.`,
+      );
+    segna("ricontatto");
+    track("form_submit", { tipo: "ricontatto", posizione: "videochiamata" });
+    setInviata("ricontatto");
+  };
+
+  const invia = (ev: MouseEvent<HTMLAnchorElement>) => {
+    const no =
+      manca() ||
+      (telefonoValido(telefono)
+        ? ""
+        : "Controlla il numero, oppure lascialo vuoto.");
+    if (no) {
+      ev.preventDefault();
+      return setErrore(no);
+    }
+    setErrore("");
+    inviaRichiesta(richiesta());
+    segna("whatsapp");
     // Il link si apre; la schermata "Fatto" arriva un attimo dopo, senza bloccare il tocco
-    window.setTimeout(() => setInviata(true), 300);
+    window.setTimeout(() => setInviata("whatsapp"), 300);
   };
 
   const passi = ["Di cosa hai bisogno", "Quando ti va bene", "Chi sei"];
@@ -226,22 +256,32 @@ export function Videocall() {
                   >
                     Fatto, {nome.trim().split(" ")[0]}!
                   </h3>
-                  <p className="mt-4 text-[17px] leading-snug">
-                    Invia il messaggio che si è aperto su WhatsApp: ti
-                    confermiamo l&apos;orario di <strong>{quando}</strong> entro
-                    24 ore e ti mandiamo il link.
-                  </p>
+                  {inviata === "ricontatto" ? (
+                    <p className="mt-4 text-[17px] leading-snug">
+                      Ti ricontattiamo noi al <strong>{telefono.trim()}</strong>{" "}
+                      entro 24 ore per confermare <strong>{quando}</strong>. Non
+                      devi fare altro.
+                    </p>
+                  ) : (
+                    <p className="mt-4 text-[17px] leading-snug">
+                      Invia il messaggio che si è aperto su WhatsApp: ti
+                      confermiamo l&apos;orario di <strong>{quando}</strong>{" "}
+                      entro 24 ore e ti mandiamo il link.
+                    </p>
+                  )}
                   <div className="mt-6 flex flex-wrap gap-3">
-                    <a
-                      href={linkWhatsapp}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="pf-tasto bg-prato text-ink"
-                      data-track="click_whatsapp"
-                      data-track-posizione="videochiamata-fatto"
-                    >
-                      <WhatsAppIcon /> Non si è aperto? Tocca qui
-                    </a>
+                    {inviata === "whatsapp" && (
+                      <a
+                        href={linkWhatsapp}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="pf-tasto bg-prato text-ink"
+                        data-track="click_whatsapp"
+                        data-track-posizione="videochiamata-fatto"
+                      >
+                        <WhatsAppIcon /> Non si è aperto? Tocca qui
+                      </a>
+                    )}
                     <button
                       type="button"
                       onClick={() => {
@@ -305,7 +345,7 @@ export function Videocall() {
                     Quando ti va bene?
                   </h3>
                   <p className="mt-2 text-[15px] text-ink/65">
-                    Scegli un orario: te lo confermiamo noi su WhatsApp.
+                    Scegli un orario: te lo confermiamo noi.
                   </p>
                   <div
                     role="group"
@@ -419,7 +459,7 @@ export function Videocall() {
                       htmlFor={`${uid}-telefono`}
                     >
                       <span className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink/60">
-                        Il tuo telefono (facoltativo)
+                        Il tuo telefono (serve se vuoi essere ricontattato)
                       </span>
                       <input
                         id={`${uid}-telefono`}
@@ -445,11 +485,20 @@ export function Videocall() {
                       <WhatsAppIcon size={24} />
                       Prenota su WhatsApp <span aria-hidden="true">→</span>
                     </a>
+                    <button
+                      type="button"
+                      onClick={ricontattami}
+                      aria-disabled={invio}
+                      className="inline-flex min-h-16 items-center border-2 border-ink bg-white px-6 font-display text-[20px] uppercase leading-none text-ink transition-transform hover:-translate-y-0.5 sm:text-[22px]"
+                    >
+                      {invio ? "Invio in corso" : "Ricontattatemi voi"}
+                    </button>
                     <Indietro onClick={() => vai(1)} />
                   </div>
                   <p className="mt-4 text-[14px] text-ink/60">
-                    Si apre WhatsApp con la richiesta già scritta. Arriva anche
-                    a noi e la usiamo solo per risponderti:{" "}
+                    Con WhatsApp si apre la richiesta già scritta. Se preferisci,
+                    lasci il numero e ti chiamiamo noi. Usiamo i dati solo per
+                    risponderti:{" "}
                     <Link href="/privacy" className="underline">
                       privacy
                     </Link>
@@ -544,7 +593,8 @@ export function Videocall() {
             href={`${site.whatsappUrl}?text=${encodeURIComponent("Ciao Apex, vorrei fissare una videochiamata.")}`}
             target="_blank"
             rel="noopener noreferrer"
-            data-track="click_whatsapp"
+            data-scelta-contatto
+            data-track="click_cta"
             data-track-posizione="videochiamata"
             className="inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-2 underline-offset-4"
           >

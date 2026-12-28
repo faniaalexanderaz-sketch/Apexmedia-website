@@ -45,14 +45,14 @@ export default function PrivacyPage() {
                 <section>
                   <h2 className="font-display text-[22px] font-bold tracking-tight text-ink">Quali dati raccogliamo</h2>
                   <p className="mt-2">
-                    Quando invii il modulo dei contatti o prenoti la videochiamata riceviamo quello che hai scritto o
+                    Quando invii il modulo dei contatti, prenoti la videochiamata o chiedi di essere ricontattato riceviamo quello che hai scritto o
                     scelto: nome, attività, di cosa hai bisogno, budget, messaggio, giorno e ora e, se lo lasci, il telefono. I dati arrivano nel gestionale di Apex Media, ospitato
                     da Vercel e Neon, che li trattano per nostro conto. Li usiamo solo per risponderti e prepararti una
                     proposta, su tua richiesta (art. 6, par. 1, lett. b del GDPR). Non li usiamo per mandarti pubblicità
                     e non li vendiamo.
                   </p>
                   <p className="mt-2">
-                    Si apre anche un messaggio già scritto nella tua app WhatsApp: se lo invii, per quel messaggio
+                    Se scegli WhatsApp si apre anche un messaggio già scritto nella tua app: se lo invii, per quel messaggio
                     vale l’informativa di WhatsApp.
                   </p>
                   <p className="mt-2">

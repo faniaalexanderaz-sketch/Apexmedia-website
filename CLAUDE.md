@@ -212,17 +212,17 @@ sito `noindex`. Progetto Vercel `credito-cittadella` (root directory `credito-ci
 
 ## Antica Fioreria del Centro, rifacimento (`antica-fioreria/`)
 
-Cliente vero: bottega di Alessandria, composizioni di fiori artificiali fatte a mano, e-commerce su
-anticafioreriadelcentro.it. Il sito in produzione è in `fioreria/` (progetto Vercel `apexmedia-website`, HTML
-statico + `api/` con Stripe, Neon, SendGrid): NON toccarlo e NON pubblicare su quel progetto senza via libera.
-Il rifacimento vive in `antica-fioreria/`: leggi `antica-fioreria/README.md` prima di toccarlo. Stato al
-28/12/2026: fase 2 costruita e pubblicata solo in anteprima (Next.js 16, CSS puro, niente GSAP): home, catalogo,
-scheda prodotto, carrello a pannello, pagamento (Stripe o contrassegno, ritiro in bottega), conferma,
-tracciamento, area clienti con link via email, su misura → WhatsApp, pagine legali. Manca l'acquisto di prova
-(servono chiave Stripe di PROVA e Postgres di prova nel progetto di anteprima) e il via libera al dominio vero.
+Cliente vero: bottega di Alessandria, composizioni di fiori artificiali fatte a mano. Dal 28/12/2026 il rifacimento è
+ONLINE su anticafioreriadelcentro.it: progetto Vercel `apexmedia-website` (root directory `antica-fioreria`, Next.js),
+con chiave Stripe REALE e database vero. Leggi `antica-fioreria/README.md` prima di toccarlo. Il sito vecchio resta in
+`fioreria/` (non più pubblicato); per tornare indietro: rollback a `dpl_4rnYxH9RAXYFBrkWEoW5DWLqKSwL`. Le prove si fanno
+sull'anteprima, poi `create_deployment` su `apexmedia-website`. Mai ordini di prova sul dominio vero. Un ordine completo
+pagato non è ancora stato provato. CSS puro, niente GSAP: home, catalogo, scheda prodotto, carrello a pannello, pagamento
+(Stripe o contrassegno, ritiro in bottega), conferma, tracciamento, area clienti con link via email, su misura →
+WhatsApp, pagine legali. I segnaposto `[DA CONFERMARE]` si vedono solo in anteprima.
 Regole del brief: mai cambiare o mostrare le chiavi di pagamento, mai passare da prova a reale (il codice rifiuta
 una chiave reale fuori dal dominio vero, `server/_ambiente.js`), database solo Postgres dallo Storage di Vercel
-(niente Supabase), solo anteprima e mai il dominio vero, mai inventare dati (`[DA CONFERMARE]`), mai rigenerare o
+(niente Supabase), mai inventare dati (`[DA CONFERMARE]`), mai rigenerare o
 ritoccare un prodotto con l'AI, niente pannello di amministrazione nuovo (quello vecchio è copiato in
 `public/gestione/`), assistente automatico tolto dalla vista (`server/assistente.js` senza indirizzo). Catalogo
 SOLO in `catalogo/prodotti.js` (nomi, prezzi, id invariati), dati della bottega in `src/lib/bottega.ts`, stagioni
@@ -322,6 +322,13 @@ Come lavorare con il titolare:
   design originali che danno la stessa sensazione.
 - Il controllo Netlify `dulcet-raindrop` fallisce da prima dello Studio: non
   blocca il merge.
+
+### Contatti di infoapex.eu (dicembre 2026)
+
+Ogni link WhatsApp generico ha `data-scelta-contatto` e apre `SceltaContatto.tsx` (nel footer): WhatsApp oppure
+"Oppure ti ricontattiamo noi" con nome e telefono (`Ricontatto.tsx`). Videochiamata e modulo contatti hanno il secondo tasto
+"Ricontattatemi voi" (telefono obbligatorio). Tutto arriva nel gestionale con "Vuole essere ricontattato al
+telefono" (`inviaConRisposta` in `lib/richiesta.ts` aspetta la conferma). Nuovo link WhatsApp = metti l'attributo.
 
 ### Grafica dello Studio (fatto a novembre 2026)
 

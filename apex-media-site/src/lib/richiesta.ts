@@ -28,3 +28,13 @@ export function inviaRichiesta(r: Richiesta) {
     /* il modulo non deve mai bloccarsi */
   }
 }
+
+/** Come sopra, ma aspetta la conferma del gestionale: serve quando WhatsApp non si apre e questa è l'unica strada. */
+export async function inviaConRisposta(r: Richiesta): Promise<boolean> {
+  try {
+    const risposta = await fetch(GESTIONALE, { method: "POST", body: JSON.stringify(r), credentials: "omit", signal: AbortSignal.timeout(15000) });
+    return risposta.ok;
+  } catch {
+    return false;
+  }
+}

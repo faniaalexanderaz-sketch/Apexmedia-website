@@ -196,7 +196,8 @@ export function Nav() {
           <a
             href={site.whatsappUrl}
             className="inline-flex items-center gap-2 text-[17px] font-medium text-ink"
-            data-track="click_whatsapp"
+            data-scelta-contatto
+            data-track="click_cta"
             data-track-posizione="nav"
           >
             <WhatsAppIcon /> {site.whatsappDisplay}

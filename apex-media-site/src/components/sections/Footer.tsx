@@ -2,6 +2,7 @@ import Link from "next/link";
 import { TricolorStripe } from "@/components/ui/TricolorStripe";
 import { Container } from "@/components/ui/Container";
 import { FooterWordmark } from "@/components/ui/FooterWordmark";
+import { SceltaContatto } from "@/components/SceltaContatto";
 import { navLinks, site } from "@/data/site";
 
 export function Footer() {
@@ -24,7 +25,8 @@ export function Footer() {
               <a
                 href={site.whatsappUrl}
                 className="u-draw hover:text-ink"
-                data-track="click_whatsapp"
+                data-scelta-contatto
+                data-track="click_cta"
                 data-track-posizione="footer"
               >
                 WhatsApp
@@ -63,6 +65,7 @@ export function Footer() {
           </p>
         </div>
       </Container>
+      <SceltaContatto />
     </footer>
   );
 }

@@ -32,8 +32,9 @@ export function MobileCtaBar() {
         </Button>
         <a
           href={site.whatsappUrl}
-          aria-label="Scrivici su WhatsApp"
-          data-track="click_whatsapp"
+          aria-label="Scrivici su WhatsApp o fatti ricontattare"
+          data-scelta-contatto
+          data-track="click_cta"
           data-track-posizione="barra-mobile"
           className="inline-flex size-12 shrink-0 items-center justify-center rounded-sm border border-ink text-ink"
         >
