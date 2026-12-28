@@ -12,6 +12,8 @@ const ff = (...a) => execFileSync("ffmpeg", ["-v", "error", "-y", ...a]);
 const F = (n) => path.join(OUT, "file", n);
 const misura = (f) => { const p = JSON.parse(execFileSync("ffprobe", ["-v", "error", "-show_entries", "stream=codec_type,width,height:format=duration", "-of", "json", f]).toString()); const v = p.streams.find((s) => s.codec_type === "video"); return { w: v?.width, h: v?.height, audio: p.streams.some((s) => s.codec_type === "audio"), durata: Number(p.format.duration) }; };
 const IDEA = "due palestre nella stessa via, una ha la fila, l'altra è vuota, perché?";
+// PROVA_LUNGA=1: un reel da 20 secondi con 20 scene, per misurare i tempi veri su questo computer
+const LUNGA = process.env["PROVA_LUNGA"] === "1";
 
 // ---------- la regia che "scrive" il finto Claude, con le clip che trova nel messaggio ----------
 function regia(messaggio, diversa) {
@@ -28,6 +30,30 @@ function regia(messaggio, diversa) {
       { voce: "Come si fanno trovare.", modello: "telefono", clip: L[1], fondo: "accento", esci: "sale" },
       { voce: "Foto chiare, risposte veloci.", modello: "lista_che_cresce", clip: P[1], fondo: "carta", esci: "" },
       { voce: "E la fila arriva.", modello: "oggetto_gigante", clip: O[0], grande: "fila", fondo: "inchiostro", esci: "frusta" },
+    ] };
+  if (LUNGA) return { musica: brano, chiusura: "Fatti trovare.",
+    nuove: nuove ? [{ id: "n1", tipo: "persona", descrizione: "ragazza in tuta che alza le spalle", richiesta: "a young woman in gym clothes shrugging, confused" }, { id: "n2", tipo: "luogo", descrizione: "palestra vuota di sera", richiesta: "an empty gym at night, nobody inside" }] : [],
+    scene: [
+      { voce: "Due palestre.", modello: "cerchio_testo_dietro", clip: P[0], grande: "palestre", fondo: "carta", esci: "frusta" },
+      { voce: "Stessa via.", modello: "primo_piano_testo_dietro", clip: P[1], grande: "via", fondo: "accento", esci: "" },
+      { voce: "Stessi attrezzi.", modello: "oggetto_gigante", clip: O[0], grande: "attrezzi", fondo: "inchiostro", esci: "frusta" },
+      { voce: "Stesso prezzo.", modello: "cerchio_testo_dietro", clip: P[2], grande: "prezzo", fondo: "carta", esci: "" },
+      { voce: "Una ha la fila. L'altra è vuota.", modello: "confronto", clip: L[0], clip2: L[1], fondo: "inchiostro", esci: "zoom" },
+      { voce: "Perché?", modello: "parola_luminosa", clip: nuove ? "n1" : P[0], grande: "perché", fondo: "inchiostro", esci: "", forte: true, silenzio: true },
+      { voce: "Guarda il telefono.", modello: "telefono", clip: L[0], fondo: "accento", esci: "sale" },
+      { voce: "Chi cerca una palestra.", modello: "clip_piena", clip: nuove ? "n2" : L[1], fondo: "inchiostro", esci: "" },
+      { voce: "Apre le foto.", modello: "primo_piano_testo_dietro", clip: P[1], grande: "foto", fondo: "carta", esci: "frusta" },
+      { voce: "Buie? Scorre.", modello: "lista_che_cresce", clip: P[2], fondo: "accento", esci: "" },
+      { voce: "Nessuna risposta? Scorre.", modello: "griglia", clips: [P[0], P[1], P[2]], fondo: "inchiostro", esci: "zoom" },
+      { voce: "Orari vecchi? Scorre.", modello: "luogo_testo_in_mezzo", clip: P[0], luogo: L[1], grande: "scorre", fondo: "inchiostro", esci: "" },
+      { voce: "E trova l'altra.", modello: "cerchio_testo_dietro", clip: P[1], grande: "altra", fondo: "carta", esci: "frusta" },
+      { voce: "Foto chiare.", modello: "telefono", clip: L[1], fondo: "accento", esci: "" },
+      { voce: "Risposte veloci.", modello: "primo_piano_testo_dietro", clip: P[2], grande: "veloci", fondo: "inchiostro", esci: "sale" },
+      { voce: "Prova gratis.", modello: "oggetto_gigante", clip: O[0], grande: "gratis", fondo: "carta", esci: "" },
+      { voce: "Un clic.", modello: "parola_luminosa", clip: P[0], grande: "clic", fondo: "inchiostro", esci: "frusta" },
+      { voce: "Ed è in fila.", modello: "clip_piena", clip: L[0], fondo: "inchiostro", esci: "" },
+      { voce: "Non vince la migliore.", modello: "cerchio_testo_dietro", clip: P[1], grande: "migliore", fondo: "accento", esci: "" },
+      { voce: "Vince chi si fa trovare.", modello: "primo_piano_testo_dietro", clip: P[2], grande: "trovare", fondo: "carta", esci: "frusta" },
     ] };
   return { musica: brano, chiusura: "Fatti scegliere.",
     nuove: nuove ? [{ id: "n1", tipo: "persona", descrizione: "ragazza in tuta che alza le spalle", richiesta: "a young woman in gym clothes shrugging, confused" }, { id: "n2", tipo: "luogo", descrizione: "palestra vuota di sera", richiesta: "an empty gym at night, nobody inside" }] : [],
@@ -53,7 +79,7 @@ function regia(messaggio, diversa) {
   ff("-f", "lavfi", "-i", "testsrc2=s=720x1280:r=24:d=3", "-pix_fmt", "yuv420p", F("sala-piena.mp4"));
   ff("-f", "lavfi", "-i", "smptebars=s=720x1280:r=24:d=3", "-pix_fmt", "yuv420p", F("sala-vuota.mp4"));
   ff("-f", "lavfi", "-i", "color=c=0x00FF00:s=720x1280:r=24:d=3", "-vf", "drawbox=x=220+60*sin(t*4):y=300:w=300:h=860:color=purple:t=fill", "-pix_fmt", "yuv420p", F("generata.mp4"));
-  ff("-f", "lavfi", "-i", "sine=f=220:d=10.2", "-af", "volume='if(lt(mod(t,0.85),0.6),1,0)':eval=frame", F("voce.wav"));
+  ff("-f", "lavfi", "-i", `sine=f=220:d=${LUNGA ? 18.7 : 10.2}`, "-af", "volume='if(lt(mod(t,0.85),0.6),1,0)':eval=frame", F("voce.wav"));
   ff("-f", "lavfi", "-i", "sine=f=110:d=20", F("musica.mp3"));
   fs.writeFileSync(F("nota.txt"), "non è un video");
   const prima = fs.statSync(F("mario.mp4")).mtimeMs;
@@ -131,7 +157,7 @@ function regia(messaggio, diversa) {
 
   // ---------- 3. idea -> costo -> un clic -> reel ----------
   await w.fill("#campo-idea", IDEA);
-  await w.click('.crea-idea fieldset:nth-of-type(1) .pasticca:has-text("15 secondi")');
+  await w.click(`.crea-idea fieldset:nth-of-type(1) .pasticca:has-text("${LUNGA ? 20 : 15} secondi")`);
   await w.click('[data-prova="crea-il-video"]');
   await fase("costo", 120000);
   const s1 = await stato();
@@ -155,7 +181,7 @@ function regia(messaggio, diversa) {
   c("ha speso solo quello mostrato: 1 voce + 2 clip", finto.st.generazioni === 3, String(finto.st.generazioni));
   c("la clip rifiutata non ferma il reel e viene detto: al suo posto una clip vera, non una grafica", s2.avvisi.some((a) => /clip non è stata generata/.test(a) && /rifiutato/.test(a) && /non una grafica/.test(a)), s2.avvisi.join(" | "));
   c("la clip generata resta in archivio per i prossimi video", s2.clip.length === 7 && s2.clip.filter((x) => x.origine === "generata").length === 1);
-  c("il reel ha 12 scene (chiusura compresa) con almeno 6 modelli diversi", s2.video.scene === 12 && s2.video.modelli >= 6, `${s2.video?.scene} scene, ${s2.video?.modelli} modelli`);
+  c(`il reel ha ${LUNGA ? "almeno 18" : "12"} scene (chiusura compresa) con almeno 6 modelli diversi`, (LUNGA ? s2.video.scene >= 18 : s2.video.scene === 12) && s2.video.modelli >= 6, `${Math.round(s2.video?.durata)} secondi, ${s2.video?.scene} scene, ${s2.video?.modelli} modelli`);
   const ant = misura(path.join(lavoro, "anteprima.mp4"));
   c("anteprima a 540x960 con l'audio", ant.w === 540 && ant.h === 960 && ant.audio, JSON.stringify(ant));
   await w.waitForFunction(() => { const v = document.querySelector('[data-prova="video-fatto"]'); return v && v.readyState >= 2 && v.videoWidth > 0; }, null, { timeout: 30000 });
@@ -188,6 +214,7 @@ function regia(messaggio, diversa) {
   s4 = await stato();
   c("«cambia la parola grande»: si ridisegna solo la scena toccata (una in anteprima, una nel finale)", pezzi() - prima4 === 2 && finto.st.generazioni === gen, `scene nuove: ${pezzi() - prima4}, modifica in ${s4.tempi.cambio} s`);
   console.log(`     tempi dopo la modifica: ${JSON.stringify(s4.tempi)}`);
+  console.log(`MISURE ${JSON.stringify({ computer: `${require("node:os").cpus()[0].model.trim()} × ${require("node:os").cpus().length}`, secondiDiVideo: Math.round(s3.video.durata * 10) / 10, scene: s3.video.scene, anteprima540: s3.tempi.anteprima, finale1080: s3.tempi.finale, cambioDiUnaScena: s4.tempi.cambio, finaleDopoIlCambio: s4.tempi.finale })}`);
 
   // ---------- 5. Scarica ----------
   await w.click('[data-prova="scarica"]');

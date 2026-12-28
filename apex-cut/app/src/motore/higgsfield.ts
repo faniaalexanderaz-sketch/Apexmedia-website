@@ -185,14 +185,14 @@ export class Higgsfield {
       try {
         await cliente.connect(trasporto);
         this.client = cliente;       // c'erano gia' gettoni validi
+        await this.dopoCollegamento();
       } catch (e) {
         if (!(e instanceof UnauthorizedError)) throw e;
         await trasporto.finishAuth(await codice);
         delete this.segreti.verifier; delete this.segreti.stato;
         this.consegna();
-        await this.apriSessione();
+        await this.apriSessione();         // legge anche strumenti e saldo: una volta sola
       }
-      if (this.client) await this.dopoCollegamento();
     } catch (e) {
       this.fallito(e);
     } finally {
@@ -221,13 +221,16 @@ export class Higgsfield {
 
   /** Legge dal server l'elenco vero degli strumenti con i loro schemi, poi il saldo. */
   private async dopoCollegamento(): Promise<void> {
-    this.strumenti.clear();
+    // l'elenco si sostituisce tutto insieme: mentre lo rileggo, chi chiede uno strumento trova ancora quello di prima
+    const letti: [string, unknown][] = [];
     let cursore: string | undefined;
     do {
       const r = await this.client!.listTools(cursore ? { cursor: cursore } : {});
-      for (const t of r.tools) this.strumenti.set(t.name, t.inputSchema);
+      for (const t of r.tools) letti.push([t.name, t.inputSchema]);
       cursore = r.nextCursor;
     } while (cursore);
+    this.strumenti.clear();
+    for (const [nome, schema] of letti) this.strumenti.set(nome, schema);
     this.fase = "collegato"; this.errore = null;
     await this.leggiSaldo();
     void this.recupera();

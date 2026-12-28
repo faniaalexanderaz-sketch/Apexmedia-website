@@ -198,7 +198,7 @@ export class Crea {
   private async caricaVoci(): Promise<void> {
     if (this.caricando || Date.now() - this.ultimaProva < 30_000) return;
     this.caricando = true; this.ultimaProva = Date.now();
-    try { this.elencoVoci = await this.op.higgsfield.voci(); this.pubblica(true); } catch { /* si riprova alla prossima richiesta */ } finally { this.caricando = false; }
+    try { this.elencoVoci = await this.op.higgsfield.voci(); this.pubblica(true); } catch { this.ultimaProva = Date.now() - 26_000; /* si riprova tra qualche secondo */ } finally { this.caricando = false; }
   }
 
   private salva(): void {

@@ -55,11 +55,24 @@ jobs:
         run: npm run app
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - name: Python e ffmpeg dentro l'app costruita
+        run: |
+          APP="$(ls -d dist/mac*/*.app | head -1)"
+          R="$APP/Contents/Resources/risorse"
+          "$R/python/bin/python3" -I -c "import cv2, numpy, scipy, PIL; print('python dentro l app:', cv2.__version__)"
+          "$R/bin/ffmpeg" -version | head -1
+          test -f "$R/film/reel.py" && test -f "$R/film/stile.py" && test -f "$R/font/inter-tight-extrabold.ttf"
+          PATH="$R/bin:$PATH" node strumenti/prova-stile.cjs "$R/python/bin/python3" "$RUNNER_TEMP/prova-stile-app"
       - name: L'app si apre su un Mac vero
         continue-on-error: true
         run: |
           npm install --no-save playwright
           PATH="$PWD/risorse/bin:$PATH" node strumenti/prova-reel.cjs "$RUNNER_TEMP/prova-reel" 2>&1 | tee "$RUNNER_TEMP/prova-reel.txt"
+      - name: Dall'idea al reel su un Mac vero, coi tempi
+        continue-on-error: true
+        run: |
+          PROVA_LUNGA=1 PATH="$PWD/risorse/bin:$PATH" APEX_CUT_PYTHON="$PWD/risorse/python/bin/python3" node --experimental-strip-types strumenti/prova-crea.cjs "$RUNNER_TEMP/prova-crea" 2>&1 | tee "$RUNNER_TEMP/prova-crea.txt"
+          grep MISURE "$RUNNER_TEMP/prova-crea.txt" >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -67,6 +80,8 @@ jobs:
           path: |
             ${{ runner.temp }}/prova-reel.txt
             ${{ runner.temp }}/prova-reel/*.png
+            ${{ runner.temp }}/prova-crea.txt
+            ${{ runner.temp }}/prova-crea/*.png
           if-no-files-found: ignore
       # niente pagina pubblica: il file resta tra i risultati di questa costruzione (serve l'accesso a GitHub per scaricarlo)
       - uses: actions/upload-artifact@v4

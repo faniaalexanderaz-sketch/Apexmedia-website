@@ -1,8 +1,38 @@
 # Stato di Apex Cut
 
-Aggiornato il 27 dicembre 2026. Se la sessione si interrompe, si riparte da qui.
+Aggiornato il 28 dicembre 2026. Se la sessione si interrompe, si riparte da qui.
 
-## Adesso: priorità qualità dei video + Higgsfield dentro l'app
+## Adesso: «Si rifà il cuore» (PROMPT-RIFACIMENTO.md, versione 0.4.0)
+
+Vale `kit-alex/stile/apex-cut-stile/PROMPT-RIFACIMENTO.md` (fuori da git). Alex ha detto «consegnami l'app funzionante, muoviti»: niente più pause dopo ogni passo.
+
+**Come funziona adesso**
+- L'app si apre su una sola schermata, `renderer/src/Crea.tsx`: «Di cosa parla il video?», durata (15/20/30), voce (uomo/donna), cliente, tasto «Crea il video». Timeline, progetti e pannelli sono dietro «Modifica a mano» (`Inizio.tsx`, non toccati).
+- L'agente non scrive codice: compila la regia (`src/core/regia.ts`, istruzioni in `src/agente/regista.ts`). `sistemaRegia` corregge ogni campo sbagliato, quindi il video non si blocca mai per una regia rotta. 11 modelli più la chiusura, mai lo stesso due volte di fila, mai due fondi uguali di fila, parole scritte = parole dette, numeri solo se sono nell'idea.
+- Percorso in `src/motore/crea.ts`: regia (Claude, ruolo «regia») → conto Higgsfield (voce + clip nuove) → clic su «Genera» → voce e clip → `risorse/film/reel.py` (tempi dalla voce, musica, effetti, −14 LUFS) → anteprima 540x960 → video finale 1080x1920 da solo → Scarica / Cambia qualcosa / Rifai.
+- «Cambia qualcosa»: Claude (ruolo «rapido») risponde solo con i cambi; le scene non toccate non si ridisegnano; se le parole dette non cambiano la voce non si rigenera.
+- Archivio delle clip (`src/motore/clip.ts`, tasto «Le mie clip»): le clip si copiano una volta in `<dati>/clip`, vengono descritte da Claude, e si usano prima di generarne di nuove. Le clip generate restano in archivio. I ritagli restano in `<dati>/crea/lavoro/ritagli`.
+- Crediti: niente parte senza il clic su «Genera»; «Riduci il costo» usa solo l'archivio; soglia sotto cui non chiedere, tetto per video e per mese in «Le mie clip» (di serie: chiede sempre). Le voci pagate restano in `<dati>/crea/voci`: stesso testo e stessa voce non si pagano due volte.
+- Chiusura a metà generazione: alla riapertura «Riprendi» recupera quello che è già pagato, senza rispedire niente.
+
+**Provato (contenitore Linux, 4 processori)**
+- `npx vitest run`: 282 su 282 (25 sulla regia).
+- `node strumenti/prova-crea.cjs` (app vera, Claude e Higgsfield finti): 45 su 45. Con `PROVA_LUNGA=1` fa un reel da 20 secondi e stampa la riga `MISURE`.
+- Tempi misurati qui: reel di 18,4 s con 21 scene: anteprima 28 s, video finale 51 s, cambio di una scena 12 s (più 12 s per rifare il finale), «musica più forte» 6 s.
+- Prove vecchie dopo il cambio di schermata: `prova-app` 28 su 28, `prova-higgsfield` 22 su 22, `prova-reel` 22 su 22.
+- Difetto vero trovato e corretto: dopo «Collega» strumenti e saldo di Higgsfield venivano riletti due volte, e nel mezzo una richiesta (l'elenco delle voci) poteva fallire.
+
+**Non fatto o non provato: da dire ad Alex così com'è**
+- Il disegno gira ancora sul processore (`stile.py`), non sulla scheda grafica (WebGL). I tempi sopra sono veri; quelli su Mac Intel li misura la costruzione (`prova-crea` con `PROVA_LUNGA=1` nel flusso «Apex Cut per Mac»).
+- Whisper non è dentro l'app: i tempi delle parole arrivano dalla voce (pause e sillabe) più il testo noto, in `reel.py`.
+- Claude vero e Higgsfield vero non sono mai stati chiamati dall'app: una clip da 3 secondi costa 3 crediti (preventivo vero), Alex ne ha 12,92. Per «almeno 6 clip generate» servono più crediti; l'app progetta dentro il saldo e usa l'archivio.
+- Nessun controllo a vista delle clip generate (fondo verde davvero piatto, niente loghi) e nessun personaggio coerente tra una clip e l'altra.
+- Passo 6 (video veri dei clienti ritagliati con Vision): non fatto. Le clip dell'archivio devono essere su fondo verde o luoghi a tutto schermo.
+- Se Higgsfield rifiuta una clip, il reel si fa lo stesso con una clip vera dell'archivio e un avviso in chiaro (il prompt diceva «si ferma»: scelta fatta per non buttare voce e clip già pagate).
+- Dettatura: nessun tasto apposta, nel campo funziona la dettatura del Mac.
+
+
+## Prima (27 dicembre): priorità qualità dei video + Higgsfield dentro l'app
 
 Le funzioni nuove sono ferme. Si lavora solo su `PROMPT-QUALITA-APEX-CUT.md` e `AGGIORNAMENTO-HIGGSFIELD-APEX-CUT.md` (copie nel kit e negli allegati di Alex).
 
