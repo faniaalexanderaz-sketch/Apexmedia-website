@@ -1,0 +1,185 @@
+{
+ "agrumi-oro": {
+  "a": 1875,
+  "l": 1400
+ },
+ "anfora-girasoli": {
+  "a": 2304,
+  "l": 1856
+ },
+ "anfora-sole": {
+  "a": 2304,
+  "l": 1856
+ },
+ "autunno-in-tavola": {
+  "a": 1875,
+  "l": 1400,
+  "larghezze": [
+   480,
+   960
+  ]
+ },
+ "bonsai-premium": {
+  "a": 1875,
+  "l": 1400,
+  "larghezze": [
+   480,
+   960
+  ]
+ },
+ "borsa-lavanda": {
+  "a": 1875,
+  "l": 1400
+ },
+ "bosco-di-rose": {
+  "a": 1875,
+  "l": 1400
+ },
+ "brezza-conchiglie": {
+  "a": 1738,
+  "l": 1400
+ },
+ "brocca-maggio": {
+  "a": 1738,
+  "l": 1400
+ },
+ "cappello-fiorito": {
+  "a": 554,
+  "l": 1000,
+  "larghezze": [
+   480,
+   960
+  ]
+ },
+ "casetta-welcome": {
+  "a": 1875,
+  "l": 1400
+ },
+ "cesta-maggio": {
+  "a": 800,
+  "l": 588
+ },
+ "cesta-primavera": {
+  "a": 800,
+  "l": 648
+ },
+ "coroncina-autunno": {
+  "a": 1738,
+  "l": 1400
+ },
+ "cristallo-autunno": {
+  "a": 1875,
+  "l": 1400
+ },
+ "cuore-rose": {
+  "a": 800,
+  "l": 772
+ },
+ "dame-fiorite": {
+  "a": 1875,
+  "l": 1400
+ },
+ "fiamma-tropicale": {
+  "a": 1738,
+  "l": 1400
+ },
+ "gatto-giardiniere": {
+  "a": 800,
+  "l": 701
+ },
+ "girasoli-cannella": {
+  "a": 1875,
+  "l": 1400
+ },
+ "malva-lavanda": {
+  "a": 1875,
+  "l": 1400
+ },
+ "mezzanotte-in-fiore": {
+  "a": 1875,
+  "l": 1400,
+  "larghezze": [
+   480,
+   960
+  ]
+ },
+ "nautilus-ambra": {
+  "a": 1875,
+  "l": 1400,
+  "larghezze": [
+   480,
+   960
+  ]
+ },
+ "nodo-girasoli": {
+  "a": 1738,
+  "l": 1400
+ },
+ "nuvola-di-petali": {
+  "a": 1738,
+  "l": 1400
+ },
+ "orto": {
+  "a": 800,
+  "l": 676
+ },
+ "pannello-verde": {
+  "a": 1045,
+  "l": 1400
+ },
+ "pettirosso-in-fiore": {
+  "a": 1875,
+  "l": 1400
+ },
+ "pinguino-panda": {
+  "a": 1875,
+  "l": 1400
+ },
+ "provenza": {
+  "a": 800,
+  "l": 789,
+  "larghezze": [
+   480
+  ]
+ },
+ "regina-capo": {
+  "a": 1738,
+  "l": 1400,
+  "larghezze": [
+   480,
+   960
+  ]
+ },
+ "scrigno-rose-sapone": {
+  "a": 2304,
+  "l": 1856
+ },
+ "sole-agrumi": {
+  "a": 800,
+  "l": 834
+ },
+ "sole-campagna": {
+  "a": 800,
+  "l": 656
+ },
+ "sonno-angelo": {
+  "a": 1738,
+  "l": 1400
+ },
+ "tiffany": {
+  "a": 800,
+  "l": 836
+ },
+ "trionfo-agrumi": {
+  "a": 2304,
+  "l": 1856
+ },
+ "trittico-di-rose": {
+  "a": 1875,
+  "l": 1400
+ },
+ "zaffiro-lavanda": {
+  "a": 1875,
+  "l": 1400
+ }
+}

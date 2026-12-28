@@ -214,20 +214,29 @@ sito `noindex`. Progetto Vercel `credito-cittadella` (root directory `credito-ci
 
 Cliente vero: bottega di Alessandria, composizioni di fiori artificiali fatte a mano, e-commerce su
 anticafioreriadelcentro.it. Il sito in produzione è in `fioreria/` (progetto Vercel `apexmedia-website`, HTML
-statico + `api/` con Stripe, Neon, SendGrid): NON toccarlo senza via libera. Il rifacimento vive in
-`antica-fioreria/`: leggi `antica-fioreria/README.md` prima di toccarlo. Stato al 28/12/2026: fase 1, solo la
-tavola di stile `/stile` (HTML e CSS puri, niente framework), in attesa del via libera di Alex su carattere dei
-titoli (A Boska, B Mazius Display), neve nell'hero e architettura. Regole del brief: mai cambiare o mostrare le
-chiavi di pagamento, mai passare da prova a reale, database solo Postgres dallo Storage di Vercel (niente
-Supabase), solo anteprima e mai il dominio vero, mai inventare dati (`[DA CONFERMARE]`), mai rigenerare o
-ritoccare un prodotto con l'AI, niente pannello di amministrazione. Colori: gesso #F4F1EA, carta #FCFBF8, perla
-#E4E2DC, inchiostro #14110F, pietra #6B655D (non su perla), blu notte #0F1C33, melagrana #B3202A solo acquisto e
-offerte, ottone #B88A3E solo filetti. Angoli max 2 px, niente pillole, niente sfumature, ombre solo sotto i
-ritagli. Titoli Boska Medium, testi Switzer: Fontshare vieta subset e archivi pubblici, quindi i file si scaricano
-al build (`scripts/caratteri.mjs`) e non stanno nel repo. Ritagli dei 39 prodotti in `public/ritagli/` (rembg
-birefnet-general, misure in `scripts/ritagli/ritagli.json`). Anteprima: progetto Vercel `antica-fioreria-anteprima`
-(root directory `antica-fioreria`, senza collegamento GitHub e SENZA variabili d'ambiente: quelle del progetto vero
-valgono anche per le anteprime), online su antica-fioreria-anteprima.vercel.app/stile.
+statico + `api/` con Stripe, Neon, SendGrid): NON toccarlo e NON pubblicare su quel progetto senza via libera.
+Il rifacimento vive in `antica-fioreria/`: leggi `antica-fioreria/README.md` prima di toccarlo. Stato al
+28/12/2026: fase 2 costruita e pubblicata solo in anteprima (Next.js 16, CSS puro, niente GSAP): home, catalogo,
+scheda prodotto, carrello a pannello, pagamento (Stripe o contrassegno, ritiro in bottega), conferma,
+tracciamento, area clienti con link via email, su misura → WhatsApp, pagine legali. Manca l'acquisto di prova
+(servono chiave Stripe di PROVA e Postgres di prova nel progetto di anteprima) e il via libera al dominio vero.
+Regole del brief: mai cambiare o mostrare le chiavi di pagamento, mai passare da prova a reale (il codice rifiuta
+una chiave reale fuori dal dominio vero, `server/_ambiente.js`), database solo Postgres dallo Storage di Vercel
+(niente Supabase), solo anteprima e mai il dominio vero, mai inventare dati (`[DA CONFERMARE]`), mai rigenerare o
+ritoccare un prodotto con l'AI, niente pannello di amministrazione nuovo (quello vecchio è copiato in
+`public/gestione/`), assistente automatico tolto dalla vista (`server/assistente.js` senza indirizzo). Catalogo
+SOLO in `catalogo/prodotti.js` (nomi, prezzi, id invariati), dati della bottega in `src/lib/bottega.ts`, stagioni
+con date in `src/lib/stagioni.ts` (Natale fino al 6/1/2027). Vietati: stelle e recensioni, occhielli sopra i
+titoli, corsivi nei titoli, pillole, sfumature, reveal allo scroll, pop-up, pulsanti galleggianti, "Scopri di
+più", punti esclamativi. Colori: gesso #F4F1EA, carta #FCFBF8, perla #E4E2DC, inchiostro #14110F, pietra #6B655D
+(non su perla), blu notte #0F1C33, melagrana #B3202A solo acquisto e offerte, ottone #B88A3E solo filetti. Angoli
+max 2 px, ombre solo sotto i ritagli. Titoli Boska Medium, testi Switzer: Fontshare vieta subset e archivi
+pubblici, quindi i file si scaricano al build (`scripts/caratteri.mjs`) e non stanno nel repo. Ritagli dei 39
+prodotti in `public/ritagli/` (rembg birefnet-general, misure in `catalogo/ritagli.json`); i 7 da rifare usano
+la foto originale in riquadro. Test: `npm test` (conti dell'ordine). Anteprima: progetto Vercel
+`antica-fioreria-anteprima` (root directory `antica-fioreria`, senza collegamento GitHub e SENZA variabili
+d'ambiente: quelle del progetto vero valgono anche per le anteprime), online su
+antica-fioreria-anteprima.vercel.app (tavola di stile su `/stile`).
 
 ## Studio (`/studio`)
 
