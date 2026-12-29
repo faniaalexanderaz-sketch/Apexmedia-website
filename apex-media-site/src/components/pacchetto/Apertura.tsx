@@ -48,7 +48,7 @@ export function Apertura({ v, p, prenota, lavori }: Props) {
               height={a.persona.height}
               alt={a.persona.alt}
               priority
-              sizes="(min-width: 1024px) 36vw, (min-width: 640px) 44vw, 62vw"
+              sizes="(min-width: 1024px) 36vw, (min-width: 640px) 44vw, 54vw"
             />
             <figcaption>{NOTA_FOTO}</figcaption>
           </figure>
