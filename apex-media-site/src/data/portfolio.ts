@@ -66,7 +66,7 @@ export const portfolio: PortfolioItem[] = [
     caption: "bagnarinocoworking.it — sito e prenotazioni online",
     shots: {
       ...shot("bagnarino"),
-      full: { src: "/work/bagnarino-full.webp", width: 1200, height: 9668 },
+      full: { src: "/work/bagnarino-full.webp", width: 1200, height: 10338 },
     },
   },
   {

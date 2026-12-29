@@ -37,11 +37,16 @@ export const pacchetto = {
   /** Sito con CRM e area riservata: prezzo in offerta e prezzo normale */
   sitoOfferta: 300,
   sitoNormale: 1000,
-  contenutiMese: 10,
-  contenutiNormali: 8,
+  /** Gestione social: cosa si pubblica */
+  reelMese: 12,
+  postMese: 12,
+  storieGiorno: 2,
   /** Ore per mettere online il sito, dal pagamento e dalla consegna dei materiali */
   oreOnline: 48,
 } as const;
+
+/** "12 reel, 12 post e 2 storie al giorno" */
+export const SOCIAL = `${pacchetto.reelMese} reel, ${pacchetto.postMese} post e ${pacchetto.storieGiorno} storie al giorno`;
 
 /** Condizione da scrivere accanto a ogni "48 ore". */
 export const CONDIZIONE_48 = "dal pagamento e dalla consegna dei materiali";
@@ -152,7 +157,7 @@ export const LAVORI: Lavoro[] = [
     dominio: "bagnarinocoworking.it",
     riquadro: false,
     risultato: "",
-    pagina: { src: "/work/bagnarino-full.webp", width: 1200, height: 9668 },
+    pagina: { src: "/work/bagnarino-full.webp", width: 1200, height: 10338 },
     telefono: { src: "/work/bagnarino-mobile.webp", width: 640, height: 1385 },
   },
   {
@@ -254,8 +259,8 @@ export function listino(p: Prezzi) {
       nota: "",
     },
     {
-      voce: `${pacchetto.contenutiMese} contenuti social al mese`,
-      spiegazione: `Invece di ${pacchetto.contenutiNormali}, per ${pacchetto.mesi} mesi`,
+      voce: "Gestione social",
+      spiegazione: `Ogni mese ${SOCIAL}, per ${pacchetto.mesi} mesi`,
       prezzo: `${euro(p.gestione)} al mese`,
       invece: "",
       nota: "",
@@ -275,10 +280,10 @@ export const TAPPE = [
   { nome: "Videocall", testo: "Capiamo la tua attività e dove perdi clienti." },
   {
     nome: "Mese 1",
-    testo: `Sito e CRM online in ${pacchetto.oreOnline} ore da pagamento e materiali, poi strategia e primi ${pacchetto.contenutiMese} contenuti.`,
+    testo: `Sito e CRM online in ${pacchetto.oreOnline} ore da pagamento e materiali, poi strategia e si parte con i social: ${SOCIAL}.`,
   },
-  { nome: "Mese 2", testo: `Altri ${pacchetto.contenutiMese} contenuti, corretti in base ai dati raccolti.` },
-  { nome: "Mese 3", testo: `Altri ${pacchetto.contenutiMese} contenuti e report finale con i numeri.` },
+  { nome: "Mese 2", testo: `Altri ${pacchetto.reelMese} reel e ${pacchetto.postMese} post, corretti in base ai dati raccolti. Le storie continuano ogni giorno.` },
+  { nome: "Mese 3", testo: `Altri ${pacchetto.reelMese} reel e ${pacchetto.postMese} post, storie ogni giorno e report finale con i numeri.` },
 ];
 
 /* ----------------------------------------------------------- domande frequenti */
@@ -344,11 +349,11 @@ export function informazioni(attiva: boolean) {
   return attiva
     ? {
         title: `Sito con CRM a ${euro(pacchetto.sitoOfferta)}, online in ${pacchetto.oreOnline} ore | Apex Media`,
-        description: `Sito con CRM e area riservata, strategia e ${pacchetto.contenutiMese} contenuti social al mese. ${pacchetto.mesi} mesi, pagamento mensile. Prenota la videocall gratuita.`,
+        description: `Sito con CRM e area riservata, strategia e social: ogni mese ${SOCIAL}. Prenota la videocall gratuita.`,
       }
     : {
         title: `Sito con CRM, online in ${pacchetto.oreOnline} ore | Apex Media`,
-        description: `Sito con CRM e area riservata, strategia e ${pacchetto.contenutiMese} contenuti social al mese. ${pacchetto.mesi} mesi, pagamento mensile. Prenota la videocall gratuita.`,
+        description: `Sito con CRM e area riservata, strategia e social: ogni mese ${SOCIAL}. Prenota la videocall gratuita.`,
       };
 }
 
@@ -356,7 +361,7 @@ export function informazioni(attiva: boolean) {
 export const striscia = (p: Prezzi) =>
   p.attiva
     ? `Sito con CRM a ${euro(p.sito)} invece di ${euro(p.sitoNormale)} \u2014 fino al ${scadenzaTesto().breve}`
-    : `Sito con CRM e area riservata \u00b7 strategia \u00b7 ${pacchetto.contenutiMese} contenuti social al mese`;
+    : `Sito con CRM e area riservata \u00b7 strategia \u00b7 gestione social`;
 
 /** Dove portano i tasti: la landing e le pagine dei sitelink. */
 export const PERCORSI = {
