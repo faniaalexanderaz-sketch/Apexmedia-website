@@ -827,29 +827,21 @@ html.js .p27-nastro[data-vivo] .p27-lavoro:not([data-attivo]) .p27-lavoro-telaio
   background: var(--giallo);
   color: var(--ink);
 }
+/* Dentro c'è una schermata vera: il fondo è quello del gestionale, così mentre carica non lampeggia */
 .p27-vista {
-  padding: clamp(14px, 2.2vw, 28px);
+  background: #f7f7f2;
 }
-.p27-stato {
-  display: inline-block;
-  border: 2px solid var(--ink);
-  padding: 4px 7px 3px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  white-space: nowrap;
+/* Niente `display` qui: quale delle due versioni si vede (larga o da telefono) lo decidono le classi sull'immagine */
+.p27-vista img {
+  width: 100%;
+  height: auto;
+  vertical-align: top;
 }
-.p27-stato[data-stato="nuovo"] {
-  background: var(--giallo);
-}
-.p27-stato[data-stato="richiamato"] {
-  background: #fff;
-}
-.p27-stato[data-stato="cliente"] {
-  background: var(--prato);
+/* Sul telefono ogni finestra ha già il suo titolo sotto: le linguette servono solo dove la finestra cambia */
+@media (max-width: 639px) {
+  .p27-schede {
+    display: none;
+  }
 }
 .p27-passo-testo strong {
   display: block;
@@ -866,10 +858,10 @@ html.js .p27-nastro[data-vivo] .p27-lavoro:not([data-attivo]) .p27-lavoro-telaio
   font-weight: 500;
   line-height: 1.4;
 }
-/* Computer: una sola finestra che resta ferma mentre scorri e cambia contenuto in tre passi */
+/* Computer: una sola finestra che resta ferma mentre scorri e cambia schermata a ogni passo */
 @media (min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
   html.js .p27-binario {
-    height: calc(100svh + 150svh);
+    height: calc(100svh + 200svh);
   }
   html.js .p27-binario .p27-palco {
     position: sticky;
@@ -888,21 +880,16 @@ html.js .p27-nastro[data-vivo] .p27-lavoro:not([data-attivo]) .p27-lavoro-telaio
     gap: clamp(14px, 2.6svh, 28px);
     visibility: hidden;
   }
+  /* La finestra si stringe sugli schermi bassi, così la schermata (2080 × 1043) si vede sempre intera */
   html.js .p27-binario .p27-finestra {
     justify-self: center;
-    width: min(100%, 1040px);
+    width: min(100%, 1040px, calc((100svh - var(--nav-h) - 330px) * 1.994));
   }
   html.js .p27-binario .p27-vista {
-    display: grid;
-    height: min(50svh, 480px);
-    align-content: center;
+    aspect-ratio: 2080 / 1043;
     overflow: hidden;
     opacity: 0;
     transition: opacity 0.3s ease;
-  }
-  /* Il grafico si adatta all'altezza della finestra: niente testo tagliato */
-  html.js .p27-binario .p27-vista svg {
-    max-height: min(31svh, 300px);
   }
   html.js .p27-binario .p27-passo-testo {
     opacity: 0;
@@ -914,13 +901,15 @@ html.js .p27-nastro[data-vivo] .p27-lavoro:not([data-attivo]) .p27-lavoro-telaio
   html.js .p27-binario:not([data-passo]) .p27-passo[data-n="0"],
   html.js .p27-binario[data-passo="0"] .p27-passo[data-n="0"],
   html.js .p27-binario[data-passo="1"] .p27-passo[data-n="1"],
-  html.js .p27-binario[data-passo="2"] .p27-passo[data-n="2"] {
+  html.js .p27-binario[data-passo="2"] .p27-passo[data-n="2"],
+  html.js .p27-binario[data-passo="3"] .p27-passo[data-n="3"] {
     visibility: visible;
   }
   html.js .p27-binario:not([data-passo]) .p27-passo[data-n="0"] :is(.p27-vista, .p27-passo-testo),
   html.js .p27-binario[data-passo="0"] .p27-passo[data-n="0"] :is(.p27-vista, .p27-passo-testo),
   html.js .p27-binario[data-passo="1"] .p27-passo[data-n="1"] :is(.p27-vista, .p27-passo-testo),
-  html.js .p27-binario[data-passo="2"] .p27-passo[data-n="2"] :is(.p27-vista, .p27-passo-testo) {
+  html.js .p27-binario[data-passo="2"] .p27-passo[data-n="2"] :is(.p27-vista, .p27-passo-testo),
+  html.js .p27-binario[data-passo="3"] .p27-passo[data-n="3"] :is(.p27-vista, .p27-passo-testo) {
     opacity: 1;
     transform: none;
   }

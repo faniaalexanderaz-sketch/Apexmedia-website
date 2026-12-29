@@ -80,7 +80,7 @@ export const portfolio: PortfolioItem[] = [
     caption: "essenzadoriente.it — sito, prenotazioni e campagne",
     shots: {
       ...shot("essenza"),
-      full: { src: "/work/essenza-full.webp", width: 1200, height: 5869 },
+      full: { src: "/work/essenza-full.webp", width: 1200, height: 6690 },
     },
   },
   {
@@ -94,7 +94,7 @@ export const portfolio: PortfolioItem[] = [
     caption: "anticafioreriadelcentro.it — e-commerce e social",
     shots: {
       ...shot("fioreria"),
-      full: { src: "/work/fioreria-full.webp", width: 1200, height: 6712 },
+      full: { src: "/work/fioreria-full.webp", width: 1200, height: 5813 },
     },
   },
   {

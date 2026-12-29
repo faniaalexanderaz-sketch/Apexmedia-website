@@ -163,7 +163,7 @@ export const LAVORI: Lavoro[] = [
     dominio: "essenzadoriente.it",
     riquadro: true,
     risultato: "",
-    pagina: { src: "/work/essenza-full.webp", width: 1200, height: 5869 },
+    pagina: { src: "/work/essenza-full.webp", width: 1200, height: 6690 },
     telefono: { src: "/work/essenza-mobile.webp", width: 640, height: 1385 },
   },
   {
@@ -174,49 +174,57 @@ export const LAVORI: Lavoro[] = [
     dominio: "anticafioreriadelcentro.it",
     riquadro: false,
     risultato: "",
-    pagina: { src: "/work/fioreria-full.webp", width: 1200, height: 6712 },
+    pagina: { src: "/work/fioreria-full.webp", width: 1200, height: 5813 },
     telefono: { src: "/work/fioreria-mobile.webp", width: 640, height: 1385 },
   },
 ];
 
-/* ----------------------------------------------------------- area riservata: dati dimostrativi */
+/* ----------------------------------------------------------- area riservata: schermate vere */
+
+/**
+ * Le schermate sono vere: vengono da Kinetica, il progetto dimostrativo del portfolio (sito + CRM + area clienti
+ * collegati). I dati che si vedono sono di esempio: niente nomi o numeri di clienti reali. Si rifanno dalla
+ * cartella `kinetica/` (vedi README, "Schermate del CRM").
+ */
+const schermata = (nome: string) => ({
+  grande: { src: `/pacchetto-2027/crm/${nome}.webp`, width: 2080, height: 1043 },
+  telefono: { src: `/pacchetto-2027/crm/${nome}-telefono.webp`, width: 936, height: 1080 },
+});
 
 export const AREA = {
   titolo: "Tutto quello che succede nella tua attività, in una schermata",
-  avviso: "Schermata di esempio",
+  progetto: "Kinetica",
+  avviso: "Progetto dimostrativo",
+  nota: "Schermate vere di Kinetica, la palestra dimostrativa del nostro portfolio: sito, CRM e area clienti collegati. I dati sono di esempio.",
   passi: [
-    { nome: "Clienti", testo: "Ogni richiesta che arriva dal sito entra nel CRM con nome, contatto e stato." },
-    { nome: "Fatturato", testo: "Vedi quanto hai incassato mese per mese e da quali servizi." },
-    { nome: "Previsioni", testo: "In base ai dati che inserisci, vedi una stima dei mesi successivi." },
-  ],
-  /** Contatti di esempio (nomi di fantasia, non clienti) */
-  contatti: [
-    { nome: "Giulia R.", contatto: "Modulo del sito", richiesta: "Preventivo", stato: "nuovo" },
-    { nome: "Marco B.", contatto: "Prenotazione online", richiesta: "Appuntamento", stato: "nuovo" },
-    { nome: "Elena F.", contatto: "Modulo del sito", richiesta: "Informazioni", stato: "richiamato" },
-    { nome: "Paolo G.", contatto: "Telefono", richiesta: "Preventivo", stato: "richiamato" },
-    { nome: "Sara M.", contatto: "Prenotazione online", richiesta: "Appuntamento", stato: "cliente" },
-    { nome: "Luca D.", contatto: "Modulo del sito", richiesta: "Preventivo", stato: "cliente" },
-  ] as { nome: string; contatto: string; richiesta: string; stato: "nuovo" | "richiamato" | "cliente" }[],
-  /** Incassi di esempio in euro, mese per mese */
-  fatturato: [
-    { mese: "Lug", euro: 6200 },
-    { mese: "Ago", euro: 4800 },
-    { mese: "Set", euro: 7100 },
-    { mese: "Ott", euro: 7900 },
-    { mese: "Nov", euro: 8600 },
-    { mese: "Dic", euro: 9400 },
-  ],
-  /** Stima di esempio dei mesi successivi */
-  stima: [
-    { mese: "Gen", euro: 9800 },
-    { mese: "Feb", euro: 10300 },
-    { mese: "Mar", euro: 10900 },
-  ],
-  servizi: [
-    { nome: "Servizio A", quota: 46 },
-    { nome: "Servizio B", quota: 33 },
-    { nome: "Servizio C", quota: 21 },
+    {
+      nome: "Clienti",
+      dove: "CRM",
+      testo: "Ogni richiesta che arriva dal sito entra nel CRM con nome, contatto e stato.",
+      alt: "CRM di Kinetica: i contatti arrivati da sito, Instagram e passaparola, in colonne dal primo contatto all\u2019iscrizione.",
+      ...schermata("clienti"),
+    },
+    {
+      nome: "Fatturato",
+      dove: "Incassi",
+      testo: "Vedi quanto hai incassato mese per mese e da quali servizi.",
+      alt: "Incassi di Kinetica: entrate mese per mese e divise per tipo di abbonamento.",
+      ...schermata("fatturato"),
+    },
+    {
+      nome: "Oggi",
+      dove: "Cruscotto",
+      testo: "Apri e sai cosa fare: chi richiamare, cosa scade, come va il mese.",
+      alt: "Cruscotto di Kinetica: i contatti da richiamare oggi e gli abbonamenti in scadenza.",
+      ...schermata("oggi"),
+    },
+    {
+      nome: "Area riservata",
+      dove: "Area clienti",
+      testo: "Si entra con la password, anche dal telefono. Qui l\u2019area clienti di Kinetica: prenotazioni e abbonamento.",
+      alt: "Area clienti di Kinetica sul telefono: abbonamento, tasto Prenota e prossime prenotazioni.",
+      ...schermata("area"),
+    },
   ],
 };
 

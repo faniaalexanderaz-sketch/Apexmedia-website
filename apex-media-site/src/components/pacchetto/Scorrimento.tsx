@@ -39,8 +39,8 @@ function seguiScroll(el: HTMLElement, calcola: () => void) {
 
 /**
  * 4.3: il binario lungo dentro cui la finestra resta ferma (position: sticky, in CSS).
- * Qui si decide solo quale dei tre passi mostrare, in base a quanto si è scesi.
- * Sul telefono, senza JavaScript o con il movimento ridotto il CSS mette le tre finestre una sotto l'altra.
+ * Qui si decide solo quale passo mostrare, in base a quanto si è scesi (quanti sono lo dice la pagina).
+ * Sul telefono, senza JavaScript o con il movimento ridotto il CSS mette le finestre una sotto l'altra.
  */
 export function Binario({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -55,7 +55,8 @@ export function Binario({ children }: { children: ReactNode }) {
       const corsa = r.height - (palco?.offsetHeight ?? window.innerHeight);
       const alto = window.innerHeight - (palco?.offsetHeight ?? window.innerHeight);
       const fatto = corsa > 0 ? Math.min(0.999, Math.max(0, (alto - r.top) / corsa)) : 0;
-      const passo = String(Math.floor(fatto * 3));
+      const passi = el.querySelectorAll(".p27-passo").length || 1;
+      const passo = String(Math.floor(fatto * passi));
       if (el.dataset.passo !== passo) el.dataset.passo = passo;
     });
   }, []);
