@@ -3,29 +3,9 @@
 import { useEffect, useState } from "react";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { site } from "@/data/site";
-import { BISCOTTO_CONFERMA, DURATA_CONFERMA, leggiConferma, type Conferma } from "@/lib/pacchetto/conferma";
+import { leggiBiscotto, segnaContato, type Conferma } from "@/lib/pacchetto/conferma";
 import { giornoDa } from "@/lib/pacchetto/giorni";
 import { conversione } from "@/lib/track";
-
-/** Il biscotto di conferma, con in coda cosa è già stato contato ("b", "t"): così ricaricando la pagina non si conta due volte. */
-function leggi(): { c: Conferma; grezzo: string; contato: string } | null {
-  const grezzo = document.cookie
-    .split("; ")
-    .find((r) => r.startsWith(`${BISCOTTO_CONFERMA}=`))
-    ?.slice(BISCOTTO_CONFERMA.length + 1);
-  const c = leggiConferma(grezzo);
-  if (!c || !grezzo) return null;
-  return { c, grezzo, contato: grezzo.split(".")[4] ?? "" };
-}
-
-function segna(fatto: "b" | "t") {
-  const ora = leggi();
-  if (!ora || ora.contato.includes(fatto)) return;
-  const parti = ora.grezzo.split(".");
-  while (parti.length < 4) parti.push("");
-  parti[4] = ora.contato + fatto;
-  document.cookie = `${BISCOTTO_CONFERMA}=${parti.join(".")}; Path=/pacchetto-2027; Max-Age=${DURATA_CONFERMA}; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
-}
 
 /**
  * Pagina di conferma: dice cosa succede adesso e conta la conversione una volta sola.
@@ -35,12 +15,12 @@ export function Grazie() {
   const [c, setC] = useState<Conferma | null>(null);
 
   useEffect(() => {
-    const letto = leggi();
+    const letto = leggiBiscotto();
     if (!letto) return;
     // Il biscotto si legge solo nel browser
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setC(letto.c);
-    return conversione(letto.c.tipo === "videocall" ? "prenotazione_videocall" : "richiesta_richiamata", letto.c.id, letto.contato, segna);
+    return conversione(letto.c.tipo === "videocall" ? "prenotazione_videocall" : "richiesta_richiamata", letto.c.id, letto.contato, segnaContato);
   }, []);
 
   const g = c?.giorno ? giornoDa(c.giorno) : null;

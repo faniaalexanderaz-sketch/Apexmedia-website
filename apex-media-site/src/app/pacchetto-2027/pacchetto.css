@@ -570,33 +570,31 @@
 }
 
 /* ---------------------------------------------------------- ingressi allo scroll (Movimento.tsx) */
+/* Tutto è visibile, sempre. Resta in attesa solo l'elemento su cui Movimento.tsx ha messo data-attesa
+   (sta sotto lo schermo): quando arriva a schermo l'attributo sparisce e l'elemento entra. */
 @media (prefers-reduced-motion: no-preference) {
-  html.p27-pronto .p27 [data-entra] {
-    opacity: 0;
-    transform: translate3d(0, 30px, 0);
+  .p27 [data-entra] {
     transition:
       opacity 0.55s ease,
       transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
     transition-delay: var(--ritardo, 0s);
   }
-  html.p27-pronto .p27 [data-entra="sx"] {
+  .p27 [data-entra][data-attesa] {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+    transition: none;
+  }
+  .p27 [data-entra="sx"][data-attesa] {
     transform: translate3d(-44px, 0, 0);
   }
-  html.p27-pronto .p27 [data-entra="dx"] {
+  .p27 [data-entra="dx"][data-attesa] {
     transform: translate3d(44px, 0, 0);
   }
-  html.p27-pronto .p27 [data-entra="scala"] {
+  .p27 [data-entra="scala"][data-attesa] {
     transform: scale(0.9);
   }
-  html.p27-pronto .p27 [data-entra="ruota"] {
+  .p27 [data-entra="ruota"][data-attesa] {
     transform: rotate(-16deg) scale(0.7);
-  }
-  html.p27-pronto .p27 [data-entra][data-visto] {
-    opacity: 1;
-    transform: none;
-  }
-  html.p27-pronto .p27 [data-entra="ruota"][data-visto] {
-    transform: rotate(-6deg);
   }
 }
 
