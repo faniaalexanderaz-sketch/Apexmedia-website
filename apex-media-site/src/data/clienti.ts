@@ -1,57 +1,29 @@
 /**
  * Fascia "Attività che seguiamo" sotto l'hero (components/sections/LoghiClienti.tsx).
  * SOLO clienti veri: niente demo del portfolio, niente nomi inventati.
- * I marchi sono scritte grigie disegnate nel codice (nessun file di logo ricolorato).
+ * I loghi sono quelli veri, a un colore solo, in public/clients/mono/ (da dove vengono: ORIGINE.md lì dentro).
+ * Chi non ha il file resta una scritta: mai ridisegnare a mano il marchio di qualcun altro.
  */
 export type Cliente = {
   nome: string;
-  /** Riga grande del marchio */
-  marchio: string;
-  /** Riga piccola sotto (facoltativa) */
-  sotto?: string;
-  stile:
-    | "iqos"
-    | "bagnarino"
-    | "essenza"
-    | "fioreria"
-    | "attounico"
-    | "starclean"
-    | "ybd"
-    | "aurum";
+  /** Logo a un colore: file, misure del disegno e altezza a schermo in px (ogni logo ha la sua, per pesare uguale) */
+  logo?: { file: string; w: number; h: number; alto: number };
 };
 
+const mono = (nome: string, w: number, h: number, alto: number) => ({
+  file: `/clients/mono/${nome}.svg`,
+  w,
+  h,
+  alto,
+});
+
 export const CLIENTI: Cliente[] = [
-  { nome: "IQOS", marchio: "IQOS", stile: "iqos" },
-  {
-    nome: "Bagnarino Coworking",
-    marchio: "Bagnarino",
-    sotto: "Coworking · dal 1983",
-    stile: "bagnarino",
-  },
-  {
-    nome: "Essenza d'Oriente",
-    marchio: "Essenza d'Oriente",
-    sotto: "Centro olistico",
-    stile: "essenza",
-  },
-  {
-    nome: "Antica Fioreria del Centro",
-    marchio: "Antica Fioreria",
-    sotto: "del centro",
-    stile: "fioreria",
-  },
-  {
-    nome: "Compagnia Teatrale Atto Unico",
-    marchio: "Atto Unico",
-    sotto: "Compagnia teatrale",
-    stile: "attounico",
-  },
-  {
-    nome: "Star Clean",
-    marchio: "Star Clean",
-    sotto: "Impresa di pulizie",
-    stile: "starclean",
-  },
-  { nome: "YBD Studio", marchio: "YBD", sotto: "Studio", stile: "ybd" },
-  { nome: "Aurum Noir", marchio: "Aurum Noir", stile: "aurum" },
+  { nome: "IQOS" },
+  { nome: "Bagnarino Coworking", logo: mono("bagnarino", 1442, 402, 44) },
+  { nome: "Essenza d'Oriente", logo: mono("essenza", 535, 106, 37) },
+  { nome: "Antica Fioreria del Centro", logo: mono("fioreria", 1416, 385, 54) },
+  { nome: "Compagnia Teatrale Atto Unico", logo: mono("attounico", 1058, 223, 36) },
+  { nome: "Star Clean", logo: mono("starclean", 834, 223, 46) },
+  { nome: "YBD Studio", logo: mono("ybd", 561, 104, 28) },
+  { nome: "Aurum Noir", logo: mono("aurum", 479, 58, 25) },
 ];

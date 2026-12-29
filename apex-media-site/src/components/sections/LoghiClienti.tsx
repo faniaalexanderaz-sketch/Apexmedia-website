@@ -1,70 +1,33 @@
+import type { CSSProperties } from "react";
 import { CLIENTI, type Cliente } from "@/data/clienti";
 
-/** Ogni marchio ha il suo carattere, tutti nello stesso grigio. */
-const STILI: Record<Cliente["stile"], { marchio: string; sotto?: string }> = {
-  iqos: { marchio: "font-sans text-[30px] font-extrabold tracking-[0.32em]" },
-  bagnarino: {
-    marchio: "font-sans text-[27px] font-semibold tracking-tight",
-    sotto: "font-sans text-[9px] font-semibold uppercase tracking-[0.22em]",
-  },
-  essenza: {
-    marchio: "loghi-serif text-[24px] uppercase tracking-[0.08em]",
-    sotto: "loghi-serif text-[10px] uppercase tracking-[0.3em]",
-  },
-  fioreria: {
-    marchio: "loghi-serif text-[28px] italic",
-    sotto: "loghi-serif text-[10px] uppercase tracking-[0.35em]",
-  },
-  attounico: {
-    marchio: "font-display text-[32px] uppercase leading-none tracking-wide",
-    sotto: "font-sans text-[9px] font-bold uppercase tracking-[0.25em]",
-  },
-  starclean: {
-    marchio: "font-sans text-[26px] font-extrabold italic tracking-tight",
-    sotto: "font-sans text-[9px] font-semibold uppercase tracking-[0.22em]",
-  },
-  ybd: {
-    marchio:
-      "font-sans text-[34px] font-extrabold leading-none tracking-[-0.04em]",
-    sotto: "font-sans text-[9px] font-semibold uppercase tracking-[0.4em]",
-  },
-  aurum: { marchio: "loghi-serif text-[24px] uppercase tracking-[0.4em]" },
-};
-
-function Marchio({ c }: { c: Cliente }) {
-  const s = STILI[c.stile];
-  return (
-    <span className="flex flex-col items-center justify-center whitespace-nowrap px-8 text-ink/45 sm:px-12">
-      <span className={`leading-none ${s.marchio}`}>
-        {c.stile === "starclean" ? (
-          <>
-            <span aria-hidden="true" className="mr-1 text-[0.8em] not-italic">
-              ★
-            </span>
-            {c.marchio}
-          </>
-        ) : c.stile === "bagnarino" ? (
-          <>
-            <span
-              aria-hidden="true"
-              className="mr-2 inline-block size-[0.85em] rounded-r-full bg-current align-[-0.08em]"
-            />
-            {c.marchio}
-          </>
-        ) : (
-          c.marchio
-        )}
+function Marchio({ c, nascosto }: { c: Cliente; nascosto: boolean }) {
+  if (!c.logo) {
+    return (
+      <span className="loghi-marchio whitespace-nowrap font-sans text-[26px] font-extrabold leading-none tracking-[0.32em] text-ink sm:text-[30px]">
+        {c.nome}
       </span>
-      {c.sotto && s.sotto ? (
-        <span className={`mt-1.5 leading-none ${s.sotto}`}>{c.sotto}</span>
-      ) : null}
-    </span>
+    );
+  }
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- SVG a un colore, servito così com'è
+    <img
+      src={c.logo.file}
+      width={c.logo.w}
+      height={c.logo.h}
+      alt={nascosto ? "" : c.nome}
+      loading="eager"
+      decoding="async"
+      draggable={false}
+      className="loghi-marchio"
+      style={{ "--alto": `${c.logo.alto}px` } as CSSProperties}
+    />
   );
 }
 
 /**
- * Fascia sotto l'hero con i marchi dei clienti in grigio che scorrono piano.
- * Solo CSS (classe .loghi-nastro in globals.css): si ferma al passaggio del mouse
+ * Fascia sotto l'hero con i loghi veri dei clienti, tutti nello stesso grigio, che scorrono piano.
+ * Solo CSS (classi .loghi-* in globals.css): si ferma al passaggio del mouse
  * e, con il movimento ridotto, diventa una griglia ferma.
  */
 export function LoghiClienti() {
@@ -90,11 +53,10 @@ export function LoghiClienti() {
               {CLIENTI.map((c) => (
                 <li
                   key={c.nome}
-                  className="flex h-16 items-center"
+                  className="flex h-16 items-center px-7 sm:px-11"
                   title={giro === 0 ? c.nome : undefined}
                 >
-                  <Marchio c={c} />
-                  <span className="sr-only">{c.nome}</span>
+                  <Marchio c={c} nascosto={giro === 1} />
                 </li>
               ))}
             </ul>
