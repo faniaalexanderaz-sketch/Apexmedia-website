@@ -210,6 +210,34 @@ Prodotti (conti, Under 35, carte, Platinum, prestiti, deposito, agevolazioni) SO
 in `src/lib/prestito.ts` con test. Dati SOLO in `credito-cittadella/data/`. Banner demo sempre visibile,
 sito `noindex`. Progetto Vercel `credito-cittadella` (root directory `credito-cittadella`).
 
+## Antica Fioreria del Centro, rifacimento (`antica-fioreria/`)
+
+Cliente vero: bottega di Alessandria, composizioni di fiori artificiali fatte a mano. Dal 28/12/2026 il rifacimento è
+ONLINE su anticafioreriadelcentro.it: progetto Vercel `apexmedia-website` (root directory `antica-fioreria`, Next.js),
+con chiave Stripe REALE e database vero. Leggi `antica-fioreria/README.md` prima di toccarlo. Il sito vecchio resta in
+`fioreria/` (non più pubblicato); per tornare indietro: rollback a `dpl_4rnYxH9RAXYFBrkWEoW5DWLqKSwL`. Le prove si fanno
+sull'anteprima, poi `create_deployment` su `apexmedia-website`. Mai ordini di prova sul dominio vero. Un ordine completo
+pagato non è ancora stato provato. CSS puro, niente GSAP: home, catalogo, scheda prodotto, carrello a pannello, pagamento
+(Stripe o contrassegno, ritiro in bottega), conferma, tracciamento, area clienti con link via email, su misura →
+WhatsApp, pagine legali. I segnaposto `[DA CONFERMARE]` si vedono solo in anteprima.
+Regole del brief: mai cambiare o mostrare le chiavi di pagamento, mai passare da prova a reale (il codice rifiuta
+una chiave reale fuori dal dominio vero, `server/_ambiente.js`), database solo Postgres dallo Storage di Vercel
+(niente Supabase), mai inventare dati (`[DA CONFERMARE]`), mai rigenerare o
+ritoccare un prodotto con l'AI, niente pannello di amministrazione nuovo (quello vecchio è copiato in
+`public/gestione/`), assistente automatico tolto dalla vista (`server/assistente.js` senza indirizzo). Catalogo
+SOLO in `catalogo/prodotti.js` (nomi, prezzi, id invariati), dati della bottega in `src/lib/bottega.ts`, stagioni
+con date in `src/lib/stagioni.ts` (Natale fino al 6/1/2027). Vietati: stelle e recensioni, occhielli sopra i
+titoli, corsivi nei titoli, pillole, sfumature, reveal allo scroll, pop-up, pulsanti galleggianti, "Scopri di
+più", punti esclamativi. Colori: gesso #F4F1EA, carta #FCFBF8, perla #E4E2DC, inchiostro #14110F, pietra #6B655D
+(non su perla), blu notte #0F1C33, melagrana #B3202A solo acquisto e offerte, ottone #B88A3E solo filetti. Angoli
+max 2 px, ombre solo sotto i ritagli. Titoli Boska Medium, testi Switzer: Fontshare vieta subset e archivi
+pubblici, quindi i file si scaricano al build (`scripts/caratteri.mjs`) e non stanno nel repo. Ritagli dei 39
+prodotti in `public/ritagli/` (rembg birefnet-general, misure in `catalogo/ritagli.json`); i 7 da rifare usano
+la foto originale in riquadro. Test: `npm test` (conti dell'ordine). Anteprima: progetto Vercel
+`antica-fioreria-anteprima` (root directory `antica-fioreria`, senza collegamento GitHub e SENZA variabili
+d'ambiente: quelle del progetto vero valgono anche per le anteprime), online su
+antica-fioreria-anteprima.vercel.app (tavola di stile su `/stile`).
+
 ## Studio (`/studio`)
 
 L'area riservata del titolare: ufficio 3D degli agenti AI, conti, clienti e
@@ -294,6 +322,24 @@ Come lavorare con il titolare:
   design originali che danno la stessa sensazione.
 - Il controllo Netlify `dulcet-raindrop` fallisce da prima dello Studio: non
   blocca il merge.
+
+### Contatti di infoapex.eu (dicembre 2026)
+
+Ogni link WhatsApp generico ha `data-scelta-contatto` e apre `SceltaContatto.tsx` (nel footer): WhatsApp oppure
+"Oppure ti ricontattiamo noi" con nome e telefono (`Ricontatto.tsx`). Videochiamata e modulo contatti hanno il secondo tasto
+"Ricontattatemi voi" (telefono obbligatorio). Tutto arriva nel gestionale con "Vuole essere ricontattato al
+telefono" (`inviaConRisposta` in `lib/richiesta.ts` aspetta la conferma). Nuovo link WhatsApp = metti l'attributo.
+
+### Landing Pacchetto Partenza 2027 (`/pacchetto-2027`, dicembre 2026)
+
+Landing per gli annunci dentro `apex-media-site/`: unico scopo, videocall gratuita di 20 minuti o richiamata. Leggi la
+sezione omonima del README prima di toccarla. Testi, prezzi e scadenza (31/1/2027) SOLO in `content/pacchetto-2027.ts`
+(sito con CRM 300 € invece di 1.000 €, 800 € il primo mese poi 500 €, 1.800 € invece di 2.500 €; budget pubblicitario
+escluso; "48 ore" sempre con "dal pagamento e dalla consegna dei materiali"). Tre aperture con `?v=prezzo|48ore|clienti`
+(rewrites in `next.config.ts`). Contatti nella tabella `pacchetto_contatti` + email Resend (`RESEND_API_KEY`) + gestionale.
+Vietati: conti alla rovescia finti, "ultimi posti", percentuali o recensioni inventate, punti esclamativi, card tutte
+uguali, sfumature, angoli tondi. Le persone nelle foto sono illustrative: mai nomi, frasi o risultati. Il tema Tailwind
+del sito non ha `white`/`black`: usare `surface`, `crema`, `ink`. Pagina `noindex`.
 
 ### Grafica dello Studio (fatto a novembre 2026)
 
@@ -504,3 +550,21 @@ localStorage `ghilardi-viaggi-demo`. Leggi `ghilardi-viaggi/README.md` prima di 
 Colori: carta #EFEBE2, blu #1F3557, bordeaux #5C1F24, oro #B49654, feltro #0F131A. Foto solo Pexels con un preset
 unico (`CREDITS.md`). Disclaimer "Sito dimostrativo realizzato da Apex Media. Attività, persone e prodotti non reali.",
 `noindex`. Progetto Vercel `apex-demo-ghilardi-viaggi` (root directory `ghilardi-viaggi`).
+
+## Essenza CRM (`essenza-crm/`)
+
+Gestionale clienti per un cliente vero: Essenza d'Oriente, centro benessere ad Alessandria (titolare Jenny, legge
+solo il cinese). PWA bilingue cinese semplificato + italiano (modalità 中+IT, 中文, IT per utente). Next.js 15 +
+Tailwind 4 + Drizzle su Neon (Frankfurt) + Better Auth con passkey + Vercel Blob + next-intl. Leggi
+`essenza-crm/README.md` prima di toccarlo. Testi SOLO in `messages/zh-CN.json` e `messages/it-IT.json` (stesse
+chiavi, controllo con `npm run check:i18n`). Senza `DATABASE_URL` gira in modalità demo (PGlite in memoria, dati
+di prova); i dati di prova non vanno MAI in produzione. Colori: pino #1F3D2E, crema #F7F4EE, inchiostro #1C1B19,
+ottone #A8874F. Vietati: gradienti viola-blu, glassmorfismo, emoji, frasi da marketing. Messaggi WhatsApp solo
+link wa.me, sempre in italiano, promozioni solo con consenso. Test: `npm run build && npm run test:e2e`.
+Progetto Vercel `essenza-crm` (root directory `essenza-crm`, regione fra1), online su essenza-crm-eight.vercel.app.
+Tasti a pillola (`rounded-full`) ovunque; tasto "+" unico per aggiungere (`shell/QuickAdd.tsx`); pagina
+`/compleanni` con regalo per anno (tabella `birthday_gifts`); guida in app `/guida` con testi in `src/content/guida.ts`.
+Appuntamenti `/appuntamenti` (tabella `appointments`, "È arrivata" → Registra visita già compilata) e Messaggi WhatsApp
+pronti `/messaggi` (promemoria di domani, compleanni, clienti fedeli che non tornano, da richiamare, pacchetti quasi
+finiti/in scadenza, buoni, grazie; "già mandato" in `message_log`). Barra del telefono: Home, Appuntamenti, +, Clienti,
+Altro. In produzione senza database l'app NON parte (avviso "database non collegato"): mai dati di prova.

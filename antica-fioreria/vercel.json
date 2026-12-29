@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "git": { "deploymentEnabled": false },
+  "functions": {
+    "src/pages/api/stripe-webhook.js": { "maxDuration": 30 }
+  }
+}

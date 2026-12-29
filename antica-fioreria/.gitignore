@@ -1,0 +1,13 @@
+# Caratteri Fontshare: la licenza non permette di tenerli in un archivio pubblico. Li scarica scripts/caratteri.mjs.
+public/caratteri/boska-*.woff2
+public/caratteri/switzer-*.woff2
+# Copie generate da scripts/prepara.mjs
+public/css/
+public/merchant-center/feed-google.xml
+node_modules/
+.next/
+.vercel/
+next-env.d.ts
+*.tsbuildinfo
+
+public/gestione/prodotti.js

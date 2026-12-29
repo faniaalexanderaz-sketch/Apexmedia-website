@@ -1,0 +1,72 @@
+/* Antica Fioreria del Centro: valori di base.
+   Tutto il sito prende colori, caratteri e misure da qui. Nessun valore sparso negli altri fogli. */
+
+:root {
+  /* Colori (sezione 6 del progetto) */
+  --gesso: #F4F1EA;       /* fondo */
+  --carta: #FCFBF8;       /* etichette e pannelli */
+  --perla: #E4E2DC;       /* campo dietro i prodotti */
+  --inchiostro: #14110F;  /* testi */
+  --pietra: #6B655D;      /* testi secondari (mai sul grigio perla: contrasto 4,45) */
+  --notte: #0F1C33;       /* hero, fasce scure, piè di pagina */
+  --melagrana: #B3202A;   /* solo pulsanti d'acquisto e prezzi in offerta */
+  --ottone: #B88A3E;      /* solo filetti e piccoli dettagli */
+
+  /* Tinte piatte derivate, una per uso */
+  --melagrana-premuto: #8F1921;                                   /* pulsante d'acquisto al passaggio */
+  --gesso-su-notte: #AFB1B3;                                      /* testo secondario su blu notte (7,9:1) */
+  --filo: color-mix(in srgb, var(--inchiostro) 16%, transparent); /* righe sottili su fondo chiaro */
+  --filo-notte: color-mix(in srgb, var(--gesso) 22%, transparent);/* righe sottili su blu notte */
+
+  /* Caratteri: opzione A */
+  --titolo: "Boska", "Boska riserva", "Times New Roman", Times, serif;
+  --testo: "Switzer", "Switzer riserva", Arial, Helvetica, sans-serif;
+  --titolo-peso: 500;
+  --titolo-spazio: -0.02em;
+  --titolo-riga: 1;
+
+  /* Scala dei titoli: da 40 px (telefono) a 88 px (computer) */
+  --t-1: clamp(2.5rem, 1.357rem + 4.571vw, 5.5rem);   /* 40 → 88 */
+  --t-2: clamp(2.5rem, 2.119rem + 1.524vw, 3.5rem);   /* 40 → 56 */
+  /* Nomi di prodotto e titoletti: sotto i 40 px non sono "titoli" di pagina */
+  --t-nome: clamp(1.375rem, 1.28rem + 0.38vw, 1.625rem); /* 22 → 26 */
+
+  /* Testi */
+  --testo-corpo: 1rem;        /* 16 px sul telefono, 17 px dal computer (vedi base.css) */
+  --testo-riga: 1.55;
+  --testo-largo: 65ch;
+  --dato: 0.75rem;            /* 12 px: etichette maiuscole solo per misure e dati */
+
+  /* Forme */
+  --raggio: 2px;              /* massimo consentito */
+  --bordo: 1px;
+
+  /* Spazi: multipli di 4 */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+
+  /* Griglia a 12 colonne */
+  --margine: clamp(1.25rem, 0.536rem + 2.857vw, 2.5rem); /* 20 → 40 */
+  --canale: clamp(1rem, 0.714rem + 1.143vw, 1.5rem);     /* 16 → 24 */
+  --larghezza: 85rem;                                    /* 1360 px */
+
+  /* Movimento */
+  --appoggio: 600ms;
+  --carrello: 280ms;
+  --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Caratteri: opzione B, solo per il confronto nella tavola di stile */
+:root[data-carattere="b"] {
+  --titolo: "Mazius Display", "Mazius riserva", "Times New Roman", Times, serif;
+  --titolo-peso: 400;
+  --titolo-spazio: -0.015em;
+  --titolo-riga: 1.02;
+}

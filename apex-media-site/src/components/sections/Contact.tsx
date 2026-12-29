@@ -33,7 +33,8 @@ export function Contact({ numero = "07" }: { numero?: string }) {
               <p className="label-mono text-ink/60">WhatsApp</p>
               <a
                 href={site.whatsappUrl}
-                data-track="click_whatsapp"
+                data-scelta-contatto
+                data-track="click_cta"
                 data-track-posizione="contatti"
                 className="mt-3 block font-display text-[clamp(1.75rem,1rem+2.4vw,2.75rem)] font-bold leading-none tracking-tightest text-ink hover:text-viola"
               >

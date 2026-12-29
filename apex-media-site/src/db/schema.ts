@@ -2,7 +2,8 @@ import { boolean, index, integer, numeric, pgTable, serial, text, timestamp, uni
 
 /* =============================================================
    Schema Vercel Postgres (Drizzle). Si applica con `npm run db:push`.
-   Nessun dato personale in nessuna tabella.
+   Nessun dato personale nelle tabelle, tranne `pacchetto_contatti`
+   (in fondo): nome, attività e telefono di chi chiede di essere contattato.
    ============================================================= */
 
 /** Click sui bottoni di contatto dei siti clienti (whatsapp / telefono / prenota). */
@@ -197,4 +198,38 @@ export const sitoEventi = pgTable(
     nuova: boolean("nuova").notNull().default(false),
   },
   (t) => [index("sito_eventi_sito_data_idx").on(t.sito, t.creatoIl)],
+);
+
+/** Contatti della landing /pacchetto-2027 (videocall prenotate e richieste di richiamata).
+    Qui ci sono dati personali: nome, attività e telefono, lasciati da chi vuole essere contattato.
+    `creato_il` è la data di invio. `giorno` e `ora` ci sono solo per le videocall.
+    `ip_hash` serve solo al limite di invii: è l'impronta dell'indirizzo, cambia ogni giorno. */
+export const pacchettoContatti = pgTable(
+  "pacchetto_contatti",
+  {
+    id: serial("id").primaryKey(),
+    creatoIl: timestamp("creato_il", { withTimezone: true }).notNull().defaultNow(),
+    conversioneId: text("conversione_id").notNull(), // codice unico: la conversione si conta una volta sola
+    tipo: text("tipo").notNull(), // videocall | richiamata
+    nome: text("nome").notNull(),
+    attivita: text("attivita").notNull(),
+    telefono: text("telefono").notNull(),
+    giorno: text("giorno"), // YYYY-MM-DD
+    ora: text("ora"), // 11:00
+    variante: text("variante"), // prezzo | 48ore | clienti
+    utmSource: text("utm_source"),
+    utmMedium: text("utm_medium"),
+    utmCampaign: text("utm_campaign"),
+    utmContent: text("utm_content"),
+    utmTerm: text("utm_term"),
+    gclid: text("gclid"),
+    fbclid: text("fbclid"),
+    ipHash: text("ip_hash"),
+  },
+  (t) => [
+    uniqueIndex("pacchetto_contatti_conversione_uq").on(t.conversioneId),
+    // lo stesso orario non si prenota due volte (le richiamate hanno giorno e ora vuoti)
+    uniqueIndex("pacchetto_contatti_orario_uq").on(t.giorno, t.ora),
+    index("pacchetto_contatti_data_idx").on(t.creatoIl),
+  ],
 );

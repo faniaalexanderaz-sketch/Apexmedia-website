@@ -1,5 +1,6 @@
 import { track as vercelTrack } from "@vercel/analytics";
 import { contaSulSito } from "@/components/VisiteSito";
+import { EVENTO_STRUMENTI } from "@/lib/consenso";
 
 type Props = Record<string, string | number | boolean>;
 
@@ -22,11 +23,44 @@ export type EventName =
   | "click_cta"
   | "test_iniziato"
   | "test_completato"
-  | "videochiamata_prenotata";
+  | "videochiamata_prenotata"
+  // landing /pacchetto-2027
+  | "prenotazione_videocall" // conversione principale
+  | "richiesta_richiamata" // conversione principale
+  | "click_telefono" // conversione secondaria (come click_whatsapp)
+  | "guarda_lavori" // solo osservazione
+  | "apri_sito_cliente"; // solo osservazione
+
+const ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? "";
+
+/** Etichette delle conversioni di Google Ads (facoltative): le dà Google Ads quando si crea la conversione.
+    Senza etichetta l'evento arriva comunque a Google Analytics, da dove Google Ads lo può importare. */
+const ETICHETTE_ADS: Partial<Record<EventName, string | undefined>> = {
+  prenotazione_videocall: process.env.NEXT_PUBLIC_GADS_VIDEOCALL,
+  richiesta_richiamata: process.env.NEXT_PUBLIC_GADS_RICHIAMATA,
+  click_whatsapp: process.env.NEXT_PUBLIC_GADS_WHATSAPP,
+  click_telefono: process.env.NEXT_PUBLIC_GADS_TELEFONO,
+};
+
+/** Manda l'evento a Google (Analytics e Ads) e a Meta. Senza consenso gli script non sono caricati e non parte nulla. */
+function aiTag(name: EventName, props: Props, id?: string) {
+  if (typeof window === "undefined") return;
+  window.gtag?.("event", name, id ? { ...props, transaction_id: id } : props);
+  const etichetta = ETICHETTE_ADS[name];
+  if (ADS_ID && etichetta)
+    window.gtag?.("event", "conversion", { send_to: `${ADS_ID}/${etichetta}`, ...(id ? { transaction_id: id } : {}) });
+  if (window.fbq) {
+    const opzioni = id ? { eventID: id } : undefined;
+    if (name === "form_submit" || name === "prenotazione_videocall" || name === "richiesta_richiamata")
+      window.fbq("track", "Lead", props, opzioni);
+    else if (name === "click_whatsapp" || name === "click_telefono") window.fbq("track", "Contact", props, opzioni);
+    else window.fbq("trackCustom", name, props, opzioni);
+  }
+}
 
 /**
  * Un solo punto d’ingresso: Vercel Analytics sempre (senza cookie);
- * GA4 e Meta Pixel solo se sono stati caricati dopo il consenso.
+ * GA4, Google Ads e Meta Pixel solo se sono stati caricati dopo il consenso.
  */
 export function track(name: EventName, props: Props = {}) {
   try {
@@ -34,11 +68,38 @@ export function track(name: EventName, props: Props = {}) {
   } catch {}
   // i contatti finiscono anche nei numeri dello Studio (scheda Numeri)
   if (name === "click_whatsapp" || name === "form_submit" || name === "click_email" || name === "click_instagram") contaSulSito(name);
-  if (typeof window === "undefined") return;
-  window.gtag?.("event", name, props);
-  if (window.fbq) {
-    if (name === "form_submit") window.fbq("track", "Lead", props);
-    else if (name === "click_whatsapp") window.fbq("track", "Contact", props);
-    else window.fbq("trackCustom", name, props);
+  aiTag(name, props);
+}
+
+/**
+ * Conversione principale della landing (videocall prenotata o richiamata chiesta), da contare UNA volta sola.
+ * `gia` dice cosa è già stato contato per questo codice (lo ricorda il biscotto di conferma):
+ * "b" = conteggio senza cookie, "t" = Google e Meta. `segna` viene chiamata a ogni passo fatto.
+ * Se la persona accetta i cookie dopo, la parte "t" parte in quel momento.
+ */
+export function conversione(
+  name: "prenotazione_videocall" | "richiesta_richiamata",
+  id: string,
+  gia: string,
+  segna: (fatto: "b" | "t") => void,
+): () => void {
+  if (typeof window === "undefined") return () => {};
+  if (!gia.includes("b")) {
+    try {
+      vercelTrack(name);
+    } catch {}
+    contaSulSito("form_submit");
+    segna("b");
   }
+  let fatto = gia.includes("t");
+  const tag = () => {
+    const s = window.__apexStrumenti;
+    if (fatto || !s || !(s.analytics || s.ads || s.meta)) return;
+    fatto = true;
+    aiTag(name, {}, id);
+    segna("t");
+  };
+  tag();
+  window.addEventListener(EVENTO_STRUMENTI, tag);
+  return () => window.removeEventListener(EVENTO_STRUMENTI, tag);
 }

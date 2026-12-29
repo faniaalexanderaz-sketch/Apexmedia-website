@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tavola di stile · Antica Fioreria del Centro</title>
+<link rel="preload" href="/caratteri/boska-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/caratteri/switzer-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/variabili.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/componenti.css">
+<link rel="stylesheet" href="/stile/stile.css">
+<script>
+/* Carattere, stagione e neve si leggono dall'indirizzo, prima che la pagina si disegni. */
+(function () {
+  var p = new URLSearchParams(location.search), r = document.documentElement;
+  if (p.get('carattere') === 'b') r.dataset.carattere = 'b';
+  if (p.get('stagione') === 'base') r.dataset.stagione = 'base';
+  if (p.get('neve') === 'no') r.dataset.neve = 'no';
+})();
+</script>
+<script src="/stile/stile.js" defer></script>
+</head>
+<body>
+
+<div class="contenitore tavola">
+
+  <header class="tavola__testa">
+    <div class="marchio">
+      <span class="marchio__nome">Antica Fioreria del Centro</span>
+      <span class="marchio__luogo">Alessandria, dal 1953</span>
+    </div>
+    <p>Tavola di stile, fase 1. Pagina di lavoro, non indicizzata.</p>
+  </header>
+
+  <div class="tavola__apertura">
+    <div>
+      <h1 class="titolo-1">Tavola di stile</h1>
+      <p class="testo" style="margin-top: var(--s-4)">Caratteri, colori, pulsanti, etichetta, scheda e hero del nuovo sito, provati con composizioni e prezzi veri. Il resto del sito non è stato costruito: aspetta il tuo via libera.</p>
+    </div>
+    <div>
+      <p class="campione__sigla">Tre decisioni da prendere qui</p>
+      <ol class="decisioni" style="margin-top: var(--s-3)">
+        <li>Carattere dei titoli: A, Boska, oppure B, Mazius Display.</li>
+        <li>Neve nell’hero: sì o no.</li>
+        <li>Via libera per costruire il sito.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="comandi" role="group" aria-label="Prove della tavola">
+    <div class="comando">
+      <span class="comando__nome" id="c-carattere">Carattere dei titoli</span>
+      <div class="comando__scelte" role="group" aria-labelledby="c-carattere">
+        <button type="button" data-chiave="carattere" data-valore="a" aria-pressed="true">A · Boska</button>
+        <button type="button" data-chiave="carattere" data-valore="b" aria-pressed="false">B · Mazius</button>
+      </div>
+    </div>
+    <div class="comando">
+      <span class="comando__nome" id="c-stagione">Stagione</span>
+      <div class="comando__scelte" role="group" aria-labelledby="c-stagione">
+        <button type="button" data-chiave="stagione" data-valore="natale" aria-pressed="true">Natale</button>
+        <button type="button" data-chiave="stagione" data-valore="base" aria-pressed="false">Base</button>
+      </div>
+    </div>
+    <div class="comando">
+      <span class="comando__nome" id="c-neve">Neve</span>
+      <div class="comando__scelte" role="group" aria-labelledby="c-neve">
+        <button type="button" data-chiave="neve" data-valore="si" aria-pressed="true">Sì</button>
+        <button type="button" data-chiave="neve" data-valore="no" aria-pressed="false">No</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section class="sezione sezione--larga" id="hero" aria-labelledby="t-hero">
+    <div class="sezione__testa">
+      <h2 class="titolo-2" id="t-hero">Hero</h2>
+      <p class="testo">Una composizione vera, ritagliata, su blu notte: esce dal bordo sinistro, scende oltre la fascia blu e tocca la prima riga del titolo. Al vaso è appeso il cartellino con nome, taglia in foto, prezzo e pulsante: si compra dalla prima schermata.</p>
+    </div>
+    <div class="sezione__corpo">
+      <div class="cornici">
+        <figure class="cornice cornice--telefono">
+          <div class="cornice__vista" style="--l: 390; --a: 844">
+            <iframe src="/stile/hero" title="Hero, versione telefono" loading="lazy" data-hero></iframe>
+          </div>
+          <figcaption>Telefono, 390 × 844. Scorri dentro il riquadro per vedere il cartellino.</figcaption>
+        </figure>
+        <figure class="cornice">
+          <div class="cornice__vista" style="--l: 1440; --a: 900">
+            <iframe src="/stile/hero" title="Hero, versione computer" loading="lazy" data-hero></iframe>
+          </div>
+          <figcaption>Computer, 1440 × 900.</figcaption>
+        </figure>
+      </div>
+      <p style="margin-block: var(--s-5)"><a class="collegamento" href="/stile/hero" data-hero-apri>Apri l’hero da solo, a tutto schermo</a></p>
+      <p class="nota">Natale, fino al 6 gennaio 2027 compreso: Pettirosso in Fiore, taglia L, 156,00&nbsp;€, con la fila di luci sotto la testata. Dal 7 gennaio parte la versione base: qui è provata con Borsa di Lavanda, 95,00&nbsp;€. <span class="da-confermare">[DA CONFERMARE]</span> quale composizione vuoi nell’hero fuori stagione.</p>
+      <p class="nota">La punta della calla a sinistra è tagliata nella foto originale. Non è stata ritoccata: la composizione esce dal bordo dello schermo, così il taglio non si vede.</p>
+      <p class="nota">Neve: dodici fiocchi, solo nella fascia blu, dietro la composizione. Si spegne con il comando in alto.</p>
+      <p class="nota">Rami d’abete, pigne, bacche e nastro di velluto non ci sono ancora: <span class="da-confermare">[DA FORNIRE]</span>. Servono foto vere su fondo bianco, da ritagliare. Niente immagini generate.</p>
+    </div>
+  </section>
+
+  <!-- ============ CARATTERI ============ -->
+  <section class="sezione sezione--larga" id="caratteri" aria-labelledby="t-caratteri">
+    <div class="sezione__testa">
+      <h2 class="titolo-2" id="t-caratteri">Caratteri</h2>
+      <p class="testo">I titoli hanno un solo stile: niente corsivo d’accento, niente occhiello sopra. Il comando in alto cambia il carattere dei titoli in tutta la pagina, hero compreso.</p>
+    </div>
+    <div class="sezione__corpo">
+      <div class="campioni">
+        <div class="campione campione--a">
+          <p class="campione__sigla">A · Boska Medium <span>Indian Type Foundry, da Fontshare. Proposta principale.</span></p>
+          <p class="titolo-1">Sembrano veri?</p>
+          <p class="titolo-2">Composizioni di fiori artificiali fatte a mano ad Alessandria</p>
+          <div class="campione__nomi">
+            <p class="nome">Pettirosso in Fiore</p>
+            <p class="nome">Agrumi d’Oro</p>
+            <p class="nome">Scrigno di Rose di Sapone</p>
+            <p class="nome">Il Sonno dell’Angelo</p>
+          </div>
+        </div>
+        <div class="campione campione--b">
+          <p class="campione__sigla">B · Mazius Display <span>Collletttivo. Alternativa.</span></p>
+          <p class="titolo-1">Sembrano veri?</p>
+          <p class="titolo-2">Composizioni di fiori artificiali fatte a mano ad Alessandria</p>
+          <div class="campione__nomi">
+            <p class="nome">Pettirosso in Fiore</p>
+            <p class="nome">Agrumi d’Oro</p>
+            <p class="nome">Scrigno di Rose di Sapone</p>
+            <p class="nome">Il Sonno dell’Angelo</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="spaziature">
+        <p class="campione__sigla">Opzione B, controllo delle spaziature <span>sui nomi veri del catalogo</span></p>
+        <div class="spaziature__righe">
+          <p>Autunno in Tavola</p>
+          <p>Zaffiro e Lavanda</p>
+          <p>Giardino Verticale</p>
+          <p>L’Anfora del Sole</p>
+          <p>Coroncina d’Autunno</p>
+          <p>Casetta “Welcome”</p>
+        </div>
+        <p class="nota">Coppia sbilenca trovata: l’apostrofo seguito dalla A maiuscola lascia un buco («L’Anfora», «d’Autunno», «dell’Angelo»). Tocca cinque nomi del catalogo. Si può stringere con una regola in più, ma va ricordata a ogni nome nuovo.</p>
+        <p class="nota">Le altre coppie controllate sono a posto: Ta, La, av, Ve, ff e le virgolette prima della W. In Boska l’apostrofo davanti alla maiuscola resta stretto.</p>
+      </div>
+
+      <div class="campioni" style="margin-top: var(--s-7)">
+        <div class="campione">
+          <p class="campione__sigla">Testi, interfaccia e prezzi · Switzer Regular e Medium <span>uguale nelle due opzioni</span></p>
+          <p class="testo">Le prepariamo in bottega, una alla volta. Le spediamo in tutta Italia in 48/72 ore con spedizione assicurata: 12,00&nbsp;€ per le taglie S e M, 15,00&nbsp;€ per L e XL, gratuita sopra 99,00&nbsp;€. Se ritiri in bottega, in Via Emilio Faà di Bruno 6 ad Alessandria, la spedizione non si paga.</p>
+          <p class="dato">In foto: taglia L · Unica taglia disponibile</p>
+        </div>
+        <div class="campione">
+          <p class="campione__sigla">Prezzi <span>cifre tabellari, sempre «69,00&nbsp;€» con lo spazio che non va a capo</span></p>
+          <div class="listino prezzo" aria-label="Prova di allineamento dei prezzi">
+            <span>69,00&nbsp;€</span>
+            <span>85,00&nbsp;€</span>
+            <span>106,00&nbsp;€</span>
+            <span>138,00&nbsp;€</span>
+            <span>156,00&nbsp;€</span>
+          </div>
+        </div>
+      </div>
+
+      <table class="scala">
+        <caption>Scala</caption>
+        <tbody>
+          <tr><th scope="row">Titolo grande</th><td>da 40 a 88 px, interlinea 1, spaziatura leggermente negativa</td><td>H1 della home e delle pagine</td></tr>
+          <tr><th scope="row">Titolo di sezione</th><td>da 40 a 56 px, interlinea 1</td><td>Blocchi della home, nome nella scheda prodotto</td></tr>
+          <tr><th scope="row">Nome prodotto</th><td>da 22 a 26 px</td><td>Schede del catalogo, cartellino, carrello</td></tr>
+          <tr><th scope="row">Testo</th><td>16 px sul telefono, 17 px sul computer, interlinea 1,55</td><td>Righe di 65 caratteri al massimo</td></tr>
+          <tr><th scope="row">Dato</th><td>12 px maiuscolo</td><td>Solo misure e dati: taglia in foto, centimetri</td></tr>
+          <tr><th scope="row">Prezzo</th><td>Switzer Medium, cifre tabellari</td><td>Rosso melagrana solo se in offerta</td></tr>
+        </tbody>
+      </table>
+
+      <p class="nota" style="margin-top: var(--s-5)">I caratteri sono ospitati sul sito come woff2: nessuna chiamata a Google Fonts o ad altri server. In tutto pesano 68 KB (Boska Medium 31, Switzer Regular 17, Switzer Medium 20).</p>
+      <p class="nota">La licenza di Fontshare vieta di ridurre i file e di tenerli in un archivio pubblico. Per questo uso i file ufficiali così come sono, scaricati a ogni pubblicazione e tenuti fuori dal repository. Mazius Display ha licenza libera (OFL) ed è nel progetto.</p>
+      <p class="nota">Mentre il carattere carica, il testo è già visibile con un carattere di sistema regolato sulle stesse proporzioni: la pagina non salta.</p>
+    </div>
+  </section>
+
+  <!-- ============ COLORI ============ -->
+  <section class="sezione" id="colori" aria-labelledby="t-colori">
+    <div class="sezione__testa">
+      <h2 class="titolo-2" id="t-colori">Colori</h2>
+      <p class="testo">Otto tinte piene, nessuna sfumatura. Il verde arriva solo dalle foto. I contrasti sono misurati, non stimati.</p>
+    </div>
+    <div class="sezione__corpo">
+      <div class="tavolozza">
+        <div class="tinta">
+          <div class="tinta__campo" style="background: var(--gesso)"></div>
+          <p class="nome">Gesso</p>
+          <p class="dato">#F4F1EA</p>
+          <p>Fondo di tutte le pagine.</p>
+        </div>
+        <div class="tinta">
+          <div class="tinta__campo" style="background: var(--carta)"></div>
+          <p class="nome">Bianco carta</p>
+          <p class="dato">#FCFBF8</p>
+          <p>Etichette e pannelli: cartellino, carrello, moduli.</p>
+        </div>
+        <div class="tinta">
+          <div class="tinta__campo" style="background: var(--perla)"></div>
+          <p class="nome">Grigio perla</p>
+          <p class="dato">#E4E2DC</p>
+          <p>Campo dietro i prodotti. Sopra, solo testo inchiostro.</p>
+        </div>
+        <div class="tinta">
+          <div class="tinta__campo" style="background: var(--inchiostro)"></div>
+          <p class="nome">Inchiostro</p>
+          <p class="dato">#14110F</p>
+          <p>Testi. Su gesso il contrasto è 16,7 a 1.</p>
+        </div>
+        <div class="tinta">
+          <div class="tinta__campo" style="background: var(--pietra)"></div>
+          <p class="nome">Pietra</p>
+          <p class="dato">#6B655D</p>
+          <p>Testi secondari. Su gesso 5,1 a 1, su carta 5,6 a 1. Su grigio perla scende a 4,45: lì non si usa.</p>
+        </div>
+        <div class="tinta">
+          <div class="tinta__campo" style="background: var(--notte)"></div>
+          <p class="nome">Blu notte</p>
+          <p class="dato">#0F1C33</p>
+          <p>Hero, fasce scure, piè di pagina. Gesso sopra: 15,1 a 1.</p>
+        </div>
+        <div class="tinta">
+          <div class="tinta__campo" style="background: var(--melagrana)"></div>
+          <p class="nome">Rosso melagrana</p>
+          <p class="dato">#B3202A</p>
+          <p>Solo pulsanti d’acquisto e prezzi in offerta. Testo carta sopra: 6,4 a 1.</p>
+        </div>
+        <div class="tinta">
+          <div class="tinta__campo" style="background: var(--ottone)"></div>
+          <p class="nome">Ottone</p>
+          <p class="dato">#B88A3E</p>
+          <p>Solo filetti e piccoli dettagli: bordo del cartellino, occhiello, filo. Mai testo: su gesso è 2,8 a 1.</p>
+        </div>
+      </div>
+      <div class="filetto" style="margin-block: var(--s-6) var(--s-3)"></div>
+      <p class="nota">Il filetto qui sopra è l’ottone al vero: una riga da 1 px. Angoli vivi dappertutto, raggio massimo 2 px. Le sole ombre sono quelle sotto gli oggetti ritagliati.</p>
+    </div>
+  </section>
+
+  <!-- ============ PULSANTI ============ -->
+  <section class="sezione" id="pulsanti" aria-labelledby="t-pulsanti">
+    <div class="sezione__testa">
+      <h2 class="titolo-2" id="t-pulsanti">Pulsanti</h2>
+      <p class="testo">Alti 52 px, angoli da 2 px, nessuna ombra. Il rosso è riservato al pulsante che fa comprare: uno per schermata. Ogni pulsante dice cosa succede.</p>
+    </div>
+    <div class="sezione__corpo">
+      <div class="prove prove--due">
+        <div class="campo campo--gesso">
+          <p class="campo__nome">Su gesso e su carta</p>
+          <div class="stati">
+            <div class="stato"><span class="campo__stato">A riposo</span><button class="pulsante pulsante--acquisto" type="button">Aggiungi al carrello</button></div>
+            <div class="stato"><span class="campo__stato">Al passaggio del mouse</span><button class="pulsante pulsante--acquisto is-passaggio" type="button">Aggiungi al carrello</button></div>
+            <div class="stato"><span class="campo__stato">Con il fuoco della tastiera</span><button class="pulsante pulsante--acquisto is-fuoco" type="button">Vai al pagamento</button></div>
+            <div class="stato"><span class="campo__stato">Non disponibile</span><button class="pulsante pulsante--acquisto" type="button" disabled>Esaurita</button></div>
+            <div class="stato"><span class="campo__stato">Secondario</span><button class="pulsante pulsante--linea" type="button">Chiedi una composizione su misura</button></div>
+            <div class="stato"><span class="campo__stato">Collegamento nel testo</span><a class="collegamento" href="#pulsanti">Vedi tutte le composizioni</a></div>
+          </div>
+        </div>
+        <div class="campo campo--notte su-notte">
+          <p class="campo__nome">Su blu notte</p>
+          <div class="stati">
+            <div class="stato"><span class="campo__stato">A riposo: il pulsante d’acquisto diventa gesso</span><button class="pulsante pulsante--acquisto-notte" type="button">Aggiungi al carrello</button></div>
+            <div class="stato"><span class="campo__stato">Al passaggio del mouse</span><button class="pulsante pulsante--acquisto-notte is-passaggio" type="button">Aggiungi al carrello</button></div>
+            <div class="stato"><span class="campo__stato">Con il fuoco della tastiera</span><button class="pulsante pulsante--acquisto-notte is-fuoco" type="button">Vai al pagamento</button></div>
+            <div class="stato"><span class="campo__stato">Secondario</span><button class="pulsante pulsante--linea" type="button">Vedi le composizioni di Natale</button></div>
+            <div class="stato"><span class="campo__stato">Secondario, al passaggio</span><button class="pulsante pulsante--linea is-passaggio" type="button">Vedi le composizioni di Natale</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ETICHETTA ============ -->
+  <section class="sezione" id="etichetta" aria-labelledby="t-etichetta">
+    <div class="sezione__testa">
+      <h2 class="titolo-2" id="t-etichetta">Etichetta prodotto</h2>
+      <p class="testo">Il cartellino della bottega: carta bianca, bordo d’ottone da 1 px, occhiello. Porta sempre le stesse quattro cose: nome, taglia in foto, prezzo, pulsante.</p>
+    </div>
+    <div class="sezione__corpo">
+      <div class="prove prove--tre">
+        <div class="campo campo--gesso">
+          <p class="campo__nome">Su gesso</p>
+          <article class="cartellino">
+            <h3 class="nome"><a href="#etichetta">Pettirosso in Fiore</a></h3>
+            <p class="dato">In foto: taglia L</p>
+            <p class="prezzo cartellino__prezzo">156,00&nbsp;€</p>
+            <button class="pulsante pulsante--acquisto pulsante--pieno" type="button">Aggiungi al carrello</button>
+          </article>
+        </div>
+        <div class="campo campo--perla">
+          <p class="campo__nome">Su grigio perla</p>
+          <article class="cartellino">
+            <h3 class="nome"><a href="#etichetta">Cuore di Rose</a></h3>
+            <p class="dato">In foto: taglia S</p>
+            <p class="prezzo cartellino__prezzo">69,00&nbsp;€</p>
+            <button class="pulsante pulsante--acquisto pulsante--pieno" type="button">Aggiungi al carrello</button>
+          </article>
+        </div>
+        <div class="campo campo--notte">
+          <p class="campo__nome">Su blu notte, appeso</p>
+          <article class="cartellino cartellino--appeso" style="margin-top: var(--s-6); --filo-lungo: 3rem; --filo-giro: -32deg">
+            <h3 class="nome"><a href="#etichetta">Borsa di Lavanda</a></h3>
+            <p class="dato">In foto: taglia XL</p>
+            <p class="prezzo cartellino__prezzo">95,00&nbsp;€</p>
+            <button class="pulsante pulsante--acquisto pulsante--pieno" type="button">Aggiungi al carrello</button>
+          </article>
+        </div>
+      </div>
+      <p class="nota" style="margin-top: var(--s-5)">Il prezzo in offerta va in rosso melagrana, con il prezzo pieno barrato accanto. Oggi nessuna composizione è in offerta, quindi qui non c’è un esempio: non invento uno sconto.</p>
+    </div>
+  </section>
+
+  <!-- ============ SCHEDA ============ -->
+  <section class="sezione sezione--larga" id="scheda" aria-labelledby="t-scheda">
+    <div class="sezione__testa">
+      <h2 class="titolo-2" id="t-scheda">Scheda prodotto del catalogo</h2>
+      <p class="testo">Il ritaglio appoggiato su un campo grigio perla, il nome, il prezzo di partenza, le taglie. Niente stelle, niente bollini, niente anteprima rapida. Al passaggio del mouse il ritaglio sale di 6 px.</p>
+    </div>
+    <div class="sezione__corpo">
+      <div class="scaffale">
+        <article class="scheda">
+          <a class="scheda__campo" href="#scheda" aria-label="Cuore di Rose, vai alla scheda">
+            <span class="oggetto oggetto--piccolo" style="--oggetto-l: 80%; --base-c: 57.4%; --base-l: 37.8%">
+              <picture>
+                <source type="image/avif" srcset="/ritagli/cuore-rose-480.avif 480w, /ritagli/cuore-rose-571.avif 571w" sizes="(min-width: 72rem) 17rem, (min-width: 48rem) 28vw, 42vw">
+                <source type="image/webp" srcset="/ritagli/cuore-rose-480.webp 480w, /ritagli/cuore-rose-571.webp 571w" sizes="(min-width: 72rem) 17rem, (min-width: 48rem) 28vw, 42vw">
+                <img src="/ritagli/cuore-rose-480.webp" width="571" height="619" alt="Rose e peonie rosa cipria in un vaso verde con nastro" loading="lazy" decoding="async">
+              </picture>
+            </span>
+          </a>
+          <h3 class="nome"><a href="#scheda">Cuore di Rose</a></h3>
+          <p class="prezzo scheda__prezzo">da 69,00&nbsp;€</p>
+          <p class="dato">Taglie S, M, L, XL</p>
+        </article>
+        <article class="scheda">
+          <a class="scheda__campo" href="#scheda" aria-label="Agrumi d’Oro, vai alla scheda">
+            <span class="oggetto oggetto--piccolo" style="--oggetto-l: 86%; --base-c: 42.1%; --base-l: 37.8%">
+              <picture>
+                <source type="image/avif" srcset="/ritagli/agrumi-oro-480.avif 480w, /ritagli/agrumi-oro-960.avif 960w" sizes="(min-width: 72rem) 17rem, (min-width: 48rem) 28vw, 42vw">
+                <source type="image/webp" srcset="/ritagli/agrumi-oro-480.webp 480w, /ritagli/agrumi-oro-960.webp 960w" sizes="(min-width: 72rem) 17rem, (min-width: 48rem) 28vw, 42vw">
+                <img src="/ritagli/agrumi-oro-480.webp" width="1079" height="1076" alt="Limone, rosa rossa, tulipani gialli e foglie dorate in una conchiglia" loading="lazy" decoding="async">
+              </picture>
+            </span>
+          </a>
+          <h3 class="nome"><a href="#scheda">Agrumi d’Oro</a></h3>
+          <p class="prezzo scheda__prezzo">da 68,00&nbsp;€</p>
+          <p class="dato">Taglie S, M, L, XL</p>
+        </article>
+        <article class="scheda">
+          <a class="scheda__campo" href="#scheda" aria-label="Fiamma Tropicale, vai alla scheda">
+            <span class="oggetto oggetto--piccolo" style="--oggetto-l: 72%; --base-c: 43.3%; --base-l: 34%">
+              <picture>
+                <source type="image/avif" srcset="/ritagli/fiamma-tropicale-480.avif 480w, /ritagli/fiamma-tropicale-960.avif 960w" sizes="(min-width: 72rem) 14rem, (min-width: 48rem) 22vw, 34vw">
+                <source type="image/webp" srcset="/ritagli/fiamma-tropicale-480.webp 480w, /ritagli/fiamma-tropicale-960.webp 960w" sizes="(min-width: 72rem) 14rem, (min-width: 48rem) 22vw, 34vw">
+                <img src="/ritagli/fiamma-tropicale-480.webp" width="1010" height="1384" alt="Pianta tropicale dal fiore rosso a punte, con foglie verdi, in vaso nero" loading="lazy" decoding="async">
+              </picture>
+            </span>
+          </a>
+          <h3 class="nome"><a href="#scheda">Fiamma Tropicale</a></h3>
+          <p class="prezzo scheda__prezzo">159,00&nbsp;€</p>
+          <p class="dato">Taglia unica XL</p>
+        </article>
+        <article class="scheda">
+          <a class="scheda__campo scheda__campo--foto" href="#scheda" aria-label="Cappello Fiorito, vai alla scheda">
+            <picture>
+              <source type="image/avif" srcset="/foto/cappello-fiorito-480.avif 480w, /foto/cappello-fiorito-960.avif 960w" sizes="(min-width: 72rem) 20rem, (min-width: 48rem) 32vw, 48vw">
+              <source type="image/webp" srcset="/foto/cappello-fiorito-480.webp 480w, /foto/cappello-fiorito-960.webp 960w" sizes="(min-width: 72rem) 20rem, (min-width: 48rem) 32vw, 48vw">
+              <img src="/foto/cappello-fiorito-480.webp" width="1000" height="554" alt="Cappello di paglia con una rosa lilla, margherite rosa e un nastro stampato" loading="lazy" decoding="async">
+            </picture>
+          </a>
+          <h3 class="nome"><a href="#scheda">Cappello Fiorito</a></h3>
+          <p class="prezzo scheda__prezzo">da 38,00&nbsp;€</p>
+          <p class="dato">Taglie S, M</p>
+        </article>
+      </div>
+      <p class="nota" style="margin-top: var(--s-6)">L’ultima scheda è la riserva: quando il ritaglio non è pulito uso la foto originale in un riquadro netto. Il Cappello Fiorito è tagliato dal bordo della foto, quindi non si può ritagliare: è nell’elenco delle foto da rifare.</p>
+      <p class="nota">Sotto il prezzo andranno le misure in centimetri: <span class="da-confermare">[DA CONFERMARE]</span>, oggi non ci sono in nessun punto del sito. Le composizioni poggiano tutte sulla stessa linea: con le altezze vere la scheda le mostrerà in scala tra loro.</p>
+    </div>
+  </section>
+
+  <!-- ============ TAGLIE ============ -->
+  <section class="sezione" id="taglie" aria-labelledby="t-taglie">
+    <div class="sezione__testa">
+      <h2 class="titolo-2" id="t-taglie">Selettore delle taglie</h2>
+      <p class="testo">Ogni taglia su una riga, con il prezzo e cosa cambia. Si sceglie con un tocco, il totale si aggiorna subito. Funziona da tastiera con le frecce.</p>
+    </div>
+    <div class="sezione__corpo">
+      <div class="prodotto">
+        <div class="prodotto__foto">
+          <div class="scheda__campo">
+            <span class="oggetto" style="--oggetto-l: 80%; --base-c: 57.4%; --base-l: 37.8%">
+              <picture>
+                <source type="image/avif" srcset="/ritagli/cuore-rose-480.avif 480w, /ritagli/cuore-rose-571.avif 571w" sizes="(min-width: 48rem) 20rem, 80vw">
+                <source type="image/webp" srcset="/ritagli/cuore-rose-480.webp 480w, /ritagli/cuore-rose-571.webp 571w" sizes="(min-width: 48rem) 20rem, 80vw">
+                <img src="/ritagli/cuore-rose-571.webp" width="571" height="619" alt="Rose e peonie rosa cipria in un vaso verde con nastro" loading="lazy" decoding="async">
+              </picture>
+            </span>
+          </div>
+          <p class="dato">In foto: taglia S</p>
+        </div>
+        <form class="prodotto__scelta" action="#taglie" onsubmit="return false">
+          <div>
+            <h3 class="titolo-2">Cuore di Rose</h3>
+            <p class="testo" style="margin-top: var(--s-3)">Rose e peonie rosa cipria, anemone, in un vaso verde con nastro e dettagli a cuore.</p>
+          </div>
+          <fieldset class="taglie">
+            <legend>Scegli la taglia</legend>
+            <label class="taglia">
+              <input type="radio" name="taglia" value="S" data-prezzo="69,00" checked>
+              <span class="taglia__corpo">
+                <span class="taglia__sigla">S</span>
+                <span class="taglia__testi"><span class="taglia__nota">Un pensiero: composizione raccolta</span><span class="dato">Misure in cm [da confermare]</span></span>
+                <span class="prezzo taglia__prezzo">69,00&nbsp;€</span>
+              </span>
+            </label>
+            <label class="taglia">
+              <input type="radio" name="taglia" value="M" data-prezzo="85,00">
+              <span class="taglia__corpo">
+                <span class="taglia__sigla">M</span>
+                <span class="taglia__testi"><span class="taglia__nota">Il formato classico della bottega</span><span class="dato">Misure in cm [da confermare]</span></span>
+                <span class="prezzo taglia__prezzo">85,00&nbsp;€</span>
+              </span>
+            </label>
+            <label class="taglia">
+              <input type="radio" name="taglia" value="L" data-prezzo="106,00">
+              <span class="taglia__corpo">
+                <span class="taglia__sigla">L</span>
+                <span class="taglia__testi"><span class="taglia__nota">Abbondante, per fare scena</span><span class="dato">Misure in cm [da confermare]</span></span>
+                <span class="prezzo taglia__prezzo">106,00&nbsp;€</span>
+              </span>
+            </label>
+            <label class="taglia">
+              <input type="radio" name="taglia" value="XL" data-prezzo="138,00">
+              <span class="taglia__corpo">
+                <span class="taglia__sigla">XL</span>
+                <span class="taglia__testi"><span class="taglia__nota">Il doppio dei fiori della M</span><span class="dato">Misure in cm [da confermare]</span></span>
+                <span class="prezzo taglia__prezzo">138,00&nbsp;€</span>
+              </span>
+            </label>
+          </fieldset>
+          <div class="acquisto">
+            <p class="prezzo acquisto__prezzo" aria-live="polite"><span class="solo-lettori">Totale: </span><span data-totale>69,00&nbsp;€</span></p>
+            <button class="pulsante pulsante--acquisto" type="submit">Aggiungi al carrello</button>
+            <p class="acquisto__nota">Spedizione assicurata in 48/72 ore: 12,00&nbsp;€ per S e M, 15,00&nbsp;€ per L e XL, gratuita sopra 99,00&nbsp;€.</p>
+          </div>
+        </form>
+      </div>
+      <p class="nota" style="margin-top: var(--s-6)">Nomi, prezzi e descrizioni delle taglie sono quelli di oggi, presi dal catalogo. Nella pagina vera qui arrivano anche lo zoom sulla foto, il confronto tra le taglie con le sagome accanto a una bottiglia da 30 cm, la data di arrivo stimata e la barra d’acquisto fissa sul telefono. Le sagome aspettano le misure vere.</p>
+    </div>
+  </section>
+
+  <!-- ============ OMBRE ============ -->
+  <section class="sezione" id="ombre" aria-labelledby="t-ombre">
+    <div class="sezione__testa">
+      <h2 class="titolo-2" id="t-ombre">Ombre e appoggio</h2>
+      <p class="testo">Due ombre disegnate nel codice sotto ogni ritaglio: una di contatto, stretta e scura, e una d’ambiente, larga e chiara. Nell’hero la composizione si appoggia una volta sola: scende di 12 px in 600 ms e l’ombra si stringe.</p>
+      <p><button class="pulsante pulsante--linea" type="button" data-rivedi>Rivedi l’appoggio</button></p>
+    </div>
+    <div class="sezione__corpo">
+      <div class="ombre">
+        <figure>
+          <div class="ombre__campo">
+            <span class="oggetto oggetto--piccolo ombre--nessuna" style="--base-c: 42.1%; --base-l: 37.8%"><img src="/ritagli/agrumi-oro-480.webp" width="1079" height="1076" alt="" loading="lazy" decoding="async"></span>
+          </div>
+          <figcaption>Senza ombra: l’oggetto galleggia.</figcaption>
+        </figure>
+        <figure>
+          <div class="ombre__campo">
+            <span class="oggetto oggetto--piccolo ombre--contatto" style="--base-c: 42.1%; --base-l: 37.8%"><img src="/ritagli/agrumi-oro-480.webp" width="1079" height="1076" alt="" loading="lazy" decoding="async"></span>
+          </div>
+          <figcaption>Solo contatto.</figcaption>
+        </figure>
+        <figure>
+          <div class="ombre__campo">
+            <span class="oggetto oggetto--piccolo oggetto--appoggia" style="--base-c: 42.1%; --base-l: 37.8%" data-appoggio><img src="/ritagli/agrumi-oro-480.webp" width="1079" height="1076" alt="Agrumi d’Oro appoggiata sul piano, con le due ombre" loading="lazy" decoding="async"></span>
+          </div>
+          <figcaption>Contatto e ambiente: quella del sito.</figcaption>
+        </figure>
+      </div>
+      <p class="nota" style="margin-top: var(--s-5)">Tutto è visibile anche senza animazioni e senza script. Chi ha chiesto meno movimento nel telefono o nel computer vede la composizione già appoggiata.</p>
+    </div>
+  </section>
+
+  <!-- ============ RITAGLI ============ -->
+  <section class="sezione sezione--larga" id="ritagli" aria-labelledby="t-ritagli" data-fondo="perla">
+    <div class="sezione__testa">
+      <h2 class="titolo-2" id="t-ritagli">Ritagli: prima verifica</h2>
+      <p class="testo">Tutte le 39 foto principali ritagliate in locale, senza toccare forma, vaso o fiori. Ogni ritaglio è stato guardato su fondo chiaro e su fondo scuro. Dove la foto originale taglia la composizione, il ritaglio non si può usare.</p>
+      <div class="comando">
+        <span class="comando__nome" id="c-fondo">Fondo</span>
+        <div class="comando__scelte" role="group" aria-labelledby="c-fondo">
+          <button type="button" data-fondo-scelta="perla" aria-pressed="true">Chiaro</button>
+          <button type="button" data-fondo-scelta="notte" aria-pressed="false">Scuro</button>
+        </div>
+      </div>
+    </div>
+    <div class="sezione__corpo">
+      <div class="ritagli__gruppo">
+        <p class="ritagli__titolo">Puliti: 26 <span>pronti per il catalogo</span></p>
+        <ul class="ritagli">
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/cesta-primavera-480.webp" width="524" height="671" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Cesta di Primavera</p>
+            <p class="ritaglio__nota">Foto piccola, 671 px: non regge lo zoom.</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/cesta-maggio-480.webp" width="547" height="700" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Cesta di Maggio</p>
+            <p class="ritaglio__nota">Foto piccola, 700 px: non regge lo zoom.</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/sole-campagna-480.webp" width="487" height="472" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Sole di Campagna</p>
+            <p class="ritaglio__nota">Foto piccola, 487 px: non regge lo zoom.</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/cuore-rose-480.webp" width="571" height="619" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Cuore di Rose</p>
+            <p class="ritaglio__nota">Foto piccola, 619 px: non regge lo zoom.</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/sole-agrumi-480.webp" width="623" height="591" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Sole e Agrumi</p>
+            <p class="ritaglio__nota">Foto piccola, 623 px: non regge lo zoom.</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/gatto-giardiniere-480.webp" width="489" height="647" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Gatto Giardiniere</p>
+            <p class="ritaglio__nota">Foto piccola, 647 px: non regge lo zoom.</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/pannello-verde-480.webp" width="1240" height="871" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Giardino Verticale</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/tiffany-480.webp" width="682" height="670" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Tiffany</p>
+            <p class="ritaglio__nota">Foto piccola, 682 px: non regge lo zoom.</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/girasoli-cannella-480.webp" width="1290" height="1210" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Girasoli e Cannella</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/bosco-di-rose-480.webp" width="1134" height="1013" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Bosco di Rose di Sapone</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/agrumi-oro-480.webp" width="1079" height="1076" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Agrumi d’Oro</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/cristallo-autunno-480.webp" width="1273" height="1241" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Cristallo d’Autunno</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/malva-lavanda-480.webp" width="1123" height="1334" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Malva e Lavanda</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/zaffiro-lavanda-480.webp" width="1310" height="849" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Zaffiro e Lavanda</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/pinguino-panda-480.webp" width="1199" height="864" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Pinguino e Panda Platino</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/borsa-lavanda-480.webp" width="1351" height="1039" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Borsa di Lavanda</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/anfora-sole-480.webp" width="1553" height="982" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">L’Anfora del Sole</p>
+            <p class="ritaglio__nota">Ritaglio pulito, ma sul secondo vaso la scritta è specchiata: foto da verificare.</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/anfora-girasoli-480.webp" width="911" height="1770" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Anfora di Girasoli</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/scrigno-rose-sapone-480.webp" width="1047" height="1182" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Scrigno di Rose di Sapone</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/fiamma-tropicale-480.webp" width="1010" height="1384" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Fiamma Tropicale</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/nuvola-di-petali-480.webp" width="995" height="883" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Nuvola di Petali</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/sonno-angelo-480.webp" width="990" height="911" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Il Sonno dell’Angelo</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/coroncina-autunno-480.webp" width="1222" height="670" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Coroncina d’Autunno</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/brocca-maggio-480.webp" width="924" height="1066" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Brocca di Maggio</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/nodo-girasoli-480.webp" width="863" height="1282" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Nodo di Girasoli</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/brezza-conchiglie-480.webp" width="1074" height="1020" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Brezza di Conchiglie</p>
+          </li>
+        </ul>
+      </div>
+      <div class="ritagli__gruppo">
+        <p class="ritagli__titolo">Usabili con riserva: 6 <span>la foto taglia un pezzo della composizione</span></p>
+        <ul class="ritagli">
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/pettirosso-in-fiore-480.webp" width="1258" height="1286" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Pettirosso in Fiore</p>
+            <p class="ritaglio__nota">La punta della calla a sinistra è tagliata dalla foto. Usabile dove il taglio esce dal bordo, come nell’hero.</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/trittico-di-rose-480.webp" width="1313" height="1029" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Trittico di Rose</p>
+            <p class="ritaglio__nota">Una foglia a sinistra è tagliata dalla foto.</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/dame-fiorite-480.webp" width="1387" height="1227" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Le Dame Fiorite</p>
+            <p class="ritaglio__nota">Tocca il bordo sinistro della foto.</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/trionfo-agrumi-480.webp" width="1854" height="833" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Trionfo di Agrumi</p>
+            <p class="ritaglio__nota">Le foglie a destra sono tagliate dalla foto.</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/casetta-welcome-480.webp" width="912" height="1698" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Casetta “Welcome”</p>
+            <p class="ritaglio__nota">La punta del tetto è tagliata dalla foto.</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/orto-480.webp" width="573" height="476" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">L’Orto in Casa</p>
+            <p class="ritaglio__nota">Macchia chiara dietro la lattuga, da controllare sull’originale. Foto piccola.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="ritagli__gruppo">
+        <p class="ritagli__titolo">Da rifare: 7 <span>nel sito andranno con la foto originale in un riquadro netto, finché non c’è una foto nuova</span></p>
+        <ul class="ritagli">
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/provenza-480.webp" width="755" height="800" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Brezza di Provenza</p>
+            <p class="ritaglio__nota">Tagliata in alto e in basso dalla foto.</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/cappello-fiorito-480.webp" width="748" height="515" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Cappello Fiorito</p>
+            <p class="ritaglio__nota">Il cappello è tagliato dal bordo della foto.</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/autunno-in-tavola-480.webp" width="1400" height="800" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Autunno in Tavola</p>
+            <p class="ritaglio__nota">Le spighe sono tagliate a sinistra e a destra.</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/mezzanotte-in-fiore-480.webp" width="1380" height="1222" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Mezzanotte in Fiore</p>
+            <p class="ritaglio__nota">Il piatto è tagliato a destra.</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/nautilus-ambra-480.webp" width="1400" height="1440" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Nautilus d’Ambra</p>
+            <p class="ritaglio__nota">Tagliata su tre lati: la foto è troppo stretta.</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/bonsai-premium-480.webp" width="1344" height="1841" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">Pino Bonsai Premium</p>
+            <p class="ritaglio__nota">Tagliato a destra, e il vaso bianco si confonde con il fondo.</p>
+          </li>
+          <li class="ritaglio">
+            <div class="ritaglio__campo"><img src="/ritagli/regina-capo-480.webp" width="1392" height="1239" alt="" loading="lazy" decoding="async"></div>
+            <p class="ritaglio__nome">La Regina del Capo</p>
+            <p class="ritaglio__nota">Alone bianco in cima: lo sfondo non si stacca dai fili d’erba.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DA CONFERMARE ============ -->
+  <section class="sezione" id="da-confermare" aria-labelledby="t-conferme">
+    <div class="sezione__testa">
+      <h2 class="titolo-2" id="t-conferme">Da confermare</h2>
+      <p class="testo">Solo quello che si vede in questa pagina. L’elenco completo, con le domande su pagamento, account e spedizioni, è nel messaggio che la accompagna.</p>
+    </div>
+    <div class="sezione__corpo">
+      <ul class="elenco">
+        <li>Anno sotto il marchio: il brief dice «dal 1953», il logo di oggi dice «Est. 1968». <span class="da-confermare">[DA CONFERMARE]</span></li>
+        <li>Logo: serve in vettoriale o in PNG trasparente. Finché non c’è, il marchio è scritto in carattere, come in alto.</li>
+        <li>Misure in centimetri di ogni taglia. <span class="da-confermare">[DA CONFERMARE]</span></li>
+        <li>Taglia in foto: oggi è indicata per 4 composizioni su 39. Per quelle a taglia unica l’ho dedotta. <span class="da-confermare">[DA CONFERMARE]</span> per le altre.</li>
+        <li>Composizione dell’hero dal 7 gennaio: proposta Borsa di Lavanda. <span class="da-confermare">[DA CONFERMARE]</span></li>
+        <li>Rami d’abete, pigne, bacche, nastro di velluto. <span class="da-confermare">[DA FORNIRE]</span></li>
+        <li>Foto da rifare: l’elenco è nella sezione dei ritagli.</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>

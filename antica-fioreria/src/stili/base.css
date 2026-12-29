@@ -1,0 +1,223 @@
+/* Caratteri ospitati sul nostro dominio: nessuna chiamata a server esterni. */
+
+@font-face {
+  font-family: "Boska";
+  src: url("/caratteri/boska-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Switzer";
+  src: url("/caratteri/switzer-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Switzer";
+  src: url("/caratteri/switzer-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mazius Display";
+  src: url("/caratteri/mazius-display-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Caratteri di riserva con le stesse proporzioni: mentre i caratteri veri arrivano
+   il testo occupa lo stesso spazio e la pagina non si sposta. Misure calcolate
+   sui file ufficiali (larghezza media su testo italiano, altezze della tabella hhea). */
+@font-face {
+  font-family: "Boska riserva";
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"), local("Tinos");
+  size-adjust: 101.5%;
+  ascent-override: 94.6%;
+  descent-override: 24.6%;
+  line-gap-override: 8.9%;
+}
+@font-face {
+  font-family: "Switzer riserva";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
+  size-adjust: 99.7%;
+  ascent-override: 98.3%;
+  descent-override: 25.1%;
+  line-gap-override: 9%;
+}
+@font-face {
+  font-family: "Mazius riserva";
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"), local("Tinos");
+  size-adjust: 106.1%;
+  ascent-override: 90.1%;
+  descent-override: 24.1%;
+  line-gap-override: 11.3%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--gesso);
+}
+
+body {
+  margin: 0;
+  background: var(--gesso);
+  color: var(--inchiostro);
+  font-family: var(--testo);
+  font-size: var(--testo-corpo);
+  font-weight: 400;
+  line-height: var(--testo-riga);
+  font-kerning: normal;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --testo-corpo: 1.0625rem; /* 17 px */
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+fieldset,
+legend,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Titoli: un solo stile, niente corsivo d'accento, niente occhiello */
+.titolo-1,
+.titolo-2 {
+  font-family: var(--titolo);
+  font-weight: var(--titolo-peso);
+  line-height: var(--titolo-riga);
+  letter-spacing: var(--titolo-spazio);
+  text-wrap: balance;
+}
+.titolo-1 {
+  font-size: var(--t-1);
+}
+.titolo-2 {
+  font-size: var(--t-2);
+}
+
+.nome {
+  font-family: var(--titolo);
+  font-weight: var(--titolo-peso);
+  font-size: var(--t-nome);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.testo {
+  max-width: var(--testo-largo);
+}
+
+/* Etichetta maiuscola da 12 px: solo per misure e dati */
+.dato {
+  font-size: var(--dato);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Prezzi: cifre tabellari (in Switzer le cifre hanno già tutte la stessa larghezza) */
+.prezzo {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+
+/* Fuoco sempre visibile da tastiera */
+:focus-visible {
+  outline: 2px solid var(--inchiostro);
+  outline-offset: 3px;
+}
+.su-notte :focus-visible,
+.su-notte:focus-visible {
+  outline-color: var(--gesso);
+}
+
+.solo-lettori {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.contenitore {
+  width: 100%;
+  max-width: calc(var(--larghezza) + var(--margine) * 2);
+  margin-inline: auto;
+  padding-inline: var(--margine);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

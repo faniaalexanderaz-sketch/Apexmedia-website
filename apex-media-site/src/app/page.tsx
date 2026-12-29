@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { Nav } from "@/components/sections/Nav";
 import { Hero } from "@/components/sections/Hero";
 import { TrustStrip } from "@/components/sections/TrustStrip";
+import { LoghiClienti } from "@/components/sections/LoghiClienti";
 import { Impact } from "@/components/sections/Impact";
 import { ServicesMarquee } from "@/components/sections/ServicesMarquee";
 import { Showcase } from "@/components/sections/Showcase";
@@ -32,7 +33,7 @@ export default function Home() {
       <Nav />
       <main className="pt-[calc(var(--nav-h)+4px)]">
         <Hero />
-        <TrustStrip />
+        <LoghiClienti />
         <Suspense>
           <Videocall />
         </Suspense>
@@ -47,6 +48,8 @@ export default function Home() {
         <Suspense>
           <Impact />
         </Suspense>
+        {/* Google e Meta Partner: più in basso, dopo i numeri ("partner certificati") */}
+        <TrustStrip />
         <Suspense>
           <Showcase />
         </Suspense>

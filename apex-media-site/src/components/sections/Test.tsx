@@ -209,7 +209,8 @@ export function Test() {
                     href={`${site.whatsappUrl}?text=${encodeURIComponent(riassunto(risposte, consiglio))}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    data-track="click_whatsapp"
+                    data-scelta-contatto
+                    data-track="click_cta"
                     data-track-posizione={`test-${consiglio.id}`}
                     className="inline-flex min-h-12 items-center justify-center text-[17px] font-semibold underline decoration-2 underline-offset-[6px]"
                   >

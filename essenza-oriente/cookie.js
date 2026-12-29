@@ -10,7 +10,7 @@
   var box = null;
 
   /* ID del contenitore Google Tag Manager */
-  var GTM_ID = 'GTM-KVSX5PF5';
+  var GTM_ID = 'GTM-58L2G39X';
 
   function stato() {
     var v = localStorage.getItem(KEY);

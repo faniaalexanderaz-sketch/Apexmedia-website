@@ -206,7 +206,7 @@ export function Hero() {
             {site.responseTime}
           </p>
           <a
-            href="#certificazioni"
+            href="#clienti"
             className="label-mono group flex items-center gap-3 text-ink/60 hover:text-ink"
             aria-label="Scorri alla sezione successiva"
           >

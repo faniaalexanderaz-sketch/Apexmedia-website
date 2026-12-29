@@ -1,5 +1,26 @@
 # Essenza d'Oriente — Changelog
 
+## 24 dicembre 2026 — testi della home riscritti
+
+- H1: "Massaggi decontratturanti e riflessologia plantare ad Alessandria" (gruppi di annunci 1 e 2). Sotto, paragrafo `casa.lede` al posto di `casa.h1chiave`.
+- Title, description e schema allineati. Titoli di sezione riscritti: trattamenti, orari, recensioni, domande. Titoli più piccoli in `casa.css`.
+- Stessi cambi in cinese (da far rileggere). Invariati: URL, prezzi, tracciamento, prenotazione, pagine dei trattamenti.
+
+## 24 dicembre 2026 — nuovo account Google Ads
+
+- Google Ads: `AW-17997395114` sostituito da `AW-18654342765`. Contenitore GTM: `GTM-KVSX5PF5` sostituito da `GTM-58L2G39X` (sempre dopo il consenso).
+- "Prenota" usa l'etichetta `czZbCLSP39MdEO3cir9F`. WhatsApp e telefono: etichette da aggiungere in `script.js` (`AW_ETICHETTE`) quando le azioni esistono nel nuovo account.
+- GA4 invariato (`G-5XJQW3HMLL`). I click che mandava il vecchio GTM ora partono da `script.js` con gli stessi nomi.
+
+## Dicembre 2026 — home nuova
+
+- Apertura: titolo "Dacci un'ora. Ti ridiamo la schiena." e statua dei meridiani con i punti che propongono il trattamento. La frase con le parole chiave resta dentro l'H1, più piccola.
+- Trattamenti: sei riquadri a tutta larghezza, larghi quanto dura la seduta, al posto dell'elenco.
+- Prenotazione con titolo e calendario affiancati, sala di sera, recensioni, mappa e domande ridisegnate.
+- Carattere dei titoli: Young Serif al posto di Fraunces, su tutto il sito.
+- File: `casa.css`, `casa.js`, `foto/casa/`, testi in `i18n/*.json` alla voce `casa`.
+- Invariati: title, description, canonical, hreflang, schema, prezzi, link, eventi di conversione. Evento nuovo: `statua_punto`.
+
 ## Redesign 2026, versione 2 (ottobre 2026)
 
 Linguaggio visivo Apex Media: carta calda, inchiostro verde profondo, hairline, etichette mono, display Fraunces con reveal a maschera, evidenziatore salvia, cornici doppie, nav a pillola flottante, footer con marchio gigante. Il widget Treatwell resta il canale di prenotazione.
@@ -56,3 +77,10 @@ Linguaggio visivo Apex Media: carta calda, inchiostro verde profondo, hairline, 
 - Tracking: i click sulla candidatura inviano `click_candidatura` e **non** contano come conversione cliente (`click_whatsapp` / Google Ads).
 - Grafiche social in `social/2026-11-cerchiamo-estetista/` (post 4:5 e storia 9:16).
 - Quando la posizione è coperta: togliere il blocco "LAVORA CON NOI" da `genera-sito.js` e il link nel footer, poi `node genera-sito.js`.
+
+## Dicembre 2026 — tema di Natale
+- Tutto in `natale/`: `config.js` (date, neve, testi, buoni), `genera.js` (pezzi HTML), `natale.css`, `natale.js`, `img/` (foto Higgsfield). Dopo ogni modifica: `node genera-sito.js`.
+- Si spegne da solo il 7 gennaio 2027 alle 00:00 (ora di Roma), senza nuovo deploy. Prove: `?natale=on`, `?natale=off`.
+- Sezione `#buoni-regalo` con interruttore separato (`buoniAttivi`). Evento `gift_card_whatsapp_click` (parametro `gift_card`), in aggiunta al normale `click_whatsapp`.
+- Per rimuoverlo: cancellare `natale/` e rilanciare il generatore.
+- Da far rileggere al centro: testi cinesi in `natale/config.js`.
