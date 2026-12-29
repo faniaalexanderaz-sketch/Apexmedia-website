@@ -74,25 +74,39 @@ function Scheda({
       "(hover: hover) and (pointer: fine)",
     ).matches;
     const calma = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const vicino = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setCarica(true);
-          vicino.disconnect();
-        }
-      },
-      { rootMargin: "300px" },
-    );
-    vicino.observe(el);
+    // Con il mouse la pagina intera si prepara quando la scheda si avvicina (parte subito al passaggio).
+    // Sul telefono pesa (fino a 300 KB a scheda): si carica solo se la scheda resta ben in vista,
+    // così scorrendo le anteprime non aspettano dietro a immagini che nessuno guarda.
+    let vicino: IntersectionObserver | undefined;
     let vista: IntersectionObserver | undefined;
-    if (!mouse.current && !calma) {
-      vista = new IntersectionObserver(([e]) => setScorre(e.isIntersecting), {
-        threshold: 0.85,
-      });
+    let attesa: number | undefined;
+    if (mouse.current) {
+      vicino = new IntersectionObserver(
+        ([e]) => {
+          if (e.isIntersecting) {
+            setCarica(true);
+            vicino?.disconnect();
+          }
+        },
+        { rootMargin: "300px" },
+      );
+      vicino.observe(el);
+    } else if (!calma) {
+      vista = new IntersectionObserver(
+        ([e]) => {
+          setScorre(e.isIntersecting);
+          window.clearTimeout(attesa);
+          if (e.isIntersecting) {
+            attesa = window.setTimeout(() => setCarica(true), 600);
+          }
+        },
+        { threshold: 0.85 },
+      );
       vista.observe(el);
     }
     return () => {
-      vicino.disconnect();
+      window.clearTimeout(attesa);
+      vicino?.disconnect();
       vista?.disconnect();
     };
   }, [intera]);

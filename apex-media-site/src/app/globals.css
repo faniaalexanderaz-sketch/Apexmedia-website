@@ -326,21 +326,46 @@ details[open] > summary .plus-icon {
   pointer-events: none;
 }
 
-/* Hero: con JS attivo gli elementi animati partono nascosti (così non lampeggiano prima dell’idratazione).
-   Senza JS, o con prefers-reduced-motion, restano visibili. Dopo 3 s tornano visibili comunque. */
+/* Hero: ingresso. Solo CSS, parte al primo disegno della pagina: titolo e pulsante non aspettano il JavaScript.
+   "backwards": finita l'animazione non resta niente addosso (il titolo poi si muove con lo scorrimento). */
 @media (prefers-reduced-motion: no-preference) {
-  html.js [data-hero-label],
-  html.js [data-hero-title],
-  html.js [data-hero-sub],
-  html.js [data-hero-cta] > *,
-  html.js [data-hero-foot] {
-    opacity: 0;
-    animation: hero-fallback 0s linear 3s forwards;
+  [data-hero-label],
+  [data-hero-title],
+  [data-hero-sub],
+  [data-hero-cta] > *,
+  [data-hero-foot],
+  [data-hero-note] {
+    animation: hero-entra 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  [data-hero-title] {
+    animation-duration: 0.7s;
+  }
+  [data-hero-title] .hl {
+    animation: hero-pennarello 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s backwards;
+  }
+  [data-hero-sub] {
+    animation-delay: 0.12s;
+  }
+  [data-hero-cta] > * {
+    animation-delay: 0.2s;
+  }
+  [data-hero-cta] > * + * {
+    animation-delay: 0.28s;
+  }
+  [data-hero-foot],
+  [data-hero-note] {
+    animation-delay: 0.36s;
   }
 }
-@keyframes hero-fallback {
-  to {
-    opacity: 1;
+@keyframes hero-entra {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes hero-pennarello {
+  from {
+    background-size: 0% 100%;
   }
 }
 

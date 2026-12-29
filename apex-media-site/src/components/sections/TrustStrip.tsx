@@ -13,8 +13,8 @@ const badges = [
     alt: "Google Partner",
     width: 900,
     height: 900,
-    className: "h-14 lg:h-[72px]",
-    sizes: "(min-width: 1024px) 72px, 56px",
+    className: "h-[92px] lg:h-[116px]",
+    sizes: "(min-width: 1024px) 116px, 92px",
   },
   {
     src: "/badges/meta-business-partner-badge.webp",

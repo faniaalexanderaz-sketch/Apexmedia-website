@@ -314,7 +314,7 @@ export function ShowcaseStage({
                         }
                         aria-hidden={i === 0 ? undefined : true}
                         loading="lazy"
-                        sizes="(min-width: 1024px) 50vw, 45vw"
+                        sizes="(min-width: 1024px) 50vw, 60vw"
                         className="block h-auto w-full"
                       />
                     </div>

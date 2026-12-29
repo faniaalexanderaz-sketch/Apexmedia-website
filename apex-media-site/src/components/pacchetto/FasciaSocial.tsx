@@ -15,7 +15,7 @@ function Fila({ loghi, nascosta = false }: { loghi: Logo[]; nascosta?: boolean }
       {loghi.map((l, i) => (
         <li key={`${l.id}-${i}`} className="p27-logo" style={{ "--forma": `${l.width} / ${l.height}` } as CSSProperties}>
           {/* eslint-disable-next-line @next/next/no-img-element -- file ufficiale, servito così com'è */}
-          <img src={l.file} width={l.width} height={l.height} alt={nascosta ? "" : l.nome} loading="lazy" decoding="async" draggable={false} />
+          <img src={l.file} width={l.width} height={l.height} alt={nascosta ? "" : l.nome} loading="eager" decoding="async" draggable={false} />
         </li>
       ))}
     </ul>

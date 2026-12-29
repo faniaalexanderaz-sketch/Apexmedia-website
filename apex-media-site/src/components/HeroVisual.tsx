@@ -89,14 +89,17 @@ export function HeroVisual() {
                 src={`/work/${t.siti[0]}-mobile.webp`}
                 alt=""
                 fill
-                sizes="(min-width: 1024px) 180px, 130px"
+                loading="eager"
+                sizes="(min-width: 1024px) 180px, (min-width: 640px) 250px, 130px"
                 className="object-cover object-top"
               />
               <Image
                 src={`/work/${t.siti[1]}-mobile.webp`}
                 alt=""
                 fill
-                sizes="(min-width: 1024px) 180px, 130px"
+                // Il secondo sito si vede solo dopo qualche secondo: non deve rubare banda al primo
+                fetchPriority="low"
+                sizes="(min-width: 1024px) 180px, (min-width: 640px) 250px, 130px"
                 className="hv-secondo object-cover object-top"
               />
               <span className="hv-camera" />

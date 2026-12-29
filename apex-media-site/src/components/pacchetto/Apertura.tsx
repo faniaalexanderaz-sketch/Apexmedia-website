@@ -63,8 +63,10 @@ export function Apertura({ v, p, prenota, lavori }: Props) {
                   width={l.apertura.width}
                   height={l.apertura.height}
                   alt=""
-                  sizes="(min-width: 1024px) 26vw, (min-width: 640px) 40vw, 32vw"
+                  sizes="(min-width: 1024px) 26vw, (min-width: 640px) 40vw, 49vw"
                   loading="eager"
+                  // Dietro la persona: partono subito ma lasciano passare prima la foto (è lei l'immagine principale)
+                  fetchPriority="low"
                   draggable={false}
                   style={{ "--durata": `${28 + i * 7}s` } as CSSProperties}
                 />

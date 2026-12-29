@@ -99,6 +99,16 @@ Le variabili d'ambiente si impostano in Vercel → Settings → Environment Vari
 - `src/app/icon.svg`, `src/app/apple-icon.png` — favicon e icona iOS ricavate dal marchio
 - `src/app/opengraph-image.tsx` — immagine di anteprima social generata a runtime (1200×630)
 
+### Velocità delle immagini
+
+- L'ingresso dell'hero della home è solo CSS (`globals.css`, "Hero: ingresso"): titolo e pulsante si vedono al primo
+  disegno, senza aspettare il JavaScript. Non rimetterlo dentro GSAP.
+- `components/ScaldaImmagini.tsx` (home e landing): a pagina caricata fa arrivare in anticipo le immagini "lazy",
+  tre alla volta, così scorrendo sono già pronte. Salta le pagine intere dei siti (`data-full-img`) e chi risparmia dati.
+- Le pagine intere dei siti nelle schede del portfolio, sul telefono, si caricano solo se la scheda resta in vista.
+- `sizes` va scritto sulla larghezza vera a schermo: se è più piccolo l'immagine esce sgranata, se è più grande pesa.
+- Immagini dentro nastri che scorrono: `loading="eager"`, altrimenti entrano vuote.
+
 ## Pannello risultati (`/login`, `/admin`, `/jenny`)
 
 Pannello dei risultati di Essenza d'Oriente, su **Vercel Postgres** (Drizzle ORM, schema in `src/db/schema.ts`: `clicks`, `bookings`, `monthly_notes`, `monthly_adspend`, `settings`). Il sito statico manda i click a `POST /api/track`.

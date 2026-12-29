@@ -1,3 +1,4 @@
+import { ScaldaImmagini } from "@/components/ScaldaImmagini";
 import { statoOfferta } from "@/lib/pacchetto/stato";
 import type { Variante } from "@content/pacchetto-2027";
 import { Apertura } from "./Apertura";
@@ -45,6 +46,8 @@ export async function Landing({ v }: { v: Variante }) {
       <Piede />
       <BarraMobile prenota={PRENOTA} />
       <Profondita />
+      {/* Le schermate del computer hanno già il loro caricamento (Gestionale.tsx) */}
+      <ScaldaImmagini escludi=".p27-imac img" />
     </>
   );
 }

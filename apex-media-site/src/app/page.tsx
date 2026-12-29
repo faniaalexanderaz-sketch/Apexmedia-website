@@ -19,6 +19,7 @@ import { Footer } from "@/components/sections/Footer";
 import { MobileCtaBar } from "@/components/MobileCtaBar";
 import { BottoneTest } from "@/components/BottoneTest";
 import { CustomCursor } from "@/components/CustomCursor";
+import { ScaldaImmagini } from "@/components/ScaldaImmagini";
 import { showTeam } from "@/data/team";
 
 export default function Home() {
@@ -87,6 +88,7 @@ export default function Home() {
         <MobileCtaBar />
         <BottoneTest />
         <CustomCursor />
+        <ScaldaImmagini />
       </Suspense>
     </>
   );

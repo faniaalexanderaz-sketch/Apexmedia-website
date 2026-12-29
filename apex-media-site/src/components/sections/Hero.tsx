@@ -7,79 +7,16 @@ import { Button } from "@/components/ui/Button";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { site } from "@/data/site";
 import { HeroVisual } from "@/components/HeroVisual";
-import { gsap, useGSAP, SplitText, MEDIA, EASE } from "@/lib/gsap";
-
-const PRE_HIDDEN =
-  "[data-hero-label], [data-hero-title], [data-hero-sub], [data-hero-cta] > *, [data-hero-foot]";
+import { gsap, useGSAP, MEDIA, EASE } from "@/lib/gsap";
 
 /**
- * Ingresso dell’hero, in ordine: etichette, titolo riga per riga da una maschera, sottotitolo,
- * pulsante, link, piede. Poi, scorrendo, il titolo sale appena più lento della pagina.
- * Viene chiamato un frame dopo l’idratazione.
+ * L’ingresso dell’hero è tutto in CSS (globals.css, "Hero: ingresso"): titolo e pulsante si vedono
+ * al primo disegno della pagina, senza aspettare il JavaScript. Qui resta solo l’uscita:
+ * scorrendo, il titolo sale appena più lento della pagina.
  */
 function setup(root: HTMLElement) {
-  const h1 = root.querySelector<HTMLHeadingElement>("h1");
-  if (!h1) return;
-
   const mm = gsap.matchMedia();
   mm.add([MEDIA.desktop, MEDIA.mobile], () => {
-    // Il CSS li tiene nascosti fino a qui: l’opacità inline torna a 1 e i tween partono da 0 nello stesso tick
-    gsap.set(root.querySelectorAll(PRE_HIDDEN), {
-      opacity: 1,
-      clearProps: "animation",
-    });
-
-    const tl = gsap.timeline({ defaults: { ease: EASE.enter } });
-    tl.from(
-      "[data-hero-label]",
-      { opacity: 0, duration: 0.6, stagger: 0.1 },
-      0,
-    );
-
-    // Titolo: righe che salgono da una maschera + evidenziatore che si disegna da sinistra
-    const split = SplitText.create(h1, {
-      type: "lines",
-      mask: "lines",
-      linesClass: "split-line",
-      autoSplit: true,
-      onSplit: (self) => {
-        h1.classList.add("is-split");
-        const inks: HTMLElement[] = [];
-        h1.querySelectorAll<HTMLElement>(".hl").forEach((hl) => {
-          let ink = hl.querySelector<HTMLElement>(".hl-ink");
-          if (!ink) {
-            ink = document.createElement("i");
-            ink.className = "hl-ink";
-            ink.setAttribute("aria-hidden", "true");
-            hl.prepend(ink);
-          }
-          inks.push(ink);
-        });
-        const t = gsap.timeline();
-        t.from(
-          self.lines,
-          { yPercent: 110, duration: 1.15, ease: EASE.title, stagger: 0.11 },
-          0.1,
-        );
-        t.from(
-          inks,
-          { scaleX: 0, duration: 0.6, ease: EASE.enter, stagger: 0.12 },
-          "-=0.6",
-        );
-        return t;
-      },
-    });
-
-    tl.from("[data-hero-sub]", { y: 20, opacity: 0, duration: 0.7 }, 0.8);
-    tl.from(
-      "[data-hero-cta] > *",
-      { y: 20, opacity: 0, duration: 0.7, stagger: 0.12 },
-      0.95,
-    );
-    tl.from("[data-hero-foot]", { opacity: 0, duration: 0.7 }, 1.3);
-    tl.from("[data-hero-note]", { opacity: 0, duration: 0.7 }, 1.4);
-
-    // Uscita: solo il titolo scorre un po’ più lento, così l’hero “resta” un attimo.
     // (Non tutto il blocco: con il telefono dentro finirebbe sopra la riga in fondo.)
     gsap.to("[data-hero-title]", {
       yPercent: 4,
@@ -91,11 +28,6 @@ function setup(root: HTMLElement) {
         scrub: true,
       },
     });
-
-    return () => {
-      split.revert();
-      h1.classList.remove("is-split");
-    };
   });
 }
 
