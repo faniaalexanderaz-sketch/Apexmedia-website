@@ -5,6 +5,7 @@ import { Footer } from "@/components/sections/Footer";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/data/site";
+import { BarraPortfolio } from "@/components/pacchetto/BarraPortfolio";
 
 export const metadata: Metadata = {
   title: "Portfolio",
@@ -35,6 +36,7 @@ export default function PortfolioPage() {
         </section>
       </main>
       <Footer />
+      <BarraPortfolio />
     </>
   );
 }

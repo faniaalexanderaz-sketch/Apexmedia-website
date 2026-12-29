@@ -117,6 +117,27 @@ Pannello dei risultati di Essenza d'Oriente, su **Vercel Postgres** (Drizzle ORM
 
 Variabili d'ambiente richieste: `POSTGRES_*` (generate da Vercel), `ADMIN_PASSWORD`, `CLIENT_PASSWORD`. Opzionale `TRACK_ALLOWED_ORIGINS`. Deploy: ogni push su `main` pubblica; a mano `vercel --prod`.
 
+## Landing "Pacchetto Partenza 2027" (`/pacchetto-2027`)
+
+Pagina per gli annunci, con un solo scopo: far prenotare la videocall gratuita o far lasciare il numero.
+
+- **Testi, prezzi, scadenza, domande**: tutto in `content/pacchetto-2027.ts`. Dopo la scadenza (`offerta.scadenza`)
+  spariscono da soli prezzi barrati, striscia e barra del portfolio; la prenotazione resta attiva.
+  `postiDisponibili`, `risultatoClienti` e `risultato` dei lavori compaiono solo se compilati con dati veri.
+- **Versioni dell'apertura**: `?v=prezzo` (di base, gialla), `?v=48ore` (blu), `?v=clienti` (arancione). La sceglie il
+  server: `rewrites` in `next.config.ts` porta alle pagine statiche in `src/app/pacchetto-2027/v/`.
+- **Pagine**: `/pacchetto-2027`, `/grazie` (si apre solo dopo un invio: `src/proxy.ts`), `/prenota`, `/richiamata`,
+  `/prezzi`, `/cosa-comprende`. Componenti in `src/components/pacchetto/`, stile in `src/app/pacchetto-2027/pacchetto.css`.
+- **Contatti**: `POST /api/pacchetto-2027/contatto` controlla i dati sul server, ha un campo nascosto anti-spam e un
+  limite di 5 invii per indirizzo IP; salva nella tabella `pacchetto_contatti` (stesso Postgres dello Studio), manda
+  l'email di avviso con Resend e il modulo inoltra il contatto anche al gestionale. Nome e telefono non passano mai
+  in un indirizzo web.
+- **Misurazione**: Consent Mode v2, tutto negato finché non si accetta (`ConsentBanner.tsx`, `lib/consenso.ts`).
+  Eventi in `lib/track.ts`: `prenotazione_videocall` e `richiesta_richiamata` (contati una volta sola, con il codice
+  dell'invio), `click_whatsapp`, `click_telefono`, `guarda_lavori`, `apri_sito_cliente`.
+- **Foto delle persone**: immagini illustrative generate, in `public/pacchetto-2027/` (mai presentarle come clienti).
+- La pagina è `noindex`. L'immagine di anteprima è `public/pacchetto-2027/anteprima.jpg`.
+
 ## Studio (`/studio`)
 
 Area riservata di Apex Media: l'ufficio 3D degli agenti, i conti e i lavori. Si apre da `/studio` con una password (cookie httpOnly 30 giorni, 5 tentativi al minuto).

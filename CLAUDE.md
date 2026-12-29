@@ -330,6 +330,17 @@ Ogni link WhatsApp generico ha `data-scelta-contatto` e apre `SceltaContatto.tsx
 "Ricontattatemi voi" (telefono obbligatorio). Tutto arriva nel gestionale con "Vuole essere ricontattato al
 telefono" (`inviaConRisposta` in `lib/richiesta.ts` aspetta la conferma). Nuovo link WhatsApp = metti l'attributo.
 
+### Landing Pacchetto Partenza 2027 (`/pacchetto-2027`, dicembre 2026)
+
+Landing per gli annunci dentro `apex-media-site/`: unico scopo, videocall gratuita di 20 minuti o richiamata. Leggi la
+sezione omonima del README prima di toccarla. Testi, prezzi e scadenza (31/1/2027) SOLO in `content/pacchetto-2027.ts`
+(sito con CRM 300 € invece di 1.000 €, 800 € il primo mese poi 500 €, 1.800 € invece di 2.500 €; budget pubblicitario
+escluso; "48 ore" sempre con "dal pagamento e dalla consegna dei materiali"). Tre aperture con `?v=prezzo|48ore|clienti`
+(rewrites in `next.config.ts`). Contatti nella tabella `pacchetto_contatti` + email Resend (`RESEND_API_KEY`) + gestionale.
+Vietati: conti alla rovescia finti, "ultimi posti", percentuali o recensioni inventate, punti esclamativi, card tutte
+uguali, sfumature, angoli tondi. Le persone nelle foto sono illustrative: mai nomi, frasi o risultati. Il tema Tailwind
+del sito non ha `white`/`black`: usare `surface`, `crema`, `ink`. Pagina `noindex`.
+
 ### Grafica dello Studio (fatto a novembre 2026)
 
 Persone rifatte nel codice (`corpo.ts`: proporzioni da adulti, volto, mani,
