@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:700;src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2")}
+/* tre fondi (blu, nero, crema) e un solo accento: il giallo */
+:root{--giallo:#FFC61A;--blu:#1F33FF;--crema:#F3EEE6;--nero:#0A0D14;--rosso:#E5202A}
+*{margin:0;padding:0;box-sizing:border-box}
+#stage{position:relative;width:8640px;height:1350px;display:flex}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;flex:none;font:700 38px/1.32 "Plus Jakarta Sans"}
+.b{background:var(--blu);color:#fff}.n{background:var(--nero);color:#fff}.c{background:var(--crema);color:var(--nero)}
+.s>*{position:absolute}
+.logo{left:90px;top:58px;display:flex;align-items:center;gap:18px;z-index:9}
+.logo svg{width:80px;height:55px}
+.logo span{font-size:30px;letter-spacing:.17em;line-height:1}
+.num{right:90px;bottom:34px;font-size:26px;line-height:1;z-index:9}
+.t,.a{font-family:Anton;font-weight:400;text-transform:uppercase;line-height:1.05;white-space:nowrap}
+.t{left:90px;top:140px;z-index:4}
+.g{color:var(--giallo)}
+.tag{background:var(--giallo);color:var(--nero);font-weight:800;font-size:34px;line-height:1;padding:14px 20px;white-space:nowrap;z-index:7}
+.barrato{position:relative;display:inline-block}
+.barrato::after{content:"";position:absolute;left:-10px;right:-10px;top:50%;height:13px;background:var(--rosso);transform:rotate(-9deg)}
+/* linea che attraversa tutta la serie e finisce nel bottone della slide 8 */
+.linea{position:absolute;background:var(--giallo);z-index:20}
+/* finestra Safari */
+.saf{width:800px;border-radius:18px;overflow:hidden;background:#fff;border:2px solid #3a3f4c}
+.bar{height:56px;background:#ECECEE;display:flex;align-items:center;padding:0 22px;position:relative}
+.bar i{width:18px;height:18px;border-radius:50%;margin-right:11px}
+.bar i:nth-child(1){background:#FF5F57}.bar i:nth-child(2){background:#FEBC2E}.bar i:nth-child(3){background:#28C840}
+.bar b{position:absolute;left:50%;top:9px;transform:translateX(-50%);width:440px;height:38px;border-radius:10px;background:#fff;color:#33363d;font-size:23px;line-height:37px;text-align:center}
+.saf img{display:block;width:100%}
+.riga{display:flex;justify-content:space-between;align-items:center;font-size:29px;line-height:1;height:82px;border-top:2px solid #d9d9dc}
+.riga b{font-size:24px;font-weight:800;padding:9px 13px;border-radius:6px}
+.piu{background:var(--giallo)}
+.perde{right:0;height:162px;background:var(--nero);color:#fff;font-size:56px;font-weight:800;line-height:158px;padding-left:36px;white-space:nowrap}
+/* retino di punti che sfuma verso il basso a sinistra */
+.punti{inset:0;background:radial-gradient(circle,#5566FF 5px,transparent 5.6px) 0 0/30px 30px;-webkit-mask-image:linear-gradient(215deg,#000 0,transparent 62%)}
+.riq{left:90px;width:900px;height:240px;display:flex;align-items:center;padding-right:34px}
+.riq:not(.piu){background:#fff}
+.riq>b{font:400 210px/240px Anton;width:290px;text-align:center;flex:none}
+.riq>div{font-size:34px;line-height:1.25}
+.riq u{display:block;text-decoration:none;font:400 82px/1.1 Anton;text-transform:uppercase;margin-bottom:8px;white-space:nowrap}
+.mese{width:284px;padding:0 0 26px 26px;display:flex;flex-direction:column;justify-content:flex-end}
+.mese span{font-size:36px;font-weight:800;line-height:1.2}
+.mese b{font:400 102px/1.05 Anton;white-space:nowrap}
+
+.lin{left:0;right:0;top:1262px;height:10px;background:var(--giallo);z-index:3}
+.tel{width:430px;border-radius:52px;border:14px solid var(--nero);background:#fff;color:var(--nero);overflow:hidden}
+.tel .h{background:var(--nero);color:#fff;font:400 40px/1 Anton;text-transform:uppercase;padding:26px 28px 24px}
+.ch{display:flex;gap:10px;margin-top:10px}.ch i{flex:1;font-style:normal;text-align:center;font-size:25px;line-height:58px;border:3px solid #d5d5da;border-radius:8px}
+.ch i.on{background:var(--blu);border-color:var(--blu);color:#fff}
+.lb{font-size:24px;font-weight:800;margin-top:22px;line-height:1.2}
+.punto{left:570px;width:425px}.punto b{display:block;font:400 62px/1.08 Anton;text-transform:uppercase;margin-bottom:8px}.punto span{font-size:34px;line-height:1.3;display:block}
+.op{left:90px;width:900px;color:var(--nero);padding:32px 40px}
+.op .k{font-size:36px;font-weight:800;line-height:1.2}
+.op .pz{font:400 190px/1.1 Anton;white-space:nowrap}
+.op .d{font-size:34px;line-height:1.32}
+.v{display:flex;justify-content:space-between;align-items:center;height:92px;border-top:2px solid #d9d9dc;font-size:30px;line-height:1.2}
+.v small{display:block;font-size:24px;color:#55585f}
+.v b{font-size:24px;font-weight:800;padding:9px 13px;border-radius:6px;line-height:1}
+
+.win{width:900px;border-radius:18px;overflow:hidden;border:3px solid var(--nero);background:#fff}
+.win img,.f img{display:block;width:100%}
+.f{width:400px;border:12px solid var(--nero);border-radius:46px;overflow:hidden;background:var(--nero)}
+.pie{left:90px;top:1290px;font-size:26px;line-height:1}
+.sub{left:90px;width:900px;font-size:38px;font-weight:800;line-height:1.3}
+.et{background:var(--nero);color:#fff;font-weight:800;font-size:32px;line-height:1;padding:14px 18px;white-space:nowrap;z-index:6}
+.tre{left:90px;width:900px;display:flex;gap:30px}.tre div{flex:1;font-size:30px;line-height:1.28;border-top:8px solid var(--blu);padding-top:16px}.tre b{display:block;font:400 50px/1.1 Anton;text-transform:uppercase;margin-bottom:6px}
+.pas{left:90px;width:900px;height:170px;display:flex;align-items:center;border-top:3px solid #5566FF}
+.pas b{font:400 130px/170px Anton;width:130px;color:var(--giallo)}.pas div{font-size:34px;line-height:1.3}.pas u{display:block;text-decoration:none;font:400 56px/1.12 Anton;text-transform:uppercase}
+</style></head><body><div id="stage"><section class="s b"><div class="logo"></div><div class="punti"></div><div class="t" data-fit="900" style="top:140px;font-size:130px;">Sito + gestionale</div><div class="t" data-fit="900" style="top:318px;font-size:130px;color:var(--giallo)">per la tua pizzeria</div>
+<img src="pizza.webp" style="width:1120px;left:90px;top:560px;transform:rotate(-8deg);z-index:3">
+<div class="a" style="left:90px;top:570px;background:var(--nero);color:#fff;font-size:50px;line-height:1.15;padding:20px 28px 22px;transform:rotate(-4deg);z-index:5">Offerta<br><span class="g" style="font-size:82px">Gennaio 2027</span></div>
+<div style="left:0;right:0;top:1130px;bottom:0;background:var(--nero);z-index:4"></div>
+<div style="left:90px;top:1160px;font-size:40px;font-weight:800;line-height:1.2;z-index:5;white-space:nowrap">Prenotazioni, clienti e incassi in un posto solo</div>
+<div class="lin" style="z-index:6"></div><div class="pie" style="z-index:6">Vale fino al 31 gennaio 2027</div><div class="num">1/8</div></section><section class="s c"><div class="logo"></div><div class="t" data-fit="900" style="top:140px;font-size:130px;">Un sito che fa</div><div class="t" data-fit="900" style="top:300px;font-size:130px;color:var(--blu)">venire fame</div>
+<div class="win" style="left:90px;top:548px"><div class="bar"><i></i><i></i><i></i><b>forno-zingarelli.vercel.app</b></div><div style="height:480px;overflow:hidden"><img src="schermate/sito.jpg"></div></div>
+<div class="tre" style="top:1112px"><div style="border:0;padding:0;font-size:34px;font-weight:800">Menu, orari, indirizzo e il tasto per prenotare subito in vista, anche dal telefono.</div></div>
+<div class="lin" style=""></div><div class="pie">Demo realizzata da Apex Media</div><div class="num">2/8</div></section><section class="s" style="background:var(--giallo)"><div class="logo"></div><div class="t" data-fit="900" style="top:140px;font-size:130px;">Il tavolo si prenota</div><div class="t" data-fit="900" style="top:272px;font-size:130px;color:var(--blu)">in pochi tocchi</div>
+<div class="f" style="left:90px;top:500px;height:640px"><img src="schermate/prenota-1.jpg" style="margin-top:-45px"></div>
+<div class="f" style="left:590px;top:500px;height:640px"><img src="schermate/prenota-2.jpg" style="margin-top:-45px"></div>
+<div class="et" style="left:90px;top:1172px">1. In quanti siete</div><div class="et" style="left:590px;top:1172px">2. Giorno e ora</div>
+<div class="lin" style="background:var(--nero)"></div><div class="pie">Demo realizzata da Apex Media</div><div class="num">3/8</div></section><section class="s b"><div class="logo"></div><div class="t" data-fit="900" style="font-size:110px">Ogni contatto <span class="g">resta tuo</span></div>
+<div class="win" style="left:90px;top:290px"><div class="bar"><i></i><i></i><i></i><b>Area riservata (esempio)</b></div><div style="height:760px;overflow:hidden"><img src="schermate/crm.jpg"></div></div>
+<div class="sub" style="top:1142px;font-size:34px">Vedi chi è nuovo, da dove arriva e chi devi<br>richiamare. Il tuo CRM avrà clienti e tavoli.</div>
+<div class="lin" style=""></div><div class="pie">Demo Apex Media: CRM di una palestra, dati inventati</div><div class="num">4/8</div></section><section class="s c"><div class="logo"></div><div class="t" data-fit="900" style="font-size:110px">Quanto incassi, <span style="color:var(--blu)">e quando</span></div>
+<div class="win" style="left:90px;top:276px"><div class="bar"><i></i><i></i><i></i><b>Area riservata (esempio)</b></div><div style="height:460px;overflow:hidden"><img src="schermate/conti.jpg"></div></div>
+<div style="left:90px;top:812px;width:900px;border:3px solid var(--nero);border-radius:18px;overflow:hidden;z-index:5"><img src="schermate/affluenza.jpg" style="display:block;width:894px;margin-bottom:0"></div>
+
+<div class="lin" style=""></div><div class="pie">Demo Apex Media: gestionale di una gastronomia, dati inventati</div><div class="num">5/8</div></section><section class="s" style="background:var(--giallo)"><div class="logo"></div><div class="t" data-fit="900" style="top:140px;font-size:130px;">Si può aggiungere</div>
+<div class="f" style="left:90px;top:330px;height:700px"><img src="schermate/asporto.jpg"></div><div class="f" style="left:590px;top:330px;height:700px"><img src="schermate/fedelta.jpg"></div>
+<div style="left:90px;top:1056px;width:440px;font-size:32px;line-height:1.28"><span class="a" style="font-size:54px">Asporto online</span><br>La pizza la compongono loro, dal telefono.</div>
+<div style="left:590px;top:1056px;width:420px;font-size:32px;line-height:1.28"><span class="a" style="font-size:54px">Tessera fedeltà</span><br>Un timbro a ordine, per farli tornare.</div>
+<div class="lin" style="background:var(--nero)"></div><div class="pie">Non compresi nel prezzo base. Demo Apex Media</div><div class="num">6/8</div></section><section class="s n"><div class="logo"></div>
+ <div class="t" data-fit="900" style="font-size:130px">Scegli <span class="g">come partire</span></div>
+ <div class="op" style="top:320px;height:346px;background:var(--crema)"><div class="k">Sito + gestionale</div><div class="pz">500 €</div><div class="d">Senza gestione social.</div></div>
+ <div class="op" style="top:686px;height:420px;background:var(--giallo)"><div class="k">Sito + gestionale, con 3 mesi di social</div>
+  <div style="display:flex;align-items:center;gap:44px"><div class="pz">300 €</div><div class="a" style="font-size:62px">Invece di<br><span class="barrato">1.000 €</span></div></div>
+  <div class="d">Social a 500 € al mese: 12 reel, 12 post e 2 storie<br>al giorno. In tutto 1.800 €. Fino al 31 gennaio.</div></div>
+ <div style="left:90px;top:1134px;width:900px;font-size:34px;line-height:1.32">Online in 48 ore dal pagamento e dalla consegna<br>dei materiali. Budget pubblicitario escluso.</div>
+ <div class="lin"></div><div style="left:90px;top:1290px;font-size:26px;line-height:1">Offerta valida fino al 31 gennaio 2027</div><div class="num">7/8</div></section><section class="s b"><div class="logo"></div><div class="t" data-fit="900" style="top:140px;font-size:130px;">Si parte così</div><div class="pas" style="top:370px"><b>1</b><div><u>Videocall gratuita</u>20 minuti: guardiamo come lavori oggi.</div></div><div class="pas" style="top:540px"><b>2</b><div><u>Ci mandi i materiali</u>Logo, menu, testi e foto.</div></div><div class="pas" style="top:710px"><b>3</b><div><u>Online in 48 ore</u>Dal pagamento e dalla consegna dei materiali.</div></div><div class="pas" style="top:880px"><b>4</b><div><u>Entri e gestisci</u>La tua area riservata, con la tua password.</div></div>
+<div style="left:90px;top:1074px;width:900px;height:150px;background:var(--giallo)"></div><div class="a" data-fit="820" style="left:130px;top:1076px;font-size:104px;line-height:142px;color:var(--nero)">Prenota la videocall</div>
+<div class="lin" style=""></div><div class="pie">infoapex.eu/pacchetto-2027</div><div class="num">8/8</div></section></div><script>
+const M='<svg viewBox="0 0 124 86" fill="currentColor" fill-rule="evenodd"><path d="M50 0.5 L87 67 L105.8 47.5 L100.5 44 L123.5 34 L118.5 57.5 L114 53.5 L82.5 85.5 L67 57 L58 69 L25 69 L15.5 85.5 L0 85.5 Z M50 27 L32.5 57 L66.8 57 Z"/></svg><span>APEX MEDIA</span>';
+document.querySelectorAll('.logo').forEach(l=>l.innerHTML=M);
+// €: mai separato dal numero
+const w=document.createTreeWalker(stage,4);while(w.nextNode())w.currentNode.data=w.currentNode.data.replace(/(\d) €/g,'$1\u00a0€');
+// i titoli larghi riempiono esattamente la larghezza utile
+document.fonts.ready.then(()=>document.querySelectorAll('[data-fit]').forEach(e=>{e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*e.dataset.fit/e.getBoundingClientRect().width+'px'}));
+</script></body></html>
