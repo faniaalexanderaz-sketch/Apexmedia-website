@@ -191,9 +191,10 @@ export const LAVORI: Lavoro[] = [
  * collegati). I dati che si vedono sono di esempio: niente nomi o numeri di clienti reali. Si rifanno dalla
  * cartella `kinetica/` (vedi README, "Schermate del CRM").
  */
-const schermata = (nome: string) => ({
+const schermata = (nome: string, altaTelefono: number) => ({
   grande: { src: `/pacchetto-2027/crm/${nome}.webp`, width: 2080, height: 1043 },
-  telefono: { src: `/pacchetto-2027/crm/${nome}-telefono.webp`, width: 936, height: 1080 },
+  /** Sul telefono: un ritaglio ingrandito su una cosa sola, così si legge senza sforzo */
+  telefono: { src: `/pacchetto-2027/crm/${nome}-vicino.webp`, width: 1040, height: altaTelefono },
 });
 
 export const AREA = {
@@ -205,30 +206,30 @@ export const AREA = {
     {
       nome: "Clienti",
       dove: "CRM",
-      testo: "Ogni richiesta che arriva dal sito entra nel CRM con nome, contatto e stato.",
+      testo: "Chi ti scrive dal sito finisce qui da solo: nome, cosa vuole, quando richiamarlo. Non perdi più un contatto.",
       alt: "CRM di Kinetica: i contatti arrivati da sito, Instagram e passaparola, in colonne dal primo contatto all\u2019iscrizione.",
-      ...schermata("clienti"),
+      ...schermata("clienti", 1164),
     },
     {
       nome: "Fatturato",
       dove: "Incassi",
-      testo: "Vedi quanto hai incassato mese per mese e da quali servizi.",
+      testo: "Quanto hai incassato questo mese e nei mesi prima, a colpo d\u2019occhio. Senza fogli Excel.",
       alt: "Incassi di Kinetica: entrate mese per mese e divise per tipo di abbonamento.",
-      ...schermata("fatturato"),
+      ...schermata("fatturato", 1029),
     },
     {
       nome: "Oggi",
       dove: "Cruscotto",
-      testo: "Apri e sai cosa fare: chi richiamare, cosa scade, come va il mese.",
+      testo: "Apri e sai chi richiamare oggi. Un tocco e gli scrivi su WhatsApp.",
       alt: "Cruscotto di Kinetica: i contatti da richiamare oggi e gli abbonamenti in scadenza.",
-      ...schermata("oggi"),
+      ...schermata("oggi", 1040),
     },
     {
       nome: "Area riservata",
       dove: "Area clienti",
       testo: "Si entra con la password, anche dal telefono. Qui l\u2019area clienti di Kinetica: prenotazioni e abbonamento.",
       alt: "Area clienti di Kinetica sul telefono: abbonamento, tasto Prenota e prossime prenotazioni.",
-      ...schermata("area"),
+      ...schermata("area", 1067),
     },
   ],
 };

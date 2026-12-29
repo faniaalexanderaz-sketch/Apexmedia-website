@@ -842,6 +842,10 @@ html.js .p27-nastro[data-vivo] .p27-lavoro:not([data-attivo]) .p27-lavoro-telaio
   .p27-schede {
     display: none;
   }
+  /* Prima la frase che dice a cosa serve, poi la schermata */
+  .p27-passo-testo {
+    order: -1;
+  }
 }
 .p27-passo-testo strong {
   display: block;
