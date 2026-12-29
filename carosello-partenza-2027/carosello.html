@@ -33,29 +33,44 @@
 .saf img{display:block;width:100%}
 .riga{display:flex;justify-content:space-between;align-items:center;font-size:29px;line-height:1;height:82px;border-top:2px solid #d9d9dc}
 .riga b{font-size:24px;font-weight:800;padding:9px 13px;border-radius:6px}
-.q{height:132px;background:#fff;border:3px solid var(--nero);font:400 62px/1 Anton;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.q small{font:800 24px/1 "Plus Jakarta Sans";margin-top:8px}
 .piu{background:var(--giallo)}
+.perde{right:0;height:162px;background:var(--nero);color:#fff;font-size:56px;font-weight:800;line-height:158px;padding-left:36px;white-space:nowrap}
+/* retino di punti che sfuma verso il basso a sinistra */
+.punti{inset:0;background:radial-gradient(circle,#5566FF 5px,transparent 5.6px) 0 0/30px 30px;-webkit-mask-image:linear-gradient(215deg,#000 0,transparent 62%)}
+.riq{left:90px;width:900px;height:240px;display:flex;align-items:center;padding-right:34px}
+.riq:not(.piu){background:#fff}
+.riq>b{font:400 210px/240px Anton;width:290px;text-align:center;flex:none}
+.riq>div{font-size:34px;line-height:1.25}
+.riq u{display:block;text-decoration:none;font:400 82px/1.1 Anton;text-transform:uppercase;margin-bottom:8px;white-space:nowrap}
 .mese{width:284px;padding:0 0 26px 26px;display:flex;flex-direction:column;justify-content:flex-end}
 .mese span{font-size:36px;font-weight:800;line-height:1.2}
 .mese b{font:400 102px/1.05 Anton;white-space:nowrap}
 </style></head><body><div id="stage">
 
 <section class="s b" id="s1"><div class="logo"></div>
-  <div class="t" style="font-size:156px">Sito web<br><span class="g">+ CRM</span></div>
-  <img src="persone/donna-portatile.png" style="height:810px;left:535px;top:148px;z-index:3">
-  <div class="tag" style="left:90px;top:570px;font:400 62px/1 Anton;padding:16px 24px 18px;text-transform:uppercase">Online<br>in 48 ore</div>
-  <div style="left:0;right:0;top:850px;bottom:0;background:var(--nero);z-index:5"></div>
-  <div class="a g" style="left:84px;top:868px;font-size:262px;line-height:1.05;z-index:6">300 €</div>
-  <div class="a" style="left:716px;top:900px;z-index:6"><div style="font-size:78px">Invece di</div><div class="barrato" style="font-size:98px">1.000 €</div></div>
-  <div style="left:90px;top:1146px;width:900px;font-size:36px;z-index:6">Con 3 mesi di gestione social a 500 € al mese.<br>Fino al 31 gennaio.</div>
+  <div class="punti"></div>
+  <div style="left:505px;top:352px;width:640px;height:640px;border-radius:50%;background:var(--giallo)"></div>
+  <div class="t" data-fit="900" style="top:122px;font-size:220px">Sito web</div>
+  <div class="t" style="top:370px;font-size:190px">+ CRM</div>
+  <img src="persone/donna-portatile.png" style="height:760px;left:566px;top:312px;z-index:5">
+  <svg viewBox="0 0 124 86" fill="#fff" fill-rule="evenodd" style="left:779px;top:797px;width:86px;z-index:5"><path d="M50 0.5 L87 67 L105.8 47.5 L100.5 44 L123.5 34 L118.5 57.5 L114 53.5 L82.5 85.5 L67 57 L58 69 L25 69 L15.5 85.5 L0 85.5 Z M50 27 L32.5 57 L66.8 57 Z"/></svg>
+  <div class="a" style="left:90px;top:640px;background:var(--nero);color:#fff;font-size:44px;line-height:1.1;padding:20px 28px 22px;transform:rotate(-4deg);z-index:6">Online in<br><span class="g" style="font-size:98px;line-height:1">48 ore</span></div>
+  <div style="left:0;right:0;top:884px;height:270px;background:var(--giallo);z-index:6"></div>
+  <div class="a" style="left:82px;top:868px;font-size:284px;line-height:300px;word-spacing:-.1em;color:var(--nero);z-index:7">300 €</div>
+  <div class="a" style="left:732px;top:916px;color:var(--nero);z-index:7"><div style="font-size:76px">Invece di</div><div class="barrato" style="font-size:94px">1.000 €</div></div>
+  <div style="left:0;right:0;top:1154px;bottom:0;background:var(--nero);z-index:6"></div>
+  <div style="left:90px;top:1164px;font-size:34px;line-height:1.28;white-space:nowrap;z-index:7">Con 3 mesi di gestione social a 500 € al mese.<br>Fino al 31 gennaio.</div>
   <div class="num">1/8</div></section>
 
-<section class="s n" id="s2"><div class="logo"></div>
-  <div class="t" data-fit="900" style="font-size:150px">Quante richieste<br>perdi <span class="g">ogni mese?</span></div>
-  <div style="left:90px;right:90px;top:560px;font-size:60px;font-weight:800;line-height:1" id="righe">
-    <div>Messaggi a cui rispondi tardi</div><div>Contatti segnati su un foglio</div><div>Un sito vecchio, o nessun sito</div></div>
-  <div class="num">2/8</div></section>
+<section class="s" id="s2" style="background:var(--giallo);color:var(--nero)"><div class="logo"></div>
+  <div class="t" data-fit="900" style="top:132px;font-size:150px">Quante richieste</div>
+  <div class="t" data-fit="620" style="top:272px;font-size:300px;line-height:1.12;color:var(--blu)">Perd<span style="display:inline-block;transform:rotate(6deg) translate(4px,0);transform-origin:50% 100%">i</span></div>
+  <div class="t" data-fit="220" style="left:770px;top:330px;font-size:110px;line-height:1.12">Ogni<br>mese?</div>
+  <div class="perde" style="top:640px;left:90px">Messaggi a cui rispondi tardi</div>
+  <div class="perde" style="top:822px;left:90px">Contatti segnati su un foglio</div>
+  <div class="perde" style="top:1004px;left:90px">Un sito vecchio, o nessun sito</div>
+  <div style="left:0;right:0;top:1212px;bottom:0;background:var(--nero)"></div>
+  <div class="num" style="color:#fff">2/8</div></section>
 
 <section class="s c" id="s3"><div class="logo"></div>
   <div class="t" style="font-size:118px">Il tuo sito in</div>
@@ -86,10 +101,11 @@
   <div class="num">4/8</div></section>
 
 <section class="s c" id="s5"><div class="logo"></div>
-  <div class="t" style="font-size:480px;line-height:1;top:120px">12</div>
-  <div class="t" style="left:548px;top:250px;font-size:112px">Contenuti<br>al mese</div>
-  <div style="left:90px;top:660px;width:900px;font-size:44px;font-weight:800">Invece di 8. Per 3 mesi, con una strategia fatta sulla tua attività.</div>
-  <div style="left:90px;top:850px;width:900px;display:grid;grid-template-columns:repeat(6,1fr);gap:18px" id="griglia"></div>
+  <div class="t" data-fit="900" style="font-size:120px">Ogni mese sui tuoi social</div>
+  <div class="riq" style="top:320px"><b>12</b><div><u>Reel</u>Video brevi, per farti scoprire da chi non ti conosce</div></div>
+  <div class="riq" style="top:580px"><b>12</b><div><u>Post</u>Foto e caroselli, per spiegare<br>cosa offri</div></div>
+  <div class="riq piu" style="top:840px"><b>2</b><div><u>Storie al giorno</u>Tutti i giorni, per restare in vista</div></div>
+  <div style="left:90px;top:1126px;width:900px;font-size:36px">Per 3 mesi, con una strategia fatta<br>sulla tua attività.</div>
   <div class="num">5/8</div></section>
 
 <section class="s n" id="s6"><div class="logo"></div>
@@ -125,8 +141,6 @@
 <script>
 const M='<svg viewBox="0 0 124 86" fill="currentColor" fill-rule="evenodd"><path d="M50 0.5 L87 67 L105.8 47.5 L100.5 44 L123.5 34 L118.5 57.5 L114 53.5 L82.5 85.5 L67 57 L58 69 L25 69 L15.5 85.5 L0 85.5 Z M50 27 L32.5 57 L66.8 57 Z"/></svg><span>APEX MEDIA</span>';
 document.querySelectorAll('.logo').forEach(l=>l.innerHTML=M);
-document.querySelectorAll('#righe>div').forEach((d,i)=>{d.style.cssText='padding:66px 0;border-top:3px solid #fff'+(i==2?';border-bottom:3px solid #fff':'')});
-griglia.innerHTML=Array.from({length:12},(_,i)=>`<div class="q${i>7?' piu':''}">${i+1}${i>7?'<small>IN PIÙ</small>':''}</div>`).join('');
 // €: mai separato dal numero
 const w=document.createTreeWalker(stage,4);while(w.nextNode())w.currentNode.data=w.currentNode.data.replace(/(\d) €/g,'$1\u00a0€');
 // i titoli larghi riempiono esattamente la larghezza utile
