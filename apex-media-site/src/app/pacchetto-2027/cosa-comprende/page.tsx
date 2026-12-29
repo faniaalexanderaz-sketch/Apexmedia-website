@@ -9,7 +9,7 @@ import { PERCORSI } from "@content/pacchetto-2027";
 
 export const metadata: Metadata = {
   title: { absolute: "Cosa comprende il Pacchetto Partenza 2027 | Apex Media" },
-  description: "Sito completo con CRM e area riservata, strategia personalizzata e 10 contenuti social al mese.",
+  description: "Sito completo con CRM e area riservata, strategia personalizzata e gestione social: ogni mese 12 reel, 12 post e 2 storie al giorno.",
   alternates: { canonical: PERCORSI.cosaComprende },
 };
 
