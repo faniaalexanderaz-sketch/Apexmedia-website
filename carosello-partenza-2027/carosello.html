@@ -136,9 +136,12 @@ body{background:#333}
 <section class="s n" id="s6">
   <div class="logo"></div>
   <div class="t" style="top:140px;font-size:132px">Siti veri,<br><span style="color:var(--giallo)">già online</span></div>
-  <div class="p shot" style="left:90px;top:440px">SCHERMATA DA RICEVERE<br>Bagnarino Coworking</div>
-  <div class="p shot" style="left:250px;top:640px">SCHERMATA DA RICEVERE<br>Essenza d'Oriente</div>
-  <div class="p shot" style="left:410px;top:840px">SCHERMATA DA RICEVERE<br>Antica Fioreria del Centro</div>
+  <div class="p shot" style="left:90px;top:440px;z-index:4"><i></i><img src="lavori/lavori-bagnarino.jpg"></div>
+  <div class="p shot" style="left:254px;top:590px;z-index:5"><i></i><img src="lavori/lavori-essenza.jpg"></div>
+  <div class="p shot" style="left:418px;top:740px;z-index:6"><i></i><img src="lavori/lavori-fioreria.jpg"></div>
+  <div class="p nome" style="left:90px;top:800px">Bagnarino Coworking</div>
+  <div class="p nome" style="left:254px;top:950px">Essenza d'Oriente</div>
+  <div class="p nome" style="left:418px;top:1100px">Antica Fioreria del Centro</div>
   <div class="num">6/8</div>
 </section>
 
@@ -177,7 +180,10 @@ body{background:#333}
 .mese{width:270px;white-space:nowrap;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 26px 24px}
 .mese span{font-family:Anton;font-size:50px;text-transform:uppercase;line-height:1.05}
 .mese b{font-family:Anton;font-weight:400;font-size:96px;line-height:1}
-.shot{width:580px;height:330px;border:8px solid #fff;background:#1b2030;color:#888;font-size:30px;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:16px 16px 0 var(--giallo)}
+.shot{width:560px;border:6px solid #fff;background:#fff;box-shadow:14px 14px 0 var(--giallo)}
+.shot i{display:block;height:30px;background:#fff;border-bottom:4px solid var(--nero);background-image:radial-gradient(circle at 18px 15px,#0A0D14 5px,transparent 6px),radial-gradient(circle at 38px 15px,#0A0D14 5px,transparent 6px),radial-gradient(circle at 58px 15px,#0A0D14 5px,transparent 6px)}
+.shot img{display:block;width:100%;height:auto}
+.nome{z-index:8;background:var(--giallo);color:var(--nero);border:5px solid var(--nero);font-size:34px;font-weight:800;padding:4px 16px;white-space:nowrap}
 </style>
 <script>
 const MARK='<svg viewBox="0 0 124 86" fill="currentColor" fill-rule="evenodd"><path d="M50 0.5 L87 67 L105.8 47.5 L100.5 44 L123.5 34 L118.5 57.5 L114 53.5 L82.5 85.5 L67 57 L58 69 L25 69 L15.5 85.5 L0 85.5 Z M50 27 L32.5 57 L66.8 57 Z"/></svg>';
