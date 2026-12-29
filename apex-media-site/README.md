@@ -127,15 +127,40 @@ Pagina per gli annunci, con un solo scopo: far prenotare la videocall gratuita o
 - **Versioni dell'apertura**: `?v=prezzo` (di base, gialla), `?v=48ore` (blu), `?v=clienti` (arancione). La sceglie il
   server: `rewrites` in `next.config.ts` porta alle pagine statiche in `src/app/pacchetto-2027/v/`.
 - **Pagine**: `/pacchetto-2027`, `/grazie` (si apre solo dopo un invio: `src/proxy.ts`), `/prenota`, `/richiamata`,
-  `/prezzi`, `/cosa-comprende`. Componenti in `src/components/pacchetto/`, stile in `src/app/pacchetto-2027/pacchetto.css`.
+  `/prezzi`, `/cosa-comprende`. Componenti in `src/components/pacchetto/`, stile in `src/app/pacchetto-2027/`:
+  `pacchetto.css` (base, tasti, percorso, prenotazione), `apertura.css` (apertura e fascia social), `sezioni.css`
+  (siti veri, risultati, riquadri, gestionale nel computer).
+- **Ordine della pagina** (`Landing.tsx`, rifatta a dicembre 2026): apertura, fascia social, siti veri, risultati, due
+  riquadri con il prezzo, prenotazione, gestionale nel computer, i 3 mesi, domande, chiusura, piè di pagina.
+- **Apertura** (`Apertura.tsx`): tre schermate vere dei siti, persona, grafico "Dati di esempio", due notifiche
+  "Esempio", loghi social come adesivi. Su telefono titolo, composizione, prezzo e bottone stanno nella prima
+  schermata: se lo spazio manca si rimpicciolisce la scena, mai prezzo o bottone. Movimento solo CSS entro 2 secondi,
+  poi scorrono solo le schermate dei siti.
+- **Loghi social**: file ufficiali in `public/pacchetto-2027/loghi/` (provenienza in `ORIGINE.md`). Non ridisegnarli,
+  non ricolorarli; si ruota la tessera bianca che li contiene. Mai scrivere che quelle aziende ci consigliano.
+- **Risultati** (`content/risultati.ts`): un risultato si vede solo se ogni campo è compilato e `permessoCliente` è
+  `true`. Finché non ce n'è uno, la sezione mostra il grafico di esempio con "Dati di esempio". Mai inventare aziende,
+  percentuali o importi.
+- **Gestionale nel computer** (`Gestionale.tsx`): schermate di Kinetica in `public/pacchetto-2027/gestionale/`
+  (2400×1350, AVIF e WebP; misure del grafico in `misure.json`). Su computer il blocco resta fermo e le schermate
+  cambiano con lo scorrimento; su telefono si cambia coi tasti o trascinando, e sotto c'è un ingrandimento leggibile.
+  Tutte le schermate si caricano prima che la sezione entri in vista. Le schermate sono state fatte su una copia di
+  Kinetica con dati ordinati e il grafico a 8 mesi (la demo online ne mostra 6).
+- **Materiale che manca**: `Segnaposto.tsx` mostra un riquadro "Da fornire" solo fuori produzione
+  (`lib/pacchetto/anteprima.ts`). Oggi mancano: foto di Alex e Federico (`PRENOTA.foto`), post e reel veri
+  (`POST_SOCIAL`), Partita IVA.
 - **Contatti**: `POST /api/pacchetto-2027/contatto` controlla i dati sul server, ha un campo nascosto anti-spam e un
   limite di 5 invii per indirizzo IP; salva nella tabella `pacchetto_contatti` (stesso Postgres dello Studio), manda
   l'email di avviso con Resend e il modulo inoltra il contatto anche al gestionale. Nome e telefono non passano mai
   in un indirizzo web.
 - **Misurazione**: Consent Mode v2, tutto negato finché non si accetta (`ConsentBanner.tsx`, `lib/consenso.ts`).
   Eventi in `lib/track.ts`: `prenotazione_videocall` e `richiesta_richiamata` (contati una volta sola, con il codice
-  dell'invio), `click_whatsapp`, `click_telefono`, `guarda_lavori`, `apri_sito_cliente`.
-- **Foto delle persone**: immagini illustrative generate, in `public/pacchetto-2027/` (mai presentarle come clienti).
+  dell'invio), `click_whatsapp`, `click_telefono`, `guarda_lavori`, `apri_sito_cliente`. Ogni bottone ha
+  `data-track-posizione` (apertura, siti, risultati, riquadri, gestionale, fondo, barra). Partono solo dopo il
+  consenso (`SOLO_CON_CONSENSO`): `scorrimento` al 50% e al 90% (`Profondita.tsx`), `inizio_prenotazione`,
+  `prenotazione_completata`, `grafico_esempio`, `gestionale_vista`, `gestionale_tutto_schermo`.
+- **Foto delle persone**: ritagli illustrativi forniti da Alex, in `public/pacchetto-2027/persone/` (nome nuovo a ogni cambio di foto: con lo stesso nome resta in memoria la vecchia) (mai
+  presentarle come clienti, sempre con "Immagine illustrativa").
 - La pagina è `noindex`. L'immagine di anteprima è `public/pacchetto-2027/anteprima.jpg`.
 
 ## Studio (`/studio`)

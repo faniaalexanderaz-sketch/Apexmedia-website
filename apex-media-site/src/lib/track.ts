@@ -29,7 +29,31 @@ export type EventName =
   | "richiesta_richiamata" // conversione principale
   | "click_telefono" // conversione secondaria (come click_whatsapp)
   | "guarda_lavori" // solo osservazione
-  | "apri_sito_cliente"; // solo osservazione
+  | "apri_sito_cliente" // solo osservazione
+  // landing /pacchetto-2027, dicembre 2026: partono SOLO dopo il consenso (vedi SOLO_CON_CONSENSO)
+  | "scorrimento" // soglia: 50 o 90 (% della pagina)
+  | "inizio_prenotazione" // tipo: videocall o richiamata
+  | "prenotazione_completata" // tipo: videocall o richiamata
+  | "grafico_esempio" // tasti del grafico di esempio
+  | "gestionale_vista" // tasti del gestionale nel computer
+  | "gestionale_tutto_schermo";
+
+/** Eventi che non partono affatto senza consenso: nemmeno il conteggio senza cookie. */
+const SOLO_CON_CONSENSO: ReadonlySet<EventName> = new Set<EventName>([
+  "scorrimento",
+  "inizio_prenotazione",
+  "prenotazione_completata",
+  "grafico_esempio",
+  "gestionale_vista",
+  "gestionale_tutto_schermo",
+]);
+
+/** true se la persona ha accettato almeno uno strumento (statistiche o pubblicità) e il banner lo ha acceso. */
+function consensoDato() {
+  if (typeof window === "undefined") return false;
+  const s = window.__apexStrumenti;
+  return Boolean(s && (s.analytics || s.ads || s.meta));
+}
 
 const ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? "";
 
@@ -63,6 +87,7 @@ function aiTag(name: EventName, props: Props, id?: string) {
  * GA4, Google Ads e Meta Pixel solo se sono stati caricati dopo il consenso.
  */
 export function track(name: EventName, props: Props = {}) {
+  if (SOLO_CON_CONSENSO.has(name) && !consensoDato()) return;
   try {
     vercelTrack(name, props);
   } catch {}

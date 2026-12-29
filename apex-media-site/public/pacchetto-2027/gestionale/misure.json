@@ -1,0 +1,1216 @@
+{
+  "generato": "2026-12-29",
+  "nota": "Dati inventati della demo Kinetica. Coordinate in px CSS; le schermate intere sono riprese a 1920×1080, scala 2.",
+  "schermate": {
+    "oggi": {
+      "rotta": "/gestionale",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "scala": 2
+      },
+      "file": {
+        "avif2400": "oggi-2400.avif",
+        "webp2400": "oggi-2400.webp",
+        "avif1200": "oggi-1200.avif",
+        "webp1200": "oggi-1200.webp"
+      },
+      "numeri": {
+        "titolo": "Buongiorno, Andrea.",
+        "data": "Martedì 29 Dicembre",
+        "numeri": [
+          {
+            "etichetta": "Iscritti attivi",
+            "valore": "58",
+            "variazione": "+2 da fine mese scorso"
+          },
+          {
+            "etichetta": "Nuovi lead, 30 giorni",
+            "valore": "18",
+            "variazione": "+13 rispetto ai 30 prima"
+          },
+          {
+            "etichetta": "Lead → iscritti",
+            "valore": "22%",
+            "variazione": "+2 punti rispetto a un mese fa"
+          },
+          {
+            "etichetta": "Incasso di dicembre",
+            "valore": "4383 €",
+            "variazione": "+388 € su nov al giorno 29"
+          },
+          {
+            "etichetta": "Occupazione corsi, 7 giorni",
+            "valore": "66%",
+            "variazione": "−5 punti sulla settimana prima"
+          }
+        ],
+        "daRichiamare": {
+          "quanti": "4",
+          "elenco": [
+            {
+              "nome": "Marta Zanoni",
+              "dettaglio": "Fissare la prova · in ritardo di 1 giorno"
+            },
+            {
+              "nome": "Roberta Bellingeri",
+              "dettaglio": "Prima chiamata"
+            },
+            {
+              "nome": "Irene Cerutti",
+              "dettaglio": "Prima chiamata"
+            },
+            {
+              "nome": "Debora Rossi",
+              "dettaglio": "Prima chiamata"
+            }
+          ]
+        },
+        "inScadenza": {
+          "quanti": "4",
+          "elenco": [
+            {
+              "nome": "Paolo Scotti",
+              "dettaglio": "Scade oggi"
+            },
+            {
+              "nome": "Lorenzo Rapetti",
+              "dettaglio": "Scade domani"
+            },
+            {
+              "nome": "Davide Guala",
+              "dettaglio": "Scade 31 dic 2026"
+            },
+            {
+              "nome": "Anna Morando",
+              "dettaglio": "Scade 1 gen 2027 · 7 ingressi rimasti"
+            }
+          ]
+        },
+        "corsiQuasiPieni": {
+          "quanti": "3",
+          "elenco": [
+            "Boxe fit · oggi 18:30 — 12/12 posti · 2 in lista d'attesa",
+            "Pilates matwork · oggi 19:45 — 11/12 posti",
+            "Kettlebell · domani 18:30 — 11/12 posti"
+          ]
+        }
+      }
+    },
+    "clienti": {
+      "rotta": "/gestionale/crm",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "scala": 2
+      },
+      "file": {
+        "avif2400": "clienti-2400.avif",
+        "webp2400": "clienti-2400.webp",
+        "avif1200": "clienti-1200.avif",
+        "webp1200": "clienti-1200.webp"
+      },
+      "numeri": {
+        "titolo": "CRM",
+        "daRichiamareOggi": "4",
+        "colonne": [
+          {
+            "colonna": "Nuovi",
+            "quanti": "3",
+            "nomi": [
+              "Roberta Bellingeri",
+              "Irene Cerutti",
+              "Debora Rossi"
+            ]
+          },
+          {
+            "colonna": "Contattati",
+            "quanti": "4",
+            "nomi": [
+              "Beatrice Cuttica",
+              "Marta Zanoni",
+              "Giorgia Pastorino",
+              "Simone Grassi"
+            ]
+          },
+          {
+            "colonna": "Prova fissata",
+            "quanti": "3",
+            "nomi": [
+              "Ilaria Moro",
+              "Stefano Morando",
+              "Tommaso Robotti"
+            ]
+          },
+          {
+            "colonna": "Prova fatta",
+            "quanti": "3",
+            "nomi": [
+              "Riccardo Marchese",
+              "Valentina Torre",
+              "Daniele Bruno"
+            ]
+          },
+          {
+            "colonna": "Iscritti",
+            "quanti": "5",
+            "nomi": [
+              "Chiara Morando",
+              "Michele Cavalli",
+              "Giorgia Cuttica",
+              "Federica Moro",
+              "Paolo Scotti"
+            ]
+          },
+          {
+            "colonna": "Persi",
+            "quanti": "5",
+            "nomi": [
+              "Pietro Rossi",
+              "Claudio Mazza",
+              "Laura Novelli",
+              "Serena Oddone",
+              "Irene Barberis"
+            ]
+          }
+        ],
+        "passaggi": [
+          "83%",
+          "73%",
+          "73%",
+          "63%"
+        ],
+        "persiNelPeriodo": "5",
+        "contattiAperti": "13",
+        "contattiInVista": "23"
+      }
+    },
+    "fatturato": {
+      "rotta": "/gestionale/incassi",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "scala": 2
+      },
+      "file": {
+        "avif2400": "fatturato-2400.avif",
+        "webp2400": "fatturato-2400.webp",
+        "avif1200": "fatturato-1200.avif",
+        "webp1200": "fatturato-1200.webp"
+      },
+      "fileSenzaBarre": {
+        "avif2400": "fatturato-vuoto-2400.avif",
+        "webp2400": "fatturato-vuoto-2400.webp",
+        "avif1200": "fatturato-vuoto-1200.avif",
+        "webp1200": "fatturato-vuoto-1200.webp"
+      },
+      "numeri": {
+        "titolo": "Incassi",
+        "sottotitolo": "Abbonamenti e personal degli ultimi otto mesi. Prezzi IVA compresa.",
+        "riquadri": [
+          {
+            "etichetta": "Dicembre, fino a oggi",
+            "valore": "4383 €"
+          },
+          {
+            "etichetta": "Novembre",
+            "valore": "4119 €"
+          },
+          {
+            "etichetta": "Media mensile, 7 mesi chiusi",
+            "valore": "3445 €"
+          },
+          {
+            "etichetta": "Pagamenti di dicembre",
+            "valore": "57"
+          }
+        ],
+        "perTipo": {
+          "titolo": "Per tipo, dicembre",
+          "totale": "Totale 4383 € · mese in corso",
+          "voci": [
+            {
+              "tipo": "Mensile",
+              "valore": "2133 €",
+              "nota": "27 pagamenti"
+            },
+            {
+              "tipo": "Trimestrale",
+              "valore": "1050 €",
+              "nota": "5 pagamenti"
+            },
+            {
+              "tipo": "10 ingressi",
+              "valore": "120 €",
+              "nota": "1 pagamento"
+            },
+            {
+              "tipo": "Personal",
+              "valore": "1080 €",
+              "nota": "24 pagamenti"
+            }
+          ]
+        },
+        "tabella": {
+          "titolo": "Pagamenti di dicembre",
+          "righeVisibili": [
+            "29 dic 2026 · Lorenzo Cavalli · Personal · Carta · 45 €",
+            "28 dic 2026 · Anna Ferraris · Personal · Bonifico · 45 €",
+            "28 dic 2026 · Simona Canepa · Personal · Carta · 45 €",
+            "27 dic 2026 · Elena Pastorino · Mensile · Carta · 79 €",
+            "26 dic 2026 · Filippo Ricci · Trimestrale · Carta · 210 €",
+            "24 dic 2026 · Ilaria Ricci · Personal · Bonifico · 45 €",
+            "24 dic 2026 · Lorenzo Gallo · Mensile · Carta · 79 €"
+          ]
+        },
+        "totaleMeseInCorso": "4383 €",
+        "mesi": "mag 3,1k, giu 3,3k, lug 3,2k, ago 3,0k, set 3,5k, ott 3,8k, nov 4,1k, dic 4,4k"
+      }
+    }
+  },
+  "graficoFatturato": {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "tipo": "solo barre (nessuna linea, nessuna area)",
+    "unita": "px CSS",
+    "mesi": 8,
+    "valoreMassimoScala": 5000,
+    "area": {
+      "x": 443.64,
+      "y": 323.6,
+      "width": 708.93,
+      "height": 215.21
+    },
+    "yZero": 538.81,
+    "yMassimo": 323.6,
+    "svg": {
+      "x": 393,
+      "y": 295.75,
+      "width": 759.56,
+      "height": 278.5
+    },
+    "scheda": {
+      "x": 376,
+      "y": 221.61,
+      "width": 793.56,
+      "height": 421.64
+    },
+    "scalaSvg": 1.26594,
+    "fondoDietroLeBarre": "#ffffff",
+    "fondoPagina": "#f7f7f2",
+    "coloreBarra": "#2340d9",
+    "griglia": [
+      {
+        "etichetta": "0",
+        "y": 538.8,
+        "x1": 443.64,
+        "x2": 1152.55,
+        "colore": "#dcdcd3",
+        "spessore": 1.9,
+        "tratteggiata": false
+      },
+      {
+        "etichetta": "2,5k",
+        "y": 431.2,
+        "x1": 443.64,
+        "x2": 1152.55,
+        "colore": "#dcdcd3",
+        "spessore": 1.27,
+        "tratteggiata": true
+      },
+      {
+        "etichetta": "5,0k",
+        "y": 323.6,
+        "x1": 443.64,
+        "x2": 1152.55,
+        "colore": "#dcdcd3",
+        "spessore": 1.27,
+        "tratteggiata": true
+      }
+    ],
+    "barre": [
+      {
+        "mese": "mag",
+        "valore": 3117,
+        "etichetta": "3,1k",
+        "x": 465.8,
+        "y": 404.65,
+        "width": 44.31,
+        "height": 134.16,
+        "fill": "#2340d9",
+        "opacity": 0.55,
+        "coloreSulBianco": "#8696ea",
+        "raggioAngoliAlti": 5.06,
+        "raggioAngoliBassi": 0,
+        "meseInCorso": false,
+        "etichettaValore": {
+          "x": 470.9,
+          "y": 378.78,
+          "width": 34.51,
+          "height": 21,
+          "fontPx": 16.46,
+          "peso": "600",
+          "colore": "#16181d"
+        },
+        "etichettaMese": {
+          "x": 472.63,
+          "y": 549.12,
+          "width": 30.64,
+          "height": 19
+        }
+      },
+      {
+        "mese": "giu",
+        "valore": 3316,
+        "etichetta": "3,3k",
+        "x": 554.41,
+        "y": 396.08,
+        "width": 44.31,
+        "height": 142.72,
+        "fill": "#2340d9",
+        "opacity": 0.55,
+        "coloreSulBianco": "#8696ea",
+        "raggioAngoliAlti": 5.06,
+        "raggioAngoliBassi": 0,
+        "meseInCorso": false,
+        "etichettaValore": {
+          "x": 559.51,
+          "y": 370.22,
+          "width": 34.51,
+          "height": 21,
+          "fontPx": 16.46,
+          "peso": "600",
+          "colore": "#16181d"
+        },
+        "etichettaMese": {
+          "x": 566.25,
+          "y": 549.12,
+          "width": 20.63,
+          "height": 19
+        }
+      },
+      {
+        "mese": "lug",
+        "valore": 3207,
+        "etichetta": "3,2k",
+        "x": 643.03,
+        "y": 400.77,
+        "width": 44.31,
+        "height": 138.03,
+        "fill": "#2340d9",
+        "opacity": 0.55,
+        "coloreSulBianco": "#8696ea",
+        "raggioAngoliAlti": 5.06,
+        "raggioAngoliBassi": 0,
+        "meseInCorso": false,
+        "etichettaValore": {
+          "x": 648.12,
+          "y": 374.91,
+          "width": 34.51,
+          "height": 21,
+          "fontPx": 16.46,
+          "peso": "600",
+          "colore": "#16181d"
+        },
+        "etichettaMese": {
+          "x": 654.87,
+          "y": 549.12,
+          "width": 20.63,
+          "height": 19
+        }
+      },
+      {
+        "mese": "ago",
+        "valore": 3004,
+        "etichetta": "3,0k",
+        "x": 731.64,
+        "y": 409.51,
+        "width": 44.31,
+        "height": 129.29,
+        "fill": "#2340d9",
+        "opacity": 0.55,
+        "coloreSulBianco": "#8696ea",
+        "raggioAngoliAlti": 5.06,
+        "raggioAngoliBassi": 0,
+        "meseInCorso": false,
+        "etichettaValore": {
+          "x": 736.74,
+          "y": 383.65,
+          "width": 34.51,
+          "height": 21,
+          "fontPx": 16.46,
+          "peso": "600",
+          "colore": "#16181d"
+        },
+        "etichettaMese": {
+          "x": 741,
+          "y": 549.12,
+          "width": 25.84,
+          "height": 19
+        }
+      },
+      {
+        "mese": "set",
+        "valore": 3530,
+        "etichetta": "3,5k",
+        "x": 820.25,
+        "y": 386.87,
+        "width": 44.31,
+        "height": 151.93,
+        "fill": "#2340d9",
+        "opacity": 0.55,
+        "coloreSulBianco": "#8696ea",
+        "raggioAngoliAlti": 5.06,
+        "raggioAngoliBassi": 0,
+        "meseInCorso": false,
+        "etichettaValore": {
+          "x": 825.35,
+          "y": 361.01,
+          "width": 34.51,
+          "height": 21,
+          "fontPx": 16.46,
+          "peso": "600",
+          "colore": "#16181d"
+        },
+        "etichettaMese": {
+          "x": 831.38,
+          "y": 549.12,
+          "width": 22.25,
+          "height": 19
+        }
+      },
+      {
+        "mese": "ott",
+        "valore": 3819,
+        "etichetta": "3,8k",
+        "x": 908.87,
+        "y": 374.43,
+        "width": 44.31,
+        "height": 164.37,
+        "fill": "#2340d9",
+        "opacity": 0.55,
+        "coloreSulBianco": "#8696ea",
+        "raggioAngoliAlti": 5.06,
+        "raggioAngoliBassi": 0,
+        "meseInCorso": false,
+        "etichettaValore": {
+          "x": 913.97,
+          "y": 348.57,
+          "width": 34.51,
+          "height": 21,
+          "fontPx": 16.46,
+          "peso": "600",
+          "colore": "#16181d"
+        },
+        "etichettaMese": {
+          "x": 920.78,
+          "y": 549.12,
+          "width": 20.67,
+          "height": 19
+        }
+      },
+      {
+        "mese": "nov",
+        "valore": 4119,
+        "etichetta": "4,1k",
+        "x": 997.48,
+        "y": 361.52,
+        "width": 44.31,
+        "height": 177.29,
+        "fill": "#2340d9",
+        "opacity": 0.55,
+        "coloreSulBianco": "#8696ea",
+        "raggioAngoliAlti": 5.06,
+        "raggioAngoliBassi": 0,
+        "meseInCorso": false,
+        "etichettaValore": {
+          "x": 1002.58,
+          "y": 335.66,
+          "width": 34.51,
+          "height": 21,
+          "fontPx": 16.46,
+          "peso": "600",
+          "colore": "#16181d"
+        },
+        "etichettaMese": {
+          "x": 1007.38,
+          "y": 549.12,
+          "width": 25.1,
+          "height": 19
+        }
+      },
+      {
+        "mese": "dic",
+        "valore": 4383,
+        "etichetta": "4,4k",
+        "x": 1086.09,
+        "y": 350.16,
+        "width": 44.31,
+        "height": 188.65,
+        "fill": "#2340d9",
+        "opacity": 1,
+        "coloreSulBianco": "#2340d9",
+        "raggioAngoliAlti": 5.06,
+        "raggioAngoliBassi": 0,
+        "meseInCorso": true,
+        "etichettaValore": {
+          "x": 1090.61,
+          "y": 324.29,
+          "width": 36.07,
+          "height": 21,
+          "fontPx": 16.46,
+          "peso": "700",
+          "colore": "#16181d"
+        },
+        "etichettaMese": {
+          "x": 1097.92,
+          "y": 549.12,
+          "width": 20.66,
+          "height": 19
+        }
+      }
+    ],
+    "puntiInCimaAlleBarre": [
+      {
+        "x": 487.96,
+        "y": 404.65
+      },
+      {
+        "x": 576.56,
+        "y": 396.08
+      },
+      {
+        "x": 665.19,
+        "y": 400.77
+      },
+      {
+        "x": 753.8,
+        "y": 409.51
+      },
+      {
+        "x": 842.41,
+        "y": 386.87
+      },
+      {
+        "x": 931.03,
+        "y": 374.43
+      },
+      {
+        "x": 1019.64,
+        "y": 361.52
+      },
+      {
+        "x": 1108.24,
+        "y": 350.16
+      }
+    ]
+  },
+  "zoom": {
+    "oggi": {
+      "file": {
+        "webp": "zoom-oggi.webp",
+        "avif": "zoom-oggi.avif"
+      },
+      "cssW": 320,
+      "cssH": 334.36,
+      "pxW": 640,
+      "pxH": 670,
+      "scala": 2,
+      "viewport": {
+        "width": 352,
+        "height": 900
+      },
+      "rotta": "/gestionale",
+      "elemento": "scheda \"Lead da richiamare\"",
+      "minFont": 13.12,
+      "testiPiuPiccoli": [
+        {
+          "px": 13.12,
+          "testo": "Fissare la prova"
+        },
+        {
+          "px": 13.12,
+          "testo": "· in ritardo di"
+        },
+        {
+          "px": 13.12,
+          "testo": "1"
+        },
+        {
+          "px": 13.12,
+          "testo": "giorno"
+        },
+        {
+          "px": 13.12,
+          "testo": "Prima chiamata"
+        },
+        {
+          "px": 13.12,
+          "testo": "Prima chiamata"
+        }
+      ],
+      "angoliTrasparenti": true,
+      "contenuto": {
+        "titolo": "Lead da richiamare",
+        "quanti": "4",
+        "elenco": [
+          "Marta Zanoni — Fissare la prova · in ritardo di 1 giorno",
+          "Roberta Bellingeri — Prima chiamata",
+          "Irene Cerutti — Prima chiamata",
+          "Debora Rossi — Prima chiamata"
+        ]
+      },
+      "file3x": {
+        "webp": "zoom-oggi-3x.webp",
+        "avif": "zoom-oggi-3x.avif",
+        "pxW": 960,
+        "pxH": 1005,
+        "scala": 3
+      },
+      "fontMinimoA350px": 14.35
+    },
+    "clienti": {
+      "file": {
+        "webp": "zoom-clienti.webp",
+        "avif": "zoom-clienti.avif"
+      },
+      "cssW": 312,
+      "cssH": 446.27,
+      "pxW": 624,
+      "pxH": 894,
+      "scala": 2,
+      "viewport": {
+        "width": 312,
+        "height": 800
+      },
+      "rotta": "/gestionale/crm?lead=l03",
+      "elemento": "scheda del contatto (pannello aperto dal CRM), parte alta",
+      "minFont": 12.48,
+      "testiPiuPiccoli": [
+        {
+          "px": 12.48,
+          "testo": "Sito web"
+        }
+      ],
+      "angoliTrasparenti": true,
+      "contenuto": {
+        "nome": "Debora Rossi",
+        "fonte": "Sito web",
+        "stato": "Nuovi da 1 giorno",
+        "pulsanti": [
+          "Scrivi su WhatsApp",
+          "320 555 7024",
+          "Segna come iscritto"
+        ],
+        "dettagli": [
+          "Obiettivo: Perdere peso",
+          "Corso di interesse: Functional",
+          "Giorno preferito: Giovedì",
+          "Arrivato: ieri, 09:12"
+        ]
+      },
+      "file3x": {
+        "webp": "zoom-clienti-3x.webp",
+        "avif": "zoom-clienti-3x.avif",
+        "pxW": 936,
+        "pxH": 1341,
+        "scala": 3
+      },
+      "fontMinimoA350px": 14
+    },
+    "fatturato": {
+      "file": {
+        "webp": "zoom-fatturato.webp",
+        "avif": "zoom-fatturato.avif"
+      },
+      "cssW": 320,
+      "cssH": 430.2,
+      "pxW": 640,
+      "pxH": 860,
+      "scala": 2,
+      "viewport": {
+        "width": 352,
+        "height": 900
+      },
+      "rotta": "/gestionale/incassi",
+      "elemento": "riquadro del mese in corso + scheda \"Entrate per mese\"",
+      "minFont": 12.87,
+      "testiPiuPiccoli": [
+        {
+          "px": 12.87,
+          "testo": "0"
+        },
+        {
+          "px": 12.87,
+          "testo": "2,5k"
+        },
+        {
+          "px": 12.87,
+          "testo": "5,0k"
+        },
+        {
+          "px": 12.87,
+          "testo": "3,1k"
+        },
+        {
+          "px": 12.87,
+          "testo": "mag"
+        },
+        {
+          "px": 12.87,
+          "testo": "3,3k"
+        }
+      ],
+      "angoliTrasparenti": true,
+      "nota": "Etichette del grafico ingrandite con CSS (font-size 27 unità SVG invece di 12-13) per restare leggibili sul telefono; nella schermata intera sono quelle originali.",
+      "contenuto": {
+        "etichetta": "Dicembre, fino a oggi",
+        "totale": "4383 €",
+        "titoloGrafico": "Entrate per mese"
+      },
+      "grafico": {
+        "nota": "Coordinate in px CSS rispetto all'angolo in alto a sinistra del ritaglio.",
+        "tipo": "solo barre (nessuna linea, nessuna area)",
+        "unita": "px CSS",
+        "mesi": 8,
+        "valoreMassimoScala": 5000,
+        "area": {
+          "x": 36.07,
+          "y": 218.83,
+          "width": 266.93,
+          "height": 81.03
+        },
+        "yZero": 299.86,
+        "yMassimo": 218.83,
+        "svg": {
+          "x": 17,
+          "y": 208.34,
+          "width": 286,
+          "height": 104.86
+        },
+        "scheda": {
+          "x": 0,
+          "y": 107.86,
+          "width": 320,
+          "height": 322.34
+        },
+        "scalaSvg": 0.47667,
+        "fondoDietroLeBarre": "#ffffff",
+        "fondoPagina": "#000000",
+        "coloreBarra": "#2340d9",
+        "griglia": [
+          {
+            "etichetta": "0",
+            "y": 299.86,
+            "x1": 36.08,
+            "x2": 302.99,
+            "colore": "#dcdcd3",
+            "spessore": 0.72,
+            "tratteggiata": false
+          },
+          {
+            "etichetta": "2,5k",
+            "y": 259.34,
+            "x1": 36.08,
+            "x2": 302.99,
+            "colore": "#dcdcd3",
+            "spessore": 0.48,
+            "tratteggiata": true
+          },
+          {
+            "etichetta": "5,0k",
+            "y": 218.83,
+            "x1": 36.08,
+            "x2": 302.99,
+            "colore": "#dcdcd3",
+            "spessore": 0.48,
+            "tratteggiata": true
+          }
+        ],
+        "barre": [
+          {
+            "mese": "mag",
+            "valore": 3117,
+            "etichetta": "3,1k",
+            "x": 44.42,
+            "y": 249.34,
+            "width": 16.68,
+            "height": 50.51,
+            "fill": "#2340d9",
+            "opacity": 0.55,
+            "coloreSulBianco": "#8696ea",
+            "raggioAngoliAlti": 1.91,
+            "raggioAngoliBassi": 0,
+            "meseInCorso": false,
+            "etichettaValore": {
+              "x": 39.41,
+              "y": 233.01,
+              "width": 27.17,
+              "height": 16,
+              "fontPx": 12.87,
+              "peso": "600",
+              "colore": "#16181d"
+            },
+            "etichettaMese": {
+              "x": 39.79,
+              "y": 300.2,
+              "width": 25.94,
+              "height": 16
+            }
+          },
+          {
+            "mese": "giu",
+            "valore": 3316,
+            "etichetta": "3,3k",
+            "x": 77.78,
+            "y": 246.12,
+            "width": 16.68,
+            "height": 53.74,
+            "fill": "#2340d9",
+            "opacity": 0.55,
+            "coloreSulBianco": "#8696ea",
+            "raggioAngoliAlti": 1.91,
+            "raggioAngoliBassi": 0,
+            "meseInCorso": false,
+            "etichettaValore": {
+              "x": 72.78,
+              "y": 229.78,
+              "width": 27.17,
+              "height": 16,
+              "fontPx": 12.87,
+              "peso": "600",
+              "colore": "#16181d"
+            },
+            "etichettaMese": {
+              "x": 77.39,
+              "y": 300.2,
+              "width": 17.47,
+              "height": 16
+            }
+          },
+          {
+            "mese": "lug",
+            "valore": 3207,
+            "etichetta": "3,2k",
+            "x": 111.15,
+            "y": 247.89,
+            "width": 16.68,
+            "height": 51.97,
+            "fill": "#2340d9",
+            "opacity": 0.55,
+            "coloreSulBianco": "#8696ea",
+            "raggioAngoliAlti": 1.91,
+            "raggioAngoliBassi": 0,
+            "meseInCorso": false,
+            "etichettaValore": {
+              "x": 106.14,
+              "y": 231.55,
+              "width": 27.17,
+              "height": 16,
+              "fontPx": 12.87,
+              "peso": "600",
+              "colore": "#16181d"
+            },
+            "etichettaMese": {
+              "x": 110.75,
+              "y": 300.2,
+              "width": 17.47,
+              "height": 16
+            }
+          },
+          {
+            "mese": "ago",
+            "valore": 3004,
+            "etichetta": "3,0k",
+            "x": 144.51,
+            "y": 251.18,
+            "width": 16.68,
+            "height": 48.68,
+            "fill": "#2340d9",
+            "opacity": 0.55,
+            "coloreSulBianco": "#8696ea",
+            "raggioAngoliAlti": 1.91,
+            "raggioAngoliBassi": 0,
+            "meseInCorso": false,
+            "etichettaValore": {
+              "x": 139.51,
+              "y": 234.84,
+              "width": 27.17,
+              "height": 16,
+              "fontPx": 12.87,
+              "peso": "600",
+              "colore": "#16181d"
+            },
+            "etichettaMese": {
+              "x": 142.02,
+              "y": 300.2,
+              "width": 21.66,
+              "height": 16
+            }
+          },
+          {
+            "mese": "set",
+            "valore": 3530,
+            "etichetta": "3,5k",
+            "x": 177.87,
+            "y": 242.65,
+            "width": 16.68,
+            "height": 57.21,
+            "fill": "#2340d9",
+            "opacity": 0.55,
+            "coloreSulBianco": "#8696ea",
+            "raggioAngoliAlti": 1.91,
+            "raggioAngoliBassi": 0,
+            "meseInCorso": false,
+            "etichettaValore": {
+              "x": 172.87,
+              "y": 226.32,
+              "width": 27.17,
+              "height": 16,
+              "fontPx": 12.87,
+              "peso": "600",
+              "colore": "#16181d"
+            },
+            "etichettaMese": {
+              "x": 176.88,
+              "y": 300.2,
+              "width": 18.76,
+              "height": 16
+            }
+          },
+          {
+            "mese": "ott",
+            "valore": 3819,
+            "etichetta": "3,8k",
+            "x": 211.24,
+            "y": 237.97,
+            "width": 16.68,
+            "height": 61.89,
+            "fill": "#2340d9",
+            "opacity": 0.55,
+            "coloreSulBianco": "#8696ea",
+            "raggioAngoliAlti": 1.91,
+            "raggioAngoliBassi": 0,
+            "meseInCorso": false,
+            "etichettaValore": {
+              "x": 206.24,
+              "y": 221.63,
+              "width": 27.17,
+              "height": 16,
+              "fontPx": 12.87,
+              "peso": "600",
+              "colore": "#16181d"
+            },
+            "etichettaMese": {
+              "x": 210.91,
+              "y": 300.2,
+              "width": 17.42,
+              "height": 16
+            }
+          },
+          {
+            "mese": "nov",
+            "valore": 4119,
+            "etichetta": "4,1k",
+            "x": 244.6,
+            "y": 233.11,
+            "width": 16.68,
+            "height": 66.75,
+            "fill": "#2340d9",
+            "opacity": 0.55,
+            "coloreSulBianco": "#8696ea",
+            "raggioAngoliAlti": 1.91,
+            "raggioAngoliBassi": 0,
+            "meseInCorso": false,
+            "etichettaValore": {
+              "x": 239.6,
+              "y": 216.77,
+              "width": 27.17,
+              "height": 16,
+              "fontPx": 12.87,
+              "peso": "600",
+              "colore": "#16181d"
+            },
+            "etichettaMese": {
+              "x": 242.57,
+              "y": 300.2,
+              "width": 21.48,
+              "height": 16
+            }
+          },
+          {
+            "mese": "dic",
+            "valore": 4383,
+            "etichetta": "4,4k",
+            "x": 277.97,
+            "y": 228.83,
+            "width": 16.68,
+            "height": 71.03,
+            "fill": "#2340d9",
+            "opacity": 1,
+            "coloreSulBianco": "#2340d9",
+            "raggioAngoliAlti": 1.91,
+            "raggioAngoliBassi": 0,
+            "meseInCorso": true,
+            "etichettaValore": {
+              "x": 272.5,
+              "y": 212.49,
+              "width": 27.61,
+              "height": 16,
+              "fontPx": 12.87,
+              "peso": "700",
+              "colore": "#16181d"
+            },
+            "etichettaMese": {
+              "x": 277.56,
+              "y": 300.2,
+              "width": 17.52,
+              "height": 16
+            }
+          }
+        ],
+        "puntiInCimaAlleBarre": [
+          {
+            "x": 52.76,
+            "y": 249.34
+          },
+          {
+            "x": 86.12,
+            "y": 246.12
+          },
+          {
+            "x": 119.49,
+            "y": 247.89
+          },
+          {
+            "x": 152.85,
+            "y": 251.18
+          },
+          {
+            "x": 186.21,
+            "y": 242.65
+          },
+          {
+            "x": 219.58,
+            "y": 237.97
+          },
+          {
+            "x": 252.94,
+            "y": 233.11
+          },
+          {
+            "x": 286.31,
+            "y": 228.83
+          }
+        ]
+      },
+      "fileSenzaBarre": {
+        "webp": "zoom-fatturato-vuoto.webp",
+        "avif": "zoom-fatturato-vuoto.avif",
+        "pxW": 640,
+        "pxH": 860
+      },
+      "file3x": {
+        "webp": "zoom-fatturato-3x.webp",
+        "avif": "zoom-fatturato-3x.avif",
+        "pxW": 960,
+        "pxH": 1291,
+        "scala": 3
+      },
+      "fileSenzaBarre3x": {
+        "webp": "zoom-fatturato-vuoto-3x.webp",
+        "avif": "zoom-fatturato-vuoto-3x.avif",
+        "pxW": 960,
+        "pxH": 1291
+      },
+      "fontMinimoA350px": 14.08
+    }
+  },
+  "area": {
+    "rotta": "/area",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "scala": 3
+    },
+    "file": {
+      "webp": "area-telefono.webp",
+      "avif": "area-telefono.avif"
+    },
+    "pxW": 780,
+    "pxH": 1688,
+    "numeri": {
+      "saluto": "Buongiorno, Elena.",
+      "data": "Martedì 29 Dicembre",
+      "abbonamento": "Abbonamento trimestrale",
+      "validita": "Valido fino al 21 gen 2027",
+      "giorniRimasti": "23",
+      "allenamentiDelMese": "Questo mese: 10 allenamenti.",
+      "pulsanti": [
+        "Prenota",
+        "Mostra il QR"
+      ],
+      "prenotazioni": [
+        "Oggi · 19:45–20:35 — Pilates matwork — con Sara · 50 min · Base",
+        "sab 2 gen · 09:00–09:45 — Functional — con Giulia · 45 min · Per tutti"
+      ]
+    }
+  },
+  "inEvidenza": {
+    "fatturato": {
+      "totaleDelMese": "4383 €",
+      "etichettaTotale": "Dicembre, fino a oggi",
+      "meseScorso": "4119 €",
+      "mediaMensile": "3445 €",
+      "pagamentiDelMese": "57",
+      "mesiNelGrafico": "8",
+      "primoMese": "mag 3,1k",
+      "ultimoMese": "dic 4,4k"
+    },
+    "oggi": {
+      "saluto": "Buongiorno, Andrea.",
+      "data": "Martedì 29 Dicembre",
+      "contattiDaRichiamareOggi": "4",
+      "primoDaRichiamare": "Marta Zanoni",
+      "abbonamentiInScadenza": "4",
+      "corsiQuasiPieni": "3",
+      "iscrittiAttivi": "58",
+      "incassoDelMese": "4383 €"
+    },
+    "clienti": {
+      "contattiAperti": "13",
+      "contattiInVista": "23",
+      "daRichiamareOggi": "4",
+      "nuovi": "3",
+      "iscrittiNelPeriodo": "5"
+    },
+    "zoomClienti": {
+      "nome": "Debora Rossi",
+      "stato": "Nuovi da 1 giorno",
+      "fonte": "Sito web",
+      "telefonoFinto": "320 555 7024"
+    },
+    "zoomOggi": {
+      "titolo": "Lead da richiamare",
+      "quanti": "4"
+    },
+    "zoomFatturato": {
+      "totaleDelMese": "4383 €"
+    },
+    "area": {
+      "saluto": "Buongiorno, Elena.",
+      "giorniRimasti": "23",
+      "validita": "Valido fino al 21 gen 2027",
+      "allenamentiDelMese": "Questo mese: 10 allenamenti.",
+      "prenotazioni": "2"
+    }
+  },
+  "avvertenze": [
+    "Schermata Incassi: l'app vera mostra 6 mesi; per avere 8 mesi le schermate sono prese da una copia temporanea dell'app con Incassi.tsx portato a 8 mesi (fuori dal repo).",
+    "Dati sistemati solo nel localStorage del browser usato per le schermate (chiave kinetica-demo); nessun file in kinetica/src/data modificato.",
+    "Ritagli zoom-*: angoli trasparenti (canale alfa); file senza suffisso a scala 2, file -3x a scala 3.",
+    "graficoFatturato: solo barre. Le barre dei mesi chiusi sono #2340d9 con opacity 0.55 (su bianco #8696ea), il mese in corso è pieno."
+  ]
+}

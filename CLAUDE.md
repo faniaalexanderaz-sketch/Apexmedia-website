@@ -337,6 +337,11 @@ sezione omonima del README prima di toccarla. Testi, prezzi e scadenza (31/1/202
 (sito con CRM 300 € invece di 1.000 €, 800 € il primo mese poi 500 €, 1.800 € invece di 2.500 €; budget pubblicitario
 escluso; "48 ore" sempre con "dal pagamento e dalla consegna dei materiali"). Tre aperture con `?v=prezzo|48ore|clienti`
 (rewrites in `next.config.ts`). Contatti nella tabella `pacchetto_contatti` + email Resend (`RESEND_API_KEY`) + gestionale.
+Rifatta il 29/12/2026 (branch `landing-2027-impatto`): apertura con siti veri, grafico, loghi social e prezzo nella
+prima schermata; fascia social; siti grandi; risultati da `content/risultati.ts` (solo veri e con permesso, altrimenti
+"Dati di esempio"); due riquadri col prezzo; gestionale dentro un computer disegnato in CSS (`Gestionale.tsx`, senza
+marchi). Stile in `pacchetto.css`, `apertura.css`, `sezioni.css`. Loghi social: solo file ufficiali
+(`public/pacchetto-2027/loghi/ORIGINE.md`), mai ridisegnati. Materiale mancante = `Segnaposto` visibile solo in anteprima.
 Vietati: conti alla rovescia finti, "ultimi posti", percentuali o recensioni inventate, punti esclamativi, card tutte
 uguali, sfumature, angoli tondi. Le persone nelle foto sono illustrative: mai nomi, frasi o risultati. Il tema Tailwind
 del sito non ha `white`/`black`: usare `surface`, `crema`, `ink`. Pagina `noindex`.

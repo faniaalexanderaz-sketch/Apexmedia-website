@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./pacchetto.css";
+import "./apertura.css";
+import "./sezioni.css";
 import { Attribuzione } from "@/components/pacchetto/Attribuzione";
 import { Movimento } from "@/components/pacchetto/Movimento";
 import { statoOfferta } from "@/lib/pacchetto/stato";

@@ -1,24 +1,28 @@
-import { LoghiClienti } from "@/components/sections/LoghiClienti";
 import { statoOfferta } from "@/lib/pacchetto/stato";
 import type { Variante } from "@content/pacchetto-2027";
 import { Apertura } from "./Apertura";
-import { AreaRiservata } from "./AreaRiservata";
 import { BarraMobile } from "./BarraMobile";
+import { Chiusura } from "./Chiusura";
 import { Domande } from "./Domande";
+import { FasciaSocial } from "./FasciaSocial";
+import { Gestionale } from "./Gestionale";
 import { Intestazione } from "./Intestazione";
 import { Lavori } from "./Lavori";
-import { Listino } from "./Listino";
 import { Percorso } from "./Percorso";
 import { Piede } from "./Piede";
 import { Prenotazione } from "./Prenotazione";
-import { Prezzo } from "./Prezzo";
+import { Profondita } from "./Profondita";
+import { Riquadri } from "./Riquadri";
+import { Risultati } from "./Risultati";
 
 const PRENOTA = "#prenota";
 const LAVORI = "#lavori";
 
 /**
  * La landing "Pacchetto Partenza 2027". Un solo scopo: far prenotare la videocall gratuita
- * (o far lasciare il numero). Le tre versioni dell'apertura sono tre pagine statiche:
+ * (o far lasciare il numero). Ordine: apertura, social, siti veri, risultati, due riquadri con il prezzo,
+ * prenotazione, gestionale in dettaglio, come funzionano i 3 mesi, domande, chiusura.
+ * Le tre versioni dell'apertura sono tre pagine statiche:
  * quale mostrare lo decide il server dal parametro ?v= (rewrites in next.config.ts).
  */
 export async function Landing({ v }: { v: Variante }) {
@@ -28,17 +32,19 @@ export async function Landing({ v }: { v: Variante }) {
       <Intestazione p={p} prenota={PRENOTA} lavori={LAVORI} />
       <main>
         <Apertura v={v} p={p} prenota={PRENOTA} lavori={LAVORI} />
+        <FasciaSocial />
         <Lavori prenota={PRENOTA} />
-        <AreaRiservata />
-        <Listino p={p} />
-        <Prezzo p={p} prenota={PRENOTA} />
-        <LoghiClienti />
+        <Risultati prenota={PRENOTA} />
+        <Riquadri p={p} prenota={PRENOTA} />
+        <Prenotazione giorni={giorni} />
+        <Gestionale prenota={PRENOTA} />
         <Percorso />
         <Domande p={p} />
-        <Prenotazione giorni={giorni} />
+        <Chiusura prenota={PRENOTA} />
       </main>
       <Piede />
       <BarraMobile prenota={PRENOTA} />
+      <Profondita />
     </>
   );
 }

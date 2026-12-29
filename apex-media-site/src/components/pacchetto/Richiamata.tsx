@@ -1,7 +1,8 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 import { invia, vaiAllaConferma } from "@/lib/pacchetto/invio";
+import { track } from "@/lib/track";
 
 /**
  * "Preferisci che ti chiamiamo noi?": nome, nome dell'attività, telefono e il tasto "Richiamatemi".
@@ -12,6 +13,7 @@ export function Richiamata({ className = "" }: { className?: string }) {
   const [errore, setErrore] = useState("");
   const [campi, setCampi] = useState<Record<string, string>>({});
   const [invio, setInvio] = useState(false);
+  const iniziata = useRef(false);
 
   const manda = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -34,14 +36,28 @@ export function Richiamata({ className = "" }: { className?: string }) {
     setErrore("");
     setInvio(true);
     const esito = await invia({ tipo: "richiamata", nome, attivita, telefono, sito_web: testo("sito_web") });
-    if (esito.ok) return vaiAllaConferma();
+    if (esito.ok) {
+      track("prenotazione_completata", { tipo: "richiamata" });
+      return vaiAllaConferma();
+    }
     setInvio(false);
     setCampi(esito.campi ?? {});
     setErrore(esito.messaggio);
   };
 
   return (
-    <form method="post" action="/api/pacchetto-2027/contatto" onSubmit={manda} className={className}>
+    <form
+      method="post"
+      action="/api/pacchetto-2027/contatto"
+      onSubmit={manda}
+      className={className}
+      onFocus={() => {
+        // primo campo toccato: la richiesta è iniziata (parte solo con il consenso, una volta sola)
+        if (iniziata.current) return;
+        iniziata.current = true;
+        track("inizio_prenotazione", { tipo: "richiamata" });
+      }}
+    >
       <input type="hidden" name="tipo" value="richiamata" />
       <div className="p27-miele" aria-hidden="true">
         <label htmlFor={`${uid}-sito`}>Sito web (lascia vuoto)</label>

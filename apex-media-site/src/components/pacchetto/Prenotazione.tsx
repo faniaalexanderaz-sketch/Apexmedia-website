@@ -1,9 +1,11 @@
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { site } from "@/data/site";
 import type { Giorno } from "@/lib/pacchetto/giorni";
 import { PRENOTA } from "@content/pacchetto-2027";
 import { Calendario } from "./Calendario";
 import { Richiamata } from "./Richiamata";
+import { Segnaposto } from "./Segnaposto";
 
 type Props = {
   giorni: Giorno[];
@@ -35,7 +37,8 @@ export function Prenotazione({ giorni, mostra = "tutto", as: Titolo = "h2" }: Pr
       <Container>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <Titolo id="p27-prenota" className="p27-h2 lg:sticky lg:top-[calc(var(--nav-h)+32px)]" data-entra="sx">
+            <div className="lg:sticky lg:top-[calc(var(--nav-h)+32px)]">
+            <Titolo id="p27-prenota" className="p27-h2" data-entra="sx">
               {calendario ? PRENOTA.titolo : PRENOTA.richiamata}
               {calendario && (
                 <span className="mt-5 block max-w-[30ch] font-sans text-[19px] font-medium normal-case leading-snug tracking-normal lg:text-[22px]">
@@ -48,9 +51,20 @@ export function Prenotazione({ giorni, mostra = "tutto", as: Titolo = "h2" }: Pr
                 </span>
               )}
             </Titolo>
+            {/* Foto vera di chi risponde alla videocall. Finché manca, lo spazio si vede solo in anteprima. */}
+            {calendario &&
+              (PRENOTA.foto.src ? (
+                <figure className="p27-pren-foto">
+                  <Image src={PRENOTA.foto.src} width={PRENOTA.foto.width} height={PRENOTA.foto.height} alt={PRENOTA.foto.alt} sizes="(min-width: 1024px) 34vw, 90vw" loading="lazy" />
+                </figure>
+              ) : (
+                <Segnaposto cosa="Foto vera di Alex e Federico (orizzontale, anche dal telefono)" className="p27-pren-foto" />
+              ))}
+            </div>
           </div>
 
           <div className="lg:col-span-7">
+            {calendario && <p className="mb-5 font-display text-[clamp(28px,1rem+2.2vw,50px)] uppercase leading-none">{PRENOTA.sopra}</p>}
             {calendario && <Calendario giorni={giorni} />}
 
             {richiamata && (

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { AreaRiservata } from "@/components/pacchetto/AreaRiservata";
 import { BarraMobile } from "@/components/pacchetto/BarraMobile";
+import { Gestionale } from "@/components/pacchetto/Gestionale";
 import { Intestazione } from "@/components/pacchetto/Intestazione";
-import { Listino } from "@/components/pacchetto/Listino";
 import { Piede } from "@/components/pacchetto/Piede";
+import { Riquadri } from "@/components/pacchetto/Riquadri";
 import { statoOfferta } from "@/lib/pacchetto/stato";
 import { PERCORSI } from "@content/pacchetto-2027";
 
@@ -13,15 +13,15 @@ export const metadata: Metadata = {
   alternates: { canonical: PERCORSI.cosaComprende },
 };
 
-/** Sitelink "Cosa comprende": il listino e la finestra dell'area riservata. */
+/** Sitelink "Cosa comprende": i due riquadri con il prezzo e il gestionale dentro il computer. */
 export default async function CosaComprendePage() {
   const { prezzi: p } = await statoOfferta();
   return (
     <>
       <Intestazione p={p} prenota={PERCORSI.prenota} lavori={`${PERCORSI.landing}#lavori`} />
       <main>
-        <Listino p={p} as="h1" />
-        <AreaRiservata />
+        <Riquadri p={p} prenota={PERCORSI.prenota} as="h1" />
+        <Gestionale prenota={PERCORSI.prenota} />
       </main>
       <Piede />
       <BarraMobile prenota={PERCORSI.prenota} />

@@ -1,0 +1,1059 @@
+/* =============================================================
+   Landing "Pacchetto Partenza 2027": apertura e fascia dei social.
+   In tre secondi si devono vedere: i nostri siti, un grafico che sale, i social, il prezzo e il bottone.
+   Titolo e prezzo sono fermi dal primo istante. La composizione si monta in meno di 2 secondi
+   (solo transform e opacity); poi si muovono soltanto le pagine dentro le schermate dei siti.
+   Le misure dentro la scena sono in cqw/cqh: la composizione si rimpicciolisce da sola,
+   prezzo e bottone no.
+   ============================================================= */
+
+.p27-apertura {
+  --fondo: var(--giallo);
+  --raggio: #ffe680;
+  --testo: var(--ink);
+  --banda: var(--ink);
+  --banda-testo: var(--giallo);
+  --banda-secondo: var(--crema);
+  --tasto: var(--ink);
+  --tasto-testo: #fff;
+  --tasto-ombra: transparent;
+  /* Altezza di striscia + intestazione sopra l'apertura */
+  --p27-sopra: 106px;
+  /* Corpo del titolo e del prezzo: servono anche per calcolare quanto spazio resta alla composizione */
+  --t: clamp(44px, min(15.4vw, 9.4svh), 84px);
+  --pz: clamp(92px, min(30vw, 17svh), 170px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--fondo);
+  color: var(--testo);
+}
+.p27-apertura[data-variante="48ore"] {
+  --fondo: var(--elettrico);
+  --raggio: #3a4cff;
+  --testo: #fff;
+  --banda: var(--giallo);
+  --banda-testo: var(--ink);
+  --banda-secondo: var(--ink);
+  --tasto: var(--giallo);
+  --tasto-testo: var(--ink);
+  --tasto-ombra: var(--ink);
+}
+.p27-apertura[data-variante="clienti"] {
+  --fondo: var(--arancio);
+  --raggio: #ff7a48;
+  /* titolo lungo: due righe sul telefono */
+  --t: clamp(30px, min(9.3vw, 7.4svh), 60px);
+}
+/* Raggi larghi a bordo netto dietro la composizione: stesso colore, più chiaro. Fermi. */
+.p27-raggi {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-conic-gradient(from -6deg at var(--rx, 60%) var(--ry, 42%), var(--raggio) 0deg 9deg, transparent 9deg 22deg);
+  pointer-events: none;
+}
+.p27-ap {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+/* ---------------------------------------------------------- titolo */
+.p27-titolo {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  position: relative;
+  z-index: 3;
+  padding: 14px 20px 0;
+  font-family: var(--font-display);
+  font-size: var(--t);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.004em;
+  text-transform: uppercase;
+}
+.p27-riga {
+  display: block;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------- la scena */
+.p27-scena {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  position: relative;
+  z-index: 1;
+  container-type: size;
+  /* Quello che resta della prima schermata, tolti titolo (2 righe), fascia del prezzo e bottone */
+  height: clamp(150px, calc(100svh - var(--p27-sopra) - var(--t) * 2.1 - 14px - var(--pz) * 0.92 - 22px - 92px), 420px);
+}
+
+/* A) schermate dei siti */
+.p27-sito {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--w);
+  border: 3px solid var(--ink);
+  background: #fff;
+  box-shadow: 5px 5px 0 var(--ink);
+  rotate: var(--r);
+}
+.p27-sito-barra {
+  display: block;
+  overflow: hidden;
+  border-bottom: 2px solid var(--ink);
+  background: var(--crema);
+  padding: 3px 6px 2px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: clamp(7px, 1.9cqw, 11px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.p27-sito-vista {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 11;
+  background: #fff;
+  container-type: size;
+}
+.p27-sito-vista img {
+  position: absolute;
+  inset: 0 0 auto;
+  display: block;
+  width: 100%;
+  height: auto;
+  backface-visibility: hidden;
+}
+.p27-sito[data-n="0"] {
+  --x: 2cqw;
+  --y: 7cqh;
+  --w: min(47cqw, 86cqh);
+  --r: -5deg;
+}
+.p27-sito[data-n="1"] {
+  --x: calc(98cqw - var(--w));
+  --y: 10cqh;
+  --w: min(47cqw, 86cqh);
+  --r: 4deg;
+}
+.p27-sito[data-n="2"] {
+  display: none;
+}
+
+/* la persona */
+.p27-persona {
+  position: absolute;
+  bottom: 0;
+  left: var(--px, 56cqw);
+  z-index: 2;
+  height: min(100cqh, var(--pmax, 70cqw));
+  aspect-ratio: var(--forma);
+  translate: -50% 0;
+}
+.p27-apertura[data-variante="48ore"] .p27-persona {
+  --px: 58cqw;
+  --pmax: 60cqw;
+}
+.p27-apertura[data-variante="clienti"] .p27-persona {
+  --px: 58cqw;
+  --pmax: 62cqw;
+}
+.p27-persona img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+.p27-persona figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  background: var(--crema);
+  padding: 4px 6px 3px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  white-space: nowrap;
+  text-transform: uppercase;
+  translate: 42% 0;
+}
+
+/* B) il grafico */
+.p27-grafico {
+  position: absolute;
+  bottom: 9px;
+  left: 3cqw;
+  z-index: 3;
+  width: clamp(124px, 35cqw, 168px);
+  border: 2px solid var(--ink);
+  background: #fff;
+  padding: 7px 8px 0;
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  rotate: -3deg;
+}
+.p27-grafico-testa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--font-display);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.p27-grafico-testa b {
+  font-size: clamp(13px, 3.6cqw, 17px);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+.p27-grafico-testa span {
+  background: var(--lime);
+  padding: 4px 5px 3px;
+  font-size: clamp(9px, 2.5cqw, 12px);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  rotate: -4deg;
+}
+.p27-grafico-area {
+  position: relative;
+  margin-top: 7px;
+  border-bottom: 2px solid var(--ink);
+  aspect-ratio: 100 / 60;
+}
+.p27-barre {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 4.5%;
+}
+.p27-barre i {
+  flex: 1;
+  background: var(--elettrico);
+  transform: scaleY(var(--h));
+  transform-origin: center bottom;
+}
+/* La linea sta in un riquadro più largo e più alto dell'area: l'ultima parte esce dal bordo della finestra */
+.p27-traccia {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 114%;
+  height: 133.34%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.p27-traccia svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.p27-traccia polyline {
+  fill: none;
+  stroke: var(--arancio);
+  stroke-width: 3.4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.p27-traccia polygon {
+  fill: var(--arancio);
+  stroke: var(--arancio);
+  stroke-width: 2.4;
+  stroke-linejoin: miter;
+}
+.p27-grafico-avviso {
+  margin: 0 -8px;
+  background: var(--crema);
+  padding: 4px 8px 3px;
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 2.5cqw, 11px);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+/* C) notifiche: dal tablet in su */
+.p27-notifica {
+  display: none;
+}
+
+/* D) adesivi dei social: il logo ufficiale, intatto, dentro una tessera bianca (il bordo bianco è la tessera).
+   Si ruota la tessera, il logo dentro non viene toccato. */
+.p27-adesivo,
+.p27-logo {
+  display: block;
+  box-sizing: border-box;
+  height: var(--lato, 46px);
+  aspect-ratio: var(--forma, 1);
+  background: #fff;
+  padding: calc(var(--lato, 46px) * 0.15);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.p27-adesivo {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  z-index: 4;
+  rotate: var(--r);
+}
+.p27-adesivo img,
+.p27-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* Il logo di Meta è largo (simbolo + nome) e ha già il suo margine nel file */
+.p27-adesivo[data-logo="meta"] {
+  height: calc(var(--lato, 46px) * 0.8);
+  padding: 0 calc(var(--lato, 46px) * 0.04);
+}
+.p27-adesivo[data-n="0"] {
+  --x: 37cqw;
+  --y: 4cqh;
+  --r: -8deg;
+}
+.p27-adesivo[data-n="1"] {
+  --x: calc(97cqw - var(--lato, 46px));
+  --y: 56cqh;
+  --r: 7deg;
+}
+.p27-adesivo[data-n="2"] {
+  --x: 2cqw;
+  --y: 40cqh;
+  --r: 6deg;
+}
+.p27-adesivo[data-n="3"] {
+  --x: calc(92cqw - var(--lato, 46px));
+  --y: 4cqh;
+  --r: -5deg;
+}
+.p27-adesivo[data-n="4"],
+.p27-adesivo[data-n="5"] {
+  display: none;
+}
+
+/* ---------------------------------------------------------- fascia del prezzo */
+.p27-banda-fondo {
+  grid-row: 3;
+  grid-column: 1 / -1;
+  background: var(--banda);
+}
+.p27-nuovo,
+.p27-vecchio {
+  grid-row: 3;
+  position: relative;
+  z-index: 2;
+}
+.p27-nuovo {
+  grid-column: 1;
+  padding: 10px 0 12px 20px;
+  color: var(--banda-testo);
+  font-family: var(--font-display);
+  font-size: var(--pz);
+  line-height: 0.92;
+  white-space: nowrap;
+  word-spacing: -0.12em;
+}
+.p27-nuovo strong {
+  display: inline-block;
+  font-weight: 400;
+}
+/* Prezzo a quattro cifre (dopo la scadenza): più stretto, per stare nella riga */
+.p27-nuovo[data-lungo] {
+  font-size: calc(var(--pz) * 0.78);
+}
+.p27-vecchio {
+  grid-column: 2;
+  align-self: end;
+  padding: 0 14px 18px 14px;
+  color: var(--banda-secondo);
+  font-family: var(--font-display);
+  font-size: clamp(18px, 5.2vw, 30px);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.p27-vecchio .p27-barrato {
+  display: block;
+  width: max-content;
+  font-size: 1.5em;
+}
+.p27-barrato {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.p27-barrato::after {
+  content: "";
+  position: absolute;
+  top: 44%;
+  right: -5%;
+  left: -5%;
+  height: 0.13em;
+  background: var(--p27-rosso);
+  transform: rotate(-9deg);
+  transform-origin: left center;
+}
+
+/* ---------------------------------------------------------- bottoni e riga unica */
+.p27-tasti {
+  grid-row: 4;
+  grid-column: 1 / -1;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 12px;
+  padding: 16px 20px 0;
+}
+.p27-nota {
+  grid-row: 5;
+  grid-column: 1 / -1;
+  padding: 14px 20px 24px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.p27-risultato {
+  grid-row: 6;
+  grid-column: 1 / -1;
+  border-top: 2px solid currentColor;
+  padding: 18px 20px 24px;
+}
+
+/* ---------------------------------------------------------- tablet */
+/* Telefoni bassi: la scena è piccola, gli strati partono più in basso per non toccare il titolo */
+@media (max-width: 639px) and (max-height: 720px) {
+  .p27-sito[data-n="0"] {
+    --y: 15cqh;
+  }
+  .p27-persona {
+    height: min(88cqh, var(--pmax, 70cqw));
+  }
+  .p27-adesivo[data-n="0"] {
+    --y: 13cqh;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .p27-apertura {
+    --p27-sopra: 93px;
+    --t: clamp(56px, min(11vw, 9svh), 104px);
+    --pz: clamp(120px, min(22vw, 17svh), 210px);
+  }
+  .p27-apertura[data-variante="clienti"] {
+    --t: clamp(40px, min(9vw, 7.6svh), 84px);
+  }
+  .p27-titolo {
+    padding: 22px 32px 0;
+  }
+  .p27-scena {
+    height: clamp(220px, calc(100svh - var(--p27-sopra) - var(--t) * 2.1 - 22px - var(--pz) * 0.92 - 22px - 104px), 520px);
+  }
+  .p27-sito {
+    border-width: 4px;
+    box-shadow: 7px 7px 0 var(--ink);
+  }
+  .p27-sito[data-n="0"] {
+    --x: 3cqw;
+    --w: min(40cqw, 80cqh);
+  }
+  .p27-sito[data-n="1"] {
+    --x: calc(97cqw - var(--w));
+    --w: min(40cqw, 80cqh);
+  }
+  .p27-persona {
+    --px: 52cqw;
+    --pmax: 50cqw;
+  }
+  .p27-apertura[data-variante="48ore"] .p27-persona,
+  .p27-apertura[data-variante="clienti"] .p27-persona {
+    --px: 53cqw;
+    --pmax: 46cqw;
+  }
+  .p27-persona figcaption {
+    font-size: 10px;
+  }
+  .p27-grafico {
+    left: 5cqw;
+    width: clamp(170px, 27cqw, 230px);
+    padding: 10px 11px 0;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .p27-grafico-avviso {
+    margin: 0 -11px;
+    padding-inline: 11px;
+  }
+  .p27-notifica {
+    position: absolute;
+    top: var(--y);
+    right: var(--dx);
+    z-index: 3;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 8px;
+    align-items: center;
+    width: max-content;
+    max-width: 210px;
+    border: 2px solid var(--ink);
+    background: #fff;
+    padding: 8px 10px 7px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+    box-shadow: 4px 4px 0 var(--ink);
+    rotate: var(--r);
+  }
+  .p27-notifica i {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--ink);
+    background: var(--lime);
+  }
+  .p27-notifica[data-n="1"] i {
+    background: var(--giallo);
+  }
+  .p27-notifica small {
+    grid-column: 2;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .p27-notifica[data-n="0"] {
+    --dx: 3cqw;
+    --y: 52cqh;
+    --r: 3deg;
+  }
+  .p27-notifica[data-n="1"] {
+    --dx: 2cqw;
+    --y: 74cqh;
+    --r: -2deg;
+  }
+  .p27-adesivo {
+    --lato: 58px;
+  }
+  .p27-adesivo[data-n="4"],
+  .p27-adesivo[data-n="5"] {
+    display: block;
+  }
+  .p27-adesivo[data-n="0"] {
+    --y: 8cqh;
+  }
+  .p27-adesivo[data-n="1"] {
+    --y: 30cqh;
+  }
+  .p27-adesivo[data-n="4"] {
+    --x: 30cqw;
+    --y: 60cqh;
+    --r: 9deg;
+  }
+  .p27-adesivo[data-n="5"] {
+    --x: 62cqw;
+    --y: 7cqh;
+    --r: 5deg;
+  }
+  .p27-nuovo {
+    padding-left: 32px;
+  }
+  .p27-vecchio {
+    padding-left: 22px;
+    font-size: 30px;
+  }
+  .p27-tasti {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 22px 32px 0;
+  }
+  .p27-nota {
+    padding: 18px 32px 30px;
+    font-size: 17px;
+  }
+}
+
+/* ---------------------------------------------------------- computer: titolo e bottoni a sinistra, composizione dal centro al bordo destro */
+@media (min-width: 1024px) {
+  .p27-apertura {
+    --p27-sopra: 101px;
+    --t: clamp(64px, min(9.6vw, 14.5svh), 190px);
+    --pz: clamp(120px, min(21vw, 23.5svh), 340px);
+    --banda-h: calc(var(--pz) * 0.92 + 34px);
+  }
+  .p27-apertura[data-variante="clienti"] {
+    --t: clamp(42px, min(7vw, calc(12.2svh - 24px)), 150px);
+  }
+  .p27-raggi {
+    --rx: 73%;
+    --ry: 40%;
+  }
+  .p27-ap {
+    /* Il testo parte dove parte il logo, anche sugli schermi molto larghi */
+    --bordo: max(48px, calc((100vw - 1480px) / 2 + 48px));
+    grid-template-columns: auto minmax(0, 1fr) 31%;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    min-height: calc(100svh - var(--p27-sopra));
+  }
+  .p27-titolo {
+    grid-column: 1 / 3;
+    padding: clamp(22px, 5svh, 60px) 0 0 var(--bordo);
+  }
+  /* Sul computer ogni pezzo del titolo è una riga */
+  .p27-riga > span {
+    display: block;
+  }
+  .p27-tasti {
+    grid-row: 2;
+    grid-column: 1 / 3;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 16px;
+    padding: clamp(18px, 3.4svh, 34px) 0 clamp(20px, 4svh, 40px) var(--bordo);
+  }
+  .p27-scena {
+    position: absolute;
+    grid-row: 1 / -1;
+    inset: 0 0 0 auto;
+    z-index: 3;
+    width: 54%;
+    height: auto;
+    pointer-events: none;
+  }
+  .p27-sito {
+    border-width: 4px;
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  .p27-sito-barra {
+    padding: 5px 9px 4px;
+    font-size: clamp(9px, 1.25cqw, 12px);
+  }
+  .p27-sito[data-n="0"] {
+    --x: 1cqw;
+    --y: 7cqh;
+    --w: min(40cqw, 52cqh);
+    --r: -7deg;
+  }
+  .p27-sito[data-n="1"] {
+    z-index: 1;
+    --x: 30cqw;
+    --y: 2.5cqh;
+    --w: min(41cqw, 53cqh);
+    --r: 2deg;
+  }
+  .p27-sito[data-n="2"] .p27-sito-barra {
+    text-align: right;
+  }
+  .p27-sito[data-n="2"] {
+    display: block;
+    --x: calc(99.5cqw - var(--w));
+    --y: 9cqh;
+    --w: min(40cqw, 52cqh);
+    --r: 7deg;
+  }
+  .p27-persona {
+    --px: 53cqw;
+    --pmax: 78cqw;
+    height: min(63cqh, var(--pmax));
+  }
+  .p27-apertura[data-variante="48ore"] .p27-persona {
+    --px: 54.5cqw;
+    --pmax: 70cqw;
+    height: min(60cqh, var(--pmax));
+  }
+  /* il titolo di questa versione è più lungo: il primo sito parte un po' più a destra */
+  .p27-apertura[data-variante="48ore"] .p27-sito[data-n="0"] {
+    --x: 5cqw;
+  }
+  .p27-apertura[data-variante="clienti"] .p27-persona {
+    --px: 54cqw;
+    --pmax: 72cqw;
+    height: min(61cqh, var(--pmax));
+  }
+  .p27-persona figcaption {
+    bottom: 8px;
+    font-size: 10px;
+    translate: 60% 0;
+  }
+  .p27-grafico {
+    bottom: calc(var(--banda-h) + 14px);
+    left: 1cqw;
+    width: clamp(190px, 29cqw, 300px);
+    border-width: 3px;
+    padding: 12px 13px 0;
+    box-shadow: 7px 7px 0 var(--ink);
+    rotate: -4deg;
+  }
+  .p27-grafico-testa b {
+    font-size: clamp(17px, 2.7cqw, 26px);
+  }
+  .p27-grafico-testa span {
+    padding: 6px 8px 4px;
+    font-size: clamp(12px, 1.8cqw, 17px);
+  }
+  .p27-grafico-area {
+    margin-top: 10px;
+    border-bottom-width: 3px;
+  }
+  .p27-grafico-avviso {
+    margin: 0 -13px;
+    padding: 6px 13px 5px;
+    font-size: 11px;
+  }
+  .p27-notifica {
+    position: absolute;
+    top: var(--y);
+    right: var(--dx);
+    z-index: 3;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3px 9px;
+    align-items: center;
+    width: max-content;
+    max-width: 230px;
+    border: 3px solid var(--ink);
+    background: #fff;
+    padding: 9px 12px 8px;
+    color: var(--ink);
+    font-size: clamp(13px, 1.75cqw, 15px);
+    font-weight: 700;
+    line-height: 1.2;
+    box-shadow: 5px 5px 0 var(--ink);
+    rotate: var(--r);
+  }
+  .p27-notifica i {
+    display: block;
+    width: 13px;
+    height: 13px;
+    border: 2px solid var(--ink);
+    background: var(--lime);
+  }
+  .p27-notifica[data-n="1"] i {
+    background: var(--giallo);
+  }
+  .p27-notifica small {
+    grid-column: 2;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .p27-notifica[data-n="0"] {
+    --dx: 1.5cqw;
+    --y: 45cqh;
+    --r: 3deg;
+  }
+  .p27-notifica[data-n="1"] {
+    --dx: 3cqw;
+    --y: 56cqh;
+    --r: -2deg;
+  }
+  .p27-adesivo {
+    --lato: clamp(64px, 9.4cqw, 88px);
+  }
+  .p27-adesivo {
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .p27-adesivo[data-n="4"],
+  .p27-adesivo[data-n="5"] {
+    display: block;
+  }
+  .p27-adesivo[data-n="0"] {
+    --x: 18cqw;
+    --y: 1cqh;
+    --r: -9deg;
+  }
+  .p27-adesivo[data-n="1"] {
+    --x: 33cqw;
+    --y: 36cqh;
+    --r: 8deg;
+  }
+  .p27-adesivo[data-n="2"] {
+    --x: 88cqw;
+    --y: 31cqh;
+    --r: 6deg;
+  }
+  .p27-adesivo[data-n="3"] {
+    --x: 63cqw;
+    --y: 30cqh;
+    --r: -5deg;
+  }
+  .p27-adesivo[data-n="4"] {
+    --x: -2cqw;
+    --y: 31cqh;
+    --r: -7deg;
+  }
+  .p27-adesivo[data-n="5"] {
+    --x: 79cqw;
+    --y: calc(100cqh - var(--banda-h) - var(--lato) * 0.5);
+    --r: 5deg;
+  }
+  .p27-banda-fondo {
+    grid-row: 3 / 5;
+  }
+  .p27-nuovo {
+    grid-row: 3 / 5;
+    align-self: center;
+    padding: 16px 0 18px var(--bordo);
+  }
+  .p27-vecchio {
+    grid-row: 3;
+    padding: 0 0 0 clamp(20px, 2.4vw, 40px);
+    font-size: clamp(22px, min(2.4vw, 4svh), 42px);
+  }
+  .p27-vecchio .p27-barrato {
+    display: inline-block;
+    font-size: 1.4em;
+  }
+  .p27-nota {
+    grid-row: 4;
+    grid-column: 2;
+    align-self: start;
+    max-width: 33ch;
+    padding: 10px 16px 0 clamp(20px, 2.4vw, 40px);
+    color: var(--banda-secondo);
+    font-size: clamp(15px, 0.5rem + 0.62vw, 18px);
+    line-height: 1.38;
+  }
+  .p27-risultato {
+    grid-row: 5;
+    padding: 22px var(--bordo) 26px;
+  }
+}
+
+/* ---------------------------------------------------------- movimento: tutto entro 2 secondi */
+@media (prefers-reduced-motion: no-preference) {
+  /* i siti scattano in posizione dal basso */
+  .p27-sito {
+    animation: p27-scatta 0.42s cubic-bezier(0.2, 1.25, 0.4, 1) both;
+    animation-delay: calc(0.05s + var(--n, 0) * 0.09s);
+  }
+  .p27-sito[data-n="1"] {
+    --n: 1;
+  }
+  .p27-sito[data-n="2"] {
+    --n: 2;
+  }
+  /* la persona sale */
+  .p27-persona {
+    animation: p27-sale 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) 0.22s both;
+  }
+  /* la finestra del grafico entra, le barre crescono una dopo l'altra, la linea si disegna e la freccia esce */
+  .p27-grafico {
+    animation: p27-attacca 0.2s cubic-bezier(0.3, 1.4, 0.5, 1) 0.6s both;
+  }
+  .p27-barre i {
+    animation: p27-barra-su 0.34s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+    animation-delay: calc(0.74s + var(--i) * 0.055s);
+  }
+  .p27-traccia {
+    animation: p27-scopri 0.5s cubic-bezier(0.4, 0, 0.2, 1) 1.2s both;
+  }
+  .p27-traccia svg {
+    animation: p27-scopri-dentro 0.5s cubic-bezier(0.4, 0, 0.2, 1) 1.2s both;
+  }
+  /* notifiche, una alla volta: poi restano ferme */
+  .p27-notifica {
+    animation: p27-attacca 0.2s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+    animation-delay: calc(1.5s + var(--n, 0) * 0.22s);
+  }
+  .p27-notifica[data-n="1"] {
+    --n: 1;
+  }
+  /* adesivi: uno dopo l'altro, con un colpo secco */
+  .p27-adesivo {
+    animation: p27-colpo-secco 0.16s cubic-bezier(0.5, 0, 0.9, 0.6) both;
+    animation-delay: calc(1.1s + var(--n, 0) * 0.13s);
+  }
+  .p27-adesivo[data-n="1"] {
+    --n: 1;
+  }
+  .p27-adesivo[data-n="2"] {
+    --n: 2;
+  }
+  .p27-adesivo[data-n="3"] {
+    --n: 3;
+  }
+  .p27-adesivo[data-n="4"] {
+    --n: 4;
+  }
+  .p27-adesivo[data-n="5"] {
+    --n: 5;
+  }
+  /* l'unico movimento che resta: le pagine scorrono piano dentro le schermate */
+  .p27-sito-vista img {
+    animation: p27-scorri var(--durata, 30s) linear 2.2s infinite alternate;
+  }
+}
+@keyframes p27-scatta {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 70%, 0);
+  }
+  1% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes p27-sale {
+  0% {
+    transform: translate3d(0, 22%, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  70% {
+    transform: translate3d(0, -1.6%, 0);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes p27-attacca {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+@keyframes p27-barra-su {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes p27-scopri {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+@keyframes p27-scopri-dentro {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+@keyframes p27-colpo-secco {
+  from {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+@keyframes p27-scorri {
+  to {
+    transform: translate3d(0, calc(-100% + 100cqh), 0);
+  }
+}
+
+/* =============================================================
+   2. Fascia dei social: nera, a tutta larghezza, subito sotto l'apertura
+   ============================================================= */
+.p27-social {
+  overflow: hidden;
+  border-top: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--crema);
+}
+.p27-social-griglia {
+  display: grid;
+  gap: 22px;
+  padding-block: 30px 34px;
+}
+.p27-social-titolo {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 1rem + 5.4vw, 76px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.004em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+/* I loghi scorrono: due copie della stessa fila, la seconda serve solo a non lasciare buchi */
+.p27-social-nastro {
+  display: flex;
+  width: max-content;
+  padding-block: 8px;
+}
+.p27-social-fila {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: clamp(34px, 6vw, 84px);
+  padding-right: clamp(34px, 6vw, 84px);
+}
+.p27-logo {
+  flex: none;
+  --lato: clamp(64px, 9vw, 100px);
+  box-shadow: none;
+}
+.p27-logo:nth-child(odd) {
+  rotate: -5deg;
+}
+.p27-logo:nth-child(even) {
+  rotate: 4deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .p27-social-nastro {
+    animation: p27-nastro 26s linear infinite;
+  }
+}
+@keyframes p27-nastro {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+/* Con il movimento ridotto la fila sta ferma: una sola copia, che va a capo se serve */
+@media (prefers-reduced-motion: reduce) {
+  .p27-social-nastro {
+    width: auto;
+  }
+  .p27-social-fila {
+    flex-wrap: wrap;
+    row-gap: 18px;
+  }
+  .p27-social-fila[aria-hidden="true"] {
+    display: none;
+  }
+}
+.p27-social-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 4vw, 44px);
+  border: 2px solid var(--ink);
+  background: #fff;
+  padding: 10px 22px;
+  box-shadow: 6px 6px 0 var(--giallo);
+}
+.p27-social-badge img {
+  display: block;
+  width: auto;
+}
+@media (min-width: 1024px) {
+  .p27-social-griglia {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 26px 56px;
+    padding-block: 44px 48px;
+  }
+  .p27-social-titolo {
+    max-width: 16ch;
+  }
+  .p27-social-scorre {
+    grid-column: 1 / -1;
+  }
+}

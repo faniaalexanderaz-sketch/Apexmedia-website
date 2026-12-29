@@ -5,7 +5,7 @@ import { WhatsAppIcon } from "@/components/ui/Icons";
 import { site } from "@/data/site";
 import { biscottoConferma, nuovoCodice, segnaContato } from "@/lib/pacchetto/conferma";
 import { invia, vaiAllaConferma } from "@/lib/pacchetto/invio";
-import { conversione } from "@/lib/track";
+import { conversione, track } from "@/lib/track";
 import { ORARI_VIDEOCALL, prossimiGiorni, type Giorno } from "@/lib/pacchetto/giorni";
 import { PRENOTA } from "@content/pacchetto-2027";
 
@@ -63,6 +63,8 @@ export function Calendario({ giorni: iniziali }: { giorni: Giorno[] }) {
     toccato.current = true;
     setErrore("");
     setPasso(1);
+    // scelto l'orario: la prenotazione è iniziata (parte solo con il consenso)
+    track("inizio_prenotazione", { tipo: "videocall" });
   };
 
   /** Legge i tre campi e dice cosa manca: se manca qualcosa mostra l'errore, mette il cursore lì e torna null. */
@@ -136,6 +138,7 @@ export function Calendario({ giorni: iniziali }: { giorni: Giorno[] }) {
       contato += fatto;
       segnaContato(fatto);
     });
+    track("prenotazione_completata", { tipo: "videocall" });
 
     const pausa = new Promise((fatto) => window.setTimeout(fatto, 1200));
     void Promise.all([invia({ tipo: "videocall", ...dati, giorno, ora }), pausa]).then(() => {

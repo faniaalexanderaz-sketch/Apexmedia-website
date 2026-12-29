@@ -38,36 +38,6 @@ function seguiScroll(el: HTMLElement, calcola: () => void) {
 }
 
 /**
- * 4.3: il binario lungo dentro cui la finestra resta ferma (position: sticky, in CSS).
- * Qui si decide solo quale passo mostrare, in base a quanto si è scesi (quanti sono lo dice la pagina).
- * Sul telefono, senza JavaScript o con il movimento ridotto il CSS mette le finestre una sotto l'altra.
- */
-export function Binario({ children }: { children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const fisso = window.matchMedia("(min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)");
-    return seguiScroll(el, () => {
-      if (!fisso.matches) return el.removeAttribute("data-passo");
-      const palco = el.querySelector<HTMLElement>(".p27-palco");
-      const r = el.getBoundingClientRect();
-      const corsa = r.height - (palco?.offsetHeight ?? window.innerHeight);
-      const alto = window.innerHeight - (palco?.offsetHeight ?? window.innerHeight);
-      const fatto = corsa > 0 ? Math.min(0.999, Math.max(0, (alto - r.top) / corsa)) : 0;
-      const passi = el.querySelectorAll(".p27-passo").length || 1;
-      const passo = String(Math.floor(fatto * passi));
-      if (el.dataset.passo !== passo) el.dataset.passo = passo;
-    });
-  }, []);
-  return (
-    <div ref={ref} className="p27-binario">
-      {children}
-    </div>
-  );
-}
-
-/**
  * 4.7: la linea dei tre mesi si disegna mentre scorri (orizzontale sul computer, verticale sul telefono)
  * e ogni tappa si accende quando la linea la raggiunge. Senza JavaScript la linea è già intera.
  */

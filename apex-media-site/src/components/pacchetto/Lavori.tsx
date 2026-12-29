@@ -1,17 +1,17 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
 import { Container } from "@/components/ui/Container";
 import { ExternalIcon } from "@/components/ui/Icons";
-import { MacBook } from "@/components/ui/MacBook";
-import { CONDIZIONE_48, LAVORI, pacchetto, type Lavoro } from "@content/pacchetto-2027";
+import { LAVORI, MINIATURE, TESTO_BOTTONE, TITOLO_LAVORI, type Lavoro } from "@content/pacchetto-2027";
 
 /**
- * 4.2 Guarda i lavori: fila orizzontale di siti veri dentro computer e telefono, da trascinare col dito o col mouse.
- * Quello al centro è a grandezza piena e la sua pagina scorre piano dall'alto in basso.
+ * 3. Siti veri, grandi. Un sito occupa quasi tutta la finestra e il successivo spunta a destra
+ * (per un terzo sul computer, 40 px sul telefono). Ogni riquadro ha il colore del sito che mostra.
+ * La pagina scorre da sola dentro lo schermo, piano, e si ferma quando la tocchi.
  * "Apri il sito" lo apre a tutto schermo sopra la pagina; se il sito non si lascia incorniciare, in una nuova scheda.
- * Senza JavaScript restano tre link veri ai siti.
+ * Sotto: altri sei lavori in miniatura; quelli dimostrativi portano l'etichetta "Demo".
  */
 export function Lavori({ prenota }: { prenota: string }) {
   const nastro = useRef<HTMLUListElement>(null);
@@ -23,7 +23,6 @@ export function Lavori({ prenota }: { prenota: string }) {
   useEffect(() => {
     const ul = nastro.current;
     if (!ul) return;
-    ul.setAttribute("data-vivo", "");
     const voci = Array.from(ul.children) as HTMLElement[];
     const centro = new IntersectionObserver(
       (es) => {
@@ -33,7 +32,7 @@ export function Lavori({ prenota }: { prenota: string }) {
     );
     voci.forEach((v) => centro.observe(v));
     // La pagina scorre dentro lo schermo solo quando la sezione si vede: sul telefono non consuma batteria per niente
-    const vista = new IntersectionObserver(([e]) => ul.toggleAttribute("data-in-vista", e.isIntersecting), { threshold: 0.15 });
+    const vista = new IntersectionObserver(([e]) => ul.toggleAttribute("data-in-vista", e.isIntersecting), { threshold: 0.1 });
     vista.observe(ul);
     return () => {
       centro.disconnect();
@@ -52,11 +51,13 @@ export function Lavori({ prenota }: { prenota: string }) {
     const ul = nastro.current;
     const li = ul?.children[i] as HTMLElement | undefined;
     if (!ul || !li) return;
-    ul.scrollTo({ left: li.offsetLeft - (ul.clientWidth - li.clientWidth) / 2, behavior: "smooth" });
+    ul.scrollTo({ left: li.offsetLeft - (ul.children[0] as HTMLElement).offsetLeft, behavior: "smooth" });
   };
 
   /* Trascinamento col mouse (col dito scorre da solo) */
   const giu = (e: PointerEvent<HTMLUListElement>) => {
+    // Toccare lo schermo ferma la pagina che scorre in quel riquadro
+    (e.target as HTMLElement).closest(".p27-vetrina-schermo")?.setAttribute("data-ferma", "");
     if (e.pointerType !== "mouse" || e.button !== 0) return;
     trascino.current = { giu: true, mosso: false, x: e.clientX, sinistra: e.currentTarget.scrollLeft };
   };
@@ -78,10 +79,10 @@ export function Lavori({ prenota }: { prenota: string }) {
     if (!t.mosso) return;
     const ul = e.currentTarget;
     const voci = Array.from(ul.children) as HTMLElement[];
-    const meta = ul.scrollLeft + ul.clientWidth / 2;
+    const inizio = ul.scrollLeft + voci[0].offsetLeft;
     let vicino = 0;
     voci.forEach((v, i) => {
-      if (Math.abs(v.offsetLeft + v.clientWidth / 2 - meta) < Math.abs(voci[vicino].offsetLeft + voci[vicino].clientWidth / 2 - meta)) vicino = i;
+      if (Math.abs(v.offsetLeft - inizio) < Math.abs(voci[vicino].offsetLeft - inizio)) vicino = i;
     });
     vai(vicino);
     window.setTimeout(() => ul.removeAttribute("data-trascina"), 450);
@@ -101,11 +102,11 @@ export function Lavori({ prenota }: { prenota: string }) {
   };
 
   return (
-    <section id="lavori" aria-labelledby="p27-lavori" className="p27-lavori su-scuro scroll-mt-[var(--nav-h)] overflow-hidden py-14 lg:py-24">
+    <section id="lavori" aria-labelledby="p27-lavori" className="p27-lavori scroll-mt-[var(--nav-h)] overflow-hidden border-t-2 border-ink bg-crema py-14 text-ink lg:py-24">
       <Container className="flex items-end justify-between gap-6">
         <h2 id="p27-lavori" className="p27-h2" data-entra>
-          Siti veri. <br />
-          Aprili e provali.
+          {TITOLO_LAVORI[0]} <br />
+          {TITOLO_LAVORI[1]}
         </h2>
         <div className="hidden shrink-0 gap-3 pb-2 md:flex">
           <button type="button" className="p27-freccia" aria-label="Sito precedente" disabled={attivo === 0} onClick={() => vai(attivo - 1)}>
@@ -121,42 +122,47 @@ export function Lavori({ prenota }: { prenota: string }) {
         ref={nastro}
         role="list"
         aria-label="Siti dei nostri clienti: scorri di lato"
-        className="p27-nastro mt-7 lg:mt-12"
+        className="p27-vetrina mt-7 lg:mt-12"
         onPointerDown={giu}
         onPointerMove={muovi}
         onPointerUp={su}
         onPointerLeave={su}
         onClickCapture={clicCatturato}
       >
-        {LAVORI.map((l, i) => (
-          <li key={l.slug} className="p27-lavoro" data-attivo={i === attivo ? "" : undefined}>
-            <div className="p27-lavoro-telaio">
-              <MacBook>
-                <div className="p27-schermo">
+        {LAVORI.map((l) => {
+          // Sul telefono la pagina vista da telefono, sul computer quella da computer: il browser ne scarica una sola
+          const grande = getImageProps({ src: l.pagina.src, width: l.pagina.width, height: l.pagina.height, alt: "", sizes: "70vw" }).props;
+          return (
+          <li key={l.slug} className="p27-vetrina-sito" style={{ "--fondo": l.colore.fondo, "--testo": l.colore.testo, "--accento": l.colore.accento } as CSSProperties}>
+            <p className="p27-vetrina-etichetta">{l.etichetta}</p>
+            <div className="p27-vetrina-schermo">
+              <span className="p27-vetrina-barra" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                <b>{l.dominio}</b>
+              </span>
+              <span className="p27-vetrina-vista">
+                <picture>
+                  <source media="(min-width: 768px)" srcSet={grande.srcSet} sizes={grande.sizes} width={l.pagina.width} height={l.pagina.height} />
                   <Image
-                    src={l.pagina.src}
-                    width={l.pagina.width}
-                    height={l.pagina.height}
+                    src={l.telefono.src}
+                    width={l.telefono.width}
+                    height={l.telefono.height}
                     alt={`La pagina del sito ${l.nome}`}
-                    sizes="(min-width: 768px) 50vw, 70vw"
+                    sizes="84vw"
                     loading="lazy"
                     draggable={false}
-                    className="p27-pagina"
-                    style={{ "--durata": `${Math.round(l.pagina.height / 190)}s` } as CSSProperties}
+                    className="p27-vetrina-pagina"
                   />
-                </div>
-              </MacBook>
-              <div className="p27-telefono" aria-hidden="true">
-                <span>
-                  <Image src={l.telefono.src} width={l.telefono.width} height={l.telefono.height} alt="" sizes="(min-width: 768px) 12vw, 18vw" loading="lazy" draggable={false} />
-                </span>
-              </div>
+                </picture>
+              </span>
             </div>
-            <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
+            <div className="p27-vetrina-piede">
               <div className="min-w-0">
-                <h3 className="font-display text-[clamp(28px,1rem+2.2vw,52px)] uppercase leading-none">{l.nome}</h3>
-                <p className="mt-2 max-w-[44ch] text-[17px] font-medium leading-snug text-crema/90">{l.cosaFa}</p>
-                {l.risultato && <p className="mt-2 text-[17px] font-semibold text-giallo">{l.risultato}</p>}
+                <h3 className="font-display text-[clamp(26px,1rem+1.6vw,44px)] uppercase leading-none">{l.nome}</h3>
+                <p className="mt-2 max-w-[44ch] text-[17px] font-medium leading-snug">{l.cosaFa}</p>
+                {l.risultato && <p className="mt-2 text-[17px] font-semibold">{l.risultato}</p>}
               </div>
               <a
                 href={l.url}
@@ -167,7 +173,7 @@ export function Lavori({ prenota }: { prenota: string }) {
                 data-stile="pieno"
                 data-track="apri_sito_cliente"
                 data-track-sito={l.slug}
-                style={{ "--tasto-ombra": "rgb(244 239 230 / 0.35)" } as CSSProperties}
+                data-track-posizione="siti"
               >
                 Apri il sito
                 {!l.riquadro && <ExternalIcon size={16} />}
@@ -175,19 +181,32 @@ export function Lavori({ prenota }: { prenota: string }) {
               </a>
             </div>
           </li>
-        ))}
+          );
+        })}
       </ul>
 
-      <Container className="mt-12 flex flex-col gap-5 border-t-2 border-crema/25 pt-8 md:flex-row md:items-center md:justify-between lg:mt-16">
-        <p className="max-w-[30ch] font-display text-[clamp(26px,1rem+1.8vw,44px)] uppercase leading-[1.02]">
-          Vuoi il tuo così?{" "}
-          <span className="text-giallo">
-            Online in {pacchetto.oreOnline} ore {CONDIZIONE_48.replace("dalla consegna dei materiali", "dai materiali")}.
-          </span>
-        </p>
-        <a href={prenota} className="p27-tasto shrink-0" data-stile="pieno" data-track="click_cta" data-track-posizione="lavori" style={{ "--tasto-ombra": "rgb(244 239 230 / 0.35)" } as CSSProperties}>
-          Prenota la videocall gratuita
-        </a>
+      <Container className="mt-12 lg:mt-20">
+        <h3 className="font-display text-[clamp(26px,1rem+1.8vw,44px)] uppercase leading-none">Altri lavori</h3>
+        <ul role="list" className="p27-miniature mt-5">
+          {MINIATURE.map((m) => (
+            <li key={m.slug}>
+              <span className="p27-miniatura">
+                <Image src={`/work/${m.slug}-desktop.webp`} width={1600} height={1000} alt={`Il sito ${m.nome}`} sizes="(min-width: 1024px) 31vw, 46vw" loading="lazy" />
+                {m.demo && <b>Demo</b>}
+              </span>
+              <span className="mt-2 block font-display text-[19px] uppercase leading-none lg:text-[22px]">{m.nome}</span>
+              <span className="mt-1 block text-[15px] font-medium leading-snug">{m.settore}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5 text-[15px] font-medium leading-snug">Demo = progetto dimostrativo del nostro portfolio: l&apos;attività non esiste, il sito sì.</p>
+
+        <div className="mt-10 flex flex-col gap-5 border-t-2 border-ink pt-8 md:flex-row md:items-center md:justify-between">
+          <p className="max-w-[24ch] font-display text-[clamp(26px,1rem+1.8vw,44px)] uppercase leading-[1.02]">Vuoi il tuo così?</p>
+          <a href={prenota} className="p27-tasto shrink-0" data-stile="pieno" data-track="click_cta" data-track-posizione="siti">
+            {TESTO_BOTTONE}
+          </a>
+        </div>
       </Container>
 
       <dialog ref={visore} className="p27-visore" data-lenis-prevent aria-label={aperto ? `Il sito ${aperto.nome}` : "Sito del cliente"} onClose={() => setAperto(null)}>
