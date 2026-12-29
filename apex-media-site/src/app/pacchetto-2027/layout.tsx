@@ -17,6 +17,9 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { absolute: i.title },
     description: i.description,
     robots: { index: false, follow: false },
+    // iPhone: Safari non deve trasformare da solo numeri, date e indirizzi in link. Lo fa a pagina caricata,
+    // la pagina non combacia più con quella attesa e viene rigenerata. I numeri da chiamare sono già link veri.
+    formatDetection: { telephone: false, date: false, address: false, email: false },
     alternates: { canonical: PERCORSI.landing },
     openGraph: { type: "website", locale: "it_IT", siteName: site.name, title: i.title, description: i.description, url: `${site.url}${PERCORSI.landing}`, images: [immagine] },
     twitter: { card: "summary_large_image", title: i.title, description: i.description, images: [immagine] },

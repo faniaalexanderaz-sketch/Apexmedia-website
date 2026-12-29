@@ -29,7 +29,35 @@ export function leggiConferma(valore: string | undefined | null): Conferma | nul
   return { id, tipo: "videocall", giorno, ora: `${Number(ora.slice(0, -2))}:${ora.slice(-2)}` };
 }
 
-/** Per document.cookie: lo scrive il browser solo nel percorso di riserva (server non raggiungibile, richiesta arrivata al gestionale). */
-export function biscottoConferma(c: Conferma, sicuro: boolean): string {
-  return `${BISCOTTO_CONFERMA}=${scriviConferma(c)}; Path=/pacchetto-2027; Max-Age=${DURATA_CONFERMA}; SameSite=Lax${sicuro ? "; Secure" : ""}`;
+/** Per document.cookie: lo scrive il browser quando la conferma nasce da lui (prenotazione su WhatsApp, oppure
+    server non raggiungibile e richiesta arrivata al gestionale). `contato` ricorda cosa è già stato contato ("b", "t"). */
+export function biscottoConferma(c: Conferma, sicuro: boolean, contato = ""): string {
+  const valore = contato ? `${scriviConferma(c)}.${contato}` : scriviConferma(c);
+  return `${BISCOTTO_CONFERMA}=${valore}; Path=/pacchetto-2027; Max-Age=${DURATA_CONFERMA}; SameSite=Lax${sicuro ? "; Secure" : ""}`;
+}
+
+/* ------------------------------------------------------------------ solo nel browser */
+
+/** Codice di una conferma nata nel browser: solo lettere e cifre, come quelli del server. */
+export function nuovoCodice(): string {
+  const caso = Array.from(crypto.getRandomValues(new Uint8Array(12)), (n) => n.toString(36).padStart(2, "0")).join("");
+  return `w${Date.now().toString(36)}${caso}`.slice(0, 40);
+}
+
+/** Il biscotto di conferma letto dal browser, con in coda cosa è già stato contato ("b", "t"). */
+export function leggiBiscotto(): { c: Conferma; grezzo: string; contato: string } | null {
+  const grezzo = document.cookie
+    .split("; ")
+    .find((r) => r.startsWith(`${BISCOTTO_CONFERMA}=`))
+    ?.slice(BISCOTTO_CONFERMA.length + 1);
+  const c = leggiConferma(grezzo);
+  if (!c || !grezzo) return null;
+  return { c, grezzo, contato: grezzo.split(".")[4] ?? "" };
+}
+
+/** Segna nel biscotto che una parte del conteggio è fatta: ricaricando la pagina non si conta due volte. */
+export function segnaContato(fatto: "b" | "t") {
+  const ora = leggiBiscotto();
+  if (!ora || ora.contato.includes(fatto)) return;
+  document.cookie = biscottoConferma(ora.c, window.location.protocol === "https:", ora.contato + fatto);
 }
