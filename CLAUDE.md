@@ -109,12 +109,15 @@ Progetto Vercel `barberia-trentasei`, online su barberia-trentasei.vercel.app, n
 
 ## Netto Barberia (`netto-barberia/`)
 
-Seconda demo barberia, volutamente opposta a Trentasei: minimale e moderna, "studio di architettura".
-Corso Roma 88 ad Alessandria, Luca e Matteo. Instrument Serif (titoli, seconda riga in corsivo), Geist,
-Geist Mono; carta #F4F1EC, pietra #D9D3C9, carbone #1B1B1A, oliva #5B6B4F pochissimo; linee 1px,
-niente card. Prenotazione in pagina in 4 passi (localStorage, .ics vero). Leggi `netto-barberia/README.md`
-prima di toccarlo. Contenuti SOLO in `netto-barberia/data/`. Disclaimer "Attività non reale", `noindex`.
-Progetto Vercel `netto-barberia`, online su netto-barberia.vercel.app, nel portfolio (slug `netto`).
+Seconda demo barberia, volutamente opposta a Trentasei: Corso Roma 88 ad Alessandria, Luca e Matteo. Rifatta il
+30/12/2026 come "catalogo di oggetti": UN solo oggetto ritagliato per schermata (forbici, rasoio, pettine,
+macchinetta, poltrona in `public/oggetti/`) con la sua ombra e tanto vuoto. Una sola famiglia, Hanken Grotesk: niente
+serif, corsivi, monospace, numerini di sezione, foto in riquadro. Colori: grigio freddo #E9EBEA, bianco #FAFAF8,
+grafite #1C1D1F; il colore lo portano gli oggetti. Ordine: apertura → listino → prenotazione → barbieri → posto e
+orari. Unico movimento: gli oggetti ruotano di pochi gradi scorrendo (GSAP, niente Lenis). Prenotazione in pagina in 4
+passi (localStorage, codice NB-XXXX, .ics vero). Leggi `netto-barberia/README.md` prima di toccarlo. Contenuti SOLO in
+`netto-barberia/data/`. Disclaimer "Attività non reale", `noindex`. Progetto Vercel `netto-barberia`, online su
+netto-barberia.vercel.app, nel portfolio (slug `netto`).
 Regola per demo della stessa categoria: stili, font, colori e struttura completamente diversi.
 
 ## Kinetica (`kinetica/`)

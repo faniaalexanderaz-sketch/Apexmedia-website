@@ -292,13 +292,13 @@ export const portfolio: PortfolioItem[] = [
     category: "persona",
     name: "Netto Barberia",
     sector: "Progetto dimostrativo: barberia su appuntamento, stile minimale",
-    work: "Sito pulito e moderno con prenotazione in pagina in quattro passi, posti liberi in tempo reale e mappa disegnata",
+    work: "Sito essenziale con un solo oggetto per schermata, listino subito leggibile e prenotazione in quattro passi che mostra solo gli orari liberi",
     url: "https://netto-barberia.vercel.app",
     domain: "netto-barberia.vercel.app",
     caption: "Netto Barberia — progetto dimostrativo con prenotazioni",
     shots: {
       ...shot("netto"),
-      full: { src: "/work/netto-full.webp", width: 1200, height: 11405 },
+      full: { src: "/work/netto-full.webp", width: 1200, height: 4496 },
     },
   },
   {

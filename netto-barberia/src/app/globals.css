@@ -42,6 +42,7 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   background: var(--fondo);
   color: var(--grafite);
@@ -51,6 +52,10 @@ body {
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
+}
+
+/* gli oggetti escono dal bordo dello schermo: si tagliano qui, senza scorrimento laterale */
+main {
   overflow-x: clip;
 }
 
@@ -274,6 +279,7 @@ address {
   line-height: 1.4;
   color: var(--grigio);
   max-width: 17ch;
+  text-wrap: balance;
 }
 .didascalia b {
   display: block;
@@ -330,9 +336,6 @@ address {
   color: var(--grigio);
   white-space: nowrap;
 }
-.testata-posto {
-  display: none;
-}
 
 .pallino {
   width: 0.5rem;
@@ -373,11 +376,33 @@ address {
   .testata-nav a:hover {
     color: var(--grafite);
   }
+  /* stesso posto: in apertura lo stato (il tasto grande c'è già), scorrendo il tasto */
+  .testata-destra {
+    display: grid;
+    align-items: center;
+    justify-items: end;
+  }
+  .testata-destra > * {
+    grid-area: 1 / 1;
+  }
+  .testata-stato {
+    transition: opacity 0.25s var(--curva);
+  }
+  .testata[data-scorsa="1"] .testata-stato {
+    opacity: 0;
+  }
   .testata .bottone {
     display: inline-flex;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.25s var(--curva),
+      visibility 0.25s,
+      background-color 0.2s var(--curva);
   }
-  .testata-posto {
-    display: inline;
+  .testata[data-scorsa="1"] .bottone {
+    opacity: 1;
+    visibility: visible;
   }
 }
 
@@ -391,12 +416,6 @@ address {
   min-height: 100svh;
   padding-top: calc(var(--testata) + 1rem);
   padding-bottom: 5.5rem;
-  overflow: clip;
-  overflow-clip-margin: 0;
-}
-/* la sezione dopo deve poter far uscire il suo oggetto sopra questa: niente clip in basso */
-.apertura {
-  overflow: visible;
 }
 .apertura-testo {
   position: relative;
@@ -449,7 +468,7 @@ address {
   --angolo: 13deg;
   top: 3.25rem;
   right: -1.5rem;
-  width: min(60vw, 46svh * 0.5407);
+  width: min(66vw, 51svh * 0.5407);
 }
 /* telefoni bassi: l'oggetto si accorcia, il testo resta tutto dentro la prima schermata */
 @media (max-height: 700px) and (max-width: 899px) {
@@ -457,7 +476,7 @@ address {
     width: 34vw;
     top: 2.75rem;
   }
-  .apertura-riga {
+  .apertura-riga span {
     display: none;
   }
 }
@@ -522,30 +541,43 @@ address {
   .apertura .didascalia {
     display: block;
     position: absolute;
-    right: var(--margine);
-    bottom: 4.5rem;
+    right: max(var(--margine), (100vw - 85rem) / 2 + 1rem);
+    bottom: 6.5rem;
     z-index: 4;
     text-align: right;
+  }
+}
+
+/* schermi medi: tasto sotto i prezzi, così le forbici non ci passano sopra */
+@media (min-width: 900px) and (max-width: 1239px) {
+  .apertura-sotto {
+    display: block;
+  }
+  .apertura-azione {
+    margin-top: 1.75rem;
+  }
+  .apertura .didascalia {
+    display: none;
   }
 }
 
 /* ───────── Listino ───────── */
 
 .listino {
-  padding-top: 13.5rem;
+  padding-top: 21.5rem;
   padding-bottom: 5.5rem;
 }
 .oggetto-rasoio {
   --angolo: -6deg;
-  top: -4.25rem;
+  top: 2.5rem;
   right: -2.25rem;
   width: min(74vw, 20rem);
 }
 .listino .didascalia {
   position: absolute;
-  top: 4.5rem;
+  top: 11rem;
   left: var(--margine);
-  max-width: 13ch;
+  max-width: 11ch;
 }
 .listino-lista {
   margin-top: 2rem;
@@ -648,14 +680,14 @@ address {
   }
   .oggetto-rasoio {
     --angolo: -8deg;
-    top: -6.5rem;
+    top: 7rem;
     right: max(1vw, (100vw - 85rem) / 2 - 1rem);
     width: min(36vw, 33rem);
   }
   .listino .didascalia {
     top: auto;
     left: auto;
-    bottom: 12rem;
+    bottom: 13rem;
     right: max(var(--margine), (100vw - 85rem) / 2 + var(--margine));
     max-width: 17ch;
     text-align: right;
@@ -729,8 +761,47 @@ address {
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
+.pannello-titolo {
+  scroll-margin-top: 1rem;
+}
 .pannello-titolo:focus {
   outline: none;
+}
+
+/* passo 1: tasti compatti, il listino completo sta già nella sua sezione */
+.servizi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+.servizio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--raggio);
+  box-shadow: inset 0 0 0 1px var(--linea-forte);
+  text-align: left;
+  line-height: 1.25;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.servizio b {
+  font-weight: 500;
+  white-space: nowrap;
+}
+.servizio-su {
+  background: var(--grafite);
+  color: var(--bianco);
+}
+@media (hover: hover) {
+  .servizio:hover {
+    background: var(--grafite);
+    color: var(--bianco);
+  }
 }
 
 .scelte {
@@ -797,6 +868,7 @@ address {
   padding: 0.25rem var(--margine) 0.75rem;
   overflow-x: auto;
   scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--margine);
   scrollbar-width: thin;
 }
 .giorno {
@@ -960,6 +1032,9 @@ address {
   color: var(--grigio);
 }
 
+.fatto-quando::first-letter {
+  text-transform: uppercase;
+}
 .fatto-quando {
   margin-top: 1rem;
   max-width: 34ch;
@@ -1075,11 +1150,21 @@ address {
   .riepilogo-totale dd {
     font-weight: 500;
   }
+  .servizi {
+    margin-top: 2rem;
+    gap: 0.625rem;
+  }
+  .servizio {
+    min-height: 3.75rem;
+    padding-inline: 1.25rem;
+    gap: 1.25rem;
+    font-size: 1.125rem;
+  }
   .modulo-corpo {
     grid-column: 6 / span 7;
     grid-row: 1 / span 2;
     margin-top: 0;
-    min-height: 34rem;
+    min-height: 30rem;
   }
   .scelto {
     display: none;
@@ -1140,7 +1225,7 @@ address {
 
 .barbieri {
   padding-top: 5rem;
-  padding-bottom: 5rem;
+  padding-bottom: 2.5rem;
 }
 .oggetto-macchinetta {
   --angolo: 11deg;
@@ -1175,14 +1260,13 @@ address {
   margin-top: 0.75rem;
 }
 .barbieri .didascalia {
-  margin-top: 1.5rem;
-  max-width: 30ch;
+  display: none;
 }
 
 @media (min-width: 900px) {
   .barbieri {
     padding-top: 11rem;
-    padding-bottom: 11rem;
+    padding-bottom: 8rem;
   }
   .barbieri .dentro {
     display: grid;
@@ -1221,6 +1305,7 @@ address {
     width: min(15vw, 13.5rem);
   }
   .barbieri .didascalia {
+    display: block;
     grid-column: 10 / span 3;
     align-self: end;
     justify-self: end;
@@ -1254,20 +1339,13 @@ address {
   margin-left: auto;
   margin-right: 6vw;
 }
-.posto-oggetto .didascalia {
-  position: absolute;
-  left: var(--margine);
-  bottom: 1.5rem;
-  max-width: 11ch;
-}
 .posto-dati {
-  padding-top: 2.5rem;
+  padding-top: 0.5rem;
   padding-bottom: 4.5rem;
 }
 .tabella-orari {
   width: 100%;
   border-collapse: collapse;
-  border-top: 1px solid var(--linea-forte);
 }
 .tabella-orari th,
 .tabella-orari td {
@@ -1388,7 +1466,7 @@ address {
 
 @media (min-width: 900px) {
   .posto {
-    padding-top: 2rem;
+    padding-top: 6rem;
     border-bottom: 1px solid var(--linea-forte);
   }
   .posto .dentro {
@@ -1399,10 +1477,10 @@ address {
   }
   .posto-oggetto {
     grid-column: 1 / span 5;
-    grid-row: 1 / span 3;
+    grid-row: 1 / span 2;
     position: sticky;
     top: calc(100svh - min(41rem, 86svh) - 1px);
-    align-self: end;
+    align-self: start;
     margin: 0;
     padding: 0;
     border: 0;
@@ -1413,20 +1491,17 @@ address {
     aspect-ratio: 1263 / 1600;
     margin: 0;
   }
-  .posto-oggetto .didascalia {
-    left: auto;
-    right: -4.5rem;
-    bottom: 3rem;
-    max-width: 12ch;
-  }
   .posto-testa {
     grid-column: 7 / span 6;
-    padding-top: 9rem;
+    padding-top: 4rem;
   }
   .posto-dati {
     grid-column: 7 / span 6;
     padding-top: 3rem;
     padding-bottom: 9rem;
+  }
+  .tabella-orari {
+    border-top: 1px solid var(--linea-forte);
   }
   .posto-due {
     display: grid;
@@ -1464,6 +1539,7 @@ address {
   color: rgb(250 250 248 / 0.62);
 }
 .piede-colonne a {
+  margin-block: -0.625rem;
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -1538,18 +1614,15 @@ address {
   }
 }
 
+/* sta in fondo alla prima schermata e scorre via con lei: da fisso copriva prezzi e tasti */
 .apex {
-  position: fixed;
+  position: absolute;
   right: 0.75rem;
-  bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  bottom: calc(100% - 100svh + 0.75rem);
   z-index: 31;
   display: grid;
   justify-items: end;
   gap: 0.5rem;
-  transition: transform 0.45s var(--curva);
-}
-.apex-alto {
-  transform: translateY(-4.5rem);
 }
 .apex-bottone {
   display: inline-flex;
@@ -1582,10 +1655,7 @@ address {
 @media (min-width: 900px) {
   .apex {
     right: 1.25rem;
-    bottom: 1.25rem;
-  }
-  .apex-alto {
-    transform: none;
+    bottom: calc(100% - 100svh + 1.25rem);
   }
 }
 
