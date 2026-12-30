@@ -1,7 +1,7 @@
-/* Quiz vero/falso: 10 domande, 4 minuti, al massimo 1 errore. Classifica di oggi in localStorage.
-   Stesso motore per la strada (ogni domanda è un bivio) e per il libretto (a bottoni). */
+/* Quiz vero/falso: 10 domande, 4 minuti, al massimo 1 errore (numeri in data.js).
+   Classifica di oggi in localStorage. La "scheda d'esame" della home. */
 import { DOMANDE, QUIZ, esc } from './data.js';
-import { PICTO } from './signs.js';
+import { PICTO } from './picto.js';
 
 const store = {
   get(k, d) { try { const v = localStorage.getItem('marengo:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -13,55 +13,53 @@ const todayKey = () => { const d = new Date(); return `classifica-${d.getFullYea
 export function boardHTML(meId) {
   const list = store.get(todayKey(), []).sort((a, b) => a.e - b.e || a.t - b.t).slice(0, 8);
   if (!list.length) return '<p class="board-empty">Ancora nessuno oggi. Il primo posto è libero.</p>';
-  return `<ol class="board">${list.map((r, i) => `<li class="${r.id === meId ? 'me' : ''}"><span class="b-pos">${i + 1}</span><span class="b-n">${esc(r.n)}</span><span class="b-s">${10 - r.e}/10 · ${fmt(r.t)}</span></li>`).join('')}</ol>`;
+  return `<ol class="board">${list.map((r, i) => `<li class="${r.id === meId ? 'me' : ''}"><span class="b-pos">${i + 1}</span><span class="b-n">${esc(r.n)}</span><span class="b-s">${DOMANDE.length - r.e} su ${DOMANDE.length} in ${fmt(r.t)}</span></li>`).join('')}</ol>`;
 }
 
-/* opts: { road: bool, drive(i, val) -> Promise, toNext(i) -> Promise, onExit(), onIscriviti(), onState(s) } */
+const SI = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12.5l5.2 5.2L20 6.6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const NO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>';
+const minuti = Math.round(QUIZ.limite / 60);
+
+/* opts: { onIscriviti(), onState(s), onSaved() } */
 export function createQuiz(root, opts = {}) {
-  const road = !!opts.road;
-  root.classList.add('qz', road ? 'qz-road' : 'qz-book');
+  root.classList.add('qz');
   root.innerHTML = `
-    <div class="qz-screen qz-start" ${road ? 'hidden' : ''}>
-      <ul class="qz-rules"><li><b>10</b> domande</li><li><b>4:00</b> minuti</li><li><b>1</b> errore ammesso</li></ul>
-      <button class="btn btn-blu qz-go" type="button">Inizia la simulazione</button>
+    <div class="qz-screen qz-start">
+      <ul class="qz-rules"><li><b>${DOMANDE.length}</b> domande vero o falso</li><li><b>${minuti}</b> minuti</li><li><b>${QUIZ.maxErr}</b> errore ammesso</li></ul>
+      <button class="btn btn-vai btn-xl qz-go" type="button">Inizia la simulazione</button>
       <p class="fine">Simulazione dimostrativa, non sostituisce i quiz ministeriali.</p>
-      <h4 class="board-t">Classifica di oggi</h4><div class="qz-board0"></div>
+      <h3 class="board-t">Classifica di oggi</h3><div class="qz-board0"></div>
     </div>
     <div class="qz-screen qz-run" hidden>
-      <div class="qz-card">
-        <div class="qz-top">
-          <p class="qz-n" aria-live="polite"></p>
-          <ol class="qz-prog" aria-hidden="true"></ol>
-          <p class="qz-timer" role="timer" aria-label="Tempo rimasto">4:00</p>
-          ${road ? '<button class="btn btn-ghost btn-s qz-exit" type="button">Esci dal quiz</button>' : ''}
-        </div>
-        <div class="qz-q"><div class="qz-sign" aria-hidden="true"></div><p class="qz-text" tabindex="-1"></p></div>
-        <div class="qz-fb" hidden aria-live="assertive"><p class="qz-verdict"></p><p class="qz-why"></p>
-          <button class="btn btn-blu qz-next" type="button">Avanti</button></div>
-        ${road ? '<p class="qz-hint">Scegli la strada: <b>Vero</b> a sinistra, <b>Falso</b> a destra. Tasti ← → oppure V e F.</p>' : ''}
+      <div class="qz-top">
+        <p class="qz-n" aria-live="polite"></p>
+        <p class="qz-timer" role="timer" aria-label="Tempo rimasto">${fmt(QUIZ.limite)}</p>
       </div>
+      <ol class="qz-prog" aria-hidden="true"></ol>
+      <div class="qz-q"><div class="qz-sign" aria-hidden="true"></div><p class="qz-text" tabindex="-1"></p></div>
       <div class="qz-ans">
-        <button class="qz-a qz-v" type="button" data-v="true"><span class="qz-arr" aria-hidden="true">←</span><span>Vero</span><kbd aria-hidden="true">V</kbd></button>
-        <button class="qz-a qz-f" type="button" data-v="false"><span>Falso</span><kbd aria-hidden="true">F</kbd><span class="qz-arr" aria-hidden="true">→</span></button>
+        <button class="qz-a qz-v" type="button" data-v="true"><span class="qz-box" aria-hidden="true">V</span><span>Vero</span></button>
+        <button class="qz-a qz-f" type="button" data-v="false"><span class="qz-box" aria-hidden="true">F</span><span>Falso</span></button>
+      </div>
+      <div class="qz-fb" hidden aria-live="assertive">
+        <p class="qz-verdict"></p><p class="qz-why"></p>
+        <button class="btn btn-vai qz-next" type="button">Avanti</button>
       </div>
     </div>
     <div class="qz-screen qz-end" hidden>
-      <div class="qz-card">
-        <p class="qz-verdict-big" tabindex="-1"></p>
-        <p class="qz-score"></p>
-        <form class="qz-save" novalidate>
-          <label for="${road ? 'nickR' : 'nickB'}">Il tuo nome in classifica</label>
-          <div class="qz-save-row"><input id="${road ? 'nickR' : 'nickB'}" maxlength="16" autocomplete="nickname" placeholder="Es. Giulia"><button class="btn btn-blu btn-s" type="submit">Salva</button></div>
-          <p class="err" hidden>Scrivi un nome, anche solo l'iniziale.</p>
-          <p class="ok" hidden>Salvato. Ora sei in classifica.</p>
-        </form>
-        <h4 class="board-t">Classifica di oggi</h4><div class="qz-board"></div>
-        <div class="qz-end-cta">
-          ${road ? '<button class="btn btn-blu qz-resume" type="button">Riprendi la strada</button>' : ''}
-          <button class="btn btn-ghost qz-again" type="button">Rifai il quiz</button>
-          <button class="btn btn-ghost qz-isc" type="button">Iscriviti</button>
-        </div>
+      <p class="qz-verdict-big" tabindex="-1"></p>
+      <p class="qz-score"></p>
+      <div class="qz-end-cta">
+        <a class="btn btn-vai qz-isc" href="#iscriviti" data-iscrivi="">Iscriviti</a>
+        <button class="btn btn-linea qz-again" type="button">Rifai il quiz</button>
       </div>
+      <form class="qz-save" novalidate>
+        <label for="nickB">Il tuo nome in classifica</label>
+        <div class="qz-save-row"><input id="nickB" maxlength="16" autocomplete="nickname" placeholder="Es. Giulia"><button class="btn btn-linea" type="submit">Salva</button></div>
+        <p class="err" hidden>Scrivi un nome, anche solo l'iniziale.</p>
+        <p class="ok" hidden>Salvato. Ora sei in classifica.</p>
+      </form>
+      <h3 class="board-t">Classifica di oggi</h3><div class="qz-board"></div>
     </div>`;
   const $ = s => root.querySelector(s), $$ = s => [...root.querySelectorAll(s)];
   let q = null, busy = false;
@@ -109,10 +107,9 @@ export function createQuiz(root, opts = {}) {
     if (q.done) return;
     const fb = $('.qz-fb');
     fb.classList.toggle('bad', !right);
-    $('.qz-verdict').textContent = right ? 'Giusto.' : `Sbagliato. La risposta era «${d.a ? 'Vero' : 'Falso'}».`;
+    $('.qz-verdict').innerHTML = (right ? SI : NO) + `<span>${right ? 'Giusto.' : `Sbagliato. La risposta era «${d.a ? 'Vero' : 'Falso'}».`}</span>`;
     $('.qz-why').textContent = d.why;
-    $('.qz-next').textContent = q.i === DOMANDE.length - 1 ? 'Vedi il risultato' : 'Prossimo bivio';
-    if (!road) $('.qz-next').textContent = q.i === DOMANDE.length - 1 ? 'Vedi il risultato' : 'Avanti';
+    $('.qz-next').textContent = q.i === DOMANDE.length - 1 ? 'Vedi il risultato' : 'Avanti';
     fb.hidden = false; root.classList.add('is-fb'); prog();
     opts.onState?.({ phase: 'feedback', i: q.i, right });
     $('.qz-next').focus({ preventScroll: true });
@@ -148,12 +145,13 @@ export function createQuiz(root, opts = {}) {
   $('.qz-again').addEventListener('click', () => { if (opts.onAgain) opts.onAgain(); else start(); });
   $$('.qz-a').forEach(b => {
     b.addEventListener('click', () => answer(b.dataset.v === 'true'));
-    b.addEventListener('pointerenter', () => opts.onHover?.(b.dataset.v === 'true'));
-    b.addEventListener('pointerleave', () => opts.onHover?.(null));
   });
   $('.qz-next').addEventListener('click', next);
-  $('.qz-exit')?.addEventListener('click', () => { if (q) { q.done = true; clearInterval(q.timer); } opts.onExit?.(); });
-  $('.qz-resume')?.addEventListener('click', () => opts.onExit?.());
+  root.addEventListener('keydown', e => {
+    if (e.target.matches('input') || $('.qz-run').hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k === 'v') answer(true); else if (k === 'f') answer(false);
+  });
   $('.qz-isc').addEventListener('click', () => opts.onIscriviti?.());
   $('.qz-save').addEventListener('submit', e => {
     e.preventDefault();
@@ -175,6 +173,6 @@ export function createQuiz(root, opts = {}) {
     get feedback() { return !!q && !q.done && root.classList.contains('is-fb'); },
     get index() { return q ? q.i : 0; },
     stop() { if (q) { q.done = true; clearInterval(q.timer); } },
-    reset() { this.stop(); show(road ? 'run' : 'start'); renderBoard0(); }
+    reset() { this.stop(); show('start'); renderBoard0(); }
   };
 }

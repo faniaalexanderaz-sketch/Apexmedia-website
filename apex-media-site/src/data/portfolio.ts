@@ -426,13 +426,13 @@ export const portfolio: PortfolioItem[] = [
     category: "servizi",
     name: "Autoscuola Marengo",
     sector: "Progetto dimostrativo: autoscuola ad Alessandria",
-    work: "Si guida dentro il sito: la strada scorre con lo scroll, i cartelli sono le sezioni, il quiz è un incrocio Vero/Falso e all’arrivo c’è l’iscrizione",
+    work: "Il prezzo della patente B è la prima cosa che si legge, con l’auto e i coni davanti. Poi patenti e prezzi in una tabella sola, le sette tappe, il quiz vero o falso e il foglio d’iscrizione in cinque passi",
     url: "https://autoscuola-marengo.vercel.app",
     domain: "autoscuola-marengo.vercel.app",
     caption: "Autoscuola Marengo — progetto dimostrativo con quiz e iscrizione",
     shots: {
       ...shot("marengo"),
-      full: { src: "/work/marengo-full.webp", width: 1200, height: 4540 },
+      full: { src: "/work/marengo-full.webp", width: 1200, height: 8724 },
     },
   },
   {

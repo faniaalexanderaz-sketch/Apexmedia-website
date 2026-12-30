@@ -3,118 +3,178 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Autoscuola Marengo · Patente B, moto e AM ad Alessandria (demo)</title>
-<meta name="description" content="Autoscuola Marengo, Spalto Marengo 52, Alessandria. Patente B da 750 € con 6 guide incluse, moto, AM e recupero punti. Iscrizione online in 2 minuti. Demo realizzata da Apex Media.">
-<meta name="claude:search" content="Sito dimostrativo di un'autoscuola inventata ad Alessandria in stile segnaletica stradale: logo a cartello, segnali che oscillano, patenti come cartelli blu di indicazione, tabellone a messaggio variabile con l'argomento di teoria di oggi, strada con i cippi delle tappe, quiz vero/falso e iscrizione online. Portfolio di una web agency.">
+<title>Autoscuola Marengo · Patente B da <!--@prezzoB--> € ad Alessandria (demo)</title>
+<meta name="description" content="Autoscuola Marengo, <!--@via-->, Alessandria. Patente B da <!--@prezzoB--> € con 6 guide incluse, moto, AM e recupero punti. Quiz di prova e iscrizione online. Demo realizzata da Apex Media.">
+<meta name="claude:search" content="Sito dimostrativo di un'autoscuola inventata ad Alessandria, impaginato come un foglio rosa: carta rosa, blocchi color asfalto, arancio dei coni. Si apre con il prezzo della patente B scritto enorme e un'auto ritagliata con tre coni; poi listino patenti in una tabella, le 7 tappe con i coni come segnaposto, quiz vero/falso, orari della teoria, istruttori, genitori, sede e iscrizione in 5 passi. Portfolio di una web agency.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0B4EA2">
-<link rel="preload" href="assets/fonts/overpass-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/overpass-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./src/style.css">
+<meta name="theme-color" content="#F9C9D4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cpath d='M17 3h6l9.5 32h-25z' fill='%23FF5A12'/%3E%3Cpath d='M13.2 17h13.6l2.4 8H10.8z' fill='%23fff'/%3E%3Crect x='2' y='35' width='36' height='6' rx='1.5' fill='%231B1B1E'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/bowlby-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/rubik-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/rubik-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./src/home.css">
 </head>
-<body class="home">
-<a class="skip" href="#patenti">Vai ai contenuti</a>
+<body>
+<a class="salta" href="#patenti">Vai ai contenuti</a>
 
-<header class="top" id="top">
-  <a class="logo" href="#inizio" aria-label="Autoscuola Marengo, torna all'inizio"><span class="logo-i"></span><span class="logo-t"><b>Autoscuola</b><b>Marengo</b><small>Alessandria · dal 1987</small></span></a>
-  <nav class="menu" aria-label="Sezioni">
-    <a href="#patenti">Patenti e prezzi</a><a href="#percorso">Come funziona</a><a href="#teoria">Teoria</a><a href="#quiz">Quiz</a><a href="#dove">Dove siamo</a>
-  </nav>
-  <div class="top-cta">
-    <a class="btn btn-s btn-ghost top-tel" href="tel:+390131000000">0131 000 000</a>
-    <button type="button" class="btn btn-s btn-giallo" data-iscrivi="">Iscriviti</button>
-  </div>
-</header>
+<div class="barra" id="barra" hidden>
+  <p class="barra-t"><b>Patente B</b> da <!--@prezzoB-->&nbsp;€</p>
+  <a class="btn btn-vai" href="#iscriviti" data-iscrivi="">Iscriviti</a>
+</div>
 
 <main id="main">
-  <section class="hero" id="inizio" aria-labelledby="h1">
-    <div class="hero-t">
-      <p class="kick"><span class="kick-dot"></span><span id="stato">Spalto Marengo 52, Alessandria</span></p>
-      <h1 id="h1"><span class="l1">La patente,</span> <span class="l2">dritta</span> <span class="l3">al punto.</span></h1>
-      <p class="hero-sub">Patente B, moto e motorino ad Alessandria. Prezzo chiaro prima di iniziare, guide con doppi comandi, teoria ogni sera dopo la scuola.</p>
-      <div class="hero-cta">
-        <button type="button" class="btn btn-blu btn-xl" data-iscrivi="B">Iscriviti alla B <small>750 € · 6 guide incluse</small></button>
-        <a class="btn btn-ghost btn-xl btn-xl-g" href="#quiz">Fai il quiz <small>10 domande, gratis</small></a>
+
+<!-- 1 · apertura: il prezzo -->
+<section class="apertura" id="top" aria-labelledby="h1">
+  <header class="testa">
+    <a class="logo" href="#top" aria-label="Autoscuola Marengo, torna all'inizio"><!--@logo--></a>
+    <nav class="nav" aria-label="Sezioni">
+      <a href="#patenti">Patenti e prezzi</a><a href="#percorso">Le tappe</a><a href="#quiz">Quiz</a><a href="#teoria">Orari</a><a href="#dove">Dove siamo</a>
+    </nav>
+    <p class="stato" id="stato"><span class="stato-t"><!--@segreteriaBreve--></span></p>
+  </header>
+  <div class="dentro ap">
+<!--@apertura-->
+  </div>
+  <div class="ap-scena" aria-hidden="true">
+    <div class="ap-strada"></div>
+    <div class="ap-auto"><picture><source media="(max-width: 700px)" srcset="assets/img/auto-s.webp"><img src="assets/img/auto.webp" width="1400" height="752" alt="" fetchpriority="high" decoding="async"></picture></div>
+    <img class="ap-cono c1" src="assets/img/cono-1.webp" width="300" height="547" alt="" decoding="async">
+    <img class="ap-cono c2" src="assets/img/cono-2.webp" width="300" height="573" alt="" decoding="async">
+    <img class="ap-cono c3" src="assets/img/cono-3.webp" width="300" height="549" alt="" decoding="async">
+  </div>
+</section>
+
+<!-- 2 · patenti e prezzi -->
+<section class="sez patenti" id="patenti" aria-labelledby="hPat">
+  <div class="dentro">
+    <div class="pat-testa">
+      <h2 id="hPat">Patenti e prezzi</h2>
+      <p class="sotto">Un prezzo per ogni patente, scritto prima di iniziare. Scegli la tua e vai al foglio d'iscrizione.</p>
+    </div>
+    <picture class="pat-scooter"><source media="(max-width: 700px)" srcset="assets/img/scooter-s.webp"><img src="assets/img/scooter.webp" width="1000" height="926" alt="" loading="lazy" decoding="async"></picture>
+    <div class="foglio foglio-listino">
+<!--@patenti-->
+    </div>
+  </div>
+</section>
+
+<!-- 3 · la strada per la patente -->
+<section class="sez strada" id="percorso" aria-labelledby="hStr">
+  <div class="dentro">
+    <h2 id="hStr">La strada per la patente</h2>
+    <p class="sotto">Sono <!--@nTappe--> tappe, dall'iscrizione al giorno in cui guidi da solo. Accanto a ognuna, quanto dura.</p>
+    <ol class="tappe">
+<!--@tappe-->
+    </ol>
+  </div>
+</section>
+
+<!-- 4 · quiz -->
+<section class="sez quiz" id="quiz" aria-labelledby="hQuiz">
+  <div class="dentro quiz-g">
+    <div class="quiz-testa">
+      <h2 id="hQuiz">Prova il quiz</h2>
+      <p class="sotto"><!--@quizSotto--></p>
+    </div>
+    <div class="scheda-box">
+      <img class="quiz-stop" src="assets/img/stop.webp" width="520" height="1120" alt="" loading="lazy" decoding="async">
+      <div class="foglio scheda">
+        <p class="scheda-t">Scheda di prova</p>
+        <div id="quizBox">
+<!--@quizFermo-->
+        </div>
       </div>
-      <ul class="hero-facts">
-        <li><b>3 rate</b> senza interessi</li><li><b>Lun–ven 18:00</b> teoria in aula</li><li><b>Doppi comandi</b> su ogni auto</li>
-      </ul>
     </div>
-    <div class="hero-v" aria-hidden="true">
-      <div class="hv-roof"></div>
-      <figure class="hv-ph"><img src="assets/img/lezione-auto-l.webp" srcset="assets/img/lezione-auto-s.webp 800w, assets/img/lezione-auto-l.webp 1024w" sizes="(max-width: 860px) 90vw, 46vw" width="1024" height="688" alt="" fetchpriority="high"></figure>
-      <div class="hv-s hv-stop"></div><div class="hv-s hv-lim"></div><div class="hv-s hv-prec"></div><div class="hv-s hv-rot"></div><div class="hv-s hv-p"></div>
+  </div>
+</section>
+
+<!-- 5 · orari e argomento di oggi -->
+<section class="sez teoria" id="teoria" aria-labelledby="hTeo">
+  <div class="dentro teoria-g">
+    <div class="teoria-t">
+      <h2 id="hTeo">Teoria in aula</h2>
+      <p class="sotto"><!--@teoriaIntro--></p>
+      <p class="oggi" id="oggi" hidden><span class="oggi-k"></span><b class="oggi-a"></b></p>
+<!--@settimana-->
     </div>
-  </section>
+    <figure class="aula">
+      <picture><source media="(max-width: 700px)" srcset="assets/img/aula-s.webp"><img src="assets/img/aula-l.webp" width="1024" height="688" alt="Un'aula di teoria con banchi, lavagna e cartelloni dei segnali stradali" loading="lazy" decoding="async"></picture>
+      <figcaption>L'aula di teoria. Immagine dimostrativa.</figcaption>
+    </figure>
+  </div>
+</section>
 
-  <div class="road" aria-hidden="true"><div class="road-line"></div></div>
-  <div class="ticker" aria-hidden="true"><div class="tk-track"></div></div>
-
-  <section class="sec" id="patenti" aria-labelledby="hPat">
-    <header class="sec-h"><p class="sec-k">01 · Patenti e prezzi</p><h2 id="hPat">Scegli la tua strada.</h2><p class="sec-d">Il prezzo che vedi è il pacchetto. Le tasse della Motorizzazione sono a parte e te le diciamo al primo incontro, al centesimo.</p></header>
-    <ul class="pk" id="pk"></ul>
-  </section>
-
-  <section class="sec sec-blu" id="percorso" aria-labelledby="hPer">
-    <header class="sec-h"><p class="sec-k">02 · Come funziona</p><h2 id="hPer">Dall'iscrizione alla patente in 7 tappe.</h2></header>
-    <ol class="km" id="km"></ol>
-  </section>
-
-  <section class="sec" id="teoria" aria-labelledby="hTeo">
-    <header class="sec-h"><p class="sec-k">03 · Teoria</p><h2 id="hTeo">Ogni sera, un argomento.</h2><p class="sec-d">Lunedì–venerdì, 18:00–19:30. Dopo la scuola, prima di cena. Se salti una sera sai cosa recuperare.</p></header>
-    <div class="teo">
-      <div class="pmv" id="pmv" role="img"><div class="pmv-in"><p class="pmv-1" id="pmv1"></p><p class="pmv-2" id="pmv2"></p></div><i class="pmv-l"></i><i class="pmv-l r"></i></div>
-      <div class="teo-g"><table class="orari" id="orari"></table>
-        <figure class="ph"><img src="assets/img/aula-s.webp" srcset="assets/img/aula-s.webp 800w, assets/img/aula-l.webp 1024w" sizes="(max-width: 860px) 92vw, 40vw" width="800" height="538" loading="lazy" alt="Aula di teoria alle sei di sera: ragazzi di spalle che prendono appunti"></figure></div>
+<!-- 6 · istruttori -->
+<section class="sez persone" id="istruttori" aria-labelledby="hIst">
+  <div class="dentro">
+    <div class="ist-testa">
+      <h2 id="hIst">Chi ti siede accanto</h2>
+      <img class="ist-casco" src="assets/img/casco.webp" width="680" height="649" alt="" loading="lazy" decoding="async">
     </div>
-  </section>
+    <ul class="ist">
+<!--@istruttori-->
+    </ul>
+  </div>
+</section>
 
-  <section class="sec sec-carta2" id="persone" aria-labelledby="hIst">
-    <div class="two">
-      <div><header class="sec-h"><p class="sec-k">04 · Istruttori</p><h2 id="hIst">Chi ti siede accanto.</h2></header><ul class="ist" id="ist"></ul></div>
-      <div><header class="sec-h"><p class="sec-k">05 · Per i genitori</p><h2>Tranquilli anche voi.</h2></header><ul class="gen2" id="gen"></ul></div>
-    </div>
-  </section>
+<!-- 7 · per i genitori -->
+<section class="sez genitori" id="genitori" aria-labelledby="hGen">
+  <div class="dentro gen-g">
+    <h2 id="hGen">Per i genitori</h2>
+    <dl class="gen">
+<!--@genitori-->
+    </dl>
+  </div>
+</section>
 
-  <section class="sec sec-asfalto" id="quiz" aria-labelledby="hQuiz">
-    <div class="quiz-w">
-      <header class="sec-h"><p class="sec-k">06 · Quiz</p><h2 id="hQuiz">Quanto ne sai già?</h2><p class="sec-d">Dieci domande vero o falso, come all'esame. Hai 4 minuti e puoi sbagliarne al massimo una.</p></header>
-      <div class="quiz-box" id="quizBox"></div>
+<!-- 8 · dove siamo -->
+<section class="sez dove" id="dove" aria-labelledby="hDove">
+  <div class="dentro dove-g">
+    <div class="dove-t">
+      <h2 id="hDove">Dove siamo</h2>
+<!--@dove-->
     </div>
-  </section>
+    <div class="mappa-box">
+<!--@mappa-->
+    </div>
+  </div>
+</section>
 
-  <section class="sec" id="dove" aria-labelledby="hDove">
-    <div class="two two-dove">
-      <div><header class="sec-h"><p class="sec-k">07 · Dove siamo</p><h2 id="hDove">Spalto Marengo 52.</h2></header><div class="dove-c" id="dove-c"></div></div>
-      <div class="dove-m" id="dove-m"></div>
+<!-- 9 · iscrizione in 5 passi -->
+<section class="sez iscriviti" id="iscriviti" aria-labelledby="hIsc">
+  <div class="dentro isc-g">
+    <div class="isc-t">
+      <h2 id="hIsc">Iscriviti in 5 passi</h2>
+      <p class="sotto">Compili il foglio, scegli giorno e ora del primo appuntamento in segreteria. Lì bastano venti minuti.</p>
     </div>
-  </section>
+    <div class="isc-col">
+      <img class="isc-chiave" src="assets/img/chiave.webp" width="640" height="427" alt="" loading="lazy" decoding="async">
+      <div class="isc" id="iscBox" aria-labelledby="hIsc">
+<!--@iscrizioneFerma-->
+      </div>
+    </div>
+    <div class="porta porta-isc">
+      <h3>Cosa portare in segreteria</h3>
+<!--@portare-->
+    </div>
+  </div>
+</section>
 
-  <section class="arrivo" id="iscriviti" aria-labelledby="hArr">
-    <div class="arr-flag" aria-hidden="true"></div>
-    <div class="arr-in">
-      <h2 id="hArr">Si parte?</h2>
-      <p>Lascia i tuoi dati e scegli quando passare in segreteria. Ci vogliono 2 minuti, niente viene addebitato.</p>
-      <button type="button" class="btn btn-blu btn-xl" data-iscrivi="">Iscriviti adesso <small>5 passi, 2 minuti</small></button>
-      <div class="portare" id="portare"></div>
-    </div>
-    <div class="arr-v" aria-hidden="true"><div class="arr-palo"></div><div class="arr-f1"></div><div class="arr-f2"></div><div class="arr-st"></div></div>
-  </section>
 </main>
 
-<footer class="foot">
-  <div class="foot-in">
-    <a class="logo logo-foot" href="#inizio"><span class="logo-i"></span><span class="logo-t"><b>Autoscuola</b><b>Marengo</b><small>Spalto Marengo 52 · 15121 Alessandria</small></span></a>
-    <p class="foot-3d"><a href="strada.html">Vuoi provare? Il sito si guida anche in 3D →</a></p>
-    <p class="disclaimer" id="disc"></p>
-    <a class="apex-badge" id="apex" href="https://infoapex.eu" target="_blank" rel="noopener">Demo · Apex Media</a>
+<!-- 10 · piede -->
+<footer class="piede">
+  <div class="dentro piede-g">
+    <a class="logo" href="#top" aria-label="Autoscuola Marengo, torna all'inizio"><!--@logo--></a>
+    <p class="piede-dati"><!--@via-->, <!--@cap--><br>Autoscuola dal <!--@dal--> · Segreteria <!--@segreteriaBreve--></p>
+    <nav class="piede-nav" aria-label="Sezioni, in fondo">
+      <a href="#patenti">Patenti e prezzi</a><a href="#quiz">Quiz</a><a href="#teoria">Orari</a><a href="#iscriviti">Iscrizione</a>
+    </nav>
+<!--@piede-->
   </div>
 </footer>
 
-<a class="sticky-cta btn btn-giallo" href="#iscriviti" data-iscrivi="">Iscriviti in 2 minuti</a>
-
-<noscript><p class="nojs">Autoscuola Marengo, Spalto Marengo 52, Alessandria. Telefono 0131 000 000 (numero demo). Demo realizzata da Apex Media. Attività non reale.</p></noscript>
 <script type="module" src="./src/home.js"></script>
 </body>
 </html>
