@@ -209,7 +209,7 @@ export const portfolio: PortfolioItem[] = [
     caption: "Officina Bormida — progetto dimostrativo con preventivi online",
     shots: {
       ...shot("officina"),
-      full: { src: "/work/officina-full.webp", width: 1200, height: 7525 },
+      full: { src: "/work/officina-full.webp", width: 1200, height: 9000 },
     },
   },
   {

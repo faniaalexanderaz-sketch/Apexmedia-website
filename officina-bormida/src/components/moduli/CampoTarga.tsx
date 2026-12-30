@@ -9,17 +9,24 @@ export default function CampoTarga({
   onCambia,
   errore,
   onInvio,
+  nome,
+  etichetta = "Targa",
+  aiuto = "Due lettere, tre numeri, due lettere. Gli spazi non servono.",
 }: {
   id: string;
   valore: string;
   onCambia: (t: string) => void;
   errore?: string | null;
   onInvio?: () => void;
+  /** se c'è, il campo viaggia nel modulo anche senza script */
+  nome?: string;
+  etichetta?: string;
+  aiuto?: string;
 }) {
   return (
     <div>
-      <label htmlFor={id} className="t-etichetta mb-2 block">
-        Targa
+      <label htmlFor={id} className="t-etichetta mb-2 block !text-[15px]">
+        {etichetta}
       </label>
       <div className="targa" data-errore={errore ? "true" : "false"}>
         <span className="targa-banda" aria-hidden="true">
@@ -33,6 +40,7 @@ export default function CampoTarga({
         </span>
         <input
           id={id}
+          name={nome}
           value={valore}
           onChange={(e) => onCambia(pulisciTarga(e.target.value))}
           onKeyDown={(e) => {
@@ -52,8 +60,8 @@ export default function CampoTarga({
         />
         <span className="targa-banda-dx" aria-hidden="true" />
       </div>
-      <p id={`${id}-aiuto`} className="mt-2 text-[14px] text-grigio">
-        Due lettere, tre numeri, due lettere. Gli spazi non servono.
+      <p id={`${id}-aiuto`} className="mt-2 text-[15px] text-grafite">
+        {aiuto}
       </p>
       {errore ? (
         <p id={`${id}-errore`} className="errore" role="alert">

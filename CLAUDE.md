@@ -77,14 +77,15 @@ toccarlo. Contenuti, prezzi e orari SOLO in `src/lib/dati.ts`. Progetto Vercel p
 ## Officina Bormida (`officina-bormida/`)
 
 Demo per il portfolio: officina meccanica e gommista inventata ad Alessandria, famiglia Ferraris dal
-1962. Stile "tavola tecnica" (griglia millimetrata, quote, esplosi SVG che si montano allo scroll).
-Tre funzioni finte in localStorage: preventivo in 1 minuto con PDF vero (`/preventivo`), prenotazione
-con .ics (`/prenota`), stato della riparazione con approvazione voce per voce (`/stato`, noindex;
-pratica di esempio OB-2412-0378 / GE482KT). Leggi `officina-bormida/README.md` prima di toccarlo.
-Contenuti e listino SOLO in `src/data/`. Font solo Archivo (asse wdth), IBM Plex Sans, IBM Plex Mono.
-Colori: giallo #FFC400 (blocchi con testo nero, mai testo giallo su chiaro), blu #1F3A5F, cemento
-#D9D6CF, carta #F1EEE6, nero #121212, rosso #C8341F solo avvisi. Progetto Vercel `officina-bormida`
-(root directory `officina-bormida`). Disclaimer "Attività non reale" obbligatorio.
+1962. Rifatta il 30/12/2026 come "cartello del gommista": apre col campo targa ("Preventivo in 1 minuto")
+e una gomma ritagliata che gira con lo scroll, listino a righe con prezzi enormi e pezzi ritagliati
+(`public/ritagli/`, Higgsfield, `CREDITS.md`). Tolti: carta millimetrata, TAV., esplosi SVG, giallo e blu,
+ombre dure. Tre funzioni finte in localStorage: preventivo con PDF vero (`/preventivo`, anche `?targa=`),
+prenotazione con .ics (`/prenota`), stato con approvazione voce per voce (`/stato`, noindex; pratica di
+esempio OB-2412-0378 / GE482KT). Leggi `officina-bormida/README.md` prima di toccarlo. Contenuti e listino
+SOLO in `src/data/`. Font: Barlow Condensed corsivo maiuscolo e Barlow (Archivo e Plex solo nel PDF). Colori:
+cemento #E7E5E0, bianco, nero gomma #141414, rosso minio #E5431A solo azioni con testo nero sopra. Classi CSS
+dentro `@layer components`. Progetto Vercel `officina-bormida`. Disclaimer "Attività non reale" obbligatorio.
 
 ## Vetro Bar & Club (`vetro-bar/`)
 

@@ -1,13 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { OFFICINA } from "@/data/officina";
 import BadgeApex from "@/components/BadgeApex";
 import "./globals.css";
 
-// Solo tre famiglie: Archivo (asse della larghezza), IBM Plex Sans, IBM Plex Mono.
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--f-archivo", display: "swap" });
-const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--f-plex", display: "swap" });
-const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "600"], variable: "--f-plex-mono", display: "swap" });
+// Due famiglie, ospitate nel sito (file presi da @fontsource, licenza OFL): Barlow Condensed corsivo per
+// titoli, prezzi e bottoni, Barlow per i testi. Niente chiamate a Google Fonts.
+const titolo = localFont({
+  src: [
+    { path: "./fonts/barlow-condensed-latin-700-italic.woff2", weight: "700", style: "italic" },
+    { path: "./fonts/barlow-condensed-latin-800-italic.woff2", weight: "800", style: "italic" },
+  ],
+  variable: "--f-titolo",
+  display: "swap",
+});
+const testo = localFont({
+  src: [
+    { path: "./fonts/barlow-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/barlow-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/barlow-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/barlow-latin-700-normal.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--f-testo",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(OFFICINA.sito),
@@ -18,9 +34,9 @@ export const metadata: Metadata = {
   description:
     "Officina meccanica e gommista ad Alessandria dal 1962. Preventivo indicativo in un minuto, tagliando prenotabile online e stato della riparazione in tempo reale. Lun–ven 8–12 / 14–18:30, sabato 8–12.",
   openGraph: {
-    title: "Officina Bormida · Prezzi chiari dal primo giorno",
+    title: "Officina Bormida · Preventivo in 1 minuto",
     description:
-      "Meccanica e gomme ad Alessandria, tre generazioni. Preventivo in un minuto e stato della riparazione online. (Sito dimostrativo di Apex Media.)",
+      "Meccanica e gomme ad Alessandria dal 1962. Scrivi la targa: prezzo da–a in un minuto, prenotazione e stato della riparazione online. (Sito dimostrativo di Apex Media.)",
     locale: "it_IT",
     type: "website",
     siteName: "Officina Bormida",
@@ -32,19 +48,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FFC400",
+  themeColor: "#E7E5E0",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="it" className={`${archivo.variable} ${plex.variable} ${plexMono.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      </head>
+    <html lang="it" className={`${titolo.variable} ${testo.variable}`}>
       <body>
-        <a href="#contenuto" className="sr-only-focusable btn btn-giallo fixed left-3 top-3 z-[100]">
+        <a href="#contenuto" className="sr-only-focusable btn fixed left-3 top-3 z-[100]">
           Vai al contenuto
         </a>
         {children}

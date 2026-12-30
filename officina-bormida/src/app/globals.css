@@ -2,135 +2,121 @@
 
 /* ── Token: un solo posto per colori, font e misure ───────────────────── */
 :root {
-  --carta: #f1eee6;
-  --cemento: #d9d6cf;
-  --blu: #1f3a5f;
-  --nero: #121212;
-  --giallo: #ffc400;
-  --rosso: #c8341f;
-  --grigio: #5e5b55; /* testo secondario: 5,8:1 su carta, 4,7:1 su cemento */
-  --filo: rgba(18, 18, 18, 0.16);
-  --filo-forte: rgba(18, 18, 18, 0.55);
-  --bordo: 1.5px;
-  --margine: clamp(16px, 3.2vw, 48px);
-  --header: 64px;
-  --secco: cubic-bezier(0.7, 0, 0.2, 1); /* easing meccanico: parte e si ferma netto */
+  --cemento: #e7e5e0;
+  --bianco: #ffffff;
+  --gomma: #141414;
+  --minio: #e5431a; /* azioni e blocchi: sopra ci va solo testo nero (4,5:1) */
+  --minio-chiaro: #f05a33;
+  --minio-scuro: #b0300e; /* rosso come testo su chiaro */
+  --fumo: #d2cfc8;
+  --grafite: #4f4c47; /* testo secondario: 6,7:1 su cemento */
+  --perla: #b9b5ad; /* testo secondario su nero */
+  --errore: #a8200b;
+  --filo: rgba(20, 20, 20, 0.14);
+  --filo-forte: rgba(20, 20, 20, 0.5);
+  --margine: clamp(16px, 3.4vw, 56px);
+  --header: 60px;
+  --r-s: 6px; /* controlli */
+  --r-m: 12px; /* pannelli */
+  --esce: cubic-bezier(0.16, 1, 0.3, 1);
+  --secco: cubic-bezier(0.7, 0, 0.2, 1);
 }
 
 @theme inline {
-  --color-carta: var(--carta);
   --color-cemento: var(--cemento);
-  --color-blu: var(--blu);
-  --color-nero: var(--nero);
-  --color-giallo: var(--giallo);
-  --color-rosso: var(--rosso);
-  --color-grigio: var(--grigio);
-  --font-titolo: var(--f-archivo), sans-serif;
-  --font-sans: var(--f-plex), sans-serif;
-  --font-mono: var(--f-plex-mono), ui-monospace, monospace;
+  --color-gomma: var(--gomma);
+  --color-minio: var(--minio);
+  --color-minio-scuro: var(--minio-scuro);
+  --color-fumo: var(--fumo);
+  --color-grafite: var(--grafite);
+  --color-perla: var(--perla);
+  --color-errore: var(--errore);
+  --font-titolo: var(--f-titolo), "Arial Narrow", sans-serif;
+  --font-sans: var(--f-testo), system-ui, sans-serif;
 }
 
+/* Tutto in un livello "components": le classi di utilità di Tailwind (hidden, leading-*, w-*) vincono sempre. */
+@layer components {
 html {
   scroll-padding-top: calc(var(--header) + 16px);
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background-color: var(--carta);
-  /* carta millimetrata: righe da 8px, maggiori ogni 40px (SVG, niente sfumature) */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M8 0V40M16 0V40M24 0V40M32 0V40M0 8H40M0 16H40M0 24H40M0 32H40' stroke='%23121212' stroke-opacity='.045' stroke-width='.5'/%3E%3Cpath d='M0 .25H40M.25 0V40' stroke='%23121212' stroke-opacity='.09' stroke-width='.5'/%3E%3C/svg%3E");
-  color: var(--nero);
-  font-family: var(--f-plex), sans-serif;
-  font-size: 16px;
-  line-height: 1.55;
+  background: var(--cemento);
+  color: var(--gomma);
+  font-family: var(--f-testo), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  accent-color: var(--minio);
+}
+
+/* i ritagli escono dai bordi: lo scorrimento laterale si taglia qui, senza creare un contenitore di scroll */
+main,
+footer {
+  overflow-x: clip;
 }
 
 ::selection {
-  background: var(--giallo);
-  color: var(--nero);
+  background: var(--minio);
+  color: var(--gomma);
 }
 
 :focus-visible {
-  outline: 3px solid var(--blu);
+  outline: 3px solid var(--gomma);
   outline-offset: 3px;
 }
 .su-scuro :focus-visible,
 .su-scuro:focus-visible {
-  outline-color: var(--giallo);
+  outline-color: #fff;
 }
 
-/* ── Tipografia: Archivo con l'asse della larghezza ───────────────────── */
-.t-espanso {
-  font-family: var(--f-archivo), sans-serif;
-  font-stretch: 125%;
+/* ── Tipografia: Barlow Condensed corsivo maiuscolo per i titoli, Barlow per il resto ── */
+.t-espanso,
+.t-largo,
+.t-cartello {
+  font-family: var(--f-titolo), "Arial Narrow", sans-serif;
+  font-style: italic;
   font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 0.98;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  line-height: 0.92;
+  text-wrap: balance;
 }
 .t-largo {
-  font-family: var(--f-archivo), sans-serif;
-  font-stretch: 112%;
   font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
+  line-height: 1;
+  letter-spacing: 0;
 }
+/* prezzi: stessa voce dei titoli, cifre allineate */
+.t-prezzo {
+  font-family: var(--f-titolo), "Arial Narrow", sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 0.85;
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+/* etichette dei campi e delle tabelle: testo normale, niente maiuscoletto */
 .t-etichetta {
-  font-family: var(--f-archivo), sans-serif;
-  font-stretch: 75%;
+  font-family: var(--f-testo), sans-serif;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 13px;
-  line-height: 1.2;
+  font-size: 14px;
+  line-height: 1.25;
 }
-.t-mono {
-  font-family: var(--f-plex-mono), monospace;
-  font-feature-settings: "zero" 1;
+.cifre {
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
-/* ── Struttura: tavole, griglia a 12 colonne visibile ─────────────────── */
-.tavola {
+/* ── Struttura ────────────────────────────────────────────────────────── */
+.fascia {
   position: relative;
-  border-top: var(--bordo) solid var(--nero);
   padding-inline: var(--margine);
 }
-.griglia {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: 0;
-}
-.colonne {
-  position: absolute;
-  inset: 0 var(--margine);
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  pointer-events: none;
-}
-.colonne > span {
-  border-left: 1px solid var(--filo);
-}
-.colonne > span:last-child {
-  border-right: 1px solid var(--filo);
-}
-@media (max-width: 767px) {
-  .colonne {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .colonne > span:nth-child(n + 5) {
-    display: none;
-  }
-  .colonne > span:nth-child(4) {
-    border-right: 1px solid var(--filo);
-  }
-}
-
-.testata-tav {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding-block: 14px;
-  border-bottom: 1px solid var(--filo-forte);
+.dentro {
+  max-width: 1328px;
+  margin-inline: auto;
 }
 
 /* ── Controlli ────────────────────────────────────────────────────────── */
@@ -139,98 +125,144 @@ body {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 48px;
-  padding: 0 20px;
-  border: var(--bordo) solid var(--nero);
-  font-family: var(--f-archivo), sans-serif;
-  font-stretch: 100%;
+  min-height: 52px;
+  padding: 0 22px;
+  border: 2px solid transparent;
+  border-radius: var(--r-s);
+  background: var(--minio);
+  color: var(--gomma);
+  font-family: var(--f-titolo), "Arial Narrow", sans-serif;
+  font-style: italic;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 21px;
+  line-height: 1;
   letter-spacing: 0.01em;
+  text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 120ms var(--secco), box-shadow 120ms var(--secco);
-  box-shadow: 3px 3px 0 var(--nero);
+  touch-action: manipulation;
+  transition:
+    background-color 160ms var(--esce),
+    transform 160ms var(--esce);
 }
 .btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--nero);
+  background: var(--minio-chiaro);
 }
 .btn:active {
-  transform: translate(3px, 3px);
-  box-shadow: 0 0 0 var(--nero);
+  transform: translateY(1px) scale(0.985);
+}
+.btn svg {
+  flex: none;
+  transition: transform 200ms var(--esce);
+}
+.btn:hover svg {
+  transform: translateX(3px);
 }
 .btn[disabled],
 .btn[aria-disabled="true"] {
   cursor: not-allowed;
-  background: var(--cemento);
-  color: var(--grigio);
-  box-shadow: none;
+  background: var(--fumo);
+  color: var(--grafite);
   transform: none;
-  border-style: dashed;
 }
-.btn-giallo {
-  background: var(--giallo);
-  color: var(--nero);
+.btn-minio {
+  background: var(--minio);
 }
-.btn-blu {
-  background: var(--blu);
+/* secondo livello: contorno */
+.btn-linea {
+  background: transparent;
+  border-color: var(--gomma);
+  color: var(--gomma);
+}
+.btn-linea:hover {
+  background: var(--gomma);
   color: #fff;
 }
-.btn-carta {
-  background: var(--carta);
-  color: var(--nero);
+.su-scuro .btn-linea,
+.btn-linea.su-scuro {
+  border-color: #fff;
+  color: #fff;
+}
+.su-scuro .btn-linea:hover,
+.btn-linea.su-scuro:hover {
+  background: #fff;
+  color: var(--gomma);
+}
+/* sopra i blocchi rossi il bottone pieno è nero */
+.btn-nero {
+  background: var(--gomma);
+  color: #fff;
+}
+.btn-nero:hover {
+  background: #2c2b29;
 }
 .btn-piccolo {
   min-height: 44px;
-  padding: 0 14px;
-  font-size: 14px;
+  padding: 0 16px;
+  font-size: 18px;
+}
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.link:hover {
+  text-decoration-color: var(--minio);
 }
 
 .campo {
   width: 100%;
-  min-height: 48px;
-  padding: 10px 12px;
+  min-height: 52px;
+  padding: 10px 14px;
   background: #fff;
-  border: var(--bordo) solid var(--nero);
-  border-radius: 0;
+  border: 2px solid var(--gomma);
+  border-radius: var(--r-s);
   font: inherit;
-  color: var(--nero);
+  color: var(--gomma);
+}
+.campo:disabled {
+  border-color: var(--fumo);
+  color: var(--grafite);
 }
 .campo[aria-invalid="true"] {
-  border-color: var(--rosso);
-  box-shadow: inset 4px 0 0 var(--rosso);
+  border-color: var(--errore);
 }
 .errore {
-  color: var(--rosso);
-  font-size: 14px;
-  margin-top: 6px;
+  color: var(--errore);
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+.pannello {
+  background: #fff;
+  border-radius: var(--r-m);
+  overflow: hidden;
 }
 
 /* Targa italiana: bande blu, lettere nere su bianco */
 .targa {
   display: flex;
   align-items: stretch;
-  height: 72px;
+  height: 68px;
   max-width: 360px;
   background: #fff;
-  border: 2px solid var(--nero);
-  border-radius: 6px;
+  border: 3px solid var(--gomma);
+  border-radius: 8px;
   overflow: hidden;
-  box-shadow: 3px 3px 0 var(--nero);
 }
 .targa-banda {
-  width: 38px;
+  width: 36px;
   background: #003399;
   color: #fff;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  padding-bottom: 8px;
-  font-family: var(--f-plex-mono), monospace;
-  font-weight: 600;
-  font-size: 16px;
+  padding-bottom: 7px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
   flex: none;
 }
 .targa input {
@@ -239,52 +271,58 @@ body {
   border: 0;
   background: transparent;
   text-align: center;
-  font-family: var(--f-plex-mono), monospace;
-  font-weight: 600;
-  font-size: clamp(28px, 8vw, 38px);
+  font-family: var(--f-testo), sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 8vw, 36px);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--nero);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--gomma);
+}
+.targa input::placeholder {
+  color: #a5a29b;
 }
 .targa input:focus {
   outline: none;
 }
 .targa:focus-within {
-  outline: 3px solid var(--blu);
+  outline: 3px solid var(--gomma);
   outline-offset: 3px;
 }
 .targa-banda-dx {
   background: #003399;
-  width: 38px;
+  width: 30px;
   flex: none;
 }
 .targa[data-errore="true"] {
-  border-color: var(--rosso);
-  box-shadow: 3px 3px 0 var(--rosso);
+  border-color: var(--errore);
 }
 
-/* Scelte a blocchi (checkbox e radio con aspetto da modulo) */
+/* Scelte a blocchi (checkbox e radio) */
 .scelta {
   position: relative;
   display: flex;
   gap: 12px;
   align-items: flex-start;
-  min-height: 48px;
-  padding: 12px 14px;
-  border: var(--bordo) solid var(--nero);
-  background: var(--carta);
+  min-height: 52px;
+  padding: 13px 14px;
+  border: 2px solid var(--gomma);
+  border-radius: var(--r-s);
+  background: #fff;
   cursor: pointer;
+  transition: background-color 140ms var(--esce);
 }
 .scelta:has(input:checked) {
-  background: var(--giallo);
+  background: var(--minio);
 }
 .scelta:has(input:disabled) {
   cursor: not-allowed;
-  background: var(--cemento);
-  border-style: dashed;
+  background: transparent;
+  border-color: var(--fumo);
+  color: var(--grafite);
 }
 .scelta:has(input:focus-visible) {
-  outline: 3px solid var(--blu);
+  outline: 3px solid var(--gomma);
   outline-offset: 2px;
 }
 .scelta input {
@@ -298,67 +336,85 @@ body {
 }
 .casella {
   flex: none;
-  width: 20px;
-  height: 20px;
-  margin-top: 2px;
-  border: var(--bordo) solid var(--nero);
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border: 2px solid var(--gomma);
+  border-radius: 4px;
   background: #fff;
   display: grid;
   place-items: center;
+}
+.casella.tonda {
+  border-radius: 50%;
+}
+.scelta:has(input:disabled) .casella {
+  border-color: var(--fumo);
 }
 .scelta:has(input:checked) .casella::after {
   content: "";
   width: 10px;
   height: 10px;
-  background: var(--nero);
+  border-radius: 2px;
+  background: var(--gomma);
+}
+.scelta:has(input:checked) .casella.tonda::after {
+  border-radius: 50%;
 }
 
-/* Disegni a linea */
+/* Disegni funzionali rimasti: pianta dell'auto in /stato e mappa */
 .disegno {
   overflow: visible;
 }
 .disegno .l {
   fill: none;
-  stroke: var(--nero);
-  stroke-width: 1.4;
+  stroke: var(--gomma);
+  stroke-width: 1.6;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
 .disegno .sottile {
   fill: none;
-  stroke: var(--nero);
-  stroke-width: 0.7;
+  stroke: var(--gomma);
+  stroke-width: 0.8;
+  stroke-opacity: 0.55;
   vector-effect: non-scaling-stroke;
 }
 .disegno .asse {
   fill: none;
-  stroke: var(--blu);
-  stroke-width: 0.8;
-  stroke-dasharray: 14 4 2 4;
+  stroke: var(--fumo);
+  stroke-width: 1;
+  stroke-dasharray: 10 6;
   vector-effect: non-scaling-stroke;
 }
 .disegno .quota {
   fill: none;
-  stroke: var(--blu);
-  stroke-width: 0.9;
+  stroke: var(--grafite);
+  stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
-.disegno .pieno-giallo {
-  fill: var(--giallo);
+.disegno .pieno-minio {
+  fill: var(--minio);
 }
-.disegno .pieno-carta {
-  fill: var(--carta);
+.disegno .pieno-bianco {
+  fill: #fff;
 }
 .disegno text {
-  font-family: var(--f-plex-mono), monospace;
-  font-size: 11px;
-  fill: var(--blu);
+  font-family: var(--f-testo), sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  fill: var(--grafite);
 }
 .disegno .num {
-  font-family: var(--f-archivo), sans-serif;
-  font-stretch: 75%;
-  font-weight: 700;
-  fill: var(--nero);
+  font-family: var(--f-titolo), sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  fill: var(--gomma);
+}
+@media (max-width: 767px) {
+  .disegno text {
+    font-size: 17px;
+  }
 }
 
 /* FAQ */
@@ -369,22 +425,32 @@ details > summary {
 details > summary::-webkit-details-marker {
   display: none;
 }
+.segno-piu {
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 3px;
+  transition: transform 220ms var(--esce);
+}
+.segno-piu::before,
+.segno-piu::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 22px;
+  height: 4px;
+  background: currentColor;
+}
+.segno-piu::after {
+  transform: rotate(90deg);
+}
 details[open] .segno-piu {
   transform: rotate(45deg);
 }
-.segno-piu {
-  transition: transform 160ms var(--secco);
-}
 
-/* Entrate in scena: senza JS (o con movimento ridotto) tutto è già al suo posto */
-.js [data-entra] {
-  opacity: 0;
-}
 @media (prefers-reduced-motion: reduce) {
-  .js [data-entra] {
-    opacity: 1 !important;
-    transform: none !important;
-  }
   *,
   *::before,
   *::after {
@@ -393,25 +459,17 @@ details[open] .segno-piu {
   }
 }
 
-@keyframes lampeggio {
-  0%,
-  60% {
-    opacity: 1;
-  }
-  61%,
-  100% {
-    opacity: 0.25;
-  }
-}
+/* spia "aperti": un punto, pieno quando l'officina è aperta */
 .spia {
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   flex: none;
-  border: 1.5px solid var(--nero);
+  border-radius: 50%;
+  border: 2px solid currentColor;
 }
 .spia[data-aperto="true"] {
-  background: var(--nero);
-  animation: lampeggio 1.6s steps(1) infinite;
+  background: var(--minio);
+  border-color: var(--minio);
 }
 
 .sr-only-focusable:not(:focus) {
@@ -422,130 +480,413 @@ details[open] .segno-piu {
   clip: rect(0 0 0 0);
 }
 
-/* Badge Apex: in basso a sinistra; su mobile sale sopra la barra delle azioni */
+/* ── Logo: il nome dentro un blocco inclinato, come sul cartello ───────── */
+.logo-blocco {
+  display: inline-block;
+  padding: 3px 12px 4px 9px;
+  background: var(--gomma);
+  color: #fff;
+  transform: skewX(-9deg);
+}
+.logo-blocco > span {
+  display: block;
+  transform: skewX(9deg);
+}
+
+/* ── Apertura: titolo, targa e la gomma che esce dal bordo destro ──────── */
+.apertura {
+  position: relative;
+}
+.gomma {
+  position: relative;
+  z-index: 3;
+  width: min(118vw, 520px);
+  margin: -2vw -40vw -27vw 20vw;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.gomma-giro {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+.gomma img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* ombra a terra: un'ellisse a parte, ferma, sotto la gomma che gira */
+.ombra-terra {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -2.2%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(20, 20, 20, 0.5), rgba(20, 20, 20, 0));
+  pointer-events: none;
+}
+
+/* la riga del listino è tutta un link: al passaggio diventa rossa */
+.riga-listino {
+  transition: background-color 160ms var(--esce);
+}
+.riga-listino:hover,
+.riga-listino:focus-visible {
+  background: var(--minio);
+}
+.riga-listino:hover .riga-sotto,
+.riga-listino:focus-visible .riga-sotto {
+  color: var(--gomma);
+}
+.riga-listino .riga-freccia {
+  transition: transform 200ms var(--esce);
+}
+.riga-listino:hover .riga-freccia {
+  transform: translateX(6px);
+}
+
+/* ombra credibile sotto i ritagli fermi */
+.ritaglio-ombra {
+  filter: drop-shadow(0 18px 14px rgba(20, 20, 20, 0.28));
+}
+
+/* ── Badge Apex e barra del telefono ──────────────────────────────────── */
 .badge-apex {
-  bottom: 12px;
+  left: 12px;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  transition: transform 260ms var(--esce);
+}
+/* sul computer sta a destra: a sinistra coprirebbe i titoli */
+@media (min-width: 1024px) {
+  .badge-apex {
+    left: auto;
+    right: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+}
+.barra-azioni {
+  transform: translateY(110%);
+  transition: transform 260ms var(--esce);
 }
 @media (max-width: 1023px) {
-  body:has(.barra-azioni) .badge-apex {
-    bottom: calc(76px + env(safe-area-inset-bottom));
+  .barra-su .barra-azioni {
+    transform: none;
   }
-  body:has(.barra-azioni) {
-    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  .barra-su .badge-apex {
+    transform: translateY(-72px);
   }
-}
-
-/* Accessi grandi dell'hero */
-.accesso {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 18px 64px 18px 18px;
-  border: var(--bordo) solid var(--nero);
-  box-shadow: 5px 5px 0 var(--nero);
-  text-decoration: none;
-  transition: transform 120ms var(--secco), box-shadow 120ms var(--secco);
-}
-.accesso:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 7px 7px 0 var(--nero);
-}
-.accesso:active {
-  transform: translate(5px, 5px);
-  box-shadow: 0 0 0 var(--nero);
-}
-.accesso-freccia {
-  position: absolute;
-  right: 16px;
-  top: 50%;
-  translate: 0 -50%;
-  font-family: var(--f-plex-mono), monospace;
-  font-size: 30px;
-}
-
-.riga-listino {
-  transition: background-color 80ms steps(1);
-}
-.riga-listino:hover {
-  background: var(--giallo);
-}
-.riga-listino:hover span {
-  color: var(--nero);
-}
-/* Il badge è una linguetta verticale nel margine sinistro: non copre azioni né testo */
-@media all {
-  .badge-apex {
-    left: 0;
-  }
-  .badge-apex > button {
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    min-height: 0;
-    min-width: 0;
-    width: 28px;
-    border-left: 0;
-    box-shadow: none;
-  }
-  .badge-apex > button > span {
-    padding: 8px 0;
-    justify-content: center;
-  }
-  .badge-apex > [role="dialog"] {
-    margin-left: 12px;
+  body:has(.barra-azioni) footer {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
   }
 }
 
-/* La fase appena raggiunta entra con uno scatto secco, come un timbro */
+/* La fase appena raggiunta entra da sinistra */
 @keyframes fase-entra {
   0% {
     transform: translateX(-14px);
     opacity: 0;
   }
-  55% {
-    transform: translateX(3px);
-    opacity: 1;
-  }
   100% {
     transform: none;
+    opacity: 1;
   }
 }
 .fase-entra {
-  animation: fase-entra 320ms var(--secco) both;
+  animation: fase-entra 360ms var(--esce) both;
 }
 
-/* Linea di montaggio: si allunga in orizzontale solo quando GSAP la può far scorrere */
+/* ── Apertura: misure del titolo, entrata della gomma, fascia rossa ────── */
+.apertura-titolo {
+  font-size: clamp(60px, 18.4vw, 84px);
+}
+.apertura-fascia {
+  padding-top: 31vw;
+  padding-bottom: 28px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gomma-entra {
+    animation: gomma-entra 1200ms var(--esce) both;
+  }
+  .ombra-terra {
+    animation: ombra-entra 1200ms var(--esce) both;
+  }
+}
+.gomma-entra {
+  width: 100%;
+  height: 100%;
+}
+@keyframes gomma-entra {
+  from {
+    transform: translateX(70vw) rotate(190deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes ombra-entra {
+  from {
+    transform: translateX(70vw);
+  }
+  to {
+    transform: none;
+  }
+}
 @media (min-width: 1024px) {
-  .linea-attiva .nastro {
-    display: flex;
-    flex-direction: row;
-    border-left: 0;
-    padding-left: 260px;
-    padding-top: 96px;
+  .apertura-dentro {
+    min-height: min(52.8vw, 760px);
   }
-  .linea-attiva .stazione {
-    flex: none;
-    width: min(560px, 42vw);
-    padding-right: 40px;
+  .apertura-titolo {
+    font-size: min(6.67vw, 6rem);
   }
-  .linea-attiva .coda {
-    display: block;
-    flex: none;
-    width: 30vw;
+  .gomma {
+    position: absolute;
+    margin: 0;
+    left: 47%;
+    right: auto;
+    bottom: auto;
+    top: min(2.1vw, 30px);
+    width: min(59.7vw, 860px);
   }
-  .linea-attiva .auto-ferma {
-    display: block;
-  }
-  .linea-attiva .rulli {
-    top: 80px;
+  .apertura-fascia {
+    padding-top: 34px;
+    padding-bottom: 38px;
   }
 }
 
-@media (max-width: 767px) {
-  .disegno text {
-    font-size: 17px;
+/* su schermi molto larghi la gomma segue il bordo destro della finestra, così resta tagliata */
+@media (min-width: 1500px) {
+  .apertura-dentro {
+    min-height: 800px;
+  }
+  .gomma {
+    left: auto;
+    right: calc((1328px - 100vw) / 2 - 60px);
+    width: 940px;
   }
 }
-.scelta .casella[class*="rounded-full"]::after {
-  border-radius: 50%;
+
+/* ── Listino: ogni gruppo ha il suo pezzo, che passa sopra la riga nera ── */
+.gruppo {
+  position: relative;
+  margin-top: 88px;
+  border-top: 3px solid var(--gomma);
+  padding-top: 16px;
 }
+.gruppo-con-pezzo .gruppo-nome {
+  padding-right: 44vw;
+}
+.gruppo-righe {
+  margin-top: 14px;
+}
+.riga-listino {
+  margin-inline: calc(var(--margine) * -1);
+  padding-inline: var(--margine);
+}
+.pezzo {
+  position: absolute;
+  z-index: 2;
+  right: -5vw;
+  top: -19vw;
+  height: auto;
+  pointer-events: none;
+}
+.pezzo-olio {
+  width: 47vw;
+}
+.pezzo-freno {
+  width: 43vw;
+  top: -24vw;
+}
+.pezzo-pila {
+  width: 33vw;
+  top: -22vw;
+  right: 0;
+}
+@media (min-width: 640px) {
+  .gruppo-con-pezzo .gruppo-nome {
+    padding-right: 36vw;
+  }
+  .pezzo-olio {
+    width: 22vw;
+    top: -8vw;
+  }
+  .pezzo-freno {
+    width: 20vw;
+    top: -10vw;
+  }
+  .pezzo-pila {
+    width: 14vw;
+    top: -9vw;
+  }
+}
+@media (min-width: 1024px) {
+  .gruppo {
+    margin-top: 120px;
+    padding-top: 22px;
+  }
+  .gruppo-con-pezzo .gruppo-nome {
+    padding-right: 0;
+  }
+  .gruppo-righe {
+    margin-top: 0;
+  }
+  .gruppo-righe > li:first-child > * {
+    padding-top: 6px;
+  }
+  .riga-listino {
+    margin-inline: -18px;
+    padding-inline: 18px;
+  }
+  .pezzo {
+    position: relative;
+    right: auto;
+    top: auto;
+    display: block;
+    margin-top: 18px;
+  }
+  .pezzo-olio {
+    width: 98%;
+    max-width: none;
+    margin-left: -15%;
+  }
+  .pezzo-freno {
+    width: 84%;
+    margin-top: -170px;
+    margin-left: 34%;
+    max-width: none;
+  }
+  .pezzo-pila {
+    width: 50%;
+    margin-top: 4px;
+    margin-left: 6%;
+  }
+}
+
+/* ── Come lavoriamo: la chiave passa sopra il bordo tra nero e cemento ─── */
+.chiave {
+  position: absolute;
+  z-index: 2;
+  top: -15vw;
+  right: -9vw;
+  width: 62vw;
+  max-width: 620px;
+  height: auto;
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .chiave {
+    top: -120px;
+    right: max(-60px, calc((100vw - 1328px) / 2 - 90px));
+  }
+}
+.stazione-num {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  font-size: 56px;
+  border-radius: var(--r-s);
+  padding-right: 4px;
+}
+/* il filo che unisce le stazioni: verticale sul telefono, orizzontale sul computer */
+.stazione::before {
+  content: "";
+  position: absolute;
+  left: 34px;
+  top: 72px;
+  bottom: 0;
+  width: 4px;
+  background: var(--gomma);
+}
+.stazione:last-child::before {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .stazione-num {
+    width: 96px;
+    height: 96px;
+    font-size: 76px;
+  }
+  .stazione::before {
+    left: 96px;
+    right: 0;
+    top: 46px;
+    bottom: auto;
+    width: auto;
+    height: 4px;
+  }
+}
+
+/* ── Storia: due foto sfalsate ─────────────────────────────────────────── */
+.storia-foto {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  row-gap: 20px;
+  align-items: start;
+}
+.storia-foto-a {
+  grid-column: 1 / span 9;
+}
+.storia-foto-b {
+  grid-column: 5 / span 8;
+}
+@media (min-width: 1024px) {
+  .storia-foto-a {
+    grid-column: 1 / span 10;
+  }
+  .storia-foto-b {
+    grid-column: 4 / span 9;
+  }
+}
+
+/* ── Auto sostitutiva: l'auto esce dal blocco rosso ───────────────────── */
+.auto {
+  display: block;
+  width: 112%;
+  max-width: none;
+  height: auto;
+  margin: 0 -8% 0 -4%;
+  transform: translateY(-34%);
+  margin-bottom: -15%;
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .sostitutiva {
+    padding-top: 56px;
+    min-height: 430px;
+  }
+  .auto {
+    position: absolute;
+    right: -70px;
+    top: -110px;
+    width: 58%;
+    margin: 0;
+    transform: none;
+  }
+}
+
+/* nei moduli il riepilogo fisso in basso sposta l'etichetta demo */
+@media (max-width: 1023px) {
+  body:has(.riepilogo-fisso) .badge-apex {
+    transform: translateY(-70px);
+  }
+}
+
+/* numero del passo nei moduli (sequenza vera) */
+.passo-num {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding-right: 2px;
+  border-radius: var(--r-s);
+  background: var(--gomma);
+  color: #fff;
+  font-size: 30px;
+}
+
+} /* fine @layer components */
