@@ -6,7 +6,7 @@ l'ordine e raccogli i timbri. Attività non reale: il footer e il badge "Demo ·
 
 | Pagina | Rotta | A cosa serve |
 | --- | --- | --- |
-| Home | `/` | Pizza che si compone da sola, 6 pizze di stagione, menu con filtri e allergeni, impasto (GSAP), zone di consegna con mappa, tessera, info e FAQ |
+| Home | `/` | La prima schermata è già l'ordine: pizza ritagliata, prezzo, "Aggiungi al cartone", frecce per cambiare pizza. Poi menu con filtri e allergeni, componi, zone di consegna, tessera, impasto, info e FAQ |
 | Componi | `/componi` | Configuratore: impasto → base → fino a 6 ingredienti → a crudo → nome sul cartone. `?pizza=<id>` parte da una pizza del menu, `?riga=<id>` modifica una pizza nel carrello |
 | Cassa | `/cassa` | 4 passi: asporto/consegna con verifica zona, orario a fasce da 15' (forno pieno = fascia spenta), dati con validazione, pagamento finto |
 | Ordine | `/ordine/[id]` | Tracking con il cartone che avanza (circa 60 s fino a "Consegnato", più "Avanza (demo)") |
@@ -23,18 +23,17 @@ l'ordine e raccogli i timbri. Attività non reale: il footer e il badge "Demo ·
   `ordini.ts` (fasi del tracking), `store.ts` (Zustand + localStorage, chiave `tondo-demo`).
 - **Test**: `src/lib/__test__/logica.test.ts` (`npm test`): prezzi al centesimo, limite, sconti,
   consegna, zone, fasce, timbri, codici, tracking, 400 proposte del pizzaiolo.
-- **Pizza disegnata**: `src/components/pizza/` (SVG piatti con grana, posizioni casuali ma stabili
-  per ingrediente, caduta con rimbalzo in Framer Motion).
+- **Pizza disegnata**: `src/components/pizza/` (SVG, solo nel configuratore). Le foto ritagliate della home stanno in
+  `public/img/ritagli/` e si dichiarano in `src/data/foto.ts` (prompt in `CREDITS.md`).
 - Occupazione del forno finta ma stabile (hash di data e fascia): le 20:30 sono sempre piene,
   nel weekend anche 20:15 e 21:00.
 
 ## Regole
 
-- Font: SOLO Unbounded (titoli) e Onest (tutto il resto), via `next/font`.
-- Colori: pistacchio #A8C66C, pesca #F7B7A3, oltremare #2B3FBF, pomodoro #E5482F, crema #FFF6E9,
-  nero #1A1A1A. Testo piccolo rosso: `pomodoro-testo` #B8321C (il pomodoro pieno non passa il
-  contrasto). Ogni sezione ha il suo fondo, stacchi netti.
-- Vietati: gradienti viola-blu, glassmorphism, emoji come icone, recensioni o stelline, foto stock,
+- Aspetto "corriere della pizza" (dicembre 2026). Font: SOLO Barlow Condensed 800 corsivo (titoli) e Onest, via `next/font`.
+- Colori: giallo #FFCB1F, nero #141414, cartone #C9A26E, carta #FFFDF6; rosso piccolo #B02A16. Il colore del cibo arriva
+  solo dalle foto. Sulla barra nera del ritiro, in basso a sinistra, resta libero il posto del badge Demo.
+- Vietati: gradienti viola-blu, glassmorphism, emoji come icone, recensioni o stelline,
   frasi fatte. Allergeni sempre chiari ("La cucina non è certificata per celiaci").
 - Classi CSS proprie dentro `@layer components` in `globals.css`, altrimenti battono le utility Tailwind.
 - Animazioni solo transform/opacity, `prefers-reduced-motion` rispettato. GSAP caricato in differita.

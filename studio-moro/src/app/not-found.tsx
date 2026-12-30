@@ -5,7 +5,7 @@ import { Piede } from "@/components/Piede";
 import { BottonePrenota } from "@/components/Prossimo";
 import { CassettoPigro } from "@/components/Apex";
 
-export const metadata: Metadata = { title: "Pagina non trovata · Moro & Associati" };
+export const metadata: Metadata = { title: "Pagina non trovata · Studio Dentistico Maffei" };
 
 export default function NonTrovata() {
   return (

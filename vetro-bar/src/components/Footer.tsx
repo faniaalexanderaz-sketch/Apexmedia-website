@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { LOCALE } from "@data/locale";
-import { Logo } from "./Logo";
 
 const SOCIAL = ["Instagram", "TikTok", "Spotify"];
 
@@ -24,9 +23,7 @@ export function Footer() {
 
   return (
     <footer className="piede">
-      <div className="piede-logo">
-        <Logo id="lgp" />
-      </div>
+      <p className="piede-marchio" aria-hidden="true">Vetro</p>
       <div className="piede-news">
         <h2 className="piede-titolo">Ti scriviamo solo quando c&apos;è una serata che merita</h2>
         {fatto ? (
@@ -48,7 +45,7 @@ export function Footer() {
                 aria-describedby={errore ? "news-errore" : undefined}
                 placeholder="nome@esempio.it"
               />
-              <button type="submit" className="btn btn-primario">Iscrivimi</button>
+              <button type="submit" className="btn btn-linea">Iscrivimi</button>
             </div>
             {errore && <p className="errore" id="news-errore">{errore}</p>}
           </form>
@@ -74,7 +71,7 @@ export function Footer() {
         <p className="piede-avviso" role="status">{avviso}</p>
       </div>
       <p className="piede-disclaimer">
-        Sito dimostrativo realizzato da <a href={LOCALE.apex} target="_blank" rel="noopener">Apex Media</a>. Attività non reale: nomi, DJ, prezzi e indirizzo sono inventati. Foto da Unsplash.
+        Sito dimostrativo realizzato da <a href={LOCALE.apex} target="_blank" rel="noopener">Apex Media</a>. Attività non reale: nomi, DJ, prezzi e indirizzo sono inventati. Foto degli ambienti da Unsplash, bicchieri e cornetto generati con l&apos;AI.
       </p>
     </footer>
   );

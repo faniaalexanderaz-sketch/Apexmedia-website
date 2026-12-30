@@ -7,9 +7,8 @@ import { LOCALE } from "@data/locale";
 import { GIORNI_BREVI } from "@data/orari";
 import { SERVIZI, servizio } from "@data/servizi";
 import { codice, fileCalendario, prossimiGiorni, prossimoPosto, slot, type Prenotazione, type Scelta } from "@/lib/agenda";
-import { getLenis } from "@/lib/gsap";
 import { dataLunga, hhmm } from "@/lib/tempo";
-import { Freccia } from "../Lettere";
+import { Freccia } from "../Riga";
 import { useStato } from "../Stato";
 
 const PASSI = ["Servizio", "Barbiere", "Quando", "Chi sei", "Riepilogo"];
@@ -26,7 +25,7 @@ function controlla(nome: string, telefono: string): Errori {
   return e;
 }
 
-/** Prenotazione a schermo intero, nero: cinque passi grandi, poi la conferma con il file .ics. */
+/** Prenotazione a schermo intero, stesso foglio del manifesto: cinque passi grandi, poi la conferma con il file .ics. */
 export default function Prenota() {
   const { aperto, chiudi, preimpostato, ora, mie, aggiungi } = useStato();
   const [passo, setPasso] = useState(1);
@@ -78,19 +77,17 @@ export default function Prenota() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [aperto, preimpostato]);
 
-  // Pagina dietro inerte, Lenis fermo, fuoco dentro il pannello e ritorno al bottone di partenza.
+  // Pagina dietro inerte e ferma, fuoco dentro il pannello e ritorno al bottone di partenza.
   useEffect(() => {
     const pagina = document.getElementById("contenuto");
     if (aperto) {
       prima.current = document.activeElement as HTMLElement;
       pagina?.setAttribute("inert", "");
       document.documentElement.classList.add("bloccato");
-      getLenis()?.stop();
       requestAnimationFrame(() => titoloPasso.current?.focus());
     } else {
       pagina?.removeAttribute("inert");
       document.documentElement.classList.remove("bloccato");
-      getLenis()?.start();
       prima.current?.focus?.();
     }
   }, [aperto]);
@@ -187,9 +184,9 @@ export default function Prenota() {
 
   return (
     <div className={`prenota${aperto ? " aperto" : ""}`} aria-hidden={!aperto} inert={!aperto}>
-      <div ref={pannello} className="prenota-pannello" role="dialog" aria-modal="true" aria-labelledby="prenota-titolo" data-lenis-prevent="">
-        <div className="prenota-barra mono">
-          <span>{passo <= 5 ? <span className="tab">Prenotazione — {String(passo).padStart(2, "0")}/05</span> : "Prenotazione confermata"}</span>
+      <div ref={pannello} className="prenota-pannello" role="dialog" aria-modal="true" aria-labelledby="prenota-titolo">
+        <div className="prenota-barra">
+          <span>{passo <= 5 ? `Prenotazione, passo ${passo} di 5` : "Prenotazione confermata"}</span>
           <button type="button" className="prenota-chiudi" onClick={chiudi} aria-label="Chiudi la prenotazione">
             Chiudi
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -206,7 +203,6 @@ export default function Prenota() {
         <div className="prenota-corpo">
           <div className="prenota-contenuto" key={passo}>
             <h2 id="prenota-titolo" className="prenota-titolo" tabIndex={-1} ref={titoloPasso}>
-              {passo <= 5 && <span className="prenota-titolo-n mono tab">{String(passo).padStart(2, "0")}</span>}
               {etichetta}
             </h2>
 
@@ -221,7 +217,7 @@ export default function Prenota() {
                       {s.nome}
                       <small>{s.dettaglio}</small>
                     </span>
-                    <span className="scelta-cifre mono tab">
+                    <span className="scelta-cifre tab">
                       <span>{s.durata} min</span>
                       <strong>{s.prezzo} €</strong>
                     </span>
@@ -259,13 +255,13 @@ export default function Prenota() {
                         {b.nome}
                         <small>{b.sotto}</small>
                       </span>
-                      <span className="scelta-cifre mono tab">
+                      <span className="scelta-cifre tab">
                         <span>primo posto</span>
                         <strong>{p ? p.testo : "pieno"}</strong>
                       </span>
                       {b.foto && (
                         <span className="scelta-volto" aria-hidden="true">
-                          <Image src={b.foto} alt="" width={96} height={120} quality={55} />
+                          <Image src={b.foto} alt="" width={120} height={176} sizes="96px" quality={55} />
                         </span>
                       )}
                     </label>
@@ -298,9 +294,9 @@ export default function Prenota() {
                           setInizio(null);
                         }}
                       >
-                        <span className="mono">{g.data === ora.data ? "oggi" : GIORNI_BREVI[g.giorno]}</span>
+                        <span >{g.data === ora.data ? "oggi" : GIORNI_BREVI[g.giorno]}</span>
                         <strong className="tab">{Number(gg)}</strong>
-                        <span className="mono">{g.chiuso ? "chiuso" : n === 0 ? "pieno" : `${n} posti`}</span>
+                        <span >{g.chiuso ? "chiuso" : n === 0 ? "pieno" : `${n} posti`}</span>
                       </button>
                     );
                   })}
@@ -317,7 +313,7 @@ export default function Prenota() {
                       if (!qui.length) return null;
                       return (
                         <div key={f.nome} className="fascia-ore" role="radiogroup" aria-label={`${f.nome}, ${dataLunga(dataEff)}`}>
-                          <p className="mono">{f.nome}</p>
+                          <p >{f.nome}</p>
                           <div className="ore">
                             {qui.map((s) => (
                               <button
@@ -325,7 +321,7 @@ export default function Prenota() {
                                 type="button"
                                 role="radio"
                                 aria-checked={inizioEff === s.inizio && data === dataEff}
-                                className={`ora mono tab${inizioEff === s.inizio ? " ora-si" : ""}`}
+                                className={`ora tab${inizioEff === s.inizio ? " ora-si" : ""}`}
                                 onClick={() => {
                                   setData(dataEff);
                                   setInizio(s.inizio);
@@ -345,7 +341,7 @@ export default function Prenota() {
                     Nessun orario libero per {durata} minuti nei prossimi 14 giorni. Prova con meno servizi o con «Il primo libero», oppure chiamaci al {LOCALE.telefono}.
                   </p>
                 )}
-                <p className="prenota-nota mono">Gli orari che mancano sono già presi. Domenica e lunedì siamo chiusi.</p>
+                <p className="prenota-nota">Gli orari che mancano sono già presi. Domenica e lunedì siamo chiusi.</p>
               </div>
             )}
 
@@ -382,7 +378,7 @@ export default function Prenota() {
                   <Riga nome="A nome di" valore={`${nome.trim()} · ${telefono.trim()}`} cambia={() => vaiA(4)} />
                   {note.trim() && <Riga nome="Note" valore={note.trim()} cambia={() => vaiA(4)} />}
                 </dl>
-                <p className="prenota-nota mono">Si paga in bottega. Se arrivi con più di 10 minuti di ritardo, accorciamo il servizio.</p>
+                <p className="prenota-nota">Si paga in bottega. Se arrivi con più di 10 minuti di ritardo, accorciamo il servizio.</p>
               </div>
             )}
 
@@ -395,7 +391,7 @@ export default function Prenota() {
                     {hhmm(confermata.inizio)}–{hhmm(confermata.inizio + confermata.durata)}
                   </span>
                 </p>
-                <dl className="conferma-dati mono">
+                <dl className="conferma-dati">
                   <div>
                     <dt>Cosa</dt>
                     <dd>{confermata.servizi.map((id) => servizio(id)!.nome).join(" + ")}</dd>
@@ -425,11 +421,11 @@ export default function Prenota() {
                   </button>
                 </div>
                 {notaSposta && (
-                  <p className="prenota-nota mono" role="status">
+                  <p className="prenota-nota" role="status">
                     Nel sito vero qui apri la prenotazione e la sposti o la cancelli, senza telefonare.
                   </p>
                 )}
-                <p className="prenota-nota mono">Demo: nessuna prenotazione è stata inviata. L&apos;orario risulta occupato solo su questo dispositivo.</p>
+                <p className="prenota-nota">Demo: nessuna prenotazione è stata inviata. L&apos;orario risulta occupato solo su questo dispositivo.</p>
               </div>
             )}
           </div>
@@ -437,7 +433,7 @@ export default function Prenota() {
 
         {passo <= 5 && (
           <div className="prenota-piede">
-            <p className="totale mono tab" aria-live="polite">
+            <p className="totale tab" aria-live="polite">
               {servizi.length ? (
                 <>
                   <span>{durata} min</span>
@@ -472,11 +468,11 @@ export default function Prenota() {
 function Riga({ nome, valore, cambia }: { nome: string; valore: string; cambia?: () => void }) {
   return (
     <div className="riga-riepilogo">
-      <dt className="mono">{nome}</dt>
+      <dt >{nome}</dt>
       <dd>
         <span>{valore}</span>
         {cambia && (
-          <button type="button" className="link-cambia mono" onClick={cambia}>
+          <button type="button" className="link-cambia" onClick={cambia}>
             Cambia<span className="sr-only"> {nome.toLowerCase()}</span>
           </button>
         )}

@@ -78,7 +78,7 @@ export const useTondo = create<Stato>()(
           if (esiste) return { righe: s.righe.map((r) => (r === esiste ? { ...r, qta: r.qta + 1 } : r)) };
           return { righe: [...s.righe, { id: nuovoId(), tipo: "menu", voceId, qta: 1, note: "" }] };
         });
-        get().avvisa(`${v.nome} nel carrello`);
+        get().avvisa(`${v.nome} nel cartone`);
       },
 
       salvaPizza: (pizza, rigaId) => {

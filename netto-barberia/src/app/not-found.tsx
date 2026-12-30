@@ -7,13 +7,10 @@ export default function NonTrovata() {
       <Link href="/" aria-label="Netto Barberia, torna alla home">
         <Logo />
       </Link>
-      <p className="meta">Errore 404</p>
       <h1 className="vuota-titolo">
-        Questa pagina
-        <br />
-        <em>non ha prenotato.</em>
+        Questa pagina non c&apos;è.
       </h1>
-      <p>L&apos;indirizzo non esiste, o lo abbiamo spostato. La poltrona invece è sempre lì.</p>
+      <p>L&apos;indirizzo è sbagliato o la pagina è stata spostata.</p>
       <Link href="/#prenota" className="bottone">
         Prenota un posto <span aria-hidden="true">→</span>
       </Link>

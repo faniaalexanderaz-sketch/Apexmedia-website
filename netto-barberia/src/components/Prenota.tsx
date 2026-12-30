@@ -6,9 +6,10 @@ import { BARBIERI, barbiere as trovaBarbiere } from "@data/barbieri";
 import { GIORNI_BREVI, MESI } from "@data/orari";
 import { LOCALE } from "@data/locale";
 import { codice, fileCalendario, prossimiGiorni, prossimoPosto, slot, type IdBarbiere, type Prenotazione, type Scelta } from "@/lib/agenda";
+import { movimentoRidotto } from "@/lib/gsap";
 import { dataLunga, hhmm, quando } from "@/lib/tempo";
 import { useStato } from "./Stato";
-import { Rotella } from "./Rotella";
+import { Oggetto } from "./Oggetto";
 
 const PASSI = ["Servizio", "Barbiere", "Giorno e ora", "I tuoi dati"];
 
@@ -50,10 +51,14 @@ export function Prenota() {
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [preset]);
 
-  // Il fuoco va sul titolo del passo, senza far saltare la pagina.
+  // Il fuoco va sul titolo del passo, la pagina si sposta solo se serve.
   useEffect(() => {
     if (!toccato.current) return;
-    titolo.current?.focus({ preventScroll: true });
+    const t = titolo.current;
+    if (!t) return;
+    t.focus({ preventScroll: true });
+    // Dopo un elenco lungo o il modulo il titolo nuovo può restare sopra lo schermo.
+    if (t.getBoundingClientRect().top < 0) t.scrollIntoView({ behavior: movimentoRidotto() ? "auto" : "smooth", block: "start" });
   }, [passo, fatta]);
 
   const giorni = useMemo(() => (ora ? prossimiGiorni(ora) : []), [ora]);
@@ -76,7 +81,8 @@ export function Prenota() {
   const scegliServizio = (id: string) => {
     setServizioId(id);
     setInizio(null);
-    vai(2);
+    // Chi arriva da "Prenota con Matteo" ha già scelto il barbiere.
+    vai(scelta ? 3 : 2);
   };
   const scegliBarbiere = (s: Scelta) => {
     setScelta(s);
@@ -144,22 +150,31 @@ export function Prenota() {
 
   const nomeScelta = scelta === "primo" ? "Il primo libero" : scelta ? trovaBarbiere(scelta)?.nome : null;
 
+  // Il riepilogo cresce con le scelte fatte.
+  const voci = [
+    servizio && ["Servizio", servizio.nome],
+    servizio && nomeScelta && ["Con", chi && inizio !== null ? trovaBarbiere(chi)?.nome : nomeScelta],
+    dataEff && inizio !== null && ["Quando", `${dataLunga(dataEff)}, ${hhmm(inizio)}`],
+    servizio && ["Totale", `${servizio.prezzo} €, ${servizio.durata} minuti`],
+  ].filter((v): v is [string, string] => !!v);
+
+  const riga = servizio && (
+    <p className="scelto">
+      {[servizio.nome, `${servizio.prezzo} €`, passo > 2 && nomeScelta, passo > 3 && dataEff && inizio !== null && `${quando(dataEff, ora!.data)} alle ${hhmm(inizio)}`]
+        .filter(Boolean)
+        .join(" · ")}
+    </p>
+  );
+
   return (
     <section id="prenota" className="sezione prenota" aria-labelledby="prenota-titolo">
-      <div className="griglia">
-        <header className="sezione-testa">
-          <p className="meta">05 — Prenota</p>
-          <h2 id="prenota-titolo" className="titolo-sezione" data-righe>
-            <span className="riga">
-              <span>Scegli l&apos;ora.</span>
-            </span>
-            <span className="riga">
-              <span>
-                <em>Il posto è tuo.</em>
-              </span>
-            </span>
+      <Oggetto nome="pettine" gira={7} sizes="(max-width: 899px) 88vw, 46vw" />
+      <div className="dentro">
+        <header className="prenota-testa">
+          <h2 id="prenota-titolo" className="titolo">
+            Prenota
           </h2>
-          <p className="sezione-nota">Quattro passaggi, circa trenta secondi. Vedi solo gli orari davvero liberi.</p>
+          <p className="sotto">Vedi solo gli orari liberi, calcolati sulla durata del servizio. Non si paga niente adesso.</p>
         </header>
 
         <div className="modulo">
@@ -174,7 +189,7 @@ export function Prenota() {
                       <button type="button" onClick={() => vai(n)}>
                         <span className="modulo-passo-num">{n}</span>
                         <span>{p}</span>
-                        <span className="meta modulo-cambia">cambia</span>
+                        <span className="modulo-cambia">cambia</span>
                       </button>
                     ) : (
                       <span className="modulo-passo-voce">
@@ -187,47 +202,28 @@ export function Prenota() {
               })}
             </ol>
             <dl className="riepilogo">
-              <div>
-                <dt>Servizio</dt>
-                <dd>{servizio?.nome ?? "—"}</dd>
-              </div>
-              <div>
-                <dt>Con</dt>
-                <dd>{chi && inizio !== null ? trovaBarbiere(chi)?.nome : (nomeScelta ?? "—")}</dd>
-              </div>
-              <div>
-                <dt>Quando</dt>
-                <dd>{dataEff && inizio !== null ? `${dataLunga(dataEff)}, ${hhmm(inizio)}` : "—"}</dd>
-              </div>
-              <div className="riepilogo-totale">
-                <dt>Totale</dt>
-                <dd>
-                  {servizio ? (
-                    <>
-                      <Rotella testo={String(servizio.prezzo)} /> € · {servizio.durata} min
-                    </>
-                  ) : (
-                    "—"
-                  )}
-                </dd>
-              </div>
+              {voci.map(([nome, valore]) => (
+                <div key={nome}>
+                  <dt>{nome}</dt>
+                  <dd>{valore}</dd>
+                </div>
+              ))}
             </dl>
           </aside>
 
           <div className="modulo-corpo" aria-live="polite">
             {fatta ? (
               <div className="pannello" key="fatta">
-                <h3 ref={titolo} tabIndex={-1} className="pannello-titolo fatto-titolo">
-                  Fatto, {fatta.nome}.<br />
-                  <em>Ti aspettiamo.</em>
+                <h3 ref={titolo} tabIndex={-1} className="pannello-titolo">
+                  Prenotato, {fatta.nome}
                 </h3>
                 <p className="fatto-quando">
                   {dataLunga(fatta.data)}, alle {hhmm(fatta.inizio)}, con {trovaBarbiere(fatta.barbiere)?.nome}. {trovaServizio(fatta.servizio)?.nome},{" "}
                   {fatta.durata} minuti, {fatta.prezzo} €.
                 </p>
                 <p className="fatto-codice">
-                  <span className="meta">Codice</span>
-                  <span className="mono">{fatta.codice}</span>
+                  <span className="piccolo">Codice</span>
+                  <b>{fatta.codice}</b>
                 </p>
                 <div className="fatto-azioni">
                   <button type="button" className="bottone" onClick={scaricaIcs}>
@@ -244,13 +240,11 @@ export function Prenota() {
                 <h3 ref={titolo} tabIndex={-1} className="pannello-titolo">
                   Cosa facciamo?
                 </h3>
-                <ul className="scelte" role="list">
+                <ul className="servizi" role="list">
                   {SERVIZI.map((s) => (
                     <li key={s.id}>
-                      <button type="button" className={servizioId === s.id ? "scelta scelta-su" : "scelta"} aria-pressed={servizioId === s.id} onClick={() => scegliServizio(s.id)}>
-                        <span className="scelta-nome">{s.nome}</span>
-                        <span className="scelta-meta">{s.durata} min</span>
-                        <span className="scelta-prezzo">{s.prezzo} €</span>
+                      <button type="button" className={servizioId === s.id ? "servizio servizio-su" : "servizio"} aria-pressed={servizioId === s.id} onClick={() => scegliServizio(s.id)}>
+                        {s.nome} <b>{s.prezzo} €</b>
                       </button>
                     </li>
                   ))}
@@ -261,6 +255,7 @@ export function Prenota() {
                 <h3 ref={titolo} tabIndex={-1} className="pannello-titolo">
                   Con chi?
                 </h3>
+                {riga}
                 <ul className="scelte" role="list">
                   {(["primo", ...BARBIERI.map((b) => b.id)] as Scelta[]).map((s) => {
                     const p = ora ? prossimoPosto(s, durata, mie, ora) : null;
@@ -270,7 +265,7 @@ export function Prenota() {
                         <button type="button" className={scelta === s ? "scelta scelta-su" : "scelta"} aria-pressed={scelta === s} onClick={() => scegliBarbiere(s)}>
                           <span className="scelta-nome">{b ? b.nome : "Il primo libero"}</span>
                           <span className="scelta-meta">{b ? `${b.mano.toLowerCase()} · dal ${b.dal}` : "Luca o Matteo"}</span>
-                          <span className="scelta-prezzo scelta-ora">{p ? `${p.quando} ${hhmm(p.inizio)}` : "—"}</span>
+                          <span className="scelta-prezzo scelta-ora">{p ? `${p.quando} ${hhmm(p.inizio)}` : "da scegliere"}</span>
                         </button>
                       </li>
                     );
@@ -282,6 +277,7 @@ export function Prenota() {
                 <h3 ref={titolo} tabIndex={-1} className="pannello-titolo">
                   Quando?
                 </h3>
+                {riga}
                 <div className="giorni" role="group" aria-label="Giorno">
                   {giorni.map((g) => {
                     const n = postiPerGiorno.get(g.data) ?? 0;
@@ -318,7 +314,7 @@ export function Prenota() {
                       if (!qui.length) return null;
                       return (
                         <div key={f.nome} className="fascia">
-                          <p className="meta">
+                          <p className="piccolo">
                             {f.nome} · {quando(dataEff, ora!.data)}
                           </p>
                           <div className="orari">
@@ -345,6 +341,7 @@ export function Prenota() {
                 <h3 ref={titolo} tabIndex={-1} className="pannello-titolo">
                   Come ti chiami?
                 </h3>
+                {riga}
                 <div className="campi">
                   <Campo id="campo-nome" etichetta="Nome" valore={nome} cambia={setNome} errore={errori.nome} completamento="given-name" />
                   <Campo id="campo-telefono" etichetta="Telefono" valore={telefono} cambia={setTelefono} errore={errori.telefono} completamento="tel" tipo="tel" />
@@ -354,7 +351,7 @@ export function Prenota() {
                   <button type="submit" className="bottone">
                     Conferma la prenotazione
                   </button>
-                  <p className="meta">Nessun pagamento online: paghi in bottega.</p>
+                  <p className="piccolo">Paghi in bottega, dopo il servizio.</p>
                 </div>
               </form>
             )}

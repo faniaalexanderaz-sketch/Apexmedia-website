@@ -1,28 +1,18 @@
+import Image from "next/image";
 import { AMBIENTI } from "@data/foto";
 import { TESTI } from "@data/testi";
-import { D } from "./Doppio";
-import { FotoDoppia } from "./Foto";
 
-/** Galleria orizzontale: su schermi grandi e piccoli GSAP la blocca e la fa scorrere di lato (vedi Movimento). */
+/** Lo spazio, di giorno: quattro foto in una fila che scorre da sola sul telefono, a mosaico sul computer. */
 export function Spazio() {
   return (
-    <section className="spazio" id="spazio" aria-labelledby="spazio-titolo">
-      <div className="spazio-pista" data-spazio-pista>
-        <div className="spazio-intro">
-          <p className="occhiello"><D v={TESTI.spazio.occhiello} /></p>
-          <h2 id="spazio-titolo" className="titolo titolo-sezione" data-righe>
-            <D v={TESTI.spazio.titolo} />
-          </h2>
-          <p className="spazio-nota">
-            <D v={{ giorno: "Accendi la notte con l'interruttore in alto: le stesse stanze, dopo le 23.", notte: "Spegni la notte con l'interruttore in alto: le stesse stanze, alle 9 del mattino." }} />
-          </p>
-        </div>
-        {AMBIENTI.map((a, i) => (
-          <figure className={`ambiente ambiente-${i + 1}`} key={a.id}>
-            <FotoDoppia foto={a.foto} sizes="(max-width: 760px) 84vw, 52vw" className="ambiente-foto" />
+    <section className="spazio g" id="spazio" aria-labelledby="spazio-titolo">
+      <h2 id="spazio-titolo" className="titolo-sezione">{TESTI.spazio.titolo.giorno}</h2>
+      <div className="spazio-fila" tabIndex={0} role="group" aria-label="Le stanze di Vetro, scorri di lato">
+        {AMBIENTI.map((a) => (
+          <figure className={`ambiente ambiente-${a.id}`} key={a.id}>
+            <Image src={a.foto.giorno.src} alt={a.foto.giorno.alt} width={1400} height={1050} sizes="(max-width: 899px) 82vw, 50vw" quality={62} />
             <figcaption>
-              <span className="ambiente-nome titolo">{a.nome}</span>
-              <span className="ambiente-testo"><D v={a.didascalia} /></span>
+              <b>{a.nome}.</b> {a.didascalia.giorno}
             </figcaption>
           </figure>
         ))}

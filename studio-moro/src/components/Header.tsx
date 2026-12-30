@@ -10,8 +10,8 @@ import { useStato } from "./Stato";
 const VOCI = [
   { href: "/#prezzi", t: "Prezzi e rate" },
   { href: "/#trattamenti", t: "Trattamenti" },
-  { href: "/#persone", t: "Chi c'è" },
-  { href: "/#studio", t: "Studio e orari" },
+  { href: "/#persone", t: "Lo staff" },
+  { href: "/#studio", t: "Dove siamo" },
   { href: "/#domande", t: "Domande" },
 ];
 
@@ -40,8 +40,8 @@ export function Header() {
         Vai al contenuto
       </a>
       <div className="gabbia testata-riga">
-        <Link className="marchio" href="/" aria-label="Moro & Associati, studio dentistico ad Alessandria: torna all'inizio">
-          <Marchio />
+        <Link className="marchio" href="/" aria-label="Studio Dentistico Maffei: torna all'inizio">
+          <Marchio sigla />
         </Link>
         <nav className="nav" aria-label="Sezioni">
           {VOCI.map((v) => (

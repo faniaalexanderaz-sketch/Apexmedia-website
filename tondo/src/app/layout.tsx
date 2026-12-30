@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Onest, Unbounded } from "next/font/google";
+import { Barlow_Condensed, Onest } from "next/font/google";
 import { Avviso } from "@/components/Avviso";
 import { BadgeApex } from "@/components/BadgeApex";
 import { Cassetto } from "@/components/Cassetto";
@@ -8,7 +8,7 @@ import { Provider } from "@/components/Provider";
 import { DatiStrutturati } from "@/components/DatiStrutturati";
 import "./globals.css";
 
-const unbounded = Unbounded({ subsets: ["latin"], variable: "--f-unbounded", display: "swap" });
+const barlow = Barlow_Condensed({ weight: ["800"], style: ["italic"], subsets: ["latin"], variable: "--f-barlow", display: "swap" });
 const onest = Onest({ subsets: ["latin"], variable: "--f-onest", display: "swap" });
 
 const URL_SITO = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tondo-pizza.vercel.app";
@@ -16,17 +16,17 @@ const URL_SITO = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tondo-pizza.vercel
 export const metadata: Metadata = {
   metadataBase: new URL(URL_SITO),
   title: {
-    default: "Tondo · Pizza contemporanea ad Alessandria · Asporto e consegna",
+    default: "Tondo · Pizza d'asporto ad Alessandria · Ordina qui",
     template: "%s · Tondo",
   },
   description:
-    "Impasto a 72 ore, ingredienti di stagione. Componi la tua pizza, ordina per asporto o consegna ad Alessandria e segui il cartone fino a casa. Consegna gratis sopra i 30 €.",
+    "Pizza d'asporto e a domicilio ad Alessandria. Scegli dal menu o componi la tua, paghi al ritiro o alla consegna e segui il cartone fino a casa. Consegna gratis sopra i 30 €.",
   applicationName: "Tondo",
   openGraph: {
     type: "website",
     locale: "it_IT",
     siteName: "Tondo",
-    title: "Tondo · La tua pizza, come la vuoi tu",
+    title: "Tondo · Pizza d'asporto ad Alessandria",
     description: "Componi la pizza, ordina e segui il cartone fino a casa. Alessandria, da martedì a domenica.",
   },
   twitter: { card: "summary_large_image" },
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F7B7A3",
+  themeColor: "#FFCB1F",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -45,7 +45,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="it" className={`${unbounded.variable} ${onest.variable}`}>
+    <html lang="it" className={`${barlow.variable} ${onest.variable}`}>
       <body>
         <Provider />
         <Header />

@@ -7,12 +7,12 @@ import { oraRoma, type Ora } from "./tempo";
 export type Modo = "giorno" | "notte";
 
 export const COLORI_MODO: Record<Modo, { sfondo: string; bordo: string }> = {
-  giorno: { sfondo: "#F6EFE4", bordo: "#C65D3B" },
-  notte: { sfondo: "#0B0B12", bordo: "#FF2E88" },
+  giorno: { sfondo: "#EEF1EA", bordo: "#F0641E" },
+  notte: { sfondo: "#0B1F19", bordo: "#F2A93B" },
 };
 
 /** Script che gira prima del primo disegno: sceglie la modalità senza lampi. */
-export const SCRIPT_MODO = `(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search).get('modo'),s=sessionStorage.getItem('vetro-modo'),m=(q==='notte'||q==='giorno')?q:s;if(m!=='notte'&&m!=='giorno'){var h=+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',hour:'2-digit',hourCycle:'h23'}).format(new Date());m=(h>=7&&h<21)?'giorno':'notte'}d.dataset.modo=m;var t=document.querySelector('meta[name=theme-color]');if(t)t.setAttribute('content',m==='notte'?'#0B0B12':'#F6EFE4')}catch(e){}})();`;
+export const SCRIPT_MODO = `(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search).get('modo'),s=sessionStorage.getItem('vetro-modo'),m=(q==='notte'||q==='giorno')?q:s;if(m!=='notte'&&m!=='giorno'){var h=+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',hour:'2-digit',hourCycle:'h23'}).format(new Date());m=(h>=7&&h<21)?'giorno':'notte'}d.dataset.modo=m;var t=document.querySelector('meta[name=theme-color]');if(t)t.setAttribute('content',m==='notte'?'#0B1F19':'#EEF1EA')}catch(e){}})();`;
 
 const leggi = (): Modo => (document.documentElement.dataset.modo === "notte" ? "notte" : "giorno");
 
@@ -38,10 +38,11 @@ function applica(m: Modo) {
 let inCorso = false;
 
 /**
- * Il cambio Giorno/Notte: un'onda circolare parte dall'interruttore e copre la pagina,
- * sotto l'onda cambia tutto, poi l'onda si dissolve e i titoli rientrano. Circa 1 secondo.
+ * Il cambio Giorno/Notte: una tendina del colore nuovo sale dal basso e copre la pagina, sotto la tendina
+ * cambia tutto, poi la tendina esce in alto. Bicchiere e disco dell'apertura rientrano da soli (animazione
+ * CSS che riparte quando diventano visibili). Solo transform, circa 1 secondo.
  */
-export async function cambiaModo(nuovo: Modo, da?: { x: number; y: number }) {
+export async function cambiaModo(nuovo: Modo) {
   if (inCorso || nuovo === leggi()) return;
   if (movimentoRidotto()) {
     applica(nuovo);
@@ -50,33 +51,26 @@ export async function cambiaModo(nuovo: Modo, da?: { x: number; y: number }) {
   }
   inCorso = true;
   const { gsap } = await caricaGsap();
-  const x = da?.x ?? window.innerWidth - 60;
-  const y = da?.y ?? 40;
-  const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 40;
 
-  const onda = document.createElement("div");
-  onda.className = "onda";
-  onda.setAttribute("aria-hidden", "true");
-  onda.style.cssText = `left:${x - r}px;top:${y - r}px;width:${r * 2}px;height:${r * 2}px;--onda-sfondo:${COLORI_MODO[nuovo].sfondo};--onda-bordo:${COLORI_MODO[nuovo].bordo}`;
-  onda.innerHTML = '<span class="onda-pieno"></span><span class="onda-anello"></span><span class="onda-anello onda-anello-2"></span>';
-  document.body.appendChild(onda);
-  const pieno = onda.querySelector(".onda-pieno")!;
-  const anelli = onda.querySelectorAll(".onda-anello");
+  const tendina = document.createElement("div");
+  tendina.className = "tendina";
+  tendina.setAttribute("aria-hidden", "true");
+  tendina.style.cssText = `--tendina-sfondo:${COLORI_MODO[nuovo].sfondo};--tendina-bordo:${COLORI_MODO[nuovo].bordo}`;
+  document.body.appendChild(tendina);
 
-  const tl = gsap.timeline({
-    onComplete: () => {
-      onda.remove();
-      inCorso = false;
-    },
-  });
-  tl.fromTo(anelli, { scale: 0, opacity: 1 }, { scale: 1.02, duration: 0.62, ease: "power2.in", stagger: 0.06 }, 0)
-    .fromTo(pieno, { scale: 0 }, { scale: 1, duration: 0.55, ease: "power2.in" }, 0.05)
+  gsap
+    .timeline({
+      onComplete: () => {
+        tendina.remove();
+        inCorso = false;
+      },
+    })
+    .fromTo(tendina, { yPercent: 104 }, { yPercent: 0, duration: 0.46, ease: "power3.inOut" })
     .add(() => {
       applica(nuovo);
       window.dispatchEvent(new CustomEvent("vetro:modo", { detail: { modo: nuovo } }));
-    }, 0.6)
-    .to(anelli, { opacity: 0, duration: 0.2 }, 0.6)
-    .to(pieno, { opacity: 0, duration: 0.4, ease: "power1.out" }, 0.66);
+    })
+    .to(tendina, { yPercent: -104, duration: 0.52, ease: "power3.inOut" }, "+=0.06");
 }
 
 // ---- Orologio di Alessandria condiviso: uno per i secondi, uno per i minuti ----

@@ -17,11 +17,11 @@ export function ics(p: Prenotazione, adesso = new Date()) {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Studio Moro e Associati//Prenotazioni demo//IT",
+    "PRODID:-//Studio Dentistico Maffei//Prenotazioni demo//IT",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    `UID:${p.codice}@studio-moro`,
+    `UID:${p.codice}@studio-maffei`,
     `DTSTAMP:${stampa(adesso)}`,
     `DTSTART:${stampa(da)}`,
     `DTEND:${stampa(a)}`,
@@ -43,7 +43,7 @@ export function scaricaIcs(p: Prenotazione) {
   const url = URL.createObjectURL(blob);
   const el = document.createElement("a");
   el.href = url;
-  el.download = `studio-moro-${p.codice}.ics`;
+  el.download = `studio-maffei-${p.codice}.ics`;
   document.body.appendChild(el);
   el.click();
   el.remove();

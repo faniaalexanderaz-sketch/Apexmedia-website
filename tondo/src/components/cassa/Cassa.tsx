@@ -151,15 +151,15 @@ export function Cassa() {
 
   if (righe.length === 0 && !invio) {
     return (
-      <div className="contenitore grid min-h-[60vh] place-items-center py-16 text-center">
+      <div className="contenitore min-h-[60vh] py-16">
         <div>
-          <h1 className="titolo titolo-l">La cassa è pronta, il carrello no.</h1>
-          <p className="mx-auto mt-4 max-w-[40ch] text-[var(--color-nero-2)]">Non c&apos;è niente da pagare. Componi una pizza o scegline una dal menu, poi torna qui.</p>
-          <div className="mt-6 flex flex-wrap justify-center gap-2">
-            <Link href="/componi" className="btn btn-blu">
+          <h1 className="titolo titolo-l">La cassa è pronta, il cartone è vuoto.</h1>
+          <p className="mt-4 max-w-[40ch] text-[var(--color-nero-2)]">Non c&apos;è niente da pagare. Componi una pizza o scegline una dal menu, poi torna qui.</p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            <Link href="/componi" className="btn btn-nero">
               Componi la tua
             </Link>
-            <Link href="/#menu" className="btn btn-crema">
+            <Link href="/#menu" className="btn btn-chiaro">
               Apri il menu
             </Link>
           </div>
@@ -183,8 +183,9 @@ export function Cassa() {
                 aria-current={i === passo ? "step" : undefined}
                 className="flex min-h-12 w-full flex-col justify-center items-start gap-1.5 text-left disabled:cursor-default"
               >
-                <span className={`h-2.5 w-full rounded-full ${i < passo ? "bg-[var(--color-pistacchio-scuro)]" : i === passo ? "bg-[var(--color-oltremare)]" : "bg-black/12"}`} aria-hidden="true" />
-                <span className={`text-[0.85rem] font-semibold ${i === passo ? "" : "text-[var(--color-nero-2)]"}`}>
+                <span className={`h-1.5 w-full ${i <= passo ? "bg-[var(--color-nero)]" : "bg-black/12"}`} aria-hidden="true" />
+                <span className={`text-[0.85rem] font-bold ${i === passo ? "" : "text-[var(--color-nero-2)]"}`}>
+                  <span className="prezzo mr-1">{i + 1}</span>
                   {i < passo && <IcoSpunta size={12} className="mr-1 inline" />}
                   {p}
                 </span>
@@ -222,14 +223,14 @@ export function Cassa() {
                     ).map(([id, nome, nota]) => (
                       <label
                         key={id}
-                        className={`flex min-h-[96px] cursor-pointer items-start gap-3 rounded-[22px] p-4 has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--color-oltremare)] ${modalita === id ? "bg-[var(--color-pesca)] ring-[3px] ring-[var(--color-nero)]" : "bg-white ring-2 ring-black/10 hover:ring-[var(--color-nero)]"}`}
+                        className={`flex min-h-[96px] cursor-pointer items-start gap-3 rounded-[4px] p-4 has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--color-nero)] ${modalita === id ? "bg-[var(--color-giallo)] ring-2 ring-[var(--color-nero)]" : "bg-white ring-2 ring-black/10 hover:ring-[var(--color-nero)]"}`}
                       >
                         <input type="radio" name="modalita" className="sr-only" checked={modalita === id} onChange={() => impostaModalita(id)} />
-                        <span className={`mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-full ring-2 ring-[var(--color-nero)] ${modalita === id ? "bg-[var(--color-nero)] text-[var(--color-crema)]" : "bg-white"}`} aria-hidden="true">
+                        <span className={`mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-[4px] ring-2 ring-[var(--color-nero)] ${modalita === id ? "bg-[var(--color-nero)] text-[var(--color-carta)]" : "bg-white"}`} aria-hidden="true">
                           {modalita === id && <IcoSpunta size={14} />}
                         </span>
                         <span>
-                          <span className="titolo-s block font-[family-name:var(--font-titolo)]">{nome}</span>
+                          <span className="titolo-s block">{nome}</span>
                           <span className="mt-1 block text-[0.92rem] text-[var(--color-nero-2)]">{nota}</span>
                         </span>
                       </label>
@@ -263,7 +264,7 @@ export function Cassa() {
                     </div>
                     <div id="cassa-zona-esito" aria-live="polite" className="mt-3">
                       {zona && esitoZona.stato !== "fuori" && esitoZona.stato !== "serve-quartiere" && (
-                        <p className="rounded-[18px] bg-[var(--color-pistacchio)]/45 p-4">
+                        <p className="border-l-[3px] border-[var(--color-nero)] pl-4">
                           <strong>
                             {quartiere === "Frazioni" ? "Frazioni" : quartiere} · zona {zona.nome}.
                           </strong>{" "}
@@ -277,7 +278,7 @@ export function Cassa() {
                       )}
                       {esitoZona.stato === "serve-quartiere" && <p className="font-semibold">15121 è tutta la città: scrivi il quartiere, es. Cristo o Pista.</p>}
                       {esitoZona.stato === "fuori" && (
-                        <p className="rounded-[18px] bg-white p-4 ring-2 ring-[var(--color-nero)]">
+                        <p className="border-l-[3px] border-[var(--color-pomodoro)] pl-4">
                           {esitoZona.testo}{" "}
                           <button type="button" className="font-semibold underline underline-offset-4" onClick={() => impostaModalita("asporto")}>
                             Passa all&apos;asporto
@@ -293,12 +294,12 @@ export function Cassa() {
             {passo === 1 && fasce && (
               <div>
                 {fasce.servizio.offset > 0 && (
-                  <p className="mb-4 rounded-[18px] bg-[var(--color-pesca)] p-4 font-semibold">
+                  <p className="mb-4 rounded-[4px] bg-[var(--color-giallo)] p-4 font-semibold">
                     Adesso il forno è spento. Ordini per {fasce.servizio.etichetta}: scegli l&apos;orario e ci pensiamo noi.
                   </p>
                 )}
                 {pizze > CAPIENZA_FORNO ? (
-                  <p className="rounded-[18px] bg-white p-4 ring-2 ring-[var(--color-nero)]">
+                  <p className="rounded-[4px] bg-white p-4 ring-2 ring-[var(--color-nero)]">
                     Più di {CAPIENZA_FORNO} pizze in un ordine solo: il forno non ce la fa in un quarto d&apos;ora. Chiamaci allo 0131 000 231 e lo organizziamo insieme.
                   </p>
                 ) : (
@@ -307,11 +308,11 @@ export function Cassa() {
                       {modalita === "consegna" ? "Quando arriva a casa" : "Quando passi a ritirarla"}, {fasce.servizio.offset === 0 ? "stasera" : fasce.servizio.etichetta}. Il forno fa {CAPIENZA_FORNO} pizze ogni quarto d&apos;ora.
                     </legend>
                     <label
-                      className={`flex min-h-[72px] cursor-pointer items-center gap-3 rounded-[22px] p-4 has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--color-oltremare)] ${orario.tipo === "asap" ? "bg-[var(--color-pesca)] ring-[3px] ring-[var(--color-nero)]" : "bg-white ring-2 ring-black/10"}`}
+                      className={`flex min-h-[72px] cursor-pointer items-center gap-3 rounded-[4px] p-4 has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--color-nero)] ${orario.tipo === "asap" ? "bg-[var(--color-giallo)] ring-2 ring-[var(--color-nero)]" : "bg-white ring-2 ring-black/10"}`}
                     >
                       <input type="radio" name="orario" className="sr-only" checked={orario.tipo === "asap"} onChange={() => setOrario({ tipo: "asap" })} />
-                      <span className="titolo-s font-[family-name:var(--font-titolo)]">Prima possibile</span>
-                      <span className="ml-auto text-right text-[0.95rem]">verso le {fasce.fasce[fasce.primaPossibile]?.etichetta}</span>
+                      <span className="titolo-s">Prima possibile</span>
+                      <span className="ml-auto text-right">verso le <span className="prezzo">{fasce.fasce[fasce.primaPossibile]?.etichetta}</span></span>
                     </label>
                     <p className="mt-6 mb-3 font-semibold">Oppure scegli una fascia</p>
                     <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
@@ -320,7 +321,7 @@ export function Cassa() {
                         return (
                           <label
                             key={f.minuti}
-                            className={`relative flex min-h-[64px] flex-col items-center justify-center rounded-[18px] px-1 text-center has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--color-oltremare)] ${f.piena ? "cursor-not-allowed bg-[repeating-linear-gradient(-45deg,#F6E7CF_0_6px,#FFF6E9_6px_12px)] text-[var(--color-nero-2)]" : scelta ? "cursor-pointer bg-[var(--color-nero)] text-[var(--color-crema)]" : "cursor-pointer bg-white ring-2 ring-black/10 hover:ring-[var(--color-nero)]"}`}
+                            className={`relative flex min-h-[64px] flex-col items-center justify-center rounded-[4px] px-1 text-center has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--color-nero)] ${f.piena ? "cursor-not-allowed bg-[var(--color-cartone-chiaro)] text-[var(--color-nero-2)]" : scelta ? "cursor-pointer bg-[var(--color-giallo)] ring-2 ring-[var(--color-nero)]" : "cursor-pointer bg-white ring-2 ring-black/10 hover:ring-[var(--color-nero)]"}`}
                           >
                             <input
                               type="radio"
@@ -331,7 +332,7 @@ export function Cassa() {
                               onChange={() => setOrario({ tipo: "fascia", minuti: f.minuti })}
                               aria-describedby={f.piena ? `pieno-${f.minuti}` : undefined}
                             />
-                            <span className={`font-[family-name:var(--font-titolo)] text-[1.05rem] font-bold ${f.piena ? "line-through decoration-2" : ""}`}>{f.etichetta}</span>
+                            <span className={`prezzo text-[1.1rem] ${f.piena ? "line-through decoration-2" : ""}`}>{f.etichetta}</span>
                             {f.piena ? (
                               <span id={`pieno-${f.minuti}`} className="text-[0.72rem] leading-tight font-semibold">
                                 Forno pieno a quest&apos;ora
@@ -408,10 +409,10 @@ export function Cassa() {
                     ).map(([id, nome, nota]) => (
                       <label
                         key={id}
-                        className={`flex min-h-[80px] cursor-pointer items-start gap-3 rounded-[22px] p-4 has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--color-oltremare)] ${pagamento === id ? "bg-[var(--color-pesca)] ring-[3px] ring-[var(--color-nero)]" : "bg-white ring-2 ring-black/10 hover:ring-[var(--color-nero)]"}`}
+                        className={`flex min-h-[80px] cursor-pointer items-start gap-3 rounded-[4px] p-4 has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--color-nero)] ${pagamento === id ? "bg-[var(--color-giallo)] ring-2 ring-[var(--color-nero)]" : "bg-white ring-2 ring-black/10 hover:ring-[var(--color-nero)]"}`}
                       >
                         <input type="radio" name="pagamento" className="sr-only" checked={pagamento === id} onChange={() => setPagamento(id)} />
-                        <span className={`mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-full ring-2 ring-[var(--color-nero)] ${pagamento === id ? "bg-[var(--color-nero)] text-[var(--color-crema)]" : "bg-white"}`} aria-hidden="true">
+                        <span className={`mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-[4px] ring-2 ring-[var(--color-nero)] ${pagamento === id ? "bg-[var(--color-nero)] text-[var(--color-carta)]" : "bg-white"}`} aria-hidden="true">
                           {pagamento === id && <IcoSpunta size={14} />}
                         </span>
                         <span>
@@ -422,7 +423,7 @@ export function Cassa() {
                     ))}
                   </div>
                 </fieldset>
-                <p className="mt-4 rounded-[18px] border-2 border-dashed border-[var(--color-nero)] p-4 font-semibold">
+                <p className="mt-5 border-l-[3px] border-[var(--color-nero)] pl-4 font-bold">
                   Demo: nessun pagamento. Non ti chiediamo dati della carta e l&apos;ordine non arriva a nessuna pizzeria.
                 </p>
               </div>
@@ -437,11 +438,11 @@ export function Cassa() {
             </button>
           )}
           {passo < 3 ? (
-            <button type="button" className="btn btn-blu ml-auto min-w-[200px]" onClick={avanti} aria-disabled={!passoValido && passo !== 2}>
+            <button type="button" className="btn btn-nero ml-auto min-w-[200px]" onClick={avanti} aria-disabled={!passoValido && passo !== 2}>
               Continua
             </button>
           ) : (
-            <button type="button" className="btn ml-auto min-h-[60px] min-w-[240px] bg-[var(--color-pomodoro)] text-[1.17rem] font-extrabold text-[var(--color-crema)] shadow-[0_5px_0_#a8301d]" onClick={confermaOrdine} disabled={invio}>
+            <button type="button" className="btn btn-nero ml-auto min-h-[60px] min-w-[240px] text-[1.55rem]" onClick={confermaOrdine} disabled={invio}>
               Conferma l&apos;ordine · {euro(t.totale)}
             </button>
           )}
@@ -453,7 +454,7 @@ export function Cassa() {
       </div>
 
       {/* ---------- Riepilogo nel cartone ---------- */}
-      <aside className="lg:sticky lg:top-28 lg:self-start" aria-labelledby="riepilogo-titolo">
+      <aside className="lg:sticky lg:top-24 lg:self-start" aria-labelledby="riepilogo-titolo">
         <Cartone
           titolo={
             <h2 id="riepilogo-titolo" className="titolo titolo-m">
@@ -461,10 +462,10 @@ export function Cassa() {
             </h2>
           }
         >
-          <ul className="mt-4 divide-y-2 divide-dashed divide-[var(--color-cartone-scuro)]">
+          <ul className="divide-y divide-black/20">
             {righe.map((r) => (
               <li key={r.id} className="flex gap-3 py-3">
-                <span className="titolo w-7 flex-none text-[1.05rem]">{r.qta}×</span>
+                <span className="prezzo w-7 flex-none leading-normal">{r.qta}×</span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold">{nomeRiga(r)}</span>
                   <span className="line-clamp-2 block text-[0.85rem] text-[var(--color-nero-2)]">
@@ -472,14 +473,14 @@ export function Cassa() {
                   </span>
                   {r.note && <span className="mt-0.5 block text-[0.85rem] font-semibold">Nota: {r.note}</span>}
                 </span>
-                <span className="font-semibold whitespace-nowrap">{euro(prezzoUnitario(r) * r.qta)}</span>
+                <span className="prezzo leading-normal whitespace-nowrap">{euro(prezzoUnitario(r) * r.qta)}</span>
               </li>
             ))}
           </ul>
 
           <div className="mt-3 border-t-2 border-[var(--color-nero)] pt-4">
             {codice ? (
-              <p className="flex items-center justify-between gap-2 rounded-2xl bg-[var(--color-pistacchio)]/50 p-3 text-[0.95rem]">
+              <p className="flex items-center justify-between gap-2 rounded-[4px] bg-[var(--color-giallo)] p-3 text-[0.95rem]">
                 <span>
                   <strong>Pizza gratis</strong> con {codice}
                 </span>
@@ -490,7 +491,7 @@ export function Cassa() {
             ) : (
               <div>
                 {codiciLiberi.length > 0 && (
-                  <button type="button" className="btn btn-blu btn-piccolo mb-3 w-full" onClick={() => applicaCodice(codiciLiberi[0].codice)}>
+                  <button type="button" className="btn btn-nero btn-piccolo mb-3 w-full" onClick={() => applicaCodice(codiciLiberi[0].codice)}>
                     Usa la tua pizza gratis ({codiciLiberi[0].codice})
                   </button>
                 )}
@@ -548,9 +549,9 @@ export function Cassa() {
                 <dd>{!zona ? "da calcolare" : t.consegna ? euro(t.consegna) : "Gratis"}</dd>
               </div>
             )}
-            <div className="flex items-baseline justify-between border-t-2 border-dashed border-[var(--color-cartone-scuro)] pt-2">
-              <dt className="titolo text-[1.15rem]">Totale</dt>
-              <dd className="titolo text-[1.6rem]">{euro(t.totale)}</dd>
+            <div className="flex items-baseline justify-between border-t-2 border-[var(--color-nero)] pt-2">
+              <dt className="titolo-s">Totale</dt>
+              <dd className="prezzo text-[1.7rem]">{euro(t.totale)}</dd>
             </div>
           </dl>
           {modalita === "consegna" && t.mancanoPerGratis > 0 && zona && (
@@ -559,7 +560,7 @@ export function Cassa() {
             </p>
           )}
           <p className="mt-3 text-[0.82rem] text-[var(--color-nero-2)]">
-            Allergie? Scrivile nelle note del carrello. La cucina non è certificata per celiaci.
+            Allergie? Scrivile nelle note del cartone. La cucina non è certificata per celiaci.
           </p>
         </Cartone>
       </aside>

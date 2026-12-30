@@ -1,15 +1,23 @@
-// Foto Unsplash (licenza Unsplash), ritagliate e compresse in public/img. Due set: Giorno e Notte.
+// Foto del sito. Ritagli (sfondo trasparente) in public/img/ritagli: generati con Higgsfield e scontornati,
+// prompt in CREDITS.md. Foto degli ambienti: Unsplash. Quelle di notte sono in bicromia verde bottiglia + ambra
+// (file *-verde.webp), così il viola delle luci da club non entra nel sito.
 export type Foto = { src: string; alt: string };
 export type FotoDoppia = { giorno: Foto; notte: Foto };
+export type Ritaglio = Foto & { w: number; h: number };
 
-export const FOTO_HERO: FotoDoppia = {
-  giorno: { src: "/img/giorno-hero.webp", alt: "Cappuccino con la foglia disegnata nella schiuma e un cornetto sul bancone di legno" },
-  notte: { src: "/img/notte-hero.webp", alt: "La mano del DJ sul mixer, nella luce viola e rossa della console" },
-};
+export const RITAGLI = {
+  cappuccino: { src: "/img/ritagli/cappuccino.webp", w: 1652, h: 1357, alt: "Cappuccino in tazza bianca con la foglia disegnata nella schiuma" },
+  cornetto: { src: "/img/ritagli/cornetto.webp", w: 1652, h: 1120, alt: "Cornetto sfogliato con zucchero a velo" },
+  insalatona: { src: "/img/ritagli/insalatona.webp", w: 1416, h: 1384, alt: "Insalatona vista dall'alto: pomodorini, avocado, ceci, cavolo viola, ravanello e zucca" },
+  spritz: { src: "/img/ritagli/spritz.webp", w: 960, h: 1652, alt: "Spritz nel calice con ghiaccio e mezza fetta d'arancia" },
+  negroni: { src: "/img/ritagli/negroni.webp", w: 1280, h: 1563, alt: "Negroni nel tumbler con un cubo di ghiaccio e scorza d'arancia" },
+  coppa: { src: "/img/ritagli/coppa.webp", w: 1163, h: 1652, alt: "Cocktail bianco con la schiuma in una coppa a stelo" },
+  highball: { src: "/img/ritagli/highball.webp", w: 825, h: 1652, alt: "Long drink rosa al pompelmo con rosmarino in un bicchiere alto" },
+} satisfies Record<string, Ritaglio>;
 
 export const FOTO_PRENOTA: FotoDoppia = {
   giorno: { src: "/img/giorno-aperitivo.webp", alt: "Due spritz visti dall'alto, con ghiaccio, rosmarino e arancia essiccata" },
-  notte: { src: "/img/notte-cocktail.webp", alt: "Una fila di cocktail sul bancone, davanti alle bottiglie illuminate" },
+  notte: { src: "/img/notte-cocktail-verde.webp", alt: "Una fila di cocktail sul bancone, davanti alle bottiglie" },
 };
 
 export type Ambiente = {
@@ -29,7 +37,7 @@ export const AMBIENTI: Ambiente[] = [
     },
     foto: {
       giorno: { src: "/img/giorno-bancone.webp", alt: "Cappuccino e giornale sul bancone vicino alla vetrina" },
-      notte: { src: "/img/notte-bancone.webp", alt: "Il barman versa un cocktail nel bicchiere, luce viola sul bancone" },
+      notte: { src: "/img/notte-bancone-verde.webp", alt: "Il barman versa un cocktail nel bicchiere sul bancone" },
     },
   },
   {
@@ -41,7 +49,7 @@ export const AMBIENTI: Ambiente[] = [
     },
     foto: {
       giorno: { src: "/img/giorno-cortile.webp", alt: "Cortile interno con tavoli di legno, piante e lampade di vimini" },
-      notte: { src: "/img/notte-cortile.webp", alt: "Una palla a specchi appesa tra le piante del cortile, di notte" },
+      notte: { src: "/img/notte-cortile-verde.webp", alt: "Una palla a specchi appesa tra le piante del cortile, di notte" },
     },
   },
   {
@@ -53,7 +61,7 @@ export const AMBIENTI: Ambiente[] = [
     },
     foto: {
       giorno: { src: "/img/giorno-sala.webp", alt: "La sala di giorno: bancone di marmo e sgabelli in fila" },
-      notte: { src: "/img/notte-pista.webp", alt: "La pista piena sotto le luci blu" },
+      notte: { src: "/img/notte-pista-verde.webp", alt: "La pista piena sotto le luci" },
     },
   },
   {
@@ -65,7 +73,7 @@ export const AMBIENTI: Ambiente[] = [
     },
     foto: {
       giorno: { src: "/img/giorno-console.webp", alt: "Lampadine a filamento accese sopra le mensole delle bottiglie" },
-      notte: { src: "/img/notte-console.webp", alt: "Il mixer del DJ illuminato di blu" },
+      notte: { src: "/img/notte-console-verde.webp", alt: "Il mixer del DJ con le luci accese" },
     },
   },
 ];

@@ -1,186 +1,151 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useState } from "react";
+import { fotoPizza } from "@/data/foto";
 import { CATEGORIE_MENU, MENU } from "@/data/menu";
-import type { CategoriaMenu } from "@/data/tipi";
+import type { CategoriaMenu, VoceMenu } from "@/data/tipi";
 import { euro } from "@/lib/soldi";
 import { useTondo } from "@/lib/store";
-import { IcoAllergene, IcoFoglia, IcoGoccia, IcoMatita, IcoPeperoncino, IcoPiu, NOMI_ALLERGENI } from "../Icone";
+import { IcoPiu, NOMI_ALLERGENI } from "../Icone";
 
 type Filtro = "vegetariana" | "senzaLattosio" | "piccante";
-const FILTRI: { id: Filtro; nome: string; Icona: typeof IcoFoglia }[] = [
-  { id: "vegetariana", nome: "Vegetariana", Icona: IcoFoglia },
-  { id: "senzaLattosio", nome: "Senza lattosio", Icona: IcoGoccia },
-  { id: "piccante", nome: "Piccante", Icona: IcoPeperoncino },
+const FILTRI: { id: Filtro; nome: string }[] = [
+  { id: "vegetariana", nome: "Vegetariane" },
+  { id: "senzaLattosio", nome: "Senza lattosio" },
+  { id: "piccante", nome: "Piccanti" },
 ];
+
+/** Prima le pizze (stagione, poi classiche), poi il resto: due colonne sul computer. */
+const COLONNE: CategoriaMenu[][] = [
+  ["stagione", "classiche"],
+  ["fritti", "dolci", "bevande"],
+];
+const NOME = Object.fromEntries(CATEGORIE_MENU.map((c) => [c.id, c.nome])) as Record<CategoriaMenu, string>;
+const NOTA: Partial<Record<CategoriaMenu, string>> = {
+  stagione: "Sei pizze d'inverno. A marzo cambiano.",
+  classiche: "Impasto a 72 ore, come tutte.",
+};
+
+function Riga({ v, aggiungi }: { v: VoceMenu; aggiungi: (id: string) => void }) {
+  const foto = fotoPizza(v.id);
+  return (
+    <li className="flex items-start gap-3 border-b border-black/15 py-3.5">
+      {foto && <img src={foto.piccola} width={120} height={120} alt="" loading="lazy" decoding="async" className="-my-1.5 -ml-1.5 h-[62px] w-[62px] flex-none md:h-[72px] md:w-[72px]" />}
+      <div className="min-w-0 flex-1">
+        <h4 className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span className="titolo-s">{v.nome}</span>
+          {v.vegetariana && <span className="chip-tag">Veg</span>}
+          {v.senzaLattosio && <span className="chip-tag">Senza lattosio</span>}
+          {v.piccante && <span className="chip-tag bg-[var(--color-giallo)]">Piccante</span>}
+        </h4>
+        <p className="mt-1 max-w-[52ch] text-[0.94rem] leading-snug text-[var(--color-nero-2)]">{v.descrizione}</p>
+        <p className="mt-1 text-[0.8rem] leading-snug text-[var(--color-nero-2)]">
+          {v.allergeni.length > 0 ? `Allergeni: ${v.allergeni.map((a) => NOMI_ALLERGENI[a].toLowerCase()).join(", ")}` : "Nessun allergene tra gli ingredienti"}
+          {v.ricetta && (
+            <>
+              {" · "}
+              <Link href={`/componi?pizza=${v.id}`} className="-my-3 inline-flex min-h-11 items-center font-bold text-[var(--color-nero)] underline underline-offset-2" aria-label={`Modifica la ${v.nome}`}>
+                Modifica
+              </Link>
+            </>
+          )}
+        </p>
+      </div>
+      <div className="flex flex-none items-center gap-3 pt-0.5">
+        <p className="prezzo text-[1.05rem]">{euro(v.prezzo)}</p>
+        <button type="button" className="btn-piu" onClick={() => aggiungi(v.id)} aria-label={`Aggiungi ${v.nome} al cartone, ${euro(v.prezzo)}`}>
+          <IcoPiu size={20} />
+        </button>
+      </div>
+    </li>
+  );
+}
 
 export function Menu() {
   const aggiungi = useTondo((s) => s.aggiungiVoce);
-  const [tab, setTab] = useState<CategoriaMenu>("classiche");
   const [filtri, setFiltri] = useState<Filtro[]>([]);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-
-  const voci = MENU.filter((v) => v.categoria === tab).filter((v) => filtri.every((f) => v[f]));
-
-  function tastiera(e: React.KeyboardEvent, i: number) {
-    const n = CATEGORIE_MENU.length;
-    let j = -1;
-    if (e.key === "ArrowRight") j = (i + 1) % n;
-    if (e.key === "ArrowLeft") j = (i - 1 + n) % n;
-    if (e.key === "Home") j = 0;
-    if (e.key === "End") j = n - 1;
-    if (j < 0) return;
-    e.preventDefault();
-    setTab(CATEGORIE_MENU[j].id);
-    tabs.current[j]?.focus();
-  }
+  const voci = MENU.filter((v) => filtri.every((f) => v[f]));
+  const conVoci = (c: CategoriaMenu) => voci.some((v) => v.categoria === c);
 
   return (
-    <section data-tinta="crema" id="menu" className="sezione smerlo bg-[var(--color-crema)]" style={{ ["--smerlo" as string]: "var(--color-crema)" }} aria-labelledby="menu-titolo">
-      <div className="contenitore grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-16">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="occhiello">Il menu</p>
-          <h2 id="menu-titolo" className="titolo titolo-l mt-2">
-            Tutto, anche il fritto.
+    <section id="menu" className="bg-[var(--color-carta)] pt-12 pb-16 md:pt-20 md:pb-24" aria-labelledby="menu-titolo">
+      <div className="contenitore">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+          <h2 id="menu-titolo" className="titolo titolo-l">
+            Tutto il menu
           </h2>
-          <p className="mt-4 text-[var(--color-nero-2)]">Ogni pizza si può modificare: la apri nel configuratore e cambi quello che vuoi.</p>
-
-          <fieldset className="mt-8">
-            <legend className="occhiello mb-3">Filtra</legend>
-            <div className="flex flex-wrap gap-2">
-              {FILTRI.map(({ id, nome, Icona }) => {
-                const attivo = filtri.includes(id);
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    aria-pressed={attivo}
-                    onClick={() => setFiltri((f) => (attivo ? f.filter((x) => x !== id) : [...f, id]))}
-                    className={`inline-flex min-h-12 items-center gap-2 rounded-full px-4 font-semibold ${attivo ? "bg-[var(--color-nero)] text-[var(--color-crema)]" : "ring-2 ring-black/20 hover:ring-[var(--color-nero)]"}`}
-                  >
-                    <Icona size={18} />
-                    {nome}
-                  </button>
-                );
-              })}
-            </div>
+          <fieldset className="flex flex-wrap gap-x-5">
+            <legend className="sr-only">Mostra solo</legend>
+            {FILTRI.map(({ id, nome }) => {
+              const attivo = filtri.includes(id);
+              return (
+                <label key={id} className="inline-flex min-h-11 cursor-pointer items-center gap-2 font-bold">
+                  <input
+                    type="checkbox"
+                    className="h-5 w-5 accent-[var(--color-nero)]"
+                    checked={attivo}
+                    onChange={() => setFiltri((f) => (attivo ? f.filter((x) => x !== id) : [...f, id]))}
+                  />
+                  {nome}
+                </label>
+              );
+            })}
           </fieldset>
-
-          <div className="mt-8 rounded-[22px] bg-[var(--color-pesca)] p-5">
-            <p className="font-semibold">Allergeni, detto chiaro.</p>
-            <p className="mt-1.5 text-[0.92rem] leading-snug">
-              Usiamo farina di grano in tutto il locale: <strong>la cucina non è certificata per celiaci</strong> e ogni piatto può contenere tracce di glutine, latte, frutta a guscio e
-              pesce. Se hai un&apos;allergia, scrivilo nelle note o chiamaci prima di ordinare.
-            </p>
-          </div>
         </div>
+      </div>
 
-        <div>
-          <div role="tablist" aria-label="Categorie del menu" className="senza-barra -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0">
-            {CATEGORIE_MENU.map((c, i) => (
-              <button
-                key={c.id}
-                ref={(el) => {
-                  tabs.current[i] = el;
-                }}
-                id={`tab-${c.id}`}
-                role="tab"
-                type="button"
-                aria-selected={tab === c.id}
-                aria-controls="pannello-menu"
-                tabIndex={tab === c.id ? 0 : -1}
-                onClick={() => setTab(c.id)}
-                onKeyDown={(e) => tastiera(e, i)}
-                className={`min-h-12 flex-none rounded-full px-5 font-[family-name:var(--font-titolo)] text-[0.95rem] font-bold ${tab === c.id ? "bg-[var(--color-oltremare)] text-[var(--color-crema)]" : "bg-white ring-2 ring-black/15 hover:ring-[var(--color-nero)]"}`}
-              >
-                {c.nome}
-              </button>
+      <nav aria-label="Categorie del menu" className="sticky top-[60px] z-20 mt-5 border-y-2 border-[var(--color-nero)] bg-[var(--color-carta)]">
+        <ul className="contenitore senza-barra flex gap-6 overflow-x-auto">
+          {COLONNE.flat().map((c) => (
+            <li key={c} className="flex-none">
+              <a href={`#menu-${c}`} className="inline-flex min-h-12 items-center font-bold whitespace-nowrap underline-offset-[6px] hover:underline">
+                {NOME[c]}
+                <span className="prezzo ml-1.5 text-[0.8rem] text-[var(--color-nero-2)]">{voci.filter((v) => v.categoria === c).length}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div className="contenitore">
+        {voci.length === 0 ? (
+          <div className="mt-10 max-w-[52ch]">
+            <p className="titolo titolo-m">Con questi filtri non c&apos;è niente.</p>
+            <p className="mt-3 text-[var(--color-nero-2)]">Togli un filtro, oppure componi la tua pizza: lì scegli tu cosa metterci.</p>
+            <button type="button" className="btn btn-nero btn-piccolo mt-5" onClick={() => setFiltri([])}>
+              Togli i filtri
+            </button>
+          </div>
+        ) : (
+          <div className="lg:grid lg:grid-cols-2 lg:gap-x-20">
+            {COLONNE.map((col, k) => (
+              <div key={k}>
+                {col.filter(conVoci).map((c) => (
+                  <div key={c} id={`menu-${c}`} className="scroll-mt-[124px] pt-10">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b-[3px] border-[var(--color-nero)] pb-2">
+                      <h3 className="titolo titolo-m">{NOME[c]}</h3>
+                      {NOTA[c] && <p className="text-[0.9rem] font-bold">{NOTA[c]}</p>}
+                    </div>
+                    <ul>
+                      {voci
+                        .filter((v) => v.categoria === c)
+                        .map((v) => (
+                          <Riga key={v.id} v={v} aggiungi={aggiungi} />
+                        ))}
+                    </ul>
+                  </div>
+                ))}
+                {k === 1 && (
+                  <p className="mt-10 border-l-[3px] border-[var(--color-nero)] pl-4 text-[0.94rem] leading-snug">
+                    <strong>Allergeni.</strong> Usiamo farina di grano in tutto il locale: <strong>la cucina non è certificata per celiaci</strong> e ogni piatto può contenere tracce di
+                    glutine, latte, frutta a guscio e pesce. Se hai un&apos;allergia, scrivilo nelle note o chiamaci prima di ordinare.
+                  </p>
+                )}
+              </div>
             ))}
           </div>
-
-          <div id="pannello-menu" role="tabpanel" aria-labelledby={`tab-${tab}`} className="mt-6">
-            {voci.length === 0 ? (
-              <div className="rounded-[22px] border-2 border-dashed border-black/25 p-8">
-                <p className="titolo titolo-s">Qui con questi filtri non c&apos;è niente.</p>
-                <p className="mt-2 text-[var(--color-nero-2)]">Togli un filtro, oppure componi la tua pizza: lì scegli tu cosa metterci.</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <button type="button" className="btn btn-crema btn-piccolo" onClick={() => setFiltri([])}>
-                    Togli i filtri
-                  </button>
-                  <Link href="/componi" className="btn btn-blu btn-piccolo">
-                    Componi la tua
-                  </Link>
-                </div>
-              </div>
-            ) : (
-              <ul className="divide-y-2 divide-dashed divide-black/15 border-y-2 border-[var(--color-nero)]">
-                {voci.map((v) => (
-                  <li key={v.id} className="flex gap-4 py-5">
-                    <div className="min-w-0 flex-1">
-                      <h3 className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <span className="titolo-s font-[family-name:var(--font-titolo)]">{v.nome}</span>
-                        {v.vegetariana && (
-                          <span className="chip-tag bg-[var(--color-pistacchio)]/60">
-                            <IcoFoglia size={13} /> Veg
-                          </span>
-                        )}
-                        {v.senzaLattosio && (
-                          <span className="chip-tag">
-                            <IcoGoccia size={13} /> Senza lattosio
-                          </span>
-                        )}
-                        {v.piccante && (
-                          <span className="chip-tag bg-[var(--color-pesca)]">
-                            <IcoPeperoncino size={13} /> Piccante
-                          </span>
-                        )}
-                      </h3>
-                      <p className="mt-1 max-w-[60ch] text-[0.97rem] leading-snug text-[var(--color-nero-2)]">{v.descrizione}</p>
-                      {v.allergeni.length > 0 && (
-                        <p className="mt-2 flex flex-wrap items-center gap-2 text-[var(--color-nero-2)]">
-                          <span className="sr-only">Allergeni: {v.allergeni.map((a) => NOMI_ALLERGENI[a]).join(", ")}</span>
-                          {v.allergeni.map((a) => (
-                            <span key={a} aria-hidden="true" title={NOMI_ALLERGENI[a]} className="inline-grid h-8 w-8 place-items-center rounded-full bg-[var(--color-cartone)]">
-                              <IcoAllergene a={a} size={18} />
-                            </span>
-                          ))}
-                        </p>
-                      )}
-                    </div>
-                    <div className="flex flex-none flex-col items-end gap-2">
-                      <p className="titolo text-[1.2rem]">{euro(v.prezzo)}</p>
-                      <div className="flex items-center gap-1.5">
-                        {v.ricetta && (
-                          <Link href={`/componi?pizza=${v.id}`} className="inline-flex min-h-12 items-center gap-1 rounded-full px-2.5 text-[0.9rem] font-semibold hover:bg-black/5" aria-label={`Modifica ${v.nome}`}>
-                            <IcoMatita size={17} /> Modifica
-                          </Link>
-                        )}
-                        <button type="button" className="btn-piu" onClick={() => aggiungi(v.id)} aria-label={`Aggiungi ${v.nome} al carrello, ${euro(v.prezzo)}`}>
-                          <IcoPiu size={20} />
-                        </button>
-                      </div>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-
-          <details className="mt-6">
-            <summary className="inline-flex min-h-12 items-center gap-2 font-semibold underline decoration-2 underline-offset-4">Cosa vogliono dire i simboli</summary>
-            <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {(Object.keys(NOMI_ALLERGENI) as (keyof typeof NOMI_ALLERGENI)[]).map((a) => (
-                <li key={a} className="flex items-center gap-2 text-[0.92rem]">
-                  <span className="inline-grid h-8 w-8 place-items-center rounded-full bg-[var(--color-cartone)]" aria-hidden="true">
-                    <IcoAllergene a={a} size={18} />
-                  </span>
-                  {NOMI_ALLERGENI[a]}
-                </li>
-              ))}
-            </ul>
-          </details>
-        </div>
+        )}
       </div>
     </section>
   );

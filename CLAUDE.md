@@ -69,10 +69,12 @@ registrare (DNS: A @ 216.198.79.1, CNAME www → 61bd43ed40254e43.vercel-dns-017
 
 ## Forno Zingarelli (`forno-zingarelli/`)
 
-Demo per il portfolio: pizzeria napoletana inventata ad Alessandria (Next.js 16 + GSAP, nessun
-database, prenotazione e asporto finti in stato locale). Leggi `forno-zingarelli/README.md` prima di
-toccarlo. Contenuti, prezzi e orari SOLO in `src/lib/dati.ts`. Progetto Vercel previsto
-`forno-zingarelli` (root directory `forno-zingarelli`). Disclaimer "Attività non reale" obbligatorio.
+Demo per il portfolio: pizzeria napoletana inventata ad Alessandria (Next.js 16 + GSAP, nessun database, prenotazione e
+asporto finti in stato locale). Rifatta a dicembre 2026 come "insegna di pizzeria": pizza ritagliata enorme che esce dal
+bordo e cade sul menu, tre pizze grandi con prezzo e tasto, ingredienti ritagliati. Leggi `forno-zingarelli/README.md`
+prima di toccarlo. Contenuti, prezzi e orari SOLO in `src/lib/dati.ts`. Font SOLO Bevan e Libre Franklin. Colori: farina
+#FBF6EC, rosso #CF2E1D (testo piccolo #A82414), nero #1A1512. Ritagli in `public/img/ritagli/` (`CREDITS.md`), mai sopra
+i tasti. Progetto Vercel `forno-zingarelli` (root directory `forno-zingarelli`). Disclaimer "Attività non reale" obbligatorio.
 
 ## Officina Bormida (`officina-bormida/`)
 
@@ -89,32 +91,38 @@ dentro `@layer components`. Progetto Vercel `officina-bormida`. Disclaimer "Atti
 
 ## Vetro Bar & Club (`vetro-bar/`)
 
-Demo per il portfolio: bar caffetteria inventato ad Alessandria che venerdì e sabato diventa club
-(Next.js 16 + GSAP + Lenis, nessun database, lista e tavoli finti in stato locale con .ics e biglietto PNG).
-Leggi `vetro-bar/README.md` prima di toccarlo. Firma: interruttore Giorno/Notte nell'header, modalità
-scelta dall'ora di Alessandria, `?modo=notte` per forzarla. Contenuti SOLO in `vetro-bar/data/*.ts`.
-Progetto Vercel previsto `vetro-bar` (root directory `vetro-bar`). Disclaimer "Attività non reale"
-obbligatorio, `noindex` salvo `INDICIZZA=1`.
+Demo per il portfolio: bar caffetteria inventato ad Alessandria che venerdì e sabato diventa club (Next.js 16 + GSAP,
+nessun database, lista e tavoli finti in stato locale con .ics e biglietto PNG). Rifatto a dicembre 2026 come "vetro di
+bottiglia": un bicchiere solo in apertura, cappuccino di giorno e negroni di notte. Leggi `vetro-bar/README.md` prima di
+toccarlo. Firma: interruttore Giorno/Notte nell'header, modalità scelta dall'ora di Alessandria, `?modo=notte` per
+forzarla. Contenuti SOLO in `vetro-bar/data/*.ts`. Font SOLO Krona One e Albert Sans. Colori: giorno #EEF1EA, #BFD9CB,
+arancio #F0641E; notte #0B1F19, #12352B, ambra #F2A93B (arancio e ambra solo azioni e disco). Progetto Vercel `vetro-bar`
+(root directory `vetro-bar`), online su vetro-bar-plum.vercel.app. Disclaimer "Attività non reale" obbligatorio,
+`noindex` salvo `INDICIZZA=1`.
 
 ## Barberia Trentasei (`barberia-trentasei/`)
 
-Demo per il portfolio: barberia inventata ad Alessandria (Davide e Samir), rifatta a dicembre 2026 in
-stile "kinetic editorial" bianco e nero: Big Shoulders (titoli enormi maiuscoli), Space Mono (prezzi,
-orari), Hanken Grotesk (testi); nero #0C0C0C, osso #ECE6DA, rosso #E0301E solo accento. Foto B/N con
-grana. GSAP + Lenis: titolo per lettere, nastro legato allo scroll, foto che segue il cursore nel listino,
-lavori in scroll orizzontale pinnato, prenotazione a schermo intero (localStorage, .ics vero). Scartato
-da Alex: carte figurine colorate dei barbieri e sezioni a colori pieni. Leggi `barberia-trentasei/README.md`
+Demo per il portfolio: barberia inventata ad Alessandria (Davide e Samir), rifatta il 30/12/2026 come
+"manifesto da stampatore di boxe": carta #E8E0CC, inchiostro #111111, rosso #E0301E a sovrastampa, titoli
+Anybody a larghezze diverse giustificati sulla riga (`Riga.tsx`), testi Libre Franklin. Teste, forbici,
+rasoio e macchinetta ritagliati passano sopra titoli e bordi. Ordine: manifesto con prezzi e Prenota,
+prezzi, "Davide contro Samir", lavori, dove, "Entra spettinato" tagliato dalle forbici. Prenotazione a
+schermo intero in 5 passi (localStorage, .ics vero). GSAP solo per due gesti, niente Lenis. Scartato da
+Alex: carte figurine colorate dei barbieri e sezioni a colori pieni. Leggi `barberia-trentasei/README.md`
 prima di toccarlo. Contenuti SOLO in `barberia-trentasei/data/`. Disclaimer "Attività non reale", `noindex`.
 Progetto Vercel `barberia-trentasei`, online su barberia-trentasei.vercel.app, nel portfolio (slug `barberia`).
 
 ## Netto Barberia (`netto-barberia/`)
 
-Seconda demo barberia, volutamente opposta a Trentasei: minimale e moderna, "studio di architettura".
-Corso Roma 88 ad Alessandria, Luca e Matteo. Instrument Serif (titoli, seconda riga in corsivo), Geist,
-Geist Mono; carta #F4F1EC, pietra #D9D3C9, carbone #1B1B1A, oliva #5B6B4F pochissimo; linee 1px,
-niente card. Prenotazione in pagina in 4 passi (localStorage, .ics vero). Leggi `netto-barberia/README.md`
-prima di toccarlo. Contenuti SOLO in `netto-barberia/data/`. Disclaimer "Attività non reale", `noindex`.
-Progetto Vercel `netto-barberia`, online su netto-barberia.vercel.app, nel portfolio (slug `netto`).
+Seconda demo barberia, volutamente opposta a Trentasei: Corso Roma 88 ad Alessandria, Luca e Matteo. Rifatta il
+30/12/2026 come "catalogo di oggetti": UN solo oggetto ritagliato per schermata (forbici, rasoio, pettine,
+macchinetta, poltrona in `public/oggetti/`) con la sua ombra e tanto vuoto. Una sola famiglia, Hanken Grotesk: niente
+serif, corsivi, monospace, numerini di sezione, foto in riquadro. Colori: grigio freddo #E9EBEA, bianco #FAFAF8,
+grafite #1C1D1F; il colore lo portano gli oggetti. Ordine: apertura → listino → prenotazione → barbieri → posto e
+orari. Unico movimento: gli oggetti ruotano di pochi gradi scorrendo (GSAP, niente Lenis). Prenotazione in pagina in 4
+passi (localStorage, codice NB-XXXX, .ics vero). Leggi `netto-barberia/README.md` prima di toccarlo. Contenuti SOLO in
+`netto-barberia/data/`. Disclaimer "Attività non reale", `noindex`. Progetto Vercel `netto-barberia`, online su
+netto-barberia.vercel.app, nel portfolio (slug `netto`).
 Regola per demo della stessa categoria: stili, font, colori e struttura completamente diversi.
 
 ## Kinetica (`kinetica/`)
@@ -134,16 +142,15 @@ generiche, recensioni o stelline, gradienti viola-blu, glassmorphism. Progetto V
 
 ## Tondo (`tondo/`)
 
-Demo per il portfolio: pizzeria d'asporto contemporanea inventata ad Alessandria, sito che è una
-macchina per ordinare (Next.js 16 + Tailwind v4 + GSAP per le sezioni narrative + Framer Motion per
-configuratore e carrello, nessun database: Zustand + localStorage `tondo-demo`). Configuratore con
-pizza SVG vista dall'alto (max 6 ingredienti, prezzo riga per riga), cassa in 4 passi con fasce del
-forno (12 pizze ogni 15'), tracking, I miei ordini, tessera 10 timbri con codice pizza gratis vero.
-Leggi `tondo/README.md` prima di toccarlo. Dati SOLO in `src/data/`, importi in centesimi, test in
-`src/lib/__test__/`. Font SOLO Unbounded e Onest. Colori: pistacchio #A8C66C, pesca #F7B7A3,
-oltremare #2B3FBF, pomodoro #E5482F (testo piccolo rosso #B8321C), crema #FFF6E9, nero #1A1A1A.
-Disclaimer "Attività non reale" e badge "Demo · Apex Media" obbligatori, `noindex` salvo
-`INDICIZZA=1`. Progetto Vercel `tondo` (root directory `tondo`).
+Demo per il portfolio: pizzeria d'asporto contemporanea inventata ad Alessandria, sito che è una macchina per ordinare
+(Next.js 16 + Tailwind v4 + GSAP + Framer Motion per configuratore e carrello, nessun database: Zustand + localStorage
+`tondo-demo`). Rifatta a dicembre 2026 come "corriere della pizza": la prima schermata è già l'ordine (pizza ritagliata,
+prezzo, "Aggiungi al cartone"). Configuratore con pizza SVG vista dall'alto (max 6 ingredienti, prezzo riga per riga),
+cassa in 4 passi con fasce del forno (12 pizze ogni 15'), tracking, I miei ordini, tessera 10 timbri con codice pizza
+gratis vero. Leggi `tondo/README.md` prima di toccarlo. Dati SOLO in `src/data/`, importi in centesimi, test in
+`src/lib/__test__/`. Font SOLO Barlow Condensed 800 corsivo e Onest. Colori: giallo #FFCB1F, nero #141414, cartone
+#C9A26E, carta #FFFDF6. Disclaimer "Attività non reale" e badge "Demo · Apex Media" obbligatori, `noindex` salvo
+`INDICIZZA=1`. Progetto Vercel `tondo` (root directory `tondo`), online su tondo-pizza.vercel.app.
 
 ## Tanaro Case (`tanaro-case/`)
 
@@ -387,18 +394,19 @@ rendono di più. Le visite di infoapex.eu le conta il sito stesso senza cookie:
 titolare non viene contato (lo Studio scrive `apex-titolare` in localStorage).
 Instagram e social: non ancora collegati (servono gli account su Zernio).
 
-## Studio Dentistico Moro & Associati (`studio-moro/`)
+## Studio Dentistico Maffei (`studio-moro/`)
 
-Demo per il portfolio: studio dentistico inventato ad Alessandria (Corso Roma 41, 4 dentisti, 2 igieniste),
-rifatto il 30/12/2026 in stile "luce di studio": apertura con dentista ritagliata, i primi tre posti liberi veri
-da toccare e "Prenota la prima visita · 60 €"; équipe in elenco coi turni, senza volti. Next.js 16 + Tailwind v4 +
-GSAP (ScrollTrigger, Flip); dente R3F solo dal tasto "in 3D" (prima c'è la tavola SVG). Tolti Lenis, SplitText,
-foto stock, blob salvia e pillole corallo. Niente database: `localStorage` (`studio-moro-demo`). Leggi
-`studio-moro/README.md` prima di toccarlo. Contenuti SOLO in `studio-moro/data/`, agenda e rate in `src/lib/` con
-test (`npm test`). Font SOLO Hedvig Letters Serif e Sans (peso 400), icone Phosphor Light. Colori: bianco, cielo
-#D6E9F8, cielo pieno #A9CFEE, inchiostro #12233A, burro #FFDF7A solo posti liberi. Ritagli Higgsfield in
-`public/ritagli/` (`CREDITS.md`), persone sempre "Foto dimostrativa". Vietati: prima/dopo, promesse di risultato,
-recensioni, sconti. Sito `noindex`. Progetto Vercel `studio-moro` (root directory `studio-moro`).
+Demo per il portfolio: studio dentistico inventato ad Alessandria (Corso Roma 41, 4 dentisti, 2 igieniste; fino al
+30/12/2026 "Moro & Associati": cartella, slug `moro` e progetto Vercel restano). Stile "luce di studio": il titolo
+dell'apertura è il nome dello studio, sotto una riga semplice, dentista ritagliata, i primi tre posti liberi veri da
+toccare e "Prenota la prima visita · 60 €"; titoli di sezione corti ("Prezzi e rate", "Lo staff", "Dove siamo"), mai
+slogan; staff in elenco coi turni, senza volti. Next.js 16 + Tailwind v4 + GSAP (ScrollTrigger, Flip); dente R3F solo
+dal tasto "in 3D". Tolti Lenis, SplitText, foto stock, blob salvia e pillole corallo. Niente database: `localStorage`
+(`studio-moro-demo`). Leggi `studio-moro/README.md` prima di toccarlo. Contenuti SOLO in `studio-moro/data/`, agenda e
+rate in `src/lib/` con test (`npm test`). Font SOLO Hedvig Letters Serif e Sans (peso 400), icone Phosphor Light.
+Colori: bianco, cielo #D6E9F8, cielo pieno #A9CFEE, inchiostro #12233A, burro #FFDF7A solo posti liberi. Ritagli
+Higgsfield in `public/ritagli/` (`CREDITS.md`), persone sempre "Foto dimostrativa". Vietati: prima/dopo, promesse di
+risultato, recensioni, sconti. Sito `noindex`. Progetto Vercel `studio-moro` (root directory `studio-moro`).
 
 ## Ago & Carta (`ago-e-carta/`)
 
