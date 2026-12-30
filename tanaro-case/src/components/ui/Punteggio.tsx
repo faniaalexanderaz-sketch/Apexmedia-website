@@ -21,7 +21,7 @@ export function Punteggio({ valore, size = 44, spessore }: { valore: number; siz
   return (
     <span className="relative inline-grid shrink-0 place-items-center" style={{ width: size, height: size }} role="img" aria-label={`Compatibilità ${valore}%`}>
       <svg width={size} height={size} className="absolute inset-0">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--color-pietra-scura)" strokeWidth={s} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--color-nebbia-scura)" strokeWidth={s} />
         <motion.circle
           cx={size / 2}
           cy={size / 2}
@@ -36,7 +36,7 @@ export function Punteggio({ valore, size = 44, spessore }: { valore: number; siz
           animate={{ strokeDashoffset: c * (1 - valore / 100) }}
           transition={{ duration: 0.25, ease: [0.2, 0.8, 0.2, 1] }}
         />
-        {size >= 40 && [SOGLIA_COMPATIBILE, SOGLIA_FORTE].map((p) => <line key={p} {...tacca(p)} stroke="var(--color-carta)" strokeWidth={1.5} />)}
+        {size >= 40 && [SOGLIA_COMPATIBILE, SOGLIA_FORTE].map((p) => <line key={p} {...tacca(p)} stroke="var(--color-bianco)" strokeWidth={1.5} />)}
       </svg>
       <span className="num relative font-semibold leading-none" style={{ fontSize: size * 0.3 }}>
         {valore}

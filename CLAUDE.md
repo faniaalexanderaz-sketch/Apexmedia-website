@@ -152,17 +152,25 @@ gratis vero. Leggi `tondo/README.md` prima di toccarlo. Dati SOLO in `src/data/`
 #C9A26E, carta #FFFDF6. Disclaimer "Attività non reale" e badge "Demo · Apex Media" obbligatori, `noindex` salvo
 `INDICIZZA=1`. Progetto Vercel `tondo` (root directory `tondo`), online su tondo-pizza.vercel.app.
 
-## Tanaro Case (`tanaro-case/`)
+## Immobiliare Bellingeri (`tanaro-case/`)
 
-Demo per il portfolio: CRM interno di un'agenzia immobiliare inventata ad Alessandria (4 agenti: Franco,
-Chiara, Marco, Elena). Next.js 16 + Tailwind v4 + Framer Motion + dnd-kit, niente database: Zustand +
+Demo per il portfolio: CRM interno di un'agenzia immobiliare inventata ad Alessandria (4 agenti: Franco
+Bellingeri titolare, Chiara, Marco, Elena). Fino al 30/12/2026 si chiamava Tanaro Case: cartella, slug, progetto
+Vercel e chiavi di localStorage tengono il nome vecchio; nei testi visibili solo "Immobiliare Bellingeri" (titolo
+grande dell'ingresso, con sotto una riga su cos'è e le quattro chiavi). Next.js 16 + Tailwind v4 + Framer Motion + dnd-kit, niente database: Zustand +
 localStorage (`tanaro-case-demo`) seminato da `src/data/seed.ts`; i componenti passano SEMPRE da
 `src/lib/repo/`. Firma: match automatico acquirente/immobile (`src/lib/match.ts`, con test) e planimetrie
-SVG generate al posto delle foto mancanti. Leggi `tanaro-case/README.md` prima di toccarlo. Colori:
-petrolio #14524F, albicocca #F2A65A (azioni), lilla #C9C2E0, pietra #EDE9E1, carbone #1E1E1C; verde,
-ambra, rosso solo stati. Font SOLO Familjen Grotesk e Newsreader, icone solo Lucide. Link WhatsApp senza
-numero. Vietati: gradienti viola-blu, glassmorphism, emoji come icone, copy da "potenzia la tua agenzia".
-Sito `noindex`. Progetto Vercel `tanaro-case` (root directory `tanaro-case`).
+SVG generate al posto delle foto mancanti. Leggi `tanaro-case/README.md` prima di toccarlo. Rifatto il
+30/12/2026 come "bacheca delle chiavi": nell'ingresso ogni agente è una chiave ritagliata con targhetta del
+suo colore, in fondo facciate ritagliate e cartello VENDESI in HTML (ritagli Higgsfield in `public/ritagli/`,
+prompt in `CREDITS.md`). Gestionale più leggibile: testo 16 px, righe da 48 px, un solo tasto pieno per
+schermata, barra in basso a 5 voci. Colori: bianco #FFFFFF, nebbia #F3F4F6, carbone #17181A, cobalto #2346E8
+(azioni); verde, ambra, rosso solo stati; agenti Franco #01544D, Chiara #CC7A00, Marco #17181A, Elena #E942A2
+(provati per daltonismo). Font SOLO Wix Madefor Display e Text (`@fontsource-variable`), cifre in colonna da
+"Tanaro Num" (`scripts/cifre.py`), icone solo Lucide. Tolti: ritratti degli agenti, petrolio/albicocca/lilla,
+Familjen Grotesk e Newsreader. Link WhatsApp senza numero. Vietati: gradienti viola-blu, glassmorphism, emoji
+come icone, copy da "potenzia la tua agenzia". Sito `noindex`. Progetto Vercel `tanaro-case` (root directory
+`tanaro-case`).
 
 ## Banco · Bottega Galimberti (`banco-galimberti/`)
 

@@ -2,7 +2,7 @@
 
 import { ChevronLeft, ChevronRight, MessageCircle, Plus, TriangleAlert } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AvatarAgente } from "@/components/ui/Avatar";
+import { AvatarAgente, testoSu } from "@/components/ui/Avatar";
 import { Finestra } from "@/components/ui/Finestra";
 import { Segmenti } from "@/components/ui/Segmenti";
 import { toastAnnulla } from "@/components/ui/Toast";
@@ -72,7 +72,7 @@ export function Agenda() {
   const minutoDa = (e: React.PointerEvent, el: HTMLElement) => snap(INIZIO + (e.clientY - el.getBoundingClientRect().top) / PX);
 
   return (
-    <div className="flex h-[calc(100dvh-57px-76px-env(safe-area-inset-bottom))] flex-col md:h-dvh">
+    <div className="flex h-[calc(100dvh-61px-63px-env(safe-area-inset-bottom))] flex-col md:h-dvh">
       <div className="px-4 pb-3 pt-6 sm:px-6 lg:px-8 lg:pt-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -91,18 +91,18 @@ export function Agenda() {
           <select className="campo w-auto" aria-label="Agente" value={chi} onChange={(e) => setChi(e.target.value as IdAgente | "tutti")}>
             <option value="tutti">Tutti gli agenti</option>{d.agenti.map((a) => <option key={a.id} value={a.id}>{a.nome}{a.id === io ? " (tu)" : ""}</option>)}
           </select>
-          <ul className="ml-auto hidden items-center gap-3 text-sm text-carbone-2 lg:flex" aria-label="Colori degli agenti">
-            {d.agenti.map((a) => <li key={a.id} className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[3px]" style={{ background: a.colore }} aria-hidden />{a.nome}</li>)}
+          <ul className="ml-auto hidden items-center gap-3 text-sm text-carbone lg:flex" aria-label="Colori degli agenti">
+            {d.agenti.map((a) => <li key={a.id} className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-[3px]" style={{ background: a.colore }} aria-hidden />{a.nome}</li>)}
           </ul>
         </div>
-        <p className="mt-2 hidden text-xs text-carbone-3 md:block">Trascina su uno spazio libero per creare una visita in quell&apos;orario.</p>
+        <p className="mt-2 hidden text-xs text-carbone-2 md:block">Trascina su uno spazio libero per creare una visita in quell&apos;orario.</p>
       </div>
 
-      <div className="mx-4 mb-4 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[var(--radius-m)] border border-linea bg-carta sm:mx-6 lg:mx-8">
-        <div className="flex border-b border-linea pl-14 pr-2">
+      <div className="mx-4 mb-4 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[var(--radius-m)] border border-linea bg-bianco sm:mx-6 lg:mx-8">
+        <div className="flex border-b border-linea-forte bg-nebbia pl-14 pr-2">
           {giorni.map((g) => (
-            <button key={g} onClick={() => { setGiorno(g); setVista("giorno"); }} className={`flex-1 py-2 text-center text-sm font-semibold ${g === oggi() ? "text-petrolio" : "text-carbone-2"}`}>
-              <span className="capitalize">{giornoBreve(g)}</span>{g === oggi() && <span className="ml-1.5 inline-block h-1.5 w-1.5 rounded-full bg-petrolio align-middle" aria-label="oggi" />}
+            <button key={g} onClick={() => { setGiorno(g); setVista("giorno"); }} className={`min-h-11 flex-1 py-2 text-center text-sm ${g === oggi() ? "font-bold text-carbone" : "font-semibold text-carbone-2"}`}>
+              <span className="capitalize">{giornoBreve(g)}</span>{g === oggi() && <span className="ml-1.5 inline-block h-2 w-2 rounded-full bg-cobalto align-middle" aria-label="oggi" />}
             </button>
           ))}
         </div>
@@ -110,7 +110,7 @@ export function Agenda() {
           <div className="relative flex pr-2" style={{ height: altezza + 8 }}>
             <div className="relative w-14 shrink-0" aria-hidden>
               {Array.from({ length: (FINE - INIZIO) / 60 + 1 }, (_, k) => (
-                <span key={k} className="num absolute right-2 -translate-y-1/2 text-[0.72rem] text-carbone-3" style={{ top: k * 60 * PX }}>{oraDaMinuti(INIZIO + k * 60)}</span>
+                <span key={k} className="num absolute right-2 -translate-y-1/2 text-xs text-carbone-2" style={{ top: k * 60 * PX }}>{oraDaMinuti(INIZIO + k * 60)}</span>
               ))}
             </div>
             {giorni.map((g) => {
@@ -120,7 +120,7 @@ export function Agenda() {
               return (
                 <div
                   key={g}
-                  className={`relative flex-1 touch-pan-y border-l border-linea ${g === oggi() ? "bg-petrolio-velo/30" : ""}`}
+                  className={`relative flex-1 touch-pan-y border-l border-linea ${g === oggi() ? "bg-nebbia" : ""}`}
                   onPointerDown={(e) => {
                     if ((e.target as HTMLElement).closest("[data-visita]") || e.pointerType === "touch") return;
                     const m = minutoDa(e, e.currentTarget);
@@ -140,13 +140,13 @@ export function Agenda() {
                   onDoubleClick={(e) => { if (!(e.target as HTMLElement).closest("[data-visita]")) setNuova({ inizio: `${g}T${oraDaMinuti(minutoDa(e as unknown as React.PointerEvent, e.currentTarget))}`, durata: 45 }); }}
                 >
                   {Array.from({ length: (FINE - INIZIO) / 30 }, (_, k) => (
-                    <span key={k} className={`absolute inset-x-0 border-t ${k % 2 ? "border-dashed border-linea/50" : "border-linea"}`} style={{ top: k * 30 * PX }} aria-hidden />
+                    <span key={k} className={`absolute inset-x-0 border-t ${k % 2 ? "border-dashed border-linea" : "border-linea"}`} style={{ top: k * 30 * PX }} aria-hidden />
                   ))}
                   {g === oggi() && adesso > INIZIO && adesso < FINE && (
-                    <span className="absolute inset-x-0 z-20 border-t-2 border-albicocca" style={{ top: (adesso - INIZIO) * PX }} aria-label={`Adesso, ${oraDaMinuti(adesso)}`}><span className="absolute -left-1 -top-[5px] h-2 w-2 rounded-full bg-albicocca" /></span>
+                    <span className="absolute inset-x-0 z-20 border-t-2 border-no" style={{ top: (adesso - INIZIO) * PX }} aria-label={`Adesso, ${oraDaMinuti(adesso)}`}><span className="absolute -left-1 -top-[5px] h-2 w-2 rounded-full bg-no" /></span>
                   )}
                   {sel && (
-                    <span className="absolute inset-x-1 z-10 rounded-[var(--radius-s)] border-2 border-dashed border-petrolio bg-petrolio-velo/80 px-2 py-1 text-xs font-semibold text-petrolio" style={{ top: (sel.da - INIZIO) * PX, height: (sel.a - sel.da) * PX }}>
+                    <span className="absolute inset-x-1 z-10 rounded-[var(--radius-s)] border-2 border-dashed border-cobalto bg-cobalto-velo/80 px-2 py-1 text-xs font-semibold text-cobalto" style={{ top: (sel.da - INIZIO) * PX, height: (sel.a - sel.da) * PX }}>
                       {oraDaMinuti(sel.da)}–{oraDaMinuti(sel.a)}
                     </span>
                   )}
@@ -163,13 +163,13 @@ export function Agenda() {
                         key={v.id}
                         data-visita
                         onClick={() => setAperta(v.id)}
-                        className={`absolute z-10 overflow-hidden rounded-[6px] border-l-[3px] px-1.5 py-1 text-left text-[0.76rem] leading-tight shadow-[var(--ombra-s)] transition-shadow hover:shadow-[var(--ombra-m)] ${v.stato === "fatta" ? "opacity-70" : ""} ${conflitto ? "ring-2 ring-no" : ""}`}
-                        style={{ top, height: h, left: `calc(${(p.corsia / p.tot) * 100}% + 2px)`, width: `calc(${100 / p.tot}% - 4px)`, borderLeftColor: a.colore, background: `color-mix(in srgb, ${a.colore} 13%, white)` }}
+                        className={`absolute z-10 overflow-hidden rounded-[5px] px-1.5 py-1 text-left text-xs leading-tight ring-1 ring-white transition-shadow hover:shadow-[var(--ombra-m)] ${v.stato === "fatta" ? "opacity-70" : ""} ${conflitto ? "ring-2 ring-no" : ""}`}
+                        style={{ top, height: h, left: `calc(${(p.corsia / p.tot) * 100}% + 2px)`, width: `calc(${100 / p.tot}% - 4px)`, background: a.colore, color: testoSu(a.colore) }}
                         aria-label={`${ora(v.inizio)}, ${i?.indirizzo}, con ${c ? nomeCompleto(c) : ""}, ${a.nome}${conflitto ? ", in conflitto" : ""}`}
                       >
-                        <span className="num flex items-center gap-1 font-semibold">{conflitto && <TriangleAlert size={11} className="text-no-testo" aria-hidden />}{ora(v.inizio)}</span>
+                        <span className="num flex items-center gap-1 truncate font-semibold">{conflitto && <TriangleAlert size={12} className="shrink-0" aria-hidden />}{ora(v.inizio)}{h <= 34 && <span className="truncate font-medium"> · {i?.indirizzo}</span>}</span>
                         {h > 34 && <span className="block truncate font-semibold">{i?.indirizzo}</span>}
-                        {h > 50 && <span className="block truncate text-carbone-2">{c?.nome} {c?.cognome}</span>}
+                        {h > 50 && <span className="block truncate opacity-90">{c?.nome} {c?.cognome}</span>}
                       </button>
                     );
                   })}
@@ -217,7 +217,7 @@ function DettaglioVisita({ id, onChiudi }: { id: string | null; onChiudi: () => 
         {conflitti.length > 0 && (
           <p role="alert" className="flex gap-2 rounded-[var(--radius-s)] bg-no-velo px-3 py-2 text-sm text-no-testo"><TriangleAlert size={16} className="mt-0.5 shrink-0" aria-hidden /> Si sovrappone a: {conflitti.map((x) => `${ora(x.inizio)} ${getProperty(d, x.immobileId)?.indirizzo}`).join(", ")}</p>
         )}
-        {v.stato === "fatta" && v.feedback && <p className="rounded-[var(--radius-s)] bg-pietra px-3 py-2 text-sm">Interesse {v.feedback.interesse}: &ldquo;{v.feedback.testo}&rdquo;</p>}
+        {v.stato === "fatta" && v.feedback && <p className="rounded-[var(--radius-s)] bg-nebbia px-3 py-2 text-sm">Interesse {v.feedback.interesse}: &ldquo;{v.feedback.testo}&rdquo;</p>}
         {v.stato === "programmata" && v.inizio.slice(0, 10) <= oggi() && (
           <div className="rounded-[var(--radius-m)] border border-linea p-3">
             <p className="mb-2 text-sm font-semibold">Com&apos;è andata?</p>

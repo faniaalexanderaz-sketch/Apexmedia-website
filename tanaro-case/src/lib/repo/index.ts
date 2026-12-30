@@ -19,6 +19,8 @@ export const nuovoId = (p: string) => `${p}${Date.now().toString(36)}${Math.floo
 // ======================= Letture =======================
 
 export const getAgents = (d: Dati) => d.agenti;
+/** I quattro agenti come sono nei dati di partenza: servono alla bacheca prima che l'archivio sia caricato. */
+export { AGENTI as agentiDiPartenza } from "@/data/seed";
 export const getAgent = (d: Dati, id: IdAgente) => d.agenti.find((a) => a.id === id)!;
 export const getProperties = (d: Dati) => d.immobili;
 export const getProperty = (d: Dati, id: string) => d.immobili.find((i) => i.id === id);

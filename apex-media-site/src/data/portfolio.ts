@@ -261,16 +261,16 @@ export const portfolio: PortfolioItem[] = [
   {
     slug: "tanaro-case",
     category: "servizi",
-    name: "Tanaro Case",
+    name: "Immobiliare Bellingeri",
     sector:
       "Progetto dimostrativo: CRM per un'agenzia immobiliare con quattro agenti",
     work: "Gestionale su misura: contatti, immobili, match automatico tra acquirenti e case, trattative a colonne, agenda e provvigioni",
-    url: "https://tanaro-case.vercel.app",
-    domain: "tanaro-case.vercel.app",
-    caption: "Tanaro Case — progetto dimostrativo di CRM immobiliare",
+    url: "https://immobiliare-bellingeri.vercel.app",
+    domain: "immobiliare-bellingeri.vercel.app",
+    caption: "Immobiliare Bellingeri — progetto dimostrativo di CRM immobiliare",
     shots: {
       ...shot("tanaro-case"),
-      full: { src: "/work/tanaro-case-full.webp", width: 1200, height: 1550 },
+      full: { src: "/work/tanaro-case-full.webp", width: 1200, height: 900 },
     },
   },
   {
