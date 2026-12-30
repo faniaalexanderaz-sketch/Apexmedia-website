@@ -27,10 +27,10 @@ export function Paura() {
         </figure>
         <div className="paura-testo">
           <h2 id="paura-titolo" className="t-xl">
-            Hai paura del dentista? Scrivilo quando prenoti
+            Paura del dentista
           </h2>
           <p className="paura-segnale">Alzi la mano sinistra e ci fermiamo. Sempre, anche a metà di un passaggio.</p>
-          <p className="lead">Non ti diremo di stare tranquillo. Ti diciamo cosa succede, e il ritmo lo decidi tu.</p>
+          <p className="lead">Scrivilo quando prenoti. Ti diciamo cosa succede prima di farlo, e il ritmo lo decidi tu.</p>
           <ul className="cose">
             {COSE.map((c) => (
               <li key={c.t}>
@@ -73,9 +73,9 @@ export function Persone() {
       <div className="gabbia">
         <div className="persone-testa">
           <h2 id="persone-titolo" className="t-xl">
-            Quattro dentisti e due igieniste: chi c&apos;è, e in che giorni
+            Lo staff
           </h2>
-          <p className="lead">Scegli tu da chi andare. Chi ti visita la prima volta ti segue fino alla fine della cura.</p>
+          <p className="lead">Quattro dentisti e due igieniste, con i giorni in cui li trovi. Scegli tu da chi andare: chi ti visita la prima volta ti segue fino alla fine della cura.</p>
         </div>
         <p className="legenda" aria-hidden>
           <span>
@@ -139,7 +139,7 @@ export function Percorso() {
     <section className="sezione percorso" id="percorso" aria-labelledby="percorso-titolo">
       <div className="gabbia">
         <h2 id="percorso-titolo" className="t-xl">
-          Quattro tappe, sempre le stesse. Il prezzo lo conosci alla seconda
+          Come funziona
         </h2>
         <ol className="tappe">
           {TAPPE.map((x, i) => (
@@ -187,7 +187,7 @@ function Mappa() {
         <path d="M0 -56 C-21 -56 -33 -41 -33 -25 C-33 -4 0 17 0 17 C0 17 33 -4 33 -25 C33 -41 21 -56 0 -56 Z" fill="#12233A" />
         <circle cx="0" cy="-26" r="10" fill="#FFDF7A" />
         <rect x="-116" y="26" width="232" height="36" rx="6" fill="#12233A" />
-        <text x="0" y="50" textAnchor="middle" fontSize="15" fontFamily="var(--f-testo)" fill="#FFFFFF">Moro &amp; Associati, n. 41</text>
+        <text x="0" y="50" textAnchor="middle" fontSize="15" fontFamily="var(--f-testo)" fill="#FFFFFF">Studio Maffei, n. 41</text>
       </g>
     </svg>
   );
@@ -199,7 +199,7 @@ export function Studio() {
       <div className="gabbia">
         <div className="studio-testa">
           <h2 id="studio-titolo" className="t-xl">
-            Corso Roma 41, primo piano con ascensore
+            Dove siamo
           </h2>
           <Image className="studio-poltrona" src={poltrona} alt="Una poltrona da dentista con la lampada e il vassoio degli strumenti" sizes="(max-width: 899px) 62vw, 460px" quality={70} data-deriva="-2" />
         </div>
@@ -208,6 +208,8 @@ export function Studio() {
             <address>
               <span>
                 {STUDIO.via}, {STUDIO.cap} {STUDIO.citta}
+                <br />
+                Primo piano, con ascensore
               </span>
               <a href={`tel:${STUDIO.telefonoLink}`}>
                 <small>Segreteria</small> {STUDIO.telefono}
@@ -257,7 +259,7 @@ export function Domande() {
       <div className="gabbia domande-griglia">
         <div className="domande-testa">
           <h2 id="faq-titolo" className="t-xl">
-            Le domande che ci fate al telefono
+            Domande frequenti
           </h2>
           <figure className="domande-figura">
             <Image src={dentistaUomo} alt="Un dentista con gli occhiali e il camice bianco" sizes="(max-width: 899px) 50vw, 360px" quality={70} />

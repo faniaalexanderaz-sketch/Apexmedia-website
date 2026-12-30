@@ -40,7 +40,7 @@ export function Asporto({ chiudi }: { chiudi: () => void }) {
   // Il totale "salta" quando cambia
   useEffect(() => {
     if (!totaleRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.fromTo(totaleRef.current, { y: -6, color: "#D7261E" }, { y: 0, duration: 0.45, ease: "back.out(3)", clearProps: "color" });
+    gsap.fromTo(totaleRef.current, { y: -6, color: "#CF2E1D" }, { y: 0, duration: 0.45, ease: "back.out(3)", clearProps: "color" });
   }, [totale]);
 
   function conferma() {
@@ -82,8 +82,7 @@ export function Asporto({ chiudi }: { chiudi: () => void }) {
         </div>
         <div className="flusso-corpo">
           <p>
-            Scegli dal menu: ogni piatto ha il suo tasto <strong>+ Asporto</strong>. Oppure parti da quelle che si
-            portano via di più:
+            Scegli dal menu: ogni piatto ha il suo tasto <strong>+</strong>. Oppure parti da qui:
           </p>
           <div className="veloci">
             {VELOCI.map((id) => {

@@ -67,7 +67,7 @@ export function Campo({
         <p id={`${id}-errore`} className="campo-messaggio" role="alert">
           <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
             <circle cx="8" cy="8" r="7" fill="currentColor" />
-            <path d="M8 4v5M8 11.2v.1" stroke="var(--crema)" strokeWidth="2" strokeLinecap="round" />
+            <path d="M8 4v5M8 11.2v.1" stroke="var(--farina)" strokeWidth="2" strokeLinecap="round" />
           </svg>
           {errore}
         </p>

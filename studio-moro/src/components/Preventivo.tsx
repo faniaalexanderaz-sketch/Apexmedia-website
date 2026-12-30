@@ -43,7 +43,7 @@ export function Preventivo() {
       <div className="gabbia" id="preventivo">
         <div className="prezzi-testa">
           <h2 id="prev-titolo" className="t-xl">
-            Quanto costa, e quanto viene al mese
+            Prezzi e rate
           </h2>
           <p className="lead">Scegli il trattamento: vedi la fascia di prezzo e la rata. Sono cifre indicative, il preventivo definitivo si scrive dopo la visita.</p>
         </div>

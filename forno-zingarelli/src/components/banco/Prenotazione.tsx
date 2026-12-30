@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { GIORNI, GIORNI_BREVI, LOCALE, MESI } from "@/lib/dati";
 import { SLOT_CENA, codice as faiCodice, fileCalendario, primoLibero, prossimiGiorni, statoSlot } from "@/lib/prenotazione";
 import { giornoDi } from "@/lib/tempo";
+import { useBanco } from "../Stato";
 import { Timbro } from "../Timbro";
 import { Campo, controllaNome, controllaTelefono, scarica } from "./Campi";
 
@@ -24,8 +25,10 @@ export function dataLunga(data: string) {
 }
 
 export function Prenotazione({ chiudi }: { chiudi: () => void }) {
-  const [passo, setPasso] = useState(0);
-  const [persone, setPersone] = useState<number | null>(null);
+  // Dalla sezione "Prenota" della pagina si arriva con il numero di persone già scelto: si parte dal giorno.
+  const { personeIniziali } = useBanco();
+  const [passo, setPasso] = useState(personeIniziali ? 1 : 0);
+  const [persone, setPersone] = useState<number | null>(personeIniziali);
   const [tante, setTante] = useState(false);
   const [data, setData] = useState<string | null>(null);
   const [ora, setOra] = useState<string | null>(null);
@@ -403,7 +406,7 @@ function Conferma({ titoloRef, ...p }: {
         </dl>
         <p className="biglietto-testo">Teniamo il tavolo 15 minuti. Se fate tardi, una telefonata e ve lo teniamo ancora.</p>
         <div className="biglietto-timbro" ref={timbro} aria-hidden="true">
-          <Timbro centro={p.codice} sotto="PRENOTATO" colore="var(--pomodoro)" gira={false} />
+          <Timbro centro={p.codice} sotto="PRENOTATO" colore="var(--rosso)" gira={false} />
         </div>
       </div>
 

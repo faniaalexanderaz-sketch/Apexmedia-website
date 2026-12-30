@@ -1,8 +1,8 @@
 // Studio inventato per il portfolio di Apex Media: nomi, numeri e indirizzo non sono reali.
 
 export const STUDIO = {
-  nome: "Studio Dentistico Moro & Associati",
-  breve: "Moro & Associati",
+  nome: "Studio Dentistico Maffei",
+  breve: "Studio Maffei",
   via: "Corso Roma 41",
   piano: "primo piano, ascensore",
   cap: "15121",
@@ -14,9 +14,9 @@ export const STUDIO = {
   telefonoLink: "+390131000418",
   urgenze: "0131 000 419",
   urgenzeLink: "+390131000419",
-  email: "segreteria@studiomoro.example",
-  sito: "https://studio-moro.vercel.app",
-  direttore: "Dott. Lorenzo Moro",
+  email: "segreteria@studiomaffei.example",
+  sito: "https://studio-dentistico-maffei.vercel.app",
+  direttore: "Dott. Lorenzo Maffei",
   albo: "Iscrizione Albo Odontoiatri di Alessandria n. 0000 (numero finto, demo)",
   piva: "P.IVA 00000000000 (demo)",
 } as const;

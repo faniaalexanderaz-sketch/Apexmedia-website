@@ -2,12 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { LOCALE } from "@data/locale";
-import { useDisponibilita, useStato } from "./Stato";
+import { TastoPrenota, useDisponibilita } from "./Stato";
 import { hhmm } from "@/lib/tempo";
 
 /** Barra "Prenota" fissa in basso sul telefono + badge della demo. */
 export function Fissi() {
-  const { prenota } = useStato();
   const { posto } = useDisponibilita();
   const [mostra, setMostra] = useState(false);
   const [nascondi, setNascondi] = useState(false);
@@ -32,26 +31,26 @@ export function Fissi() {
     <>
       <div className={visibile ? "barra barra-su" : "barra"} aria-hidden={!visibile}>
         <p className="barra-testo">
-          <span className="meta">Primo posto</span>
+          <span className="piccolo">Primo posto</span>
           <span>{posto ? `${posto.quando} ${hhmm(posto.inizio)}` : "—"}</span>
         </p>
-        <button type="button" className="bottone" tabIndex={visibile ? 0 : -1} onClick={() => prenota()}>
+        <TastoPrenota className="bottone" tabIndex={visibile ? 0 : -1}>
           Prenota
-        </button>
+        </TastoPrenota>
       </div>
 
-      <div className={visibile ? "apex apex-alto" : "apex"}>
+      <div className="apex">
         {aperto && (
           <div className="apex-pannello" id="apex-pannello">
-            <p className="apex-titolo">Vuoi un sito così per il tuo salone?</p>
-            <p>Prenotazioni online incluse, agenda per ogni collaboratore, disegnato su misura.</p>
+            <p className="apex-titolo">Vuoi un sito così per la tua barberia?</p>
+            <p>Con prenotazioni online e un&apos;agenda per ogni barbiere.</p>
             <a href={LOCALE.apex} className="link-azione">
               Parliamone su infoapex.eu <span aria-hidden="true">↗</span>
             </a>
           </div>
         )}
         <button type="button" className="apex-bottone" aria-expanded={aperto} aria-controls="apex-pannello" onClick={() => setAperto((v) => !v)}>
-          <span className="pallino pallino-on" aria-hidden="true" /> Demo · Apex Media
+          Demo · Apex Media
         </button>
       </div>
     </>

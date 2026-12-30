@@ -11,7 +11,7 @@ export function Piede() {
       <div className="gabbia">
         <div className="piede-griglia">
           <div>
-            <Marchio riga={false} />
+            <Marchio />
             <p>
               {STUDIO.via}, {STUDIO.cap} {STUDIO.citta}
               <br />

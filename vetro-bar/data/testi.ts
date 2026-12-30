@@ -1,48 +1,49 @@
-// Tutti i testi che cambiano tra Giorno e Notte. Una voce sola: ironica, notturna, mai da brochure.
+// Tutti i testi che cambiano tra Giorno e Notte. Frasi corte, con un fatto dentro: un'ora, un prezzo, una via.
 
 export type Doppio = { giorno: string; notte: string };
 
 export const TESTI = {
   hero: {
-    occhiello: { giorno: "Bar caffetteria · aperitivo · Alessandria", notte: "Venerdì e sabato · DJ set dalle 23:30" },
+    // Ogni riga del titolo è larga quanto la colonna: parole corte.
     titolo: {
-      giorno: ["Caffè alle 7.", "Spritz alle 18."],
-      notte: ["Sabato si spegne", "la luce. Si alza", "il volume."],
+      giorno: ["Bar", "caffetteria", "in Via Vochieri"],
+      notte: ["Venerdì", "e sabato", "si balla"],
     },
     testo: {
-      giorno:
-        "Di giorno siamo il bar sotto casa: cornetti sfornati alle 6:40, espresso a 1,30 €, un tagliere che arriva da solo con lo spritz.",
-      notte:
-        "Venerdì e sabato spostiamo i tavoli, abbassiamo le luci e il bancone diventa console. In lista entri a 10 € con un drink.",
+      giorno: "Cornetti sfornati alle 6:40, pranzo servito in 30 minuti, spritz con il piattino dalle 18.",
+      notte: "Dalle 23:30 spostiamo i tavoli e la sala diventa pista. La lista chiude alle 23:30.",
     },
-    cta: { giorno: "Prenota un tavolo per l'aperitivo", notte: "Mettiti in lista" },
-    secondario: { giorno: "Vedi il menu", notte: "Le prossime serate" },
+    cta: { giorno: "Prenota un tavolo", notte: "Mettiti in lista" },
+    secondario: { giorno: "Vedi il listino", notte: "Vedi le serate" },
   },
   serate: {
-    occhiello: { giorno: "Il weekend", notte: "In lista" },
-    titolo: { giorno: "Quando chiude il bar, apre il resto", notte: "Prossime serate" },
+    titolo: { giorno: "Il weekend", notte: "Prossime serate" },
     testo: {
-      giorno: "Venerdì e sabato dalle 23:30 il bancone fa da console. Mettiti in lista adesso: alle 23 sarai occupato a scegliere la camicia.",
-      notte: "Sei date, sei DJ. La lista chiude alle 23:30 o quando finiscono i posti: di solito succede prima la seconda.",
+      giorno: "Venerdì e sabato dalle 23:30 la sala diventa pista.",
+      notte: "Venerdì e sabato, più le date speciali. In lista entri fino alle 23:30, dopo si paga alla porta.",
     },
   },
   menu: {
-    occhiello: { giorno: "Il menu", notte: "Il bancone" },
-    titolo: { giorno: "Si comincia col cornetto", notte: "Cosa si beve" },
+    titolo: { giorno: "Cosa si beve e si mangia", notte: "Cosa si beve" },
   },
   quiz: {
     titolo: { giorno: "Non sai cosa ordinare alle 18?", notte: "Cosa bevo stasera?" },
   },
   spazio: {
-    occhiello: { giorno: "Lo spazio", notte: "Lo spazio" },
-    titolo: { giorno: "Un bar, un cortile, una pista", notte: "Stesso posto, altra luce" },
+    titolo: { giorno: "Un bar, un cortile, una sala", notte: "Stesso posto, altra luce" },
   },
   prenota: {
-    occhiello: { giorno: "Prenota", notte: "Prenota" },
-    titolo: { giorno: "Due modi per avere un tavolo", notte: "Un tavolo, o un privé" },
+    titolo: { giorno: "Un tavolo per l'aperitivo", notte: "Tavoli e privé" },
   },
   info: {
     titolo: { giorno: "Dove siamo", notte: "Come ci trovi" },
+  },
+  ponte: {
+    testo: {
+      giorno: "Venerdì e sabato dalle 23:30 la sala diventa pista.",
+      notte: "Dalle 7 del mattino siamo un bar: cornetti, pranzo veloce, aperitivo.",
+    },
+    tasto: { giorno: "Accendi la notte", notte: "Torna al giorno" },
   },
   stato: {
     apertoFino: "Aperto · chiude alle",

@@ -53,7 +53,7 @@ export function DenteSezione() {
       <div className="gabbia">
         <div className="dente-blocco">
           <h2 id="dente-titolo" className="t-xl">
-            Cosa curiamo, strato per strato
+            Il dente in sezione
           </h2>
           <div className="dente-tavola">
             {tre === "si" ? (

@@ -165,7 +165,7 @@ export const portfolio: PortfolioItem[] = [
       "Forno Zingarelli — pizzeria dimostrativa con prenotazioni e asporto",
     shots: {
       ...shot("forno"),
-      full: { src: "/work/forno-full.webp", width: 1200, height: 5781 },
+      full: { src: "/work/forno-full.webp", width: 1200, height: 6792 },
     },
   },
   {
@@ -180,7 +180,7 @@ export const portfolio: PortfolioItem[] = [
     caption: "Vetro Bar & Club — sito dimostrativo giorno e notte",
     shots: {
       ...shot("vetro"),
-      full: { src: "/work/vetro-full.webp", width: 1200, height: 10696 },
+      full: { src: "/work/vetro-full.webp", width: 1200, height: 5987 },
     },
   },
   {
@@ -240,7 +240,7 @@ export const portfolio: PortfolioItem[] = [
       "Tondo — progetto dimostrativo con ordini online e tessera fedeltà",
     shots: {
       ...shot("tondo"),
-      full: { src: "/work/tondo-full.webp", width: 1200, height: 6842 },
+      full: { src: "/work/tondo-full.webp", width: 1200, height: 5864 },
     },
   },
   {
@@ -292,13 +292,13 @@ export const portfolio: PortfolioItem[] = [
     category: "persona",
     name: "Netto Barberia",
     sector: "Progetto dimostrativo: barberia su appuntamento, stile minimale",
-    work: "Sito pulito e moderno con prenotazione in pagina in quattro passi, posti liberi in tempo reale e mappa disegnata",
+    work: "Sito essenziale con un solo oggetto per schermata, listino subito leggibile e prenotazione in quattro passi che mostra solo gli orari liberi",
     url: "https://netto-barberia.vercel.app",
     domain: "netto-barberia.vercel.app",
     caption: "Netto Barberia — progetto dimostrativo con prenotazioni",
     shots: {
       ...shot("netto"),
-      full: { src: "/work/netto-full.webp", width: 1200, height: 11405 },
+      full: { src: "/work/netto-full.webp", width: 1200, height: 4496 },
     },
   },
   {
@@ -335,17 +335,17 @@ export const portfolio: PortfolioItem[] = [
   {
     slug: "moro",
     category: "salute",
-    name: "Studio Dentistico Moro & Associati",
+    name: "Studio Dentistico Maffei",
     sector:
       "Progetto dimostrativo: studio dentistico con 4 dentisti e 2 igieniste ad Alessandria",
     work: "Sito che toglie i dubbi prima della visita: i primi tre posti liberi da toccare già in apertura, prezzi indicativi con il calcolo delle rate, prenotazione in 5 passi e numero per le urgenze",
-    url: "https://studio-moro.vercel.app",
-    domain: "studio-moro.vercel.app",
+    url: "https://studio-dentistico-maffei.vercel.app",
+    domain: "studio-dentistico-maffei.vercel.app",
     caption:
-      "Studio Moro — progetto dimostrativo con prenotazioni e preventivo a rate",
+      "Studio Dentistico Maffei, progetto dimostrativo con prenotazioni e preventivo a rate",
     shots: {
       ...shot("moro"),
-      full: { src: "/work/moro-full.webp", width: 1200, height: 8794 },
+      full: { src: "/work/moro-full.webp", width: 1200, height: 8328 },
     },
   },
   {

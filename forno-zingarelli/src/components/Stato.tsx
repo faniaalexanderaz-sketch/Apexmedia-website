@@ -8,7 +8,9 @@ export type Scheda = "tavolo" | "asporto";
 type Stato = {
   aperto: boolean;
   scheda: Scheda;
-  apri: (s: Scheda) => void;
+  /** persone: apre la prenotazione con il numero già scelto (tasti della sezione "Prenota"). */
+  apri: (s: Scheda, persone?: number) => void;
+  personeIniziali: number | null;
   chiudi: () => void;
   setScheda: (s: Scheda) => void;
   carrello: Record<string, number>;
@@ -33,8 +35,10 @@ export function StatoProvider({ children }: { children: React.ReactNode }) {
   const [scheda, setScheda] = useState<Scheda>("tavolo");
   const [carrello, setCarrello] = useState<Record<string, number>>({});
   const [ultimoAggiunto, setUltimo] = useState<{ id: string; n: number } | null>(null);
+  const [personeIniziali, setPersoneIniziali] = useState<number | null>(null);
 
-  const apri = useCallback((s: Scheda) => {
+  const apri = useCallback((s: Scheda, persone?: number) => {
+    setPersoneIniziali(persone ?? null);
     setScheda(s);
     setAperto(true);
   }, []);
@@ -64,8 +68,8 @@ export function StatoProvider({ children }: { children: React.ReactNode }) {
       pezzi += n;
       totale += v.prezzo * n;
     }
-    return { aperto, scheda, apri, chiudi, setScheda, carrello, pezzi, totale, aggiungi, togli, svuota, ultimoAggiunto };
-  }, [aperto, scheda, apri, chiudi, carrello, aggiungi, togli, svuota, ultimoAggiunto]);
+    return { aperto, scheda, apri, personeIniziali, chiudi, setScheda, carrello, pezzi, totale, aggiungi, togli, svuota, ultimoAggiunto };
+  }, [aperto, scheda, apri, personeIniziali, chiudi, carrello, aggiungi, togli, svuota, ultimoAggiunto]);
 
   return <Ctx.Provider value={valore}>{children}</Ctx.Provider>;
 }

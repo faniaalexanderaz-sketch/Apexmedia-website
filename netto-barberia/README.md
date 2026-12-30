@@ -2,42 +2,42 @@
 
 Sito dimostrativo per il portfolio di Apex Media: barberia **inventata** in Corso Roma 88 ad Alessandria,
 due barbieri (Luca, forbici, dal 2012; Matteo, sfumature, dal 2018), solo su appuntamento.
-È il "Sito B" delle barberie: calmo, preciso, da studio di architettura. L'opposto di Barberia Trentasei.
+È l'opposto di Barberia Trentasei: un catalogo di oggetti, uno per schermata, con tanto vuoto intorno.
 
 ## Stack
 
-Next.js 16 (App Router) + Tailwind 4 + GSAP/ScrollTrigger + Lenis. Nessun database:
-le prenotazioni finte stanno nel `localStorage` del browser (`netto-prenotazioni`), il file `.ics` è vero.
+Next.js 16 (App Router) + Tailwind 4 (solo la base) + GSAP/ScrollTrigger, stile in un solo file. Nessun database: le prenotazioni finte stanno nel
+`localStorage` del browser (`netto-prenotazioni`), il file `.ics` è vero.
 
 ```bash
 npm install
 npm run dev          # http://localhost:3000
-npx next build && npx next start -p 3102
+npx next build && npx next start -p 4102
 ```
 
 ## Dove sta cosa
 
-- `data/` — TUTTI i contenuti: `locale.ts` (indirizzo, telefono finto, regole, prodotti),
-  `orari.ts` (orari, chiusure, passo 15', preavviso 30'), `servizi.ts` (listino), `barbieri.ts`
-  (turni e quanto è piena l'agenda finta per giorno), `contenuti.ts` (come funziona, lavori, FAQ).
-- `src/lib/tempo.ts` — ora di Roma; `src/lib/agenda.ts` — agenda finta deterministica, posti liberi,
-  codice `NB-XXXX`, file calendario; `src/lib/gsap.ts` — GSAP e Lenis caricati dopo il primo disegno.
-- `src/components/` — una sezione per file. `Prenota.tsx` è il modulo in pagina (servizio → barbiere o
-  "il primo libero" → giorno e ora → nome e telefono → conferma con codice e .ics).
-  `Movimento.tsx` gestisce tutte le animazioni allo scroll tramite attributi:
-  `data-righe` (titoli che salgono riga per riga), `data-apri` (foto che si aprono con clip-path),
-  `data-sale` (blocchi che affiorano), `data-parallasse` (foto dell'hero), `data-mappa` (vie disegnate).
-  L'ingresso dell'hero è solo CSS (parte anche senza JavaScript).
-- `src/app/globals.css` — token e tutto lo stile. `opengraph-image.tsx` usa i TTF in `src/lib/og/`.
+- `data/`: TUTTI i contenuti. `locale.ts` (indirizzo, telefono finto, regole), `orari.ts` (orari, chiusure, passo 15',
+  preavviso 30'), `servizi.ts` (listino), `barbieri.ts` (turni e quanto è piena l'agenda finta), `contenuti.ts` (domande).
+- `src/lib/tempo.ts`: ora di Roma; `src/lib/agenda.ts`: agenda finta deterministica, posti liberi, codice `NB-XXXX`,
+  file calendario; `src/lib/gsap.ts`: GSAP caricato dopo il primo disegno.
+- `src/components/`: una sezione per file, in quest'ordine: `Apertura`, `Listino`, `Prenota`, `Barbieri`, `Posto` (orari,
+  indirizzo, domande). `Prenota` è il modulo in pagina (servizio → barbiere o "il primo libero" → giorno e ora → dati →
+  conferma). `Stato` tiene ora e prenotazioni ed esporta `TastoPrenota`, che porta al modulo già compilato (senza script
+  resta un link). `Oggetto` disegna un ritaglio con la sua ombra; `Movimento` lo fa ruotare scorrendo (`data-gira` =
+  gradi totali). `Fissi`: barra Prenota del telefono e badge demo (in fondo alla prima schermata, non fisso).
+- `src/app/globals.css`: token e tutto lo stile. `opengraph-image.tsx` usa font e immagine in `src/lib/og/`.
 
-## Stile
+## Stile (rifatto il 30/12/2026)
 
-- Colori: carta `#F4F1EC`, pietra `#D9D3C9`, carbone `#1B1B1A`, oliva `#5B6B4F` (pochissimo: pallino,
-  numeri dei passaggi, puntino del logo). Una sola sezione scura: la prenotazione.
-- Font: Instrument Serif (titoli, anche corsivo), Geist (testi), Geist Mono (numeri ed etichette).
-- Griglia a 12 colonne, linee da 1 px, niente card, niente ombre, niente gradienti.
-- Foto: Unsplash, desaturate e scaldate (`public/img/*.webp`). Da sostituire con quelle vere del cliente.
-- `prefers-reduced-motion`: niente animazioni, niente Lenis.
+- Un solo oggetto per schermata. Se ne aggiungi uno, non deve comparire insieme a un altro.
+- Colori: fondo `#E9EBEA`, bianco `#FAFAF8` (solo la prenotazione), grafite `#1C1D1F` (testi, tasti, piede). Nessun
+  colore d'accento: lo portano gli oggetti.
+- Font: solo Hanken Grotesk (titolo 300, testi 400, evidenze 500), cifre tabellari.
+- Scartati: la versione crema con serif corsivo, i numerini "01", le foto stock in riquadro, la galleria lavori.
+- Oggetti: cinque immagini Higgsfield (stessa luce, fondo unito) ritagliate con rembg, ritaglio e ombra separati in
+  `public/oggetti/`. Gli originali non sono nel repo.
+- Con `prefers-reduced-motion` gli oggetti stanno fermi. Senza JavaScript si legge tutto, dettagli del listino compresi.
 
 ## Regole della demo
 
