@@ -2,8 +2,11 @@
 
 Ottica inventata in Via Milano 41 ad Alessandria. Dal 30/12/2026 il sito è **"il banco di prova"**: una pagina
 verticale normale, con volti e montature **ritagliati** (sfondo trasparente) posati su campi di colore pieni.
-Nell'apertura c'è il volto grande con gli occhiali, il titolo "occhiali scelti uno per uno", l'esame in 30 minuti
-e una sola azione: "Prenota l'esame della vista". Sul volto si sposta una **lente di prova leggera**: dentro si
+Nell'apertura il titolo è il NOME, "diottria", enorme, con il volto ritagliato che gli passa davanti; sotto una
+riga semplice ("Ottica e optometria in Via Milano 41, Alessandria."), l'esame in 30 minuti e una sola azione:
+"Prenota l'esame della vista". In testata, finché si vede l'apertura, resta solo la sigla "d" (il nome torna
+quando si scorre). Titoli delle sezioni corti e normali: "esame della vista", "lenti", "dove siamo"
+(regole in `.claude/skills/portfolio-servizi/nomi.md`). Sul volto si sposta una **lente di prova leggera**: dentro si
 vede a fuoco, fuori morbido. Il testo non è mai sfocato. Demo realizzata da Apex Media, attività non reale,
 `noindex`.
 

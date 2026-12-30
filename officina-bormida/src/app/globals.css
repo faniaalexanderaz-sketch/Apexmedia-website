@@ -606,6 +606,17 @@ details[open] .segno-piu {
   padding-top: 31vw;
   padding-bottom: 28px;
 }
+/* orari nella fascia rossa: un fatto utile, non uno slogan */
+.apertura-orari {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 44px;
+}
+@media (min-width: 1024px) {
+  .apertura-orari {
+    max-width: 47vw;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .gomma-entra {
     animation: gomma-entra 1200ms var(--esce) both;
@@ -752,10 +763,12 @@ details[open] .segno-piu {
     max-width: none;
     margin-left: -15%;
   }
+  /* il disco sale sopra la riga nera: il gruppo ha una riga sola e non deve lasciare bianco sotto */
   .pezzo-freno {
-    width: 84%;
-    margin-top: -170px;
-    margin-left: 34%;
+    width: 62%;
+    margin-top: -230px;
+    margin-left: 46%;
+    margin-bottom: -40px;
     max-width: none;
   }
   .pezzo-pila {

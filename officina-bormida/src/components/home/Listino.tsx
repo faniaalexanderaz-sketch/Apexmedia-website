@@ -39,7 +39,7 @@ export default function Listino() {
       <div className="dentro">
         <div className="grid gap-5 lg:grid-cols-12 lg:items-end">
           <h2 id="titolo-listino" className="t-espanso text-[clamp(46px,7.4vw,104px)] lg:col-span-7">
-            Quanto costa, scritto prima
+            Listino
           </h2>
           <p className="max-w-[46ch] text-[17px] lg:col-span-4 lg:col-start-9 lg:pb-2">
             Il prezzo &quot;da&quot; vale per un&apos;utilitaria. Tocca una riga: si apre il preventivo con quel lavoro già scelto e il prezzo
@@ -109,7 +109,7 @@ export default function Listino() {
           </Link>
         </div>
 
-        <h3 className="t-largo mt-20 text-[clamp(28px,3.4vw,40px)] lg:mt-28">Vale per ogni lavoro</h3>
+        <h3 className="t-largo mt-20 text-[clamp(28px,3.4vw,40px)] lg:mt-28">Ricambi e garanzia</h3>
         <dl className="mt-5 grid gap-x-10 border-t-[3px] border-gomma md:grid-cols-2">
           {MESTIERE.map((m) => (
             <div key={m.voce} className="border-b border-[var(--filo)] py-5">

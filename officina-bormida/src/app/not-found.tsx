@@ -8,7 +8,7 @@ export default function NonTrovata() {
       <main id="contenuto" className="fascia relative pb-24">
         <div className="dentro relative grid items-center gap-8 py-14 md:grid-cols-2 md:py-24">
           <div className="relative z-[1]">
-            <h1 className="t-espanso text-[clamp(52px,8vw,96px)]">Questa pagina è rimasta a piedi</h1>
+            <h1 className="t-espanso text-[clamp(52px,8vw,96px)]">Pagina non trovata</h1>
             <p className="mt-4 max-w-[44ch] text-[18px]">
               L&apos;indirizzo che hai aperto non porta da nessuna parte. Forse è cambiato, forse c&apos;è un errore di battitura.
             </p>

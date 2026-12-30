@@ -38,7 +38,8 @@ export function costruisciPagina() {
   /* 1 · APERTURA: il volto dietro il banco, la lente, una sola azione --------- */
   out.push(`<section class="apertura" id="apertura" aria-labelledby="ap-t">
     <div class="ap-testo">
-      <h1 id="ap-t"><span class="sr-only">Ottica Diottria, Alessandria: </span>${APERTURA.titolo.map(r => `<span class="riga">${r}</span>`).join(' ')}</h1>
+      <h1 id="ap-t">diottria</h1>
+      <p class="ap-dove">${APERTURA.dove}</p>
       <p class="ap-lede">${APERTURA.lede}</p>
     </div>
     <figure class="ap-volto" id="volto" data-occhi=".425,.295">
@@ -110,7 +111,8 @@ export function costruisciPagina() {
   out.push(`<section class="esame" id="esame" aria-labelledby="esame-t">
     <div class="esame-g">
       <div class="esame-a">
-        <h2 id="esame-t">l'esame della vista dura <span class="trenta">${ESAME.durata} minuti</span></h2>
+        <h2 id="esame-t">esame della vista</h2>
+        <p class="trenta">${ESAME.durata} minuti</p>
         <p class="lede">${ESAME.lede}</p>
         <p class="prezzo">${ESAME.prezzo}</p>
         <a class="btn btn-ink" href="#prenota" data-prenota="esame">Scegli giorno e ora</a>
@@ -131,7 +133,7 @@ export function costruisciPagina() {
   out.push(`<section class="lenti" id="lenti" aria-labelledby="lenti-t">
     <div class="lenti-g">
       <div class="lenti-a">
-        <h2 id="lenti-t">lenti, spiegate semplici</h2>
+        <h2 id="lenti-t">lenti</h2>
         <p class="lede">Quattro tipi di lente, senza sigle. Scegli una voce e guarda lo schema.</p>
         <div class="voci" role="tablist" aria-label="Tipi di lente">
           ${LENTI.map(l => `<button class="voce" role="tab" type="button" id="tab-${l.id}" aria-controls="pan-${l.id}" aria-selected="${l.id === 'prog'}" data-lente="${l.id}"><span class="voce-t">${l.tab}</span><span class="voce-p">${l.prezzo}</span></button>`).join('')}
@@ -203,8 +205,8 @@ export function costruisciPagina() {
   out.push(`<section class="dove" id="dove" aria-labelledby="dove-t">
     <div class="dove-g">
       <div class="dove-a">
-        <h2 id="dove-t">${INFO.via.toLowerCase()}</h2>
-        <p class="indirizzo">${INFO.cap}. ${INFO.optometrista}.</p>
+        <h2 id="dove-t">dove siamo</h2>
+        <p class="indirizzo"><b>${INFO.via}</b>, ${INFO.cap}. ${INFO.optometrista}.</p>
         <p class="tel">Telefono <b>${INFO.tel}</b> <span>(${INFO.telNota})</span></p>
         <table class="orari"><caption>Orari</caption><tbody id="orari">
           ${[1, 2, 3, 4, 5, 6, 0].map(d => `<tr data-g="${d}"><th scope="row">${DAYN[d]}</th><td>${OPEN(d) ? ORARIO : 'Chiuso'}</td></tr>`).join('')}

@@ -76,18 +76,21 @@ prima di toccarlo. Contenuti, prezzi e orari SOLO in `src/lib/dati.ts`. Font SOL
 #FBF6EC, rosso #CF2E1D (testo piccolo #A82414), nero #1A1512. Ritagli in `public/img/ritagli/` (`CREDITS.md`), mai sopra
 i tasti. Progetto Vercel `forno-zingarelli` (root directory `forno-zingarelli`). Disclaimer "Attività non reale" obbligatorio.
 
-## Officina Bormida (`officina-bormida/`)
+## Officina Morandini (`officina-bormida/`)
 
-Demo per il portfolio: officina meccanica e gommista inventata ad Alessandria, famiglia Ferraris dal
-1962. Rifatta il 30/12/2026 come "cartello del gommista": apre col campo targa ("Preventivo in 1 minuto")
-e una gomma ritagliata che gira con lo scroll, listino a righe con prezzi enormi e pezzi ritagliati
-(`public/ritagli/`, Higgsfield, `CREDITS.md`). Tolti: carta millimetrata, TAV., esplosi SVG, giallo e blu,
-ombre dure. Tre funzioni finte in localStorage: preventivo con PDF vero (`/preventivo`, anche `?targa=`),
-prenotazione con .ics (`/prenota`), stato con approvazione voce per voce (`/stato`, noindex; pratica di
-esempio OB-2412-0378 / GE482KT). Leggi `officina-bormida/README.md` prima di toccarlo. Contenuti e listino
-SOLO in `src/data/`. Font: Barlow Condensed corsivo maiuscolo e Barlow (Archivo e Plex solo nel PDF). Colori:
-cemento #E7E5E0, bianco, nero gomma #141414, rosso minio #E5431A solo azioni con testo nero sopra. Classi CSS
-dentro `@layer components`. Progetto Vercel `officina-bormida`. Disclaimer "Attività non reale" obbligatorio.
+Demo per il portfolio: officina meccanica e gommista inventata ad Alessandria, famiglia Morandini dal 1962
+(fino al 30/12/2026 si chiamava Officina Bormida: cartella, slug `officina` e progetto Vercel non cambiano).
+Rifatta il 30/12/2026 come "cartello del gommista": il titolo grande è il nome, sotto "Preventivo in 1 minuto" col
+campo targa, gomma ritagliata che gira con lo scroll (mai sopra le lettere del nome), fascia rossa con gli orari,
+listino a righe con prezzi enormi e pezzi ritagliati (`public/ritagli/`, Higgsfield, `CREDITS.md`). Titoli di
+sezione corti e normali. Tolti: carta millimetrata, TAV., esplosi SVG, giallo e blu, ombre dure, slogan. Tre
+funzioni finte in localStorage: preventivo con PDF vero (`/preventivo`, anche `?targa=`), prenotazione con .ics
+(`/prenota`), stato con approvazione voce per voce (`/stato`, noindex; pratica di esempio OB-2412-0378 / GE482KT,
+il prefisso OB resta). Leggi `officina-bormida/README.md` prima di toccarlo. Contenuti e listino SOLO in
+`src/data/`. Font: Barlow Condensed corsivo maiuscolo e Barlow (Archivo e Plex solo nel PDF). Colori: cemento
+#E7E5E0, bianco, nero gomma #141414, rosso minio #E5431A solo azioni con testo nero sopra. Classi CSS dentro
+`@layer components`. Progetto Vercel `officina-bormida`, indirizzo previsto officina-morandini.vercel.app.
+Disclaimer "Attività non reale" obbligatorio.
 
 ## Vetro Bar & Club (`vetro-bar/`)
 
@@ -457,9 +460,10 @@ Contenuti SOLO in `src/data.js`. Font Courier Prime + Special Elite. Leggi `stan
 ## Diottria (`diottria/`)
 
 Demo per il portfolio, rifatta il 30/12/2026 come "banco di prova": ottica inventata ad Alessandria (Via Milano 41).
-Pagina verticale normale (tolti rivista orizzontale, Lenis, lente WebGL, suono, indice ottotipico): volti e montature
-ritagliati su campi di colore pieni, lente di prova leggera sul volto dell'apertura (due immagini e `transform`, mai
-`filter` animato), prova montature su ritratto, cinque fasce collezione, esame, lenti, gioco "Quanto vedi?",
+Pagina verticale normale (tolti rivista orizzontale, Lenis, lente WebGL, suono, indice ottotipico): l'h1 è il nome
+"diottria" enorme con il volto ritagliato davanti (niente slogan; in testata solo la sigla "d"), montature ritagliate
+su campi di colore pieni, lente di prova leggera sul volto (due immagini e `transform`, mai `filter` animato, `touch-action:
+pan-y`), prova montature su ritratto, cinque fasce collezione, esame, lenti, gioco "Quanto vedi?",
 prenotazione con .ics. Contenuti SOLO in `src/data.js`; l'HTML lo scrive `vite.config.js` da `src/pagine.js` (si legge
 anche senza script). Font League Spartan (titoli minuscoli) + Instrument Sans. Colori: crema #F5EEDD, tartaruga
 #2C190F, ambra #E79A2B (azioni), celeste #BFE5EC. Leggi `diottria/README.md`. Progetto Vercel
