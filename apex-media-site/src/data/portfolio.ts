@@ -224,7 +224,7 @@ export const portfolio: PortfolioItem[] = [
     caption: "Kinetica — progetto dimostrativo con app clienti e gestionale",
     shots: {
       ...shot("kinetica"),
-      full: { src: "/work/kinetica-full.webp", width: 1200, height: 10326 },
+      full: { src: "/work/kinetica-full.webp", width: 1200, height: 6472 },
     },
   },
   {

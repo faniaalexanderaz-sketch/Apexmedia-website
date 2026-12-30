@@ -132,8 +132,11 @@ Demo per il portfolio: palestra boutique inventata ad Alessandria che mostra un 
 Niente database: Zustand + localStorage (`kinetica-demo`) seminato da `src/data/seed.ts`; i
 componenti passano SEMPRE da `src/lib/repo/` (pronto per Vercel Postgres). Leggi
 `kinetica/README.md` prima di toccarlo. Colori: cobalto #2340D9, arancio #FF5B1F (solo azioni e
-stati, testo grafite sopra), cipria #F2C4CE, gesso #F7F7F2, grafite #16181D. Font SOLO Syne e
-General Sans (cifre tabellari da `GeneralSansNum-*`, classe `.num`). Prezzi, corsi, orari e trainer
+stati, testo grafite sopra), cipria #F2C4CE (non sulla home), gesso #F7F7F2, grafite #16181D. Font di area e
+gestionale: Syne e General Sans (cifre tabellari da `GeneralSansNum-*`, classe `.num`). Home rifatta il 30/12/2026
+come campagna sportiva + tabellone: Kanit corsivo pesante + General Sans, atleti ritagliati che escono dai campi
+di colore (`public/atleti/`), stile SOLO in `src/app/sito.css` dentro `.sito`; "oggi" si calcola dopo il montaggio
+(`montato.ts`) per non far tornare l'errore React #418. Prezzi, corsi, orari e trainer
 in `src/data/catalogo.ts`. WhatsApp senza numero per i contatti finti. Vietati: frasi da palestra
 generiche, recensioni o stelline, gradienti viola-blu, glassmorphism. Progetto Vercel `kinetica`
 (root directory `kinetica`), online su kinetica-demo.vercel.app, nel portfolio di infoapex.eu come slug
