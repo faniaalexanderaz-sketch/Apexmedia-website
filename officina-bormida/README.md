@@ -67,7 +67,7 @@ Senza JavaScript la pagina è completa e il campo targa porta comunque a `/preve
   recensioni o stelline, numeri inventati, etichettine sopra i titoli.
 - Disclaimer "Demo realizzata da Apex Media. Attività non reale" nel piè di pagina e nel PDF; il badge
   "Demo · Apex Media" resta, piccolo (in basso a sinistra sul telefono, a destra sul computer).
-- `/stato` è `noindex`; le altre pagine sono indicizzabili (con sitemap), come prima.
+- Tutto il sito è `noindex` (dal 30/12/2026, come le altre demo); niente sitemap.
 - "Riduci movimento": la gomma è ferma.
 - Niente `npm test`: i controlli sono `npm run build`, `npx tsc --noEmit`, `npm run lint` e i tre
   percorsi nel browser (preventivo con PDF, prenotazione con .ics, stato con approvazione).

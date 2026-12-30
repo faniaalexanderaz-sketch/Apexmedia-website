@@ -85,12 +85,12 @@ campo targa, gomma ritagliata che gira con lo scroll (mai sopra le lettere del n
 listino a righe con prezzi enormi e pezzi ritagliati (`public/ritagli/`, Higgsfield, `CREDITS.md`). Titoli di
 sezione corti e normali. Tolti: carta millimetrata, TAV., esplosi SVG, giallo e blu, ombre dure, slogan. Tre
 funzioni finte in localStorage: preventivo con PDF vero (`/preventivo`, anche `?targa=`), prenotazione con .ics
-(`/prenota`), stato con approvazione voce per voce (`/stato`, noindex; pratica di esempio OB-2412-0378 / GE482KT,
+(`/prenota`), stato con approvazione voce per voce (`/stato`; pratica di esempio OB-2412-0378 / GE482KT,
 il prefisso OB resta). Leggi `officina-bormida/README.md` prima di toccarlo. Contenuti e listino SOLO in
 `src/data/`. Font: Barlow Condensed corsivo maiuscolo e Barlow (Archivo e Plex solo nel PDF). Colori: cemento
 #E7E5E0, bianco, nero gomma #141414, rosso minio #E5431A solo azioni con testo nero sopra. Classi CSS dentro
 `@layer components`. Progetto Vercel `officina-bormida`, indirizzo previsto officina-morandini.vercel.app.
-Disclaimer "Attività non reale" obbligatorio.
+Disclaimer "Attività non reale" obbligatorio, tutto il sito `noindex`.
 
 ## Vetro Bar & Club (`vetro-bar/`)
 

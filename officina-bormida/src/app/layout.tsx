@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   // le pagine pubbliche si indicizzano (è una demo di portfolio dichiarata); /stato no
-  robots: { index: true, follow: true },
+  robots: { index: false, follow: false },
   alternates: { canonical: "/" },
 };
 
