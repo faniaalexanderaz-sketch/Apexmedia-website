@@ -1,8 +1,11 @@
-# Studio Dentistico Moro & Associati (demo)
+# Studio Dentistico Maffei (demo)
 
 Demo per il portfolio di Apex Media: studio dentistico **inventato** ad Alessandria (Corso Roma 41),
-4 dentisti e 2 igieniste. Obiettivo: fiducia costruita con la chiarezza e prenotazione facilissima.
-Nomi, numeri, prezzi e iscrizione all'albo sono finti; nessuna prenotazione viene inviata.
+4 dentisti e 2 igieniste, direttore sanitario Dott. Lorenzo Maffei. Fino al 30/12/2026 si chiamava
+"Moro & Associati": la cartella, lo slug del portfolio (`moro`), la chiave di `localStorage` e
+l'id interno `moro` della persona restano quelli. Obiettivo: fiducia costruita con la chiarezza e
+prenotazione facilissima. Nomi, numeri, prezzi e iscrizione all'albo sono finti; nessuna prenotazione
+viene inviata.
 
 ## Comandi
 
@@ -35,10 +38,16 @@ npm run build
   pochi gradi con lo scroll (transform). L'entrata dell'apertura è CSS. Niente Lenis, niente SplitText.
 - `public/ritagli/` – i 5 ritagli con fondo trasparente (origine e prompt in `CREDITS.md`).
 
-## Ordine della pagina
+## Ordine della pagina e titoli
 
-Apertura con i posti liberi → prezzi e rate → paura del dentista → trattamenti → chi c'è e in che
-giorni → dente in sezione → percorso in 4 tappe → studio, orari e contatti → domande → piede.
+Apertura (il titolo grande è il NOME dello studio, sotto una riga su cosa fa e dove, poi i posti
+liberi) → "Prezzi e rate" → "Paura del dentista" → "Trattamenti" → "Lo staff" → "Il dente in
+sezione" → "Come funziona" → "Dove siamo" → "Domande frequenti" → piede.
+
+Titoli delle sezioni: due o tre parole, come li scriverebbe uno studio vero. Niente slogan, niente
+frasi a effetto (regole in `.claude/skills/portfolio-servizi/nomi.md`). In testata il marchio è la
+sigla M (`Marchio.tsx`): "Studio Maffei" le compare accanto solo a pagina scesa, perché in cima il
+nome è già il titolo.
 
 ## Regole
 
@@ -55,11 +64,12 @@ giorni → dente in sezione → percorso in 4 tappe → studio, orari e contatti
 - Comunicazione sanitaria sobria: prezzi "da", sempre "il preventivo definitivo dopo la visita".
   Vietati: foto prima/dopo, promesse di risultato, recensioni, sconti, denti clipart.
 - Le persone nelle foto sono generate e dimostrative: sempre con "Foto dimostrativa", mai accanto a
-  nome e cognome dei professionisti. La sezione "Chi c'è" è un elenco senza volti.
+  nome e cognome dei professionisti. La sezione "Lo staff" è un elenco senza volti.
 - Animazioni: solo transform e opacity; tutto resta visibile senza script e con "Riduci animazioni".
 - Sito `noindex` salvo `NEXT_PUBLIC_INDICIZZA=1`. Disclaimer e badge "Demo · Apex Media" obbligatori.
 
 ## Deploy
 
-Progetto Vercel `studio-moro`, root directory `studio-moro`. Deploy automatici spenti
+Progetto Vercel `studio-moro`, root directory `studio-moro`; indirizzo previsto dopo il cambio di
+nome: studio-dentistico-maffei.vercel.app (`STUDIO.sito` in `data/studio.ts`). Deploy automatici spenti
 (`vercel.json`): si pubblica a mano con `create_deployment`.

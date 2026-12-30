@@ -1,6 +1,6 @@
 "use client";
 
-import { DndContext, DragOverlay, KeyboardSensor, MouseSensor, TouchSensor, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent, type DragStartEvent } from "@dnd-kit/core";
+import { DndContext, DragOverlay, KeyboardSensor, MouseSensor, TouchSensor, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent, type DragStartEvent, type KeyboardCoordinateGetter } from "@dnd-kit/core";
 import { motion } from "framer-motion";
 import { Clock } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -32,7 +32,7 @@ function Card({ t, trascinata, sovrapposta }: { t: Trattativa; trascinata?: bool
       <div className="mt-2.5 flex items-end justify-between gap-2">
         <div>
           <p className="num font-semibold leading-tight">{i.contratto === "affitto" ? `${euro(t.valore)}/mese` : euro(t.valore)}</p>
-          <p className="num text-[0.78rem] text-carbone-3">provv. {euro(dealCommission(d, t))}</p>
+          <p className="num text-xs text-carbone-3">provv. {euro(dealCommission(d, t))}</p>
         </div>
         <div className="flex items-center gap-1.5">
           {t.fase === "persa" ? (
@@ -69,7 +69,7 @@ function Colonna({ fase, lista }: { fase: Fase; lista: Trattativa[] }) {
   const provv = lista.reduce((s, t) => s + dealCommission(d, t), 0);
   const chiusa = fase === "rogito" || fase === "persa";
   return (
-    <section ref={setNodeRef} aria-label={FASE_NOME[fase]} className={`flex w-[78vw] max-w-[300px] shrink-0 snap-start flex-col rounded-[var(--radius-m)] transition-colors sm:w-[272px] ${isOver ? "bg-petrolio-velo ring-2 ring-petrolio/40" : fase === "persa" ? "bg-pietra-scura/60" : "bg-pietra-scura/40"}`}>
+    <section ref={setNodeRef} data-colonna aria-label={FASE_NOME[fase]} className={`flex w-[78vw] max-w-[300px] shrink-0 snap-start flex-col rounded-[var(--radius-m)] transition-colors sm:w-[272px] ${isOver ? "bg-cobalto-velo ring-2 ring-cobalto/40" : fase === "persa" ? "bg-nebbia-scura/60" : "bg-nebbia-scura/40"}`}>
       <header className="px-3 pb-2 pt-3">
         <div className="flex items-baseline justify-between">
           <h2 className="font-semibold">{FASE_NOME[fase]}</h2>
@@ -86,6 +86,17 @@ function Colonna({ fase, lista }: { fase: Fase; lista: Trattativa[] }) {
   );
 }
 
+/** Da tastiera una freccia a destra o a sinistra sposta la card di una colonna intera (non di pochi pixel). */
+const unaColonna: KeyboardCoordinateGetter = (e, { currentCoordinates }) => {
+  const colonna = document.querySelector<HTMLElement>("[data-colonna]");
+  const dx = (colonna?.offsetWidth ?? 272) + 12;
+  if (e.code === "ArrowRight") return { ...currentCoordinates, x: currentCoordinates.x + dx };
+  if (e.code === "ArrowLeft") return { ...currentCoordinates, x: currentCoordinates.x - dx };
+  if (e.code === "ArrowDown") return { ...currentCoordinates, y: currentCoordinates.y + 25 };
+  if (e.code === "ArrowUp") return { ...currentCoordinates, y: currentCoordinates.y - 25 };
+  return undefined;
+};
+
 export function Pipeline() {
   const d = useDati()!;
   const [agente, setAgente] = useState<IdAgente | "tutti">("tutti");
@@ -94,7 +105,7 @@ export function Pipeline() {
   const sensori = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
     useSensor(TouchSensor, { activationConstraint: { delay: 280, tolerance: 8 } }),
-    useSensor(KeyboardSensor),
+    useSensor(KeyboardSensor, { coordinateGetter: unaColonna }),
   );
   const limite = piuGiorni(oggi(), -60);
   const visibili = useMemo(
@@ -117,23 +128,23 @@ export function Pipeline() {
   };
 
   return (
-    <div className="flex h-[calc(100dvh-57px-76px-env(safe-area-inset-bottom))] flex-col md:h-dvh">
+    <div className="flex h-[calc(100dvh-61px-63px-env(safe-area-inset-bottom))] flex-col md:h-dvh">
       <div className="px-4 pb-4 pt-6 sm:px-6 lg:px-8 lg:pt-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="titolo-pagina">Pipeline trattative</h1>
             <p className="num mt-1 text-carbone-2">{attive.length} aperte · {euro(valore)} in trattativa · {euro(provv)} di provvigioni previste + IVA</p>
           </div>
-          <div role="radiogroup" aria-label="Filtra per agente" className="flex items-center gap-1 rounded-[var(--radius-s)] bg-pietra-scura p-0.5">
-            <button role="radio" aria-checked={agente === "tutti"} onClick={() => setAgente("tutti")} className={`min-h-9 rounded-[5px] px-3 text-[0.85rem] font-semibold ${agente === "tutti" ? "bg-carta shadow-[var(--ombra-s)]" : "text-carbone-2"}`}>Tutti</button>
+          <div role="radiogroup" aria-label="Filtra per agente" className="flex items-center gap-1 rounded-[var(--radius-s)] bg-nebbia-scura p-0.5">
+            <button role="radio" aria-checked={agente === "tutti"} onClick={() => setAgente("tutti")} className={`min-h-9 rounded-[5px] px-3 text-[0.875rem] font-semibold ${agente === "tutti" ? "bg-bianco shadow-[var(--ombra-s)]" : "text-carbone-2"}`}>Tutti</button>
             {d.agenti.map((a) => (
-              <button key={a.id} role="radio" aria-checked={agente === a.id} onClick={() => setAgente(a.id)} title={`${a.nome} ${a.cognome}`} className={`flex min-h-9 items-center gap-1.5 rounded-[5px] px-2 text-[0.85rem] font-semibold ${agente === a.id ? "bg-carta shadow-[var(--ombra-s)]" : "text-carbone-2"}`}>
+              <button key={a.id} role="radio" aria-checked={agente === a.id} onClick={() => setAgente(a.id)} title={`${a.nome} ${a.cognome}`} className={`flex min-h-9 items-center gap-1.5 rounded-[5px] px-2 text-[0.875rem] font-semibold ${agente === a.id ? "bg-bianco shadow-[var(--ombra-s)]" : "text-carbone-2"}`}>
                 <AvatarAgente agente={a} size={22} /><span className="hidden lg:inline">{a.nome}</span>
               </button>
             ))}
           </div>
         </div>
-        <p id="istruzioni-kanban" className="mt-2 text-xs text-carbone-3">Trascina le card tra le colonne. Su telefono tieni premuto prima di trascinare; da tastiera: spazio per prendere, frecce per spostare, spazio per lasciare.</p>
+        <p id="istruzioni-kanban" className="mt-2 text-xs text-carbone-2">Trascina le card tra le colonne. Su telefono tieni premuto prima di trascinare; da tastiera: spazio per prendere, frecce per cambiare colonna, spazio per lasciare.</p>
       </div>
       <DndContext sensors={sensori} onDragStart={(e: DragStartEvent) => setTrascinata(String(e.active.id))} onDragEnd={fine} onDragCancel={() => setTrascinata(null)}
         autoScroll={{ acceleration: 3, threshold: { x: 0.12, y: 0.1 } }}

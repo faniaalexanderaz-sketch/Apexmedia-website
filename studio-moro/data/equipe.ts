@@ -24,7 +24,7 @@ const sabato: [number, number][] = [[540, 780]];
 export const EQUIPE: Persona[] = [
   {
     id: "moro",
-    nome: "Lorenzo Moro",
+    nome: "Lorenzo Maffei",
     titolo: "Dott.",
     ruolo: "dentista",
     ambito: "Implantologia e chirurgia orale",

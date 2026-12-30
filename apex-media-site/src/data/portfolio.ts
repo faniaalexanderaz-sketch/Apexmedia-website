@@ -188,13 +188,13 @@ export const portfolio: PortfolioItem[] = [
     category: "persona",
     name: "Barberia Trentasei",
     sector: "Progetto dimostrativo: barberia su appuntamento ad Alessandria",
-    work: "Sito editoriale in bianco e nero con tipografia animata, listino cliccabile e prenotazione a schermo intero con il barbiere che scegli",
+    work: "Sito in stile manifesto da boxe: prezzi e primo posto libero nella prima schermata, listino che si tocca per prenotare e scelta del barbiere",
     url: "https://barberia-trentasei.vercel.app",
     domain: "barberia-trentasei.vercel.app",
     caption: "Barberia Trentasei — progetto dimostrativo con prenotazioni",
     shots: {
       ...shot("barberia"),
-      full: { src: "/work/barberia-full.webp", width: 1200, height: 12510 },
+      full: { src: "/work/barberia-full.webp", width: 1200, height: 5947 },
     },
   },
   {
@@ -249,28 +249,28 @@ export const portfolio: PortfolioItem[] = [
     name: "Studio N°9",
     sector:
       "Progetto dimostrativo: salone di parrucchieri specializzato in colore ad Alessandria",
-    work: "Sito editoriale con prenotazione in 5 passi che calcola i tempi di posa, prova del colore e consulenza con foto",
+    work: "Sito a rivista con ritratti ritagliati, prenotazione in 5 passi che calcola i tempi di posa, prova del colore e preventivo con foto",
     url: "https://studio-nove.vercel.app",
     domain: "studio-nove.vercel.app",
     caption: "Studio N°9 — progetto dimostrativo con prenotazione online",
     shots: {
       ...shot("studio-nove"),
-      full: { src: "/work/studio-nove-full.webp", width: 1200, height: 12000 },
+      full: { src: "/work/studio-nove-full.webp", width: 1200, height: 7996 },
     },
   },
   {
     slug: "tanaro-case",
     category: "servizi",
-    name: "Tanaro Case",
+    name: "Immobiliare Bellingeri",
     sector:
       "Progetto dimostrativo: CRM per un'agenzia immobiliare con quattro agenti",
     work: "Gestionale su misura: contatti, immobili, match automatico tra acquirenti e case, trattative a colonne, agenda e provvigioni",
-    url: "https://tanaro-case.vercel.app",
-    domain: "tanaro-case.vercel.app",
-    caption: "Tanaro Case — progetto dimostrativo di CRM immobiliare",
+    url: "https://immobiliare-bellingeri.vercel.app",
+    domain: "immobiliare-bellingeri.vercel.app",
+    caption: "Immobiliare Bellingeri — progetto dimostrativo di CRM immobiliare",
     shots: {
       ...shot("tanaro-case"),
-      full: { src: "/work/tanaro-case-full.webp", width: 1200, height: 1550 },
+      full: { src: "/work/tanaro-case-full.webp", width: 1200, height: 900 },
     },
   },
   {
@@ -292,13 +292,13 @@ export const portfolio: PortfolioItem[] = [
     category: "persona",
     name: "Netto Barberia",
     sector: "Progetto dimostrativo: barberia su appuntamento, stile minimale",
-    work: "Sito pulito e moderno con prenotazione in pagina in quattro passi, posti liberi in tempo reale e mappa disegnata",
+    work: "Sito essenziale con un solo oggetto per schermata, listino subito leggibile e prenotazione in quattro passi che mostra solo gli orari liberi",
     url: "https://netto-barberia.vercel.app",
     domain: "netto-barberia.vercel.app",
     caption: "Netto Barberia — progetto dimostrativo con prenotazioni",
     shots: {
       ...shot("netto"),
-      full: { src: "/work/netto-full.webp", width: 1200, height: 11405 },
+      full: { src: "/work/netto-full.webp", width: 1200, height: 4496 },
     },
   },
   {
@@ -335,17 +335,17 @@ export const portfolio: PortfolioItem[] = [
   {
     slug: "moro",
     category: "salute",
-    name: "Studio Dentistico Moro & Associati",
+    name: "Studio Dentistico Maffei",
     sector:
       "Progetto dimostrativo: studio dentistico con 4 dentisti e 2 igieniste ad Alessandria",
     work: "Sito che toglie i dubbi prima della visita: i primi tre posti liberi da toccare già in apertura, prezzi indicativi con il calcolo delle rate, prenotazione in 5 passi e numero per le urgenze",
-    url: "https://studio-moro.vercel.app",
-    domain: "studio-moro.vercel.app",
+    url: "https://studio-dentistico-maffei.vercel.app",
+    domain: "studio-dentistico-maffei.vercel.app",
     caption:
-      "Studio Moro — progetto dimostrativo con prenotazioni e preventivo a rate",
+      "Studio Dentistico Maffei, progetto dimostrativo con prenotazioni e preventivo a rate",
     shots: {
       ...shot("moro"),
-      full: { src: "/work/moro-full.webp", width: 1200, height: 8794 },
+      full: { src: "/work/moro-full.webp", width: 1200, height: 8328 },
     },
   },
   {

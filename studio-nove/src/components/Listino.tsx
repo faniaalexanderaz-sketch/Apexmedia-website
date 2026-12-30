@@ -5,7 +5,6 @@ import { AVVISI } from "@data/salone";
 import { componi } from "@/lib/agenda";
 import { durataTesto, useStato } from "./Stato";
 import { Cifra } from "./Prezzo";
-import { Folio, Foto, Titolo } from "./Tipo";
 
 export function SceltaLunghezza({ id = "lunghezza", compatta = false }: { id?: string; compatta?: boolean }) {
   const { lunghezza, setLunghezza } = useStato();
@@ -54,92 +53,49 @@ export function SceltaLunghezza({ id = "lunghezza", compatta = false }: { id?: s
 export function Listino() {
   const { lunghezza, apriCassetto } = useStato();
   return (
-    <section className="pagina listino" id="servizi" aria-labelledby="titolo-listino">
-      <Folio rubrica="Servizi" pagina={4} />
-      <div className="listino-griglia">
-        <aside className="listino-margine">
-          <Titolo id="titolo-listino" className="titolo--xl" parti={["Il ", { em: "listino" }]} />
-          <p className="occhiello">Dicci cosa vuoi. Ti diremo cosa ti sta meglio.</p>
-          <Foto
-            src="/img/attrezzi.webp"
-            alt="Mani che tengono spazzola tonda, forbici, pennello e frusta per il colore su fondo bianco"
-            w={1400}
-            h={935}
-            className="listino-foto"
-            sizes="(max-width: 760px) 100vw, 30vw"
-            didascalia="Pennello, ciotola, frusta: il colore si prepara al momento, per te."
-          />
-          <ul className="avvisi">
-            <li>
-              <span className="etichetta">Preventivo</span>
-              {AVVISI.preventivo}
-            </li>
-            <li>
-              <span className="etichetta">Test di sensibilità</span>
-              {AVVISI.test}
-            </li>
-          </ul>
-        </aside>
-
-        <div className="listino-corpo">
-          <div className="listino-barra">
-            <SceltaLunghezza />
+    <section className="listino" id="listino" aria-labelledby="titolo-listino">
+      <div className="listino-testa">
+        <h2 id="titolo-listino" className="titolo">
+          Il listino
+        </h2>
+        <SceltaLunghezza />
+        <p className="listino-piede">{AVVISI.preventivo} Lavaggio sempre compreso, IVA inclusa.</p>
+      </div>
+      <div className="listino-corpo">
+        {GRUPPI_LISTINO.map((g) => (
+          <div className="listino-gruppo" key={g.titolo}>
+            <h3>{g.titolo}</h3>
+            <ul>
+              {g.ids.map((id) => {
+                const s = servizio(id);
+                const c = componi([id], lunghezza);
+                const posa = c.fasi.find((f) => f.tipo === "posa");
+                return (
+                  <li key={id}>
+                    <button className="voce" onClick={() => apriCassetto({ servizi: [id] })} aria-label={`Prenota ${s.nome}`}>
+                      <span className="voce-nome">{s.nome}</span>
+                      <span className="voce-prezzo">
+                        {s.prezzo.corti === 0 ? (
+                          "gratis"
+                        ) : (
+                          <>
+                            {s.daPreventivo && <span className="voce-da">da </span>}
+                            <Cifra valore={s.prezzo[lunghezza]} />
+                          </>
+                        )}
+                      </span>
+                      <span className="voce-nota">{s.nota}</span>
+                      <span className="voce-durata">
+                        {durataTesto(c.totale)}
+                        {posa && `, ${posa.min} di posa`}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-          <div className="listino-intesta" aria-hidden="true">
-            <span>Servizio</span>
-            <span>Durata</span>
-            {LUNGHEZZE.map((l) => (
-              <span key={l.id} className={l.id === lunghezza ? "attiva" : ""}>
-                {l.nome}
-              </span>
-            ))}
-          </div>
-          {GRUPPI_LISTINO.map((g) => (
-            <div className="listino-gruppo" key={g.titolo}>
-              <h3 className="listino-gruppo-titolo">{g.titolo}</h3>
-              <ul>
-                {g.ids.map((id) => {
-                  const s = servizio(id);
-                  const c = componi([id], lunghezza);
-                  const posa = c.fasi.find((f) => f.tipo === "posa");
-                  const gratis = s.prezzo.corti === 0;
-                  return (
-                    <li key={id} className="voce">
-                      <button className="voce-bottone" onClick={() => apriCassetto({ servizi: [id] })}>
-                        <span className="voce-nome">
-                          {s.nome}
-                          <span className="voce-nota">{s.nota}</span>
-                        </span>
-                        <span className="voce-durata">
-                          <Cifra valore={durataTesto(c.totale)} />
-                          {posa && <span className="voce-posa">di cui {posa.min} di posa</span>}
-                        </span>
-                        {LUNGHEZZE.map((l) => (
-                          <span key={l.id} className={`voce-prezzo${l.id === lunghezza ? " attiva" : ""}`}>
-                            {gratis ? (
-                              "gratis"
-                            ) : (
-                              <>
-                                {s.daPreventivo && <span className="voce-da">da </span>}
-                                {l.id === lunghezza ? <Cifra valore={s.prezzo[l.id]} /> : `${s.prezzo[l.id]} €`}
-                              </>
-                            )}
-                          </span>
-                        ))}
-                        <span className="voce-azione">
-                          Prenota <span aria-hidden="true">→</span>
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-          <p className="listino-piede">
-            Prezzi finali, IVA inclusa. Colorazioni senza ammoniaca, decolorante con plex nel mix, tonalizzanti acidi. Lavaggio sempre compreso.
-          </p>
-        </div>
+        ))}
       </div>
     </section>
   );

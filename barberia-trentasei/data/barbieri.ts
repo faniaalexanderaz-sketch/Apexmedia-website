@@ -25,8 +25,8 @@ export const BARBIERI: Barbiere[] = [
   {
     id: "davide",
     nome: "Davide",
-    foto: "/img/davide.webp",
-    altFoto: "Davide guarda in macchina e tiene le forbici aperte davanti a sé",
+    foto: "/ritagli/davide.webp",
+    altFoto: "Davide, barba grigia corta, camicia bianca e grembiule di tela scura",
     specialita: "Tagli classici a forbice, riga laterale",
     dal: 2010,
     mano: "Destra",
@@ -44,8 +44,8 @@ export const BARBIERI: Barbiere[] = [
   {
     id: "samir",
     nome: "Samir",
-    foto: "/img/samir.webp",
-    altFoto: "Samir, con il cappellino, rifinisce la sfumatura di un cliente in poltrona",
+    foto: "/ritagli/samir.webp",
+    altFoto: "Samir, capelli ricci corti sfumati ai lati, maglietta nera",
     specialita: "Sfumature a zero e disegni a rasoio",
     dal: 2017,
     mano: "Sinistra",

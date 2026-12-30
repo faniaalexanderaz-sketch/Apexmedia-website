@@ -102,23 +102,27 @@ arancio #F0641E; notte #0B1F19, #12352B, ambra #F2A93B (arancio e ambra solo azi
 
 ## Barberia Trentasei (`barberia-trentasei/`)
 
-Demo per il portfolio: barberia inventata ad Alessandria (Davide e Samir), rifatta a dicembre 2026 in
-stile "kinetic editorial" bianco e nero: Big Shoulders (titoli enormi maiuscoli), Space Mono (prezzi,
-orari), Hanken Grotesk (testi); nero #0C0C0C, osso #ECE6DA, rosso #E0301E solo accento. Foto B/N con
-grana. GSAP + Lenis: titolo per lettere, nastro legato allo scroll, foto che segue il cursore nel listino,
-lavori in scroll orizzontale pinnato, prenotazione a schermo intero (localStorage, .ics vero). Scartato
-da Alex: carte figurine colorate dei barbieri e sezioni a colori pieni. Leggi `barberia-trentasei/README.md`
+Demo per il portfolio: barberia inventata ad Alessandria (Davide e Samir), rifatta il 30/12/2026 come
+"manifesto da stampatore di boxe": carta #E8E0CC, inchiostro #111111, rosso #E0301E a sovrastampa, titoli
+Anybody a larghezze diverse giustificati sulla riga (`Riga.tsx`), testi Libre Franklin. Teste, forbici,
+rasoio e macchinetta ritagliati passano sopra titoli e bordi. Ordine: manifesto con prezzi e Prenota,
+prezzi, "Davide contro Samir", lavori, dove, "Entra spettinato" tagliato dalle forbici. Prenotazione a
+schermo intero in 5 passi (localStorage, .ics vero). GSAP solo per due gesti, niente Lenis. Scartato da
+Alex: carte figurine colorate dei barbieri e sezioni a colori pieni. Leggi `barberia-trentasei/README.md`
 prima di toccarlo. Contenuti SOLO in `barberia-trentasei/data/`. Disclaimer "Attività non reale", `noindex`.
 Progetto Vercel `barberia-trentasei`, online su barberia-trentasei.vercel.app, nel portfolio (slug `barberia`).
 
 ## Netto Barberia (`netto-barberia/`)
 
-Seconda demo barberia, volutamente opposta a Trentasei: minimale e moderna, "studio di architettura".
-Corso Roma 88 ad Alessandria, Luca e Matteo. Instrument Serif (titoli, seconda riga in corsivo), Geist,
-Geist Mono; carta #F4F1EC, pietra #D9D3C9, carbone #1B1B1A, oliva #5B6B4F pochissimo; linee 1px,
-niente card. Prenotazione in pagina in 4 passi (localStorage, .ics vero). Leggi `netto-barberia/README.md`
-prima di toccarlo. Contenuti SOLO in `netto-barberia/data/`. Disclaimer "Attività non reale", `noindex`.
-Progetto Vercel `netto-barberia`, online su netto-barberia.vercel.app, nel portfolio (slug `netto`).
+Seconda demo barberia, volutamente opposta a Trentasei: Corso Roma 88 ad Alessandria, Luca e Matteo. Rifatta il
+30/12/2026 come "catalogo di oggetti": UN solo oggetto ritagliato per schermata (forbici, rasoio, pettine,
+macchinetta, poltrona in `public/oggetti/`) con la sua ombra e tanto vuoto. Una sola famiglia, Hanken Grotesk: niente
+serif, corsivi, monospace, numerini di sezione, foto in riquadro. Colori: grigio freddo #E9EBEA, bianco #FAFAF8,
+grafite #1C1D1F; il colore lo portano gli oggetti. Ordine: apertura → listino → prenotazione → barbieri → posto e
+orari. Unico movimento: gli oggetti ruotano di pochi gradi scorrendo (GSAP, niente Lenis). Prenotazione in pagina in 4
+passi (localStorage, codice NB-XXXX, .ics vero). Leggi `netto-barberia/README.md` prima di toccarlo. Contenuti SOLO in
+`netto-barberia/data/`. Disclaimer "Attività non reale", `noindex`. Progetto Vercel `netto-barberia`, online su
+netto-barberia.vercel.app, nel portfolio (slug `netto`).
 Regola per demo della stessa categoria: stili, font, colori e struttura completamente diversi.
 
 ## Kinetica (`kinetica/`)
@@ -148,17 +152,25 @@ gratis vero. Leggi `tondo/README.md` prima di toccarlo. Dati SOLO in `src/data/`
 #C9A26E, carta #FFFDF6. Disclaimer "Attività non reale" e badge "Demo · Apex Media" obbligatori, `noindex` salvo
 `INDICIZZA=1`. Progetto Vercel `tondo` (root directory `tondo`), online su tondo-pizza.vercel.app.
 
-## Tanaro Case (`tanaro-case/`)
+## Immobiliare Bellingeri (`tanaro-case/`)
 
-Demo per il portfolio: CRM interno di un'agenzia immobiliare inventata ad Alessandria (4 agenti: Franco,
-Chiara, Marco, Elena). Next.js 16 + Tailwind v4 + Framer Motion + dnd-kit, niente database: Zustand +
+Demo per il portfolio: CRM interno di un'agenzia immobiliare inventata ad Alessandria (4 agenti: Franco
+Bellingeri titolare, Chiara, Marco, Elena). Fino al 30/12/2026 si chiamava Tanaro Case: cartella, slug, progetto
+Vercel e chiavi di localStorage tengono il nome vecchio; nei testi visibili solo "Immobiliare Bellingeri" (titolo
+grande dell'ingresso, con sotto una riga su cos'è e le quattro chiavi). Next.js 16 + Tailwind v4 + Framer Motion + dnd-kit, niente database: Zustand +
 localStorage (`tanaro-case-demo`) seminato da `src/data/seed.ts`; i componenti passano SEMPRE da
 `src/lib/repo/`. Firma: match automatico acquirente/immobile (`src/lib/match.ts`, con test) e planimetrie
-SVG generate al posto delle foto mancanti. Leggi `tanaro-case/README.md` prima di toccarlo. Colori:
-petrolio #14524F, albicocca #F2A65A (azioni), lilla #C9C2E0, pietra #EDE9E1, carbone #1E1E1C; verde,
-ambra, rosso solo stati. Font SOLO Familjen Grotesk e Newsreader, icone solo Lucide. Link WhatsApp senza
-numero. Vietati: gradienti viola-blu, glassmorphism, emoji come icone, copy da "potenzia la tua agenzia".
-Sito `noindex`. Progetto Vercel `tanaro-case` (root directory `tanaro-case`).
+SVG generate al posto delle foto mancanti. Leggi `tanaro-case/README.md` prima di toccarlo. Rifatto il
+30/12/2026 come "bacheca delle chiavi": nell'ingresso ogni agente è una chiave ritagliata con targhetta del
+suo colore, in fondo facciate ritagliate e cartello VENDESI in HTML (ritagli Higgsfield in `public/ritagli/`,
+prompt in `CREDITS.md`). Gestionale più leggibile: testo 16 px, righe da 48 px, un solo tasto pieno per
+schermata, barra in basso a 5 voci. Colori: bianco #FFFFFF, nebbia #F3F4F6, carbone #17181A, cobalto #2346E8
+(azioni); verde, ambra, rosso solo stati; agenti Franco #01544D, Chiara #CC7A00, Marco #17181A, Elena #E942A2
+(provati per daltonismo). Font SOLO Wix Madefor Display e Text (`@fontsource-variable`), cifre in colonna da
+"Tanaro Num" (`scripts/cifre.py`), icone solo Lucide. Tolti: ritratti degli agenti, petrolio/albicocca/lilla,
+Familjen Grotesk e Newsreader. Link WhatsApp senza numero. Vietati: gradienti viola-blu, glassmorphism, emoji
+come icone, copy da "potenzia la tua agenzia". Sito `noindex`. Progetto Vercel `tanaro-case` (root directory
+`tanaro-case`).
 
 ## Banco · Bottega Galimberti (`banco-galimberti/`)
 
@@ -177,13 +189,16 @@ Progetto Vercel `banco-galimberti` (root directory `banco-galimberti`).
 ## Studio N°9 (`studio-nove/`)
 
 Demo per il portfolio: salone di parrucchieri unisex inventato ad Alessandria (Via Dante 9), colore e
-tagli, stile "editoriale di moda". Next.js 16 + Tailwind 4 + GSAP + Lenis, nessun database
+tagli. Rifatta il 30/12/2026 come "rivista da edicola": testata N°9 enorme coperta dal ritratto ritagliato,
+strilli che sono link veri, sommario, una doppia pagina per tecnica con i capelli davanti al titolo.
+Next.js 16 + CSS puro + GSAP (un solo movimento: la testata dietro la testa), nessun database
 (prenotazioni e consulenze in localStorage, .ics vero, PNG del colore). Leggi `studio-nove/README.md`
 prima di toccarlo. Agenda a fasi in `src/lib/agenda.ts` (durante la posa lo stylist è libero) con test
-vitest (`npm test`). Contenuti SOLO in `studio-nove/data/`. Font SOLO Bodoni Moda e Karla. Colori:
-latte #FAF7F2, espresso #141110, rame #B5562B, lavanda #C8C6E8 e acido #D4F25A solo come piccoli fondi.
-Disclaimer "Attività non reale" obbligatorio, sito `noindex`. Progetto Vercel `studio-nove` (root
-directory `studio-nove`).
+vitest (`npm test`). Contenuti SOLO in `studio-nove/data/`. Font SOLO Gloock e Figtree. Colori:
+albicocca #F4B58A, burro #F2DC8D, salvia #BFD0B4, cielo #BCD0DE come fondali piatti, carta #FBF7F1,
+inchiostro #17120F per testo e bottoni; niente lavanda. Ritratti in `public/ritagli/` (Higgsfield, origine in
+`CREDITS.md`; team in bianco e nero da Unsplash). Disclaimer "Attività non reale" obbligatorio, sito
+`noindex`. Progetto Vercel `studio-nove` (root directory `studio-nove`).
 
 ## Cascina Valbrina (`cascina-valbrina/`)
 
@@ -387,18 +402,19 @@ rendono di più. Le visite di infoapex.eu le conta il sito stesso senza cookie:
 titolare non viene contato (lo Studio scrive `apex-titolare` in localStorage).
 Instagram e social: non ancora collegati (servono gli account su Zernio).
 
-## Studio Dentistico Moro & Associati (`studio-moro/`)
+## Studio Dentistico Maffei (`studio-moro/`)
 
-Demo per il portfolio: studio dentistico inventato ad Alessandria (Corso Roma 41, 4 dentisti, 2 igieniste),
-rifatto il 30/12/2026 in stile "luce di studio": apertura con dentista ritagliata, i primi tre posti liberi veri
-da toccare e "Prenota la prima visita · 60 €"; équipe in elenco coi turni, senza volti. Next.js 16 + Tailwind v4 +
-GSAP (ScrollTrigger, Flip); dente R3F solo dal tasto "in 3D" (prima c'è la tavola SVG). Tolti Lenis, SplitText,
-foto stock, blob salvia e pillole corallo. Niente database: `localStorage` (`studio-moro-demo`). Leggi
-`studio-moro/README.md` prima di toccarlo. Contenuti SOLO in `studio-moro/data/`, agenda e rate in `src/lib/` con
-test (`npm test`). Font SOLO Hedvig Letters Serif e Sans (peso 400), icone Phosphor Light. Colori: bianco, cielo
-#D6E9F8, cielo pieno #A9CFEE, inchiostro #12233A, burro #FFDF7A solo posti liberi. Ritagli Higgsfield in
-`public/ritagli/` (`CREDITS.md`), persone sempre "Foto dimostrativa". Vietati: prima/dopo, promesse di risultato,
-recensioni, sconti. Sito `noindex`. Progetto Vercel `studio-moro` (root directory `studio-moro`).
+Demo per il portfolio: studio dentistico inventato ad Alessandria (Corso Roma 41, 4 dentisti, 2 igieniste; fino al
+30/12/2026 "Moro & Associati": cartella, slug `moro` e progetto Vercel restano). Stile "luce di studio": il titolo
+dell'apertura è il nome dello studio, sotto una riga semplice, dentista ritagliata, i primi tre posti liberi veri da
+toccare e "Prenota la prima visita · 60 €"; titoli di sezione corti ("Prezzi e rate", "Lo staff", "Dove siamo"), mai
+slogan; staff in elenco coi turni, senza volti. Next.js 16 + Tailwind v4 + GSAP (ScrollTrigger, Flip); dente R3F solo
+dal tasto "in 3D". Tolti Lenis, SplitText, foto stock, blob salvia e pillole corallo. Niente database: `localStorage`
+(`studio-moro-demo`). Leggi `studio-moro/README.md` prima di toccarlo. Contenuti SOLO in `studio-moro/data/`, agenda e
+rate in `src/lib/` con test (`npm test`). Font SOLO Hedvig Letters Serif e Sans (peso 400), icone Phosphor Light.
+Colori: bianco, cielo #D6E9F8, cielo pieno #A9CFEE, inchiostro #12233A, burro #FFDF7A solo posti liberi. Ritagli
+Higgsfield in `public/ritagli/` (`CREDITS.md`), persone sempre "Foto dimostrativa". Vietati: prima/dopo, promesse di
+risultato, recensioni, sconti. Sito `noindex`. Progetto Vercel `studio-moro` (root directory `studio-moro`).
 
 ## Ago & Carta (`ago-e-carta/`)
 

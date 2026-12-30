@@ -15,7 +15,7 @@ export const LOCALE = {
 };
 
 export const COME_ARRIVARE = [
-  { come: "A piedi", testo: "Corso Roma è la via dei negozi: siamo a metà, lato portici, tra Piazza della Libertà e Piazzetta della Lega." },
+  { come: "A piedi", testo: "Corso Roma è la via dei negozi: siamo a metà, tra Piazza della Libertà e Piazzetta della Lega." },
   { come: "In macchina", testo: "Parcheggio Piazza della Libertà, poi quattro minuti a piedi. Corso Roma è zona pedonale." },
   { come: "In treno", testo: "Dalla stazione dodici minuti a piedi, sempre dritto per Corso Roma." },
 ];
@@ -24,10 +24,4 @@ export const REGOLE = [
   "Lavoriamo solo su appuntamento: niente sala d'attesa, la poltrona è pronta quando arrivi.",
   "Se arrivi con più di dieci minuti di ritardo accorciamo il servizio, così chi viene dopo non aspetta.",
   "Per spostare o annullare basta un messaggio entro due ore prima.",
-];
-
-export const PRODOTTI = [
-  { tipo: "Fissaggio", cosa: "Pasta opaca, cera all'acqua, crema leggera per capelli fini" },
-  { tipo: "Barba", cosa: "Olio senza profumo, balsamo, pettine in legno" },
-  { tipo: "Pelle", cosa: "Dopobarba senza alcol, crema lenitiva dopo la lama" },
 ];

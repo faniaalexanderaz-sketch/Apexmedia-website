@@ -30,18 +30,18 @@ export function SchedaTrattativa({ id }: { id: string }) {
   };
   return (
     <article className="px-5 py-4">
-      <p className="etichetta">Trattativa · {FASE_NOME[t.fase]}</p>
-      <h2 className="serif mt-1 text-[1.6rem] leading-tight">{nomeCompleto(c)} <span className="text-carbone-3">per</span> <span className="indirizzo">{i.indirizzo}</span></h2>
+      <h2 className="display text-[1.6rem] leading-tight">{nomeCompleto(c)} <span className="font-medium text-carbone-2">per</span> {i.indirizzo}</h2>
+      <p className="mt-2 flex flex-wrap items-center gap-1.5 text-sm text-carbone-2">Trattativa in fase <span className={`chip ${t.fase === "persa" ? "chip-no" : t.fase === "rogito" ? "chip-ok" : "chip-scuro"}`}>{FASE_NOME[t.fase]}</span></p>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <div className="pannello px-3 py-2.5"><p className="text-xs text-carbone-3">Valore</p><p className="num text-lg font-semibold">{euro(t.valore)}</p><p className="num text-xs text-carbone-3">{sconto ? `${percentuale(sconto, 1)} sul prezzo` : "al prezzo richiesto"}</p></div>
-        <div className="pannello px-3 py-2.5"><p className="text-xs text-carbone-3">Provvigione prevista</p><p className="num text-lg font-semibold">{euro(dealCommission(d, t))}</p><p className="num text-xs text-carbone-3">+ IVA · acquirente {euro(i.contratto === "affitto" ? dealCommission(d, t) : provvigioneAcquirente(t.valore, d.impostazioni))}</p></div>
-        <div className="pannello px-3 py-2.5"><p className="text-xs text-carbone-3">In questa fase</p><p className="num text-lg font-semibold">{giorniTra(t.inFaseDal, oggi())} giorni</p><p className="num text-xs text-carbone-3">aperta il {dataBreve(t.creataIl.slice(0, 10))}</p></div>
+        <div className="pannello px-3 py-2.5"><p className="text-xs font-semibold text-carbone-2">Valore</p><p className="cifra mt-0.5 text-[1.375rem]">{euro(t.valore)}</p><p className="num text-xs text-carbone-3">{sconto ? `${percentuale(sconto, 1)} sul prezzo` : "al prezzo richiesto"}</p></div>
+        <div className="pannello px-3 py-2.5"><p className="text-xs font-semibold text-carbone-2">Provvigione prevista</p><p className="cifra mt-0.5 text-[1.375rem]">{euro(dealCommission(d, t))}</p><p className="num text-xs text-carbone-3">+ IVA · acquirente {euro(i.contratto === "affitto" ? dealCommission(d, t) : provvigioneAcquirente(t.valore, d.impostazioni))}</p></div>
+        <div className="pannello px-3 py-2.5"><p className="text-xs font-semibold text-carbone-2">In questa fase</p><p className="cifra mt-0.5 text-[1.375rem]">{giorniTra(t.inFaseDal, oggi())} giorni</p><p className="num text-xs text-carbone-3">aperta il {dataBreve(t.creataIl.slice(0, 10))}</p></div>
       </div>
       {t.fase === "persa" && <p className="mt-3 rounded-[var(--radius-s)] bg-no-velo px-3 py-2 text-sm text-no-testo">Persa: {t.motivoPersa}{t.notaPersa ? ` · ${t.notaPersa}` : ""}</p>}
       <h3 className="etichetta mb-2 mt-6">Sposta in</h3>
       <div className="flex flex-wrap gap-1.5">
         {FASI.map((f) => (
-          <button key={f} disabled={f === t.fase} onClick={() => sposta(f)} className={`btn btn-s ${f === t.fase ? "btn-pieno !opacity-100" : f === "persa" ? "btn-linea text-no-testo" : "btn-linea"}`} aria-pressed={f === t.fase}>{FASE_NOME[f]}</button>
+          <button key={f} aria-disabled={f === t.fase} onClick={() => f !== t.fase && sposta(f)} className={`btn btn-s ${f === t.fase ? "btn-pieno cursor-default" : f === "persa" ? "btn-linea text-no-testo" : "btn-linea"}`} aria-pressed={f === t.fase}>{FASE_NOME[f]}</button>
         ))}
       </div>
       <h3 className="etichetta mb-2 mt-6">Collegati</h3>

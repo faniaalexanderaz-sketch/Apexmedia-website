@@ -47,7 +47,7 @@ export function Trattamenti() {
       <div className="gabbia">
         <div className="tratt-intro">
           <h2 id="tratt-titolo" className="t-xl">
-            Cosa facciamo, quanto dura, quanto costa
+            Trattamenti
           </h2>
           <p className="lead">Prezzi indicativi &ldquo;da&rdquo;. Tocca una riga per vedere durata, sedute e fasce di prezzo.</p>
         </div>

@@ -6,8 +6,6 @@ export type Barbiere = {
   dal: number;
   mano: string;
   testo: string;
-  foto: string;
-  alt: string;
   /** Turni per giorno della settimana (0 = domenica). Assente = non lavora. */
   turni: Partial<Record<number, Fascia[]>>;
   /** Quanto è piena la sua agenda, in percentuale, per giorno. */
@@ -26,8 +24,6 @@ export const BARBIERI: Barbiere[] = [
     dal: 2012,
     mano: "Forbici",
     testo: "Tagli classici e capelli lunghi. Lavora quasi solo a forbice e parla poco mentre taglia.",
-    foto: "/img/sala.webp",
-    alt: "Luca in camicia bianca mentre sistema un taglio",
     turni: {
       2: giornata("09:30", ["13:00", "14:00"], "19:30"),
       3: giornata("09:30", ["13:00", "14:00"], "19:30"),
@@ -43,8 +39,6 @@ export const BARBIERI: Barbiere[] = [
     dal: 2018,
     mano: "Sfumature",
     testo: "Sfumature, contorni a lama e barbe. Il giovedì resta fino a chiusura, il martedì entra alle undici.",
-    foto: "/img/matteo.webp",
-    alt: "Matteo fissa con lo spray una sfumatura appena finita",
     turni: {
       2: giornata("11:00", ["14:00", "14:30"], "19:30"),
       3: giornata("09:30", ["13:30", "14:30"], "19:30"),

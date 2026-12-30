@@ -277,6 +277,31 @@ a {
   color: var(--color-secondario);
   margin-top: 0.15rem;
 }
+.marchio-sigla {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.marchio-sigla svg {
+  display: block;
+  flex: none;
+}
+/* Il nome accanto alla sigla si vede solo a pagina scesa: in cima c'è già il titolo dell'apertura. */
+.marchio-sigla b {
+  font-family: var(--font-titolo);
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-0.35rem);
+  transition:
+    opacity 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+.testata[data-staccata] .marchio-sigla b {
+  opacity: 1;
+  transform: none;
+}
 .nav {
   display: none;
   gap: 1.75rem;
@@ -380,6 +405,12 @@ a {
   grid-column: 1 / -1;
   position: relative;
   z-index: 2;
+  font-size: clamp(2rem, 10.2vw, 4rem);
+  line-height: 1;
+  text-wrap: nowrap;
+}
+.apertura h1 span {
+  display: block;
 }
 .apertura-testo {
   grid-column: 1;
@@ -507,9 +538,8 @@ button.posto:active {
   }
   .apertura h1 {
     grid-column: 1;
-    padding-top: clamp(2.75rem, 4.2vw, 3.75rem);
-    max-width: 15ch;
-    font-size: clamp(3rem, 1rem + 3.9vw, 4.4rem);
+    padding-top: clamp(3rem, 5vw, 4.75rem);
+    font-size: clamp(3.4rem, 0.6rem + 5vw, 5.4rem);
   }
   .apertura-testo {
     padding-block: 1.5rem 0;

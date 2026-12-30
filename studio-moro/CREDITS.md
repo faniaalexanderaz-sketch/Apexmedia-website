@@ -1,4 +1,4 @@
-# Crediti · Studio Dentistico Moro & Associati (demo)
+# Crediti · Studio Dentistico Maffei (demo)
 
 ## Immagini
 

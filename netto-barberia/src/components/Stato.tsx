@@ -70,3 +70,22 @@ export function useDisponibilita(barbiere?: IdBarbiere, durata = 40): { stato: S
     return { stato: statoBottega(ora), posto: prossimoPosto(barbiere ?? "primo", durata, mie, ora) };
   }, [ora, mie, barbiere, durata]);
 }
+
+/** Porta alla prenotazione, già compilata se si parte da un servizio o da un barbiere. Senza script resta un link. */
+export function TastoPrenota({
+  servizio,
+  barbiere,
+  ...resto
+}: { servizio?: string; barbiere?: IdBarbiere } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "onClick">) {
+  const { prenota } = useStato();
+  return (
+    <a
+      {...resto}
+      href="#prenota"
+      onClick={(e) => {
+        e.preventDefault();
+        prenota({ servizio, barbiere });
+      }}
+    />
+  );
+}

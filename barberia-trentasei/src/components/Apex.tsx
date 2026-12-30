@@ -10,7 +10,7 @@ import { useStato } from "./Stato";
 const Prenota = dynamic(() => import("./prenota/Prenota"), {
   ssr: false,
   loading: () => (
-    <div className="prenota-carica mono" role="status">
+    <div className="prenota-carica" role="status">
       Apro l&apos;agenda…
     </div>
   ),
