@@ -6,7 +6,7 @@ import { Testata } from "@/components/Testata";
 import { CATEGORIE, OFFERTE, PRODOTTI, type Categoria, type Prodotto } from "@/lib/negozio";
 
 export const metadata: Metadata = {
-  title: "Negozio · Farmacia San Rocco",
+  title: "Negozio · Farmacia Bovone",
   description: "Integratori, prodotti per raffreddore e gola, viso, capelli, bambini e sanitari. Ritiro in farmacia in 2 ore o consegna a casa.",
 };
 
@@ -80,7 +80,7 @@ export default async function Negozio({ searchParams }: { searchParams: Promise<
         </nav>
         <div
           className="negozio-testa"
-          style={reparto ? ({ "--fondo": reparto.fondo } as React.CSSProperties) : cat === "offerte" ? ({ "--fondo": "#F4D58D" } as React.CSSProperties) : undefined}
+          style={reparto ? ({ "--fondo": reparto.fondo } as React.CSSProperties) : cat === "offerte" ? ({ "--fondo": "#FFE566" } as React.CSSProperties) : undefined}
         >
           <h1 className="titolo-scaffale">{titolo}</h1>
           <p>
@@ -132,7 +132,7 @@ export default async function Negozio({ searchParams }: { searchParams: Promise<
               Prova con un’altra parola, oppure chiamaci: in farmacia abbiamo molto più di quello che vedi qui, e se manca
               lo ordiniamo per domattina.
             </p>
-            <Link href="/negozio" className="btn btn-inchiostro">
+            <Link href="/negozio" className="btn btn-scuro">
               Vedi tutto il negozio
             </Link>
           </div>

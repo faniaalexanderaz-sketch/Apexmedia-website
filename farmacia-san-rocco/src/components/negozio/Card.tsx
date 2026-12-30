@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { categoria, coloreDi, euro, sconto, type Prodotto } from "@/lib/negozio";
+import { coloreDi, euro, sconto, type Prodotto } from "@/lib/negozio";
 import { Aggiungi } from "./Aggiungi";
 import { Confezione } from "./Confezione";
 
@@ -33,16 +33,14 @@ export function Prezzo({ p, grande = false }: { p: Prodotto; grande?: boolean })
 }
 
 export function Card({ p, h = "h3" }: { p: Prodotto; h?: "h2" | "h3" }) {
-  const c = categoria(p.cat);
   const Titolo = h;
   return (
-    <article className="card" style={{ "--fondo": c.fondo } as React.CSSProperties}>
+    <article className={`card${p.pieno ? " card-offerta" : ""}`}>
       <div className="card-foto">
         <Confezione forma={p.forma} colore={coloreDi(p)} etichetta={p.etichetta} />
         <Etichette p={p} />
       </div>
       <div className="card-corpo">
-        <p className="card-cat">{c.nome}</p>
         <Titolo className="card-nome">
           <Link href={`/prodotto/${p.slug}`} className="card-link">
             {p.nome}

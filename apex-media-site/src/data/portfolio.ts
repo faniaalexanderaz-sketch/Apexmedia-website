@@ -142,15 +142,15 @@ export const portfolio: PortfolioItem[] = [
   {
     slug: "farmacia",
     category: "salute",
-    name: "Farmacia San Rocco",
+    name: "Farmacia Bovone",
     sector: "Progetto dimostrativo: e-commerce di una farmacia di quartiere",
-    work: "Negozio online con carrello, ritiro in farmacia in 2 ore o consegna a casa, cassa in tre passi e prenotazione dei servizi",
-    url: "https://farmacia-san-rocco.vercel.app",
-    domain: "farmacia-san-rocco.vercel.app",
-    caption: "Farmacia San Rocco — e-commerce dimostrativo",
+    work: "Negozio online con ricerca in apertura, reparti a scaffale, carrello, ritiro in farmacia in 2 ore o consegna a casa, cassa in tre passi e prenotazione dei servizi",
+    url: "https://farmacia-bovone.vercel.app",
+    domain: "farmacia-bovone.vercel.app",
+    caption: "Farmacia Bovone — e-commerce dimostrativo",
     shots: {
       ...shot("farmacia"),
-      full: { src: "/work/farmacia-full.webp", width: 1200, height: 8078 },
+      full: { src: "/work/farmacia-full.webp", width: 1200, height: 9286 },
     },
   },
   {

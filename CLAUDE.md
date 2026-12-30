@@ -45,18 +45,21 @@ furba"), Fuori Scala 700 € o 50 € + 12 × 65 €; prezzi finali, mai "+ IVA"
 `nolo_richieste` + email con Resend. Niente numeri, recensioni o clienti inventati; niente volti generati
 finché non c'è la foto di Alex. Le immagini dell'hero le ha mandate Alex (`public/img/`).
 
-## Farmacia San Rocco (`farmacia-san-rocco/`)
+## Farmacia Bovone (`farmacia-san-rocco/`)
 
-Sito dimostrativo per il portfolio Apex Media: e-commerce di una farmacia di quartiere inventata ad
-Alessandria (home da negozio con card colorate, catalogo, scheda prodotto, carrello e cassa finta; più
-servizi prenotabili). Next.js 16 + GSAP, niente database (carrello in localStorage, ordine e prenotazione
-finti, file .ics vero). Prodotti in `src/lib/negozio.ts`, tutti "Linea San Rocco" con confezioni disegnate
-in SVG: niente marchi reali, niente recensioni o stelline inventate, online solo prodotti senza ricetta.
-Online su farmacia-san-rocco.vercel.app, nel portfolio di infoapex.eu come progetto dimostrativo. Leggi
-`farmacia-san-rocco/README.md` prima di toccarlo. Colori: salvia #2F5D50, corallo #E8735A (solo azioni,
-testo inchiostro sopra), burro #F4D58D, crema #FAF6EF, inchiostro #1C1C1A. Fraunces + Instrument Sans
-ritagliati in `src/app/fonts/`. Contenuti tutti in `src/lib/dati.ts`. Sito `noindex` (attività finta).
-Progetto Vercel `farmacia-san-rocco` (root directory `farmacia-san-rocco`).
+Sito dimostrativo per il portfolio Apex Media: e-commerce di una farmacia di quartiere inventata ad Alessandria
+(Via San Rocco 18; titolare Dott. Carlo Bovone). Fino al 30/12/2026 si chiamava "Farmacia San Rocco": cartella,
+progetto Vercel, slug `farmacia`, chiave `sr-carrello` e codici `SR-` restano quelli. Catalogo, scheda prodotto,
+carrello e cassa finta, servizi prenotabili; Next.js 16 + GSAP, niente database (localStorage, .ics vero). Rifatto
+il 30/12/2026 come "il banco della farmacia": apertura verde col nome grande, ricerca e confezioni ed erbe
+ritagliate sul bordo, reparti a scaffale, firma = croce a led che scrive APERTA/CHIUSA (`Insegna.tsx`). Titoli di
+sezione corti e normali ("Reparti", "Dove siamo"), niente slogan. Prodotti in `src/lib/negozio.ts`, tutti "Linea
+Bovone" (confezioni SVG): niente marchi reali, recensioni o stelline, niente viola, online solo prodotti senza
+ricetta. Leggi `farmacia-san-rocco/README.md` prima di toccarlo. Colori: verde croce #0A8F4E (sopra solo bianco
+grande), verde azione #07793F, verde scuro #06402B, limone #FFE566, rosa #FFC9D6, cielo #C9E8FF, pomodoro #F2452D
+solo prezzi scontati, inchiostro #14201A. Gabarito + Albert Sans in `src/app/fonts/` (tolti Fraunces e Instrument
+Sans). Ritagli Higgsfield in `public/ritagli/` (`CREDITS.md`). Contenuti in `src/lib/dati.ts`. Sito `noindex`,
+indirizzo previsto farmacia-bovone.vercel.app. Progetto Vercel `farmacia-san-rocco` (root `farmacia-san-rocco`).
 
 ## AURUM NOIR (`aurum-noir/`)
 
