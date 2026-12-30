@@ -27,7 +27,7 @@ export const ORARI_CARTELLO = [
 /** Chiusure straordinarie (YYYY-MM-DD). */
 export const CHIUSURE: string[] = ["2026-12-25", "2026-12-26", "2027-01-01", "2027-01-06"];
 
-/** Passo dell'agenda in minuti. */
+/** Passo dell’agenda in minuti. */
 export const PASSO = 15;
 /** Oggi si prenota da adesso + questo margine. */
 export const PREAVVISO = 60;

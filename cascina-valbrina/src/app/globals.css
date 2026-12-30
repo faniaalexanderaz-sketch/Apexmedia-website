@@ -1,31 +1,32 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Cascina Valbrina · token del "taccuino del vignaiolo"
-   I colori stanno qui e solo qui: i componenti usano le variabili.
+   Cascina Valbrina · "etichette"
+   Ogni vino ha il suo colore pieno (sta in data/vini.ts, campo `tinta`).
+   Qui ci sono solo i colori della casa: i componenti usano le variabili.
    ============================================================ */
 :root {
-  --rosso: #5e1a24; /* rosso Barbera: azioni, accenti */
-  --rosso-scuro: #46121a;
-  --tufo: #c9a57a; /* terra di tufo: superfici, mai testo su carta */
-  --vigna: #4b5a2e; /* verde vigna: filari, stati positivi */
-  --carta: #f2ebdd; /* carta vergata: fondo */
-  --carta-2: #e9dfcb; /* carta più spessa: pannelli */
-  --carta-3: #ddd0b6;
-  --inchiostro: #1c1714;
-  --inchiostro-2: #4a3f37; /* testo secondario: 8,5:1 su carta */
-  --matita: #6b5f55; /* annotazioni: 5,3:1 su carta */
-  --oro: #d9b65b; /* solo dettagli, mai testo su carta */
-  --linea: rgb(28 23 20 / 0.16);
-  --linea-forte: rgb(28 23 20 / 0.42);
+  --rosso: #6b1422; /* Barbera: azioni e fasce */
+  --rosso-scuro: #3a0d15; /* Barbera Superiore: passaggio del mouse, soglia d'età */
+  --tufo: #d9c56a; /* giallo Cortese: accenti su fondo scuro, mai testo su carta */
+  --vigna: #3f5228; /* verde vigna: visite, mappa, stati positivi */
+  --carta: #f4f0e6;
+  --carta-2: #eae4d5;
+  --carta-3: #d8d0bc;
+  --inchiostro: #161311;
+  --inchiostro-2: #453c35; /* testo secondario: 9:1 su carta */
+  --matita: #655b52; /* note: 5,6:1 su carta */
+  --oro: #d9c56a;
+  --linea: rgb(22 19 17 / 0.16);
+  --linea-forte: rgb(22 19 17 / 0.5);
   --errore: #8f1d1d;
 
-  --f-titolo: var(--font-erode), "Iowan Old Style", Georgia, serif;
+  --f-titolo: var(--font-marcellus), "Trajan Pro", "Cinzel", Georgia, serif;
   --f-testo: var(--font-switzer), "Helvetica Neue", Arial, sans-serif;
 
-  --ritmo: clamp(5rem, 11vw, 10rem);
+  --ritmo: clamp(3.5rem, 6.5vw, 6rem);
   --margine: clamp(1.25rem, 4vw, 3.5rem);
-  --header: 4.25rem;
+  --header: 4rem;
   --sicuro-basso: env(safe-area-inset-bottom, 0px);
   --facile: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -56,7 +57,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header) + 1rem);
+  scroll-padding-top: calc(var(--header) + 0.5rem);
   background: var(--carta);
 }
 html.lenis,
@@ -70,17 +71,13 @@ html.lenis body {
 body {
   margin: 0;
   color: var(--inchiostro);
+  background: var(--carta);
   font-family: var(--f-testo);
   font-size: 1.0625rem;
-  line-height: 1.6;
+  line-height: 1.55;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  /* carta vergata: linee di vergatura fitte e filoni radi, appena visibili */
-  background-color: var(--carta);
-  background-image:
-    repeating-linear-gradient(0deg, rgb(28 23 20 / 0.018) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, rgb(28 23 20 / 0.035) 0 1px, transparent 1px 34px);
 }
 
 ::selection {
@@ -111,10 +108,9 @@ textarea {
 :focus-visible {
   outline: 2px solid var(--rosso);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 .su-scuro :focus-visible {
-  outline-color: var(--oro);
+  outline-color: var(--tufo);
 }
 
 .salta {
@@ -137,63 +133,63 @@ textarea {
 
 /* ---------- tipografia ---------- */
 
+/* Marcellus: capitali incise, sempre maiuscole e spaziate. Mai corsivo. */
 .titolo {
   font-family: var(--f-titolo);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 0.98;
+  font-weight: 400;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  line-height: 1.04;
   font-feature-settings: "kern", "liga", "lnum";
+  text-wrap: balance;
 }
 .t-xxl {
-  font-size: clamp(3.1rem, 9.2vw, 9.5rem);
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.6rem, 8vw, 7.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
 }
 .t-xl {
-  font-size: clamp(2.5rem, 6vw, 5.75rem);
+  font-size: clamp(1.9rem, 4.3vw, 3.9rem);
+  letter-spacing: 0.035em;
 }
 .t-l {
-  font-size: clamp(1.9rem, 3.6vw, 3.25rem);
-  line-height: 1.04;
+  font-size: clamp(1.45rem, 2.5vw, 2.2rem);
+  line-height: 1.1;
 }
 .t-m {
-  font-size: clamp(1.45rem, 2.2vw, 2rem);
-  line-height: 1.12;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  line-height: 1.2;
+  letter-spacing: 0.07em;
 }
-.corsivo {
-  font-style: italic;
-  font-weight: 400;
-}
-/* annate e date: Erode corsivo con cifre tabellari */
+/* annate e date: cifre tabellari di Switzer, dritte */
 .annata {
-  font-family: var(--f-titolo);
-  font-style: italic;
-  font-weight: 300;
+  font-family: var(--f-testo);
+  font-style: normal;
+  font-weight: 500;
   font-variant-numeric: tabular-nums lining-nums;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
 }
 .num {
   font-variant-numeric: tabular-nums lining-nums;
 }
+/* piccola intestazione di servizio (moduli, schede): non sta mai sopra un titolo */
 .occhiello {
   font-family: var(--f-testo);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-/* annotazione "a matita": Erode corsivo sottile, leggermente storto */
+/* nota a margine */
 .matita {
-  font-family: var(--f-titolo);
-  font-style: italic;
-  font-weight: 400;
   color: var(--matita);
-  font-size: 1rem;
-  line-height: 1.3;
+  font-size: 0.9375rem;
+  line-height: 1.4;
 }
 .lead {
-  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
-  line-height: 1.55;
+  font-size: clamp(1.1rem, 1.4vw, 1.25rem);
+  line-height: 1.5;
   color: var(--inchiostro-2);
 }
 .prosa p + p {
@@ -216,38 +212,32 @@ textarea {
   height: 1px;
   background: var(--linea);
 }
-/* riga tratteggiata a mano, come le quote sulla mappa */
-.filo-quota {
-  height: 1px;
-  background-image: linear-gradient(90deg, var(--linea-forte) 0 6px, transparent 6px 10px);
-  background-size: 10px 1px;
-}
 
-/* ---------- bottoni ---------- */
+/* ---------- bottoni: rettangoli, come un'etichetta ---------- */
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  min-height: 48px;
-  padding: 0.8rem 1.4rem;
+  min-height: 50px;
+  padding: 0.8rem 1.5rem;
   border: 1px solid transparent;
-  border-radius: 999px;
-  font-weight: 500;
+  border-radius: 2px;
+  font-weight: 600;
   font-size: 1rem;
   line-height: 1.1;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
   transition:
-    background-color 0.25s var(--facile),
-    color 0.25s var(--facile),
-    border-color 0.25s var(--facile),
-    transform 0.25s var(--facile);
+    background-color 0.2s var(--facile),
+    color 0.2s var(--facile),
+    border-color 0.2s var(--facile),
+    transform 0.2s var(--facile);
 }
 .btn:active {
-  transform: scale(0.98);
+  transform: translateY(1px);
 }
 .btn[disabled],
 .btn[aria-disabled="true"] {
@@ -275,7 +265,14 @@ textarea {
   color: var(--inchiostro);
 }
 .btn-carta:hover {
-  background: #fff8ea;
+  background: #fff;
+}
+.btn-inchiostro {
+  background: var(--inchiostro);
+  color: var(--carta);
+}
+.btn-inchiostro:hover {
+  background: #000;
 }
 .btn-piccolo {
   min-height: 44px;
@@ -287,7 +284,7 @@ textarea {
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 999px;
+  border-radius: 2px;
   border: 1px solid var(--linea-forte);
   background: transparent;
   cursor: pointer;
@@ -300,11 +297,11 @@ textarea {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
-  text-decoration-color: var(--linea-forte);
-  transition: text-decoration-color 0.2s;
+  text-decoration-color: currentColor;
+  transition: text-underline-offset 0.2s;
 }
 .link:hover {
-  text-decoration-color: currentColor;
+  text-underline-offset: 0.4em;
 }
 
 /* ---------- moduli ---------- */
@@ -323,19 +320,19 @@ textarea {
   min-height: 48px;
   padding: 0.7rem 0.9rem;
   border: 1px solid var(--linea-forte);
-  border-radius: 6px;
-  background: rgb(255 252 244 / 0.7);
+  border-radius: 2px;
+  background: #fffdf8;
   transition:
     border-color 0.2s,
     background-color 0.2s;
 }
 .input:hover {
-  border-color: var(--inchiostro-2);
+  border-color: var(--inchiostro);
 }
 .input:focus-visible {
   outline: 2px solid var(--rosso);
   outline-offset: 1px;
-  background: #fffcf4;
+  background: #fff;
 }
 .input[aria-invalid="true"] {
   border-color: var(--errore);
@@ -362,7 +359,7 @@ textarea.input {
   accent-color: var(--rosso);
   flex: none;
 }
-/* pillole a scelta singola (lingua, formula, consegna) */
+/* scelta singola (lingua, formula, consegna): riquadri, non pillole */
 .pillola {
   position: relative;
 }
@@ -378,28 +375,33 @@ textarea.input {
   min-height: 48px;
   padding: 0.7rem 1rem;
   border: 1px solid var(--linea-forte);
-  border-radius: 8px;
+  border-radius: 2px;
   cursor: pointer;
   transition:
     background-color 0.2s,
     border-color 0.2s;
 }
 .pillola input:checked + span {
-  border-color: var(--rosso);
-  background: rgb(94 26 36 / 0.07);
-  box-shadow: inset 0 0 0 1px var(--rosso);
+  border-color: var(--inchiostro);
+  background: var(--inchiostro);
+  color: var(--carta);
+}
+.pillola input:checked + span * {
+  color: inherit;
 }
 .pillola input:focus-visible + span {
   outline: 2px solid var(--rosso);
   outline-offset: 2px;
 }
 
-/* ---------- carta incisa: bordi e cornici ---------- */
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ---------- foto e cornici ---------- */
 
 .cornice {
-  border: 1px solid var(--linea-forte);
-  outline: 1px solid var(--linea);
-  outline-offset: 4px;
+  border: 1px solid var(--inchiostro);
 }
 .foto {
   position: relative;
@@ -414,19 +416,9 @@ textarea.input {
 .didascalia {
   font-size: 0.8125rem;
   color: var(--matita);
-  font-style: italic;
-  font-family: var(--f-titolo);
 }
 
 /* ---------- movimento ---------- */
-
-/* gli elementi che entrano allo scroll partono visibili: GSAP li nasconde solo se gira */
-[data-righe] .riga-in {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
 
 html[data-movimento="ridotto"] *,
 html[data-movimento="ridotto"] *::before,
@@ -445,14 +437,6 @@ html[data-movimento="ridotto"] *::after {
   }
 }
 
-/* ---------- gate dell'età ---------- */
-html[data-eta="ok"] .gate {
-  display: none;
-}
-html:not([data-eta="ok"]) body.ha-gate {
-  overflow: hidden;
-}
-
 .sr {
   position: absolute;
   width: 1px;
@@ -465,41 +449,650 @@ html:not([data-eta="ok"]) body.ha-gate {
   border: 0;
 }
 
-/* ---------- bottiglie: finta rotazione ---------- */
+/* ============================================================
+   Bottiglia: foto ritagliata, il nome è testo vero sopra l'etichetta bianca
+   ============================================================ */
 .bottiglia {
-  overflow: visible;
-  transition: transform 0.7s var(--facile);
-  transform-origin: 50% 96%;
+  position: relative;
+  display: block;
+  height: 100%;
+  flex: none;
+  container-type: inline-size;
 }
-.bottiglia-etichetta,
-.bottiglia-riflesso {
-  transition: transform 0.8s var(--facile);
+.bottiglia > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
 }
-.ruota:hover .bottiglia,
-.ruota:focus-within .bottiglia {
-  transform: rotate(-2.5deg) translateY(-6px);
+.bottiglia-etichetta {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7cqw 2cqw 6cqw;
+  color: #1c1815;
+  text-align: center;
+  line-height: 1;
+  pointer-events: none;
 }
-.ruota:hover .bottiglia-etichetta,
-.ruota:focus-within .bottiglia-etichetta {
-  transform: translateX(-11px);
+.et-casa {
+  font-family: var(--f-testo);
+  font-size: 2.7cqw;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
-.ruota:hover .bottiglia-riflesso,
-.ruota:focus-within .bottiglia-riflesso {
-  transform: translateX(16px);
+.et-nome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1em;
+  font-family: var(--f-titolo);
+  font-size: 6.4cqw;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.et-nome::before {
+  content: "";
+  width: 9cqw;
+  height: max(1px, 0.5cqw);
+  margin-bottom: 0.55em;
+  background: var(--tinta-etichetta, currentColor);
+}
+.et-anno {
+  font-family: var(--f-testo);
+  font-size: 3.6cqw;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0.12em;
+}
+/* sotto i 70 px di larghezza il testo dell'etichetta sarebbe un graffio: si toglie */
+@container (max-width: 70px) {
+  .bottiglia-etichetta {
+    display: none;
+  }
+}
+/* piccola risposta al passaggio: la bottiglia si alza di poco */
+.alza .bottiglia {
+  transition: transform 0.45s var(--facile);
+}
+.alza:hover .bottiglia,
+.alza:focus-visible .bottiglia {
+  transform: translateY(-1.2%);
 }
 
-/* titolo dell'hero: nascosto solo se GSAP lo farà entrare; dopo 3 s compare comunque */
-html.anima #hero-titolo {
-  visibility: hidden;
-  animation: cv-mostra 0s 3s forwards;
+/* ============================================================
+   Soglia d'età: la fila di bottiglie è già lì, in ombra
+   ============================================================ */
+html[data-eta="ok"] .gate:not(.gate-esce) {
+  display: none;
 }
-@keyframes cv-mostra {
-  to {
-    visibility: visible;
+html:not([data-eta="ok"]) body.ha-gate {
+  overflow: hidden;
+}
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--header);
+  overflow: hidden;
+  background: var(--rosso-scuro);
+  color: var(--carta);
+  transition: opacity 0.7s var(--facile);
+}
+.gate-esce {
+  opacity: 0;
+  pointer-events: none;
+}
+.gate-domanda {
+  position: relative;
+  z-index: 3;
+  margin: 1.1rem var(--margine) 0;
+}
+.gate .gate-fila {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.gate-banco {
+  position: relative;
+  z-index: 1;
+  background: #2a070d;
+  padding: 1.6rem var(--margine) 0.85rem;
+  font-size: 0.8125rem;
+  color: rgb(244 240 230 / 0.8);
+}
+@media (min-width: 1024px) {
+  /* la domanda sta nella fascia in basso, come il tasto dell'apertura: le bottiglie restano intere */
+  .gate-domanda {
+    order: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    margin: 0;
+    padding: 1.6rem var(--margine) 1.1rem;
+    background: #2a070d;
+  }
+  .gate .gate-fila {
+    order: 1;
+    --h: clamp(18rem, calc(100svh - 26rem), 44rem);
+    margin-bottom: 0;
+  }
+  .gate-banco {
+    order: 3;
+    padding: 0 var(--margine) 1rem;
   }
 }
 
-/* ---------- mappa incisa ---------- */
+/* ---------- bollino "Demo · Apex Media": linguetta sul bordo sinistro ---------- */
+.bollino {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  z-index: 30;
+  transform: translateY(-50%);
+}
+.bollino-tasto {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 0.2rem;
+  border: 1px solid var(--inchiostro);
+  border-left: 0;
+  background: var(--carta);
+  color: var(--inchiostro);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  cursor: pointer;
+}
+/* area di tocco più larga della linguetta */
+.bollino-tasto::after {
+  content: "";
+  position: absolute;
+  inset: -0.5rem -1.1rem -0.5rem 0;
+}
+.bollino-pannello {
+  position: absolute;
+  left: calc(100% + 0.5rem);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(330px, calc(100vw - 4rem));
+}
+@media (min-width: 1024px) {
+  .bollino-tasto {
+    padding: 0.85rem 0.35rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* ============================================================
+   Testata
+   ============================================================ */
+.testata {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 40;
+  background: var(--carta);
+  border-bottom: 1px solid var(--linea);
+  transition:
+    background-color 0.3s,
+    border-color 0.3s;
+}
+.testata[data-in-cima="si"] {
+  background: transparent;
+  border-color: transparent;
+}
+.marchio {
+  font-family: var(--f-titolo);
+  font-size: 1.0625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+/* ============================================================
+   Apertura: sei bottiglie in fila, il nome dietro, il grappolo sopra il nome
+   ============================================================ */
+.apertura {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-top: var(--header);
+  overflow: clip;
+  background: var(--carta);
+}
+.apertura-nome {
+  position: relative;
+  z-index: 0;
+  margin: 0.75rem var(--margine) 0;
+  /* VALBRINA occupa 4,74 em: riempie la riga, meno il posto del grappolo */
+  font-size: calc((100vw - 2 * var(--margine) - 1.25rem) / 4.78);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  text-wrap: nowrap;
+}
+.apertura-nome span {
+  display: block;
+}
+.apertura-grappolo {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--header) - 1rem);
+  right: -2.75rem;
+  width: 8.75rem;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+  transform-origin: 78% 6%;
+}
+.apertura-testo {
+  position: relative;
+  z-index: 3;
+  margin: 1rem var(--margine) 0;
+  max-width: 16.5rem;
+}
+.apertura-cosa {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.apertura-cosa strong {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.apertura-azioni {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  margin-top: 1rem;
+}
+.apertura-tasto {
+  background: var(--rosso);
+  color: var(--carta);
+  min-width: 12.5rem;
+}
+.apertura-tasto:hover {
+  background: var(--rosso-scuro);
+}
+.apertura-fila {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-top: auto;
+  padding-top: 1rem;
+  --h: clamp(17rem, calc(100svh - 25.5rem), 33rem);
+  /* il piede delle bottiglie scende nella fascia rossa */
+  margin-bottom: calc(var(--h) * -0.075);
+}
+.apertura-fila li {
+  height: var(--h);
+  margin-inline: calc(var(--h) * -0.098);
+}
+.apertura-fila a {
+  display: block;
+  height: 100%;
+}
+.apertura-banco {
+  position: relative;
+  z-index: 1;
+  background: var(--rosso);
+  color: var(--carta);
+  padding: 1.6rem var(--margine) 0.85rem;
+  font-size: 0.875rem;
+}
+.apertura-nota-larga,
+.solo-largo {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .apertura {
+    height: 100svh;
+    min-height: 40rem;
+    max-height: 64rem;
+  }
+  .apertura-nome {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(var(--header) + 0.25rem);
+    margin: 0 var(--margine);
+    /* CASCINA VALBRINA su una riga: 9,38 em. A destra resta il posto del grappolo. */
+    font-size: calc((min(100vw, 92rem) - 2 * var(--margine) - 7.5rem) / 9.42);
+    line-height: 1;
+  }
+  .apertura-nome span {
+    display: inline;
+  }
+  .apertura-grappolo {
+    top: calc(var(--header) - 3.25rem);
+    right: 0.4vw;
+    width: min(15vw, 14.5rem);
+  }
+  .apertura-fila {
+    order: 1;
+    flex: 1;
+    justify-content: space-between;
+    margin: 0 var(--margine);
+    padding: 0;
+    --h: clamp(24rem, calc(100svh - 14.5rem), 48rem);
+    margin-bottom: calc(var(--h) * -0.07);
+  }
+  .apertura-fila li {
+    margin-inline: calc(var(--h) * -0.06);
+  }
+  .apertura-testo {
+    order: 2;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    max-width: none;
+    min-height: 6.75rem;
+    margin: 0;
+    padding: 1.5rem var(--margine) 0.75rem;
+    background: var(--rosso);
+    color: var(--carta);
+  }
+  .apertura-cosa {
+    font-size: 1.1875rem;
+  }
+  .solo-stretto {
+    display: none;
+  }
+  .solo-largo {
+    display: inline;
+  }
+  .apertura-nota-larga {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.9375rem;
+    opacity: 0.82;
+  }
+  .apertura-azioni {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.75rem;
+    margin: 0;
+  }
+  .apertura-tasto {
+    background: var(--carta);
+    color: var(--inchiostro);
+  }
+  .apertura-tasto:hover {
+    background: #fff;
+  }
+  .apertura-banco {
+    display: none;
+  }
+}
+
+/* ============================================================
+   Manifesti: un colore pieno e una bottiglia enorme per ogni vino.
+   La bottiglia sale oltre il bordo di sopra; il piede resta dentro il suo colore.
+   A destra e a sinistra a turno, così il collo non finisce mai sulla bottiglia di prima.
+   ============================================================ */
+.manifesti {
+  overflow-x: clip;
+}
+.manifesto {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34vw;
+  grid-template-areas: "testo bottiglia";
+  column-gap: 0.5rem;
+  padding: 2.5rem 0 1.25rem var(--margine);
+  background: var(--tinta);
+  color: var(--su-tinta);
+  --col: calc(100vw - var(--margine) - 34vw - 0.5rem);
+  --alto: 27rem;
+  --sale: 2.75rem; /* quanto la bottiglia supera il bordo di sopra */
+  --sopra: 2.5rem;
+}
+.manifesto[data-lato="sinistra"] {
+  grid-template-columns: 34vw minmax(0, 1fr);
+  grid-template-areas: "bottiglia testo";
+  padding: 2.5rem var(--margine) 1.25rem 0;
+}
+.manifesto-testo {
+  grid-area: testo;
+  min-width: 0;
+  align-self: center;
+}
+/* il nome riempie la colonna: il corpo si calcola dalla larghezza misurata della parola */
+.manifesto-nome {
+  font-family: var(--f-titolo);
+  font-size: min(calc(var(--col) / var(--em)), 7.25rem);
+  line-height: 0.98;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.manifesto-nome span {
+  display: block;
+}
+.manifesto-meta {
+  margin-top: 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.manifesto-riga {
+  margin-top: 0.85rem;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.manifesto-naso {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  opacity: 0.86;
+}
+.manifesto-prezzo {
+  margin-top: 1.1rem;
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.manifesto-prezzo small {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  opacity: 0.86;
+}
+.manifesto-azioni {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  margin-top: 1rem;
+}
+.manifesto-tasto {
+  background: var(--su-tinta);
+  color: var(--su-tasto);
+  padding-inline: 1.1rem;
+}
+.manifesto-tasto:hover {
+  background: var(--su-tinta);
+  opacity: 0.9;
+}
+.manifesto-bottiglia {
+  grid-area: bottiglia;
+  position: relative;
+  z-index: 2;
+  align-self: start;
+  justify-self: center;
+  display: block;
+  height: var(--alto);
+  margin-top: calc(-1 * (var(--sopra) + var(--sale)));
+}
+.manifesto-scheda,
+.manifesto-foto {
+  display: none;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .manifesto {
+    grid-template-columns: minmax(0, 1fr) 30vw;
+    --col: min(calc(100vw - var(--margine) - 30vw - 2rem), 26rem);
+    --alto: 34rem;
+    --sale: 4rem;
+  }
+  .manifesto[data-lato="sinistra"] {
+    grid-template-columns: 30vw minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .manifesto {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
+    grid-template-areas: "testo bottiglia scheda";
+    column-gap: 2.5vw;
+    padding: 4rem max(var(--margine), calc((100vw - 92rem) / 2 + var(--margine))) 1.5rem;
+    --col: min(36vw, 33rem);
+    --alto: 43rem;
+    --sale: 8rem;
+    --sopra: 4rem;
+  }
+  /* il primo sale di meno: sopra c'è la fascia dell'apertura, più bassa di un manifesto */
+  .manifesto:first-of-type {
+    --alto: 40.5rem;
+    --sale: 5.5rem;
+  }
+  .manifesto[data-lato="sinistra"] {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr);
+    grid-template-areas: "scheda bottiglia testo";
+    padding: 4rem max(var(--margine), calc((100vw - 92rem) / 2 + var(--margine))) 1.5rem;
+  }
+  .manifesto-testo {
+    padding-bottom: 2.5rem;
+  }
+  /* bottiglie sfalsate: una un po' a destra, la successiva un po' a sinistra */
+  .manifesto-bottiglia {
+    left: 1.75vw;
+  }
+  .manifesto[data-lato="sinistra"] .manifesto-bottiglia {
+    left: -1.75vw;
+  }
+  .manifesto-scheda,
+  .manifesto-foto {
+    display: block;
+    grid-area: scheda;
+    align-self: center;
+    padding-bottom: 2.5rem;
+  }
+  .manifesto-riga {
+    margin-top: 1.1rem;
+    font-size: 1.3125rem;
+    max-width: 30rem;
+  }
+  .manifesto-naso {
+    font-size: 1.0625rem;
+    max-width: 30rem;
+  }
+  .manifesto-meta {
+    margin-top: 1.1rem;
+    font-size: 1rem;
+  }
+  .manifesto-prezzo {
+    margin-top: 1.6rem;
+    font-size: 2.6rem;
+  }
+  .manifesto-azioni {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 1.4rem;
+  }
+  .manifesto-tasto {
+    padding-inline: 1.5rem;
+  }
+  .manifesto-scheda dl {
+    border-top: 1px solid currentColor;
+  }
+  .manifesto-scheda dl > div {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+  .manifesto-scheda dt {
+    font-weight: 600;
+  }
+  .manifesto-foto .foto {
+    aspect-ratio: 4 / 3;
+  }
+  .manifesto-foto figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.875rem;
+    opacity: 0.86;
+  }
+}
+
+/* ============================================================
+   Cassa da 6
+   ============================================================ */
+.cassa {
+  position: relative;
+  overflow-x: clip;
+  background: var(--carta);
+}
+.cassa-foglia {
+  position: absolute;
+  z-index: 3;
+  top: -4.75rem;
+  right: -2.5rem;
+  width: 10.5rem;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+  transform: rotate(-24deg);
+}
+@media (min-width: 1024px) {
+  .cassa-foglia {
+    top: -9.75rem;
+    right: 1.5vw;
+    width: min(16vw, 15rem);
+  }
+}
+.listino {
+  border-top: 1px solid var(--inchiostro);
+}
+.listino > li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.95rem;
+  border-bottom: 1px solid var(--linea);
+}
+
+/* ============================================================
+   Mappa incisa
+   ============================================================ */
 .mappa {
   overflow: visible;
   --z: 1;
@@ -513,11 +1106,11 @@ html.anima #hero-titolo {
 }
 .mappa .tratteggio {
   stroke-width: calc(0.55px / var(--z));
-  stroke-opacity: 0.5;
+  stroke-opacity: 0.45;
 }
 .mappa .livello {
   stroke-width: calc(0.6px / var(--z));
-  stroke-opacity: 0.75;
+  stroke-opacity: 0.7;
 }
 .mappa .livello.maestra {
   stroke-width: calc(1.15px / var(--z));
@@ -543,32 +1136,33 @@ html.anima #hero-titolo {
   outline: none;
 }
 .parcella-fondo {
-  fill: var(--carta);
+  fill: #e6ebd6;
   transition: fill 0.4s;
 }
 .parcella-filari {
   fill: none;
   stroke: var(--vigna);
-  stroke-width: calc(0.7px / var(--z));
+  stroke-width: calc(0.8px / var(--z));
 }
 .parcella-bordo {
   fill: none;
-  stroke: var(--rosso);
-  stroke-width: calc(1.1px / var(--z));
+  stroke: var(--vigna);
+  stroke-width: calc(1.4px / var(--z));
   transition: stroke-width 0.3s;
 }
 .parcella:hover .parcella-fondo,
 .parcella:focus-visible .parcella-fondo {
-  fill: #ead9bf;
+  fill: #d3ddb9;
 }
 .parcella:focus-visible .parcella-bordo {
   stroke-width: calc(3px / var(--z));
 }
 .parcella.attiva .parcella-fondo {
-  fill: #ecdcc6;
+  fill: #d3ddb9;
 }
 .parcella.attiva .parcella-bordo {
-  stroke-width: calc(2px / var(--z));
+  stroke: var(--rosso);
+  stroke-width: calc(2.2px / var(--z));
 }
 .parcella .parcella-forma,
 .parcella .etichetta-mappa {
@@ -581,23 +1175,26 @@ html.anima #hero-titolo {
   opacity: 0.4;
 }
 .numero-fondo {
-  fill: var(--carta);
-  stroke: var(--rosso);
-  stroke-width: 0.8px;
+  fill: var(--vigna);
+}
+.parcella.attiva .numero-fondo {
+  fill: var(--rosso);
 }
 .numero {
-  font-family: var(--f-titolo);
-  font-style: italic;
-  font-size: 12px;
-  fill: var(--rosso);
+  font-family: var(--f-testo);
+  font-weight: 600;
+  font-size: 11px;
+  fill: var(--carta);
+  font-variant-numeric: tabular-nums;
 }
 .cima {
   fill: var(--inchiostro);
 }
 .nome-luogo {
   font-family: var(--f-titolo);
-  font-style: italic;
-  font-size: 13px;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   fill: var(--inchiostro);
   paint-order: stroke;
   stroke: var(--carta);
@@ -614,9 +1211,8 @@ html.anima #hero-titolo {
   stroke-width: 3px;
 }
 .nota-mappa {
-  font-family: var(--f-titolo);
-  font-style: italic;
-  font-size: 11px;
+  font-family: var(--f-testo);
+  font-size: 10px;
   fill: var(--matita);
   paint-order: stroke;
   stroke: var(--carta);
@@ -637,7 +1233,7 @@ html.anima #hero-titolo {
   display: none;
 }
 .scheda-entra {
-  animation: scheda-entra 0.6s var(--facile) both;
+  animation: scheda-entra 0.5s var(--facile) both;
 }
 @keyframes scheda-entra {
   from {
@@ -645,7 +1241,6 @@ html.anima #hero-titolo {
     transform: translateY(10px);
   }
 }
-
 
 /* ---------- prenotazione: calendario e biglietto ---------- */
 
@@ -655,16 +1250,18 @@ html.anima #hero-titolo {
   place-items: center;
   height: clamp(2.75rem, 7vw, 3.5rem);
   border: 1px solid var(--linea);
-  border-radius: 4px;
+  border-radius: 2px;
   font-size: 1rem;
-  transition: background-color 0.2s, border-color 0.2s;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
 }
 .giorno[data-stato="libero"] {
-  background: rgb(255 252 244 / 0.75);
+  background: #fffdf8;
   border-color: var(--linea-forte);
 }
 .giorno[data-stato="ultimi"] {
-  background: rgb(255 252 244 / 0.75);
+  background: #fffdf8;
   border: 1.5px solid var(--rosso);
 }
 .giorno[data-stato="ultimi"]::after {
@@ -674,7 +1271,6 @@ html.anima #hero-titolo {
   right: 5px;
   width: 6px;
   height: 6px;
-  border-radius: 50%;
   background: var(--rosso);
 }
 .giorno[data-stato="pieno"] {
@@ -684,15 +1280,15 @@ html.anima #hero-titolo {
 .giorno[data-stato="chiuso"],
 .giorno[data-stato="fuori-stagione"],
 .giorno[data-stato="passato"] {
-  color: rgb(28 23 20 / 0.32);
+  color: rgb(22 19 17 / 0.34);
   border-color: transparent;
 }
 .giorno:not(:disabled):hover {
   border-color: var(--inchiostro);
 }
 .giorno[aria-pressed="true"] {
-  background: var(--rosso);
-  border-color: var(--rosso);
+  background: var(--vigna);
+  border-color: var(--vigna);
   color: var(--carta);
 }
 .giorno[aria-pressed="true"]::after {
@@ -706,9 +1302,8 @@ html.anima #hero-titolo {
   display: inline-block;
   width: 14px;
   height: 14px;
-  border-radius: 3px;
   border: 1px solid var(--linea-forte);
-  background: rgb(255 252 244 / 0.75);
+  background: #fffdf8;
 }
 .segno[data-stato="ultimi"] {
   border: 1.5px solid var(--rosso);
@@ -718,32 +1313,30 @@ html.anima #hero-titolo {
 }
 .segno[data-stato="chiuso"] {
   border-color: transparent;
-  background: rgb(28 23 20 / 0.08);
+  background: rgb(22 19 17 / 0.08);
 }
 .cartolina {
   position: relative;
   padding: 1.75rem;
-  background: #fbf6ea;
-  border: 1px solid var(--linea-forte);
-  box-shadow: 0 1px 0 var(--linea), 0 18px 40px -24px rgb(28 23 20 / 0.45);
-}
-.cartolina::before {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  border: 1px solid var(--linea);
-  pointer-events: none;
+  background: #fffdf8;
+  border: 1px solid var(--inchiostro);
 }
 .francobollo {
   display: grid;
   place-items: center;
   width: 4.5rem;
   height: 5.25rem;
-  color: var(--rosso);
+  color: var(--vigna);
   background: var(--carta);
-  border: 2px dotted var(--rosso);
-  outline: 1px solid var(--rosso);
+  border: 2px dotted var(--vigna);
+  outline: 1px solid var(--vigna);
   outline-offset: -7px;
-  transform: rotate(3deg);
 }
+}
+
+/* Scelta selezionata (riquadro pieno): tutto il testo dentro diventa chiaro.
+   Sta fuori dai livelli perché deve vincere sulle classi di colore messe sui singoli testi. */
+.pillola input:checked + span,
+.pillola input:checked + span * {
+  color: var(--carta);
 }

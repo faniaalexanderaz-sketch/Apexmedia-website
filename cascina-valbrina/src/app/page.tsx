@@ -1,23 +1,20 @@
-import { Hero } from "@/components/home/Hero";
-import { Origini } from "@/components/home/Origini";
-import { Vigneti } from "@/components/home/Vigneti";
-import { Stagioni } from "@/components/home/Stagioni";
-import { Vini } from "@/components/home/Vini";
-import { VisitaTeaser } from "@/components/home/VisitaTeaser";
-import { ClubTeaser } from "@/components/home/ClubTeaser";
+import { Apertura } from "@/components/home/Apertura";
+import { Manifesti } from "@/components/home/Manifesti";
+import { CassaDaSei } from "@/components/home/CassaDaSei";
+import { Degustazioni } from "@/components/home/Degustazioni";
+import { Vigne } from "@/components/home/Vigne";
 import { Info } from "@/components/home/Info";
-import { ESPERIENZE } from "@data/esperienze";
+import { VINI } from "@data/vini";
 
+// Ordine: le sei bottiglie, un manifesto per vino, la cassa da 6, le degustazioni, la mappa delle vigne, come arrivare.
 export default function Home() {
   return (
     <>
-      <Hero prezzoDa={Math.min(...ESPERIENZE.map((e) => e.prezzo))} />
-      <Origini />
-      <Vigneti />
-      <Stagioni />
-      <Vini />
-      <VisitaTeaser />
-      <ClubTeaser />
+      <Apertura prezzoDa={Math.min(...VINI.map((v) => v.prezzo))} />
+      <Manifesti />
+      <CassaDaSei />
+      <Degustazioni />
+      <Vigne />
       <Info />
     </>
   );

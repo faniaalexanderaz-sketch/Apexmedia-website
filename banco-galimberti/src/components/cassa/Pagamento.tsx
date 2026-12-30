@@ -99,7 +99,7 @@ export function PannelloPagamento({ totale, metodoIniziale, annulla, conferma }:
         <Bottone variante="quieto" taglia="m" icona={<ArrowLeft size={20} />} onClick={annulla} aria-label="Torna agli articoli">
           Articoli
         </Bottone>
-        <h2 className="ml-auto text-[15px] text-grafite">
+        <h2 className="ml-auto text-[16px] text-grafite">
           Da incassare <span className="num ml-2 text-[26px] font-semibold text-inchiostro">{euro(totale)}</span>
         </h2>
       </div>
@@ -111,21 +111,21 @@ export function PannelloPagamento({ totale, metodoIniziale, annulla, conferma }:
             role="tab"
             aria-selected={metodo === id}
             onClick={() => setMetodo(id)}
-            className={`flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-l text-[14px] font-medium transition-colors ${
+            className={`flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-l text-[15px] font-medium transition-colors ${
               metodo === id ? "bg-inchiostro text-bianco" : "bg-bianco text-nero ring-1 ring-inset ring-riga-forte hover:ring-inchiostro"
             }`}
           >
             <Icona size={22} weight={metodo === id ? "fill" : "regular"} />
-            <span className="leading-tight">{nome}{tasto && <span className={`num ml-1.5 text-[11px] ${metodo === id ? "text-bianco/75" : "text-grafite"}`}>{tasto}</span>}</span>
+            <span className="leading-tight">{nome}{tasto && <span className={`num ml-1.5 text-[12px] max-md:hidden ${metodo === id ? "text-bianco/75" : "text-grafite"}`}>{tasto}</span>}</span>
           </button>
         ))}
       </div>
 
-      <div className="scrollbar-sottile grid flex-1 grid-cols-[minmax(0,1fr)_minmax(210px,0.85fr)] gap-4 overflow-y-auto px-5 py-4">
+      <div className="scrollbar-sottile grid flex-1 content-start gap-4 overflow-y-auto md:grid-cols-[minmax(0,1fr)_minmax(210px,0.85fr)] px-5 py-4">
         <div className="flex flex-col gap-4">
           {metodo === "buono" && (
             <div className="rounded-l bg-bianco p-4 ring-1 ring-riga">
-              <p className="text-[14px] font-medium">Buoni pasto</p>
+              <p className="text-[15px] font-medium">Buoni pasto</p>
               <div className="mt-2 flex flex-wrap items-center gap-3">
                 <div className="flex items-center rounded-m ring-1 ring-riga-forte">
                   <button className="h-14 w-14 text-[24px]" onClick={() => setBuoni((b) => Math.max(1, b - 1))} aria-label="Un buono in meno">−</button>
@@ -139,10 +139,10 @@ export function PannelloPagamento({ totale, metodoIniziale, annulla, conferma }:
                   </button>
                 ))}
               </div>
-              <p className="mt-3 text-[14px]">Coperto dai buoni: <span className="num font-semibold">{euro(importoBuono)}</span> · il resto si paga con</p>
+              <p className="mt-3 text-[15px]">Coperto dai buoni: <span className="num font-semibold">{euro(importoBuono)}</span> · il resto si paga con</p>
               <div className="mt-2 flex gap-2">
                 {(["contanti", "carta"] as const).map((m) => (
-                  <button key={m} onClick={() => setRestoCon(m)} aria-pressed={restoCon === m} className={`h-12 rounded-m px-4 text-[14.5px] font-medium capitalize ${restoCon === m ? "bg-inchiostro text-bianco" : "bg-carta-3"}`}>{m}</button>
+                  <button key={m} onClick={() => setRestoCon(m)} aria-pressed={restoCon === m} className={`h-12 rounded-m px-4 text-[15.5px] font-medium capitalize ${restoCon === m ? "bg-inchiostro text-bianco" : "bg-carta-3"}`}>{m}</button>
                 ))}
               </div>
             </div>
@@ -150,23 +150,23 @@ export function PannelloPagamento({ totale, metodoIniziale, annulla, conferma }:
 
           {metodo === "misto" && (
             <button onClick={() => setCampo("carta")} className={`rounded-l bg-bianco p-4 text-left ring-inset ${campo === "carta" ? "ring-2 ring-inchiostro" : "ring-1 ring-riga"}`}>
-              <span className="text-[13px] text-grafite">Sulla carta</span>
+              <span className="text-[14px] text-grafite">Sulla carta</span>
               <span className="num block text-[34px] font-medium">{carta || "0"} €</span>
-              <span className="text-[13px] text-grafite">Il resto in contanti: <span className="num">{euro(Math.max(0, totale - (leggiEuro(carta) ?? 0)))}</span></span>
+              <span className="text-[14px] text-grafite">Il resto in contanti: <span className="num">{euro(Math.max(0, totale - (leggiEuro(carta) ?? 0)))}</span></span>
             </button>
           )}
 
           {usaContanti && (
             <button onClick={() => setCampo("ricevuti")} className={`rounded-l bg-bianco p-4 text-left ring-inset ${campo === "ricevuti" ? "ring-2 ring-inchiostro" : "ring-1 ring-riga"}`}>
-              <span className="text-[13px] text-grafite">Contanti ricevuti · dovuti <span className="num">{euro(dovutoContanti)}</span></span>
+              <span className="text-[14px] text-grafite">Contanti ricevuti · dovuti <span className="num">{euro(dovutoContanti)}</span></span>
               <span className="num block text-[34px] font-medium leading-tight">{ricevuti || "0"} €</span>
             </button>
           )}
 
           {usaContanti && (
-            <div className="flex flex-wrap gap-2" aria-label="Importi rapidi">
-              <button onClick={() => { setCampo("ricevuti"); setRicevuti(cifre(dovutoContanti).replace(/\./g, "")); }} className="num h-14 rounded-m bg-carta-3 px-4 text-[15px] font-medium hover:bg-riga">
-                Importo esatto
+            <div className="flex flex-wrap gap-2 max-md:grid max-md:grid-cols-4 max-md:[&>button]:min-w-0 max-md:[&>button]:px-1" aria-label="Importi rapidi">
+              <button onClick={() => { setCampo("ricevuti"); setRicevuti(cifre(dovutoContanti).replace(/\./g, "")); }} className="num h-14 rounded-m bg-carta-3 px-4 text-[16px] font-medium hover:bg-riga">
+                <span className="font-sans">Esatto</span>
               </button>
               {tagli.map((t) => (
                 <button key={t} onClick={() => { setCampo("ricevuti"); setRicevuti(String(t / 100)); }} className="num h-14 min-w-20 rounded-m bg-bianco px-4 text-[17px] font-medium ring-1 ring-inset ring-riga-forte hover:ring-inchiostro">
@@ -183,21 +183,21 @@ export function PannelloPagamento({ totale, metodoIniziale, annulla, conferma }:
           )}
 
           {/* Esito: resto o quanto manca */}
-          <div aria-live="polite" className="min-h-[76px]">
+          <div aria-live="polite" className="md:min-h-[76px]">
             {usaContanti && esito.ok && ricevutiCent >= 0 && (
               <p className="rounded-l bg-verde-velo px-4 py-3 text-verde">
-                <span className="block text-[15px] font-medium">Resto da dare</span>
+                <span className="block text-[16px] font-medium">Resto da dare</span>
                 <span className="num block whitespace-nowrap text-[36px] font-semibold leading-tight"><span className="evidenzia">{euro(esito.resto)}</span></span>
               </p>
             )}
             {manca !== undefined && ricevutiCent >= 0 && <p className="rounded-l bg-rosso-velo px-4 py-3 text-[16px] font-medium text-rosso-testo">Mancano <span className="num">{euro(manca)}</span>: chiedi il resto dei contanti o passa a Misto.</p>}
-            {!esito.ok && manca === undefined && <p className="rounded-l bg-rosso-velo px-4 py-3 text-[15px] text-rosso-testo">{esito.errore}</p>}
+            {!esito.ok && manca === undefined && <p className="rounded-l bg-rosso-velo px-4 py-3 text-[16px] text-rosso-testo">{esito.errore}</p>}
           </div>
         </div>
 
         <div className="flex flex-col gap-3">
           {metodo !== "carta" && (usaContanti || metodo === "misto") && <Tastierino premi={premi} />}
-          <div className="mt-auto">
+          <div className="max-md:sticky max-md:-bottom-4 max-md:bg-carta max-md:pb-4 max-md:pt-2">
             {serveCarta && pos === "fermo" ? (
               <Bottone variante="primario" taglia="cassa" className="w-full" disabled={!pronto} onClick={avviaPos} icona={<CreditCard size={24} />}>
                 Invia <span className="num">{euro(cartaCent)}</span> al POS
@@ -220,7 +220,7 @@ function Pos({ stato, importo }: { stato: "fermo" | "attesa" | "ok"; importo: nu
     <div className="flex flex-col items-center text-center" aria-live="polite">
       <div className="relative grid h-40 w-28 place-items-start justify-center rounded-[18px] bg-nero pt-4 shadow-[var(--ombra-foglio)]">
         <div className="grid h-14 w-20 place-items-center rounded-m bg-[#2a3350] text-bianco">
-          <span className="num text-[13px]">{cifre(importo)}</span>
+          <span className="num text-[14px]">{cifre(importo)}</span>
         </div>
         <AnimatePresence>
           {stato === "attesa" && !riduci && (
@@ -240,7 +240,7 @@ function Pos({ stato, importo }: { stato: "fermo" | "attesa" | "ok"; importo: nu
           <span className="inline-flex items-center gap-2 text-verde"><CheckCircle size={24} weight="fill" /> Pagamento approvato</span>
         )}
       </p>
-      <p className="mt-1 text-[13px] text-grafite">POS simulato: nessun addebito reale.</p>
+      <p className="mt-1 text-[14px] text-grafite">POS simulato: nessun addebito reale.</p>
     </div>
   );
 }

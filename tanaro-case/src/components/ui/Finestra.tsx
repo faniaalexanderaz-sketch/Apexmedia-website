@@ -57,7 +57,7 @@ export function Finestra({ aperta, onChiudi, titolo, sottotitolo, children, larg
             role="dialog"
             aria-modal="true"
             aria-labelledby={id}
-            className="relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-[var(--radius-l)] bg-carta shadow-[var(--ombra-l)] sm:rounded-[var(--radius-l)]"
+            className="relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-[var(--radius-l)] bg-bianco shadow-[var(--ombra-l)] sm:rounded-[var(--radius-l)]"
             style={{ maxWidth: larghezza }}
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -66,7 +66,7 @@ export function Finestra({ aperta, onChiudi, titolo, sottotitolo, children, larg
           >
             <header className="flex items-start gap-3 border-b border-linea px-5 py-4">
               <div className="flex-1">
-                <h2 id={id} className="serif text-[1.35rem] leading-tight">{titolo}</h2>
+                <h2 id={id} className="display text-[1.35rem] leading-tight">{titolo}</h2>
                 {sottotitolo && <p className="mt-0.5 text-sm text-carbone-2">{sottotitolo}</p>}
               </div>
               <button className="btn btn-vuoto btn-icona -mr-2 -mt-1" onClick={onChiudi} aria-label="Chiudi">
@@ -74,7 +74,7 @@ export function Finestra({ aperta, onChiudi, titolo, sottotitolo, children, larg
               </button>
             </header>
             <div className="scroll-sottile flex-1 overflow-y-auto px-5 py-4">{children}</div>
-            {piede && <footer className="flex flex-wrap items-center justify-end gap-2 border-t border-linea bg-pietra/50 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">{piede}</footer>}
+            {piede && <footer className="flex flex-wrap items-center justify-end gap-2 border-t border-linea bg-nebbia/50 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">{piede}</footer>}
           </motion.div>
         </div>
       )}
@@ -95,7 +95,7 @@ export function Conferma({ aperta, onChiudi, onConferma, titolo, testo, azione, 
       piede={
         <>
           <button className="btn btn-linea" onClick={onChiudi}>Annulla</button>
-          <button className={`btn ${pericolo ? "btn-pericolo" : "btn-pieno"}`} onClick={onConferma} data-autofocus>{azione}</button>
+          <button className={`btn ${pericolo ? "btn-pericolo" : "btn-azione"}`} onClick={onConferma} data-autofocus>{azione}</button>
         </>
       }
     >

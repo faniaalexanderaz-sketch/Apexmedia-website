@@ -27,7 +27,7 @@ export function AvvisaWhatsApp({ aperta, onChiudi, immobile, lista }: { aperta: 
   };
   return (
     <Finestra aperta={aperta} onChiudi={chiudi} titolo={`Avvisa ${lista.length === 1 ? "1 acquirente" : `${lista.length} acquirenti`}`} sottotitolo={`${immobile.indirizzo} · un messaggio personalizzato per ciascuno`} larghezza={640}
-      piede={<><span className="mr-auto text-sm text-carbone-2">{inviati.length} di {lista.length} aperti in WhatsApp</span><button className="btn btn-pieno" onClick={chiudi}>Fatto</button></>}
+      piede={<><span className="mr-auto text-sm text-carbone-2">{inviati.length} di {lista.length} aperti in WhatsApp</span><button className="btn btn-linea" onClick={chiudi}>Fatto</button></>}
     >
       <ul className="space-y-3">
         {lista.map(({ contatto: c, match }) => {
@@ -48,7 +48,7 @@ export function AvvisaWhatsApp({ aperta, onChiudi, immobile, lista }: { aperta: 
                   {fatto ? <><Check size={15} /> Aperto</> : <><MessageCircle size={15} /> Apri WhatsApp</>}
                 </a>
               </div>
-              <p className="whitespace-pre-line rounded-[var(--radius-s)] bg-pietra/70 px-3 py-2 text-[0.88rem] text-carbone-2">{testo}</p>
+              <p className="whitespace-pre-line rounded-[var(--radius-s)] bg-nebbia/70 px-3 py-2 text-[0.875rem] text-carbone-2">{testo}</p>
             </li>
           );
         })}

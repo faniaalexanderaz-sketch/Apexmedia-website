@@ -7,13 +7,13 @@ export type TipoTimbro = "PAGATA" | "SCARTATA" | "CONSEGNATA" | "CHIUSA" | "ANNU
 
 const colori: Record<TipoTimbro, string> = {
   PAGATA: "#2F7A55",
-  SCARTATA: "#D2402F",
-  CONSEGNATA: "#1D2E6B",
-  CHIUSA: "#7A1F2B",
-  ANNULLATO: "#D2402F",
-  DEMO: "#7A1F2B",
+  SCARTATA: "#B3261E",
+  CONSEGNATA: "#1B2340",
+  CHIUSA: "#C4122F",
+  ANNULLATO: "#B3261E",
+  DEMO: "#C4122F",
   BOZZA: "#8A8A85",
-  "NON CONSEGNATA": "#B3311F",
+  "NON CONSEGNATA": "#A01F18",
 };
 
 /**

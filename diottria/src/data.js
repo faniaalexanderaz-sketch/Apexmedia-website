@@ -32,8 +32,8 @@ export const SEZIONI = [
 ];
 
 export const APERTURA = {
-  titolo: ['occhiali scelti', 'uno per uno.'],
-  lede: 'Ottico e optometrista in centro ad Alessandria. Esame della vista, montature scelte una per una, lenti fatte nel nostro laboratorio.',
+  dove: 'Ottica e optometria in Via Milano 41, Alessandria.',
+  lede: 'Esame della vista, montature scelte una per una, lenti fatte nel nostro laboratorio.',
   azione: "Prenota l'esame della vista",
   fatto: '30 minuti. Gratuito se poi scegli gli occhiali da noi.'
 };

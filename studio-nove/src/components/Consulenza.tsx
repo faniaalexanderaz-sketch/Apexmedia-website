@@ -1,11 +1,10 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element -- anteprime locali (blob:), non passano dall'ottimizzatore */
+/* eslint-disable @next/next/no-img-element -- anteprime locali (blob:), non passano dall’ottimizzatore */
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { codice } from "@/lib/agenda";
 import { useStato } from "./Stato";
-import { Titolo } from "./Tipo";
 
 type Anteprima = { url: string; nome: string };
 const STORIA = ["Henné", "Decolorazione", "Permanente", "Cheratina o lisciante"];
@@ -16,7 +15,7 @@ function Caricatore({ id, etichetta, aiuto, max, foto, setFoto }: { id: string; 
   const aggiungi = (files: FileList | null) => {
     if (!files) return;
     const nuove = [...files].filter((f) => f.type.startsWith("image/"));
-    if (nuove.length < files.length) setErrore("Uno dei file non è un'immagine: usa JPG, PNG o HEIC.");
+    if (nuove.length < files.length) setErrore("Uno dei file non è un’immagine: usa JPG, PNG o HEIC.");
     else setErrore("");
     const spazio = max - foto.length;
     if (nuove.length > spazio) setErrore(`Puoi caricarne al massimo ${max}. Abbiamo tenuto le prime ${spazio}.`);
@@ -85,8 +84,8 @@ export function Consulenza() {
     if (!mie.length) e.foto = "Aggiungi almeno una foto dei tuoi capelli, alla luce del giorno se puoi.";
     if (nome.trim().length < 2) e.nome = "Scrivi il tuo nome.";
     const c = contatto.replace(/\s/g, "");
-    if (!c) e.contatto = "Scrivi un cellulare o un'email: lì ti mandiamo il preventivo.";
-    else if (!/^(\+39)?3\d{8,9}$/.test(c) && !/^[^@]+@[^@]+\.[a-z]{2,}$/i.test(c)) e.contatto = "Non sembra né un cellulare né un'email. Controlla e riprova.";
+    if (!c) e.contatto = "Scrivi un cellulare o un’email: lì ti mandiamo il preventivo.";
+    else if (!/^(\+39)?3\d{8,9}$/.test(c) && !/^[^@]+@[^@]+\.[a-z]{2,}$/i.test(c)) e.contatto = "Non sembra né un cellulare né un’email. Controlla e riprova.";
     return e;
   };
 
@@ -94,13 +93,13 @@ export function Consulenza() {
     return (
       <div className="consulenza-fatta" role="status">
         <p className="etichetta">Richiesta {inviata}</p>
-        <Titolo as="h2" className="titolo--xl titolo--subito" parti={["Ti rispondiamo entro ", { em: "24 ore" }, " con un preventivo."]} />
-        <p className="occhiello">
+        <h2 className="titolo">Ti rispondiamo entro 24 ore con un preventivo.</h2>
+        <p className="sommarietto">
           Le guarda Giulia insieme a chi farà il lavoro. Se serve vederti dal vivo ti proponiamo quindici minuti allo specchio, gratis.
         </p>
         <p className="demo-nota">Demo: nessuna richiesta è stata inviata e le foto non hanno mai lasciato il tuo browser.</p>
         <div className="conferma-azioni">
-          <button className="bottone bottone--rame" onClick={() => apriCassetto({ servizi: ["consulenza"] })}>
+          <button className="bottone bottone--primo" onClick={() => apriCassetto({ servizi: ["consulenza"] })}>
             Prenota la consulenza in salone
           </button>
           <Link className="link" href="/">
@@ -138,7 +137,7 @@ export function Consulenza() {
           <p className="allegato-titolo">{colore.titolo}</p>
           <p className="allegato-frase">{colore.frase}</p>
           <button type="button" className="link" onClick={() => salvaColore(null)}>
-            Togli l&apos;allegato
+            Togli l’allegato
           </button>
         </div>
       )}
@@ -149,7 +148,7 @@ export function Consulenza() {
           {errori.foto}
         </p>
       )}
-      <Caricatore id="foto-ispira" etichetta="Un'ispirazione (facoltativa)" aiuto="Uno screenshot va benissimo. Ci dice la direzione, non la copia." max={1} foto={ispira} setFoto={setIspira} />
+      <Caricatore id="foto-ispira" etichetta="Un’ispirazione (facoltativa)" aiuto="Uno screenshot va benissimo. Ci dice la direzione, non la copia." max={1} foto={ispira} setFoto={setIspira} />
 
       <fieldset className="campo">
         <legend className="campo-label">Cosa hanno già passato i tuoi capelli?</legend>
@@ -165,7 +164,7 @@ export function Consulenza() {
       </fieldset>
 
       <div className="campo">
-        <label htmlFor="c-quando">L&apos;ultimo colore o trattamento</label>
+        <label htmlFor="c-quando">L’ultimo colore o trattamento</label>
         <select id="c-quando" value={quando} onChange={(e) => setQuando(e.target.value)}>
           <option value="">Scegli</option>
           <option>Meno di 3 mesi fa</option>
@@ -201,7 +200,7 @@ export function Consulenza() {
         </div>
       </div>
 
-      <button type="submit" className="bottone bottone--rame bottone--grande">
+      <button type="submit" className="bottone bottone--primo bottone--grande">
         Invia la richiesta
       </button>
       <p className="campo-aiuto">Ti rispondiamo entro 24 ore con un preventivo. Nessun impegno.</p>

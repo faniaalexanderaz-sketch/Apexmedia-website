@@ -1,6 +1,13 @@
 // I sei vini. Importi in centesimi interi.
 
-export type Forma = "bordolese" | "borgognona" | "renana" | "champagnotta";
+/** Foto ritagliata della bottiglia: misure del file e riquadri in percentuale (vedi CREDITS.md). */
+export type Ritaglio = {
+  src: string;
+  w: number;
+  h: number;
+  /** l'etichetta bianca: lì sopra il nome si scrive in HTML */
+  etichetta: { x: number; y: number; w: number; h: number };
+};
 
 export type Vino = {
   slug: string;
@@ -21,13 +28,87 @@ export type Vino = {
   riga: string;
   prezzo: number;
   bottiglie: number;
-  forma: Forma;
   vetro: string;
   capsula: string;
   colore: string;
-  /** foto del vino nel bicchiere (Pexels, licenza libera) */
-  foto: string;
+  /** colore pieno del manifesto di questo vino e colore del testo che ci sta sopra */
+  tinta: string;
+  suTinta: "carta" | "inchiostro";
+  /** il nome come va a capo sull'etichetta e sul manifesto */
+  righe: string[];
+  ritaglio: Ritaglio;
 };
+
+// RITAGLI-INIZIO (scritto da scripts/misura-ritagli.py: non modificare a mano)
+const RITAGLI: Record<string, Ritaglio> = {
+  grignolino: {
+    src: "/foto/ritagli/grignolino.webp",
+    w: 759,
+    h: 1888,
+    etichetta: {
+      x: 25.16,
+      y: 46.13,
+      w: 49.41,
+      h: 23.41
+    }
+  },
+  barbera: {
+    src: "/foto/ritagli/barbera.webp",
+    w: 760,
+    h: 1888,
+    etichetta: {
+      x: 25.26,
+      y: 46.35,
+      w: 49.34,
+      h: 22.3
+    }
+  },
+  superiore: {
+    src: "/foto/ritagli/superiore.webp",
+    w: 761,
+    h: 1888,
+    etichetta: {
+      x: 25.23,
+      y: 46.19,
+      w: 49.41,
+      h: 25.74
+    }
+  },
+  dolcetto: {
+    src: "/foto/ritagli/dolcetto.webp",
+    w: 746,
+    h: 1888,
+    etichetta: {
+      x: 25.6,
+      y: 46.35,
+      w: 48.66,
+      h: 22.19
+    }
+  },
+  cortese: {
+    src: "/foto/ritagli/cortese.webp",
+    w: 734,
+    h: 1888,
+    etichetta: {
+      x: 28.75,
+      y: 60.17,
+      w: 42.23,
+      h: 22.09
+    }
+  },
+  metodo: {
+    src: "/foto/ritagli/metodo.webp",
+    w: 804,
+    h: 1888,
+    etichetta: {
+      x: 23.76,
+      y: 64.88,
+      w: 52.36,
+      h: 18.17
+    }
+  }
+};
+// RITAGLI-FINE
 
 export const VINI: Vino[] = [
   {
@@ -51,11 +132,13 @@ export const VINI: Vino[] = [
     riga: "Il rosso chiaro del Casalese. Da bere fresco, anche d'estate.",
     prezzo: 1300,
     bottiglie: 6800,
-    forma: "bordolese",
     vetro: "#2B2416",
     capsula: "#A44A3F",
     colore: "#9C3B33",
-    foto: "/foto/bicchiere-grignolino.jpg",
+    tinta: "#C8503F",
+    suTinta: "inchiostro",
+    righe: ["Grignolino"],
+    ritaglio: RITAGLI["grignolino"],
   },
   {
     slug: "barbera-d-asti",
@@ -78,11 +161,13 @@ export const VINI: Vino[] = [
     riga: "La Barbera di tutti i giorni, quella che apriamo noi a cena.",
     prezzo: 1500,
     bottiglie: 14500,
-    forma: "bordolese",
     vetro: "#221C12",
     capsula: "#5E1A24",
     colore: "#5A1424",
-    foto: "/foto/bicchiere-barbera.jpg",
+    tinta: "#6B1422",
+    suTinta: "carta",
+    righe: ["Barbera", "d'Asti"],
+    ritaglio: RITAGLI["barbera"],
   },
   {
     slug: "barbera-superiore",
@@ -105,11 +190,13 @@ export const VINI: Vino[] = [
     riga: "Una vigna sola, la più vecchia. Si può aspettare dieci anni.",
     prezzo: 2400,
     bottiglie: 3200,
-    forma: "borgognona",
     vetro: "#1A150E",
     capsula: "#D9B65B",
     colore: "#4A1019",
-    foto: "/foto/bicchiere-superiore.jpg",
+    tinta: "#3A0D15",
+    suTinta: "carta",
+    righe: ["Barbera", "Superiore"],
+    ritaglio: RITAGLI["superiore"],
   },
   {
     slug: "dolcetto",
@@ -132,11 +219,13 @@ export const VINI: Vino[] = [
     riga: "Il vino della merenda sinoira: si apre a metà pomeriggio.",
     prezzo: 1200,
     bottiglie: 5400,
-    forma: "borgognona",
     vetro: "#241D14",
-    capsula: "#4B5A2E",
+    capsula: "#4A2C45",
     colore: "#4C1830",
-    foto: "/foto/bicchiere-dolcetto.jpg",
+    tinta: "#3B2A3A",
+    suTinta: "carta",
+    righe: ["Dolcetto"],
+    ritaglio: RITAGLI["dolcetto"],
   },
   {
     slug: "cortese",
@@ -159,11 +248,13 @@ export const VINI: Vino[] = [
     riga: "Il bianco che nasce sul versante fresco, a nord-est.",
     prezzo: 1400,
     bottiglie: 4600,
-    forma: "renana",
     vetro: "#B9B08A",
     capsula: "#D9B65B",
     colore: "#E4D27E",
-    foto: "/foto/bicchiere-cortese.jpg",
+    tinta: "#D9C56A",
+    suTinta: "inchiostro",
+    righe: ["Cortese"],
+    ritaglio: RITAGLI["cortese"],
   },
   {
     slug: "metodo-classico",
@@ -186,12 +277,18 @@ export const VINI: Vino[] = [
     riga: "Il vino più giovane della cascina, da viti piantate nel 2011.",
     prezzo: 2800,
     bottiglie: 2100,
-    forma: "champagnotta",
     vetro: "#1E2A1A",
     capsula: "#F2EBDD",
     colore: "#E9D89A",
-    foto: "/foto/bicchiere-metodo.jpg",
+    tinta: "#E7E0CC",
+    suTinta: "inchiostro",
+    righe: ["Metodo", "classico"],
+    ritaglio: RITAGLI["metodo"],
   },
 ];
 
 export const vinoDa = (slug: string) => VINI.find((v) => v.slug === slug);
+
+/** L'ordine in cui si assaggiano: bolle, bianco, rosso chiaro, poi i rossi più pieni. È l'ordine della home. */
+export const ORDINE_DI_ASSAGGIO = ["metodo-classico", "cortese", "grignolino", "dolcetto", "barbera-d-asti", "barbera-superiore"];
+export const VINI_IN_ORDINE: Vino[] = ORDINE_DI_ASSAGGIO.map((s) => VINI.find((v) => v.slug === s)!);

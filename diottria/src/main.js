@@ -161,7 +161,7 @@ const mm = gsap.matchMedia();
 mm.add('(prefers-reduced-motion: no-preference)', () => {
   /* entrata dell'apertura: il titolo sale, il volto spunta da dietro il banco */
   gsap.timeline({ defaults: { ease: 'expo.out' } })
-    .from('.apertura h1 .riga', { yPercent: 55, autoAlpha: 0, duration: 0.9, stagger: 0.09 }, 0)
+    .from('.apertura h1', { yPercent: 30, autoAlpha: 0, duration: 0.9 }, 0)
     .from('.ap-volto', { yPercent: 9, autoAlpha: 0, duration: 1.1 }, 0.1)
     .from('.ap-lede', { y: 16, autoAlpha: 0, duration: 0.7 }, 0.3)
     .from('.banco-in', { y: 18, autoAlpha: 0, duration: 0.6 }, 0.35);   // il contenitore, non il bottone: il bottone ha già la sua transizione

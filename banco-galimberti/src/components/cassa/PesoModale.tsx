@@ -71,16 +71,16 @@ export function PesoModale({ articolo, iniziale, chiudi, conferma }: { articolo:
                 placeholder="0"
                 data-autofocus
               />
-              <span className="text-[13px] text-grafite">grammi</span>
+              <span className="text-[14px] text-grafite">grammi</span>
             </label>
             <div className="text-right">
-              <span className="block text-[12px] text-grafite">Prezzo</span>
+              <span className="block text-[13px] text-grafite">Prezzo</span>
               <span className="num text-[26px] font-semibold text-inchiostro">{euro(lordoRigaBanco({ unita: "peso", quantita: grammi, prezzo: articolo.prezzo }))}</span>
             </div>
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             {RAPIDI.map((r) => (
-              <button type="button" key={r} onClick={() => setG(String(r))} className="num h-11 rounded-m bg-carta-3 px-3.5 text-[14px] hover:bg-riga">
+              <button type="button" key={r} onClick={() => setG(String(r))} className="num h-11 rounded-m bg-carta-3 px-3.5 text-[15px] hover:bg-riga">
                 {r} g
               </button>
             ))}

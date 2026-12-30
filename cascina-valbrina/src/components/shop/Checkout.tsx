@@ -179,7 +179,7 @@ export function Checkout() {
 
           {passo === 2 && (
             <div className="mt-6">
-              <p className="flex items-start gap-3 rounded-md border border-rosso/40 bg-rosso/5 p-4 text-[0.9375rem]">
+              <p className="flex items-start gap-3 border border-inchiostro bg-carta-2 p-4 text-[0.9375rem]">
                 <Info size={20} weight="light" className="mt-0.5 flex-none text-rosso" aria-hidden />
                 <span>
                   <strong>Demo: nessun pagamento.</strong> Questo è un sito dimostrativo: non ti chiediamo dati di carta e l&apos;ordine non parte.
@@ -229,7 +229,7 @@ export function Checkout() {
 
       <aside className="lg:col-span-4 lg:col-start-9" aria-label="Riepilogo dell'ordine">
         <div className="cornice bg-carta-2/50 p-6 lg:sticky lg:top-[calc(var(--header)+2rem)]">
-          <h2 className="occhiello text-inchiostro-2">Il tuo ordine</h2>
+          <h2 className="titolo t-m">Il tuo ordine</h2>
           <Righe />
           <dl className="num mt-4 space-y-1 border-t border-[var(--linea)] pt-4 text-[0.9375rem]">
             <div className="flex justify-between">
@@ -285,11 +285,11 @@ function Righe({ righe: daOrdine }: { righe?: Ordine["righe"] }) {
 function Conferma({ ordine, titolo }: { ordine: Ordine; titolo: React.RefObject<HTMLHeadingElement | null> }) {
   return (
     <div className="max-w-[40rem]">
-      <span className="grid h-14 w-14 place-items-center rounded-full bg-vigna text-carta" aria-hidden>
+      <span className="grid h-14 w-14 place-items-center bg-vigna text-carta" aria-hidden>
         <Check size={28} weight="light" />
       </span>
       <h1 ref={titolo} tabIndex={-1} className="titolo t-xl mt-6 outline-none">
-        Ordine ricevuto, <span className="corsivo">{ordine.nome.split(" ")[0]}.</span>
+        Ordine ricevuto, {ordine.nome.split(" ")[0]}
       </h1>
       <p className="lead mt-5">
         Codice <strong className="num text-inchiostro">{ordine.codice}</strong>.{" "}
@@ -306,7 +306,7 @@ function Conferma({ ordine, titolo }: { ordine: Ordine; titolo: React.RefObject<
           <span>{euro(ordine.totale)}</span>
         </p>
       </div>
-      <p className="mt-6 rounded-md border border-rosso/40 bg-rosso/5 p-4 text-[0.9375rem]">
+      <p className="mt-6 border border-inchiostro bg-carta-2 p-4 text-[0.9375rem]">
         <strong>Demo: nessun pagamento e nessuna spedizione.</strong> Il sito è dimostrativo, l&apos;ordine resta solo su questo dispositivo.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">

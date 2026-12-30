@@ -1,6 +1,6 @@
-/* Il gusto in primo piano. La vaschetta vola dalla vetrina al centro (Flip fatto a mano: si misura dove sta
-   e dove deve andare, si anima una copia), lo sfondo si apre a cerchio dal punto toccato, e per i gusti che
-   hanno la pallina fotografata la pallina "esce" dalla vaschetta come presa con la paletta. */
+/* Il gusto in primo piano. Lo schermo prende il colore del gelato (piatto), la vaschetta vola dalla fila
+   al centro (si misura dove sta e dove deve andare e si anima una copia, solo con transform) e per i gusti
+   che hanno la pallina fotografata la pallina "esce" dalla vaschetta. */
 import { gsap } from 'gsap';
 import { F, FM, TAGN, esc } from './data.js';
 import { hasPhoto } from './palline.js';
@@ -12,12 +12,13 @@ let ctx = null;
 const el = () => $('#gusto');
 let cur = null, srcEl = null, busy = false;
 
-function mix(hex, to, k) {
-  const a = parseInt(hex.slice(1), 16), b = parseInt(to.slice(1), 16);
-  const r = Math.round(((a >> 16) * (1 - k)) + ((b >> 16) * k)), g = Math.round((((a >> 8) & 255) * (1 - k)) + (((b >> 8) & 255) * k)), bl = Math.round(((a & 255) * (1 - k)) + ((b & 255) * k));
-  return `rgb(${r},${g},${bl})`;
+/* testo cioccolato sui gusti chiari, latte su quelli scuri (contrasto sempre sopra 4,5:1) */
+function lum(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 }
-const bgOf = f => mix(f.c, '#2B1A14', 0.62);
+export const inkOf = f => lum(f.c) < 0.21 ? '#FFFBF3' : '#2E1B14';
 
 function allergeni(f) {
   if (!f.a.length) return 'Nessuno dei 14 allergeni principali.';
@@ -29,32 +30,30 @@ function fill(f) {
   const i = F.indexOf(f);
   const tags = f.tg.map(t => `<li>${TAGN[t]}</li>`).join('');
   $('#gCard').innerHTML = `
-    <p class="g-k">Gusto ${i + 1} di 18</p>
+    <p class="g-k">Gusto ${i + 1} di ${F.length}</p>
     <h2 id="gTitle" tabindex="-1">${esc(f.n)}</h2>
     <p class="g-d">${esc(f.d)}</p>
     ${tags ? `<ul class="g-tags">${tags}</ul>` : ''}
-    <p class="g-all"><span>Allergeni</span> ${allergeni(f)}</p>
-    <div class="g-act">
-      <button class="btn btn-cream" type="button" id="gAdd">Mettilo nella coppetta</button>
-    </div>
+    <p class="g-all"><b>Allergeni</b> ${allergeni(f)}</p>
+    <p class="g-act"><button class="btn" type="button" id="gAdd">Mettilo nella coppetta</button></p>
     <p class="g-note">Nel laboratorio passano latte, uova, glutine e frutta a guscio: se hai un'allergia grave, dillo al bancone.</p>`;
   $('#gAdd').addEventListener('click', () => { const id = cur.id; close(true); ctx.openBanco(id); });
   const photo = hasPhoto(f.id);
   $('#gStage').innerHTML = `
     <div class="g-plate">
+      <img class="g-tub" src="assets/img/v-${f.id}-l.webp" alt="${esc(f.n)} nella vaschetta d'acciaio" draggable="false">
       ${photo ? `<img class="g-ball" src="assets/img/p-${f.id}-l.webp" alt="" draggable="false">` : ''}
-      <img class="g-tub" src="assets/img/v-${f.id}-l.webp" alt="${esc(f.n)} in vaschetta" draggable="false">
-      <span class="g-shadow" aria-hidden="true"></span>
     </div>`;
-  el().classList.toggle('has-ball', photo);
-  el().style.setProperty('--gc', bgOf(f));
-  el().style.setProperty('--fc', f.c);
+  const g = el();
+  g.classList.toggle('has-ball', photo);
+  g.style.setProperty('--gc', f.c);
+  g.style.setProperty('--gi', inkOf(f));
+  g.classList.toggle('scuro', inkOf(f) !== '#2E1B14');
 }
 
 function ballIn() {
-  const b = $('.g-ball'); if (!b) return;
-  if (RM) return;
-  gsap.fromTo(b, { y: 90, scale: 0.6, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.9, ease: 'elastic.out(1,.6)', delay: 0.05, onStart: () => Sound.plop(0.6) });
+  const b = $('.g-ball'); if (!b || RM) return;
+  gsap.fromTo(b, { y: 60, scale: 0.6 }, { y: 0, scale: 1, duration: 0.9, ease: 'elastic.out(1,.6)', onStart: () => Sound.plop(0.6) });
 }
 
 export function openGusto(id, from) {
@@ -63,69 +62,50 @@ export function openGusto(id, from) {
   cur = f; srcEl = from;
   const g = el();
   fill(f);
-  g.hidden = false;
+  g.hidden = false; g.scrollTop = 0;
   ctx.dialogs.open(g, (instant) => close(instant));
   const tub = $('.g-tub', g);
   const fromImg = from && from.querySelector('.tub-img');
   if (RM || !fromImg) { $('#gTitle').focus(); return; }
   busy = true;
   const a = fromImg.getBoundingClientRect();
-  const cx = a.left + a.width / 2, cy = a.top + a.height / 2;
-  const R = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy));
+  gsap.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power1.out' });
   const show = () => {
     const b = tub.getBoundingClientRect();
-    const clone = fromImg.cloneNode(); clone.className = 'fly'; clone.removeAttribute('srcset'); clone.src = tub.src;
-    Object.assign(clone.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
+    const clone = tub.cloneNode(); clone.className = 'fly'; clone.alt = '';
+    Object.assign(clone.style, { left: b.left + 'px', top: b.top + 'px', width: b.width + 'px', height: b.height + 'px' });
     document.body.appendChild(clone);
-    tub.style.opacity = 0; fromImg.style.opacity = 0;
-    const tl = gsap.timeline({ onComplete: () => { tub.style.opacity = 1; clone.remove(); busy = false; ballIn(); } });
-    tl.fromTo('#gBg', { clipPath: `circle(0px at ${cx}px ${cy}px)` }, { clipPath: `circle(${R}px at ${cx}px ${cy}px)`, duration: 0.7, ease: 'power3.inOut' }, 0)
-      .to(clone, { left: b.left, top: b.top, width: b.width, height: b.height, duration: 0.75, ease: 'power3.inOut' }, 0)
-      .to(clone, { rotate: -4, duration: 0.35, ease: 'sine.out', yoyo: true, repeat: 1 }, 0.05)
-      .from('#gCard > *', { y: 30, opacity: 0, duration: 0.55, ease: 'power3.out', stagger: 0.05 }, 0.3)
-      .from('.g-nav, .g-x', { opacity: 0, duration: 0.4 }, 0.45);
+    tub.style.opacity = 0;
+    const tl = gsap.timeline({ onComplete: () => { tub.style.opacity = ''; clone.remove(); busy = false; ballIn(); } });
+    tl.fromTo(clone, { x: a.left - b.left, y: a.top - b.top, scaleX: a.width / b.width, scaleY: a.height / b.height, transformOrigin: '0 0' }, { x: 0, y: 0, scaleX: 1, scaleY: 1, duration: 0.6, ease: 'power3.inOut' }, 0)
+      .from('#gCard > *', { y: 24, opacity: 0, duration: 0.45, ease: 'power3.out', stagger: 0.04, clearProps: 'transform,opacity' }, 0.2);
     $('#gTitle').focus({ preventScroll: true });
   };
-  requestAnimationFrame(show);
+  tub.complete ? requestAnimationFrame(show) : tub.addEventListener('load', show, { once: true });
 }
 
 function close(instant) {
   const g = el(); if (g.hidden) return;
-  const fromImg = srcEl && srcEl.querySelector('.tub-img');
-  const done = () => { g.hidden = true; if (fromImg) fromImg.style.opacity = ''; ctx.dialogs.close(g); busy = false; gsap.set('#gBg', { clearProps: 'clipPath' }); };
-  if (RM || instant || !fromImg) { done(); return; }
-  // la vaschetta torna al suo posto in vetrina
-  ctx.reveal(srcEl);
+  const done = () => { g.hidden = true; gsap.set(g, { clearProps: 'opacity' }); ctx.dialogs.close(g); busy = false; };
+  if (srcEl && document.contains(srcEl)) ctx.reveal(srcEl);
+  if (RM || instant) { done(); return; }
   busy = true;
-  requestAnimationFrame(() => {
-    const a = fromImg.getBoundingClientRect(), tub = $('.g-tub', g), b = tub.getBoundingClientRect();
-    const cx = a.left + a.width / 2, cy = a.top + a.height / 2;
-    const R = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy));
-    const clone = tub.cloneNode(); clone.className = 'fly';
-    Object.assign(clone.style, { left: b.left + 'px', top: b.top + 'px', width: b.width + 'px', height: b.height + 'px' });
-    document.body.appendChild(clone); tub.style.opacity = 0;
-    gsap.timeline({ onComplete: () => { clone.remove(); done(); } })
-      .to(['#gCard', '.g-nav', '.g-x', '.g-ball'], { opacity: 0, duration: 0.2 }, 0)
-      .to(clone, { left: a.left, top: a.top, width: a.width, height: a.height, duration: 0.6, ease: 'power3.inOut' }, 0.05)
-      .to('#gBg', { clipPath: `circle(0px at ${cx}px ${cy}px)`, duration: 0.6, ease: 'power3.inOut' }, 0.05)
-      .set(['#gCard', '.g-nav', '.g-x'], { clearProps: 'opacity' });
-  });
+  gsap.to(g, { opacity: 0, duration: 0.22, ease: 'power1.in', onComplete: done });
 }
 
 function step(d) {
   if (busy || !cur) return;
-  const i = (F.indexOf(cur) + d + F.length) % F.length, f = F[i];
-  const next = document.querySelector(`.tub[data-id="${f.id}"]`);
-  if (next && next.classList.contains('closed')) { cur = f; return step(d); }
+  let i = F.indexOf(cur), f, next, giri = 0;
+  do { i = (i + d + F.length) % F.length; f = F[i]; next = document.querySelector(`.tub[data-id="${f.id}"]`); giri++; }
+  while (giri < F.length && next && next.closest('.tub-li').hidden);   // i gusti tolti dai filtri si saltano
   Sound.tick();
-  const g = el();
   if (RM) { cur = f; srcEl = next; fill(f); $('#gTitle').focus(); return; }
   busy = true;
   gsap.timeline()
-    .to(['.g-plate', '#gCard'], { x: -60 * d, opacity: 0, duration: 0.25, ease: 'power2.in' })
+    .to(['.g-plate', '#gCard'], { x: -40 * d, opacity: 0, duration: 0.2, ease: 'power2.in' })
     .add(() => { cur = f; srcEl = next; fill(f); })
-    .fromTo('.g-plate', { x: 80 * d, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'power3.out' })
-    .fromTo('#gCard', { x: 60 * d, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'power3.out', onComplete: () => { busy = false; ballIn(); $('#gTitle').focus({ preventScroll: true }); } }, '<0.05');
+    .fromTo('.g-plate', { x: 60 * d, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' })
+    .fromTo('#gCard', { x: 40 * d, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out', onComplete: () => { busy = false; ballIn(); $('#gTitle').focus({ preventScroll: true }); } }, '<0.05');
 }
 
 export function initGusto(c) {

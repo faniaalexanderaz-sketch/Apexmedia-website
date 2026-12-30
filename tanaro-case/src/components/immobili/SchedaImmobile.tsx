@@ -86,9 +86,9 @@ export function SchedaImmobile({ id }: { id: string }) {
         <div className={`flex flex-wrap items-center gap-3 rounded-[var(--radius-m)] border px-4 py-3 ${scadenza <= 30 ? "border-quasi/50 bg-quasi-velo/50" : "border-linea bg-white"}`}>
           <div className="flex-1">
             <p className="font-semibold">{i.mandato.tipo === "esclusiva" ? "In esclusiva" : "Non in esclusiva"} · scade {relativo(i.mandato.scadenza)}</p>
-            <p className="num text-sm text-carbone-2">Dal {dataBreve(i.mandato.inizio)} al {dataBreve(i.mandato.scadenza)}{proprietario && <> · <button className="font-semibold text-petrolio underline decoration-petrolio/30 underline-offset-2" onClick={() => apriContatto(proprietario.id)}>{nomeCompleto(proprietario)}</button></>}</p>
+            <p className="num text-sm text-carbone-2">Dal {dataBreve(i.mandato.inizio)} al {dataBreve(i.mandato.scadenza)}{proprietario && <> · <button className="font-semibold text-cobalto underline decoration-cobalto/30 underline-offset-2" onClick={() => apriContatto(proprietario.id)}>{nomeCompleto(proprietario)}</button></>}</p>
           </div>
-          {scadenza <= 45 && <button className="btn btn-pieno btn-s" onClick={() => { renewMandate(i.id, 6); toastAnnulla("Mandato rinnovato di 6 mesi"); }}><RotateCcw size={14} /> Rinnova 6 mesi</button>}
+          {scadenza <= 45 && <button className="btn btn-linea btn-s" onClick={() => { renewMandate(i.id, 6); toastAnnulla("Mandato rinnovato di 6 mesi"); }}><RotateCcw size={14} /> Rinnova 6 mesi</button>}
         </div>
         <div className="mt-3 flex items-center gap-2 text-sm text-carbone-2"><AvatarAgente agente={agente} size={22} /> Seguito da {agente.nome} {agente.cognome}</div>
       </section>
@@ -100,7 +100,7 @@ export function SchedaImmobile({ id }: { id: string }) {
             <div key={k} className="border-b border-linea/70 pb-1.5"><dt className="text-xs text-carbone-3">{k}</dt><dd className="num font-semibold">{v}</dd></div>
           ))}
         </dl>
-        <p className="mt-4 text-[0.93rem] leading-relaxed text-carbone-2">{i.descrizione}</p>
+        <p className="mt-4 text-sm leading-relaxed text-carbone-2">{i.descrizione}</p>
       </section>
 
       <section className="border-t border-linea px-5 py-5">
@@ -118,10 +118,10 @@ export function SchedaImmobile({ id }: { id: string }) {
                 <li key={v.id} className="rounded-[var(--radius-s)] border border-linea bg-white px-3 py-2.5">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="num text-sm text-carbone-3">{relativo(v.inizio.slice(0, 10))} · {ora(v.inizio)}</span>
-                    {c && <button className="font-semibold hover:text-petrolio" onClick={() => apriContatto(c.id)}>{nomeCompleto(c)}</button>}
+                    {c && <button className="font-semibold hover:text-cobalto" onClick={() => apriContatto(c.id)}>{nomeCompleto(c)}</button>}
                     <span className="ml-auto">
                       {v.stato === "fatta" && v.feedback && <span className={`chip ${INTERESSE[v.feedback.interesse]}`}>Interesse {v.feedback.interesse}</span>}
-                      {v.stato === "programmata" && <span className="chip chip-lilla">In programma</span>}
+                      {v.stato === "programmata" && <span className="chip chip-neutro">In programma</span>}
                       {v.stato === "annullata" && <span className="chip chip-neutro">Annullata</span>}
                     </span>
                   </div>

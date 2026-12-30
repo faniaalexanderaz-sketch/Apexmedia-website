@@ -53,7 +53,7 @@ export function PaginaArticoli() {
       />
 
       {bassi.length > 0 && (
-        <button onClick={() => setSoloBassi((v) => !v)} className="mb-5 flex w-full items-center gap-3 rounded-l bg-giallo-velo px-4 py-3 text-left text-[14.5px] text-[#4F3E0B] ring-1 ring-[#E9D46B]">
+        <button onClick={() => setSoloBassi((v) => !v)} className="mb-5 flex w-full items-center gap-3 rounded-l bg-giallo-velo px-4 py-3 text-left text-[15.5px] text-[#4F3E0B] ring-1 ring-[#E9D46B]">
           <WarningCircle size={22} weight="fill" className="shrink-0 text-[#8A6D12]" />
           <span className="flex-1">
             <strong className="font-semibold">{bassi.length} {bassi.length === 1 ? "articolo è" : "articoli sono"} sotto la scorta minima</strong>: {bassi.slice(0, 3).map((a) => a.nome).join(", ")}{bassi.length > 3 ? "…" : "."}
@@ -65,7 +65,7 @@ export function PaginaArticoli() {
       <div className="flex flex-wrap items-center gap-3">
         <div role="tablist" aria-label="Reparto" className="flex flex-wrap gap-1.5">
           {[{ id: "tutti" as const, nome: "Tutti" }, ...REPARTI].map((r) => (
-            <button key={r.id} role="tab" aria-selected={reparto === r.id} onClick={() => setReparto(r.id)} className={`h-10 rounded-full px-3.5 text-[13.5px] font-medium ${reparto === r.id ? "bg-inchiostro text-bianco" : "bg-carta-3 text-nero hover:bg-riga"}`}>
+            <button key={r.id} role="tab" aria-selected={reparto === r.id} onClick={() => setReparto(r.id)} className={`h-10 rounded-m px-3.5 text-[14.5px] font-medium ${reparto === r.id ? "bg-inchiostro text-bianco" : "bg-carta-3 text-nero hover:bg-riga"}`}>
               {r.nome}
             </button>
           ))}
@@ -82,9 +82,9 @@ export function PaginaArticoli() {
           <Vuoto titolo={soloBassi ? "Nessun articolo sotto scorta in questo reparto." : "Nessun articolo trovato."} testo={soloBassi ? "Gli scaffali sono a posto." : "Prova con il codice interno o con le cifre del codice a barre."} />
         ) : (
           <>
-            <table className="registro hidden w-full text-[14px] md:table">
+            <table className="hidden w-full text-[15px] md:table">
               <thead>
-                <tr className="border-b-[1.5px] border-inchiostro text-left text-[12px] uppercase tracking-[0.06em] text-grafite">
+                <tr className="border-b-[1.5px] border-inchiostro text-left text-[13px] text-grafite">
                   <th className="h-11 font-medium">Codice</th>
                   <th className="font-medium">Articolo</th>
                   <th className="text-right font-medium">Prezzo €</th>
@@ -99,16 +99,16 @@ export function PaginaArticoli() {
                   const basso = inEsaurimento(a);
                   return (
                     <tr key={a.id} className={`h-11 cursor-pointer hover:bg-giallo-velo/50 ${a.attivo ? "" : "text-matita"}`} onClick={() => setAperto(a)}>
-                      <td className="num text-[13px] text-grafite">
-                        <span className="mr-2 inline-block h-3 w-1 rounded-full align-middle" style={{ background: rep.inchiostro }} aria-hidden />
+                      <td className="num text-[14px] text-grafite">
+                        <span className="mr-2 inline-block h-4 w-4 rounded-s align-[-3px]" style={{ background: rep.colore }} aria-hidden />
                         {a.codice}
                       </td>
                       <td>
                         <button className="text-left font-medium hover:underline" onClick={(e) => { e.stopPropagation(); setAperto(a); }}>{a.nome}</button>
                         {a.unita === "peso" && <Scales size={15} className="ml-1.5 inline text-grafite" aria-label="a peso" />}
-                        {!a.attivo && <span className="ml-2 text-[12px]">fuori listino</span>}
+                        {!a.attivo && <span className="ml-2 text-[13px]">fuori listino</span>}
                       </td>
-                      <td className="num text-right">{cifre(a.prezzo)}<span className="text-[12px] text-grafite">{a.unita === "peso" ? "/kg" : "/pz"}</span></td>
+                      <td className="num text-right">{cifre(a.prezzo)}<span className="text-[13px] text-grafite">{a.unita === "peso" ? "/kg" : "/pz"}</span></td>
                       <td className="num pl-4 text-grafite">{a.aliquota}%</td>
                       <td className="num text-right text-grafite">{perc(margineDi(a))}</td>
                       <td className="pl-6">
@@ -126,9 +126,9 @@ export function PaginaArticoli() {
                   <button onClick={() => setAperto(a)} className="block w-full rounded-l bg-bianco p-4 text-left ring-1 ring-riga active:bg-carta-2">
                     <span className="flex items-baseline justify-between gap-2">
                       <span className="font-semibold">{a.nome}</span>
-                      <span className="num shrink-0 font-semibold">{cifre(a.prezzo)}<span className="text-[12px] font-normal text-grafite">{a.unita === "peso" ? "/kg" : "/pz"}</span></span>
+                      <span className="num shrink-0 font-semibold">{cifre(a.prezzo)}<span className="text-[13px] font-normal text-grafite">{a.unita === "peso" ? "/kg" : "/pz"}</span></span>
                     </span>
-                    <span className="num mt-1 flex flex-wrap items-center gap-2 text-[12.5px] text-grafite">
+                    <span className="num mt-1 flex flex-wrap items-center gap-2 text-[14px] text-grafite">
                       {a.codice} · IVA {a.aliquota}% · scorta {scortaLeggibile(a)}
                       {inEsaurimento(a) && <Pastiglia tono="giallo">in esaurimento</Pastiglia>}
                     </span>
@@ -193,9 +193,9 @@ function SchedaArticolo({ iniziale, chiudi }: { iniziale: Articolo; chiudi: () =
           <option value="peso">A peso</option>
         </Scelta>
         <div className="sm:col-span-2">
-          <p className="mb-1.5 text-[13px] font-medium">Prezzo al pubblico {peso ? "€/kg" : "€"}</p>
+          <p className="mb-1.5 text-[14px] font-medium">Prezzo al pubblico {peso ? "€/kg" : "€"}</p>
           <InputEuro etichetta="Prezzo al pubblico IVA inclusa" valore={a.prezzo} cambia={(v) => set("prezzo", v)} />
-          {tentato && errori.prezzo ? <p className="mt-1.5 text-[13px] text-rosso-testo" role="alert">{errori.prezzo}</p> : <p className="mt-1.5 text-[12.5px] text-grafite">IVA inclusa{peso && a.prezzo ? <>, <span className="num">{cifre(Math.round(a.prezzo / 10))}</span> €/etto</> : ""}</p>}
+          {tentato && errori.prezzo ? <p className="mt-1.5 text-[14px] text-rosso-testo" role="alert">{errori.prezzo}</p> : <p className="mt-1.5 text-[14px] text-grafite">IVA inclusa{peso && a.prezzo ? <>, <span className="num">{cifre(Math.round(a.prezzo / 10))}</span> €/etto</> : ""}</p>}
         </div>
         <Scelta className="sm:col-span-2" etichetta="Aliquota IVA" value={String(a.aliquota)} onChange={(e) => set("aliquota", Number(e.target.value) as Aliquota)} aiuto={a.aliquota === 4 ? "Pane, latte, formaggi, olio, pasta." : a.aliquota === 10 ? "Salumi, piatti pronti, dolci, conserve." : a.aliquota === 22 ? "Vini, caffè, cesti, oggettistica." : undefined}>
           <option value="4">4%</option>
@@ -203,16 +203,16 @@ function SchedaArticolo({ iniziale, chiudi }: { iniziale: Articolo; chiudi: () =
           <option value="22">22%</option>
         </Scelta>
         <div className="sm:col-span-2">
-          <p className="mb-1.5 text-[13px] font-medium">Costo d&apos;acquisto {peso ? "€/kg" : "€"}</p>
+          <p className="mb-1.5 text-[14px] font-medium">Costo d&apos;acquisto {peso ? "€/kg" : "€"}</p>
           <InputEuro etichetta="Costo d'acquisto IVA esclusa" valore={a.costo} cambia={(v) => set("costo", v)} />
-          <p className={`mt-1.5 text-[12.5px] ${a.costo > netto ? "text-rosso-testo" : "text-grafite"}`}>
+          <p className={`mt-1.5 text-[14px] ${a.costo > netto ? "text-rosso-testo" : "text-grafite"}`}>
             {a.costo > netto ? "Costa più di quanto incassi: controlla." : <>Margine <span className="num">{perc(margineDi(a))}</span> sul netto <span className="num">{cifre(netto)}</span></>}
           </p>
         </div>
         <Campo className="sm:col-span-2" etichetta={`Scorta ${peso ? "(kg)" : "(pezzi)"}`} mono inputMode="decimal" value={scortaT} onChange={(e) => setScortaT(e.target.value.replace(/[^\d,]/g, ""))} />
         <Campo className="sm:col-span-2" etichetta={`Scorta minima ${peso ? "(kg)" : "(pezzi)"}`} mono inputMode="decimal" value={minT} onChange={(e) => setMinT(e.target.value.replace(/[^\d,]/g, ""))} aiuto="Sotto questa soglia l'articolo diventa «in esaurimento»." />
         <Campo className="sm:col-span-2" etichetta="Codice a barre" mono inputMode="numeric" maxLength={13} value={a.ean} onChange={(e) => set("ean", e.target.value.replace(/\D/g, ""))} errore={tentato ? errori.ean : null} />
-        <label className="flex items-center gap-3 text-[14.5px] sm:col-span-6">
+        <label className="flex items-center gap-3 text-[15.5px] sm:col-span-6">
           <input type="checkbox" checked={a.attivo} onChange={(e) => set("attivo", e.target.checked)} className="h-5 w-5 accent-[var(--color-inchiostro)]" />
           In listino: compare in cassa
         </label>

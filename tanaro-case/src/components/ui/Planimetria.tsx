@@ -15,7 +15,7 @@ type Props = {
 };
 
 /** Planimetria a linea sottile: placeholder per gli immobili senza foto e firma visiva dell'app. */
-export function Planimetria({ seme, locali, mq, bagni = 1, className, etichette = true, animata, colore = "var(--color-petrolio)", titolo }: Props) {
+export function Planimetria({ seme, locali, mq, bagni = 1, className, etichette = true, animata, colore = "var(--color-carbone)", titolo }: Props) {
   const p = useMemo(() => generaPianta(seme, locali, mq, bagni), [seme, locali, mq, bagni]);
   const pad = 14;
   const arco = (x: number, y: number, r: number, dir: number) => {
@@ -41,7 +41,7 @@ export function Planimetria({ seme, locali, mq, bagni = 1, className, etichette 
         <rect x={0} y={0} width={p.w} height={p.h} strokeWidth={3.2} />
         {p.finestre.map((f, i) => (
           <g key={`f${i}`}>
-            <line x1={f.x1} y1={f.y1} x2={f.x2} y2={f.y2} stroke="var(--color-carta)" strokeWidth={4.4} />
+            <line x1={f.x1} y1={f.y1} x2={f.x2} y2={f.y2} stroke="var(--color-bianco)" strokeWidth={4.4} />
             <line x1={f.x1} y1={f.y1} x2={f.x2} y2={f.y2} strokeWidth={0.9} />
           </g>
         ))}

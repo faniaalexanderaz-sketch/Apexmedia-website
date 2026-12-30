@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Karla } from "next/font/google";
+import { Figtree, Gloock } from "next/font/google";
 import { SALONE } from "@data/salone";
 import { SERVIZI_PRENOTABILI } from "@/lib/agenda";
 import { StatoProvider } from "@/components/Stato";
 import "./globals.css";
 
-const bodoni = Bodoni_Moda({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--f-bodoni", display: "swap" });
-const karla = Karla({ subsets: ["latin"], style: ["normal", "italic"], variable: "--f-karla", display: "swap" });
+const gloock = Gloock({ subsets: ["latin"], weight: "400", variable: "--f-gloock", display: "swap" });
+const figtree = Figtree({ subsets: ["latin"], variable: "--f-figtree", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SALONE.sito),
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Salone unisex in Via Dante 9 ad Alessandria. Balayage da 120 €, colore da 45 €, taglio donna da 38 €. Prenoti online con i tempi di posa veri e provi il tuo colore prima di venire.",
   openGraph: {
-    title: "Studio N°9 · Il colore è una conversazione.",
+    title: "Studio N°9 · Colore e tagli in Via Dante 9, Alessandria",
     description: "Balayage, schiariture e colori fashion ad Alessandria. Prenota online o prova il tuo colore. (Sito dimostrativo di Apex Media.)",
     locale: "it_IT",
     type: "website",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   robots: process.env.NEXT_PUBLIC_INDICIZZA === "1" ? { index: true, follow: true } : { index: false, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: "#FAF7F2", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#F4B58A", width: "device-width", initialScale: 1 };
 
 const schema = {
   "@context": "https://schema.org",
@@ -53,7 +53,7 @@ const schema = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="it" className={`${bodoni.variable} ${karla.variable}`}>
+    <html lang="it" className={`${gloock.variable} ${figtree.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         <StatoProvider>{children}</StatoProvider>

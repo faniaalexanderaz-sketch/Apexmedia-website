@@ -122,3 +122,30 @@ export function statusNow() {
   for (let i = 1; i < 8; i++) { const d = new Date(now); d.setDate(d.getDate() + i); const hh = hoursFor(d); if (hh) return { open: false, t: 'Chiuso adesso', s: `riapriamo ${i === 1 ? 'domani' : GIORNI[d.getDay()]} alle ${hh[0]}` }; }
   return { open: false, t: 'Chiuso', s: '' };
 }
+
+
+/* Testi della pagina (rifatta il 30/12/2026: una pagina normale che scorre in verticale). */
+export const TESTI = {
+  nome: 'Colata',
+  titolo: `Gelato fatto ogni mattina in ${INFO.via}, Alessandria.`,
+  apertura: `Cono o coppetta da ${euro(MISURE[0].p)}. Vaschette da asporto da ${euroShort(VASCHETTE[0].p)}, pronte all'ora che scegli.`,
+  ordina: 'Ordina una vaschetta',
+  gusti: { t: `${F.length} gusti`, p: 'Sono le vaschette in vetrina oggi. Tocca un gusto per vedere come è fatto e quali allergeni contiene.', filtri: 'Mostra solo' },
+  lab: {
+    t: 'Si scioglie.',
+    sub: 'Per questo si mangia subito.',
+    p: 'Lo facciamo ogni mattina nel laboratorio dietro il bancone, pochi litri per volta, una vaschetta per gusto. Niente basi pronte, niente polveri: senza quelle, al sole dura poco.',
+    foto: 'Il mantecatore, ore 7:40'
+  },
+  coppetta: {
+    t: 'Coppetta o cono',
+    p: 'Stesso prezzo, cambia solo dove lo mangi. Il cono contiene glutine, la granella è di nocciole.',
+    cta: 'Componi la coppetta',
+    nota: 'Scegli i gusti e le palline cadono davvero nella coppetta: prezzo e allergeni si aggiornano da soli. Poi la ordini al bancone.',
+    meteo: 'Non sai cosa prendere? Dicci che tempo fa.'
+  },
+  asporto: { t: 'A casa', sub: 'Vaschette da asporto, pronte all\'ora che scegli.', paga: 'Ordini qui, passi a prenderla e paghi in negozio, anche con carta.' },
+  torte: { t: 'Torte gelato', tel: 'Chiama per ordinarla' },
+  orari: { t: 'Orari', faq: 'Allergeni e domande' },
+  fine: 'A domani.'
+};
