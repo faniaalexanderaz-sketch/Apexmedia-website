@@ -3,12 +3,10 @@ import { BadgeApex } from "@/components/BadgeApex";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { Info } from "@/components/Info";
-import { Menu } from "@/components/Menu";
-import { Movimento } from "@/components/Movimento";
-import { CassettoPigro } from "@/components/Pigri";
+import { Dove } from "@/components/Dove";
+import { Listino } from "@/components/Listino";
+import { CassettoPigro, MovimentoPigro } from "@/components/Pigri";
 import { Prenota } from "@/components/Prenota";
-import { Quiz } from "@/components/Quiz";
 import { Serate } from "@/components/Serate";
 import { Spazio } from "@/components/Spazio";
 import { StatoProvider } from "@/components/Stato";
@@ -68,19 +66,19 @@ export default function Home() {
       <div id="contenuto">
         <Header />
         <main id="top">
+          {/* Giorno: apertura, listino, spazio, prenota, dove. Notte: apertura, serate, cocktail, tavoli, regole, dove. */}
           <Hero serate={serate} />
           <Serate iniziali={serate} />
-          <Menu />
-          <Quiz />
+          <Listino />
           <Spazio />
           <Prenota />
-          <Info />
+          <Dove />
         </main>
         <Footer />
       </div>
       <BadgeApex />
       <CassettoPigro />
-      <Movimento />
+      <MovimentoPigro />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datiStrutturati(serate)) }} />
     </StatoProvider>
   );

@@ -30,7 +30,7 @@ export function Drawer() {
             role="dialog"
             aria-modal="true"
             aria-label={cima.tipo === "contatto" ? "Scheda contatto" : cima.tipo === "immobile" ? "Scheda immobile" : "Scheda trattativa"}
-            className="absolute inset-y-0 right-0 flex w-full flex-col bg-carta shadow-[var(--ombra-l)] md:w-[var(--w)] md:max-w-[calc(100vw-120px)] md:border-l md:border-linea"
+            className="absolute inset-y-0 right-0 flex w-full flex-col bg-bianco shadow-[var(--ombra-l)] md:w-[var(--w)] md:max-w-[calc(100vw-120px)] md:border-l md:border-linea"
             style={{ ["--w" as string]: `${larghezzaDrawer}px` }}
             initial={{ x: 48, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
@@ -60,7 +60,7 @@ export function Drawer() {
               onPointerUp={() => (trascina.current = null)}
               className="group absolute inset-y-0 -left-1.5 hidden w-3 cursor-col-resize md:block"
             >
-              <span className="absolute inset-y-0 left-1.5 w-px bg-transparent transition-colors group-hover:bg-petrolio group-focus-visible:bg-petrolio" />
+              <span className="absolute inset-y-0 left-1.5 w-px bg-transparent transition-colors group-hover:bg-cobalto group-focus-visible:bg-cobalto" />
             </div>
             <div className="flex items-center gap-1 border-b border-linea px-2 py-1.5 pt-[max(0.375rem,env(safe-area-inset-top))]">
               {schede.length > 1 ? (

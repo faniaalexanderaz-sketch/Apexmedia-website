@@ -26,8 +26,8 @@ export function Conferma({ p, onNuova, onChiudi }: { p: Prenotazione; onNuova: (
         <h2 tabIndex={-1} className="passo-titolo">
           Appuntamento cancellato.
         </h2>
-        <p className="passo-sotto">L&apos;orario è di nuovo libero per qualcun altro. Nessun costo.</p>
-        <button className="bottone bottone--rame" onClick={onNuova}>
+        <p className="passo-sotto">L’orario è di nuovo libero per qualcun altro. Nessun costo.</p>
+        <button className="bottone bottone--primo" onClick={onNuova}>
           Prenota un altro orario
         </button>
       </div>
@@ -57,7 +57,7 @@ export function Conferma({ p, onNuova, onChiudi }: { p: Prenotazione; onNuova: (
         {SALONE.via}, {SALONE.citta}. Arriva cinque minuti prima.
       </p>
       <div className="conferma-azioni">
-        <button className="bottone bottone--rame" onClick={() => scaricaIcs(p)}>
+        <button className="bottone bottone--primo" onClick={() => scaricaIcs(p)}>
           Aggiungi al calendario (.ics)
         </button>
         <button className="link" aria-expanded={gestisci} onClick={() => setGestisci((g) => !g)}>
@@ -88,7 +88,7 @@ export function Conferma({ p, onNuova, onChiudi }: { p: Prenotazione; onNuova: (
                     setCancellata(true);
                   }}
                 >
-                  Cancella l&apos;appuntamento
+                  Cancella l’appuntamento
                 </button>
               </div>
             </>
@@ -99,7 +99,7 @@ export function Conferma({ p, onNuova, onChiudi }: { p: Prenotazione; onNuova: (
           )}
         </div>
       )}
-      <p className="demo-nota">Demo: nessuna prenotazione è stata inviata. L&apos;orario resta occupato solo in questo browser.</p>
+      <p className="demo-nota">Demo: nessuna prenotazione è stata inviata. L’orario resta occupato solo in questo browser.</p>
       <button className="link" onClick={onChiudi}>
         Torna al sito
       </button>

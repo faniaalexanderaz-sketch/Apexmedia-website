@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Header } from "@/components/Header";
 import { Piede } from "@/components/Info";
 import { Consulenza } from "@/components/Consulenza";
 import { BadgeApex, CassettoPigro } from "@/components/Apex";
-import { Folio, Foto, Titolo } from "@/components/Tipo";
 
 export const metadata: Metadata = {
   title: "Consulenza colore online · Studio N°9",
@@ -14,24 +14,13 @@ export default function Pagina() {
   return (
     <>
       <Header />
-      <main id="contenuto" className="pagina consulenza">
-        <Folio rubrica="Consulenza" pagina={20} />
-        <div className="consulenza-griglia">
-          <aside className="consulenza-margine">
-            <Titolo as="h1" className="titolo--xl titolo--subito" parti={["Mandaci una ", { em: "foto" }, " dei tuoi capelli."]} />
-            <p className="occhiello">Dicci cosa vuoi. Ti diremo cosa ti sta meglio, e quanto costa davvero.</p>
-            <Foto
-              src="/img/piega.webp"
-              alt="Mani della stylist che asciugano a spazzola una cliente"
-              w={1200}
-              h={801}
-              className="consulenza-foto"
-              sizes="(max-width: 760px) 100vw, 35vw"
-              didascalia="La consulenza è gratuita. Il preventivo vale trenta giorni."
-            />
-          </aside>
-          <Consulenza />
+      <main id="contenuto" className="consulenza">
+        <div className="consulenza-lato">
+          <h1 className="titolo">Mandaci una foto dei tuoi capelli</h1>
+          <p className="sommarietto">Ti rispondiamo entro 24 ore con tecnica, sedute e prezzo. È gratis e il preventivo vale trenta giorni.</p>
+          <Image className="consulenza-ritratto" src="/ritagli/pieno.webp" alt="" width={1040} height={1200} sizes="(max-width: 860px) 45vw, 520px" quality={70} preload />
         </div>
+        <Consulenza />
       </main>
       <Piede />
       <CassettoPigro />

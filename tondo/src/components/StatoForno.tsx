@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { oraRoma, statoLocale } from "@/lib/tempo";
 
-/** Badge live: forno acceso o quando riapriamo. Si calcola nel browser, con l'ora di Alessandria. */
-export function StatoForno({ compatto = false }: { compatto?: boolean }) {
+/** Stato del forno, in testo: acceso o quando riapre. Si calcola nel browser, con l'ora di Alessandria. */
+export function StatoForno() {
   const [stato, setStato] = useState<{ aperto: boolean; testo: string } | null>(null);
   useEffect(() => {
     const aggiorna = () => setStato(statoLocale(oraRoma()));
@@ -12,25 +12,13 @@ export function StatoForno({ compatto = false }: { compatto?: boolean }) {
     const t = window.setInterval(aggiorna, 30_000);
     return () => window.clearInterval(t);
   }, []);
-  const testo = stato?.testo ?? "Forno…";
-  const [prima, dopo] = testo.split(" · ");
   return (
-    <span
-      className="inline-flex min-h-9 items-center gap-2 rounded-full bg-[var(--color-crema)] px-3 py-1.5 text-[0.82rem] font-semibold leading-tight text-[var(--color-nero)] ring-2 ring-[var(--color-nero)]"
-      aria-live="polite"
-    >
+    <span className="inline-flex items-center gap-2 text-[0.88rem] leading-tight font-bold" aria-live="polite">
       <span
-        className={`h-2.5 w-2.5 flex-none rounded-full ${stato?.aperto ? "pallino-vivo bg-[#3F8F2F]" : "bg-[var(--color-pomodoro)]"}`}
+        className={`h-2.5 w-2.5 flex-none rounded-full ${stato?.aperto ? "pallino-vivo bg-[var(--color-nero)]" : "border-2 border-[var(--color-nero)]"}`}
         aria-hidden="true"
       />
-      {compatto ? (
-        <span>
-          {prima}
-          <span className="sr-only"> · {dopo}</span>
-        </span>
-      ) : (
-        <span>{testo}</span>
-      )}
+      {stato?.testo ?? "Da martedì a domenica, dalle 18:30"}
     </span>
   );
 }

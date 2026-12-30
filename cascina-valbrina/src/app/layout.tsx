@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Marcellus } from "next/font/google";
 import localFont from "next/font/local";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -10,12 +11,11 @@ import { DatiCantina } from "@/components/DatiStrutturati";
 import { CANTINA } from "@data/cantina";
 import "./globals.css";
 
-const erode = localFont({
-  src: [
-    { path: "./fonts/Erode-Variable.woff2", weight: "300 700", style: "normal" },
-    { path: "./fonts/Erode-VariableItalic.woff2", weight: "300 700", style: "italic" },
-  ],
-  variable: "--font-erode",
+// Titoli: Marcellus, capitali incise (un solo peso, niente corsivo).
+const marcellus = Marcellus({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-marcellus",
   display: "swap",
   fallback: ["Georgia", "serif"],
 });
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     template: "%s · Cascina Valbrina",
   },
   description:
-    "Barbera, Grignolino, Dolcetto, Cortese e un metodo classico da otto vigne a Vignale Monferrato. Esplora le parcelle, componi la tua cassa da 6 con il 10% di sconto e prenota una degustazione in cantina.",
+    "Sei vini da otto vigne a Vignale Monferrato: Barbera, Grignolino, Dolcetto, Cortese e un metodo classico. Si comprano qui, anche in cassa da 6 con il 10% di sconto, o si assaggiano in cantina.",
   applicationName: "Cascina Valbrina",
   openGraph: {
     type: "website",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F2EBDD",
+  themeColor: "#F4F0E6",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -64,7 +64,7 @@ const SCRIPT_TESTA = `try{var d=document.documentElement;if(localStorage.getItem
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="it" className={`${erode.variable} ${switzer.variable}`} suppressHydrationWarning>
+    <html lang="it" className={`${marcellus.variable} ${switzer.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TESTA }} />
       </head>

@@ -1,11 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Courier_Prime, Familjen_Grotesk, Young_Serif } from "next/font/google";
+import { Bevan, Libre_Franklin } from "next/font/google";
 import "./globals.css";
 
-const display = Anton({ subsets: ["latin"], weight: "400", variable: "--f-anton", display: "swap" });
-const serif = Young_Serif({ subsets: ["latin"], weight: "400", variable: "--f-young", display: "swap", preload: false });
-const corpo = Familjen_Grotesk({ subsets: ["latin"], variable: "--f-familjen", display: "swap" });
-const mono = Courier_Prime({ subsets: ["latin"], weight: ["400", "700"], variable: "--f-courier", display: "swap", preload: false });
+const titoli = Bevan({ subsets: ["latin"], weight: "400", variable: "--f-bevan", display: "swap" });
+const testi = Libre_Franklin({ subsets: ["latin"], variable: "--f-franklin", display: "swap" });
 
 const URL_SITO = process.env.NEXT_PUBLIC_SITE_URL ?? "https://forno-zingarelli.vercel.app";
 
@@ -13,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(URL_SITO),
   title: "Forno Zingarelli · Pizzeria napoletana ad Alessandria",
   description:
-    "Impasto a 48 ore, forno a legna a 450 gradi, 90 secondi di cottura. Prenota un tavolo o ordina da asporto in via Milano 41, Alessandria. Chiusi il lunedì.",
+    "Pizza napoletana a legna in via Milano 41, Alessandria. Impasto a 48 ore, 90 secondi di forno a 450 gradi. Prenota un tavolo o ordina da asporto. Chiusi il lunedì.",
   openGraph: {
     title: "Forno Zingarelli · 48 ore di impasto, 90 secondi di forno",
     description: "Pizzeria napoletana ad Alessandria. Prenota un tavolo o ordina da asporto. (Sito dimostrativo di Apex Media.)",
@@ -26,14 +24,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#D7261E",
+  themeColor: "#FBF6EC",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="it" className={`${display.variable} ${serif.variable} ${corpo.variable} ${mono.variable}`}>
+    <html lang="it" className={`${titoli.variable} ${testi.variable}`}>
       <body>{children}</body>
     </html>
   );

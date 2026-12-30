@@ -18,9 +18,8 @@ con uno script in `<head>` (`SCRIPT_MODO` in `lib/modo.ts`), prima del primo dis
 - Tutti i testi delle due anime stanno nella pagina: `<D v={{ giorno, notte }} />` (`Doppio.tsx`) e le
   classi `.g` / `.n`. Il CSS mostra solo quelle di `html[data-modo]`, quindi anche foto e layout cambiano
   solo con il CSS.
-- Il cambio (`cambiaModo` in `lib/modo.ts`): un'onda circolare parte dall'interruttore (solo
-  transform), sotto l'onda cambia `data-modo`, poi l'onda si dissolve e i titoli dell'hero rientrano per
-  righe (`Movimento.tsx`, evento `vetro:modo`). Con "riduci movimento" il cambio è istantaneo.
+- Il cambio (`cambiaModo` in `lib/modo.ts`): una tendina verde attraversa lo schermo (solo transform), sotto cambia
+  `data-modo`, la tazza lascia il posto al negroni. Con "riduci movimento" il cambio è istantaneo.
 - Il suono del clic è sintetizzato con Web Audio (`lib/suono.ts`), spento di default.
 
 ## Dove sta cosa
@@ -36,21 +35,19 @@ con uno script in `<head>` (`SCRIPT_MODO` in `lib/modo.ts`), prima del primo dis
 - `src/lib/`: `tempo.ts` (ora di Roma, badge di stato), `serate.ts` (prossime 6 serate, posti già presi
   stabili), `prenota.ts` (14 giorni, slot pieni stabili, sabati quasi pieni, codici), `calendario.ts`
   (file `.ics` vero), `qr.ts` (QR finto), `modo.ts`, `suono.ts`, `gsap.ts` (GSAP caricato dopo il primo disegno)
-- `src/components/`: `Header`, `Hero` + `HeroVivo` (CTA, conto alla rovescia), `Serate` (timeline),
-  `Menu` (schede con frecce da tastiera), `Quiz`, `Spazio` (galleria pinnata), `Prenota`, `Info` +
-  `Mappa` (SVG nei colori della modalità), `Footer` (newsletter finta), `BadgeApex`, `Movimento`
-  (Lenis, righe, linee di luce, pin), `cassetto/` (`Lista`, `Tavolo`, `Biglietto` con PNG e .ics, `Campi`)
-- Foto: `public/img/` (Unsplash, ritagliate e compresse in WebP). Anteprima social:
-  `src/app/opengraph-image.tsx` (font e foto in `src/lib/og/`).
+- `src/components/`: `Header`, `Hero` (un bicchiere solo sul banco: cappuccino di giorno, negroni di notte), `Serate`,
+  `Listino` (di giorno colazione, pranzo, aperitivo; di notte i cocktail; il resto in una scheda che si apre), `Quiz`,
+  `Spazio`, `Prenota`, `Dove` + `Mappa` (SVG nei colori della modalità), `Footer` (newsletter finta), `BadgeApex`,
+  `Movimento` (`data-deriva` sui ritagli), `cassetto/` (`Lista`, `Tavolo`, `Biglietto` con PNG e .ics, `Campi`)
+- Immagini: `public/img/ritagli/` (prompt e fonti in `CREDITS.md`), foto Unsplash in `public/img/`, quelle di notte in
+  bicromia verde e ambra (`*-verde.webp`). Anteprima social: `src/app/opengraph-image.tsx`.
 
 ## Regole
 
 - Niente recensioni, numeri o clienti inventati spacciati per veri; il disclaimer nel piè di pagina resta.
 - `noindex` di base (l'attività non esiste). Per un cliente vero: variabile `INDICIZZA=1` su Vercel.
-- Palette Giorno: crema #F6EFE4, terracotta #C65D3B, oliva #5C6B3A, sabbia #E3D3B8, inchiostro #1F1A17.
-  Il terracotta su crema fa 3,9:1: per testo piccolo e bottoni si usa #A3462A.
-- Palette Notte: nero blu #0B0B12, magenta #FF2E88, lime #C6FF3D, viola #3A1C71 (solo come ombra di
-  luce, mai sfondo), bianco caldo #F2F0EA. Sul lime e sul magenta il testo è nero blu.
-- Font: Gloock (titoli di giorno), Anton maiuscolo (titoli di notte), Instrument Sans (testi, stretto di
-  notte con l'asse wdth), IBM Plex Mono (prezzi, orari, codici).
-- Animare solo transform e opacity (eccezione: le linee di luce con stroke-dashoffset).
+- Aspetto "vetro di bottiglia" (dicembre 2026), un colore solo e due atmosfere.
+  Giorno: carta #EEF1EA, verde vetro #BFD9CB, arancio #F0641E solo azioni e disco, inchiostro #15201B.
+  Notte: verde bottiglia #0B1F19, vetro scuro #12352B, ambra #F2A93B solo azioni e disco, testo #E9EFE6.
+- Font: SOLO Krona One (titoli maiuscoli) e Albert Sans (tutto il resto).
+- Animare solo transform e opacity.

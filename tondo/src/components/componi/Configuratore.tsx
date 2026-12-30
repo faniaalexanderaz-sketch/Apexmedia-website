@@ -118,7 +118,7 @@ export function Configuratore() {
       router.push("/");
       apriCassetto(true);
     } else {
-      avvisa(`${nomeFinale} nel carrello`);
+      avvisa(`${nomeFinale} nel cartone`);
       apriCassetto(true);
     }
   }
@@ -133,30 +133,27 @@ export function Configuratore() {
     if (parRiga || parPizza) router.replace("/componi");
   }
 
-  const testoBottone = rigaId ? "Salva le modifiche" : "Aggiungi al carrello";
+  const testoBottone = rigaId ? "Salva le modifiche" : "Aggiungi al cartone";
 
   return (
-    <div className="lg:grid lg:min-h-[calc(100dvh-68px)] lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)]">
+    <div className="lg:grid lg:min-h-[calc(100dvh-60px)] lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)]">
       {/* ---------- Palco: la pizza ---------- */}
       <section
-        className="relative overflow-hidden bg-[var(--color-pistacchio)] px-4 pt-6 pb-8 lg:sticky lg:top-[68px] lg:h-[calc(100dvh-68px)] lg:px-10 lg:py-10"
+        className="relative overflow-hidden bg-[var(--color-cartone-chiaro)] px-4 pt-6 pb-8 lg:sticky lg:top-[60px] lg:h-[calc(100dvh-60px)] lg:px-10 lg:py-10"
         aria-label="La tua pizza"
       >
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="occhiello">{origineVoce ? `Parti dalla ${origineVoce.nome}` : rigaId ? "Stai modificando" : "Componi la tua"}</p>
-            <h1 className="titolo titolo-m mt-1 max-w-[16ch]">{nome.trim() || "Una pizza senza nome (per ora)"}</h1>
+            <p className="font-bold">{origineVoce ? `Parti dalla ${origineVoce.nome}` : rigaId ? "Stai modificando" : "Componi la tua"}</p>
+            <h1 className="titolo titolo-l mt-1 max-w-[12ch] break-words">{nome.trim() || "La tua pizza"}</h1>
           </div>
           <button
             type="button"
             onClick={chiediAlPizzaiolo}
-            className="adesivo relative z-10 h-[104px] w-[104px] flex-none bg-[var(--color-oltremare)] p-2 text-[0.78rem] text-[var(--color-crema)] transition-transform hover:scale-105 md:h-[124px] md:w-[124px] md:text-[0.9rem]"
-            style={{ ["--r" as string]: "8deg" }}
+            className="relative z-10 inline-flex min-h-12 w-[9.5rem] flex-none items-center gap-2 rounded-[4px] bg-[var(--color-nero)] px-3 py-2 text-left text-[0.88rem] leading-tight font-bold text-[var(--color-carta)] hover:bg-black"
           >
-            <span className="flex flex-col items-center gap-1">
-              <IcoDado size={22} />
-              Fai decidere al pizzaiolo
-            </span>
+            <IcoDado size={22} className="flex-none" />
+            Fai decidere al pizzaiolo
           </button>
         </div>
 
@@ -171,7 +168,7 @@ export function Configuratore() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.6 }}
                   transition={{ type: "spring", stiffness: 500, damping: 22 }}
-                  className={`absolute max-w-[min(250px,62%)] rounded-[16px] border-[2.5px] border-[var(--color-nero)] px-3 py-2 text-[0.86rem] leading-snug font-semibold shadow-[0_4px_0_rgb(26_26_26/0.25)] ${a.tono === "info" ? "bg-[var(--color-crema)]" : "bg-[var(--color-pesca)]"} ${POSTI_ADESIVI[i]}`}
+                  className={`absolute max-w-[min(250px,62%)] rounded-[4px] border-[2.5px] border-[var(--color-nero)] px-3 py-2 text-[0.86rem] leading-snug font-semibold ${a.tono === "info" ? "bg-[var(--color-carta)]" : "bg-[var(--color-giallo)]"} ${POSTI_ADESIVI[i]}`}
                 >
                   {a.testo}
                 </motion.p>
@@ -182,9 +179,9 @@ export function Configuratore() {
       </section>
 
       {/* ---------- Pannello ---------- */}
-      <section className="bg-[var(--color-crema)] px-4 pt-6 pb-36 lg:px-10 lg:pt-10 lg:pb-12" aria-label="Scelte">
+      <section className="bg-[var(--color-carta)] px-4 pt-6 pb-36 lg:px-10 lg:pt-10 lg:pb-12" aria-label="Scelte">
         <nav aria-label="Passi">
-          <ol className="senza-barra -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:px-0">
+          <ol className="senza-barra -mx-4 flex gap-3 overflow-x-auto border-b-2 border-black/15 px-4 lg:mx-0 lg:px-0">
             {PASSI.map((p, i) => {
               const attivo = p.id === passo;
               const fatto = i < indice;
@@ -194,10 +191,10 @@ export function Configuratore() {
                     type="button"
                     onClick={() => setPasso(p.id)}
                     aria-current={attivo ? "step" : undefined}
-                    className={`inline-flex min-h-12 items-center gap-2 rounded-full pr-4 pl-1.5 font-semibold transition-colors ${attivo ? "bg-[var(--color-nero)] text-[var(--color-crema)]" : "bg-white ring-2 ring-black/15 hover:ring-[var(--color-nero)]"}`}
+                    className={`inline-flex min-h-12 items-center gap-2 border-b-[4px] pr-1 pb-1 font-bold transition-colors ${attivo ? "border-[var(--color-nero)]" : "border-transparent text-[var(--color-nero-2)] hover:border-black/25"}`}
                   >
                     <span
-                      className={`grid h-9 w-9 place-items-center rounded-full font-[family-name:var(--font-titolo)] text-[0.85rem] font-bold ${attivo ? "bg-[var(--color-pesca)] text-[var(--color-nero)]" : fatto ? "bg-[var(--color-pistacchio)]" : "bg-[var(--color-cartone)]"}`}
+                      className={`prezzo grid h-8 w-8 place-items-center rounded-[4px] text-[0.9rem] ${attivo ? "bg-[var(--color-nero)] text-[var(--color-giallo)]" : fatto ? "bg-[var(--color-giallo)] text-[var(--color-nero)]" : "bg-[var(--color-cartone-chiaro)] text-[var(--color-nero)]"}`}
                       aria-hidden="true"
                     >
                       {fatto ? <IcoSpunta size={16} /> : i + 1}
@@ -281,7 +278,7 @@ export function Configuratore() {
                         <button
                           type="button"
                           onClick={() => tocca(id)}
-                          className="inline-flex min-h-12 items-center gap-1.5 rounded-full bg-[var(--color-nero)] py-1 pr-3 pl-1 text-[0.9rem] font-semibold text-[var(--color-crema)]"
+                          className="inline-flex min-h-12 items-center gap-1.5 rounded-[4px] bg-[var(--color-nero)] py-1 pr-3 pl-1 text-[0.9rem] font-semibold text-[var(--color-carta)]"
                           aria-label={`Togli ${i.nome}`}
                         >
                           <IconaIngrediente forma={i.forma} colore={i.colore} dettaglio={i.dettaglio} id={i.id} size={34} />
@@ -304,7 +301,7 @@ export function Configuratore() {
                     aria-selected={categoria === c.id}
                     aria-controls="lista-ingredienti"
                     onClick={() => setCategoria(c.id)}
-                    className={`min-h-12 flex-none rounded-full px-4 font-semibold ${categoria === c.id ? "bg-[var(--color-oltremare)] text-[var(--color-crema)]" : "ring-2 ring-black/15 hover:ring-[var(--color-nero)]"}`}
+                    className={`min-h-12 flex-none rounded-[4px] px-3.5 font-bold ${categoria === c.id ? "bg-[var(--color-nero)] text-[var(--color-carta)]" : "bg-white shadow-[inset_0_0_0_1.5px_rgb(20_20_20/0.22)] hover:shadow-[inset_0_0_0_2px_var(--color-nero)]"}`}
                   >
                     {c.nome}
                     <span className="ml-1.5 text-[0.85rem] opacity-75">
@@ -325,7 +322,7 @@ export function Configuratore() {
                         type="button"
                         aria-pressed={scelto}
                         onClick={() => tocca(i.id)}
-                        className={`w-full rounded-[20px] text-left transition-colors ${scelto ? "bg-[var(--color-pesca)] ring-[3px] ring-[var(--color-nero)]" : "bg-white ring-2 ring-black/10 hover:ring-[var(--color-nero)]"} ${pieno ? "opacity-55" : ""}`}
+                        className={`w-full text-left scelta ${scelto ? "scelta-attiva" : ""} ${pieno ? "opacity-55" : ""}`}
                       >
                        <motion.span
                         key={limite?.id === i.id ? limite.n : "fermo"}
@@ -345,7 +342,7 @@ export function Configuratore() {
                         <span className="flex flex-col items-end gap-1">
                           <span className="text-[0.92rem] font-semibold whitespace-nowrap">{giaInRicetta ? "In ricetta" : `+${euro(i.prezzo)}`}</span>
                           <span
-                            className={`grid h-7 w-7 place-items-center rounded-full ${scelto ? "bg-[var(--color-nero)] text-[var(--color-crema)]" : "ring-2 ring-black/20"}`}
+                            className={`grid h-7 w-7 place-items-center rounded-[4px] ${scelto ? "bg-[var(--color-nero)] text-[var(--color-carta)]" : "ring-2 ring-black/20"}`}
                             aria-hidden="true"
                           >
                             {scelto && <IcoSpunta size={14} />}
@@ -364,7 +361,7 @@ export function Configuratore() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="mt-4 rounded-[18px] bg-[var(--color-nero)] px-4 py-3 font-semibold text-[var(--color-crema)]"
+                    className="mt-4 rounded-[4px] bg-[var(--color-nero)] px-4 py-3 font-semibold text-[var(--color-carta)]"
                   >
                     Sei ingredienti bastano, fidati del pizzaiolo. Per cambiarne uno, toglilo dalla lista qui sopra.
                   </motion.p>
@@ -388,7 +385,7 @@ export function Configuratore() {
                       onClick={() =>
                         setRicetta((r) => ({ ...r, finiture: scelta ? r.finiture.filter((x) => x !== f.id) : [...r.finiture, f.id] }))
                       }
-                      className={`flex min-h-[72px] items-center gap-3 rounded-[20px] p-2.5 pr-3.5 text-left ${scelta ? "bg-[var(--color-pesca)] ring-[3px] ring-[var(--color-nero)]" : "bg-white ring-2 ring-black/10 hover:ring-[var(--color-nero)]"}`}
+                      className={`scelta flex min-h-[72px] items-center gap-3 p-2.5 pr-3.5 text-left ${scelta ? "scelta-attiva" : ""}`}
                     >
                       <IconaIngrediente forma={f.forma} colore={f.colore} dettaglio={f.dettaglio} id={f.id} size={48} />
                       <span className="min-w-0 flex-1">
@@ -409,7 +406,7 @@ export function Configuratore() {
                 <label htmlFor="nome-pizza" className="titolo titolo-s block">
                   Come la chiamiamo?
                 </label>
-                <p className="mt-1 mb-3 text-[var(--color-nero-2)]">Lo scriviamo a pennarello sul cartone. Così a casa nessuno sbaglia pizza.</p>
+                <p className="mt-1 mb-3 text-[var(--color-nero-2)]">Lo scriviamo sull&apos;etichetta del cartone. Così a casa nessuno sbaglia pizza.</p>
                 <input
                   id="nome-pizza"
                   className="campo"
@@ -431,18 +428,18 @@ export function Configuratore() {
             <IcoIndietro size={18} /> {indice > 0 ? PASSI[indice - 1].nome : "Indietro"}
           </button>
           {indice < PASSI.length - 1 && (
-            <button type="button" onClick={() => setPasso(PASSI[indice + 1].id)} className="btn btn-crema btn-piccolo">
+            <button type="button" onClick={() => setPasso(PASSI[indice + 1].id)} className="btn btn-chiaro btn-piccolo">
               Avanti: {PASSI[indice + 1].nome.toLowerCase()} <IcoFreccia size={18} />
             </button>
           )}
         </div>
 
         {/* Dettaglio prezzo (desktop) */}
-        <div className="mt-8 hidden rounded-[22px] bg-white p-5 ring-2 ring-[var(--color-nero)] lg:block">
+        <div className="mt-8 hidden rounded-[4px] bg-[var(--color-cartone-chiaro)] p-5 lg:block">
           <DettaglioPrezzo voci={prezzo.voci} />
-          <div className="mt-4 flex items-center justify-between gap-4 border-t-2 border-dashed border-black/15 pt-4">
-            <Prezzo valore={prezzo.totale} className="titolo text-[2rem]" />
-            <button type="button" onClick={aggiungi} className="btn btn-blu flex-1 text-[1.02rem]">
+          <div className="mt-4 flex items-center justify-between gap-4 border-t-2 border-[var(--color-nero)] pt-4">
+            <Prezzo valore={prezzo.totale} className="prezzo text-[2rem]" />
+            <button type="button" onClick={aggiungi} className="btn btn-nero flex-1">
               {testoBottone}
             </button>
           </div>
@@ -461,7 +458,7 @@ export function Configuratore() {
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 20, opacity: 0 }}
-              className="absolute inset-x-3 bottom-full mb-2 rounded-[22px] bg-white p-4 ring-[3px] ring-[var(--color-nero)]"
+              className="absolute inset-x-3 bottom-full mb-2 rounded-[4px] bg-white p-4 ring-2 ring-[var(--color-nero)]"
             >
               <DettaglioPrezzo voci={prezzo.voci} />
               <button type="button" onClick={ricomincia} className="mt-2 min-h-12 font-semibold underline decoration-2 underline-offset-4">
@@ -470,18 +467,18 @@ export function Configuratore() {
             </motion.div>
           )}
         </AnimatePresence>
-        <div className="flex items-center gap-3 px-3 py-3 text-[var(--color-crema)]">
+        <div className="flex items-center gap-3 px-3 py-3 text-[var(--color-carta)]">
           <button
             type="button"
             onClick={() => setDettaglioAperto((v) => !v)}
             aria-expanded={dettaglioAperto}
             aria-controls="dettaglio-prezzo"
-            className="flex min-h-12 flex-col items-start rounded-2xl px-2 text-left"
+            className="flex min-h-12 flex-col items-start rounded-[4px] px-2 text-left"
           >
-            <Prezzo valore={prezzo.totale} className="titolo text-[1.35rem] leading-none" />
+            <Prezzo valore={prezzo.totale} className="prezzo text-[1.35rem] leading-none" />
             <span className="mt-1 text-[0.8rem] underline underline-offset-2">{dettaglioAperto ? "Chiudi dettaglio" : "Vedi dettaglio"}</span>
           </button>
-          <button type="button" onClick={aggiungi} className="btn ml-auto flex-1 bg-[var(--color-pomodoro)] text-[1.17rem] font-extrabold text-[var(--color-crema)]">
+          <button type="button" onClick={aggiungi} className="btn btn-giallo ml-auto flex-1">
             {testoBottone}
           </button>
         </div>
@@ -493,7 +490,7 @@ export function Configuratore() {
 function DettaglioPrezzo({ voci }: { voci: { etichetta: string; importo: number; tipo: string }[] }) {
   return (
     <div>
-      <p className="occhiello mb-2">Il conto, voce per voce</p>
+      <p className="mb-2 font-bold">Il conto, voce per voce</p>
       <ul className="space-y-1 text-[0.95rem]">
         {voci.map((v, i) => (
           <li key={`${v.etichetta}-${i}`} className={`flex justify-between gap-3 ${v.tipo === "tolto" ? "text-[var(--color-nero-2)]" : ""}`}>
@@ -520,7 +517,7 @@ function Scelta(props: {
 }) {
   return (
     <label
-      className={`relative flex min-h-[88px] cursor-pointer gap-3 rounded-[20px] p-3.5 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--color-oltremare)] ${props.attiva ? "bg-[var(--color-pesca)] ring-[3px] ring-[var(--color-nero)]" : "bg-white ring-2 ring-black/10 hover:ring-[var(--color-nero)]"} ${props.disabilitata ? "cursor-not-allowed opacity-50" : ""}`}
+      className={`relative flex min-h-[88px] cursor-pointer gap-3 rounded-[4px] p-3.5 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--color-nero)] ${props.attiva ? "bg-[var(--color-giallo)] ring-2 ring-[var(--color-nero)]" : "bg-white ring-2 ring-black/10 hover:ring-[var(--color-nero)]"} ${props.disabilitata ? "cursor-not-allowed opacity-50" : ""}`}
     >
       <input type="radio" name={props.nome} className="sr-only" checked={props.attiva} disabled={props.disabilitata} onChange={props.onScegli} />
       <span className="mt-0.5 h-10 w-10 flex-none rounded-full ring-2 ring-[var(--color-nero)]" style={{ background: props.colore }} aria-hidden="true" />
@@ -530,7 +527,7 @@ function Scelta(props: {
           <span className="text-[0.9rem] font-semibold whitespace-nowrap">{props.prezzo}</span>
         </span>
         <span className="mt-0.5 block text-[0.86rem] leading-snug text-[var(--color-nero-2)]">{props.nota}</span>
-        {props.etichetta && <span className="chip-tag mt-1.5 bg-[var(--color-pistacchio)]">{props.etichetta}</span>}
+        {props.etichetta && <span className="chip-tag mt-1.5 bg-[var(--color-cartone-chiaro)]">{props.etichetta}</span>}
       </span>
     </label>
   );

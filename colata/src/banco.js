@@ -30,7 +30,7 @@ function loadImg(src) { return new Promise((res, rej) => { const i = new Image()
 
 /* ---------------- geometria ---------------- */
 function geom() {
-  const mob = innerWidth < 761;
+  const mob = innerWidth < 900;
   const panel = $('#bPanel');
   const pr = panel.getBoundingClientRect();
   const areaR = mob ? W : pr.left;
@@ -136,11 +136,10 @@ function drawVessel(front) {
       // il porta-coni d'acciaio
       const ring = P(0.5, 0.62), rw = G.wc * 0.62;
       g.fillStyle = '#9DA3A4'; g.fillRect(ring.x - 5, ring.y, 10, G.floorY - ring.y);
-      g.fillStyle = 'rgba(43,26,20,.25)'; g.beginPath(); g.ellipse(ring.x, G.floorY + 2, rw * 0.9, 8, 0, 0, Math.PI * 2); g.fill();
-      const gr = g.createLinearGradient(ring.x - rw, 0, ring.x + rw, 0); gr.addColorStop(0, '#7E8587'); gr.addColorStop(0.45, '#EEF0EF'); gr.addColorStop(1, '#8E9496');
-      g.fillStyle = gr; g.beginPath(); g.ellipse(ring.x, G.floorY - 3, rw * 0.75, 7, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(46,27,20,.16)'; g.beginPath(); g.ellipse(ring.x, G.floorY + 3, rw * 0.9, 7, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#B9BEBD'; g.beginPath(); g.ellipse(ring.x, G.floorY - 3, rw * 0.75, 7, 0, 0, Math.PI * 2); g.fill();
     } else {
-      g.fillStyle = 'rgba(43,26,20,.28)'; g.beginPath(); g.ellipse(G.x0 + G.wc * 0.48, G.floorY + 2, G.wc * 0.42, 10, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(46,27,20,.16)'; g.beginPath(); g.ellipse(G.x0 + G.wc * 0.48, G.floorY + 3, G.wc * 0.42, 8, 0, 0, Math.PI * 2); g.fill();
     }
     g.drawImage(img, G.x0, G.y0, G.wc, G.hc);
     if (cup.vessel === 'cono') {
@@ -182,7 +181,7 @@ function drawScoop(b, now) {
   g.restore();
 }
 function drawShadows() {
-  g.fillStyle = 'rgba(43,26,20,.18)';
+  g.fillStyle = 'rgba(46,27,20,.13)';
   for (const b of scoopBodies) {
     const d = G.floorY - b.position.y; if (d < 0 || d > 400) continue;
     const k = 1 - d / 400; g.beginPath(); g.ellipse(b.position.x, G.floorY + 1, G.R * 0.8 * k, 6 * k, 0, 0, Math.PI * 2); g.fill();
@@ -192,6 +191,8 @@ function drawShadows() {
 function render(now) {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   g.clearRect(0, 0, W, H);
+  g.fillStyle = '#F4EADA'; g.fillRect(0, G.floorY, W, H - G.floorY);
+  g.fillStyle = '#2E1B14'; g.fillRect(0, G.floorY, W, 2);
   drawShadows();
   drawVessel(false);
   const sorted = scoopBodies.slice().sort((a, b) => b.position.y - a.position.y);
@@ -440,7 +441,7 @@ export async function openBanco(opts = {}, dlg) {
   if (opts.vessel) cup.vessel = opts.vessel;
   el.hidden = false;
   dialogs.open(el, instant => closeBanco(instant));
-  if (!RM) gsap.fromTo(el, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 0.6, ease: 'power3.inOut' });
+  if (!RM) gsap.fromTo(el, { yPercent: 6, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.4, ease: 'power3.out', clearProps: 'transform,opacity' });
   if (!inited) await init();
   running = true; prev = 0;
   resize();
@@ -459,5 +460,5 @@ export async function openBanco(opts = {}, dlg) {
 export function closeBanco(instant) {
   const el = $('#banco'); if (el.hidden) return;
   const done = () => { running = false; cancelAnimationFrame(raf); el.hidden = true; dialogs.close(el); onUp(); };
-  if (RM || instant) done(); else gsap.to(el, { clipPath: 'inset(100% 0 0 0)', duration: 0.5, ease: 'power3.inOut', onComplete: done });
+  if (RM || instant) done(); else gsap.to(el, { yPercent: 4, opacity: 0, duration: 0.25, ease: 'power2.in', clearProps: 'transform,opacity', onComplete: done });
 }

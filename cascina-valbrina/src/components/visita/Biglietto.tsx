@@ -12,8 +12,7 @@ export function Biglietto({ p, e }: { p: Prenotazione; e: Esperienza }) {
       <div className="grid gap-6 sm:grid-cols-[1fr_auto_1fr]">
         {/* lato messaggio */}
         <div>
-          <p className="occhiello text-rosso">Biglietto di visita</p>
-          <p className="mt-3 font-[family-name:var(--f-titolo)] text-[1.6rem] leading-[1.1] font-medium">{e.nome}</p>
+          <p className="titolo t-l">{e.nome}</p>
           <p className="matita mt-3 text-[1.0625rem]">
             per {p.nome.split(" ")[0]}, {p.persone} {p.persone === 1 ? "persona" : "persone"}
             {p.bambini ? ` (di cui ${p.bambini} ${p.bambini === 1 ? "bambino" : "bambini"})` : ""}
@@ -39,7 +38,7 @@ export function Biglietto({ p, e }: { p: Prenotazione; e: Esperienza }) {
         {/* lato indirizzo */}
         <div className="relative">
           <div className="flex items-start justify-between gap-4">
-            <svg viewBox="0 0 120 120" className="h-20 w-20 -rotate-6 text-rosso" aria-hidden>
+            <svg viewBox="0 0 120 120" className="h-20 w-20 -rotate-6 text-vigna" aria-hidden>
               <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="3 3" />
               <circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" strokeWidth="1" />
               <path id="arco" d="M22 60a38 38 0 0 1 76 0" fill="none" />
@@ -48,7 +47,7 @@ export function Biglietto({ p, e }: { p: Prenotazione; e: Esperienza }) {
                   VIGNALE M.TO
                 </textPath>
               </text>
-              <text x="60" y="72" textAnchor="middle" fontSize="20" fill="currentColor" fontFamily="var(--f-titolo)" fontStyle="italic">
+              <text x="60" y="72" textAnchor="middle" fontSize="20" fill="currentColor" fontFamily="var(--f-testo)" fontWeight="600">
                 {g}·{m}
               </text>
               <text x="60" y="90" textAnchor="middle" fontSize="11" fill="currentColor" fontFamily="var(--f-testo)" letterSpacing="2">
@@ -67,7 +66,7 @@ export function Biglietto({ p, e }: { p: Prenotazione; e: Esperienza }) {
             </p>
           </div>
           <p className="mt-5 text-[0.75rem] tracking-[0.14em] text-inchiostro-2 uppercase">Codice</p>
-          <p className="num font-[family-name:var(--f-titolo)] text-[1.75rem] tracking-[0.06em]">{p.codice}</p>
+          <p className="num text-[1.5rem] font-semibold tracking-[0.06em]">{p.codice}</p>
         </div>
       </div>
       <p className="mt-6 border-t border-dashed border-[var(--linea-forte)] pt-3 text-[0.75rem] text-inchiostro-2">

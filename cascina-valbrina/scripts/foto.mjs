@@ -21,13 +21,7 @@ const FOTO = [
   ["5273012", "cortese", 1300, 1950],
   ["30755942", "viti-vecchie", 2000, 1330],
   ["34666199", "filari", 2000, 1330],
-  // il vino nel bicchiere, uno per vino, più scaffale, infernot e tavola
-  ["15597345", "bicchiere-grignolino", 1400, 1750],
-  ["10075346", "bicchiere-barbera", 1400, 1750],
-  ["2448729", "bicchiere-superiore", 1400, 1750],
-  ["7458524", "bicchiere-dolcetto", 1400, 1750],
-  ["2584445", "bicchiere-cortese", 1400, 1750],
-  ["11976218", "bicchiere-metodo", 1400, 1750],
+  // scaffale, infernot e tavola
   ["13570575", "scaffale", 2400, 1400],
   ["31631253", "infernot", 2200, 1400],
   ["15521441", "tavola", 2000, 1330],

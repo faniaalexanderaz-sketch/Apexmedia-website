@@ -18,7 +18,7 @@ export function OrariOggi({ righe }: { righe: { giorni: string; ore: string; not
               {i === oggi && <span className="orari-oggi">oggi</span>}
             </th>
             <td>
-              <span className="mono">{r.ore}</span>
+              <span className="orari-ore">{r.ore}</span>
               <span className="orari-nota">{r.nota}</span>
             </td>
           </tr>

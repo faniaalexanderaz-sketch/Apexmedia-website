@@ -1,21 +1,12 @@
-// I lavori: foto Unsplash in bianco e nero con grana (vedi README).
+// I lavori: foto Unsplash ristampate con i due inchiostri del manifesto (scripts/stampa.py).
+// Ogni foto porta al servizio da prenotare: prezzo e durata arrivano dal listino.
+// Per un cliente vero si sostituiscono con le foto fatte in bottega.
 
-export type Lavoro = { foto: string; alt: string; titolo: string; chi: string; forma: "alto" | "largo" };
+export type Lavoro = { foto: string; w: number; h: number; alt: string; titolo: string; chi: "davide" | "samir"; servizio: string };
 
 export const LAVORI: Lavoro[] = [
-  { foto: "/img/l-disegno.webp", alt: "Nuca con sfumatura alta e due righe disegnate a rasoio", titolo: "Sfumatura con disegno", chi: "Samir", forma: "alto" },
-  { foto: "/img/l-barba.webp", alt: "Cliente in poltrona con la testa indietro mentre gli rifiniscono la barba", titolo: "Barba regolata", chi: "Davide", forma: "largo" },
-  { foto: "/img/l-sfumatura-alta.webp", alt: "Macchinetta sulla nuca di un cliente con il collo tatuato", titolo: "Sfumatura alta", chi: "Samir", forma: "alto" },
-  { foto: "/img/l-forbice.webp", alt: "Barba folta rifinita a forbice sotto il mento", titolo: "Barba a forbice", chi: "Davide", forma: "alto" },
-  { foto: "/img/l-nuca.webp", alt: "Macchinetta che pulisce la nuca, vista da dietro", titolo: "Nuca pulita", chi: "Davide", forma: "largo" },
-  { foto: "/img/l-macchinetta.webp", alt: "Macchinetta a filo stretta in mano, illuminata dall'alto", titolo: "Lati a zero", chi: "Samir", forma: "alto" },
-  { foto: "/img/l-panno.webp", alt: "Asciugamano sugli occhi e rasoio sulla tempia", titolo: "Contorni a rasoio", chi: "Davide", forma: "alto" },
-  { foto: "/img/l-spray.webp", alt: "Spray che fissa la piega, nel buio della bottega", titolo: "Fissaggio", chi: "Samir", forma: "alto" },
-];
-
-// PRIMA / DOPO — SOSTITUIRE CON FOTO REALI DEL CLIENTE.
-// Sono coppie scattate nella stessa seduta (in corso → finito) prese da Unsplash, non lo stesso cliente prima e dopo.
-export const PRIMA_DOPO = [
-  { id: "bambino", titolo: "Primo taglio da grande", nota: "Under 12, venti minuti, nessuna lacrima.", prima: "/img/pd-1-prima.webp", dopo: "/img/pd-1-dopo.webp", alt: "taglio di un bambino" },
-  { id: "volume", titolo: "Volume sopra, lati corti", nota: "Asciugatura a spazzola, cera all'acqua.", prima: "/img/pd-2-prima.webp", dopo: "/img/pd-2-dopo.webp", alt: "taglio con volume sopra" },
+  { foto: "/stampe/disegno.webp", w: 825, h: 1100, alt: "Nuca con sfumatura alta e righe disegnate a rasoio sopra l'orecchio", titolo: "Sfumatura con disegno", chi: "samir", servizio: "sfumatura" },
+  { foto: "/stampe/rasatura.webp", w: 720, h: 900, alt: "Uomo con i baffi e la schiuma da barba sulle guance, durante la rasatura", titolo: "Rasatura, baffi salvi", chi: "davide", servizio: "rasatura" },
+  { foto: "/stampe/barba.webp", w: 825, h: 1100, alt: "Barba folta rifinita a forbice sotto il mento", titolo: "Barba a forbice", chi: "samir", servizio: "barba" },
+  { foto: "/stampe/taglio.webp", w: 720, h: 900, alt: "Forbici e pettine che accorciano i capelli sopra l'orecchio", titolo: "Taglio a pettine", chi: "davide", servizio: "taglio" },
 ];

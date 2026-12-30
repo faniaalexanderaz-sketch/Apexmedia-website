@@ -55,7 +55,7 @@ export function Guscio({ children }: { children: ReactNode }) {
         Vai al contenuto
       </a>
       {/* Menu laterale (tablet e desktop) */}
-      <nav aria-label="Menu principale" className={`margine-registro non-stampare sticky top-0 hidden h-dvh shrink-0 flex-col bg-carta-2 md:flex ${compatta ? "w-[84px] items-center px-2" : "w-[228px] px-3"} py-4`}>
+      <nav aria-label="Menu principale" className={`non-stampare sticky top-0 hidden h-dvh shrink-0 flex-col bg-inchiostro text-bianco md:flex ${compatta ? "w-[96px] items-center px-2" : "w-[236px] px-3"} py-4`}>
         <Link href="/cassa" className={`mb-6 flex items-center rounded-m ${compatta ? "justify-center" : "px-2"}`} aria-label="Banco, vai alla cassa">
           {compatta ? <Marchio size={36} /> : <Logotipo />}
         </Link>
@@ -65,8 +65,8 @@ export function Guscio({ children }: { children: ReactNode }) {
               <Link
                 href={href}
                 aria-current={attiva(href) ? "page" : undefined}
-                className={`flex items-center rounded-m font-medium transition-colors ${compatta ? "h-14 flex-col justify-center gap-0.5 text-[10.5px] tracking-[-0.01em]" : "h-11 gap-3 px-3 text-[14.5px]"} ${
-                  attiva(href) ? "bg-inchiostro text-bianco" : "text-nero hover:bg-carta-3"
+                className={`flex items-center rounded-m font-medium transition-colors ${compatta ? "h-14 flex-col justify-center gap-0.5 text-[12px] tracking-[-0.01em]" : "h-12 gap-3 px-3 text-[15.5px]"} ${
+                  attiva(href) ? "bg-bianco text-inchiostro" : "text-bianco/85 hover:bg-bianco/10"
                 }`}
               >
                 <Icona size={compatta ? 22 : 20} weight={attiva(href) ? "fill" : "regular"} />
@@ -76,26 +76,25 @@ export function Guscio({ children }: { children: ReactNode }) {
           ))}
         </ul>
         <div className="mt-auto flex w-full flex-col gap-2">
-          <div className={`rounded-m bg-carta ring-1 ring-riga ${compatta ? "px-0.5 py-2 text-center text-[11px]" : "px-3 py-2.5 text-[12.5px]"}`}>
-            <span className="occhiello block !text-[10px]">{compatta ? "Utente" : "Al banco"}</span>
-            <span className="font-medium capitalize text-nero">{ruolo}</span>
-          </div>
-          <button onClick={esci} className={`flex h-11 items-center rounded-m text-[13.5px] text-grafite hover:bg-carta-3 ${compatta ? "justify-center" : "gap-2.5 px-3"}`} aria-label="Esci">
+          <p className={`text-[14px] text-bianco/75 ${compatta ? "text-center" : "px-3"}`}>
+            {!compatta && "Al banco: "}<span className="font-semibold capitalize text-bianco">{ruolo}</span>
+          </p>
+          <button onClick={esci} className={`flex h-11 items-center rounded-m text-[14.5px] text-bianco/85 hover:bg-bianco/10 ${compatta ? "justify-center" : "gap-2.5 px-3"}`} aria-label="Esci">
             <SignOut size={19} />
             {!compatta && "Esci"}
           </button>
-          <button onClick={() => setApex(true)} className={`rounded-m border border-dashed border-bordeaux/50 text-bordeaux hover:bg-bordeaux-velo ${compatta ? "px-1 py-2 text-[10.5px] leading-tight" : "px-3 py-2 text-left text-[12.5px]"}`}>
+          <button onClick={() => setApex(true)} className={`rounded-m bg-giallo font-semibold text-nero hover:brightness-95 ${compatta ? "px-1 py-2 text-[12px] leading-tight" : "px-3 py-2 text-left text-[14px]"}`}>
             Demo · Apex Media
           </button>
         </div>
       </nav>
 
       {/* Barra in alto sul telefono */}
-      <header className="non-stampare sticky top-0 z-30 flex h-14 items-center justify-between border-b border-riga bg-carta/95 px-4 backdrop-blur-[2px] md:hidden">
+      <header className="non-stampare sticky top-0 z-30 flex h-14 items-center justify-between border-b border-riga bg-carta px-4 md:hidden">
         <Link href="/cassa" aria-label="Banco">
           <Logotipo sotto={false} />
         </Link>
-        <button onClick={() => setApex(true)} className="rounded-m border border-dashed border-bordeaux/50 px-2.5 py-1.5 text-[12px] text-bordeaux">
+        <button onClick={() => setApex(true)} className="h-11 rounded-m bg-giallo px-3 text-[14px] font-semibold text-nero">
           Demo · Apex Media
         </button>
       </header>
@@ -106,17 +105,17 @@ export function Guscio({ children }: { children: ReactNode }) {
 
       {/* Tab bar in basso sul telefono (solo titolare: la commessa ha solo la cassa) */}
       {ruolo === "titolare" && !inCassa && (
-        <nav aria-label="Menu" className="non-stampare fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-riga bg-carta-2 pb-[env(safe-area-inset-bottom)] md:hidden">
+        <nav aria-label="Menu" className="non-stampare fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-riga bg-carta pb-[env(safe-area-inset-bottom)] md:hidden">
           {TAB.map((href) => {
             const v = VOCI.find((x) => x.href === href)!;
             return (
-              <Link key={href} href={href} aria-current={attiva(href) ? "page" : undefined} className={`flex h-16 flex-col items-center justify-center gap-0.5 text-[11.5px] font-medium ${attiva(href) ? "text-inchiostro" : "text-grafite"}`}>
+              <Link key={href} href={href} aria-current={attiva(href) ? "page" : undefined} className={`flex h-16 flex-col items-center justify-center gap-0.5 text-[12.5px] font-medium ${attiva(href) ? "text-inchiostro" : "text-grafite"}`}>
                 <v.Icona size={24} weight={attiva(href) ? "fill" : "regular"} />
                 {v.nome}
               </Link>
             );
           })}
-          <button onClick={() => setAltro(true)} className="flex h-16 flex-col items-center justify-center gap-0.5 text-[11.5px] font-medium text-grafite">
+          <button onClick={() => setAltro(true)} className="flex h-16 flex-col items-center justify-center gap-0.5 text-[12.5px] font-medium text-grafite">
             <DotsThreeOutline size={24} />
             Altro
           </button>
@@ -142,9 +141,9 @@ export function Guscio({ children }: { children: ReactNode }) {
 
       <Modale aperta={apex} chiudi={() => setApex(false)} titolo="Demo · Apex Media" larghezza={420}>
         <p className="text-[19px] font-semibold leading-snug tracking-[-0.01em] text-inchiostro">Cassa, fatture e conti in un solo posto, fatto su misura per il tuo negozio.</p>
-        <p className="mt-3 text-[14px] text-grafite">Questa è una demo con dati inventati: nessun documento ha valore fiscale.</p>
-        <a href="https://infoapex.eu" target="_blank" rel="noopener" className="mt-5 mb-2 inline-flex h-12 items-center gap-2 rounded-m bg-bordeaux px-5 font-medium text-bianco hover:bg-bordeaux-scuro">
-          Scopri Apex Media <ArrowSquareOut size={18} />
+        <p className="mt-3 text-[15px] text-grafite">Questa è una demo con dati inventati: nessun documento ha valore fiscale.</p>
+        <a href="https://infoapex.eu" target="_blank" rel="noopener" className="mt-5 mb-2 inline-flex h-12 items-center gap-2 rounded-m bg-bordeaux px-5 font-semibold text-bianco hover:bg-bordeaux-scuro">
+          Vai a infoapex.eu <ArrowSquareOut size={18} />
         </a>
       </Modale>
     </div>

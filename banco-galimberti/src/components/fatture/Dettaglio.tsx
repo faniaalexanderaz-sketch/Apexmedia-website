@@ -85,23 +85,23 @@ export function PaginaFattura({ id }: { id: string }) {
           {f.stato === "scartata" && f.scarto && (
             <section className="rounded-l border-l-[3px] border-rosso bg-rosso-velo p-4" aria-labelledby="scarto">
               <p id="scarto" className="flex items-center gap-2 font-semibold text-rosso-testo"><Warning size={20} weight="fill" /> Scartata dallo SdI · codice {f.scarto.codice}</p>
-              <p className="mt-2 text-[15px] font-medium">{f.scarto.titolo}</p>
-              <p className="mt-1 text-[14px]">{f.scarto.spiegazione}</p>
-              <p className="mt-2 text-[14px]"><strong>Cosa fare:</strong> {f.scarto.comeCorreggere}</p>
+              <p className="mt-2 text-[16px] font-medium">{f.scarto.titolo}</p>
+              <p className="mt-1 text-[15px]">{f.scarto.spiegazione}</p>
+              <p className="mt-2 text-[15px]"><strong>Cosa fare:</strong> {f.scarto.comeCorreggere}</p>
               <Bottone variante="primario" taglia="l" className="mt-3" icona={<PencilSimple size={20} />} onClick={() => setModifica(true)}>Correggi e reinvia</Bottone>
             </section>
           )}
           {f.stato === "mancata" && (
-            <section className="rounded-l border-l-[3px] border-[#B3311F] bg-giallo-velo p-4">
+            <section className="rounded-l border-l-[3px] border-[#A01F18] bg-giallo-velo p-4">
               <p className="font-semibold">Mancata consegna: niente panico</p>
-              <p className="mt-1 text-[14px]">{SPIEGAZIONE_MANCATA}</p>
+              <p className="mt-1 text-[15px]">{SPIEGAZIONE_MANCATA}</p>
             </section>
           )}
 
           <section className="rounded-l bg-bianco p-4 ring-1 ring-riga">
-            <h2 className="mb-3 text-[15px] font-semibold text-inchiostro">Percorso nello SdI</h2>
+            <h2 className="mb-3 text-[19px] font-bold tracking-[-0.015em] text-inchiostro">Percorso nello SdI</h2>
             <TimelineSdi f={f} />
-            {f.idSdi && f.stato !== "inviata" && <p className="mono mt-3 text-[11.5px] text-grafite">Id SdI {f.idSdi} · {f.nomeFile}</p>}
+            {f.idSdi && f.stato !== "inviata" && <p className="mono mt-3 text-[12.5px] text-grafite">Id SdI {f.idSdi} · {f.nomeFile}</p>}
           </section>
 
           <section className="grid gap-2">
@@ -123,7 +123,7 @@ export function PaginaFattura({ id }: { id: string }) {
           </section>
 
           {(collegata || note.length > 0 || f.daScontrino) && (
-            <section className="text-[14px]">
+            <section className="text-[15px]">
               <h2 className="occhiello mb-1">Documenti collegati</h2>
               {collegata && <p>Storna la <Link className="text-inchiostro underline" href={`/fatture/${collegata.id}`}>fattura {numeroLeggibile(collegata)}</Link></p>}
               {note.map((n) => <p key={n.id}><Link className="text-inchiostro underline" href={`/fatture/${n.id}`}>Nota di credito {numeroLeggibile(n)}</Link> ({euro(contoFattura(n).totale)})</p>)}
@@ -150,15 +150,15 @@ export function PaginaFattura({ id }: { id: string }) {
       >
         <div className="grid gap-4">
           <Campo etichetta="Data dell'incasso" type="date" value={dataInc} max={oggi()} onChange={(e) => setDataInc(e.target.value)} />
-          <label className="text-[13px] font-medium">Importo ricevuto (€)<InputEuro etichetta="Importo ricevuto" valore={importoInc} cambia={setImportoInc} className="mt-1.5" /></label>
-          {importoInc !== conto.totale && importoInc > 0 && <p className="text-[13.5px] text-grafite">Diverso dal totale ({euro(conto.totale)}): resterà annotato così.</p>}
+          <label className="text-[14px] font-medium">Importo ricevuto (€)<InputEuro etichetta="Importo ricevuto" valore={importoInc} cambia={setImportoInc} className="mt-1.5" /></label>
+          {importoInc !== conto.totale && importoInc > 0 && <p className="text-[14.5px] text-grafite">Diverso dal totale ({euro(conto.totale)}): resterà annotato così.</p>}
         </div>
       </Modale>
 
       {sol && cliente && (
         <Modale aperta={sollecito} chiudi={() => setSollecito(false)} titolo="Sollecito di pagamento" larghezza={560}>
-          <p className="text-[13px] text-grafite">Oggetto: {sol.oggetto}</p>
-          <pre className="mt-2 whitespace-pre-wrap rounded-m bg-bianco p-3 font-sans text-[14px] ring-1 ring-riga">{sol.testo}</pre>
+          <p className="text-[14px] text-grafite">Oggetto: {sol.oggetto}</p>
+          <pre className="mt-2 whitespace-pre-wrap rounded-m bg-bianco p-3 font-sans text-[15px] ring-1 ring-riga">{sol.testo}</pre>
           <div className="mt-4 mb-2 grid gap-2 sm:grid-cols-2">
             <a href={linkSollecitoWhatsApp(sol.testo, cliente.telefono)} target="_blank" rel="noopener" className="inline-flex h-12 items-center justify-center gap-2 rounded-m bg-bordeaux font-medium text-bianco hover:bg-bordeaux-scuro"><WhatsappLogo size={20} /> Invia su WhatsApp</a>
             <a href={linkSollecitoEmail(cliente.email, sol.oggetto, sol.testo)} className="inline-flex h-12 items-center justify-center gap-2 rounded-m bg-bianco font-medium text-inchiostro ring-1 ring-inset ring-riga-forte hover:ring-inchiostro"><EnvelopeSimple size={20} /> Invia per email</a>

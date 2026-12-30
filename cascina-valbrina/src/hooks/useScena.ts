@@ -1,39 +1,33 @@
 "use client";
 
-import { useEffect, type DependencyList, type RefObject } from "react";
-import { caricaGsap, movimentoRidotto } from "@/lib/gsap";
+import { type DependencyList, type RefObject } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { movimentoRidotto } from "@/lib/gsap";
 import { usePreferenze } from "@/lib/store";
 
-type Pacchetto = Awaited<ReturnType<typeof caricaGsap>>;
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+type Attrezzi = { gsap: typeof gsap; ScrollTrigger: typeof ScrollTrigger };
 
 /**
- * Monta le animazioni GSAP di una sezione dentro un gsap.context: si smontano da sole
- * quando la sezione esce o quando si accende "Riduci animazioni" (e ripartono se si spegne).
+ * Animazioni GSAP di una sezione, con useGSAP: i selettori valgono solo dentro `ref` e tutto si
+ * smonta da solo quando la sezione esce o quando si accende "Riduci animazioni" (e riparte se si
+ * spegne). Con il movimento ridotto non parte niente: il contenuto è già visibile nel CSS.
  */
-export function useScena<T extends HTMLElement>(ref: RefObject<T | null>, monta: (p: Pacchetto, el: T) => void | (() => void), deps: DependencyList = []) {
+export function useScena<T extends HTMLElement>(ref: RefObject<T | null>, monta: (a: Attrezzi, el: T) => void | (() => void), deps: DependencyList = []) {
   const ridotto = usePreferenze((s) => s.ridotto);
-  useEffect(() => {
-    if (movimentoRidotto()) return;
-    let vivo = true;
-    let ctx: { revert: () => void } | undefined;
-    let extra: void | (() => void);
-    caricaGsap().then((p) => {
-      if (!vivo || !ref.current) return;
-      const el = ref.current;
-      ctx = p.gsap.context(() => {
-        extra = monta(p, el);
-      }, el);
-    });
-    return () => {
-      vivo = false;
-      if (typeof extra === "function") extra();
-      ctx?.revert();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ridotto, ...deps]);
+  useGSAP(
+    () => {
+      if (!ref.current || movimentoRidotto()) return;
+      return monta({ gsap, ScrollTrigger }, ref.current);
+    },
+    { scope: ref, dependencies: [ridotto, ...deps], revertOnUpdate: true },
+  );
 }
 
-/** Aspetta che il visitatore abbia passato il gate dell'età. */
+/** Aspetta che il visitatore abbia passato la soglia dell'età. */
 export function dopoIlGate(fn: () => void) {
   if (document.documentElement.dataset.eta === "ok") {
     fn();

@@ -1,5 +1,5 @@
 // Listino di Studio N°9. Prezzi e minuti cambiano con la lunghezza dei capelli.
-// Ogni servizio è fatto di fasi: nella "posa" lo stylist è libero e può seguire un'altra persona.
+// Ogni servizio è fatto di fasi: nella "posa" lo stylist è libero e può seguire un’altra persona.
 
 export type Lunghezza = "corti" | "medi" | "lunghi";
 export const LUNGHEZZE: { id: Lunghezza; nome: string; spiega: string }[] = [
@@ -153,7 +153,7 @@ export const SERVIZI: Servizio[] = [
     id: "test",
     nome: "Test di sensibilità",
     categoria: "colore",
-    nota: "Una goccia di colore dietro l'orecchio, almeno 48 ore prima.",
+    nota: "Una goccia di colore dietro l’orecchio, almeno 48 ore prima.",
     prezzo: m(0),
     interno: true,
     fasi: [{ tipo: "lavorazione", min: m(10) }],

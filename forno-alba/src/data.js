@@ -23,27 +23,27 @@ export const ORARI = {
 };
 export const GIORNI = ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'];
 
-// Le sei ore della giornata. `h` in ore decimali. La pagina finisce alle 20:00.
+// Le ore della pagina, in ordine di scroll: si parte dall'alba (7:00) e si arriva all'alba dopo.
+// `h` è continua: 27 = le 3 della notte seguente, 31 = le 7 del mattino dopo.
 export const ORE = [
-  { id: 'h03', h: 3, etichetta: 'Si accende il forno', foto: 'lab-03', notte: true },
-  { id: 'h0430', h: 4.5, etichetta: 'Si sforna il pane', foto: 'lab-0430', notte: true },
-  { id: 'h07', h: 7, etichetta: 'Apre la bottega', foto: 'lab-07' },
-  { id: 'h11', h: 11, etichetta: 'Focaccia', foto: 'lab-11' },
-  { id: 'h16', h: 16, etichetta: 'Merenda', foto: 'lab-16' },
-  { id: 'h1930', h: 19.5, etichetta: 'Si chiude', foto: 'lab-1930', notte: true },
+  { id: 'h07', h: 7, etichetta: 'Apre la bottega' },
+  { id: 'pane', h: 8, etichetta: 'Il pane' },
+  { id: 'h11', h: 11, etichetta: 'Focaccia al metro' },
+  { id: 'h16', h: 16, etichetta: 'Merenda e dolci' },
+  { id: 'h20', h: 20, etichetta: 'Si chiudono gli ordini' },
+  { id: 'h03', h: 27, etichetta: 'Si accende il forno' },
+  { id: 'bottega', h: 31, etichetta: 'Dove e orari' },
 ];
-export const FINE_GIORNATA = 20;
 
 // "Adesso in forno": cosa succede davvero a quell'ora.
 export const ADESSO = [
-  { da: 0, a: 3, testo: 'il lievito madre riposa. Il forno si accende alle 3' },
-  { da: 3, a: 4.5, testo: 'si scalda il forno a legna e si formano le pagnotte' },
-  { da: 4.5, a: 7, testo: 'esce il pane del giorno, ancora crepitante' },
-  { da: 7, a: 11, testo: 'pane caldo e brioche in bottega' },
-  { da: 11, a: 16, testo: 'la focaccia al metro, appena tagliata' },
-  { da: 16, a: 19.5, testo: 'crostate e brioche per la merenda' },
-  { da: 19.5, a: 20, testo: 'si chiude e si rinfresca il lievito per domani' },
-  { da: 20, a: 24, testo: 'il lievito madre riposa. Il forno si accende alle 3' },
+  { da: 0, a: 3, testo: 'niente ancora, il lievito madre riposa fino alle 3' },
+  { da: 3, a: 4.5, testo: 'la legna che scalda la pietra, mentre si formano le pagnotte' },
+  { da: 4.5, a: 7, testo: 'il pane del giorno, ancora crepitante' },
+  { da: 7, a: 11, testo: 'le brioche. Il pane è già sugli scaffali' },
+  { da: 11, a: 16, testo: 'la focaccia al metro' },
+  { da: 16, a: 19.5, testo: 'le crostate per la merenda e la seconda focaccia' },
+  { da: 19.5, a: 24, testo: 'niente, si rinfresca il lievito per domani' },
 ];
 
 // Prodotti. `foto` = ritaglio in /assets/img/p-*.webp. `scala` = grandezza nel cestino.
@@ -51,7 +51,7 @@ export const PRODOTTI = [
   { id: 'pagnotta', nome: 'Pagnotta di grano antico', peso: '1 kg', prezzo: 600, foto: 'pagnotta', taglio: true, scala: 1.15,
     nota: 'Lievito madre, 48 ore di lievitazione, crosta scura. Dura una settimana.' },
   { id: 'filone', nome: 'Filone', peso: '500 g', prezzo: 350, foto: 'filone', taglio: true, scala: 1.25,
-    nota: 'Mollica leggera, un solo taglio. Il pane di tutti i giorni.' },
+    nota: 'Mollica leggera, crosta sottile. Il pane di tutti i giorni.' },
   { id: 'focaccia', nome: 'Focaccia al metro', peso: '1 metro', prezzo: 1600, foto: 'focaccia', scala: 1.2,
     nota: 'Alta due dita, olio extravergine e sale grosso. Arriva in un unico pezzo.' },
   { id: 'focaccia-mezzo', nome: 'Focaccia, mezzo metro', peso: '50 cm', prezzo: 850, foto: 'focaccia', scala: 0.85,
@@ -87,40 +87,50 @@ export const FAQ = [
   { q: 'Fate pane senza glutine?', a: 'No: in un laboratorio pieno di farina non possiamo garantirlo, e preferiamo dirlo chiaramente.' },
 ];
 
-// Testi delle sei scene. Nei titoli ogni riga è un elemento; *parola* = corsivo.
+// Testi della pagina, nell'ordine in cui si leggono.
 export const TESTI = {
-  h03: {
-    titolo: ['Il pane di domani', 'nasce *stanotte.*'],
-    testo: 'Forno Alba è un panificio a legna in Via Trotti, ad Alessandria. Alle 3 si accende il forno, alle 7 apre la bottega. Pane con lievito madre, focaccia al metro, dolci del sabato.',
+  h07: {
+    titolo: ['Pane cotto a legna,', 'messo da parte per te.'],
+    testo: 'Forno Alba, panificio in Via Trotti 34 ad Alessandria. Ordini entro le 20, ritiri dalle 7 senza fare la fila.',
+  },
+  pane: {
+    titolo: 'Il pane',
+    testo: 'Tre pani, sempre gli stessi. Escono alle 4:30 e alle 7 sono sugli scaffali.',
+  },
+  crosta: {
+    titolo: 'La crosta scura non è bruciata.',
     fatti: [
       ['48 ore', 'di lievitazione con il lievito madre, rinfrescato ogni sera'],
-      ['Macinate a pietra', 'le farine di grano antico, da un mulino del Monferrato'],
-      ['A legna', 'il forno: la crosta scura si fa così, non c\'è scorciatoia'],
-    ],
-  },
-  h0430: {
-    titolo: ['Si *sforna.*'],
-    testo: 'Alle quattro e mezza esce la prima infornata. Questo è il pane che trovi in bottega, e che puoi farti mettere da parte per domani.',
-  },
-  h07: {
-    titolo: ['Apre la', '*bottega.*'],
-    testo: 'Il pane caldo sta sugli scaffali dalle 7. Se l\'hai preordinato, non fai la fila: dici il codice e il sacchetto è già pronto.',
-    passi: [
-      ['Scegli giorno e ora', 'da domani, quando passi tu'],
-      ['Riempi il cestino', 'pane, focaccia, dolci; tagliato se vuoi'],
-      ['Ritira col codice', 'paghi in bottega, niente fila'],
+      ['Grano antico', 'macinato a pietra in un mulino del Monferrato'],
+      ['Solo legna', 'il forno si accende alle 3 e il pane cuoce senza stampo'],
     ],
   },
   h11: {
-    titolo: ['La focaccia', '*al metro.*'],
-    testo: 'Esce alle 11 e alle 17, in teglie lunghe un metro. Si taglia davanti a te, a quadrotti o in un pezzo solo per la festa.',
+    titolo: 'La focaccia si vende al metro.',
+    testo: 'Esce alle 11 e alle 17. Si taglia davanti a te, a quadrotti o in un pezzo solo per la festa.',
   },
   h16: {
-    titolo: ['L\'ora della', '*merenda.*'],
-    testo: 'Crostate di frolla al burro e brioche col tuppo. E il sabato, nel periodo giusto, panettoni e colombe che si fanno solo su ordinazione.',
+    titolo: 'Alle quattro, la merenda.',
+    testo: 'Frolla al burro e brioche col tuppo, tutti i giorni finché ce n\'è.',
+    sabato: 'I dolci del sabato',
+    sabatoTesto: 'Si fanno solo su ordinazione e si ritirano il sabato.',
   },
-  h1930: {
-    titolo: ['Si *chiude.*', 'Il lievito', 'si rinfresca.'],
-    testo: 'Gli ordini per domani si chiudono alle 20: alle 3 impastiamo solo quello che serve, così non si butta niente.',
+  h20: {
+    titolo: 'Gli ordini chiudono alle 20.',
+    testo: 'Di notte impastiamo solo quello che è stato chiesto, più il pane della bottega. Così non si butta niente.',
+    passi: [
+      ['Scegli giorno e ora', 'ritiri da martedì a domenica, ogni mezz\'ora'],
+      ['Riempi il cestino', 'pane, focaccia e dolci; tagliato a fette se vuoi'],
+      ['Ritira col codice', 'paghi in bottega, il sacchetto è già pronto'],
+    ],
   },
+  h03: {
+    titolo: 'Intanto, mentre dormi.',
+    tempi: [
+      { ora: '3:00', titolo: 'Si accende il forno', testo: 'Legna di faggio, e un\'ora e mezza perché la pietra sia calda.', foto: 'lab-03', alt: 'Il laboratorio di notte: il fornaio davanti al forno a legna acceso' },
+      { ora: '4:30', titolo: 'Esce il primo pane', testo: 'Prima le pagnotte, poi i filoni. I grissini per ultimi, quando il forno scende.', foto: 'lab-0430', alt: 'Lo stesso laboratorio alle quattro e mezza, con la prima infornata sul banco' },
+      { ora: '7:00', titolo: 'Il tuo è sullo scaffale', testo: 'Nel sacchetto col tuo nome, ancora tiepido.', foto: 'lab-07', alt: 'Lo stesso laboratorio all\'alba, con le ceste piene di pane' },
+    ],
+  },
+  bottega: { titolo: 'Via Trotti 34' },
 };

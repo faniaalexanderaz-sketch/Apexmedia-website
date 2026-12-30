@@ -1,8 +1,8 @@
 import { FAQ, LOCALE } from "@/data/locale";
-import { IcoPiu, IcoTelefono } from "../Icone";
+import { IcoPiu } from "../Icone";
 
 const ORARI_TESTO = [
-  { g: "Lunedì", o: "Chiuso, il forno si riposa" },
+  { g: "Lunedì", o: "Chiuso" },
   { g: "Martedì – giovedì", o: "18:30 – 23:00" },
   { g: "Venerdì e sabato", o: "18:30 – 23:30" },
   { g: "Domenica", o: "18:30 – 23:00" },
@@ -10,45 +10,47 @@ const ORARI_TESTO = [
 
 export function Info() {
   return (
-    <section data-tinta="crema" id="info" className="sezione smerlo bg-[var(--color-crema)]" style={{ ["--smerlo" as string]: "var(--color-crema)" }} aria-labelledby="info-titolo">
-      <div className="contenitore grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+    <section id="dove" className="bg-[var(--color-carta)] pt-14 pb-16 md:pt-24 md:pb-24" aria-labelledby="info-titolo">
+      <div className="contenitore grid gap-x-20 gap-y-14 lg:grid-cols-[1fr_1.15fr]">
         <div>
-          <p className="occhiello">Info</p>
-          <h2 id="info-titolo" className="titolo titolo-l mt-2">
-            Orari, indirizzo, telefono.
+          <h2 id="info-titolo" className="titolo titolo-l">
+            Orari e indirizzo
           </h2>
-          <dl className="mt-8 divide-y-2 divide-dashed divide-black/15 border-y-2 border-[var(--color-nero)]">
+          <dl className="mt-7 border-t-[3px] border-[var(--color-nero)]">
             {ORARI_TESTO.map((r) => (
-              <div key={r.g} className="flex justify-between gap-4 py-3">
-                <dt className="font-semibold">{r.g}</dt>
-                <dd className="text-right">{r.o}</dd>
+              <div key={r.g} className="flex justify-between gap-4 border-b border-black/15 py-3">
+                <dt className="font-bold">{r.g}</dt>
+                <dd className="prezzo leading-normal font-bold">{r.o}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-6 text-[1.05rem]">
+          <p className="mt-6 text-[1.05rem] leading-snug">
             <strong>
               {LOCALE.indirizzo}, {LOCALE.cap} {LOCALE.citta}
             </strong>
             <br />
             Ritiro al banco, parcheggio in piazza Libertà a due minuti.
           </p>
-          <a href={LOCALE.telefonoHref} className="btn btn-crema mt-5">
-            <IcoTelefono size={20} /> {LOCALE.telefono}
-          </a>
+          <p className="mt-2">
+            Telefono{" "}
+            <a href={LOCALE.telefonoHref} className="link prezzo inline-flex min-h-11 items-center text-[1.15rem]">
+              {LOCALE.telefono}
+            </a>
+          </p>
         </div>
         <div>
-          <h3 className="titolo titolo-m">Domande vere</h3>
-          <ul className="mt-6 space-y-3">
+          <h3 className="titolo titolo-m">Cinque domande</h3>
+          <ul className="mt-6 border-t-[3px] border-[var(--color-nero)]">
             {FAQ.map((f) => (
-              <li key={f.d}>
-                <details className="group rounded-[22px] bg-white ring-2 ring-[var(--color-nero)]">
-                  <summary className="flex min-h-[60px] items-center justify-between gap-4 rounded-[22px] px-5 py-3 font-semibold">
+              <li key={f.d} className="border-b border-black/15">
+                <details>
+                  <summary className="flex min-h-[56px] items-center justify-between gap-4 py-2 font-bold">
                     {f.d}
-                    <span className="faq-piu grid h-9 w-9 flex-none place-items-center rounded-full bg-[var(--color-pesca)]" aria-hidden="true">
+                    <span className="faq-piu grid h-8 w-8 flex-none place-items-center" aria-hidden="true">
                       <IcoPiu size={18} />
                     </span>
                   </summary>
-                  <p className="px-5 pb-5 text-[var(--color-nero-2)]">{f.r}</p>
+                  <p className="max-w-[60ch] pb-4 text-[var(--color-nero-2)]">{f.r}</p>
                 </details>
               </li>
             ))}

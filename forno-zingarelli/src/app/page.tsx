@@ -1,10 +1,10 @@
-import { BadgeApex, BancoPigro } from "@/components/Contorno";
+import { Apertura } from "@/components/Apertura";
+import { BadgeApex, BancoPigro, MovimentoPigro } from "@/components/Contorno";
 import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
 import { Impasto } from "@/components/Impasto";
-import { Menu } from "@/components/Menu";
-import { Movimento } from "@/components/Movimento";
-import { Info, PieDiPagina, Pizzaiolo } from "@/components/Sezioni";
+import { DiPunta, Listino } from "@/components/Menu";
+import { Prenota } from "@/components/Prenota";
+import { Casa, Dove, PieDiPagina } from "@/components/Sezioni";
 import { StatoProvider } from "@/components/Stato";
 import { LOCALE } from "@/lib/dati";
 
@@ -30,17 +30,19 @@ export default function Pagina() {
       <div id="contenuto">
         <Header />
         <main>
-          <Hero />
-          <Menu />
+          <Apertura />
+          <DiPunta />
+          <Listino />
+          <Prenota />
           <Impasto />
-          <Pizzaiolo />
-          <Info />
+          <Casa />
+          <Dove />
         </main>
         <PieDiPagina />
         <BadgeApex />
       </div>
       <BancoPigro />
-      <Movimento />
+      <MovimentoPigro />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     </StatoProvider>
   );

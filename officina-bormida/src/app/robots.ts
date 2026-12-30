@@ -1,9 +1,6 @@
 import type { MetadataRoute } from "next";
-import { OFFICINA } from "@/data/officina";
 
+// Sito dimostrativo: le pagine restano leggibili ai motori così vedono il noindex (in layout.tsx).
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: { userAgent: "*", allow: "/", disallow: "/stato" },
-    sitemap: `${OFFICINA.sito}/sitemap.xml`,
-  };
+  return { rules: { userAgent: "*", allow: "/" } };
 }

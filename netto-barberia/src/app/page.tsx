@@ -1,13 +1,10 @@
 import { StatoProvider } from "@/components/Stato";
 import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { Servizi } from "@/components/Servizi";
-import { Posto } from "@/components/Posto";
-import { Lavori } from "@/components/Lavori";
-import { ComeFunziona } from "@/components/ComeFunziona";
+import { Apertura } from "@/components/Apertura";
+import { Listino } from "@/components/Listino";
 import { Prenota } from "@/components/Prenota";
-import { Orari } from "@/components/Orari";
-import { Faq } from "@/components/Faq";
+import { Barbieri } from "@/components/Barbieri";
+import { Posto } from "@/components/Posto";
 import { Piede } from "@/components/Piede";
 import { Fissi } from "@/components/Fissi";
 import { Movimento } from "@/components/Movimento";
@@ -20,7 +17,7 @@ const schema = {
   name: LOCALE.nome,
   url: LOCALE.sito,
   telephone: LOCALE.telefonoLink,
-  image: `${LOCALE.sito}/img/sala.webp`,
+  image: `${LOCALE.sito}/opengraph-image`,
   priceRange: "10–38 €",
   address: {
     "@type": "PostalAddress",
@@ -54,14 +51,11 @@ export default function Pagina() {
       </a>
       <Header />
       <main>
-        <Hero />
-        <Servizi />
-        <Posto />
-        <Lavori />
-        <ComeFunziona />
+        <Apertura />
+        <Listino />
         <Prenota />
-        <Orari />
-        <Faq />
+        <Barbieri />
+        <Posto />
       </main>
       <Piede />
       <Fissi />
