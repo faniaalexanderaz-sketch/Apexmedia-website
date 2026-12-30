@@ -385,14 +385,16 @@ Instagram e social: non ancora collegati (servono gli account su Zernio).
 
 ## Studio Dentistico Moro & Associati (`studio-moro/`)
 
-Demo per il portfolio: studio dentistico inventato ad Alessandria (Corso Roma 41, 4 dentisti, 2 igieniste).
-Next.js 16 + Tailwind v4 + GSAP (SplitText, ScrollTrigger, Flip) + Lenis; React Three Fiber SOLO per il dente
-in sezione (`src/components/dente/`, caricato in lazy, fallback SVG). Niente database: `localStorage`
-(`studio-moro-demo`). Leggi `studio-moro/README.md` prima di toccarlo. Contenuti SOLO in `studio-moro/data/`,
-agenda e rate in `src/lib/` con test (`npm test`). Font SOLO Red Hat Display e Red Hat Text, icone solo
-Phosphor Light. Colori: bosco #0F2E25, porcellana #F4F1EC, salvia #C9D8CC, corallo #E98A6B solo azioni,
-grafite #1F2421. Vietati: prima/dopo, promesse di risultato, recensioni, sconti. Sito `noindex`.
-Progetto Vercel `studio-moro` (root directory `studio-moro`).
+Demo per il portfolio: studio dentistico inventato ad Alessandria (Corso Roma 41, 4 dentisti, 2 igieniste),
+rifatto il 30/12/2026 in stile "luce di studio": apertura con dentista ritagliata, i primi tre posti liberi veri
+da toccare e "Prenota la prima visita · 60 €"; équipe in elenco coi turni, senza volti. Next.js 16 + Tailwind v4 +
+GSAP (ScrollTrigger, Flip); dente R3F solo dal tasto "in 3D" (prima c'è la tavola SVG). Tolti Lenis, SplitText,
+foto stock, blob salvia e pillole corallo. Niente database: `localStorage` (`studio-moro-demo`). Leggi
+`studio-moro/README.md` prima di toccarlo. Contenuti SOLO in `studio-moro/data/`, agenda e rate in `src/lib/` con
+test (`npm test`). Font SOLO Hedvig Letters Serif e Sans (peso 400), icone Phosphor Light. Colori: bianco, cielo
+#D6E9F8, cielo pieno #A9CFEE, inchiostro #12233A, burro #FFDF7A solo posti liberi. Ritagli Higgsfield in
+`public/ritagli/` (`CREDITS.md`), persone sempre "Foto dimostrativa". Vietati: prima/dopo, promesse di risultato,
+recensioni, sconti. Sito `noindex`. Progetto Vercel `studio-moro` (root directory `studio-moro`).
 
 ## Ago & Carta (`ago-e-carta/`)
 
