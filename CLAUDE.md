@@ -390,18 +390,19 @@ rendono di più. Le visite di infoapex.eu le conta il sito stesso senza cookie:
 titolare non viene contato (lo Studio scrive `apex-titolare` in localStorage).
 Instagram e social: non ancora collegati (servono gli account su Zernio).
 
-## Studio Dentistico Moro & Associati (`studio-moro/`)
+## Studio Dentistico Maffei (`studio-moro/`)
 
-Demo per il portfolio: studio dentistico inventato ad Alessandria (Corso Roma 41, 4 dentisti, 2 igieniste),
-rifatto il 30/12/2026 in stile "luce di studio": apertura con dentista ritagliata, i primi tre posti liberi veri
-da toccare e "Prenota la prima visita · 60 €"; équipe in elenco coi turni, senza volti. Next.js 16 + Tailwind v4 +
-GSAP (ScrollTrigger, Flip); dente R3F solo dal tasto "in 3D" (prima c'è la tavola SVG). Tolti Lenis, SplitText,
-foto stock, blob salvia e pillole corallo. Niente database: `localStorage` (`studio-moro-demo`). Leggi
-`studio-moro/README.md` prima di toccarlo. Contenuti SOLO in `studio-moro/data/`, agenda e rate in `src/lib/` con
-test (`npm test`). Font SOLO Hedvig Letters Serif e Sans (peso 400), icone Phosphor Light. Colori: bianco, cielo
-#D6E9F8, cielo pieno #A9CFEE, inchiostro #12233A, burro #FFDF7A solo posti liberi. Ritagli Higgsfield in
-`public/ritagli/` (`CREDITS.md`), persone sempre "Foto dimostrativa". Vietati: prima/dopo, promesse di risultato,
-recensioni, sconti. Sito `noindex`. Progetto Vercel `studio-moro` (root directory `studio-moro`).
+Demo per il portfolio: studio dentistico inventato ad Alessandria (Corso Roma 41, 4 dentisti, 2 igieniste; fino al
+30/12/2026 "Moro & Associati": cartella, slug `moro` e progetto Vercel restano). Stile "luce di studio": il titolo
+dell'apertura è il nome dello studio, sotto una riga semplice, dentista ritagliata, i primi tre posti liberi veri da
+toccare e "Prenota la prima visita · 60 €"; titoli di sezione corti ("Prezzi e rate", "Lo staff", "Dove siamo"), mai
+slogan; staff in elenco coi turni, senza volti. Next.js 16 + Tailwind v4 + GSAP (ScrollTrigger, Flip); dente R3F solo
+dal tasto "in 3D". Tolti Lenis, SplitText, foto stock, blob salvia e pillole corallo. Niente database: `localStorage`
+(`studio-moro-demo`). Leggi `studio-moro/README.md` prima di toccarlo. Contenuti SOLO in `studio-moro/data/`, agenda e
+rate in `src/lib/` con test (`npm test`). Font SOLO Hedvig Letters Serif e Sans (peso 400), icone Phosphor Light.
+Colori: bianco, cielo #D6E9F8, cielo pieno #A9CFEE, inchiostro #12233A, burro #FFDF7A solo posti liberi. Ritagli
+Higgsfield in `public/ritagli/` (`CREDITS.md`), persone sempre "Foto dimostrativa". Vietati: prima/dopo, promesse di
+risultato, recensioni, sconti. Sito `noindex`. Progetto Vercel `studio-moro` (root directory `studio-moro`).
 
 ## Ago & Carta (`ago-e-carta/`)
 

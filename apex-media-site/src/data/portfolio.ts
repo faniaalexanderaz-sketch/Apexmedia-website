@@ -335,17 +335,17 @@ export const portfolio: PortfolioItem[] = [
   {
     slug: "moro",
     category: "salute",
-    name: "Studio Dentistico Moro & Associati",
+    name: "Studio Dentistico Maffei",
     sector:
       "Progetto dimostrativo: studio dentistico con 4 dentisti e 2 igieniste ad Alessandria",
     work: "Sito che toglie i dubbi prima della visita: i primi tre posti liberi da toccare già in apertura, prezzi indicativi con il calcolo delle rate, prenotazione in 5 passi e numero per le urgenze",
-    url: "https://studio-moro.vercel.app",
-    domain: "studio-moro.vercel.app",
+    url: "https://studio-dentistico-maffei.vercel.app",
+    domain: "studio-dentistico-maffei.vercel.app",
     caption:
-      "Studio Moro — progetto dimostrativo con prenotazioni e preventivo a rate",
+      "Studio Dentistico Maffei, progetto dimostrativo con prenotazioni e preventivo a rate",
     shots: {
       ...shot("moro"),
-      full: { src: "/work/moro-full.webp", width: 1200, height: 8794 },
+      full: { src: "/work/moro-full.webp", width: 1200, height: 8328 },
     },
   },
   {

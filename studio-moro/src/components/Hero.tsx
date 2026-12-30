@@ -3,17 +3,17 @@ import { STUDIO } from "@data/studio";
 import { BottonePrenota, PostiLiberi } from "./Prossimo";
 import dentista from "../../public/ritagli/dentista.webp";
 
-// Apertura: cosa vende il sito (il dentista, col prezzo scritto) e cosa toccare (un orario libero).
+// Apertura: il nome dello studio, una riga su cosa fa e dove, e cosa toccare (un orario libero).
 export function Hero() {
   return (
     <section className="apertura" aria-labelledby="apertura-titolo">
       <div className="apertura-cielo">
         <div className="gabbia apertura-griglia">
           <h1 id="apertura-titolo" className="t-xxl">
-            Il dentista che ti scrive il prezzo prima di cominciare.
+            <span>Studio Dentistico</span> <span>Maffei</span>
           </h1>
           <p className="apertura-testo">
-            Studio dentistico in {STUDIO.via}, {STUDIO.citta}. La prima visita costa 60 €: 45 minuti, radiografie se servono, piano di cura e preventivo scritto.
+            Dentisti in {STUDIO.via} ad {STUDIO.citta}. La prima visita costa 60 € e dura 45 minuti: esci con il piano di cura e il preventivo scritto.
           </p>
           <figure className="apertura-figura">
             <Image

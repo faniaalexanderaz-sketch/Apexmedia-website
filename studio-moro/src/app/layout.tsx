@@ -31,10 +31,10 @@ const descrizione =
 
 export const metadata: Metadata = {
   metadataBase: new URL(STUDIO.sito),
-  title: "Studio Dentistico Moro & Associati · Dentista ad Alessandria",
+  title: "Studio Dentistico Maffei · Dentisti ad Alessandria",
   description: descrizione,
   openGraph: {
-    title: "Moro & Associati · Il prezzo lo sai prima di cominciare",
+    title: "Studio Dentistico Maffei · Corso Roma 41, Alessandria",
     description: `${descrizione} (Sito dimostrativo di Apex Media.)`,
     locale: "it_IT",
     type: "website",
