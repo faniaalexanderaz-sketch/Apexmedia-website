@@ -11,6 +11,7 @@ import { euro } from "@/lib/soldi";
 import { useIdratato, useTondo } from "@/lib/store";
 import { zonaPerId } from "@/lib/zone";
 import { IcoChiudi, IcoMatita, IcoMeno, IcoPiu } from "./Icone";
+import { fotoPizza } from "@/data/foto";
 import { Pizza } from "./pizza/Pizza";
 
 const NOTE_RAPIDE = ["Tagliata a spicchi", "Ben cotta", "Poco sale"];
@@ -35,15 +36,18 @@ function RigaCarrello({ r }: { r: Riga }) {
   const ricetta = r.tipo === "pizza" ? r.pizza.ricetta : voceMenu(r.voceId)?.ricetta;
   const descr = r.tipo === "pizza" ? descriviRicetta(r.pizza.ricetta) : voceMenu(r.voceId)?.descrizione;
   const nome = nomeRiga(r);
+  const foto = r.tipo === "menu" ? fotoPizza(r.voceId) : undefined;
 
   return (
-    <li className="border-b-2 border-dashed border-[var(--color-cartone-scuro)] py-4 last:border-0">
+    <li className="border-b border-black/20 py-4 last:border-0">
       <div className="flex gap-3">
         <div className="h-16 w-16 flex-none">
-          {ricetta ? (
+          {foto ? (
+            <img src={foto.piccola} width={120} height={120} alt="" className="h-full w-full scale-110" />
+          ) : ricetta ? (
             <Pizza ricetta={ricetta} animata={false} className="h-full w-full" titolo="" />
           ) : (
-            <div className="grid h-full w-full place-items-center rounded-full bg-[var(--color-pesca)] font-[family-name:var(--font-titolo)] text-xl font-black" aria-hidden="true">
+            <div className="grid h-full w-full place-items-center rounded-[4px] bg-[var(--color-giallo)] font-[family-name:var(--font-titolo)] text-2xl font-extrabold italic" aria-hidden="true">
               {nome.slice(0, 1)}
             </div>
           )}
@@ -51,15 +55,15 @@ function RigaCarrello({ r }: { r: Riga }) {
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
             <p className="titolo-s">{nome}</p>
-            <p className="font-semibold whitespace-nowrap">{euro(prezzoUnitario(r) * r.qta)}</p>
+            <p className="prezzo whitespace-nowrap">{euro(prezzoUnitario(r) * r.qta)}</p>
           </div>
           {descr && <p className="mt-0.5 line-clamp-2 text-[0.88rem] text-[var(--color-nero-2)]">{descr}</p>}
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center rounded-full bg-white ring-2 ring-[var(--color-nero)]" role="group" aria-label={`Quantità di ${nome}`}>
+            <div className="inline-flex items-center rounded-[4px] bg-white shadow-[inset_0_0_0_2px_var(--color-nero)]" role="group" aria-label={`Quantità di ${nome}`}>
               <button type="button" className="btn-icona" onClick={() => cambiaQta(r.id, -1)} aria-label={r.qta === 1 ? `Togli ${nome}` : `Una ${nome} in meno`}>
                 <IcoMeno size={18} />
               </button>
-              <span className="w-6 text-center font-bold" aria-live="polite">
+              <span className="prezzo w-6 text-center" aria-live="polite">
                 {r.qta}
               </span>
               <button type="button" className="btn-icona" onClick={() => cambiaQta(r.id, 1)} aria-label={`Una ${nome} in più`} disabled={r.qta >= 20}>
@@ -70,13 +74,13 @@ function RigaCarrello({ r }: { r: Riga }) {
               <Link
                 href={`/componi?riga=${r.id}`}
                 onClick={() => apri(false)}
-                className="inline-flex min-h-12 items-center gap-1.5 rounded-full px-3 font-semibold hover:bg-black/5"
+                className="inline-flex min-h-12 items-center gap-1.5 px-2 font-bold underline decoration-2 underline-offset-4"
               >
                 <IcoMatita size={18} /> Modifica
               </Link>
             )}
             {!noteAperte && (
-              <button type="button" onClick={() => setNoteAperte(true)} className="inline-flex min-h-12 items-center rounded-full px-3 font-semibold underline decoration-2 underline-offset-4">
+              <button type="button" onClick={() => setNoteAperte(true)} className="inline-flex min-h-12 items-center px-2 font-bold underline decoration-2 underline-offset-4">
                 Aggiungi una nota
               </button>
             )}
@@ -99,7 +103,7 @@ function RigaCarrello({ r }: { r: Riga }) {
                   <button
                     key={n}
                     type="button"
-                    className="min-h-12 rounded-full bg-white px-3 text-[0.88rem] font-semibold ring-2 ring-black/15 hover:ring-[var(--color-nero)]"
+                    className="scelta min-h-12 px-3 text-[0.88rem] font-bold"
                     onClick={() => nota(r.id, r.note ? `${r.note}, ${n.toLowerCase()}` : n)}
                   >
                     + {n}
@@ -170,7 +174,7 @@ export function Cassetto() {
       {aperto && (
         <div className="fixed inset-0 z-[70]">
           <motion.div
-            className="absolute inset-0 bg-[rgb(26_26_26/0.55)]"
+            className="absolute inset-0 bg-[rgb(20_20_20/0.6)]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -181,31 +185,30 @@ export function Cassetto() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="cassetto-titolo"
-            className="absolute inset-x-0 bottom-0 flex max-h-[92dvh] flex-col rounded-t-[28px] border-t-[3px] border-[var(--color-nero)] bg-[var(--color-cartone)] md:inset-y-0 md:right-0 md:left-auto md:max-h-none md:w-[460px] md:rounded-t-none md:rounded-l-[28px] md:border-t-0 md:border-l-[3px]"
+            className="absolute inset-x-0 bottom-0 flex max-h-[92dvh] flex-col bg-[var(--color-cartone-chiaro)] md:inset-y-0 md:right-0 md:left-auto md:max-h-none md:w-[460px] md:rounded-t-none"
             initial={ridotto ? { opacity: 0 } : entrata}
             animate={ridotto ? { opacity: 1 } : { x: 0, y: 0 }}
             exit={ridotto ? { opacity: 0 } : entrata}
             transition={{ type: "spring", stiffness: 380, damping: 38 }}
           >
-            <div className="mx-auto mt-2 h-1.5 w-12 rounded-full bg-black/20 md:hidden" aria-hidden="true" />
-            <div className="flex items-center justify-between px-5 pt-3 pb-2 md:px-6 md:pt-6">
+                        <div className="flex items-center justify-between border-b-2 border-[var(--color-nero)] px-5 pt-4 pb-3 md:px-6 md:pt-6">
               <h2 id="cassetto-titolo" className="titolo titolo-m">
-                Il tuo ordine
+                Nel cartone
               </h2>
-              <button type="button" data-primo className="btn-icona bg-white ring-2 ring-[var(--color-nero)]" onClick={() => apri(false)} aria-label="Chiudi il carrello">
+              <button type="button" data-primo className="btn-icona" onClick={() => apri(false)} aria-label="Chiudi il cartone">
                 <IcoChiudi size={20} />
               </button>
             </div>
 
             {!pronto || righe.length === 0 ? (
               <div className="px-5 pb-8 md:px-6">
-                <p className="mt-2 text-lg font-semibold">Il cartone è vuoto.</p>
+                <p className="mt-4 text-lg font-bold">Il cartone è vuoto.</p>
                 <p className="mt-1 text-[var(--color-nero-2)]">Componi la tua pizza o prendine una dal menu: qui trovi tutto prima di pagare.</p>
                 <div className="mt-5 flex flex-wrap gap-2">
-                  <Link href="/componi" className="btn btn-blu" onClick={() => apri(false)}>
+                  <Link href="/componi" className="btn btn-nero" onClick={() => apri(false)}>
                     Componi la tua
                   </Link>
-                  <Link href="/#menu" className="btn btn-crema" onClick={() => apri(false)}>
+                  <Link href="/#menu" className="btn btn-chiaro" onClick={() => apri(false)}>
                     Apri il menu
                   </Link>
                 </div>
@@ -213,7 +216,7 @@ export function Cassetto() {
             ) : (
               <>
                 {modalita === "consegna" && (
-                  <div className="mx-5 mb-1 rounded-2xl bg-white p-3.5 ring-2 ring-[var(--color-nero)] md:mx-6">
+                  <div className="mx-5 mt-3 mb-1 rounded-[4px] bg-white p-3.5 md:mx-6">
                     <p className="text-[0.92rem] font-semibold">
                       {t.mancanoPerGratis > 0 ? (
                         <>Mancano {euro(t.mancanoPerGratis)} alla consegna gratis</>
@@ -222,7 +225,7 @@ export function Cassetto() {
                       )}
                     </p>
                     <div
-                      className="mt-2 h-3 overflow-hidden rounded-full bg-[var(--color-cartone)] ring-2 ring-[var(--color-nero)]"
+                      className="mt-2 h-2.5 overflow-hidden bg-[var(--color-cartone-chiaro)]"
                       role="progressbar"
                       aria-label="Verso la consegna gratis"
                       aria-valuemin={0}
@@ -230,7 +233,7 @@ export function Cassetto() {
                       aria-valuenow={Math.round((netto / 100) * 100) / 100}
                     >
                       <div
-                        className="h-full origin-left rounded-full bg-[var(--color-pomodoro)] transition-transform duration-500 ease-[var(--ease-morbido)]"
+                        className="h-full origin-left bg-[var(--color-nero)] transition-transform duration-500 ease-[var(--ease-morbido)]"
                         style={{ transform: `scaleX(${quota})` }}
                       />
                     </div>
@@ -241,14 +244,14 @@ export function Cassetto() {
                     <RigaCarrello key={r.id} r={r} />
                   ))}
                 </ul>
-                <div className="border-t-[3px] border-[var(--color-nero)] bg-[var(--color-crema)] px-5 pt-4 md:px-6" style={{ paddingBottom: "calc(16px + var(--sicuro-basso))" }}>
+                <div className="bg-[var(--color-nero)] px-5 pt-4 text-[var(--color-carta)] su-scuro md:px-6" style={{ paddingBottom: "calc(16px + var(--sicuro-basso))" }}>
                   <dl className="space-y-1 text-[0.95rem]">
                     <div className="flex justify-between">
                       <dt>Prodotti</dt>
                       <dd>{euro(t.subtotale)}</dd>
                     </div>
                     {t.sconto > 0 && (
-                      <div className="flex justify-between font-semibold text-[var(--color-pomodoro-testo)]">
+                      <div className="flex justify-between font-bold text-[var(--color-giallo)]">
                         <dt>Pizza gratis della tessera</dt>
                         <dd>{euro(-t.sconto)}</dd>
                       </div>
@@ -260,9 +263,9 @@ export function Cassetto() {
                       </div>
                     )}
                   </dl>
-                  <Link href="/cassa" onClick={() => apri(false)} className="btn btn-blu mt-3 w-full justify-between text-[1.05rem]">
+                  <Link href="/cassa" onClick={() => apri(false)} className="btn btn-giallo mt-3 min-h-[58px] w-full justify-between text-[1.55rem]">
                     <span>Vai alla cassa</span>
-                    <span>{euro(t.totale)}</span>
+                    <span className="prezzo text-[1.2rem]">{euro(t.totale)}</span>
                   </Link>
                 </div>
               </>

@@ -118,7 +118,7 @@ function PizzaBase({ ricetta, animata = true, className, titolo, giro }: Props) 
       </defs>
       <g className={giro ? "pizza-giro" : undefined}>
         {/* ombra piatta */}
-        <path d={crosta} fill="rgba(26,26,26,0.18)" transform="translate(6 12)" />
+        <path d={crosta} fill="rgba(20,20,20,0.14)" transform="translate(0 9)" />
         {/* crosta */}
         <path d={crosta} fill={imp.colore} style={{ transition: "fill .35s" }} />
         <path d={cerchioMorbido(R_PIZZA - 14, "crosta-in", 20, 0.02)} fill="none" stroke={imp.bordo} strokeWidth={3} opacity={0.5} style={{ transition: "stroke .35s" }} />

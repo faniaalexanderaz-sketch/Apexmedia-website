@@ -1,74 +1,69 @@
 "use client";
 
-import { useRef } from "react";
+import Image from "next/image";
+import { AMBIENTI } from "@data/foto";
+import { GIORNI, MESI_LUNGHI } from "@data/locale";
 import { TESTI } from "@data/testi";
 import { useOra } from "@/lib/modo";
 import { prossimeSerate, type Serata } from "@/lib/serate";
-import { dataParti, hhmm, minuti } from "@/lib/tempo";
-import { D } from "./Doppio";
+import { dataBreve, giornoDi, hhmm, minuti } from "@/lib/tempo";
 import { useStato } from "./Stato";
 
 const T = TESTI.serate;
+const PISTA = AMBIENTI.find((a) => a.id === "pista")!;
 
 export function postiRimasti(s: Serata, inLista: Record<string, number>) {
   return Math.max(0, s.capienza - s.presi - (inLista[s.chiave] ?? 0));
 }
 
-function Card({ s, prima }: { s: Serata; prima: boolean }) {
+const dataLunga = (data: string) => {
+  const [, m, g] = data.split("-").map(Number);
+  return `${GIORNI[giornoDi(data)]} ${g} ${MESI_LUNGHI[m - 1]}`;
+};
+
+/** La prossima serata: grande, con tutto quello che serve per decidere. */
+function Prossima({ s }: { s: Serata }) {
   const { apriLista, inLista } = useStato();
   const restano = postiRimasti(s, inLista);
   const pieno = restano === 0;
-  const p = dataParti(s.data);
-  const quota = 1 - restano / s.capienza;
-  const titoloId = `serata-${s.chiave}`;
-  const frasePosti = pieno
-    ? "Lista piena. Alla porta si entra a 15 € finché c'è spazio."
-    : restano <= 15
-      ? `Ultimi ${restano} posti in lista`
-      : `Restano ${restano} posti in lista su ${s.capienza}`;
-
   return (
-    <li className={`serata${s.stasera || prima ? " stasera" : ""}`} aria-labelledby={titoloId}>
-      <div className="serata-data" aria-hidden="true">
-        <span className="serata-gg">{p.giorno}</span>
-        <span className="serata-num">{p.numero}</span>
-        <span className="serata-mese">{p.mese}</span>
-      </div>
-      <div className="serata-corpo">
-        {(s.stasera || prima) && <p className="serata-tag">{s.stasera ? "Stasera" : "La prossima"}</p>}
-        <h3 className="serata-nome titolo" id={titoloId}>
-          <span className="sr-only">{p.giorno} {p.numero} {p.mese}: </span>
-          {s.nome}
-        </h3>
-        <p className="serata-dj">{s.dj}</p>
-        <p className="serata-genere">{s.genere}</p>
-        <p className="serata-frase">{s.frase}</p>
-        <dl className="serata-fatti">
-          <div>
-            <dt>Orario</dt>
-            <dd>{hhmm(minuti(s.inizio))} – {hhmm(minuti(s.fine))}</dd>
-          </div>
-          <div>
-            <dt>In lista</dt>
-            <dd>{s.prezzo} € con un drink</dd>
-          </div>
+    <article className="prossima" aria-labelledby="prossima-nome">
+      <div className="prossima-testo">
+        <p className="prossima-quando">
+          {s.stasera ? "Stasera" : dataLunga(s.data)} · {hhmm(minuti(s.inizio))} – {hhmm(minuti(s.fine))}
+        </p>
+        <h3 className="prossima-nome" id="prossima-nome">{s.nome}</h3>
+        <p className="prossima-dj">{s.dj} · {s.genere}</p>
+        <p className="prossima-frase">{s.frase}</p>
+        <dl className="prossima-fatti">
+          <div><dt>In lista</dt><dd>{s.prezzo} € con un drink</dd></div>
+          <div><dt>Alla porta</dt><dd>{s.porta} € dopo le 23:30</dd></div>
+          <div><dt>Lista</dt><dd aria-live="polite">{pieno ? "piena" : `${restano} posti liberi`}</dd></div>
         </dl>
-        <div className="posti">
-          <div className="posti-barra" aria-hidden="true">
-            <span style={{ transform: `scaleX(${quota.toFixed(3)})` }} />
-          </div>
-          <p className={`posti-testo${restano <= 15 ? " pochi" : ""}`} aria-live="polite">{frasePosti}</p>
-        </div>
-        <button
-          type="button"
-          className={`btn ${s.stasera || prima ? "btn-primario" : "btn-secondario"} serata-btn`}
-          onClick={() => apriLista(s.chiave)}
-          disabled={pieno}
-          aria-describedby={titoloId}
-        >
+        <button type="button" className="btn btn-azione btn-grande" onClick={() => apriLista(s.chiave)} disabled={pieno}>
           {pieno ? "Lista piena" : "Mettiti in lista"}
         </button>
       </div>
+      <figure className="prossima-foto">
+        <Image src={PISTA.foto.notte.src} alt={PISTA.foto.notte.alt} width={1400} height={1050} sizes="(max-width: 899px) 100vw, 44vw" quality={62} />
+        <figcaption>{PISTA.didascalia.notte}</figcaption>
+      </figure>
+    </article>
+  );
+}
+
+function Riga({ s }: { s: Serata }) {
+  const { apriLista, inLista } = useStato();
+  const pieno = postiRimasti(s, inLista) === 0;
+  return (
+    <li className="serata-riga">
+      <span className="serata-data">{dataBreve(s.data)}</span>
+      <span className="serata-nome">{s.nome}</span>
+      <span className="serata-dj">{s.dj} · {s.genere}</span>
+      <span className="serata-prezzo">{s.prezzo} €</span>
+      <button type="button" className="link link-tasto serata-tasto" onClick={() => apriLista(s.chiave)} disabled={pieno} aria-label={`Mettiti in lista per ${s.nome}, ${dataBreve(s.data)}`}>
+        {pieno ? "Lista piena" : "In lista"}
+      </button>
     </li>
   );
 }
@@ -76,42 +71,21 @@ function Card({ s, prima }: { s: Serata; prima: boolean }) {
 export function Serate({ iniziali }: { iniziali: Serata[] }) {
   const o = useOra();
   const serate = o ? prossimeSerate(6, o) : iniziali;
-  const binario = useRef<HTMLOListElement>(null);
-
-  const scorri = (verso: 1 | -1) => {
-    const el = binario.current;
-    if (!el) return;
-    const passo = (el.querySelector("li")?.getBoundingClientRect().width ?? 300) + 16;
-    el.scrollBy({ left: passo * verso, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  };
+  const [prima, ...altre] = serate;
+  if (!prima) return null;
 
   return (
-    <section className="serate sezione" id="serate" aria-labelledby="serate-titolo">
+    <section className="serate n" id="serate" aria-labelledby="serate-titolo">
       <div className="serate-testa">
-        <p className="occhiello"><D v={T.occhiello} /></p>
-        <h2 id="serate-titolo" className="titolo titolo-sezione" data-righe>
-          <D v={T.titolo} />
-        </h2>
-        <p className="serate-intro"><D v={T.testo} /></p>
-        <div className="serate-frecce">
-          <button type="button" className="freccia" onClick={() => scorri(-1)} aria-label="Serate precedenti">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-          </button>
-          <button type="button" className="freccia" onClick={() => scorri(1)} aria-label="Serate successive">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
-          </button>
-        </div>
+        <h2 id="serate-titolo" className="titolo-sezione">{T.titolo.notte}</h2>
+        <p className="serate-intro">{T.testo.notte}</p>
       </div>
-      <div className="serate-binario-wrap">
-        <svg className="serate-filo" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true">
-          <path data-luce pathLength={1} d="M0 10 H1000" />
-        </svg>
-        <ol className="serate-binario" ref={binario} tabIndex={0} aria-label="Prossime sei serate, scorri in orizzontale">
-          {serate.map((s, i) => (
-            <Card key={s.chiave} s={s} prima={i === 0} />
-          ))}
-        </ol>
-      </div>
+      <Prossima s={prima} />
+      <ol className="serate-elenco" aria-label="Le serate dopo">
+        {altre.map((s) => (
+          <Riga key={s.chiave} s={s} />
+        ))}
+      </ol>
     </section>
   );
 }

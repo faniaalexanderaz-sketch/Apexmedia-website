@@ -64,13 +64,13 @@ export function Tracking() {
   if (!pronto) return <div className="contenitore min-h-[70vh]" aria-busy="true" />;
   if (!ordine) {
     return (
-      <div className="contenitore grid min-h-[60vh] place-items-center py-16 text-center">
+      <div className="contenitore min-h-[60vh] py-16">
         <div>
           <h1 className="titolo titolo-l">Questo ordine non lo troviamo.</h1>
-          <p className="mx-auto mt-4 max-w-[42ch] text-[var(--color-nero-2)]">
+          <p className="mt-4 max-w-[42ch] text-[var(--color-nero-2)]">
             Gli ordini restano salvati solo nel browser dove li hai fatti. Se l&apos;hai fatto qui, lo trovi nella lista.
           </p>
-          <Link href="/ordini" className="btn btn-blu mt-6">
+          <Link href="/ordini" className="btn btn-nero mt-6">
             Vai ai miei ordini
           </Link>
         </div>
@@ -92,12 +92,12 @@ export function Tracking() {
 
   return (
     <div>
-      <section data-tinta="pistacchio" className="bg-[var(--color-pistacchio)]">
+      <section className="bg-[var(--color-giallo)]">
         <div className="contenitore py-8 md:py-12">
-          <p className="occhiello">
+          <p className="font-bold">
             Ordine {ordine.id} · {ordine.modalita === "consegna" ? "consegna" : "asporto"}
           </p>
-          <h1 className="titolo titolo-l mt-2" aria-live="polite">
+          <h1 className="titolo titolo-xl mt-2" aria-live="polite">
             {nomi[fase]}.
           </h1>
           <p className="mt-3 max-w-[52ch] text-[1.08rem]">{testi[fase]}</p>
@@ -110,15 +110,15 @@ export function Tracking() {
           <div className="relative mt-8 md:mt-[124px]">
             <ol className="relative flex flex-col gap-4 md:flex-row md:justify-between md:gap-0" aria-label="Avanzamento dell'ordine">
               <span
-                className="absolute top-2 bottom-2 left-[36px] w-2 rounded-full bg-[var(--color-crema)]/70 md:top-[34px] md:right-8 md:bottom-auto md:left-8 md:h-2 md:w-auto"
+                className="absolute top-2 bottom-2 left-[36px] w-1 bg-[var(--color-nero)]/25 md:top-[36px] md:right-8 md:bottom-auto md:left-8 md:h-1 md:w-auto"
                 aria-hidden="true"
               />
               {nomi.map((n, i) => (
                 <li key={n} className="relative flex items-center gap-4 md:w-[76px] md:flex-col md:justify-center md:gap-0" aria-current={i === fase ? "step" : undefined}>
                   <span
-                    className={`grid h-[76px] w-[76px] flex-none place-items-center rounded-full border-[3px] border-[var(--color-nero)] transition-colors ${i < fase ? "bg-[var(--color-nero)] text-[var(--color-crema)]" : i === fase ? "bg-[var(--color-pesca)]" : "bg-[var(--color-crema)]"}`}
+                    className={`grid h-[76px] w-[76px] flex-none place-items-center rounded-[4px] border-2 border-[var(--color-nero)] transition-colors ${i < fase ? "bg-[var(--color-nero)] text-[var(--color-carta)]" : i === fase ? "bg-[var(--color-giallo)]" : "bg-[var(--color-carta)]"}`}
                   >
-                    {i < fase ? <IcoSpunta size={26} /> : <span className="titolo text-[1.1rem]">{i + 1}</span>}
+                    {i < fase ? <IcoSpunta size={26} /> : <span className="prezzo text-[1.3rem]">{i + 1}</span>}
                   </span>
                   <span className={`text-[0.98rem] font-semibold md:absolute md:top-[88px] md:w-[130px] md:text-center ${i === fase ? "" : "text-[var(--color-nero-2)]"}`}>
                     {n}
@@ -139,11 +139,11 @@ export function Tracking() {
               <IcoTelefono size={20} /> Chiama la pizzeria
             </a>
             {fase < 4 ? (
-              <button type="button" className="btn btn-crema" onClick={() => spingi(ordine.id, spintaPerProssimaFase(ordine, adesso || ordine.creato))}>
+              <button type="button" className="btn btn-chiaro" onClick={() => spingi(ordine.id, spintaPerProssimaFase(ordine, adesso || ordine.creato))}>
                 Avanza (demo)
               </button>
             ) : (
-              <Link href="/" onClick={() => riordina(ordine.id)} className="btn btn-blu">
+              <Link href="/" onClick={() => riordina(ordine.id)} className="btn btn-nero">
                 <IcoRipeti size={20} /> Riordina uguale
               </Link>
             )}
@@ -155,14 +155,14 @@ export function Tracking() {
       <section className="contenitore grid gap-8 py-10 md:grid-cols-[1.2fr_1fr] md:py-14">
         <div>
           <h2 className="titolo titolo-m">Cosa c&apos;è nel cartone</h2>
-          <ul className="mt-4 divide-y-2 divide-dashed divide-black/15 border-y-2 border-[var(--color-nero)]">
+          <ul className="mt-4 divide-y divide-black/15 border-y-2 border-[var(--color-nero)]">
             {ordine.righe.map((r) => (
               <li key={r.id} className="flex justify-between gap-3 py-3">
                 <span>
                   <strong>{r.qta}×</strong> {nomeRiga(r)}
                   {r.note && <span className="block text-[0.88rem] text-[var(--color-nero-2)]">Nota: {r.note}</span>}
                 </span>
-                <span className="whitespace-nowrap">{euro(prezzoUnitario(r) * r.qta)}</span>
+                <span className="prezzo leading-normal whitespace-nowrap">{euro(prezzoUnitario(r) * r.qta)}</span>
               </li>
             ))}
           </ul>
@@ -180,8 +180,8 @@ export function Tracking() {
               </div>
             )}
             <div className="flex justify-between">
-              <dt className="titolo text-[1.1rem]">Totale</dt>
-              <dd className="titolo text-[1.4rem]">{euro(ordine.totali.totale)}</dd>
+              <dt className="titolo-s">Totale</dt>
+              <dd className="prezzo text-[1.5rem]">{euro(ordine.totali.totale)}</dd>
             </div>
             <div className="flex justify-between text-[var(--color-nero-2)]">
               <dt>Pagamento</dt>
@@ -189,11 +189,11 @@ export function Tracking() {
             </div>
           </dl>
         </div>
-        <div className="flex flex-col items-center gap-4 text-center">
-          <CoperchioCartone nome={nomePizza} className="w-[220px]" />
+        <div className="flex flex-col items-start gap-4">
+          <CoperchioCartone nome={nomePizza} className="-ml-4 w-[min(320px,86vw)] rotate-3" />
           {ordine.timbri > 0 && (
-            <Link href="/fedelta" className="rounded-[22px] bg-[var(--color-pomodoro)] px-5 py-4 font-[family-name:var(--font-titolo)] text-[1.2rem] font-bold text-[var(--color-crema)] shadow-[0_5px_0_#a8301d]">
-              +{ordine.timbri} {ordine.timbri === 1 ? "timbro" : "timbri"} sulla tessera →
+            <Link href="/fedelta" className="btn btn-giallo">
+              +{ordine.timbri} {ordine.timbri === 1 ? "timbro" : "timbri"} sulla tessera
             </Link>
           )}
         </div>

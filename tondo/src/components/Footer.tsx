@@ -2,49 +2,50 @@ import Link from "next/link";
 import { LOCALE } from "@/data/locale";
 import { Logo } from "./Logo";
 
+const LINK = [
+  ["/#menu", "Menu"],
+  ["/componi", "Componi la tua"],
+  ["/ordini", "I miei ordini"],
+  ["/fedelta", "Tessera"],
+];
+
 export function Footer() {
   return (
-    <footer data-tinta="nero" className="su-scuro bg-[var(--color-nero)] text-[var(--color-crema)]">
-      <div className="contenitore grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="su-scuro bg-[var(--color-nero)] text-[var(--color-carta)]">
+      <div className="contenitore grid gap-8 py-12 md:grid-cols-[1.3fr_1fr_1fr] md:py-14">
         <div>
-          <p className="text-[3.4rem] md:text-[4.6rem]">
-            <Logo grande />
+          <p className="text-[3.2rem] md:text-[4.4rem]">
+            <Logo chiaro />
           </p>
-          <p className="mt-3 max-w-[36ch] text-[#D8D2C8]">Pizza contemporanea, impasto a 72 ore. Asporto e consegna ad Alessandria, da martedì a domenica.</p>
+          <p className="mt-4 max-w-[34ch] text-[#d9d4c8]">
+            Pizza d&apos;asporto e a domicilio, impasto a 72 ore. Da martedì a domenica dalle 18:30.
+          </p>
         </div>
         <nav aria-label="Piè di pagina">
-          <p className="occhiello mb-3 text-[#D8D2C8]">Ordina</p>
-          <ul className="space-y-1">
-            {[
-              ["/componi", "Componi la tua"],
-              ["/#menu", "Menu"],
-              ["/ordini", "I miei ordini"],
-              ["/fedelta", "Tessera fedeltà"],
-            ].map(([h, t]) => (
+          <ul>
+            {LINK.map(([h, t]) => (
               <li key={h}>
-                <Link href={h} className="inline-flex min-h-12 min-w-12 items-center hover:underline">
+                <Link href={h} className="inline-flex min-h-11 items-center font-bold underline-offset-4 hover:underline">
                   {t}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <div>
-          <p className="occhiello mb-3 text-[#D8D2C8]">Tondo</p>
-          <p>
-            {LOCALE.indirizzo}
-            <br />
-            {LOCALE.cap} {LOCALE.citta}
-            <br />
-            <a href={LOCALE.telefonoHref} className="inline-flex min-h-12 items-center underline underline-offset-4">
-              {LOCALE.telefono}
-            </a>
-          </p>
-        </div>
+        <p className="leading-relaxed">
+          {LOCALE.indirizzo}
+          <br />
+          {LOCALE.cap} {LOCALE.citta}
+          <br />
+          <a href={LOCALE.telefonoHref} className="inline-flex min-h-11 items-center font-bold underline underline-offset-4">
+            {LOCALE.telefono}
+          </a>
+        </p>
       </div>
-      <div className="border-t border-white/15">
-        <p className="contenitore py-5 pb-24 text-[0.9rem] text-[#D8D2C8] md:pb-5 md:pl-24">
-          <strong className="text-[var(--color-crema)]">Demo realizzata da Apex Media. Attività non reale:</strong> nomi, prezzi, indirizzo e telefono sono inventati, gli ordini non arrivano a nessuno.
+      <div className="border-t border-white/20">
+        <p className="contenitore py-5 pb-24 text-[0.9rem] text-[#d9d4c8] md:pb-6 md:pl-44">
+          <strong className="text-[var(--color-carta)]">Demo realizzata da Apex Media. Attività non reale:</strong> nomi, prezzi, indirizzo e telefono sono inventati, gli ordini non
+          arrivano a nessuno.
         </p>
       </div>
     </footer>

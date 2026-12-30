@@ -165,7 +165,7 @@ export const portfolio: PortfolioItem[] = [
       "Forno Zingarelli — pizzeria dimostrativa con prenotazioni e asporto",
     shots: {
       ...shot("forno"),
-      full: { src: "/work/forno-full.webp", width: 1200, height: 5781 },
+      full: { src: "/work/forno-full.webp", width: 1200, height: 6792 },
     },
   },
   {
@@ -180,7 +180,7 @@ export const portfolio: PortfolioItem[] = [
     caption: "Vetro Bar & Club — sito dimostrativo giorno e notte",
     shots: {
       ...shot("vetro"),
-      full: { src: "/work/vetro-full.webp", width: 1200, height: 10696 },
+      full: { src: "/work/vetro-full.webp", width: 1200, height: 5987 },
     },
   },
   {
@@ -240,7 +240,7 @@ export const portfolio: PortfolioItem[] = [
       "Tondo — progetto dimostrativo con ordini online e tessera fedeltà",
     shots: {
       ...shot("tondo"),
-      full: { src: "/work/tondo-full.webp", width: 1200, height: 6842 },
+      full: { src: "/work/tondo-full.webp", width: 1200, height: 5864 },
     },
   },
   {
