@@ -14,11 +14,11 @@ ordine delle sezioni.
 | credito-cittadella | il confronto sul bancone | tabella di confronto dei prodotti | Funnel Display / Funnel Sans | notte, cinabro, zafferano (restano) | coppia, carte, chiavi, oggetti |
 | tanaro-case | la bacheca delle chiavi | scegli la tua chiave | Wix Madefor Display / Wix Madefor Text | bianco, carbone, cobalto | chiavi, facciate di case |
 | diottria | il banco di prova | volto con occhiali + lente leggera | League Spartan / Instrument Sans | crema acetato, tartaruga, ambra, celeste | volti, montature |
-| marengo | il foglio rosa | prezzo della patente B + auto e coni | Anybody (larga) / Figtree | rosa foglio rosa, asfalto, arancio cono | auto, coni, segnali, scooter |
+| marengo | il foglio rosa | prezzo della patente B + auto e coni | Bowlby One / Rubik | rosa foglio rosa, asfalto, arancio cono | auto, coni, segnali, scooter |
 | tempo-perso | sul banco, vicinissimo | orologio enorme tagliato dal bordo + i cinque orologi | Besley / Mulish | acciaio chiaro, nero, blu brunito | orologi, ingranaggi |
 | stanza-17 | un giallo | copertina gialla con disco rosso | Abril Fatface / Spectral | giallo, nero, rosso | chiave, lucchetto, lente, torcia |
 
-Font: tutti su npm come `@fontsource/<nome>` (Anybody anche `@fontsource-variable/anybody`). Si
+Font: tutti su npm come `@fontsource/<nome>`. Si
 ospitano nel sito, niente chiamate a Google Fonts. In Next.js si può usare `next/font/local` con i file
 woff2 presi dal pacchetto.
 
