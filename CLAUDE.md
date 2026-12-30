@@ -203,14 +203,19 @@ inchiostro #17120F per testo e bottoni; niente lavanda. Ritratti in `public/rita
 ## Cascina Valbrina (`cascina-valbrina/`)
 
 Demo per il portfolio: cantina inventata a Vignale Monferrato (Barbera, Grignolino, Dolcetto, Cortese,
-metodo classico; 14 ettari in 8 parcelle). Next.js 16 + Tailwind v4 + GSAP + Lenis, niente database
-(Zustand + localStorage `cascina-valbrina-demo`). Firma: mappa incisa delle parcelle generata nel codice
-(`src/lib/terreno.ts`, `components/mappa/`). Leggi `cascina-valbrina/README.md` prima di toccarlo.
-Dati SOLO in `cascina-valbrina/data/`, importi in centesimi, test con `npm test`. Font SOLO Erode e
-Switzer, icone Phosphor Light. Colori: rosso Barbera #5E1A24, tufo #C9A57A, vigna #4B5A2E, carta
-#F2EBDD, inchiostro #1C1714, oro #D9B65B solo dettagli. Gate età e "Bevi responsabilmente" obbligatori,
-disclaimer "Cantina non reale", `noindex`. Progetto Vercel `cascina-valbrina` (root directory
-`cascina-valbrina`).
+metodo classico; 14 ettari in 8 parcelle). Rifatta il 30/12/2026 come "etichette": ogni vino ha la sua tinta
+piatta e la sua bottiglia ritagliata. Apre con le sei bottiglie in fila e "Compra il vino", poi sei manifesti
+con prezzo e "Aggiungi al carrello", cassa da 6, degustazioni, mappa incisa delle parcelle (generata nel
+codice: `src/lib/terreno.ts`, `components/mappa/`, non più bloccata allo scroll), come arrivare. Next.js 16 +
+Tailwind v4 + GSAP + Lenis, niente database (Zustand + localStorage `cascina-valbrina-demo`). Leggi
+`cascina-valbrina/README.md` prima di toccarlo. Dati SOLO in `cascina-valbrina/data/`, importi in centesimi,
+test con `npm test`. Font SOLO Marcellus (titoli maiuscoli) e Switzer, icone Phosphor Light. Colori: Metodo
+classico #E7E0CC, Cortese #D9C56A, Grignolino #C8503F, Dolcetto #3B2A3A, Barbera #6B1422, Superiore #3A0D15,
+carta #F4F0E6, inchiostro #161311, verde vigna #3F5228 solo degustazioni e mappa. Ritagli in
+`public/foto/ritagli/` (`CREDITS.md`): etichette vuote, nome e annata sono testo vero (`Bottiglia.tsx`, misure
+da `scripts/misura-ritagli.py`). Bollino Demo a linguetta sul bordo sinistro. Tolti: foto nel bicchiere, Erode
+e corsivi, Stagioni, pillole. Gate età e "Bevi responsabilmente" obbligatori, disclaimer "Cantina non reale",
+`noindex`. Progetto Vercel `cascina-valbrina` (root directory `cascina-valbrina`).
 
 ## Credito Cittadella (`credito-cittadella/`)
 

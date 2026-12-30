@@ -329,7 +329,7 @@ export const portfolio: PortfolioItem[] = [
     caption: "Cascina Valbrina — progetto dimostrativo con shop e prenotazioni",
     shots: {
       ...shot("cascina"),
-      full: { src: "/work/cascina-full.webp", width: 1200, height: 10937 },
+      full: { src: "/work/cascina-full.webp", width: 1200, height: 7610 },
     },
   },
   {

@@ -32,12 +32,12 @@ export function Eventi() {
     return (
       <div className="cornice bg-carta p-8">
         <p ref={ok} tabIndex={-1} className="titolo t-m outline-none">
-          Richiesta ricevuta, <span className="corsivo">{v.nome.split(" ")[0]}.</span>
+          Richiesta ricevuta, {v.nome.split(" ")[0]}
         </p>
         <p className="mt-3">
           {tipo}, circa {v.ospiti} ospiti{v.periodo ? `, ${v.periodo}` : ""}. Codice <strong className="num">{inviata}</strong>.
         </p>
-        <p className="mt-5 rounded-md border border-rosso/40 bg-rosso/5 p-4 text-[0.9375rem]">
+        <p className="mt-5 border border-inchiostro bg-carta-2 p-4 text-[0.9375rem]">
           <strong>Demo: nessuna richiesta è stata inviata.</strong> In un sito vero arriverebbe un&apos;email alla cantina e una a te.
         </p>
       </div>

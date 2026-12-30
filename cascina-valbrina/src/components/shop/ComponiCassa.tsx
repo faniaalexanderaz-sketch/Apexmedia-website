@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { Plus, ArrowCounterClockwise } from "@phosphor-icons/react";
-import { VINI } from "@data/vini";
+import { VINI, VINI_IN_ORDINE } from "@data/vini";
 import { CASSA } from "@data/spedizioni";
 import { Bottiglia } from "../Bottiglia";
 import { CassaIllustrata } from "./CassaIllustrata";
@@ -63,8 +63,8 @@ export function ComponiCassa() {
   return (
     <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
       <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:col-span-6" aria-label="Bottiglie da mettere nella cassa">
-        {VINI.map((v) => (
-          <li key={v.slug} className="ruota flex flex-col items-center text-center">
+        {VINI_IN_ORDINE.map((v) => (
+          <li key={v.slug} className="flex flex-col items-center text-center">
             <button
               type="button"
               draggable
@@ -72,19 +72,21 @@ export function ComponiCassa() {
                 e.dataTransfer.setData("text/plain", v.slug);
                 e.dataTransfer.effectAllowed = "copy";
               }}
-              onClick={(e) => metti(v.slug, e.currentTarget.querySelector("svg"))}
+              onClick={(e) => metti(v.slug, e.currentTarget.querySelector(".bottiglia"))}
               disabled={c.mancano === 0}
-              className="flex w-full cursor-grab flex-col items-center rounded-md p-2 active:cursor-grabbing disabled:cursor-not-allowed disabled:opacity-50"
+              className="alza flex w-full cursor-grab flex-col items-center rounded-[2px] p-2 active:cursor-grabbing disabled:cursor-not-allowed disabled:opacity-50"
               aria-label={`Metti ${v.breve} ${v.annata} nella cassa, ${euro(v.prezzo)}`}
             >
-              <Bottiglia vino={v} id="cassa" className="h-40 w-auto" />
-              <span className="mt-3 font-[family-name:var(--f-titolo)] text-[1.1rem] leading-tight font-medium">
-                {v.breve} <span className="annata text-rosso">{v.annata}</span>
+              <span className="block h-48">
+                <Bottiglia vino={v} decorativa />
               </span>
-              <span className="num mt-1 text-[0.9375rem] text-inchiostro-2">{euro(v.prezzo)}</span>
+              <span className="titolo mt-3 text-[0.9375rem] leading-tight">{v.breve}</span>
+              <span className="num mt-1 text-[0.9375rem] text-inchiostro-2">
+                {v.annata} · {euro(v.prezzo)}
+              </span>
               <span className="mt-2 inline-flex min-h-9 items-center gap-1 text-[0.875rem] font-medium text-rosso">
                 <Plus size={14} weight="light" aria-hidden /> Metti nella cassa
-                {conteggio[v.slug] ? <span className="num ml-1 rounded-full bg-rosso px-1.5 text-carta">{conteggio[v.slug]}</span> : null}
+                {conteggio[v.slug] ? <span className="num ml-1 bg-rosso px-1.5 text-carta">{conteggio[v.slug]}</span> : null}
               </span>
             </button>
           </li>
@@ -106,7 +108,7 @@ export function ComponiCassa() {
               const slug = e.dataTransfer.getData("text/plain");
               if (VINI.some((v) => v.slug === slug)) metti(slug);
             }}
-            className={`rounded-lg p-3 transition-[background-color,outline-color] ${sopra ? "bg-carta-2 outline-2 outline-rosso outline-dashed" : ""}`}
+            className={`rounded-[2px] p-3 transition-[background-color,outline-color] ${sopra ? "bg-carta-2 outline-2 outline-rosso outline-dashed" : ""}`}
           >
             <CassaIllustrata pieni={pieni} onTogli={togli} />
           </div>
