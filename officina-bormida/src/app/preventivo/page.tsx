@@ -15,11 +15,10 @@ export default function PaginaPreventivo() {
     <>
       <Header cta={false} />
       <Foglio
-        codice="MOD. OB-07"
         titolo="Preventivo in 1 minuto"
         sotto="Tre passaggi: la targa, i lavori, il foglio con il prezzo da–a. Niente registrazione, niente email."
       >
-        <Suspense fallback={<p className="font-mono text-[14px]">Carico il modulo…</p>}>
+        <Suspense fallback={<p className="text-[16px]">Carico il modulo…</p>}>
           <Configuratore />
         </Suspense>
       </Foglio>

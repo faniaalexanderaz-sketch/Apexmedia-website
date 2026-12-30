@@ -19,7 +19,7 @@ import {
 } from "three";
 
 // Il dente costruito nel codice: profili ruotati (LatheGeometry), niente modelli scaricati.
-// `stato.p` va da 0 a 4 e lo scrive lo scroll; qui si legge a ogni fotogramma senza re-render.
+// `stato.p` va da 0 a 4 e lo scrive la sezione (uno strato per tocco); qui si legge a ogni fotogramma senza re-render.
 
 export type StatoDente = { p: number };
 
@@ -99,7 +99,7 @@ function Scena({ stato, etichette }: { stato: React.RefObject<StatoDente>; etich
       dentina: new MeshStandardMaterial({ color: "#E6D6B8", roughness: 0.75, transparent: true }),
       polpa: new MeshStandardMaterial({ color: "#D27F68", roughness: 0.6, transparent: true }),
       radice: new MeshStandardMaterial({ color: "#D8C9A8", roughness: 0.8, side: DoubleSide, transparent: true }),
-      metallo: new MeshStandardMaterial({ color: "#B9C2BE", roughness: 0.32, metalness: 0.55, transparent: true }),
+      metallo: new MeshStandardMaterial({ color: "#B4BECB", roughness: 0.32, metalness: 0.55, transparent: true }),
     }),
     [],
   );
@@ -228,9 +228,9 @@ export default function Dente3D({ stato, attivo }: { stato: React.RefObject<Stat
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         aria-hidden
       >
-        <hemisphereLight args={["#ffffff", "#2A5545", 1.1]} />
+        <hemisphereLight args={["#ffffff", "#3D5E85", 1.1]} />
         <directionalLight position={[-3, 4, 5]} intensity={2.1} />
-        <directionalLight position={[4, 1, -3]} intensity={0.9} color="#C9D8CC" />
+        <directionalLight position={[4, 1, -3]} intensity={0.9} color="#D6E9F8" />
         <ambientLight intensity={0.35} />
         <Scena stato={stato} etichette={etichette} />
       </Canvas>

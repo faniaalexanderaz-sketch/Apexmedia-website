@@ -77,14 +77,15 @@ toccarlo. Contenuti, prezzi e orari SOLO in `src/lib/dati.ts`. Progetto Vercel p
 ## Officina Bormida (`officina-bormida/`)
 
 Demo per il portfolio: officina meccanica e gommista inventata ad Alessandria, famiglia Ferraris dal
-1962. Stile "tavola tecnica" (griglia millimetrata, quote, esplosi SVG che si montano allo scroll).
-Tre funzioni finte in localStorage: preventivo in 1 minuto con PDF vero (`/preventivo`), prenotazione
-con .ics (`/prenota`), stato della riparazione con approvazione voce per voce (`/stato`, noindex;
-pratica di esempio OB-2412-0378 / GE482KT). Leggi `officina-bormida/README.md` prima di toccarlo.
-Contenuti e listino SOLO in `src/data/`. Font solo Archivo (asse wdth), IBM Plex Sans, IBM Plex Mono.
-Colori: giallo #FFC400 (blocchi con testo nero, mai testo giallo su chiaro), blu #1F3A5F, cemento
-#D9D6CF, carta #F1EEE6, nero #121212, rosso #C8341F solo avvisi. Progetto Vercel `officina-bormida`
-(root directory `officina-bormida`). Disclaimer "Attività non reale" obbligatorio.
+1962. Rifatta il 30/12/2026 come "cartello del gommista": apre col campo targa ("Preventivo in 1 minuto")
+e una gomma ritagliata che gira con lo scroll, listino a righe con prezzi enormi e pezzi ritagliati
+(`public/ritagli/`, Higgsfield, `CREDITS.md`). Tolti: carta millimetrata, TAV., esplosi SVG, giallo e blu,
+ombre dure. Tre funzioni finte in localStorage: preventivo con PDF vero (`/preventivo`, anche `?targa=`),
+prenotazione con .ics (`/prenota`), stato con approvazione voce per voce (`/stato`, noindex; pratica di
+esempio OB-2412-0378 / GE482KT). Leggi `officina-bormida/README.md` prima di toccarlo. Contenuti e listino
+SOLO in `src/data/`. Font: Barlow Condensed corsivo maiuscolo e Barlow (Archivo e Plex solo nel PDF). Colori:
+cemento #E7E5E0, bianco, nero gomma #141414, rosso minio #E5431A solo azioni con testo nero sopra. Classi CSS
+dentro `@layer components`. Progetto Vercel `officina-bormida`. Disclaimer "Attività non reale" obbligatorio.
 
 ## Vetro Bar & Club (`vetro-bar/`)
 
@@ -385,14 +386,16 @@ Instagram e social: non ancora collegati (servono gli account su Zernio).
 
 ## Studio Dentistico Moro & Associati (`studio-moro/`)
 
-Demo per il portfolio: studio dentistico inventato ad Alessandria (Corso Roma 41, 4 dentisti, 2 igieniste).
-Next.js 16 + Tailwind v4 + GSAP (SplitText, ScrollTrigger, Flip) + Lenis; React Three Fiber SOLO per il dente
-in sezione (`src/components/dente/`, caricato in lazy, fallback SVG). Niente database: `localStorage`
-(`studio-moro-demo`). Leggi `studio-moro/README.md` prima di toccarlo. Contenuti SOLO in `studio-moro/data/`,
-agenda e rate in `src/lib/` con test (`npm test`). Font SOLO Red Hat Display e Red Hat Text, icone solo
-Phosphor Light. Colori: bosco #0F2E25, porcellana #F4F1EC, salvia #C9D8CC, corallo #E98A6B solo azioni,
-grafite #1F2421. Vietati: prima/dopo, promesse di risultato, recensioni, sconti. Sito `noindex`.
-Progetto Vercel `studio-moro` (root directory `studio-moro`).
+Demo per il portfolio: studio dentistico inventato ad Alessandria (Corso Roma 41, 4 dentisti, 2 igieniste),
+rifatto il 30/12/2026 in stile "luce di studio": apertura con dentista ritagliata, i primi tre posti liberi veri
+da toccare e "Prenota la prima visita · 60 €"; équipe in elenco coi turni, senza volti. Next.js 16 + Tailwind v4 +
+GSAP (ScrollTrigger, Flip); dente R3F solo dal tasto "in 3D" (prima c'è la tavola SVG). Tolti Lenis, SplitText,
+foto stock, blob salvia e pillole corallo. Niente database: `localStorage` (`studio-moro-demo`). Leggi
+`studio-moro/README.md` prima di toccarlo. Contenuti SOLO in `studio-moro/data/`, agenda e rate in `src/lib/` con
+test (`npm test`). Font SOLO Hedvig Letters Serif e Sans (peso 400), icone Phosphor Light. Colori: bianco, cielo
+#D6E9F8, cielo pieno #A9CFEE, inchiostro #12233A, burro #FFDF7A solo posti liberi. Ritagli Higgsfield in
+`public/ritagli/` (`CREDITS.md`), persone sempre "Foto dimostrativa". Vietati: prima/dopo, promesse di risultato,
+recensioni, sconti. Sito `noindex`. Progetto Vercel `studio-moro` (root directory `studio-moro`).
 
 ## Ago & Carta (`ago-e-carta/`)
 
@@ -427,22 +430,24 @@ Contenuti SOLO in `src/data.js`. Font Courier Prime + Special Elite. Leggi `stan
 
 ## Diottria (`diottria/`)
 
-Demo per il portfolio, rifatta a dicembre 2026: ottica inventata ad Alessandria (Via Milano 41). "Rivista
-sfogliata in orizzontale" (ScrollTrigger pinnato + Lenis), lente di prova WebGL2 al centro (`src/lente.js`: foto
-nitide dentro, sfocate fuori; il testo resta DOM e nitido; a lente tolta il WebGL va in pausa), indice = tavola
-ottotipica, prova montature su ritratto, gioco "Quanto vedi?", prenotazione con .ics. Contenuti SOLO in
-`src/data.js`. Font Atkinson Hyperlegible + Big Shoulders Display. Leggi `diottria/README.md`. Progetto Vercel
-`apex-demo-ottica-diottria` (root `diottria`), dominio diottria.vercel.app. La lente deve restare leggera:
-calcoli solo dove servono, risoluzione max 1.5, niente letture di layout dopo le scritture.
+Demo per il portfolio, rifatta il 30/12/2026 come "banco di prova": ottica inventata ad Alessandria (Via Milano 41).
+Pagina verticale normale (tolti rivista orizzontale, Lenis, lente WebGL, suono, indice ottotipico): volti e montature
+ritagliati su campi di colore pieni, lente di prova leggera sul volto dell'apertura (due immagini e `transform`, mai
+`filter` animato), prova montature su ritratto, cinque fasce collezione, esame, lenti, gioco "Quanto vedi?",
+prenotazione con .ics. Contenuti SOLO in `src/data.js`; l'HTML lo scrive `vite.config.js` da `src/pagine.js` (si legge
+anche senza script). Font League Spartan (titoli minuscoli) + Instrument Sans. Colori: crema #F5EEDD, tartaruga
+#2C190F, ambra #E79A2B (azioni), celeste #BFE5EC. Leggi `diottria/README.md`. Progetto Vercel
+`apex-demo-ottica-diottria` (root `diottria`), dominio diottria.vercel.app.
 
 ## Autoscuola Marengo (`marengo/`)
 
-Demo per il portfolio, rifatta a dicembre 2026: autoscuola inventata ad Alessandria (Spalto Marengo 52). Dal
-16/12/2026 la home (`index.html`, `src/home.js`, `src/home.css`) è un sito "segnaletica" semplice: logo a cartello,
-segnali SVG originali (`src/segnali.js`), patenti come cartelli blu, cippi delle tappe, pannello a messaggio variabile,
-quiz e iscrizione. Alex non vuole che il sito parta in strada: la strada 3D (three.js, `strada.html`, `src/world.js`)
-resta solo come extra linkato dal footer. Contenuti SOLO in `src/data.js`. Font Overpass + Overpass Mono. Leggi
-`marengo/README.md`. Progetto Vercel `apex-demo-marengo` (root `marengo`, senza collegamento GitHub), dominio
+Demo per il portfolio: autoscuola inventata ad Alessandria (Spalto Marengo 52). Rifatta il 30/12/2026 come "il foglio
+rosa": si apre col prezzo della patente B scritto enorme (dai dati), auto ritagliata e tre coni; poi patenti e prezzi in
+una tabella sola, 7 tappe con i coni, quiz, teoria, istruttori senza volti, genitori, dove siamo, iscrizione in 5 passi
+in pagina (codice MR-AAAA-NNNN, .ics). Vite + GSAP; l'HTML delle sezioni nasce al build da `src/render.js`. Contenuti
+SOLO in `src/data.js`. Font Bowlby One + Rubik. Colori: rosa #F9C9D4 e #FDE6EB, asfalto #1B1B1E, arancio #FF5A12 solo
+azioni (testo nero). Tolti e da non rimettere: strada 3D (three.js, `strada.html`), home "segnaletica", Overpass, loader.
+Leggi `marengo/README.md`. Progetto Vercel `apex-demo-marengo` (root `marengo`, senza collegamento GitHub), dominio
 autoscuola-marengo.vercel.app.
 
 ## Solco (`solco/`)

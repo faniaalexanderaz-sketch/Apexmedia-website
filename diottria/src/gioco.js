@@ -11,7 +11,7 @@ export function initGioco({ onPrenota }) {
   const el = $('#gLettere'), box = $('#tavolaG'), input = $('#gInput'), esito = $('#gEsito');
 
   const misura = () => {
-    const scala = Math.min(1, (box.clientWidth - 32) / 640, (box.clientHeight - 60) / 190);
+    const scala = Math.min(1, (box.clientWidth - 32) / 790, (box.clientHeight - 60) / 190);
     return Math.max(11, Math.round(M[riga] * (riga < 6 ? scala : Math.max(scala, 0.7))));
   };
   function mostra(nuova) {
@@ -30,14 +30,14 @@ export function initGioco({ onPrenota }) {
       riga++;
       esito.innerHTML = `<p>Giusto, ${ok} su 5. Scendiamo di una riga.</p>`;
       if (RM) mostra(true);
-      else gsap.timeline().to(el, { filter: 'blur(10px)', opacity: 0, duration: 0.2 }).add(() => mostra(true)).fromTo(el, { filter: 'blur(14px)', opacity: 0 }, { filter: 'blur(0px)', opacity: 1, duration: 0.45, ease: 'power2.out' });
+      else gsap.timeline().to(el, { opacity: 0, scale: 1.06, duration: 0.18, ease: 'power2.in' }).add(() => mostra(true)).fromTo(el, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power3.out' });
       input.value = ''; input.focus();
       return;
     }
     const arrivato = ok >= 4 ? 10 : riga;
     esito.innerHTML = `<p>${ok >= 4 ? 'Tutte e dieci le righe. Niente male.' : `Qui ti sei fermato: le lettere erano <b>${target}</b>.`} Con questo schermo e a questa distanza leggi bene fino alla riga <b>${arrivato}/10</b>.</p>
       <p>Per sapere come vedi davvero servono la tavola vera, la luce giusta e 30 minuti.</p>
-      <div class="g-azioni"><button class="btn btn-ink" type="button" id="gPrenota">Prenota l'esame vero</button><button class="btn btn-line" type="button" id="gDaCapo">Rigioca</button></div>`;
+      <div class="g-azioni"><button class="btn btn-scuro" type="button" id="gPrenota">Prenota l'esame vero</button><button class="btn btn-line" type="button" id="gDaCapo">Rigioca</button></div>`;
     $('#gPrenota').onclick = onPrenota;
     $('#gDaCapo').onclick = () => { riga = 0; esito.innerHTML = ''; input.value = ''; mostra(true); input.focus(); };
   });

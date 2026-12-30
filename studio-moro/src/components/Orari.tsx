@@ -15,7 +15,7 @@ const RIGHE = [
 export function OrariTabella() {
   const { ora } = useStato();
   return (
-    <table className="orari num">
+    <table className="orari">
       <caption className="sr">Orari di apertura</caption>
       <tbody>
         {RIGHE.map((r) => {
@@ -24,7 +24,7 @@ export function OrariTabella() {
             <tr key={r.g} data-oggi={oggi ? "" : undefined}>
               <th scope="row">
                 {r.g}
-                {oggi && " · oggi"}
+                {oggi && <span className="oggi"> oggi</span>}
               </th>
               <td>{r.o}</td>
             </tr>

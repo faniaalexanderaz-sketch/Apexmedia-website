@@ -1,40 +1,67 @@
 # Officina Bormida (demo)
 
 Sito dimostrativo per il portfolio di Apex Media: officina meccanica e gommista **inventata** ad
-Alessandria, a conduzione familiare dal 1962. Next.js 16 (App Router) + TypeScript + Tailwind v4 +
+Alessandria, a conduzione familiare dal 1962. Rifatto il 30/12/2026 come "il cartello del gommista"
+(prima era una "tavola tecnica" con carta millimetrata ed esplosi SVG). Next.js 16 (App Router) + TypeScript + Tailwind v4 +
 GSAP/ScrollTrigger. Nessun database: preventivo, prenotazione e stato della riparazione lavorano nel
 browser (localStorage). Va su Vercel come progetto separato (root directory `officina-bormida`).
 
 Prima di toccare il codice leggi `AGENTS.md`: le guide di questa versione di Next.js sono in
 `node_modules/next/dist/docs/`.
 
+## Com'è fatto
+
+Manifesto da officina: titoli stretti in corsivo maiuscolo, prezzi enormi, pezzi fotografati a colori,
+ritagliati e grandi. Ordine della home: apertura con il campo targa ("Preventivo in 1 minuto", la targa
+porta al configuratore già scritta) e la gomma che passa sopra il titolo → listino a righe grandi con
+un pezzo ritagliato per gruppo (ogni riga apre il preventivo con quel lavoro) → "Segui la tua auto"
+(fascia nera con la pratica di esempio) → quattro stazioni → dal 1962 → auto sostitutiva → orari e
+mappa → domande → piede. Una sola azione principale: il preventivo (sul telefono resta in una barra
+in basso quando il campo targa esce dallo schermo).
+
+Movimento: la gomma rotola dentro al caricamento (CSS) e gira legata allo scroll (GSAP, solo
+rotazione, dentro `gsap.matchMedia` con "riduci movimento" rispettato). Nient'altro si muove.
+Senza JavaScript la pagina è completa e il campo targa porta comunque a `/preventivo?targa=…`.
+
 ## Dove sta cosa
 
 - `src/data/`: **tutti i contenuti**, per riadattarlo a un cliente vero.
   - `officina.ts`: indirizzo, telefono, WhatsApp, orari (`ORARI`, `FESTIVI`), note di mestiere,
-    storia, squadra, galleria (con il punto giallo `evidenza` in percentuale), FAQ, auto sostitutiva.
-  - `listino.ts`: servizi `SRV-xxx` (prezzo da/a, minuti, zone dell'auto), sintomi `DGN-xx` a 35 €.
+    storia, squadra, galleria, FAQ, auto sostitutiva, le quattro `STAZIONI` di "Come lavoriamo".
+  - `listino.ts`: servizi `SRV-xxx` (prezzo da/a, minuti, zone dell'auto), sintomi `DGN-xx` a 35 €,
+    `GRUPPI` (come sono raggruppati nella home).
   - `auto.ts`: targhe "riconosciute" della demo, marche/modelli per la scelta a mano, coefficienti
     di prezzo per classe (utilitaria = prezzo del listino esatto).
   - `pratica.ts`: fasi della riparazione e pratica di esempio `OB-2412-0378` / `GE482KT`.
-- `src/lib/`: `tempo.ts` (ora di Alessandria, badge "Aperti · chiudiamo alle…"), `preventivo.ts`
+- `src/lib/`: `tempo.ts` (ora di Alessandria, "Aperti, chiudiamo alle…"), `preventivo.ts`
   (righe, totali, sosta), `prenotazione.ts` (14 giorni lavorativi, fasce piene e auto sostitutive
   stabili con un hash, numero pratica `OB-AAMM-NNNN`, file `.ics` vero), `pdf.ts` (PDF del
-  preventivo con pdf-lib, impaginato come modulo d'officina con cartiglio), `archivio.ts` (localStorage).
-- `src/components/`: `Disegni.tsx` (tutti i disegni tecnici SVG: disco freno, filtro olio,
-  pneumatico, auto in pianta, mappa), `Esploso.tsx` (monta/smonta allo scroll e quote che si
-  disegnano), `home/` (sezioni TAV. 02–06; `Metodo.tsx` è la linea di montaggio pinnata),
-  `moduli/` (`Configuratore`, `Prenotazione`, `StatoRiparazione`, `CampoTarga`), `BadgeApex`.
-- Font per PDF e immagine social: `public/font/` (Archivo Expanded/Condensed, Plex Sans in WOFF,
-  Plex Mono in TTF perché pdf-lib non legge il suo WOFF).
-- Foto: `public/img/` (Unsplash, bianco e nero ad alto contrasto, ritagliate 4:3 in WebP).
+  preventivo con pdf-lib), `archivio.ts` (localStorage), `gsap.ts` (GSAP caricato solo quando serve).
+- `src/components/`: `home/` (una sezione per file: `Apertura`, `Listino`, `Segui`, `Metodo`, `Storia`,
+  `Sostitutiva`, `Dove`, `Domande`), `moduli/` (`Configuratore`, `Prenotazione`, `StatoRiparazione`,
+  `CampoTarga`), `Icone.tsx` (frecce e spunte in SVG: il font non le ha), `Disegni.tsx` (auto in
+  pianta e mappa), `BarraAzioni`, `BadgeApex`, `Header`, `Piede`, `Foglio` (cornice delle pagine interne).
+- `src/app/globals.css`: colori, caratteri e tutte le classi del sito. Le classi stanno dentro
+  `@layer components`: fuori da un layer batterebbero le utility di Tailwind (`hidden`, `sm:…`).
+- Ritagli: `public/ritagli/` (gomma, freno, olio e filtro, pila di gomme, chiave dinamometrica, auto).
+  Origine e prompt in `CREDITS.md`. Ombra: `.ritaglio-ombra` (drop-shadow, solo su ritagli fermi);
+  la gomma che gira ha un'ombra a terra separata (`.ombra-terra`).
+- Foto in bianco e nero: `public/img/` (Unsplash), usate solo nella storia.
+- Caratteri del sito: `src/app/fonts/` (Barlow Condensed e Barlow da `@fontsource` 5.0.14, in WOFF2).
+  `public/font/` serve al PDF (Archivo, IBM Plex: pdf-lib li incorpora) e all'immagine social (Barlow in WOFF).
 
 ## Regole
 
-- Font: solo Archivo (asse `wdth`: 125 titoli, 75 etichette), IBM Plex Sans, IBM Plex Mono.
-- Colori: giallo #FFC400 solo a blocchi con testo nero e bordo nero (giallo su carta è 1,38:1),
-  testo giallo solo su blu o nero; rosso #C8341F solo per avvisi ed errori, come testo solo su carta.
-- Vietati: gradienti, glassmorphism, emoji come icone, recensioni o stelline, foto di meccanici in posa.
-- Disclaimer "Demo realizzata da Apex Media. Attività non reale" nel piè di pagina e nel PDF.
-- `/stato` è `noindex`; le altre pagine sono indicizzabili (con sitemap).
-- "Riduci movimento": esplosi fermi e smontati, linea di montaggio in 4 colonne.
+- Font: Barlow Condensed corsivo maiuscolo per titoli e prezzi (`.t-espanso`, `.t-largo`, `.t-prezzo`),
+  Barlow per i testi. Niente monospace. Il PDF tiene Archivo e Plex.
+- Colori: cemento #E7E5E0, bianco, nero gomma #141414, rosso minio #E5431A solo per azioni e
+  blocchi, sempre con testo nero sopra (mai testo rosso su chiaro; errori in #A8200B). Niente giallo.
+- Un solo stile di bottone principale (`.btn`, rosso); `.btn-linea` e `.btn-nero` per il resto.
+- Vietati: carta millimetrata, "TAV.", quote, ombre dure, gradienti, glassmorphism, emoji come icone,
+  recensioni o stelline, numeri inventati, etichettine sopra i titoli.
+- Disclaimer "Demo realizzata da Apex Media. Attività non reale" nel piè di pagina e nel PDF; il badge
+  "Demo · Apex Media" resta, piccolo (in basso a sinistra sul telefono, a destra sul computer).
+- `/stato` è `noindex`; le altre pagine sono indicizzabili (con sitemap), come prima.
+- "Riduci movimento": la gomma è ferma.
+- Niente `npm test`: i controlli sono `npm run build`, `npx tsc --noEmit`, `npm run lint` e i tre
+  percorsi nel browser (preventivo con PDF, prenotazione con .ics, stato con approvazione).

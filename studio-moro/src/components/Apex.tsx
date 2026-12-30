@@ -53,8 +53,8 @@ export function BadgeApex() {
       {aperto && (
         <div className="apex-pannello" ref={pannello} id="apex-pannello" role="dialog" aria-label="Demo di Apex Media">
           <p>Prenotazioni online, preventivi chiari, più prime visite. Lo facciamo per il tuo studio.</p>
-          <a className="btn btn--piccolo" href="https://infoapex.eu" target="_blank" rel="noopener">
-            Scopri come su infoapex.eu
+          <a className="btn btn--chiaro btn--piccolo" href="https://infoapex.eu" target="_blank" rel="noopener">
+            Vai su infoapex.eu
           </a>
         </div>
       )}

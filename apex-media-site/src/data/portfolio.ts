@@ -209,7 +209,7 @@ export const portfolio: PortfolioItem[] = [
     caption: "Officina Bormida — progetto dimostrativo con preventivi online",
     shots: {
       ...shot("officina"),
-      full: { src: "/work/officina-full.webp", width: 1200, height: 7525 },
+      full: { src: "/work/officina-full.webp", width: 1200, height: 9000 },
     },
   },
   {
@@ -338,14 +338,14 @@ export const portfolio: PortfolioItem[] = [
     name: "Studio Dentistico Moro & Associati",
     sector:
       "Progetto dimostrativo: studio dentistico con 4 dentisti e 2 igieniste ad Alessandria",
-    work: "Sito che toglie i dubbi prima della visita: prezzi indicativi, preventivo con le rate, prossimo posto libero sempre in vista, prenotazione in 5 passi e percorso per le urgenze",
+    work: "Sito che toglie i dubbi prima della visita: i primi tre posti liberi da toccare già in apertura, prezzi indicativi con il calcolo delle rate, prenotazione in 5 passi e numero per le urgenze",
     url: "https://studio-moro.vercel.app",
     domain: "studio-moro.vercel.app",
     caption:
       "Studio Moro — progetto dimostrativo con prenotazioni e preventivo a rate",
     shots: {
       ...shot("moro"),
-      full: { src: "/work/moro-full.webp", width: 1200, height: 12052 },
+      full: { src: "/work/moro-full.webp", width: 1200, height: 8794 },
     },
   },
   {
@@ -411,14 +411,14 @@ export const portfolio: PortfolioItem[] = [
     category: "salute",
     name: "Diottria",
     sector: "Progetto dimostrativo: ottica ad Alessandria",
-    work: "Rivista da sfogliare con una lente che mette a fuoco le foto, prova delle montature, gioco della vista e prenotazione dell’esame con promemoria",
+    work: "Volti e montature ritagliati su campi di colore, una lente che mette a fuoco il volto, prova delle montature, collezioni con i prezzi, gioco della vista e prenotazione dell’esame con promemoria",
     url: "https://diottria.vercel.app",
     domain: "diottria.vercel.app",
     caption:
       "Diottria — progetto dimostrativo con prova montature e prenotazioni",
     shots: {
       ...shot("diottria"),
-      full: { src: "/work/diottria-full.webp", width: 1200, height: 7572 },
+      full: { src: "/work/diottria-full.webp", width: 1200, height: 9000 },
     },
   },
   {
@@ -426,13 +426,13 @@ export const portfolio: PortfolioItem[] = [
     category: "servizi",
     name: "Autoscuola Marengo",
     sector: "Progetto dimostrativo: autoscuola ad Alessandria",
-    work: "Si guida dentro il sito: la strada scorre con lo scroll, i cartelli sono le sezioni, il quiz è un incrocio Vero/Falso e all’arrivo c’è l’iscrizione",
+    work: "Il prezzo della patente B è la prima cosa che si legge, con l’auto e i coni davanti. Poi patenti e prezzi in una tabella sola, le sette tappe, il quiz vero o falso e il foglio d’iscrizione in cinque passi",
     url: "https://autoscuola-marengo.vercel.app",
     domain: "autoscuola-marengo.vercel.app",
     caption: "Autoscuola Marengo — progetto dimostrativo con quiz e iscrizione",
     shots: {
       ...shot("marengo"),
-      full: { src: "/work/marengo-full.webp", width: 1200, height: 4540 },
+      full: { src: "/work/marengo-full.webp", width: 1200, height: 8724 },
     },
   },
   {
