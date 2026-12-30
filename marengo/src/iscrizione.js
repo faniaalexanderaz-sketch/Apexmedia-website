@@ -151,14 +151,14 @@ function validate() {
   return true;
 }
 function confirm() {
-  const code = 'MR-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000));
+  const code = 'AR-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000));
   const list = store.get('iscrizioni', []); list.push({ code, pat: f.pat, day: f.day, slot: f.slot, at: new Date().toISOString() }); store.set('iscrizioni', list);
   const [y, m, d] = f.day.split('-'), [hh, mm] = f.slot.split(':').map(Number);
   const endM = hh * 60 + mm + 30, pad = n => String(n).padStart(2, '0');
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Autoscuola Marengo demo//IT', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
-    `UID:${code}@autoscuolamarengo.demo`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Autoscuola Ravera demo//IT', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+    `UID:${code}@autoscuolaravera.demo`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
     `DTSTART;TZID=Europe/Rome:${y}${m}${d}T${pad(hh)}${pad(mm)}00`, `DTEND;TZID=Europe/Rome:${y}${m}${d}T${pad(Math.floor(endM / 60))}${pad(endM % 60)}00`,
-    `SUMMARY:Iscrizione ${PAT_LABEL[f.pat]} - Autoscuola Marengo (demo)`, `LOCATION:${SCUOLA.via}\\, ${SCUOLA.cap}`,
+    `SUMMARY:Iscrizione ${PAT_LABEL[f.pat]} - ${SCUOLA.nome} (demo)`, `LOCATION:${SCUOLA.via}\\, ${SCUOLA.cap}`,
     `DESCRIPTION:Codice pratica ${code}. Porta: ${PORTARE.join('\\, ')}. Demo: nessuna iscrizione è stata inviata.`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
   $('.isc-foot', dlg).hidden = true; $('.isc-steps', dlg).hidden = true;
@@ -169,7 +169,7 @@ function confirm() {
       <div class="ticket"><p class="tk-k">Codice pratica</p><p class="tk-c">${code}</p>
         <p><b>${esc(f.nome)}</b>, ${PAT_LABEL[f.pat]}, teoria ${esc(f.fascia.toLowerCase())}</p>
         <p>Ti aspettiamo ${dayLong(f.day)}, ore ${f.slot}, in ${SCUOLA.via}.</p></div>
-      <div class="done-cta"><a class="btn btn-vai" href="${url}" download="autoscuola-marengo-${code}.ics">Aggiungi al calendario (.ics)</a>
+      <div class="done-cta"><a class="btn btn-vai" href="${url}" download="autoscuola-ravera-${code}.ics">Aggiungi al calendario (.ics)</a>
       <button type="button" class="btn btn-linea isc-nuovo">Compila un altro foglio</button></div>
       <div class="porta"><h4>Cosa portare</h4><ul class="portare">${PORTARE.map(p => `<li>${p}</li>`).join('')}</ul></div>
       <p class="demo-n">Demo: nessun dato inviato. L'iscrizione esiste solo in questo browser.</p></div>`;

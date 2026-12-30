@@ -1,4 +1,4 @@
-# Crediti immagini · Autoscuola Marengo
+# Crediti immagini · Autoscuola Ravera
 
 Rifacimento "foglio rosa" del 30/12/2026. Tutte le immagini sono generate: non ritraggono persone, veicoli o
 luoghi reali. Nessun marchio: auto, scooter, casco e chiave sono modelli generici senza stemmi, le targhe sono vuote.

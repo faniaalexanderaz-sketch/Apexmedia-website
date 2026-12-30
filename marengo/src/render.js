@@ -1,4 +1,4 @@
-/* Autoscuola Marengo · le sezioni in HTML, scritte a partire da data.js.
+/* Autoscuola Ravera · le sezioni in HTML, scritte a partire da data.js.
    Girano al build (vite.config.js le mette dentro index.html): così la pagina si legge tutta
    anche se lo script non parte, e i numeri vengono da un posto solo. */
 import { SCUOLA, PATENTI, PATENTI_NOTA, TAPPE, TEORIA, ISTRUTTORI, GENITORI, PORTARE, QUIZ, DOMANDE, APEX, esc } from './data.js';
@@ -13,14 +13,21 @@ const nb = s => String(s).replace(/(\d) €/g, '$1&nbsp;€');
 
 /* Cono disegnato (logo e segnaposto piccoli): forma semplice, niente marchi. */
 export const CONO = `<svg class="cono-svg" viewBox="0 0 40 44" aria-hidden="true" focusable="false"><path d="M17 3h6l9.5 32h-25z" fill="#FF5A12"/><path d="M13.2 17h13.6l2.4 8H10.8z" fill="#fff"/><rect x="2" y="35" width="36" height="6" rx="1.5" fill="#1B1B1E"/></svg>`;
-export const LOGO = `${CONO}<span class="logo-t"><small>Autoscuola</small><b>Marengo</b></span>`;
+/* Il nome in due pezzi: "Autoscuola" + cognome */
+const [NOME_1, ...NOME_2] = SCUOLA.nome.split(' ');
+const COGNOME = NOME_2.join(' ');
+/* In alto solo il simbolo (il nome è il titolo grande, subito sotto); nel piede il logo intero. */
+export const SIMBOLO = CONO;
+export const LOGO = `${CONO}<span class="logo-t"><small>${NOME_1}</small><b>${COGNOME}</b></span>`;
 
 const img = (n, w, h, alt, extra = '') => `<img src="assets/img/${n}.webp" width="${w}" height="${h}" alt="${alt}" ${extra}>`;
 
-/* ---------- apertura: il prezzo della B ---------- */
+/* ---------- apertura: il nome, poi il prezzo della B ---------- */
 export const apertura = () => `
     <div class="ap-t">
-      <h1 id="h1"><span class="ap-cosa">Patente B ad Alessandria</span> <span class="ap-da">${prima(B.prezzo).toLowerCase()}</span> <span class="ap-prezzo">${PREZZO_B}<span class="eur">&nbsp;€</span></span></h1>
+      <h1 id="h1">${NOME_1} <span>${COGNOME}</span></h1>
+      <p class="ap-cosa">${SCUOLA.cosa} in ${SCUOLA.via} ad ${SCUOLA.citta}</p>
+      <p class="ap-b"><span class="ap-da">${B.nome}, ${prima(B.prezzo).toLowerCase()}</span> <span class="ap-prezzo">${PREZZO_B}<span class="eur">&nbsp;€</span></span></p>
       <dl class="modulo ap-dentro">
         ${B.righe.map(r => `<div><dt>${r[0]}</dt><dd>${nb(r[1])}</dd></div>`).join('')}
         <div><dt>Pagamento</dt><dd>3 rate senza interessi</dd></div>
@@ -118,6 +125,8 @@ export const piede = () => `
 /* Tutti i segnaposto di index.html: <!--@nome--> */
 export const PEZZI = {
   logo: () => LOGO,
+  simbolo: () => SIMBOLO,
+  nome: () => SCUOLA.nome,
   apertura, patenti, tappe, quizFermo, quizSotto, settimana, teoriaIntro, teoriaOra, istruttori, genitori,
   mappa: () => MAPPA, dove, segreteriaBreve, portare, iscrizioneFerma, piede,
   prezzoB: () => PREZZO_B,

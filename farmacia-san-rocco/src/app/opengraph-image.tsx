@@ -1,36 +1,52 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Farmacia San Rocco, Alessandria: pressione, analisi rapide e consigli veri. Sotto casa.";
+export const alt = "Farmacia Bovone, Via San Rocco 18 ad Alessandria: negozio online, ritiro in 2 ore.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const Q = ({ c }: { c: string }) => <div style={{ width: 52, height: 52, background: c }} />;
+// La croce a led: nove puntini accesi su una griglia 3×3 (senza gli angoli), ripetuta più fitta.
+const LATO = 9;
+const acceso = (x: number, y: number) => (x >= 3 && x < 6) || (y >= 3 && y < 6);
 
 export default function Og() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "#FAF6EF", fontFamily: "serif" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "#0A8F4E", fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, width: 800 }}>
-          <div style={{ fontSize: 26, letterSpacing: 4, color: "#2F5D50", textTransform: "uppercase" }}>
-            Farmacia San Rocco · Alessandria
+          <div style={{ fontSize: 28, fontWeight: 700, color: "#FFFFFF" }}>Alessandria · Via San Rocco 18</div>
+          <div style={{ fontSize: 132, fontWeight: 800, lineHeight: 0.95, letterSpacing: -3, color: "#FFFFFF", display: "flex" }}>
+            Farmacia Bovone
           </div>
-          <div style={{ fontSize: 76, lineHeight: 1, color: "#1C1C1A", display: "flex", flexDirection: "column" }}>
-            <span>Pressione, analisi rapide e consigli veri.</span>
-            <span style={{ color: "#2F5D50", fontStyle: "italic" }}>Sotto casa.</span>
-          </div>
-          <div style={{ display: "flex", fontSize: 26, color: "#1C1C1A" }}>
-            <span style={{ background: "#E8735A", padding: "12px 24px", borderRadius: 40 }}>Prenota un servizio</span>
+          <div style={{ display: "flex", fontSize: 28, fontWeight: 700, color: "#14201A" }}>
+            <span style={{ background: "#FFE566", padding: "14px 26px", borderRadius: 12 }}>Ordini online, ritiro gratis in 2 ore</span>
           </div>
         </div>
-        <div style={{ flex: 1, background: "#2F5D50", display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 8, alignItems: "center" }}>
-            <Q c="#F4D58D" />
-            <div style={{ display: "flex", gap: 8 }}>
-              <Q c="#E8735A" />
-              <Q c="#FAF6EF" />
-              <Q c="#F4D58D" />
-            </div>
-            <Q c="#F4D58D" />
+        <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 6,
+              padding: 26,
+              borderRadius: 34,
+              background: "#04281A",
+            }}
+          >
+            {Array.from({ length: LATO }, (_, y) => (
+              <div key={y} style={{ display: "flex", gap: 6 }}>
+                {Array.from({ length: LATO }, (_, x) => (
+                  <div
+                    key={x}
+                    style={{
+                      width: 24,
+                      height: 24,
+                      borderRadius: 12,
+                      background: acceso(x, y) ? "#6DFFA8" : "#0B3B27",
+                    }}
+                  />
+                ))}
+              </div>
+            ))}
           </div>
         </div>
       </div>

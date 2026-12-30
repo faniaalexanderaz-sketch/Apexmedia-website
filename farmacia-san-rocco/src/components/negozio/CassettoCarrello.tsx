@@ -219,7 +219,7 @@ export function CassettoCarrello() {
               <p className="passo-aiuto">
                 Aggiungi quello che ti serve: lo prepariamo noi e lo ritiri in farmacia, oppure arriva a casa.
               </p>
-              <Link href="/negozio" className="btn btn-corallo" onClick={chiudi}>
+              <Link href="/negozio" className="btn btn-primo" onClick={chiudi}>
                 Vai al negozio
               </Link>
             </div>
@@ -234,7 +234,7 @@ export function CassettoCarrello() {
               <ul className="righe">
                 {carrello.righe.map((r) => (
                   <li key={r.slug} className="riga-carrello">
-                    <div className="riga-foto" style={{ background: "var(--crema-2)" }}>
+                    <div className="riga-foto">
                       <Confezione forma={r.p.forma} colore={coloreDi(r.p)} etichetta={r.p.etichetta} />
                     </div>
                     <div className="riga-testo">
@@ -254,7 +254,7 @@ export function CassettoCarrello() {
                 <p className="risparmio">Con le offerte risparmi {euro(carrello.risparmio)}.</p>
               )}
               <div className="cassetto-azioni">
-                <button type="button" className="btn btn-corallo btn-pieno" onClick={() => vai(2)}>
+                <button type="button" className="btn btn-primo btn-pieno" onClick={() => vai(2)}>
                   Vai alla cassa · {euro(carrello.subtotale)}
                 </button>
               </div>
@@ -352,7 +352,7 @@ export function CassettoCarrello() {
                 {errore("privacy")}
               </div>
               <div className="cassetto-azioni">
-                <button type="button" className="btn btn-corallo btn-pieno" onClick={avantiDaConsegna}>
+                <button type="button" className="btn btn-primo btn-pieno" onClick={avantiDaConsegna}>
                   Continua
                 </button>
               </div>
@@ -411,7 +411,7 @@ export function CassettoCarrello() {
               <div className="cassetto-azioni">
                 <button
                   type="button"
-                  className="btn btn-corallo btn-pieno"
+                  className="btn btn-primo btn-pieno"
                   onClick={conferma}
                   disabled={invio}
                   aria-busy={invio}
@@ -430,7 +430,7 @@ export function CassettoCarrello() {
 
           {passo === 4 && ordine && (
             <div className="conferma">
-              <Croce size={56} colori={["#F4D58D", "#2F5D50", "#E8735A", "#2F5D50", "#F4D58D"]} />
+              <Croce size={56} />
               <h2 className="passo-titolo" ref={titolo} tabIndex={-1}>
                 Grazie{ordine.nome ? `, ${ordine.nome}` : ""}. Abbiamo ricevuto il tuo ordine.
               </h2>
@@ -448,7 +448,7 @@ export function CassettoCarrello() {
                 {ordine.modo === "ritiro" ? "al ritiro" : "al corriere"}.
               </p>
               <div className="cassetto-azioni">
-                <button type="button" className="btn btn-inchiostro btn-pieno" onClick={chiudi}>
+                <button type="button" className="btn btn-scuro btn-pieno" onClick={chiudi}>
                   Continua gli acquisti
                 </button>
               </div>

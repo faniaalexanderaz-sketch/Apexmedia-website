@@ -45,18 +45,21 @@ furba"), Fuori Scala 700 € o 50 € + 12 × 65 €; prezzi finali, mai "+ IVA"
 `nolo_richieste` + email con Resend. Niente numeri, recensioni o clienti inventati; niente volti generati
 finché non c'è la foto di Alex. Le immagini dell'hero le ha mandate Alex (`public/img/`).
 
-## Farmacia San Rocco (`farmacia-san-rocco/`)
+## Farmacia Bovone (`farmacia-san-rocco/`)
 
-Sito dimostrativo per il portfolio Apex Media: e-commerce di una farmacia di quartiere inventata ad
-Alessandria (home da negozio con card colorate, catalogo, scheda prodotto, carrello e cassa finta; più
-servizi prenotabili). Next.js 16 + GSAP, niente database (carrello in localStorage, ordine e prenotazione
-finti, file .ics vero). Prodotti in `src/lib/negozio.ts`, tutti "Linea San Rocco" con confezioni disegnate
-in SVG: niente marchi reali, niente recensioni o stelline inventate, online solo prodotti senza ricetta.
-Online su farmacia-san-rocco.vercel.app, nel portfolio di infoapex.eu come progetto dimostrativo. Leggi
-`farmacia-san-rocco/README.md` prima di toccarlo. Colori: salvia #2F5D50, corallo #E8735A (solo azioni,
-testo inchiostro sopra), burro #F4D58D, crema #FAF6EF, inchiostro #1C1C1A. Fraunces + Instrument Sans
-ritagliati in `src/app/fonts/`. Contenuti tutti in `src/lib/dati.ts`. Sito `noindex` (attività finta).
-Progetto Vercel `farmacia-san-rocco` (root directory `farmacia-san-rocco`).
+Sito dimostrativo per il portfolio Apex Media: e-commerce di una farmacia di quartiere inventata ad Alessandria
+(Via San Rocco 18; titolare Dott. Carlo Bovone). Fino al 30/12/2026 si chiamava "Farmacia San Rocco": cartella,
+progetto Vercel, slug `farmacia`, chiave `sr-carrello` e codici `SR-` restano quelli. Catalogo, scheda prodotto,
+carrello e cassa finta, servizi prenotabili; Next.js 16 + GSAP, niente database (localStorage, .ics vero). Rifatto
+il 30/12/2026 come "il banco della farmacia": apertura verde col nome grande, ricerca e confezioni ed erbe
+ritagliate sul bordo, reparti a scaffale, firma = croce a led che scrive APERTA/CHIUSA (`Insegna.tsx`). Titoli di
+sezione corti e normali ("Reparti", "Dove siamo"), niente slogan. Prodotti in `src/lib/negozio.ts`, tutti "Linea
+Bovone" (confezioni SVG): niente marchi reali, recensioni o stelline, niente viola, online solo prodotti senza
+ricetta. Leggi `farmacia-san-rocco/README.md` prima di toccarlo. Colori: verde croce #0A8F4E (sopra solo bianco
+grande), verde azione #07793F, verde scuro #06402B, limone #FFE566, rosa #FFC9D6, cielo #C9E8FF, pomodoro #F2452D
+solo prezzi scontati, inchiostro #14201A. Gabarito + Albert Sans in `src/app/fonts/` (tolti Fraunces e Instrument
+Sans). Ritagli Higgsfield in `public/ritagli/` (`CREDITS.md`). Contenuti in `src/lib/dati.ts`. Sito `noindex`,
+indirizzo previsto farmacia-bovone.vercel.app. Progetto Vercel `farmacia-san-rocco` (root `farmacia-san-rocco`).
 
 ## AURUM NOIR (`aurum-noir/`)
 
@@ -136,8 +139,11 @@ Demo per il portfolio: palestra boutique inventata ad Alessandria che mostra un 
 Niente database: Zustand + localStorage (`kinetica-demo`) seminato da `src/data/seed.ts`; i
 componenti passano SEMPRE da `src/lib/repo/` (pronto per Vercel Postgres). Leggi
 `kinetica/README.md` prima di toccarlo. Colori: cobalto #2340D9, arancio #FF5B1F (solo azioni e
-stati, testo grafite sopra), cipria #F2C4CE, gesso #F7F7F2, grafite #16181D. Font SOLO Syne e
-General Sans (cifre tabellari da `GeneralSansNum-*`, classe `.num`). Prezzi, corsi, orari e trainer
+stati, testo grafite sopra), cipria #F2C4CE (non sulla home), gesso #F7F7F2, grafite #16181D. Font di area e
+gestionale: Syne e General Sans (cifre tabellari da `GeneralSansNum-*`, classe `.num`). Home rifatta il 30/12/2026
+come campagna sportiva + tabellone: Kanit corsivo pesante + General Sans, atleti ritagliati che escono dai campi
+di colore (`public/atleti/`), stile SOLO in `src/app/sito.css` dentro `.sito`; "oggi" si calcola dopo il montaggio
+(`montato.ts`) per non far tornare l'errore React #418. Prezzi, corsi, orari e trainer
 in `src/data/catalogo.ts`. WhatsApp senza numero per i contatti finti. Vietati: frasi da palestra
 generiche, recensioni o stelline, gradienti viola-blu, glassmorphism. Progetto Vercel `kinetica`
 (root directory `kinetica`), online su kinetica-demo.vercel.app, nel portfolio di infoapex.eu come slug
@@ -474,16 +480,17 @@ anche senza script). Font League Spartan (titoli minuscoli) + Instrument Sans. C
 #2C190F, ambra #E79A2B (azioni), celeste #BFE5EC. Leggi `diottria/README.md`. Progetto Vercel
 `apex-demo-ottica-diottria` (root `diottria`), dominio diottria.vercel.app.
 
-## Autoscuola Marengo (`marengo/`)
+## Autoscuola Ravera (`marengo/`)
 
-Demo per il portfolio: autoscuola inventata ad Alessandria (Spalto Marengo 52). Rifatta il 30/12/2026 come "il foglio
-rosa": si apre col prezzo della patente B scritto enorme (dai dati), auto ritagliata e tre coni; poi patenti e prezzi in
-una tabella sola, 7 tappe con i coni, quiz, teoria, istruttori senza volti, genitori, dove siamo, iscrizione in 5 passi
-in pagina (codice MR-AAAA-NNNN, .ics). Vite + GSAP; l'HTML delle sezioni nasce al build da `src/render.js`. Contenuti
-SOLO in `src/data.js`. Font Bowlby One + Rubik. Colori: rosa #F9C9D4 e #FDE6EB, asfalto #1B1B1E, arancio #FF5A12 solo
-azioni (testo nero). Tolti e da non rimettere: strada 3D (three.js, `strada.html`), home "segnaletica", Overpass, loader.
-Leggi `marengo/README.md`. Progetto Vercel `apex-demo-marengo` (root `marengo`, senza collegamento GitHub), dominio
-autoscuola-marengo.vercel.app.
+Demo per il portfolio: autoscuola inventata ad Alessandria (Spalto Marengo 52, titolare Gianni Ravera; fino al 30/12/2026
+si chiamava Autoscuola Marengo: cartella, slug e progetto Vercel tengono il nome vecchio). Rifatta come "il foglio rosa":
+il titolo è il nome, accanto il prezzo della patente B enorme (dai dati), auto ritagliata e tre coni; poi patenti e prezzi
+in una tabella sola, 7 tappe con i coni, quiz, teoria, istruttori senza volti, genitori, dove siamo, iscrizione in 5 passi
+in pagina (codice AR-AAAA-NNNN, .ics). Titoli di sezione corti ("Le tappe", "Quiz", "Istruttori"). Vite + GSAP; l'HTML
+nasce al build da `src/render.js`. Contenuti SOLO in `src/data.js`. Font Bowlby One + Rubik. Colori: rosa #F9C9D4 e
+#FDE6EB, asfalto #1B1B1E, arancio #FF5A12 solo azioni (testo nero). Tolti e da non rimettere: strada 3D (three.js),
+home "segnaletica", Overpass, loader. Leggi `marengo/README.md`. Progetto Vercel `apex-demo-marengo` (root `marengo`,
+senza collegamento GitHub), dominio autoscuola-ravera.vercel.app.
 
 ## Solco (`solco/`)
 

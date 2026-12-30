@@ -1,0 +1,1183 @@
+/* ============ Home pubblica di Kinetica ============
+   Campagna sportiva: campi di colore tagliati in diagonale, Kanit corsivo pesante, atleti
+   ritagliati che escono dai campi. Tutto sta dentro .sito: area clienti e gestionale non lo vedono. */
+
+.sito {
+  --font-display: var(--f-kanit), "Arial Black", sans-serif;
+  --radius-s: 0px;
+  --radius-m: 0px;
+  --radius-l: 0px;
+  --cielo: #b9c6ff;
+  --bordo: clamp(20px, 5.5vw, 88px);
+  overflow-x: clip;
+  font-size: 1.0625rem;
+  background: var(--color-gesso);
+}
+.sito img {
+  display: block;
+}
+/* I collegamenti del menu si fermano col bordo della sezione sotto la testata. */
+.sito section[id] {
+  scroll-margin-top: -30px;
+}
+.sito .btn {
+  border-radius: 0;
+}
+.sito .finestra {
+  height: fit-content;
+}
+
+/* ---------- Titoli ---------- */
+.urlo,
+.grido {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 0.82;
+  margin: 0;
+}
+.grido {
+  font-size: clamp(3.6rem, 17.5vw, 9.5rem);
+}
+
+/* ---------- Tasto ---------- */
+.sito .tasto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 1.5rem;
+  background: var(--color-arancio);
+  color: var(--color-grafite);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1;
+  white-space: nowrap;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  transition: transform 0.15s var(--ease-scatto), background-color 0.15s;
+}
+.sito .tasto:hover {
+  background: #ff7a47;
+}
+.sito .tasto:active {
+  transform: scale(0.97);
+}
+.sito .tasto-grande {
+  min-height: 60px;
+  font-size: 1.3rem;
+}
+/* Il taglio obliquo mangia il contorno: il fuoco si vede dentro il tasto. */
+.sito .tasto:focus-visible {
+  outline: 3px solid var(--color-grafite);
+  outline-offset: -7px;
+}
+
+/* ---------- Testata ---------- */
+.testata {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--color-cobalto);
+  color: var(--color-gesso);
+}
+.testata-dentro {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 60px;
+  padding: 0 calc(var(--bordo) - 8px) 0 var(--bordo);
+}
+.testata-logo {
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.logo-sito {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22em;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 1.6rem;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.logo-sito svg {
+  height: 0.62em;
+  width: auto;
+}
+.testata-voci,
+.testata-accedi {
+  display: none;
+}
+.testata-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sito .tasto-testata {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  font-size: 1rem;
+  transition: opacity 0.2s, transform 0.2s var(--ease-scatto);
+}
+.sito .tasto-testata.nascosto {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+}
+.testata :focus-visible,
+.apertura-campo a:focus-visible,
+.corsi :focus-visible {
+  outline-color: var(--color-gesso);
+}
+.menu-telefono {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: grid;
+  padding: 0.5rem var(--bordo) 1.75rem;
+  background: var(--color-cobalto);
+}
+.menu-telefono a {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* ---------- Apertura ---------- */
+.apertura {
+  position: relative;
+}
+.apertura-campo {
+  position: relative;
+  z-index: 1;
+  padding: 18px var(--bordo) 0;
+  min-height: 512px;
+  color: var(--color-gesso);
+}
+.apertura-campo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-cobalto);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 34px), 0 100%);
+}
+.urlo {
+  font-size: clamp(3.9rem, 19.6vw, 6.5rem);
+}
+.apertura-testo {
+  position: relative;
+  z-index: 2;
+  width: 54%;
+  margin-top: 1.1rem;
+  line-height: 1.38;
+}
+.apertura-prezzo {
+  margin-top: 0.8rem;
+  line-height: 1.25;
+}
+.apertura-prezzo strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 2.5rem;
+  line-height: 1;
+}
+.apertura-testo .tasto {
+  margin-top: 1rem;
+}
+.apertura-nota {
+  margin-top: 0.6rem;
+  font-size: 1rem;
+}
+.atleta-salto {
+  position: absolute;
+  right: -4%;
+  bottom: -46px;
+  width: 53%;
+  max-width: 290px;
+  animation: salta 0.75s cubic-bezier(0.18, 0.9, 0.25, 1.08) both;
+}
+.atleta-salto img {
+  width: 100%;
+  height: auto;
+}
+@keyframes salta {
+  from {
+    transform: translateY(90px) rotate(5deg);
+  }
+}
+
+/* ---------- Oggi in sala ---------- */
+.oggi {
+  padding: 1.1rem var(--bordo) 3rem;
+}
+.oggi-testa h2 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 0.7rem;
+}
+.oggi-piede {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: row-reverse;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--color-grafite);
+}
+.oggi-piede > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  font-size: 1rem;
+}
+.oggi-righe em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--color-grafite);
+}
+.oggi-righe a {
+  display: grid;
+  grid-template-columns: 5.7rem 1fr auto;
+  align-items: center;
+  min-height: 64px;
+  border-top: 2px solid var(--color-grafite);
+  line-height: 1.15;
+}
+.oggi-ora,
+.tab-ora {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.oggi-righe small {
+  display: block;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  color: var(--color-grafite-2);
+}
+.oggi-corso b {
+  font-weight: 600;
+  font-size: 1.12rem;
+}
+.oggi-posti {
+  font-weight: 600;
+}
+.oggi-posti.pochi {
+  color: var(--color-arancio-scuro);
+}
+.sito .badge-apex {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  z-index: 3;
+}
+.sito .badge-apex > div {
+  position: absolute;
+  bottom: 100%;
+}
+.sito .badge-apex .btn {
+  border-radius: 0;
+  min-height: 44px;
+}
+
+/* ---------- Orari: il tabellone ---------- */
+.orari {
+  background: var(--color-grafite);
+  color: var(--color-gesso);
+}
+.orari-dentro {
+  padding: 3.5rem var(--bordo) 3.5rem;
+}
+.orari-comandi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 1.75rem;
+}
+.settimane {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.settimane button,
+.giorni button {
+  min-height: 48px;
+  border: 1.5px solid #5b5f69;
+  font-weight: 600;
+  cursor: pointer;
+}
+.settimane button + button {
+  border-left: 0;
+}
+.settimane button[aria-pressed="true"],
+.giorni button[aria-pressed="true"] {
+  background: var(--color-gesso);
+  border-color: var(--color-gesso);
+  color: var(--color-grafite);
+}
+.orari select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 0.75rem;
+  background: var(--color-grafite);
+  border: 1.5px solid #5b5f69;
+  color: inherit;
+  font-size: 1rem;
+}
+.giorni {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin-top: 8px;
+}
+.giorni button {
+  padding: 6px 0 7px;
+  font-size: 0.95rem;
+  line-height: 1.1;
+}
+.giorni button + button {
+  margin-left: -1.5px;
+}
+.giorni b {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.35rem;
+}
+.colonna {
+  display: none;
+}
+.colonna.attiva {
+  display: block;
+}
+.colonna h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.tabellone ul {
+  perspective: 900px;
+}
+.tabellone.scatta li {
+  transform-origin: 50% 0;
+  animation: scatta 0.32s var(--ease-scatto) backwards;
+}
+@keyframes scatta {
+  from {
+    transform: rotateX(-88deg);
+  }
+}
+.tabellone li > button {
+  display: grid;
+  grid-template-columns: 5.7rem 1fr auto;
+  grid-template-areas: "ora corso posti" "ora chi tacche";
+  align-items: center;
+  row-gap: 3px;
+  width: 100%;
+  min-height: 74px;
+  padding: 10px 0;
+  border-bottom: 1px solid #44474f;
+  text-align: left;
+  line-height: 1.15;
+  cursor: pointer;
+}
+.tab-ora {
+  grid-area: ora;
+}
+.tab-corso {
+  grid-area: corso;
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+.tab-chi {
+  grid-area: chi;
+  font-size: 0.95rem;
+  color: #c3c5cb;
+}
+.tab-posti {
+  grid-area: posti;
+  text-align: right;
+  font-weight: 600;
+}
+.tab-posti.pochi {
+  color: #ff7a47;
+}
+.tacche {
+  grid-area: tacche;
+  display: inline-flex;
+  gap: 2px;
+}
+.tacche i {
+  width: 4px;
+  height: 13px;
+  background: currentColor;
+  opacity: 0.28;
+  transform: skewX(-14deg);
+}
+.tacche .preso {
+  opacity: 1;
+}
+.tabellone .passata {
+  color: #9a9da6;
+}
+.tabellone .passata .tab-chi {
+  color: inherit;
+}
+.tabellone .vuoto {
+  padding: 1.25rem 0;
+  color: #c3c5cb;
+}
+.orari-nota {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  font-size: 1rem;
+  color: #c3c5cb;
+}
+.finestra-posti {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--color-gesso);
+}
+.finestra-posti .tacche i {
+  width: 6px;
+  height: 26px;
+  background: var(--color-cobalto);
+}
+
+/* ---------- Prezzi ---------- */
+.prezzi {
+  position: relative;
+  padding: 3.5rem var(--bordo) 4rem;
+}
+.prezzi-testa {
+  width: 62%;
+  min-height: 290px;
+}
+.prezzi .grido {
+  font-size: clamp(3.3rem, 15.6vw, 9.5rem);
+}
+.prezzi-testa p {
+  width: 82%;
+  margin-top: 3rem;
+  line-height: 1.4;
+}
+.prezzi-foto {
+  position: absolute;
+  right: 0;
+  top: 3.2rem;
+  width: 44%;
+  max-width: 250px;
+}
+.prezzi-riquadro {
+  position: absolute;
+  inset: 22% 0 6% 40%;
+  background: var(--color-cobalto);
+  clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%);
+}
+.prezzi-foto img {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+.prezzi-foto .ombra {
+  position: absolute;
+  inset: 0;
+}
+.listino {
+  margin-top: 2rem;
+}
+.listino li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1rem;
+  align-items: end;
+  padding: 1rem 0 1.05rem;
+  border-top: 2px solid var(--color-grafite);
+}
+.listino h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1;
+  align-self: center;
+}
+.listino-prezzo {
+  text-align: right;
+  line-height: 1.1;
+}
+.listino-prezzo strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 3rem;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.listino-prezzo span {
+  font-size: 1rem;
+}
+.listino-dettaglio {
+  grid-column: 1 / -1;
+  margin-top: 0.4rem;
+  color: var(--color-grafite-2);
+  line-height: 1.4;
+}
+.listino .scelto {
+  margin: 0 calc(var(--bordo) * -1);
+  padding-inline: var(--bordo);
+  background: var(--color-grafite);
+  color: var(--color-gesso);
+}
+.listino .scelto .listino-dettaglio {
+  color: inherit;
+}
+.listino .scelto + li {
+  border-top: 0;
+}
+
+/* ---------- Corsi ---------- */
+.corsi {
+  background: var(--color-cobalto);
+  color: var(--color-gesso);
+  clip-path: polygon(0 30px, 100% 0, 100% 100%, 0 100%);
+}
+.corsi-dentro {
+  position: relative;
+  padding: 5rem var(--bordo) 0;
+}
+.corsi-foto {
+  margin: -0.4rem calc(var(--bordo) * -1) 0 -14%;
+}
+.corsi-foto img {
+  width: 100%;
+  height: auto;
+}
+.corsi-elenco {
+  position: relative;
+  margin: 0 calc(var(--bordo) * -1);
+  padding: 0.75rem var(--bordo) 3.5rem;
+  background: var(--color-cobalto);
+}
+.corsi-elenco li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  column-gap: 1rem;
+  padding: 1.05rem 0;
+}
+.corsi-elenco li + li {
+  border-top: 1px solid rgb(247 247 242 / 0.4);
+}
+.corsi-elenco h3,
+.corsi-durata {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 1.6rem;
+  line-height: 1.05;
+}
+.corsi-testo {
+  grid-column: 1 / -1;
+  margin-top: 0.35rem;
+  line-height: 1.42;
+}
+
+/* ---------- Trainer ---------- */
+.trainer {
+  padding: 4rem 0 4rem;
+}
+.trainer .grido {
+  padding: 0 var(--bordo);
+  font-size: clamp(2.7rem, 12.6vw, 8.5rem);
+}
+.schieramento {
+  position: relative;
+  height: 62vw;
+  max-height: 640px;
+  margin-top: 1.5rem;
+  overflow: hidden;
+}
+.schieramento::before {
+  content: "";
+  position: absolute;
+  inset: 38% 0 0;
+  background: var(--cielo);
+  clip-path: polygon(0 26px, 100% 0, 100% 100%, 0 100%);
+}
+.schieramento img {
+  position: absolute;
+  bottom: -14%;
+  height: 100%;
+  width: auto;
+  max-width: none;
+}
+.schieramento .in-giulia {
+  left: -3%;
+  z-index: 1;
+}
+.schieramento .in-marco {
+  left: 29%;
+  height: 112%;
+  z-index: 2;
+}
+.schieramento .in-sara {
+  right: 0;
+  height: 96%;
+}
+.trainer-schede {
+  display: grid;
+  gap: 1.6rem;
+  padding: 1.75rem var(--bordo) 0;
+  line-height: 1.42;
+}
+.trainer-schede h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.trainer-cosa {
+  margin-top: 0.3rem;
+  font-weight: 600;
+  color: var(--color-cobalto);
+}
+.trainer-titoli {
+  margin-top: 0.3rem;
+  font-size: 1rem;
+  color: var(--color-grafite-2);
+}
+
+/* ---------- Prova gratuita ---------- */
+.prova {
+  background: var(--color-arancio);
+  clip-path: polygon(0 0, 100% 30px, 100% 100%, 0 100%);
+}
+.prova-dentro {
+  display: grid;
+  gap: 2rem;
+  padding: 5rem var(--bordo) 4rem;
+}
+.prova-come {
+  max-width: 30rem;
+  margin-top: 1.4rem;
+  font-weight: 500;
+}
+.modulo {
+  padding: 1.4rem 1.25rem 1.5rem;
+  background: var(--color-carta);
+}
+.modulo .domanda {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 1.75rem;
+  line-height: 1.05;
+  outline: none;
+}
+.modulo .chip {
+  border-radius: 0;
+  min-height: 46px;
+  font-size: 1rem;
+}
+
+/* ---------- Dove, domande, piede ---------- */
+.dove {
+  display: grid;
+  gap: 2.25rem;
+  padding: 4rem 0 0;
+}
+.dove-testo {
+  padding: 0 var(--bordo);
+}
+.dove .grido {
+  font-size: clamp(2.4rem, 12.4vw, 7rem);
+}
+.dove-testo > p {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+}
+.dove table {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+.dove tr {
+  border-top: 2px solid var(--color-grafite);
+}
+.dove th {
+  padding: 0.7rem 0;
+  text-align: left;
+  font-weight: 500;
+}
+.dove td {
+  text-align: right;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 1.3rem;
+}
+.dove .dove-contatti {
+  font-weight: 600;
+  line-height: 1.6;
+}
+.dove-mappa {
+  aspect-ratio: 4 / 3;
+}
+.domande {
+  padding: 3.5rem var(--bordo) 4rem;
+}
+.domande h2 {
+  max-width: 14ch;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 2.2rem;
+  line-height: 1;
+}
+.domande > div {
+  margin-top: 1.5rem;
+}
+.domande details {
+  border-top: 2px solid var(--color-grafite);
+}
+.domande summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+  padding: 0.75rem 0;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  list-style: none;
+}
+.domande summary::-webkit-details-marker {
+  display: none;
+}
+.domande summary svg {
+  flex: none;
+  transition: transform 0.2s var(--ease-scatto);
+}
+.domande details[open] summary svg {
+  transform: rotate(45deg);
+}
+.domande details p {
+  max-width: 44rem;
+  padding-bottom: 1.4rem;
+  color: var(--color-grafite-2);
+}
+.piede {
+  display: grid;
+  gap: 1rem;
+  padding: 3rem var(--bordo) 2.5rem;
+  background: var(--color-grafite);
+  color: var(--color-gesso);
+  line-height: 1.5;
+}
+.piede .logo-sito {
+  font-size: clamp(3.4rem, 17vw, 9rem);
+}
+.piede a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.piede :focus-visible,
+.orari :focus-visible {
+  outline-color: var(--color-arancio);
+}
+
+/* ============ Da 700 px ============ */
+@media (min-width: 700px) {
+  .apertura-testo {
+    width: 48%;
+  }
+  .prezzi-testa {
+    min-height: 400px;
+  }
+  .prezzi-testa p {
+    margin-top: 1.5rem;
+  }
+  .corsi-foto {
+    width: 70%;
+    margin: -9rem calc(var(--bordo) * -1) 0 auto;
+  }
+  .trainer-schede {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ============ Computer ============ */
+@media (min-width: 1200px) {
+  .sito section[id] {
+    scroll-margin-top: -18px;
+  }
+  .testata-dentro {
+    height: 72px;
+    gap: 1.75rem;
+    padding-right: var(--bordo);
+  }
+  .testata-logo {
+    margin-right: 1rem;
+  }
+  .testata .logo-sito {
+    font-size: 2rem;
+  }
+  .testata-menu,
+  .menu-telefono {
+    display: none;
+  }
+  .testata-voci {
+    display: flex;
+    gap: 1.75rem;
+    margin-right: auto;
+  }
+  .testata-voci a,
+  .testata-accedi {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 500;
+  }
+  .testata-voci a:hover,
+  .testata-accedi:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  .apertura-campo {
+    min-height: min(640px, 72vh);
+    padding-block: 2.2rem 3.4rem;
+  }
+  .apertura-campo::before {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 90px), 0 100%);
+  }
+  .urlo {
+    font-size: min(15.4vw, 34vh, 17rem);
+  }
+  .apertura-testo {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 2.5rem;
+    width: 58%;
+    margin-top: 1.6rem;
+    font-size: 1.2rem;
+  }
+  .apertura-prezzo {
+    grid-row: 1;
+    grid-column: 2;
+    margin: 0;
+  }
+  .apertura-prezzo strong {
+    font-size: 4rem;
+  }
+  .apertura-testo .tasto {
+    justify-self: start;
+  }
+  .apertura-nota {
+    margin-top: 1rem;
+  }
+  .atleta-salto {
+    right: 4.5%;
+    bottom: -130px;
+    width: min(30vw, 47vh);
+    max-width: 470px;
+  }
+  .oggi {
+    width: 68%;
+    padding-top: 0.4rem;
+  }
+  .oggi-righe {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 1.25rem;
+    margin-top: 0.3rem;
+  }
+  .oggi-righe a {
+    grid-template-columns: auto 1fr;
+    align-content: start;
+    column-gap: 0.75rem;
+    row-gap: 0.3rem;
+    padding: 0.8rem 0 1rem;
+  }
+  .oggi-righe a:hover .oggi-corso b {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .oggi-ora {
+    font-size: 2.2rem;
+  }
+  .oggi-posti {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    justify-self: end;
+  }
+  .oggi-corso {
+    grid-column: 1 / -1;
+  }
+
+  .orari-dentro {
+    padding-block: 5.5rem;
+  }
+  .orari-testa {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .orari-comandi {
+    grid-template-columns: auto 170px 150px;
+    margin: 0;
+  }
+  .settimane {
+    grid-column: auto;
+  }
+  .settimane button {
+    padding: 0 1.1rem;
+  }
+  .giorni {
+    display: none;
+  }
+  .tabellone {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    margin-top: 2.5rem;
+    border-left: 1px solid #44474f;
+  }
+  .colonna {
+    display: block;
+    border-right: 1px solid #44474f;
+  }
+  .colonna h3 {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0 0.9rem 0.6rem;
+    border-bottom: 3px solid var(--color-gesso);
+    font-weight: 600;
+  }
+  .colonna h3 span {
+    font-weight: 400;
+    color: #c3c5cb;
+  }
+  .di-oggi h3 {
+    background: var(--color-gesso);
+    color: var(--color-grafite);
+    padding-top: 0.6rem;
+    margin-top: -0.6rem;
+  }
+  .di-oggi h3 span {
+    color: inherit;
+  }
+  .tabellone li > button {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "ora posti" "corso corso" "chi tacche";
+    min-height: 116px;
+    padding: 0.8rem 0.9rem;
+    align-content: start;
+  }
+  .tabellone li > button:hover {
+    background: #262930;
+  }
+  .tabellone .vuoto {
+    padding: 1.25rem 0.9rem;
+  }
+  .tab-chi {
+    font-size: 0.92rem;
+  }
+
+  .prezzi {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 34vw;
+    padding: 6.5rem 0 7rem var(--bordo);
+  }
+  .prezzi-foto {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: relative;
+    top: 0;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 3vw 0 auto;
+    align-self: end;
+  }
+  .prezzi-riquadro {
+    inset: 20% -3vw 4% 38%;
+  }
+  .prezzi-testa {
+    width: auto;
+    min-height: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 2.5rem;
+  }
+  .prezzi-testa p {
+    width: auto;
+    max-width: 22rem;
+    margin: 0;
+  }
+  .listino {
+    position: relative;
+    z-index: 1;
+    margin-top: 2.5rem;
+  }
+  .listino li {
+    grid-template-columns: 13rem 1fr auto;
+    align-items: center;
+    column-gap: 2rem;
+    padding: 1.1rem 0;
+  }
+  .listino h3 {
+    font-size: 2rem;
+  }
+  .listino-dettaglio {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+  .listino-prezzo {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+  }
+  .listino-prezzo strong {
+    font-size: 4.4rem;
+  }
+  .listino-prezzo span {
+    width: 6.8rem;
+    text-align: left;
+  }
+  .listino .scelto {
+    margin: 0 -1.25rem 0 calc(var(--bordo) * -1);
+    padding-inline: var(--bordo) 1.25rem;
+  }
+
+  .solo-telefono {
+    display: none;
+  }
+  .corsi-dentro {
+    padding-top: 7.5rem;
+  }
+  .corsi .grido {
+    font-size: 15vw;
+  }
+  .corsi-foto {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 57vw;
+    margin: 0;
+  }
+  .corsi-elenco {
+    width: 40vw;
+    margin: 1.5rem 0 0;
+    padding: 0 0 5rem;
+    background: none;
+  }
+
+  .trainer {
+    padding: 6.5rem 0 6rem;
+  }
+  .schieramento {
+    height: 44vw;
+    margin-top: -5vw;
+  }
+  .schieramento .in-giulia {
+    left: 5%;
+  }
+  .schieramento .in-marco {
+    left: 34%;
+  }
+  .trainer-schede {
+    column-gap: 3rem;
+    padding-top: 2.25rem;
+  }
+
+  .prova-dentro {
+    grid-template-columns: 1fr minmax(0, 620px);
+    column-gap: 5vw;
+    align-items: start;
+    padding-block: 7rem 6rem;
+  }
+  .modulo {
+    padding: 2.25rem;
+  }
+  .prova .grido {
+    font-size: min(12vw, 11rem);
+  }
+
+  .dove {
+    grid-template-columns: 1fr 46vw;
+    padding: 0;
+    align-items: center;
+  }
+  .dove .grido {
+    font-size: 6vw;
+    white-space: nowrap;
+  }
+  .dove-mappa {
+    align-self: stretch;
+    aspect-ratio: auto;
+    min-height: 620px;
+  }
+  .domande {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    padding-block: 6rem;
+  }
+  .domande h2 {
+    font-size: 3rem;
+  }
+  .domande > div {
+    margin: 0;
+  }
+  .piede {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+  .piede .logo-sito {
+    font-size: 7rem;
+    grid-row: span 2;
+  }
+}

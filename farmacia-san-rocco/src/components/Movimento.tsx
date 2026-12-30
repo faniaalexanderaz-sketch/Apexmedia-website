@@ -1,95 +1,63 @@
 "use client";
 
 import { useGSAP } from "@gsap/react";
-import { gsap } from "gsap";
+import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
-
-// Da dove arriva ogni quadrato della croce quando si compone allo scroll (alto, sx, centro, dx, basso).
-const PARTENZE = [
-  { x: 0, y: -60 },
-  { x: -60, y: 0 },
-  { x: 0, y: 0, scale: 0 },
-  { x: 60, y: 0 },
-  { x: 0, y: 60 },
-];
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /**
- * Tutte le animazioni della pagina, in un posto solo. Poche e mirate:
- * titoli che salgono riga per riga, foto in leggero parallax, la croce che si compone.
- * Con "riduci movimento" attivo non parte niente: il contenuto è già visibile.
+ * Movimento della home, caricato quando il browser è libero (MovimentoPigro).
+ * Solo transform e opacità. Lo stato di partenza lo mette GSAP, mai il CSS: senza script, o con il
+ * movimento ridotto, ogni cosa è già al suo posto. Le confezioni dell'apertura si posano in CSS.
  */
 export default function Movimento() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const split: SplitText[] = [];
-
-      // Titoli di sezione: riga per riga quando entrano.
-      const titoli = gsap.utils.toArray<HTMLElement>("[data-righe]");
-      const avviaTitoli = () =>
-        titoli.forEach((el) => {
-          const s = SplitText.create(el, { type: "lines", mask: "lines", linesClass: "riga" });
-          split.push(s);
-          gsap.from(s.lines, {
-            yPercent: 105,
-            duration: 1,
-            ease: "expo.out",
-            stagger: 0.08,
-            scrollTrigger: { trigger: el, start: "top 88%", once: true },
-          });
+      // I ritagli sotto la piega si posano sul loro ripiano quando arrivano.
+      gsap.utils.toArray<HTMLElement>("[data-posa='giu']").forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+        const foto = el.querySelector("img");
+        const ombra = el.querySelector(".ritaglio-ombra");
+        const tl = gsap.timeline({
+          defaults: { duration: 0.6, ease: "power3.out" },
+          scrollTrigger: { trigger: el, start: "top 86%", once: true },
         });
-
-      document.fonts.ready.then(() => {
-        avviaTitoli();
-        ScrollTrigger.refresh();
+        tl.from(foto, { y: -56, rotation: -3, autoAlpha: 0 });
+        if (ombra) tl.from(ombra, { scale: 0.5, autoAlpha: 0 }, 0);
       });
 
-      gsap.utils.toArray<HTMLElement>("main [data-entra]").forEach((el) => {
-        if (el.closest(".hero")) return;
-        gsap.from(el, {
-          y: 24,
-          autoAlpha: 0,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 90%", once: true },
-        });
-      });
-
-      // Parallax leggero: l'immagine è un po' più grande della cornice e scorre dentro.
-      gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((img) => {
-        const f = Number(img.dataset.parallax) || 0.06;
-        const cornice = img.parentElement!;
-        gsap.set(img, { scale: 1.2 });
+      // Le erbe a cavallo di due sezioni scivolano piano con lo scroll.
+      gsap.utils.toArray<HTMLElement>("[data-posa='scivola']").forEach((el) => {
         gsap.fromTo(
-          img,
-          { yPercent: -f * 100 },
+          el,
+          { yPercent: -10, rotation: 8 },
           {
-            yPercent: f * 100,
+            yPercent: 14,
+            rotation: 20,
             ease: "none",
-            scrollTrigger: { trigger: cornice, start: "top bottom", end: "bottom top", scrub: 0.6 },
+            scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.6 },
           },
         );
       });
 
-      // La croce che si compone mentre scorri.
-      gsap.utils.toArray<SVGSVGElement>('[data-croce="scroll"]').forEach((c) => {
-        const moduli = c.querySelectorAll("[data-modulo]");
-        moduli.forEach((m, i) => {
-          gsap.from(m, {
-            ...PARTENZE[i],
-            opacity: i === 2 ? 1 : 0,
-            transformOrigin: "50% 50%",
-            ease: "power2.out",
-            scrollTrigger: { trigger: c, start: "top 95%", end: "top 55%", scrub: 0.8 },
-          });
+      // Il cartellino del prezzo dondola una volta sola, appeso al suo foro.
+      gsap.utils.toArray<HTMLElement>("[data-cartellino]").forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+        gsap.from(el, {
+          rotation: 26,
+          duration: 1.4,
+          ease: "elastic.out(1, 0.32)",
+          scrollTrigger: { trigger: el, start: "top 82%", once: true },
         });
       });
-
-      return () => split.forEach((s) => s.revert());
     });
+
+    const aggiorna = () => ScrollTrigger.refresh();
+    document.fonts?.ready.then(aggiorna);
+    window.addEventListener("load", aggiorna);
+    return () => window.removeEventListener("load", aggiorna);
   });
 
   return null;
