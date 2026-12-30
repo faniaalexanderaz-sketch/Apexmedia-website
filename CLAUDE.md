@@ -98,12 +98,13 @@ obbligatorio, `noindex` salvo `INDICIZZA=1`.
 
 ## Barberia Trentasei (`barberia-trentasei/`)
 
-Demo per il portfolio: barberia inventata ad Alessandria (Davide e Samir), rifatta a dicembre 2026 in
-stile "kinetic editorial" bianco e nero: Big Shoulders (titoli enormi maiuscoli), Space Mono (prezzi,
-orari), Hanken Grotesk (testi); nero #0C0C0C, osso #ECE6DA, rosso #E0301E solo accento. Foto B/N con
-grana. GSAP + Lenis: titolo per lettere, nastro legato allo scroll, foto che segue il cursore nel listino,
-lavori in scroll orizzontale pinnato, prenotazione a schermo intero (localStorage, .ics vero). Scartato
-da Alex: carte figurine colorate dei barbieri e sezioni a colori pieni. Leggi `barberia-trentasei/README.md`
+Demo per il portfolio: barberia inventata ad Alessandria (Davide e Samir), rifatta il 30/12/2026 come
+"manifesto da stampatore di boxe": carta #E8E0CC, inchiostro #111111, rosso #E0301E a sovrastampa, titoli
+Anybody a larghezze diverse giustificati sulla riga (`Riga.tsx`), testi Libre Franklin. Teste, forbici,
+rasoio e macchinetta ritagliati passano sopra titoli e bordi. Ordine: manifesto con prezzi e Prenota,
+prezzi, "Davide contro Samir", lavori, dove, "Entra spettinato" tagliato dalle forbici. Prenotazione a
+schermo intero in 5 passi (localStorage, .ics vero). GSAP solo per due gesti, niente Lenis. Scartato da
+Alex: carte figurine colorate dei barbieri e sezioni a colori pieni. Leggi `barberia-trentasei/README.md`
 prima di toccarlo. Contenuti SOLO in `barberia-trentasei/data/`. Disclaimer "Attività non reale", `noindex`.
 Progetto Vercel `barberia-trentasei`, online su barberia-trentasei.vercel.app, nel portfolio (slug `barberia`).
 

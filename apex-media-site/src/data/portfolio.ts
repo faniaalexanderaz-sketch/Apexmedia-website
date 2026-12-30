@@ -188,13 +188,13 @@ export const portfolio: PortfolioItem[] = [
     category: "persona",
     name: "Barberia Trentasei",
     sector: "Progetto dimostrativo: barberia su appuntamento ad Alessandria",
-    work: "Sito editoriale in bianco e nero con tipografia animata, listino cliccabile e prenotazione a schermo intero con il barbiere che scegli",
+    work: "Sito in stile manifesto da boxe: prezzi e primo posto libero nella prima schermata, listino che si tocca per prenotare e scelta del barbiere",
     url: "https://barberia-trentasei.vercel.app",
     domain: "barberia-trentasei.vercel.app",
     caption: "Barberia Trentasei — progetto dimostrativo con prenotazioni",
     shots: {
       ...shot("barberia"),
-      full: { src: "/work/barberia-full.webp", width: 1200, height: 12510 },
+      full: { src: "/work/barberia-full.webp", width: 1200, height: 5947 },
     },
   },
   {
