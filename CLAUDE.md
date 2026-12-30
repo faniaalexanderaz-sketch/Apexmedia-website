@@ -475,16 +475,17 @@ anche senza script). Font League Spartan (titoli minuscoli) + Instrument Sans. C
 #2C190F, ambra #E79A2B (azioni), celeste #BFE5EC. Leggi `diottria/README.md`. Progetto Vercel
 `apex-demo-ottica-diottria` (root `diottria`), dominio diottria.vercel.app.
 
-## Autoscuola Marengo (`marengo/`)
+## Autoscuola Ravera (`marengo/`)
 
-Demo per il portfolio: autoscuola inventata ad Alessandria (Spalto Marengo 52). Rifatta il 30/12/2026 come "il foglio
-rosa": si apre col prezzo della patente B scritto enorme (dai dati), auto ritagliata e tre coni; poi patenti e prezzi in
-una tabella sola, 7 tappe con i coni, quiz, teoria, istruttori senza volti, genitori, dove siamo, iscrizione in 5 passi
-in pagina (codice MR-AAAA-NNNN, .ics). Vite + GSAP; l'HTML delle sezioni nasce al build da `src/render.js`. Contenuti
-SOLO in `src/data.js`. Font Bowlby One + Rubik. Colori: rosa #F9C9D4 e #FDE6EB, asfalto #1B1B1E, arancio #FF5A12 solo
-azioni (testo nero). Tolti e da non rimettere: strada 3D (three.js, `strada.html`), home "segnaletica", Overpass, loader.
-Leggi `marengo/README.md`. Progetto Vercel `apex-demo-marengo` (root `marengo`, senza collegamento GitHub), dominio
-autoscuola-marengo.vercel.app.
+Demo per il portfolio: autoscuola inventata ad Alessandria (Spalto Marengo 52, titolare Gianni Ravera; fino al 30/12/2026
+si chiamava Autoscuola Marengo: cartella, slug e progetto Vercel tengono il nome vecchio). Rifatta come "il foglio rosa":
+il titolo è il nome, accanto il prezzo della patente B enorme (dai dati), auto ritagliata e tre coni; poi patenti e prezzi
+in una tabella sola, 7 tappe con i coni, quiz, teoria, istruttori senza volti, genitori, dove siamo, iscrizione in 5 passi
+in pagina (codice AR-AAAA-NNNN, .ics). Titoli di sezione corti ("Le tappe", "Quiz", "Istruttori"). Vite + GSAP; l'HTML
+nasce al build da `src/render.js`. Contenuti SOLO in `src/data.js`. Font Bowlby One + Rubik. Colori: rosa #F9C9D4 e
+#FDE6EB, asfalto #1B1B1E, arancio #FF5A12 solo azioni (testo nero). Tolti e da non rimettere: strada 3D (three.js),
+home "segnaletica", Overpass, loader. Leggi `marengo/README.md`. Progetto Vercel `apex-demo-marengo` (root `marengo`,
+senza collegamento GitHub), dominio autoscuola-ravera.vercel.app.
 
 ## Solco (`solco/`)
 

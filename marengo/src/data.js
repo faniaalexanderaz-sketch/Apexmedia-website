@@ -1,8 +1,9 @@
-/* Autoscuola Marengo: TUTTI i contenuti del sito (presi dal sito vecchio, ritoccati dove serviva).
+/* Autoscuola Ravera (cartella marengo): TUTTI i contenuti del sito (presi dal sito vecchio, ritoccati dove serviva).
    Attività inventata: demo Apex Media. */
 
 export const SCUOLA = {
-  nome: 'Autoscuola Marengo',
+  nome: 'Autoscuola Ravera',
+  cosa: 'Patenti per auto e moto',
   citta: 'Alessandria',
   via: 'Spalto Marengo 52',
   cap: '15121 Alessandria',
@@ -56,7 +57,7 @@ export const TEORIA = {
 };
 
 export const ISTRUTTORI = [
-  { n: 'Gianni Ravera', s: 'GR', d: 'Istruttore dal 1998. Ha accompagnato all\'esame mezza Alessandria, genitori compresi.', r: 'Patente B' },
+  { n: 'Gianni Ravera', s: 'GR', d: 'Istruttore dal 1998. Ha accompagnato all\'esame mezza Alessandria, genitori compresi.', r: 'Titolare · Patente B' },
   { n: 'Sara Bonelli', s: 'SB', d: 'Moto e patente A. Ti insegna prima a cadere bene, poi a non cadere.', r: 'Moto' },
   { n: 'Luca Cermelli', s: 'LC', d: 'Guide serali e autostrada. Calmo anche quando tu non lo sei.', r: 'Sera e autostrada' }
 ];

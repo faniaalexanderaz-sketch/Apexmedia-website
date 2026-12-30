@@ -424,15 +424,15 @@ export const portfolio: PortfolioItem[] = [
   {
     slug: "marengo",
     category: "servizi",
-    name: "Autoscuola Marengo",
+    name: "Autoscuola Ravera",
     sector: "Progetto dimostrativo: autoscuola ad Alessandria",
-    work: "Il prezzo della patente B è la prima cosa che si legge, con l’auto e i coni davanti. Poi patenti e prezzi in una tabella sola, le sette tappe, il quiz vero o falso e il foglio d’iscrizione in cinque passi",
-    url: "https://autoscuola-marengo.vercel.app",
-    domain: "autoscuola-marengo.vercel.app",
-    caption: "Autoscuola Marengo — progetto dimostrativo con quiz e iscrizione",
+    work: "Si apre con il nome e il prezzo della patente B scritto enorme, con l’auto e i coni davanti. Poi patenti e prezzi in una tabella sola, le sette tappe, il quiz vero o falso e il foglio d’iscrizione in cinque passi",
+    url: "https://autoscuola-ravera.vercel.app",
+    domain: "autoscuola-ravera.vercel.app",
+    caption: "Autoscuola Ravera — progetto dimostrativo con quiz e iscrizione",
     shots: {
       ...shot("marengo"),
-      full: { src: "/work/marengo-full.webp", width: 1200, height: 8724 },
+      full: { src: "/work/marengo-full.webp", width: 1200, height: 8761 },
     },
   },
   {
