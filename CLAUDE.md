@@ -430,13 +430,14 @@ Contenuti SOLO in `src/data.js`. Font Courier Prime + Special Elite. Leggi `stan
 
 ## Diottria (`diottria/`)
 
-Demo per il portfolio, rifatta a dicembre 2026: ottica inventata ad Alessandria (Via Milano 41). "Rivista
-sfogliata in orizzontale" (ScrollTrigger pinnato + Lenis), lente di prova WebGL2 al centro (`src/lente.js`: foto
-nitide dentro, sfocate fuori; il testo resta DOM e nitido; a lente tolta il WebGL va in pausa), indice = tavola
-ottotipica, prova montature su ritratto, gioco "Quanto vedi?", prenotazione con .ics. Contenuti SOLO in
-`src/data.js`. Font Atkinson Hyperlegible + Big Shoulders Display. Leggi `diottria/README.md`. Progetto Vercel
-`apex-demo-ottica-diottria` (root `diottria`), dominio diottria.vercel.app. La lente deve restare leggera:
-calcoli solo dove servono, risoluzione max 1.5, niente letture di layout dopo le scritture.
+Demo per il portfolio, rifatta il 30/12/2026 come "banco di prova": ottica inventata ad Alessandria (Via Milano 41).
+Pagina verticale normale (tolti rivista orizzontale, Lenis, lente WebGL, suono, indice ottotipico): volti e montature
+ritagliati su campi di colore pieni, lente di prova leggera sul volto dell'apertura (due immagini e `transform`, mai
+`filter` animato), prova montature su ritratto, cinque fasce collezione, esame, lenti, gioco "Quanto vedi?",
+prenotazione con .ics. Contenuti SOLO in `src/data.js`; l'HTML lo scrive `vite.config.js` da `src/pagine.js` (si legge
+anche senza script). Font League Spartan (titoli minuscoli) + Instrument Sans. Colori: crema #F5EEDD, tartaruga
+#2C190F, ambra #E79A2B (azioni), celeste #BFE5EC. Leggi `diottria/README.md`. Progetto Vercel
+`apex-demo-ottica-diottria` (root `diottria`), dominio diottria.vercel.app.
 
 ## Autoscuola Marengo (`marengo/`)
 

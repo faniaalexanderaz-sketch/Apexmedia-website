@@ -411,14 +411,14 @@ export const portfolio: PortfolioItem[] = [
     category: "salute",
     name: "Diottria",
     sector: "Progetto dimostrativo: ottica ad Alessandria",
-    work: "Rivista da sfogliare con una lente che mette a fuoco le foto, prova delle montature, gioco della vista e prenotazione dell’esame con promemoria",
+    work: "Volti e montature ritagliati su campi di colore, una lente che mette a fuoco il volto, prova delle montature, collezioni con i prezzi, gioco della vista e prenotazione dell’esame con promemoria",
     url: "https://diottria.vercel.app",
     domain: "diottria.vercel.app",
     caption:
       "Diottria — progetto dimostrativo con prova montature e prenotazioni",
     shots: {
       ...shot("diottria"),
-      full: { src: "/work/diottria-full.webp", width: 1200, height: 7572 },
+      full: { src: "/work/diottria-full.webp", width: 1200, height: 9000 },
     },
   },
   {
