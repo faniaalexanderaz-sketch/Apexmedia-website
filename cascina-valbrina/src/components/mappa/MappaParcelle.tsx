@@ -125,48 +125,26 @@ export function MappaParcelle({ dati }: { dati: Dati }) {
     return () => io.disconnect();
   }, []);
 
-  // disegno allo scroll: le linee si incidono tratto per tratto, poi la camera scende
+  // Quando la mappa entra nello schermo le curve di livello si incidono una volta sola.
+  // Niente blocco dello scorrimento: parcelle, numeri e nomi sono già lì dal primo disegno.
   useEffect(() => {
-    if (!caricato || movimentoRidotto()) {
-      if (motore.current) {
-        motore.current.alfa = 1;
-        applica();
-      }
-      return;
-    }
+    if (!caricato || movimentoRidotto()) return;
     let vivo = true;
     let ctx: { revert: () => void } | undefined;
     caricaGsap().then(({ gsap }) => {
       if (!vivo || !sezione.current) return;
       ctx = gsap.context(() => {
-        const m = motore.current;
-        if (m) m.alfa = 0;
-        applica();
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: ".palco",
-            start: () => `top ${document.querySelector("header")?.offsetHeight ?? 68}px`,
-            end: () => `+=${window.innerHeight * (window.innerWidth < 768 ? 0.7 : 1.1)}`,
-            pin: true,
-            scrub: 0.8,
-            anticipatePin: 1,
-          },
-        });
-        tl.fromTo(".livello", { drawSVG: "50% 50%" }, { drawSVG: "0% 100%", duration: 1, stagger: { each: 0.05, from: "end" }, ease: "none" }, 0)
-          .fromTo(".tratteggio", { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.1, ease: "none" }, 0.15)
-          .fromTo(".boschi, .rio, .strada, .strada-bordo", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.7)
-          .fromTo(".parcella-forma", { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.05 }, 0.9)
-          .fromTo(".etichetta-mappa", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.02 }, 1.1)
-          .to(m ?? {}, { alfa: 1, duration: 0.5, onUpdate: applica }, 1.25)
-          // la camera "scende" sulle colline: zoom morbido, solo transform
-          .fromTo(".camera-scroll", { scale: 0.86, yPercent: -6 }, { scale: 1, yPercent: 0, duration: 1.7, ease: "power1.inOut" }, 0);
+        gsap
+          .timeline({ scrollTrigger: { trigger: ".palco", start: "top 72%", once: true } })
+          .fromTo(".livello", { drawSVG: "50% 50%" }, { drawSVG: "0% 100%", duration: 1.3, stagger: { each: 0.03, from: "end" }, ease: "power1.inOut" }, 0)
+          .fromTo(".tratteggio", { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.4, ease: "power1.inOut" }, 0.1);
       }, sezione);
     });
     return () => {
       vivo = false;
       ctx?.revert();
     };
-  }, [caricato, ridotto, applica]);
+  }, [caricato, ridotto]);
 
   /* ---------- scelta di una parcella ---------- */
 
@@ -177,7 +155,7 @@ export function MappaParcelle({ dati }: { dati: Dati }) {
       const dest = id ? vistaParcella(id) : vistaBase();
       const punti = id ? insiemi.una[id] : insiemi.tutte;
       const m = motore.current;
-      if (m) m.colore = id ? "94,26,36" : "28,23,20";
+      if (m) m.colore = id ? "107,20,34" : "22,19,17";
       if (movimentoRidotto()) {
         cam.current = dest;
         svg.current?.style.setProperty("--z", String(dest.k / vistaBase().k));
@@ -238,8 +216,8 @@ export function MappaParcelle({ dati }: { dati: Dati }) {
 
   return (
     <div ref={sezione}>
-      <div className="palco relative h-[min(80svh,40rem)] overflow-hidden border-y border-[var(--linea)] bg-carta lg:h-[calc(100svh-var(--header))]">
-        <div ref={cornice} className="camera-scroll absolute inset-0 origin-[50%_40%]">
+      <div className="palco relative h-[25rem] sm:h-[32rem] overflow-hidden border-y border-inchiostro bg-carta lg:h-[min(40rem,calc(100svh-var(--header)))]">
+        <div ref={cornice} className="absolute inset-0">
           <svg
             ref={svg}
             viewBox={`0 0 ${W} ${H}`}
@@ -332,7 +310,7 @@ export function MappaParcelle({ dati }: { dati: Dati }) {
             <path d="M20 4L26 30L20 26L14 30Z" fill="currentColor" />
             <path d="M20 48L14 30L20 34L26 30Z" fill="none" stroke="currentColor" strokeWidth=".8" />
             <circle cx="20" cy="30" r="9" fill="none" stroke="currentColor" strokeWidth=".6" />
-            <text x="20" y="3" textAnchor="middle" fontSize="7" fontFamily="var(--f-titolo)" fontStyle="italic" fill="currentColor" dy="-1">
+            <text x="20" y="3" textAnchor="middle" fontSize="7" fontFamily="var(--f-titolo)" fill="currentColor" dy="-1">
               N
             </text>
           </svg>
@@ -340,7 +318,7 @@ export function MappaParcelle({ dati }: { dati: Dati }) {
             <div className="flex h-1.5 w-28 border border-inchiostro">
               <span className="w-1/2 bg-inchiostro" />
             </div>
-            <p className="num mt-1 flex w-28 justify-between font-[family-name:var(--f-titolo)] text-[0.75rem] italic">
+            <p className="num mt-1 flex w-28 justify-between text-[0.75rem]">
               <span>0</span>
               <span>100</span>
               <span>200 m</span>
@@ -349,13 +327,13 @@ export function MappaParcelle({ dati }: { dati: Dati }) {
         </div>
 
         {!scelta && (
-          <p className="matita pointer-events-none absolute right-[var(--margine)] bottom-5 max-w-[15rem] rotate-[-2deg] text-right max-lg:hidden">
-            Tocca una parcella: si apre la sua scheda, con il vino che ne nasce.
+          <p className="pointer-events-none absolute right-[var(--margine)] bottom-5 max-w-[15rem] bg-carta px-2 py-1 text-right text-[0.875rem] text-inchiostro-2 max-lg:hidden">
+            Tocca una vigna: si apre la sua scheda, con il vino che ne nasce.
           </p>
         )}
 
         {scelta && (
-          <button type="button" onClick={() => vaiA(null)} className="btn btn-carta btn-piccolo absolute top-4 left-[var(--margine)] z-10 border border-inchiostro/40 shadow-sm">
+          <button type="button" onClick={() => vaiA(null)} className="btn btn-carta btn-piccolo absolute top-4 left-[var(--margine)] z-10 border border-inchiostro">
             <ArrowsOut size={18} weight="light" aria-hidden /> Mappa intera
           </button>
         )}
@@ -386,11 +364,11 @@ export function MappaParcelle({ dati }: { dati: Dati }) {
                   type="button"
                   onClick={() => vaiA(attiva ? null : p.id)}
                   aria-pressed={attiva}
-                  className={`flex min-h-12 w-full items-center gap-3 rounded-full border px-4 py-2 text-left transition-colors lg:rounded-none lg:border-0 lg:border-b lg:px-0 ${
-                    attiva ? "border-rosso bg-rosso text-carta lg:bg-transparent lg:text-rosso" : "border-[var(--linea-forte)] lg:border-[var(--linea)] hover:lg:text-rosso"
+                  className={`flex min-h-12 w-full items-center gap-3 rounded-[2px] border px-4 py-2 text-left transition-colors lg:rounded-none lg:border-0 lg:border-b lg:px-0 ${
+                    attiva ? "border-vigna bg-vigna text-carta lg:bg-transparent lg:text-rosso" : "border-[var(--linea-forte)] lg:border-[var(--linea)] hover:lg:text-rosso"
                   }`}
                 >
-                  <span className="num font-[family-name:var(--f-titolo)] italic">{p.numero}</span>
+                  <span className="num w-4 font-semibold">{p.numero}</span>
                   <span className="whitespace-nowrap">{info.nome}</span>
                   <span className="text-[0.8125rem] opacity-75 max-lg:hidden">{info.vitigno}</span>
                 </button>
@@ -403,7 +381,7 @@ export function MappaParcelle({ dati }: { dati: Dati }) {
       {/* scheda sotto la mappa (telefono e tablet) */}
       {!largo && scelta && (
         <div className="contenitore pb-6" aria-live="polite">
-          <div className="cornice bg-carta-2/60">
+          <div className="cornice bg-carta-2">
             <SchedaParcella id={scelta} onPrecedente={() => sposta(-1)} onSuccessiva={() => sposta(1)} />
           </div>
         </div>

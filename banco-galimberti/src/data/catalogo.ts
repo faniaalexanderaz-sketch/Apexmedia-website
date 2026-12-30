@@ -9,12 +9,12 @@ export type Reparto = { id: IdReparto; nome: string; sigla: string; colore: stri
 
 // Colori tenui, uno per reparto: fondo delle tessere in cassa. Il testo sopra resta sempre inchiostro.
 export const REPARTI: Reparto[] = [
-  { id: "salumeria", nome: "Salumeria", sigla: "SAL", colore: "#F4DCD6", inchiostro: "#7A1F2B" },
-  { id: "formaggi", nome: "Formaggi", sigla: "FOR", colore: "#F6EBC4", inchiostro: "#6B5410" },
-  { id: "gastronomia", nome: "Gastronomia", sigla: "GAS", colore: "#DCE8D6", inchiostro: "#2F5A3C" },
-  { id: "panetteria", nome: "Panetteria", sigla: "PAN", colore: "#EFE1CC", inchiostro: "#6E4A1F" },
-  { id: "vini", nome: "Vini", sigla: "VIN", colore: "#E6D8E4", inchiostro: "#5E2550" },
-  { id: "dispensa", nome: "Dispensa", sigla: "DIS", colore: "#D9E1EE", inchiostro: "#1D2E6B" },
+  { id: "salumeria", nome: "Salumeria", sigla: "SAL", colore: "#F9D3CF", inchiostro: "#171A26" },
+  { id: "formaggi", nome: "Formaggi", sigla: "FOR", colore: "#FAE9A3", inchiostro: "#171A26" },
+  { id: "gastronomia", nome: "Gastronomia", sigla: "GAS", colore: "#CFE3BE", inchiostro: "#171A26" },
+  { id: "panetteria", nome: "Panetteria", sigla: "PAN", colore: "#F1D9B5", inchiostro: "#171A26" },
+  { id: "vini", nome: "Vini", sigla: "VIN", colore: "#E6CBD7", inchiostro: "#171A26" },
+  { id: "dispensa", nome: "Dispensa", sigla: "DIS", colore: "#CADDEB", inchiostro: "#171A26" },
 ];
 
 export type VoceCatalogo = [nome: string, unita: Unita, prezzo: number, aliquota: Aliquota, margine: number, scorta: number, scortaMin: number];

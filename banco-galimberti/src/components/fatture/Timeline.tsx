@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { STATI_SDI } from "@/lib/documenti/fattura";
 import type { Fattura, StatoSdi } from "@/lib/tipi";
 
-const colore: Record<StatoSdi, string> = { bozza: "#8A8A85", inviata: "#1D2E6B", consegnata: "#2F7A55", scartata: "#D2402F", mancata: "#B3311F" };
+const colore: Record<StatoSdi, string> = { bozza: "#8A8A85", inviata: "#1B2340", consegnata: "#2F7A55", scartata: "#B3261E", mancata: "#A01F18" };
 
 export function TimelineSdi({ f }: { f: Fattura }) {
   const riduci = useReducedMotion();
@@ -23,8 +23,8 @@ export function TimelineSdi({ f }: { f: Fattura }) {
               {ultimo && inCorso && !riduci && <motion.span className="absolute inset-0 rounded-full" style={{ background: colore[e.stato] }} animate={{ scale: [1, 2], opacity: [0.5, 0] }} transition={{ repeat: Infinity, duration: 1.2 }} />}
             </span>
             <span className="min-w-0">
-              <span className="block text-[14px] font-medium">{STATI_SDI[e.stato].nome}</span>
-              <span className="block text-[12.5px] text-grafite">
+              <span className="block text-[15px] font-medium">{STATI_SDI[e.stato].nome}</span>
+              <span className="block text-[14px] text-grafite">
                 <span className="num">{new Date(e.quando).toLocaleString("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</span>
                 {e.nota && ` · ${e.nota}`}
               </span>
@@ -32,7 +32,7 @@ export function TimelineSdi({ f }: { f: Fattura }) {
           </motion.li>
         );
       })}
-      {inCorso && <li className="ml-[27px] text-[12.5px] text-grafite" aria-live="polite">In attesa dell&apos;esito dello SdI (simulato: pochi secondi)…</li>}
+      {inCorso && <li className="ml-[27px] text-[14px] text-grafite" aria-live="polite">In attesa dell&apos;esito dello SdI (simulato: pochi secondi)…</li>}
     </ol>
   );
 }

@@ -68,13 +68,13 @@ function Sidebar() {
   if (!d || !agente) return null;
   const a = getAgent(d, agente);
   return (
-    <aside className="fixed inset-y-0 left-0 z-30 hidden w-[var(--sidebar)] flex-col border-r border-linea bg-carta md:flex" aria-label="Menu principale">
-      <div className="px-5 pb-4 pt-5 text-petrolio">
+    <aside className="fixed inset-y-0 left-0 z-30 hidden w-[var(--sidebar)] flex-col border-r border-linea bg-nebbia md:flex" aria-label="Menu principale">
+      <div className="px-5 pb-5 pt-5">
         <Marchio />
       </div>
       <div className="px-3">
-        <button onClick={() => set({ ricerca: true })} className="flex min-h-10 w-full items-center gap-2 rounded-[var(--radius-s)] border border-linea bg-pietra/60 px-3 text-left text-sm text-carbone-3 transition-colors hover:border-linea-forte hover:text-carbone-2">
-          <Search size={15} aria-hidden />
+        <button onClick={() => set({ ricerca: true })} className="flex min-h-11 w-full items-center gap-2 rounded-[var(--radius-s)] border border-linea-forte bg-bianco px-3 text-left text-sm text-carbone-2 transition-colors hover:border-carbone-3 hover:text-carbone">
+          <Search size={17} aria-hidden />
           <span className="flex-1">Cerca</span>
           <span className="kbd">⌘K</span>
         </button>
@@ -89,18 +89,17 @@ function Sidebar() {
                 <Link
                   href={v.href}
                   aria-current={attiva ? "page" : undefined}
-                  className={`group relative flex min-h-10 items-center gap-3 rounded-[var(--radius-s)] px-3 text-[0.92rem] font-medium transition-colors ${attiva ? "bg-petrolio-velo text-petrolio" : "text-carbone-2 hover:bg-pietra hover:text-carbone"}`}
+                  className={`group relative flex min-h-11 items-center gap-3 rounded-[var(--radius-s)] px-3 text-base transition-colors ${attiva ? "bg-carbone font-semibold text-white" : "font-medium text-carbone hover:bg-nebbia-scura"}`}
                 >
-                  {attiva && <span className="absolute inset-y-2 left-0 w-[3px] rounded-r bg-petrolio" aria-hidden />}
-                  <I size={18} strokeWidth={attiva ? 2.2 : 1.8} aria-hidden />
+                  <I size={19} strokeWidth={attiva ? 2.2 : 1.9} aria-hidden />
                   <span className="flex-1">{v.label}</span>
-                  <span className="hidden text-[0.7rem] font-semibold text-carbone-3 opacity-0 transition-opacity group-hover:opacity-100 lg:inline" aria-hidden>G {v.tasto}</span>
+                  <span className={`hidden text-xs font-semibold opacity-0 transition-opacity group-hover:opacity-100 lg:inline ${attiva ? "text-white" : "text-carbone-3"}`} aria-hidden>G {v.tasto}</span>
                 </Link>
               </li>
             );
           })}
         </ul>
-        <div className="mt-5 space-y-1 border-t border-linea pt-4">
+        <div className="mt-5 space-y-1 border-t border-linea-forte pt-4">
           <button className="btn btn-vuoto w-full justify-start" onClick={() => set({ nuovoContatto: true })}>
             <Plus size={16} /> Nuovo contatto <span className="kbd ml-auto">N</span>
           </button>
@@ -109,12 +108,12 @@ function Sidebar() {
           </button>
         </div>
       </nav>
-      <div className="border-t border-linea px-3 py-3">
+      <div className="border-t border-linea-forte px-3 py-3">
         <div className="flex items-center gap-2.5 px-2 py-1">
-          <AvatarAgente agente={a} size={34} />
+          <AvatarAgente agente={a} size={38} />
           <div className="min-w-0 flex-1 leading-tight">
             <p className="truncate text-sm font-semibold">{a.nome} {a.cognome}</p>
-            <p className="truncate text-xs text-carbone-3">{a.ruolo}</p>
+            <p className="truncate text-xs text-carbone-2">{a.ruolo}</p>
           </div>
           <button className="btn btn-vuoto btn-s btn-icona" onClick={() => { esci(); router.push("/"); }} aria-label="Cambia agente" title="Cambia agente">
             <LogOut size={16} />
@@ -141,23 +140,25 @@ function TabBar() {
   const inAltro = altre.some((v) => path.startsWith(v.href));
   return (
     <>
-      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-linea bg-carta/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-none md:hidden" aria-label="Menu principale">
+      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-linea-forte bg-bianco pb-[env(safe-area-inset-bottom)] md:hidden" aria-label="Menu principale">
         <ul className="grid grid-cols-5">
           {voci.map((v) => {
             const attiva = path.startsWith(v.href);
             const I = v.icona;
             return (
               <li key={v.href}>
-                <Link href={v.href} aria-current={attiva ? "page" : undefined} className={`flex min-h-[58px] flex-col items-center justify-center gap-0.5 text-[0.7rem] font-semibold ${attiva ? "text-petrolio" : "text-carbone-3"}`}>
-                  <I size={21} strokeWidth={attiva ? 2.3 : 1.8} aria-hidden />
+                <Link href={v.href} aria-current={attiva ? "page" : undefined} className={`relative flex min-h-[62px] flex-col items-center justify-center gap-1 text-xs ${attiva ? "font-bold text-carbone" : "font-medium text-carbone-2"}`}>
+                  {attiva && <span className="absolute inset-x-4 top-0 h-[3px] rounded-b bg-cobalto" aria-hidden />}
+                  <I size={22} strokeWidth={attiva ? 2.3 : 1.8} className={attiva ? "text-cobalto" : undefined} aria-hidden />
                   {v.label}
                 </Link>
               </li>
             );
           })}
           <li>
-            <button onClick={() => setAltro(true)} aria-expanded={altro} className={`flex min-h-[58px] w-full flex-col items-center justify-center gap-0.5 text-[0.7rem] font-semibold ${inAltro ? "text-petrolio" : "text-carbone-3"}`}>
-              <Ellipsis size={21} aria-hidden />
+            <button onClick={() => setAltro(true)} aria-expanded={altro} className={`relative flex min-h-[62px] w-full flex-col items-center justify-center gap-1 text-xs ${inAltro ? "font-bold text-carbone" : "font-medium text-carbone-2"}`}>
+              {inAltro && <span className="absolute inset-x-4 top-0 h-[3px] rounded-b bg-cobalto" aria-hidden />}
+              <Ellipsis size={22} className={inAltro ? "text-cobalto" : undefined} aria-hidden />
               Altro
             </button>
           </li>
@@ -167,9 +168,9 @@ function TabBar() {
         {altro && (
           <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Altre sezioni">
             <motion.div className="absolute inset-0 bg-carbone/35" onClick={() => setAltro(false)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} />
-            <motion.div initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 30, opacity: 0 }} transition={{ duration: 0.2 }} className="absolute inset-x-0 bottom-0 rounded-t-[var(--radius-l)] bg-carta px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3 shadow-[var(--ombra-l)]">
+            <motion.div initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 30, opacity: 0 }} transition={{ duration: 0.2 }} className="absolute inset-x-0 bottom-0 rounded-t-[var(--radius-l)] bg-bianco px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3 shadow-[var(--ombra-l)]">
               <div className="mb-2 flex items-center justify-between">
-                <p className="etichetta">Altre sezioni</p>
+                <p className="display text-lg">Altre sezioni</p>
                 <button className="btn btn-vuoto btn-icona" onClick={() => setAltro(false)} aria-label="Chiudi"><X size={18} /></button>
               </div>
               <ul className="grid grid-cols-3 gap-2">
@@ -177,7 +178,7 @@ function TabBar() {
                   const I = v.icona;
                   return (
                     <li key={v.href}>
-                      <Link href={v.href} onClick={() => setAltro(false)} className="flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-[var(--radius-m)] bg-pietra text-sm font-semibold">
+                      <Link href={v.href} onClick={() => setAltro(false)} className="flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-[var(--radius-m)] border border-linea-forte text-sm font-semibold">
                         <I size={22} aria-hidden /> {v.label}
                       </Link>
                     </li>
@@ -216,13 +217,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
   if (!pronto || !agente || !d) return <Caricamento />;
   return (
     <div className="min-h-dvh">
-      <a href="#contenuto" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded focus:bg-carta focus:px-3 focus:py-2">Vai al contenuto</a>
+      <a href="#contenuto" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded focus:bg-bianco focus:px-3 focus:py-2">Vai al contenuto</a>
       <Sidebar />
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-linea bg-carta px-4 py-2 md:hidden">
-        <span className="text-petrolio"><Marchio /></span>
+      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-linea bg-bianco px-4 py-2 md:hidden">
+        <Marchio />
         <button className="btn btn-vuoto btn-icona" onClick={() => set({ ricerca: true })} aria-label="Cerca"><Search size={20} /></button>
       </header>
-      <main id="contenuto" className="pb-[calc(76px+env(safe-area-inset-bottom))] md:pb-0 md:pl-[var(--sidebar)]">
+      <main id="contenuto" className="pb-[calc(80px+env(safe-area-inset-bottom))] md:pb-0 md:pl-[var(--sidebar)]">
         {children}
       </main>
       <TabBar />

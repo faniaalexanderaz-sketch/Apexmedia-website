@@ -200,16 +200,16 @@ export const portfolio: PortfolioItem[] = [
   {
     slug: "officina",
     category: "servizi",
-    name: "Officina Bormida",
+    name: "Officina Morandini",
     sector:
       "Progetto dimostrativo: officina meccanica e gommista ad Alessandria",
     work: "Sito con preventivo in 1 minuto dalla targa e PDF scaricabile, prenotazione online e stato della riparazione con lavori da approvare voce per voce",
-    url: "https://officina-bormida.vercel.app",
-    domain: "officina-bormida.vercel.app",
-    caption: "Officina Bormida — progetto dimostrativo con preventivi online",
+    url: "https://officina-morandini.vercel.app",
+    domain: "officina-morandini.vercel.app",
+    caption: "Officina Morandini — progetto dimostrativo con preventivi online",
     shots: {
       ...shot("officina"),
-      full: { src: "/work/officina-full.webp", width: 1200, height: 9000 },
+      full: { src: "/work/officina-full.webp", width: 1200, height: 8725 },
     },
   },
   {
@@ -261,16 +261,16 @@ export const portfolio: PortfolioItem[] = [
   {
     slug: "tanaro-case",
     category: "servizi",
-    name: "Tanaro Case",
+    name: "Immobiliare Bellingeri",
     sector:
       "Progetto dimostrativo: CRM per un'agenzia immobiliare con quattro agenti",
     work: "Gestionale su misura: contatti, immobili, match automatico tra acquirenti e case, trattative a colonne, agenda e provvigioni",
-    url: "https://tanaro-case.vercel.app",
-    domain: "tanaro-case.vercel.app",
-    caption: "Tanaro Case — progetto dimostrativo di CRM immobiliare",
+    url: "https://immobiliare-bellingeri.vercel.app",
+    domain: "immobiliare-bellingeri.vercel.app",
+    caption: "Immobiliare Bellingeri — progetto dimostrativo di CRM immobiliare",
     shots: {
       ...shot("tanaro-case"),
-      full: { src: "/work/tanaro-case-full.webp", width: 1200, height: 1550 },
+      full: { src: "/work/tanaro-case-full.webp", width: 1200, height: 900 },
     },
   },
   {
@@ -329,7 +329,7 @@ export const portfolio: PortfolioItem[] = [
     caption: "Cascina Valbrina — progetto dimostrativo con shop e prenotazioni",
     shots: {
       ...shot("cascina"),
-      full: { src: "/work/cascina-full.webp", width: 1200, height: 10937 },
+      full: { src: "/work/cascina-full.webp", width: 1200, height: 7610 },
     },
   },
   {
@@ -375,7 +375,7 @@ export const portfolio: PortfolioItem[] = [
       "Colata — progetto dimostrativo con vetrina dei gusti e ordini da asporto",
     shots: {
       ...shot("colata"),
-      full: { src: "/work/colata-full.webp", width: 1200, height: 6056 },
+      full: { src: "/work/colata-full.webp", width: 1200, height: 5952 },
     },
   },
   {
@@ -383,13 +383,13 @@ export const portfolio: PortfolioItem[] = [
     category: "cibo",
     name: "Forno Alba",
     sector: "Progetto dimostrativo: panificio a legna ad Alessandria",
-    work: "Il sito è una giornata del forno: lo scroll va dalle 3 di notte alle 20 e la luce del laboratorio cambia ora dopo ora; preordine del pane con cestino che si riempie, codice di ritiro e promemoria",
+    work: "Preordine del pane con cestino che si riempie, codice di ritiro e promemoria; la pagina segue la giornata del forno e il colore è il cielo di quell'ora",
     url: "https://forno-alba-panificio.vercel.app",
     domain: "forno-alba-panificio.vercel.app",
     caption: "Forno Alba — progetto dimostrativo con preordine del pane",
     shots: {
       ...shot("alba"),
-      full: { src: "/work/alba-full.webp", width: 1200, height: 6000 },
+      full: { src: "/work/alba-full.webp", width: 1200, height: 6916 },
     },
   },
   {

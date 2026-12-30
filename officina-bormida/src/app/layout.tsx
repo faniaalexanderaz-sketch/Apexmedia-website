@@ -28,22 +28,22 @@ const testo = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(OFFICINA.sito),
   title: {
-    default: "Officina Bormida · Meccanico e gommista ad Alessandria",
-    template: "%s · Officina Bormida",
+    default: "Officina Morandini · Meccanico e gommista ad Alessandria",
+    template: "%s · Officina Morandini",
   },
   description:
     "Officina meccanica e gommista ad Alessandria dal 1962. Preventivo indicativo in un minuto, tagliando prenotabile online e stato della riparazione in tempo reale. Lun–ven 8–12 / 14–18:30, sabato 8–12.",
   openGraph: {
-    title: "Officina Bormida · Preventivo in 1 minuto",
+    title: "Officina Morandini · Meccanica e gomme ad Alessandria",
     description:
       "Meccanica e gomme ad Alessandria dal 1962. Scrivi la targa: prezzo da–a in un minuto, prenotazione e stato della riparazione online. (Sito dimostrativo di Apex Media.)",
     locale: "it_IT",
     type: "website",
-    siteName: "Officina Bormida",
+    siteName: "Officina Morandini",
   },
   twitter: { card: "summary_large_image" },
   // le pagine pubbliche si indicizzano (è una demo di portfolio dichiarata); /stato no
-  robots: { index: true, follow: true },
+  robots: { index: false, follow: false },
   alternates: { canonical: "/" },
 };
 

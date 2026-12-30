@@ -95,10 +95,10 @@ export function Prenota() {
     return (
       <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-5">
-          <p className="occhiello text-vigna">Prenotazione registrata</p>
-          <h2 ref={confermaRef} tabIndex={-1} className="titolo t-xl mt-4 outline-none">
-            Ci vediamo <span className="corsivo">{dataLunga(fatta.data, false)}.</span>
+          <h2 ref={confermaRef} tabIndex={-1} className="titolo t-xl outline-none">
+            Ci vediamo {dataLunga(fatta.data, false)}
           </h2>
+          <p className="mt-3 font-semibold text-vigna">Prenotazione registrata.</p>
           <p className="lead mt-5">
             {esp.nome}, ore {fatta.ora}, {fatta.persone} {fatta.persone === 1 ? "persona" : "persone"}. Arriva 10 minuti prima: il cortile è dopo l&apos;ultima curva di Strada Valbrina.
           </p>
@@ -126,7 +126,7 @@ export function Prenota() {
               Prenota un&apos;altra visita
             </button>
           </div>
-          <p className="mt-8 rounded-md border border-rosso/40 bg-rosso/5 p-4 text-[0.9375rem]">
+          <p className="mt-8 border border-inchiostro bg-carta-2 p-4 text-[0.9375rem]">
             <strong>Demo: nessuna prenotazione è stata inviata.</strong> Il biglietto e il file del calendario sono veri, la cantina no.
           </p>
         </div>
@@ -204,7 +204,7 @@ export function Prenota() {
                   <Image src={x.foto} alt="" fill sizes="(min-width: 768px) 30vw, 90vw" className="object-cover" />
                 </span>
                 <span className="block px-4 pt-3 pb-4">
-                  <strong className="block font-[family-name:var(--f-titolo)] text-[1.25rem] font-medium leading-tight">{x.nome}</strong>
+                  <strong className="block text-[1.125rem] leading-tight font-semibold">{x.nome}</strong>
                   <span className="num mt-1 block text-[0.9375rem] text-inchiostro-2">
                     {euro(x.prezzo)} a persona · {ore(x.durata)}
                   </span>
@@ -232,7 +232,7 @@ export function Prenota() {
           <button type="button" className="btn-icona" onClick={() => cambiaMese(-1)} disabled={!puoiIndietro} aria-label="Mese precedente">
             <CaretLeft size={20} weight="light" aria-hidden />
           </button>
-          <p className="font-[family-name:var(--f-titolo)] text-[1.5rem] capitalize" aria-live="polite">
+          <p className="titolo t-m" aria-live="polite">
             {nomeMese(mese.m)} <span className="annata">{mese.a}</span>
           </p>
           <button type="button" className="btn-icona" onClick={() => cambiaMese(1)} aria-label="Mese successivo">
@@ -386,9 +386,9 @@ export function Prenota() {
       </fieldset>
 
       <aside className="lg:col-span-5 lg:row-span-1 lg:self-end" aria-label="Riepilogo">
-        <div className="cornice bg-carta-2/50 p-6">
-          <p className="occhiello text-inchiostro-2">Riepilogo</p>
-          <p className="mt-3 font-[family-name:var(--f-titolo)] text-[1.375rem] leading-tight">{e.nome}</p>
+        <div className="cornice bg-carta-2 p-6">
+          <p className="titolo t-m">Riepilogo</p>
+          <p className="mt-3 text-[1.125rem] leading-tight font-semibold">{e.nome}</p>
           <p className="mt-2 text-[0.9375rem]">
             {giorno ? maiuscola(dataLunga(giorno)) : "giorno da scegliere"}
             {ora ? `, ore ${ora}` : ""}
@@ -402,7 +402,7 @@ export function Prenota() {
           </p>
           <p className="num mt-4 flex items-baseline justify-between border-t border-[var(--linea)] pt-3">
             <span>Da pagare in cantina</span>
-            <span className="font-[family-name:var(--f-titolo)] text-[1.75rem]">{euro(totale)}</span>
+            <span className="text-[1.75rem] font-medium">{euro(totale)}</span>
           </p>
           <button type="submit" className="btn btn-rosso mt-5 w-full">
             Conferma la prenotazione
@@ -424,7 +424,7 @@ function Contatore({ etichetta, aiuto, valore, min, max, onChange }: { etichetta
         <button type="button" className="btn-icona" onClick={() => onChange(Math.max(min, valore - 1))} disabled={valore <= min} aria-label={`Togli: ${etichetta.toLowerCase()}`}>
           −
         </button>
-        <output className="num w-8 text-center font-[family-name:var(--f-titolo)] text-[1.75rem]" aria-live="polite">
+        <output className="num w-8 text-center text-[1.5rem] font-medium" aria-live="polite">
           {valore}
         </output>
         <button type="button" className="btn-icona" onClick={() => onChange(Math.min(max, valore + 1))} disabled={valore >= max} aria-label={`Aggiungi: ${etichetta.toLowerCase()}`}>

@@ -1,8 +1,8 @@
-// Officina Bormida: attività INVENTATA per il portfolio Apex Media.
+// Officina Morandini: attività INVENTATA per il portfolio Apex Media.
 // Per riadattare il sito a un cliente vero si cambiano solo i file in src/data/.
 
 export const OFFICINA = {
-  nome: "Officina Bormida",
+  nome: "Officina Morandini",
   sottotitolo: "Meccanica e gomme",
   dal: 1962,
   indirizzo: "Via dei Carradori 14",
@@ -13,9 +13,9 @@ export const OFFICINA = {
   telefono: "0131 000 462",
   telefonoHref: "tel:+390131000462",
   whatsapp: "393330000462", // numero finto, solo per la demo
-  email: "officina@bormida.demo",
+  email: "info@officinamorandini.example",
   geo: { lat: 44.8957, lng: 8.6213 },
-  sito: process.env.NEXT_PUBLIC_SITE_URL ?? "https://officina-bormida.vercel.app",
+  sito: process.env.NEXT_PUBLIC_SITE_URL ?? "https://officina-morandini.vercel.app",
 };
 
 /** Orari per giorno della settimana (0 = domenica). Una o due fasce. */
@@ -68,7 +68,7 @@ export const STORIA = [
   {
     anno: "1962",
     titolo: "Carlo apre il box",
-    testo: "Due ponti a pedale e una fossa in Via dei Carradori. Carlo Ferraris ripara Seicento e camion dell'ortofrutta.",
+    testo: "Due ponti a pedale e una fossa in Via dei Carradori. Carlo Morandini ripara Seicento e camion dell'ortofrutta.",
   },
   {
     anno: "1991",
@@ -83,9 +83,9 @@ export const STORIA = [
 ];
 
 export const SQUADRA = [
-  { nome: "Luca Ferraris", ruolo: "Capo officina, diagnosi" },
-  { nome: "Giulia Ferraris", ruolo: "Accettazione e preventivi" },
-  { nome: "Piero Ferraris", ruolo: "Gomme e convergenza" },
+  { nome: "Luca Morandini", ruolo: "Capo officina, diagnosi" },
+  { nome: "Giulia Morandini", ruolo: "Accettazione e preventivi" },
+  { nome: "Piero Morandini", ruolo: "Gomme e convergenza" },
   { nome: "Samir El Idrissi", ruolo: "Meccanico" },
 ];
 

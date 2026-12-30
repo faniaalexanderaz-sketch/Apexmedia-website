@@ -25,6 +25,15 @@ export function cosaInForno(h) {
   return (ADESSO.find((x) => h >= x.da && h < x.a) || ADESSO[0]).testo;
 }
 
+/** Che cosa succede davvero adesso, tenendo conto dei giorni di chiusura. */
+export function cosaAdesso(n = adessoRoma()) {
+  const o = ORARI[n.wd];
+  if (!o) return 'Oggi il forno riposa: si riaccende stanotte alle 3.';
+  if (n.h >= o[1] && n.h >= 12) return n.wd === 0 ? 'La bottega è chiusa: ci rivediamo martedì alle 7.' : 'Il lievito madre riposa: il forno si riaccende alle 3.';
+  const t = cosaInForno(n.h);
+  return `In forno: ${t}.`;
+}
+
 /** Stato della bottega adesso: { aperto, testo } */
 export function statoBottega(now = adessoRoma()) {
   const o = ORARI[now.wd];

@@ -3,7 +3,7 @@ import type { StatoContatto, TipoAttivita, TipoContatto } from "@/lib/tipi";
 
 export const TIPO_NOME: Record<TipoContatto, string> = { acquirente: "Acquirente", venditore: "Venditore", proprietario: "Proprietario", inquilino: "Inquilino" };
 export const STATO_NOME: Record<StatoContatto, string> = { nuovo: "Nuovo", attivo: "Attivo", caldo: "Caldo", "in pausa": "In pausa", chiuso: "Chiuso" };
-export const STATO_CHIP: Record<StatoContatto, string> = { nuovo: "chip-lilla", attivo: "chip-neutro", caldo: "chip-petrolio", "in pausa": "chip-neutro", chiuso: "chip-neutro" };
+export const STATO_CHIP: Record<StatoContatto, string> = { nuovo: "chip-neutro", attivo: "chip-neutro", caldo: "chip-cobalto", "in pausa": "chip-neutro", chiuso: "chip-neutro" };
 
 export const ATTIVITA: Record<TipoAttivita, { nome: string; icona: LucideIcon }> = {
   chiamata: { nome: "Chiamata", icona: Phone },

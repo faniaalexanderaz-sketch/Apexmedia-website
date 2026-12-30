@@ -33,7 +33,7 @@ export default function BadgeApex() {
         >
           <p className="t-largo mb-2 text-[24px]">Sito dimostrativo</p>
           <p className="mb-4 text-[16px]">
-            L&apos;Officina Bormida non esiste. Preventivo, prenotazione e stato della riparazione funzionano davvero, ma restano nel tuo
+            L&apos;Officina Morandini non esiste. Preventivo, prenotazione e stato della riparazione funzionano davvero, ma restano nel tuo
             telefono.
           </p>
           <a href="https://infoapex.eu" className="btn btn-piccolo w-full" target="_blank" rel="noopener">

@@ -5,7 +5,7 @@ export default function Domande() {
     <section id="domande" className="fascia bg-white py-16 lg:py-28" aria-labelledby="titolo-domande">
       <div className="dentro grid gap-8 lg:grid-cols-12">
         <h2 id="titolo-domande" className="t-espanso text-[clamp(46px,7vw,96px)] lg:col-span-5">
-          Le domande che ci fate al banco
+          Domande frequenti
         </h2>
         <div className="border-t-[3px] border-gomma lg:col-span-7">
           {FAQ.map((f) => (

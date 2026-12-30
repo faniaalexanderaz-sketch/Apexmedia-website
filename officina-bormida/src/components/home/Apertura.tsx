@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { OFFICINA } from "@/data/officina";
+import { OFFICINA, ORARI_TABELLA } from "@/data/officina";
 import { pulisciTarga } from "@/data/auto";
 import CampoTarga, { erroreTarga } from "../moduli/CampoTarga";
 import { Freccia } from "../Icone";
@@ -10,7 +10,8 @@ import { caricaGsap, quandoLibero } from "@/lib/gsap";
 
 const ESEMPIO = "GE482KT";
 
-/** Apertura: il preventivo comincia qui, dalla targa. La gomma entra rotolando e poi gira con lo scroll. */
+/** Apertura: il nome dell'officina, cosa fa e dove, poi il preventivo dalla targa. La gomma entra rotolando e gira con lo scroll. */
+const APERTI = ORARI_TABELLA.filter((o) => o.fasce !== "Chiuso");
 export default function Apertura() {
   const router = useRouter();
   const [targa, setTarga] = useState("");
@@ -57,8 +58,8 @@ export default function Apertura() {
       <div className="fascia">
       <div className="apertura-dentro dentro relative pt-9 lg:pt-16">
         <h1 id="titolo-apertura" className="apertura-titolo t-espanso relative">
-          Preventivo <br className="lg:hidden" />
-          in 1 minuto
+          Officina <br className="lg:hidden" />
+          Morandini
         </h1>
         <p className="relative mt-4 max-w-[30ch] text-[19px] font-medium leading-snug lg:mt-5 lg:text-[22px]">
           {OFFICINA.sottotitolo} in {OFFICINA.indirizzo}, {OFFICINA.citta}. Dal {OFFICINA.dal}.
@@ -75,6 +76,7 @@ export default function Apertura() {
             vai(pulisciTarga(targa));
           }}
         >
+          <p className="mb-3 text-[19px] font-bold leading-snug lg:text-[20px]">Preventivo in 1 minuto</p>
           <CampoTarga
             id="targa-apertura"
             nome="targa"
@@ -118,10 +120,21 @@ export default function Apertura() {
       </div>
       </div>
       <div className="apertura-fascia fascia bg-minio">
-        <p className="dentro t-largo text-[clamp(28px,4.2vw,52px)]">
-          Il prezzo te lo scriviamo prima <br className="hidden lg:block" />
-          di toccare la macchina
-        </p>
+        <div className="dentro">
+          <dl className="apertura-orari">
+            {APERTI.map((o) => (
+              <div key={o.giorni}>
+                <dt className="text-[16px] font-bold">{o.giorni}</dt>
+                <dd className="t-largo cifre text-[clamp(27px,3.1vw,42px)]">{o.fasce}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 text-[17px] font-semibold">
+            <a href={OFFICINA.telefonoHref} className="link inline-flex min-h-11 items-center">
+              Tel. {OFFICINA.telefono}
+            </a>
+          </p>
+        </div>
       </div>
     </section>
   );

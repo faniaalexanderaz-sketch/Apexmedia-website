@@ -59,7 +59,7 @@ export function Carrello() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="carrello-titolo"
-            className="absolute inset-y-0 right-0 flex w-full max-w-[30rem] flex-col bg-carta shadow-[-20px_0_50px_-30px_rgb(28_23_20/0.6)] outline-none"
+            className="absolute inset-y-0 right-0 flex w-full max-w-[30rem] flex-col bg-carta border-l border-inchiostro outline-none"
           >
             <ContenutoCarrello chiudi={() => apri(false)} />
           </div>
@@ -127,8 +127,8 @@ function ContenutoCarrello({ chiudi }: { chiudi: () => void }) {
                   if (!v) return null;
                   return (
                     <li key={riga.slug} className="flex gap-4 py-4">
-                      <div className="w-10 flex-none" aria-hidden>
-                        <Bottiglia vino={v} id="carrello" className="h-20 w-auto" />
+                      <div className="h-24 flex-none" aria-hidden>
+                        <Bottiglia vino={v} etichetta={false} decorativa />
                       </div>
                       <div className="min-w-0 flex-1">
                         <p className="font-medium leading-snug">
@@ -163,7 +163,7 @@ function ContenutoCarrello({ chiudi }: { chiudi: () => void }) {
                             .join(", ")}
                         </p>
                       </div>
-                      <div className="text-right">
+                      <div className="flex-none text-right whitespace-nowrap">
                         <p className="num text-[0.875rem] text-inchiostro-2 line-through">{euro(c.pieno)}</p>
                         <p className="num font-medium">{euro(c.totale)}</p>
                       </div>
@@ -177,7 +177,7 @@ function ContenutoCarrello({ chiudi }: { chiudi: () => void }) {
             </ul>
 
             <fieldset className="mt-2 border-t border-[var(--linea)] pt-5">
-              <legend className="occhiello mb-3 text-inchiostro-2">Consegna</legend>
+              <legend className="mb-3 text-[0.9375rem] font-semibold">Consegna</legend>
               <div className="grid grid-cols-2 gap-2">
                 <label className="pillola">
                   <input type="radio" name="consegna" checked={consegna === "spedizione"} onChange={() => setConsegna("spedizione")} />

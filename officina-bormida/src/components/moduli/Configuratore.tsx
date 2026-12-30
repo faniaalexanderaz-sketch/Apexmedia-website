@@ -131,7 +131,7 @@ export default function Configuratore() {
     try {
       const { creaPdfPreventivo } = await import("@/lib/pdf");
       const { blob, numero } = await creaPdfPreventivo(preventivo);
-      scaricaBlob(`Preventivo-${numero}-Officina-Bormida.pdf`, blob);
+      scaricaBlob(`Preventivo-${numero}-Officina-Morandini.pdf`, blob);
       setPdf("fatto");
     } catch (e) {
       console.error(e);

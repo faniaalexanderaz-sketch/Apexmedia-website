@@ -9,13 +9,13 @@ import type {
   Immobile, Incasso, Interesse, MotivoPersa, PreferenzaPiano, StatoContatto, TipoContatto, Tipologia, Trattativa, Visita, Zona,
 } from "@/lib/tipi";
 
-export const VERSIONE_DATI = 4;
+export const VERSIONE_DATI = 5;
 
 export const AGENTI: Agente[] = [
-  { id: "franco", nome: "Franco", cognome: "Bellingeri", ruolo: "Titolare", telefono: "0131 254 801", colore: "#008F84", foto: "/agenti/franco.webp" },
-  { id: "chiara", nome: "Chiara", cognome: "Rapetti", ruolo: "Agente, vendite in centro", telefono: "0131 254 802", colore: "#D4691F", foto: "/agenti/chiara.webp" },
-  { id: "marco", nome: "Marco", cognome: "Scarsi", ruolo: "Agente, Pista e Galimberti", telefono: "0131 254 803", colore: "#6750CC", foto: "/agenti/marco.webp" },
-  { id: "elena", nome: "Elena", cognome: "Garrone", ruolo: "Affitti e frazioni", telefono: "0131 254 804", colore: "#BF3F7A", foto: "/agenti/elena.webp" },
+  { id: "franco", nome: "Franco", cognome: "Bellingeri", ruolo: "Titolare", telefono: "0131 254 801", colore: "#01544D" },
+  { id: "chiara", nome: "Chiara", cognome: "Rapetti", ruolo: "Agente, vendite in centro", telefono: "0131 254 802", colore: "#CC7A00" },
+  { id: "marco", nome: "Marco", cognome: "Scarsi", ruolo: "Agente, Pista e Galimberti", telefono: "0131 254 803", colore: "#17181A" },
+  { id: "elena", nome: "Elena", cognome: "Garrone", ruolo: "Affitti e frazioni", telefono: "0131 254 804", colore: "#E942A2" },
 ];
 
 // ---------- generatore pseudo-casuale con seme ----------

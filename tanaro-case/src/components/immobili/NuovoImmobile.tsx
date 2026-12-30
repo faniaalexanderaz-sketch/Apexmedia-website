@@ -46,9 +46,9 @@ function iniziale(agente: IdAgente, b: BozzaImmobile | null): { m: Modulo; passo
 
 function Interruttore({ label, attivo, onCambia }: { label: string; attivo: boolean; onCambia: (v: boolean) => void }) {
   return (
-    <button type="button" role="switch" aria-checked={attivo} onClick={() => onCambia(!attivo)} className={`flex min-h-11 items-center justify-between gap-3 rounded-[var(--radius-s)] border px-3 text-left text-sm font-semibold ${attivo ? "border-petrolio bg-petrolio-velo text-petrolio" : "border-linea-forte bg-white text-carbone-2"}`}>
+    <button type="button" role="switch" aria-checked={attivo} onClick={() => onCambia(!attivo)} className={`flex min-h-11 items-center justify-between gap-3 rounded-[var(--radius-s)] border px-3 text-left text-sm font-semibold ${attivo ? "border-cobalto bg-cobalto-velo text-cobalto" : "border-linea-forte bg-white text-carbone-2"}`}>
       {label}
-      <span className={`relative h-5 w-9 rounded-full transition-colors ${attivo ? "bg-petrolio" : "bg-linea-forte"}`} aria-hidden><span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white transition-all ${attivo ? "left-[18px]" : "left-0.5"}`} /></span>
+      <span className={`relative h-5 w-9 rounded-full transition-colors ${attivo ? "bg-cobalto" : "bg-linea-forte"}`} aria-hidden><span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white transition-all ${attivo ? "left-[18px]" : "left-0.5"}`} /></span>
     </button>
   );
 }
@@ -138,7 +138,7 @@ export function NuovoImmobile() {
           initial={riduci ? false : { opacity: 0, y: 24, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ type: "spring", stiffness: 380, damping: 26, mass: 0.8 }}
-          className="overflow-hidden rounded-[var(--radius-l)] border border-linea bg-carta shadow-[var(--ombra-m)]"
+          className="overflow-hidden rounded-[var(--radius-l)] border border-linea bg-bianco shadow-[var(--ombra-m)]"
           aria-live="polite"
         >
           <div className="grid gap-6 p-6 sm:grid-cols-[1fr_170px] sm:p-8">
@@ -163,7 +163,7 @@ export function NuovoImmobile() {
               {n > 7 && <li className="px-6 py-2.5 text-sm text-carbone-2 sm:px-8">e altri {n - 7} nella scheda dell&apos;immobile</li>}
             </ul>
           )}
-          <div className="flex flex-wrap gap-2 border-t border-linea bg-pietra/50 px-6 py-4 sm:px-8">
+          <div className="flex flex-wrap gap-2 border-t border-linea bg-nebbia/50 px-6 py-4 sm:px-8">
             {n > 0 && <button className="btn btn-azione" onClick={() => setAvvisa(true)}><MessageCircle size={16} /> Avvisali su WhatsApp</button>}
             <button className="btn btn-linea" onClick={() => apriImmobile(creato.immobile.id)}>Apri la scheda</button>
             <Link href="/immobili" className="btn btn-vuoto">Torna agli immobili</Link>
@@ -190,16 +190,16 @@ export function NuovoImmobile() {
         {PASSI.map((p, k) => (
           <li key={p}>
             <button onClick={() => (k < passo || valida(passo)) && vai(k)} aria-current={k === passo ? "step" : undefined} className="w-full text-left">
-              <span className={`block h-1 rounded-full ${k <= passo ? "bg-petrolio" : "bg-linea"}`} />
-              <span className={`mt-2 block text-[0.8rem] font-semibold ${k === passo ? "text-carbone" : "text-carbone-3"}`}><span className="num">{k + 1}</span><span className="hidden sm:inline"> · {p}</span></span>
+              <span className={`block h-1 rounded-full ${k <= passo ? "bg-cobalto" : "bg-linea"}`} />
+              <span className={`mt-2 block text-[0.875rem] font-semibold ${k === passo ? "text-carbone" : "text-carbone-2"}`}><span className="num">{k + 1}</span><span className="hidden sm:inline"> · {p}</span></span>
             </button>
           </li>
         ))}
       </ol>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_340px]">
-        <section className="pannello p-5 sm:p-6">
-          <h2 className="serif mb-5 text-[1.4rem]">{PASSI[passo]}</h2>
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_340px]">
+        <section className="pannello min-w-0 p-5 sm:p-6">
+          <h2 className="display mb-5 text-[1.4rem]">{PASSI[passo]}</h2>
           <AnimatePresence mode="wait">
             <motion.div key={passo} initial={riduci ? false : { opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: 0.18 }}>
               {passo === 0 && (
@@ -210,11 +210,11 @@ export function NuovoImmobile() {
                   </div>
                   <Campo label="Indirizzo" errore={errori.indirizzo} aiuto="Via e numero civico. Il civico non compare negli annunci.">{(p) => <input {...p} className="campo" value={m.indirizzo} onChange={(e) => set({ indirizzo: e.target.value })} placeholder="Via Dante 12" autoFocus />}</Campo>
                   <fieldset>
-                    <legend className="mb-2 text-[0.82rem] font-semibold text-carbone-2">Quartiere</legend>
+                    <legend className="mb-2 text-[0.875rem] font-semibold text-carbone-2">Quartiere</legend>
                     <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
                       {ZONE.map((z) => (
-                        <label key={z} className={`flex min-h-11 cursor-pointer items-center rounded-[var(--radius-s)] border px-3 text-sm ${m.zona === z ? "border-petrolio bg-petrolio-velo font-semibold text-petrolio" : "border-linea-forte bg-white"}`}>
-                          <input type="radio" name="zona" className="sr-only" checked={m.zona === z} onChange={() => set({ zona: z })} /><span className="quartiere text-[0.98rem]">{z}</span>
+                        <label key={z} className={`flex min-h-11 cursor-pointer items-center rounded-[var(--radius-s)] border px-3 text-sm ${m.zona === z ? "border-cobalto bg-cobalto-velo font-semibold text-cobalto" : "border-linea-forte bg-white"}`}>
+                          <input type="radio" name="zona" className="sr-only" checked={m.zona === z} onChange={() => set({ zona: z })} /><span className="quartiere text-sm">{z}</span>
                         </label>
                       ))}
                     </div>
@@ -258,7 +258,7 @@ export function NuovoImmobile() {
                     </>
                   )}
                   <div>
-                    <p className="mb-1.5 text-[0.82rem] font-semibold text-carbone-2">Mandato</p>
+                    <p className="mb-1.5 text-[0.875rem] font-semibold text-carbone-2">Mandato</p>
                     <Segmenti etichetta="Tipo di mandato" valore={m.mandatoTipo} onCambia={(v) => set({ mandatoTipo: v })} opzioni={[{ valore: "esclusiva", label: "In esclusiva" }, { valore: "non esclusiva", label: "Non esclusiva" }]} />
                   </div>
                   <Campo label="Durata del mandato">{(p) => <select {...p} className="campo" value={m.mesiMandato} onChange={(e) => set({ mesiMandato: Number(e.target.value) })}>{[3, 6, 9, 12].map((n) => <option key={n} value={n}>{n} mesi</option>)}</select>}</Campo>
@@ -275,16 +275,14 @@ export function NuovoImmobile() {
               )}
             </motion.div>
           </AnimatePresence>
-          <div className="mt-6 flex items-center justify-between gap-2 border-t border-linea pt-4">
-            <button className="btn btn-vuoto" disabled={passo === 0} onClick={() => vai(passo - 1)}><ArrowLeft size={16} /> Indietro</button>
-            <div className="flex gap-2">
-              <button className="btn btn-vuoto text-carbone-3" onClick={() => { saveDraft(null); setStato(iniziale(io, null)); setSalvataAlle(null); toast("Bozza svuotata", "info"); }}>Svuota</button>
-              {passo < PASSI.length - 1 ? (
-                <button className="btn btn-pieno" onClick={() => valida(passo) && vai(passo + 1)}>Avanti <ArrowRight size={16} /></button>
-              ) : (
-                <button className="btn btn-azione" onClick={pubblica}><Check size={16} /> Salva immobile</button>
-              )}
-            </div>
+          <div className="mt-6 grid grid-cols-2 gap-2 border-t border-linea pt-4 sm:flex sm:items-center">
+            <button className="btn btn-vuoto justify-start sm:mr-auto" disabled={passo === 0} onClick={() => vai(passo - 1)}><ArrowLeft size={16} /> Indietro</button>
+            <button className="btn btn-vuoto justify-end text-carbone-2 sm:justify-center" onClick={() => { saveDraft(null); setStato(iniziale(io, null)); setSalvataAlle(null); toast("Bozza svuotata", "info"); }}>Svuota</button>
+            {passo < PASSI.length - 1 ? (
+              <button className="btn btn-azione order-first col-span-2 sm:order-none" onClick={() => valida(passo) && vai(passo + 1)}>Avanti <ArrowRight size={16} /></button>
+            ) : (
+              <button className="btn btn-azione order-first col-span-2 sm:order-none" onClick={pubblica}><Check size={16} /> Salva immobile</button>
+            )}
           </div>
         </section>
 
@@ -298,7 +296,7 @@ export function NuovoImmobile() {
               <p className="num mt-1 text-sm text-carbone-2">{m.mq} m² · {m.locali} locali · classe {m.classe}</p>
             </div>
           </div>
-          <div className="rounded-[var(--radius-m)] bg-petrolio p-4 text-white" aria-live="polite">
+          <div className="rounded-[var(--radius-m)] bg-carbone p-4 text-white" aria-live="polite">
             <p className="num text-[2rem] font-semibold leading-none">{compatibili}</p>
             <p className="mt-1 text-sm text-white/85">{compatibili === 1 ? "acquirente in archivio è già compatibile" : "acquirenti in archivio sono già compatibili"} con questi dati. Cambia prezzo o metri e il numero si aggiorna.</p>
           </div>
