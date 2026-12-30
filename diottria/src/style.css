@@ -59,22 +59,28 @@ h2 { font-size: clamp(2.75rem, 11.5vw, 4.75rem); }
 /* ---- testata ---- */
 .testata { position: sticky; top: 0; z-index: 50; height: var(--testata); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 var(--bordo); transition: background-color .25s; }
 .testata.oltre { background: var(--crema); box-shadow: 0 1.5px 0 var(--tarta); }
-.logo { display: inline-flex; align-items: baseline; gap: 8px; text-decoration: none; min-height: 44px; padding-top: 12px; }
-.logo b { font: 800 1.85rem/1 var(--tit); letter-spacing: -.04em; }
-.logo span { font-size: .9375rem; font-weight: 500; }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-height: 44px; }
+.logo-m { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--tarta); color: var(--crema); font: 800 1.7rem/1 var(--tit); padding-top: .12em; flex: none; }
+.logo b { font: 800 1.6rem/1 var(--tit); letter-spacing: -.04em; padding-top: .16em; transition: opacity .25s; }
+.logo-o { display: none; font-size: .9375rem; font-weight: 500; padding-top: .3em; transition: opacity .25s; }
+/* sull'apertura il nome è già il titolo: in testata resta solo la sigla */
+html.js .testata:not(.oltre) .logo b, html.js .testata:not(.oltre) .logo-o { opacity: 0; }
 .voci-t { display: none; }
 .btn-t { min-height: 44px; padding: 0 20px; font-size: 1rem; border-color: var(--tarta); }
 .testata.oltre .btn-t { background: var(--ambra); border-color: var(--ambra); }
 
 /* ================= 1 · APERTURA ================= */
-.apertura { --vw: 100vw; --vh: calc(var(--vw) * 1.3794); position: relative; margin-top: calc(var(--testata) * -1); padding-top: calc(var(--testata) + 14px); min-height: 100svh; background: var(--celeste); display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
-.ap-testo { padding: 0 var(--bordo); }
-.apertura h1 { font-size: clamp(2.9rem, 14.6vw, 5.9rem); line-height: .86; }
-.apertura h1 .riga { display: block; }
+.apertura { --vw: 100vw; --vh: calc(var(--vw) * 1.3794); position: relative; margin-top: calc(var(--testata) * -1); padding-top: calc(var(--testata) + 6px); min-height: 100svh; background: var(--celeste); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto auto; overflow: hidden; }
+/* sul telefono: nome enorme, volto che gli passa davanti, poi cosa e dove subito sopra l'azione */
+.ap-testo { display: contents; }
+.apertura h1 { grid-row: 1; padding: 0 var(--bordo); font-size: min(29.4vw, 11rem); line-height: .8; min-width: 0; letter-spacing: -.04em; margin-left: -.04em; white-space: nowrap; }
+.ap-volto { grid-row: 2; }
+.ap-dove { grid-row: 3; position: relative; z-index: 3; background: var(--tarta); color: var(--crema); padding: 16px var(--bordo) 0; font-weight: 600; font-size: 1.0625rem; line-height: 1.35; }
+.banco { grid-row: 4; }
 .ap-lede { display: none; }
 /* il volto: largo quanto lo schermo sul telefono (i tagli delle spalle coincidono coi bordi), in una finestra
    di colore dai 560 px in su; in basso finisce dietro il banco */
-.ap-volto { position: relative; align-self: stretch; min-height: 250px; margin-top: -1.35rem; z-index: 2; }
+.ap-volto { position: relative; align-self: stretch; min-height: 250px; margin-top: -1.9rem; z-index: 2; }
 .volto-tela { position: absolute; left: 50%; margin-left: calc(var(--vw) / -2); width: var(--vw); height: var(--vh); top: max(0px, calc(100% - var(--vh))); }
 .volto-nitido, .volto-morbido { position: absolute; inset: 0; width: 100%; height: 100%; }
 .lente-on .volto-nitido { visibility: hidden; }
@@ -97,7 +103,7 @@ h2 { font-size: clamp(2.75rem, 11.5vw, 4.75rem); }
 .lente-manico { position: absolute; right: -4%; bottom: -4%; width: 16%; height: 30%; min-width: 20px; background: var(--tarta); border-radius: 5px 5px 10px 10px; transform: rotate(-45deg); transform-origin: 50% 0; }
 .lente-manico::after { content: ''; position: absolute; left: 50%; bottom: 18%; width: 34%; aspect-ratio: 1; border-radius: 50%; background: var(--ambra); transform: translateX(-50%); }
 
-.banco { position: relative; z-index: 3; background: var(--tarta); color: var(--crema); padding: 16px var(--bordo) calc(16px + env(safe-area-inset-bottom)); }
+.banco { position: relative; z-index: 3; background: var(--tarta); color: var(--crema); padding: 12px var(--bordo) calc(16px + env(safe-area-inset-bottom)); }
 .banco-in { display: grid; gap: 10px; }
 .banco .btn { width: 100%; }
 .banco-fatto { font-weight: 600; }
@@ -174,8 +180,7 @@ legend { font-weight: 650; padding: 0; margin-bottom: 10px; }
 .esame { position: relative; margin-top: 56px; background: var(--tarta); color: var(--crema); padding: 76px var(--bordo) 0; overflow: hidden; }
 .esame-g { display: grid; gap: 44px; }
 .esame-a { display: grid; gap: 18px; justify-items: start; }
-.esame h2 { font-size: clamp(2.4rem, 10vw, 3.6rem); }
-.trenta { display: block; color: var(--ambra); font-size: clamp(4.2rem, 20vw, 5.9rem); line-height: .84; margin-top: .06em; }
+.trenta { font: 800 clamp(4.2rem, 20vw, 5.9rem)/.84 var(--tit); letter-spacing: -.03em; color: var(--ambra); margin-top: -.04em; }
 .prezzo { color: var(--sabbia); max-width: 30em; }
 .barra { display: flex; gap: 4px; height: 14px; margin-bottom: 6px; }
 .barra span { border-radius: 999px; background: var(--ambra); }
@@ -269,6 +274,7 @@ html.js .lente-pan:not(.on) { display: none; }
 .orari .oggi th::after { content: ' · oggi'; font-weight: 500; }
 .mappa svg { width: 100%; height: auto; border-radius: var(--r-l); font-family: var(--txt); }
 .mappa svg text:last-of-type { font-family: var(--tit); }
+.indirizzo b { font-weight: 650; }
 .mappa figcaption { font-size: .875rem; color: var(--tarta-2); margin-top: 8px; }
 
 /* ================= PIEDE ================= */
@@ -339,14 +345,17 @@ html.js .lente-pan:not(.on) { display: none; }
   .voci-t { display: flex; gap: 6px; margin-left: auto; }
   .voci-t a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 1rem; font-weight: 550; text-decoration: none; border-radius: 999px; transition: background-color .2s; }
   .voci-t a:hover { background: rgba(44, 25, 15, .1); }
-  .logo b { font-size: 2.2rem; }
+  .logo b { font-size: 1.9rem; }
+  .logo-o { display: inline; }
 
-  .apertura { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-rows: 1fr auto; min-height: max(100svh, 620px); }
-  .ap-testo { grid-column: 1; grid-row: 1; align-self: center; padding: 0 0 5svh var(--bordo); display: grid; gap: 26px; position: relative; z-index: 1; }
-  .apertura h1 { font-size: clamp(3.6rem, 6.9vw, 5.9rem); white-space: nowrap; }
-  .ap-lede { display: block; font-size: 1.375rem; line-height: 1.42; max-width: 27em; }
+  .apertura { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-rows: 1fr auto; min-height: max(100svh, 620px); padding-top: calc(var(--testata) + 14px); }
+  .ap-testo { grid-column: 1; grid-row: 1; align-self: center; padding: 0 0 4svh var(--bordo); display: grid; gap: 20px; position: relative; z-index: 1; }
+  .apertura h1 { grid-row: auto; padding: 0; font-size: min(17vw, 38svh); }
+  .ap-dove { grid-row: auto; background: none; color: var(--tarta); padding: 0; font-size: 1.625rem; line-height: 1.25; z-index: auto; margin-top: 8px; }
+  .ap-lede { display: block; font-size: 1.25rem; line-height: 1.45; max-width: 27em; }
   .apertura { --vw: min(41vw, calc((100svh - 150px) * .725)); }
   .ap-volto { grid-column: 2; grid-row: 1; justify-self: end; width: var(--vw); margin: 0 var(--bordo) 0 0; }
+  .banco { grid-row: 2; }
   .ap-volto figcaption { right: calc(100% + 14px); bottom: 14px; }
   .banco { grid-column: 1 / -1; grid-row: 2; padding: 22px var(--bordo); }
   .banco-in { grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px 32px; }
@@ -390,7 +399,6 @@ html.js .lente-pan:not(.on) { display: none; }
 
   .esame { margin-top: 110px; padding: 120px var(--bordo) 0; }
   .esame-g { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 120px); align-items: start; }
-  .esame h2 { font-size: 4rem; }
   .trenta { font-size: clamp(6rem, 11vw, 10rem); }
   .esame-a { padding-bottom: 90px; }
   .esame-b { padding-bottom: 300px; }

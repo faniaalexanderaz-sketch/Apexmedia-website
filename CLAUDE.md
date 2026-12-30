@@ -452,9 +452,10 @@ Contenuti SOLO in `src/data.js`. Font Courier Prime + Special Elite. Leggi `stan
 ## Diottria (`diottria/`)
 
 Demo per il portfolio, rifatta il 30/12/2026 come "banco di prova": ottica inventata ad Alessandria (Via Milano 41).
-Pagina verticale normale (tolti rivista orizzontale, Lenis, lente WebGL, suono, indice ottotipico): volti e montature
-ritagliati su campi di colore pieni, lente di prova leggera sul volto dell'apertura (due immagini e `transform`, mai
-`filter` animato), prova montature su ritratto, cinque fasce collezione, esame, lenti, gioco "Quanto vedi?",
+Pagina verticale normale (tolti rivista orizzontale, Lenis, lente WebGL, suono, indice ottotipico): l'h1 è il nome
+"diottria" enorme con il volto ritagliato davanti (niente slogan; in testata solo la sigla "d"), montature ritagliate
+su campi di colore pieni, lente di prova leggera sul volto (due immagini e `transform`, mai `filter` animato, `touch-action:
+pan-y`), prova montature su ritratto, cinque fasce collezione, esame, lenti, gioco "Quanto vedi?",
 prenotazione con .ics. Contenuti SOLO in `src/data.js`; l'HTML lo scrive `vite.config.js` da `src/pagine.js` (si legge
 anche senza script). Font League Spartan (titoli minuscoli) + Instrument Sans. Colori: crema #F5EEDD, tartaruga
 #2C190F, ambra #E79A2B (azioni), celeste #BFE5EC. Leggi `diottria/README.md`. Progetto Vercel
