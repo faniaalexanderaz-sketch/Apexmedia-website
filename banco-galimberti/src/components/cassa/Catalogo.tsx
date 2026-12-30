@@ -47,7 +47,7 @@ export function Catalogo({ articoli, scegli, onCodice, ricerca, setRicerca }: { 
             </button>
           ) : (
             esempio && (
-              <button type="button" onClick={() => onCodice(esempio)} className="absolute right-2 top-1/2 flex h-10 -translate-y-1/2 items-center gap-1.5 rounded-m px-2.5 text-[12.5px] text-inchiostro hover:bg-inchiostro-velo" title="Simula la lettura di un codice a barre">
+              <button type="button" onClick={() => onCodice(esempio)} className="absolute right-2 top-1/2 flex h-10 -translate-y-1/2 items-center gap-1.5 rounded-m px-2.5 text-[14px] text-inchiostro hover:bg-inchiostro-velo" title="Simula la lettura di un codice a barre">
                 <Barcode size={20} /> Prova
               </button>
             )
@@ -65,8 +65,8 @@ export function Catalogo({ articoli, scegli, onCodice, ricerca, setRicerca }: { 
                 role="tab"
                 aria-selected={on}
                 onClick={() => setReparto(r.id)}
-                className={`relative flex h-14 items-center justify-center rounded-l text-[15px] font-semibold transition-[box-shadow,transform] ${on ? "shadow-[inset_0_0_0_2.5px_var(--color-inchiostro)]" : "hover:shadow-[inset_0_0_0_1.5px_var(--color-riga-forte)]"}`}
-                style={{ background: r.colore, color: r.inchiostro }}
+                className={`relative flex h-14 items-center justify-center rounded-m text-[16px] font-bold ${on ? "bg-inchiostro text-bianco" : "text-nero hover:brightness-95"}`}
+                style={on ? undefined : { background: r.colore }}
               >
                 {r.nome}
               </button>
@@ -75,7 +75,7 @@ export function Catalogo({ articoli, scegli, onCodice, ricerca, setRicerca }: { 
         </div>
       )}
       {q && (
-        <p className="px-4 pt-3 text-[13.5px] text-grafite" aria-live="polite">
+        <p className="px-4 pt-3 text-[14.5px] text-grafite" aria-live="polite">
           {elenco.length ? `${elenco.length} articoli per "${ricerca}"` : `Nessun articolo per "${ricerca}". Prova con una parola sola, es. "crudo".`}
         </p>
       )}
@@ -89,19 +89,19 @@ export function Catalogo({ articoli, scegli, onCodice, ricerca, setRicerca }: { 
             <li key={a.id}>
               <button
                 onClick={() => scegli(a)}
-                className="group flex h-full min-h-[96px] w-full flex-col justify-between rounded-l bg-bianco p-3 text-left ring-1 ring-inset ring-riga transition-[box-shadow,transform] hover:ring-riga-forte active:translate-y-px active:ring-2 active:ring-inchiostro"
-                style={{ borderLeft: `6px solid ${r.colore}` }}
+                className="group flex h-full min-h-[108px] w-full flex-col justify-between rounded-m p-3 text-left transition-[filter,transform] hover:brightness-95 active:scale-[0.98]"
+                style={{ background: r.colore, color: r.inchiostro }}
               >
                 <span className="flex items-start justify-between gap-1.5">
-                  <span className="line-clamp-3 text-[14px] font-medium leading-[1.25] banco:text-[14.5px] banco:leading-snug text-nero">{a.nome}</span>
-                  {a.unita === "peso" && <Scales size={17} className="mt-0.5 shrink-0 text-grafite" aria-label="a peso" />}
+                  <span className="line-clamp-3 text-[16px] font-semibold leading-[1.2]">{a.nome}</span>
+                  {a.unita === "peso" && <Scales size={17} className="mt-0.5 shrink-0" aria-label="a peso" />}
                 </span>
                 <span className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                   <span className="whitespace-nowrap">
-                    <span className="num text-[17px] font-semibold text-inchiostro">{p.valore}</span>
-                    <span className="ml-1 text-[12px] text-grafite">{p.unita}</span>
+                    <span className="num text-[21px] font-semibold tracking-[-0.03em]">{p.valore}</span>
+                    <span className="ml-1 text-[14px]">{p.unita}</span>
                   </span>
-                  {basso && <span className="whitespace-nowrap rounded-full bg-giallo-velo px-1.5 text-[11px] font-medium text-[#6B5410]">in esaurimento</span>}
+                  {basso && <span className="whitespace-nowrap rounded-s bg-bianco px-1.5 text-[13px] font-medium text-nero">in esaurimento</span>}
                 </span>
               </button>
             </li>

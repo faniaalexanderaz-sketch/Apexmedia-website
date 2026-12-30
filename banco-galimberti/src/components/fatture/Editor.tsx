@@ -105,7 +105,7 @@ export function Editor({ iniziale, chiudi }: { iniziale: Fattura; chiudi?: () =>
       <div className="min-w-0">
         <div className="mb-5 flex flex-wrap items-center gap-2">
           <Pastiglia tono={reinvio ? "rosso" : "neutro"}>{reinvio ? "Scartata: da correggere" : "Bozza"}</Pastiglia>
-          <span className="text-[13.5px] text-grafite">
+          <span className="text-[14.5px] text-grafite">
             {nomeDocumento(f)} · <span className="num">{etichettaNumero}</span> · {salvato ? "salvata" : "salvataggio…"}
           </span>
         </div>
@@ -113,7 +113,7 @@ export function Editor({ iniziale, chiudi }: { iniziale: Fattura; chiudi?: () =>
         {reinvio && f.scarto && (
           <div className="mb-6 rounded-l border-l-[3px] border-rosso bg-rosso-velo p-4">
             <p className="font-semibold text-rosso-testo">Scarto {f.scarto.codice}: {f.scarto.titolo}</p>
-            <p className="mt-1 text-[14px]">{f.scarto.comeCorreggere}</p>
+            <p className="mt-1 text-[15px]">{f.scarto.comeCorreggere}</p>
           </div>
         )}
 
@@ -130,12 +130,12 @@ export function Editor({ iniziale, chiudi }: { iniziale: Fattura; chiudi?: () =>
             <Bottone taglia="m" icona={<UserPlus size={18} />} onClick={() => setNuovoCliente(true)}>Nuovo cliente</Bottone>
           </div>
           {cliente && (
-            <p className="mono mt-3 text-[12.5px] text-grafite">
+            <p className="mono mt-3 text-[14px] text-grafite">
               P.IVA {cliente.piva} · {cliente.codiceDestinatario !== "0000000" ? `Cod. dest. ${cliente.codiceDestinatario}` : `PEC ${cliente.pec}`} · {cliente.comune} ({cliente.provincia})
             </p>
           )}
           {cliente && erroriCli.length > 0 && (
-            <p className="mt-2 flex gap-2 text-[13.5px] text-rosso-testo"><WarningCircle size={18} className="shrink-0" /> {erroriCli[0]} Correggi l&apos;anagrafica prima di inviare.</p>
+            <p className="mt-2 flex gap-2 text-[14.5px] text-rosso-testo"><WarningCircle size={18} className="shrink-0" /> {erroriCli[0]} Correggi l&apos;anagrafica prima di inviare.</p>
           )}
         </fieldset>
 
@@ -157,7 +157,7 @@ export function Editor({ iniziale, chiudi }: { iniziale: Fattura; chiudi?: () =>
               ["30 gg fine mese", scadenzaFineMese(f.data, 30)],
               ["60 gg fine mese", scadenzaFineMese(f.data, 60)],
             ].map(([n, d]) => (
-              <button key={n} onClick={() => aggiorna({ scadenza: d })} aria-pressed={f.scadenza === d} className={`h-9 rounded-full px-3 text-[13px] ${f.scadenza === d ? "bg-inchiostro text-bianco" : "bg-carta-3 hover:bg-riga"}`}>{n}</button>
+              <button key={n} onClick={() => aggiorna({ scadenza: d })} aria-pressed={f.scadenza === d} className={`h-11 rounded-m px-3 text-[14px] ${f.scadenza === d ? "bg-inchiostro text-bianco" : "bg-carta-3 hover:bg-riga"}`}>{n}</button>
             ))}
           </div>
         )}
@@ -168,42 +168,42 @@ export function Editor({ iniziale, chiudi }: { iniziale: Fattura; chiudi?: () =>
           {f.righe.map((r, i) => (
             <li key={r.id} className="rounded-l bg-bianco p-3 ring-1 ring-riga">
               <div className="flex items-start gap-2">
-                <span className="num mt-3 w-6 text-[12px] text-grafite">{i + 1}</span>
+                <span className="num mt-3 w-6 text-[13px] text-grafite">{i + 1}</span>
                 <input aria-label={`Descrizione riga ${i + 1}`} value={r.descrizione} onChange={(e) => aggiornaRiga(r.id, { descrizione: e.target.value })} className={`h-11 flex-1 rounded-m bg-bianco px-3 ring-1 ring-inset outline-none focus:ring-2 focus:ring-inchiostro ${tentato && !r.descrizione.trim() ? "ring-rosso" : "ring-riga-forte"}`} placeholder="Descrizione" />
                 <button onClick={() => aggiorna({ righe: f.righe.filter((x) => x.id !== r.id), impostaFissata: undefined })} className="grid h-11 w-11 place-items-center rounded-m text-rosso-testo hover:bg-rosso-velo" aria-label={`Togli la riga ${i + 1}`}>
                   <Trash size={19} />
                 </button>
               </div>
               <div className="mt-2 grid grid-cols-2 gap-2 pl-8 sm:grid-cols-[76px_84px_minmax(0,1fr)_minmax(0,1.1fr)_64px]">
-                <label className="text-[12px] text-grafite">Quantità<InputQuantita etichetta={`Quantità riga ${i + 1}`} valore={r.quantita} cambia={(q) => aggiornaRiga(r.id, { quantita: q })} /></label>
-                <label className="text-[12px] text-grafite">Unità
-                  <select value={r.unitaMisura} onChange={(e) => aggiornaRiga(r.id, { unitaMisura: e.target.value })} className="h-11 w-full rounded-m bg-bianco px-2 text-[14px] text-nero ring-1 ring-inset ring-riga-forte">
+                <label className="text-[13px] text-grafite">Quantità<InputQuantita etichetta={`Quantità riga ${i + 1}`} valore={r.quantita} cambia={(q) => aggiornaRiga(r.id, { quantita: q })} /></label>
+                <label className="text-[13px] text-grafite">Unità
+                  <select value={r.unitaMisura} onChange={(e) => aggiornaRiga(r.id, { unitaMisura: e.target.value })} className="h-11 w-full rounded-m bg-bianco px-2 text-[15px] text-nero ring-1 ring-inset ring-riga-forte">
                     {["pz", "kg", "persone", "ore", "servizio", "conf."].map((u) => <option key={u}>{u}</option>)}
                   </select>
                 </label>
-                <label className="text-[12px] text-grafite">Prezzo netto €<InputEuro etichetta={`Prezzo riga ${i + 1}`} valore={r.prezzo} cambia={(p) => aggiornaRiga(r.id, { prezzo: p })} /></label>
-                <label className="text-[12px] text-grafite">IVA
-                  <select value={r.aliquota === 0 ? r.natura ?? "N2.2" : String(r.aliquota)} onChange={(e) => { const v = e.target.value; aggiornaRiga(r.id, /^N/.test(v) ? { aliquota: 0, natura: v as Natura } : { aliquota: Number(v) as Aliquota, natura: undefined }); }} className="h-11 w-full rounded-m bg-bianco px-2 text-[14px] text-nero ring-1 ring-inset ring-riga-forte">
+                <label className="text-[13px] text-grafite">Prezzo netto €<InputEuro etichetta={`Prezzo riga ${i + 1}`} valore={r.prezzo} cambia={(p) => aggiornaRiga(r.id, { prezzo: p })} /></label>
+                <label className="text-[13px] text-grafite">IVA
+                  <select value={r.aliquota === 0 ? r.natura ?? "N2.2" : String(r.aliquota)} onChange={(e) => { const v = e.target.value; aggiornaRiga(r.id, /^N/.test(v) ? { aliquota: 0, natura: v as Natura } : { aliquota: Number(v) as Aliquota, natura: undefined }); }} className="h-11 w-full rounded-m bg-bianco px-2 text-[15px] text-nero ring-1 ring-inset ring-riga-forte">
                     {IVA_OPZIONI.map((o) => <option key={o.v} value={o.v}>{o.nome}</option>)}
                   </select>
                 </label>
-                <label className="text-[12px] text-grafite">Sconto %
-                  <input inputMode="numeric" value={r.scontoPerc ?? ""} onChange={(e) => aggiornaRiga(r.id, { scontoPerc: Math.min(100, Number(e.target.value.replace(/\D/g, "")) || 0) || undefined })} className="num h-11 w-full rounded-m bg-bianco px-2.5 text-right text-[14px] text-nero ring-1 ring-inset ring-riga-forte" />
+                <label className="text-[13px] text-grafite">Sconto %
+                  <input inputMode="numeric" value={r.scontoPerc ?? ""} onChange={(e) => aggiornaRiga(r.id, { scontoPerc: Math.min(100, Number(e.target.value.replace(/\D/g, "")) || 0) || undefined })} className="num h-11 w-full rounded-m bg-bianco px-2.5 text-right text-[15px] text-nero ring-1 ring-inset ring-riga-forte" />
                 </label>
-                <span className="col-span-full flex items-baseline justify-end gap-2 text-[12px] text-grafite">
-                  Importo riga <span className="num text-[15px] font-semibold text-nero">{cifre(conto.righe[i]?.totale ?? 0)}</span>
+                <span className="col-span-full flex items-baseline justify-end gap-2 text-[13px] text-grafite">
+                  Importo riga <span className="num text-[16px] font-semibold text-nero">{cifre(conto.righe[i]?.totale ?? 0)}</span>
                 </span>
               </div>
             </li>
           ))}
         </ol>
-        {!f.righe.length && <p className="mt-2 text-[14px] text-grafite">Nessuna riga. Parti da un articolo del banco, da un servizio di catering o da una riga libera.</p>}
+        {!f.righe.length && <p className="mt-2 text-[15px] text-grafite">Nessuna riga. Parti da un articolo del banco, da un servizio di catering o da una riga libera.</p>}
 
         <div className="mt-3 grid gap-2 sm:grid-cols-3">
           <label className="relative">
             <span className="sr-only">Aggiungi da articolo</span>
             <Package size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-inchiostro" />
-            <select value="" onChange={(e) => { const a = dati.articoli.find((x) => x.id === e.target.value); if (a) aggiungiRiga({ articoloId: a.id, descrizione: a.nome, quantita: 1000, unitaMisura: a.unita === "peso" ? "kg" : "pz", prezzo: nettoArticolo(a.prezzo, a.aliquota), aliquota: a.aliquota, natura: a.natura }); }} className="h-12 w-full appearance-none rounded-m bg-bianco pl-10 pr-3 text-[14.5px] font-medium text-inchiostro ring-1 ring-inset ring-riga-forte">
+            <select value="" onChange={(e) => { const a = dati.articoli.find((x) => x.id === e.target.value); if (a) aggiungiRiga({ articoloId: a.id, descrizione: a.nome, quantita: 1000, unitaMisura: a.unita === "peso" ? "kg" : "pz", prezzo: nettoArticolo(a.prezzo, a.aliquota), aliquota: a.aliquota, natura: a.natura }); }} className="h-12 w-full appearance-none rounded-m bg-bianco pl-10 pr-3 text-[15.5px] font-medium text-inchiostro ring-1 ring-inset ring-riga-forte">
               <option value="">Da articolo…</option>
               {dati.articoli.map((a) => <option key={a.id} value={a.id}>{a.nome}</option>)}
             </select>
@@ -211,7 +211,7 @@ export function Editor({ iniziale, chiudi }: { iniziale: Fattura; chiudi?: () =>
           <label className="relative">
             <span className="sr-only">Aggiungi un servizio</span>
             <ForkKnife size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-inchiostro" />
-            <select value="" onChange={(e) => { const s = SERVIZI[Number(e.target.value)]; if (s) aggiungiRiga({ ...s, quantita: 1000 }); }} className="h-12 w-full appearance-none rounded-m bg-bianco pl-10 pr-3 text-[14.5px] font-medium text-inchiostro ring-1 ring-inset ring-riga-forte">
+            <select value="" onChange={(e) => { const s = SERVIZI[Number(e.target.value)]; if (s) aggiungiRiga({ ...s, quantita: 1000 }); }} className="h-12 w-full appearance-none rounded-m bg-bianco pl-10 pr-3 text-[15.5px] font-medium text-inchiostro ring-1 ring-inset ring-riga-forte">
               <option value="">Servizio catering…</option>
               {SERVIZI.map((s, i) => <option key={i} value={i}>{s.descrizione}</option>)}
             </select>
@@ -220,19 +220,19 @@ export function Editor({ iniziale, chiudi }: { iniziale: Fattura; chiudi?: () =>
             Riga libera
           </Bottone>
         </div>
-        {conto.bollo > 0 && <p className="mt-3 text-[13.5px] text-grafite">Righe senza IVA oltre {euro(SOGLIA_BOLLO)}: aggiunto il bollo virtuale da 2,00 €.</p>}
+        {conto.bollo > 0 && <p className="mt-3 text-[14.5px] text-grafite">Righe senza IVA oltre {euro(SOGLIA_BOLLO)}: aggiunto il bollo virtuale da 2,00 €.</p>}
 
         <Testo className="mt-6" etichetta="Note in fattura (facoltative)" value={f.note ?? ""} onChange={(e) => aggiorna({ note: e.target.value })} rows={2} />
 
         {tentato && problemi.length > 0 && (
           <div className="mt-5 rounded-l bg-rosso-velo p-4" role="alert">
             <p className="font-semibold text-rosso-testo">Prima di inviare sistema questi punti:</p>
-            <ul className="mt-1 list-disc pl-5 text-[14px]">{problemi.map((p) => <li key={p}>{p}</li>)}</ul>
+            <ul className="mt-1 list-disc pl-5 text-[15px]">{problemi.map((p) => <li key={p}>{p}</li>)}</ul>
           </div>
         )}
 
-        <div className="sticky bottom-0 z-10 -mx-4 mt-6 flex flex-wrap items-center gap-2 border-t border-riga bg-carta/95 px-4 py-3 pb-[max(12px,env(safe-area-inset-bottom))] max-md:bottom-16 md:static md:mx-0 md:border-0 md:bg-transparent md:px-0">
-          <span className="mr-auto text-[14px]">Totale <span className="num ml-1 text-[20px] font-semibold text-inchiostro">{euro(conto.totale)}</span></span>
+        <div className="sticky bottom-0 z-10 -mx-4 mt-6 flex flex-wrap items-center gap-2 border-t border-riga bg-carta px-4 py-3 pb-[max(12px,env(safe-area-inset-bottom))] max-md:bottom-16 md:static md:mx-0 md:border-0 md:bg-transparent md:px-0">
+          <span className="mr-auto text-[15px]">Totale <span className="num ml-1 text-[20px] font-semibold text-inchiostro">{euro(conto.totale)}</span></span>
           {f.numero === null && <Bottone variante="pericolo" taglia="l" onClick={() => setElimina(true)}>Elimina bozza</Bottone>}
           {chiudi && <Bottone variante="quieto" taglia="l" onClick={chiudi}>Chiudi</Bottone>}
           <Bottone variante="primario" taglia="l" icona={<PaperPlaneTilt size={20} />} onClick={() => { setTentato(true); if (!problemi.length) setConferma(true); }}>
@@ -261,12 +261,12 @@ export function Editor({ iniziale, chiudi }: { iniziale: Fattura; chiudi?: () =>
           </>
         }
       >
-        <p className="text-[15px]">
+        <p className="text-[16px]">
           {nomeDocumento(f)} a <strong>{cliente?.ragioneSociale}</strong> per <span className="num font-semibold">{euro(conto.totale)}</span>.
           {f.numero === null && " Dopo l'emissione il numero è definitivo e la fattura non si può più cancellare: si corregge solo con una nota di credito."}
         </p>
-        <p className="mt-3 text-[13.5px] text-grafite">Demo: l&apos;invio allo SdI è simulato, nessun file lascia questo browser.</p>
-        {erroreInvio && <p className="mt-3 text-[14px] text-rosso-testo" role="alert">{erroreInvio}</p>}
+        <p className="mt-3 text-[14.5px] text-grafite">Demo: l&apos;invio allo SdI è simulato, nessun file lascia questo browser.</p>
+        {erroreInvio && <p className="mt-3 text-[15px] text-rosso-testo" role="alert">{erroreInvio}</p>}
       </Modale>
       <Modale
         aperta={elimina}
@@ -280,7 +280,7 @@ export function Editor({ iniziale, chiudi }: { iniziale: Fattura; chiudi?: () =>
           </>
         }
       >
-        <p className="text-[15px]">La bozza non ha ancora un numero, quindi si può cancellare senza lasciare buchi nella numerazione.</p>
+        <p className="text-[16px]">La bozza non ha ancora un numero, quindi si può cancellare senza lasciare buchi nella numerazione.</p>
       </Modale>
     </div>
   );

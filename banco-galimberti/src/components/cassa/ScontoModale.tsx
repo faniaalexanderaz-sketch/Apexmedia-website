@@ -35,20 +35,20 @@ export function ScontoModale({ aperta, titolo, base, attuale, chiudi, conferma }
     >
       <div role="radiogroup" aria-label="Tipo di sconto" className="grid grid-cols-2 gap-2">
         {(["perc", "euro"] as const).map((t) => (
-          <button key={t} role="radio" aria-checked={tipo === t} onClick={() => { setTipo(t); setV(""); }} className={`h-12 rounded-m text-[15px] font-medium ${tipo === t ? "bg-inchiostro text-bianco" : "bg-carta-3"}`}>
+          <button key={t} role="radio" aria-checked={tipo === t} onClick={() => { setTipo(t); setV(""); }} className={`h-12 rounded-m text-[16px] font-medium ${tipo === t ? "bg-inchiostro text-bianco" : "bg-carta-3"}`}>
             {t === "perc" ? "Percentuale %" : "Importo €"}
           </button>
         ))}
       </div>
       <div className="mt-3 flex items-baseline justify-between rounded-l bg-bianco px-4 py-3 ring-1 ring-riga" aria-live="polite">
         <span className="num text-[36px] font-medium">{v || "0"} {tipo === "perc" ? "%" : "€"}</span>
-        <span className="text-right text-[13px] text-grafite">su <span className="num">{euro(base)}</span><br />tolgo <span className="num font-semibold text-nero">{euro(importo)}</span></span>
+        <span className="text-right text-[14px] text-grafite">su <span className="num">{euro(base)}</span><br />tolgo <span className="num font-semibold text-nero">{euro(importo)}</span></span>
       </div>
-      {troppo && <p className="mt-2 text-[13px] text-rosso-testo">Lo sconto non può superare l&apos;importo ({euro(base)}).</p>}
+      {troppo && <p className="mt-2 text-[14px] text-rosso-testo">Lo sconto non può superare l&apos;importo ({euro(base)}).</p>}
       {tipo === "perc" && (
         <div className="mt-3 flex gap-2">
           {[5, 10, 15, 20].map((p) => (
-            <button key={p} onClick={() => setV(String(p))} className="num h-11 flex-1 rounded-m bg-carta-3 text-[15px] hover:bg-riga">{p}%</button>
+            <button key={p} onClick={() => setV(String(p))} className="num h-11 flex-1 rounded-m bg-carta-3 text-[16px] hover:bg-riga">{p}%</button>
           ))}
         </div>
       )}

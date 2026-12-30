@@ -3,7 +3,7 @@
 // La cassa al banco: catalogo a sinistra, carrello al centro, scontrino che si stampa a destra.
 // Scorciatoie: F1 contanti, F2 carta, Canc toglie la riga selezionata, Esc svuota (con conferma).
 
-import { Minus, Note, PauseCircle, Percent, Plus, Receipt, Scales, Trash, ClockCounterClockwise, PlayCircle } from "@phosphor-icons/react";
+import { Minus, Percent, Plus, Receipt, Scales, Trash, ClockCounterClockwise, PlayCircle } from "@phosphor-icons/react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Bottone } from "@/components/ui/Bottone";
@@ -180,7 +180,7 @@ export function Cassa() {
       {/* Telefono: un pannello alla volta */}
       <div role="tablist" aria-label="Sezioni della cassa" className="grid grid-cols-3 gap-1 border-b border-riga bg-carta-2 p-1.5 md:hidden">
         {(["articoli", "carrello", "scontrino"] as const).map((v) => (
-          <button key={v} role="tab" aria-selected={vista === v} onClick={() => setVista(v)} className={`h-12 rounded-m text-[14.5px] font-medium capitalize ${vista === v ? "bg-inchiostro text-bianco" : "text-nero"}`}>
+          <button key={v} role="tab" aria-selected={vista === v} onClick={() => setVista(v)} className={`h-12 rounded-m text-[15.5px] font-medium capitalize ${vista === v ? "bg-inchiostro text-bianco" : "text-nero"}`}>
             {v === "carrello" ? `Carrello${righe.length ? ` · ${cifre(conto.totale)}` : ""}` : v}
           </button>
         ))}
@@ -198,32 +198,32 @@ export function Cassa() {
       <section aria-label="Carrello" className={`flex min-h-0 flex-col bg-carta ${vista !== "carrello" ? "max-md:hidden" : ""}`}>
         <header className="flex items-center justify-between gap-2 border-b border-riga px-4 py-3">
           <div>
-            <h2 className="text-[16px] font-semibold text-inchiostro">Scontrino n. {prossimoNumero}</h2>
-            <p className="text-[12.5px] text-grafite">
-              {righe.length ? `${righe.length} ${righe.length === 1 ? "riga" : "righe"}` : "Vuoto"} · al banco: <span className="capitalize">{ruolo}</span>
+            <h2 className="text-[19px] font-bold tracking-[-0.015em] text-inchiostro">Scontrino n. {prossimoNumero}</h2>
+            <p className="text-[14px] text-grafite">
+              {righe.length ? `${righe.length} ${righe.length === 1 ? "riga" : "righe"}` : "Vuoto"}
             </p>
           </div>
           <div className="flex gap-1">
-            <Bottone variante="quieto" taglia="s" onClick={() => setSospesiAperti(true)} icona={<ClockCounterClockwise size={18} />} className="relative">
+            <Bottone variante="quieto" taglia="s" onClick={() => setSospesiAperti(true)} icona={<ClockCounterClockwise size={18} />} className="relative whitespace-nowrap">
               In attesa
-              {dati.sospesi.length > 0 && <span className="num ml-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-bordeaux px-1 text-[11px] text-bianco">{dati.sospesi.length}</span>}
+              {dati.sospesi.length > 0 && <span className="num ml-0.5 grid h-5 min-w-5 place-items-center rounded-s bg-giallo px-1 text-[13px] text-nero">{dati.sospesi.length}</span>}
             </Bottone>
-            <Bottone variante="quieto" taglia="s" className="banco:hidden" onClick={() => setVista("scontrino")} icona={<Receipt size={18} />}>Scontrino</Bottone>
+            <Bottone variante="quieto" taglia="s" className="max-md:hidden banco:hidden" onClick={() => setVista("scontrino")} icona={<Receipt size={18} />}>Scontrino</Bottone>
           </div>
         </header>
 
-        {chiusa && <p className="m-4 rounded-m bg-bordeaux-velo px-3 py-2.5 text-[13.5px] text-bordeaux">La giornata è chiusa: per vendere ancora il titolare deve riaprirla da Chiusura.</p>}
+        {chiusa && <p className="m-4 rounded-m bg-bordeaux-velo px-3 py-2.5 text-[14.5px] text-bordeaux">La giornata è chiusa: per vendere ancora il titolare deve riaprirla da Chiusura.</p>}
 
         <ol className="scrollbar-sottile min-h-0 flex-1 overflow-y-auto" aria-label="Righe nel carrello">
           {righe.map((r, i) => {
             const c = conto.righe[i];
             const on = r.id === sel;
             return (
-              <li key={r.id} className={`border-b border-riga ${on ? "bg-inchiostro-velo/60" : ""}`}>
+              <li key={r.id} className={`border-b border-riga ${on ? "bg-giallo-velo" : ""}`}>
                 <button onClick={() => setSel(on ? null : r.id)} aria-expanded={on} className="flex min-h-[60px] w-full items-start gap-3 px-4 py-2.5 text-left">
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[14.5px] font-medium leading-snug">{r.descrizione}</span>
-                    <span className="num block text-[12.5px] text-grafite">
+                    <span className="block text-[15.5px] font-medium leading-snug">{r.descrizione}</span>
+                    <span className="num block text-[14px] text-grafite">
                       {dettaglioRiga(r) ?? `1 × ${cifre(r.prezzo)}`} · IVA {r.aliquota}%
                       {r.sconto && <span className="ml-1 text-bordeaux">sconto {testoSconto(r.sconto)}</span>}
                     </span>
@@ -239,22 +239,22 @@ export function Cassa() {
                         <button className="grid h-14 w-14 place-items-center" onClick={() => cambiaQuantita(r.id, 1)} aria-label="Uno in più"><Plus size={20} /></button>
                       </div>
                     ) : (
-                      <Bottone taglia="cassa" className="!min-h-14 !px-4 !text-[15px]" icona={<Scales size={20} />} onClick={() => { const a = dati.articoli.find((x) => x.id === r.articoloId); if (a) setPeso({ a, rigaId: r.id, g: r.quantita }); }}>
+                      <Bottone taglia="cassa" className="!min-h-14 !px-4 !text-[16px]" icona={<Scales size={20} />} onClick={() => { const a = dati.articoli.find((x) => x.id === r.articoloId); if (a) setPeso({ a, rigaId: r.id, g: r.quantita }); }}>
                         Peso
                       </Bottone>
                     )}
-                    <Bottone taglia="cassa" className="!min-h-14 !px-4 !text-[15px]" icona={<Percent size={20} />} onClick={() => setScontoDi(r.id)}>Sconto</Bottone>
-                    <Bottone taglia="cassa" variante="pericolo" className="!min-h-14 !px-4 !text-[15px]" icona={<Trash size={20} />} onClick={() => togli(r.id)} title="Canc">Togli</Bottone>
+                    <Bottone taglia="cassa" className="!min-h-14 !px-4 !text-[16px]" icona={<Percent size={20} />} onClick={() => setScontoDi(r.id)}>Sconto</Bottone>
+                    <Bottone taglia="cassa" variante="pericolo" className="!min-h-14 !px-4 !text-[16px]" icona={<Trash size={20} />} onClick={() => togli(r.id)} title="Canc">Togli</Bottone>
                   </div>
                 )}
               </li>
             );
           })}
           {!righe.length && (
-            <li className="px-5 py-10 text-[14.5px] text-grafite">
+            <li className="px-5 py-10 text-[15.5px] text-grafite">
               <p className="font-medium text-nero">Tocca un articolo per iniziare.</p>
               <p className="mt-1">Per gli articoli a peso si apre il tastierino dei grammi. Puoi anche leggere un codice a barre.</p>
-              <p className="mt-4 text-[13px]">
+              <p className="mt-4 text-[14px]">
                 <kbd className="num rounded bg-carta-3 px-1.5 py-0.5">F1</kbd> contanti · <kbd className="num rounded bg-carta-3 px-1.5 py-0.5">F2</kbd> carta · <kbd className="num rounded bg-carta-3 px-1.5 py-0.5">Canc</kbd> togli riga · <kbd className="num rounded bg-carta-3 px-1.5 py-0.5">Esc</kbd> svuota
               </p>
             </li>
@@ -263,39 +263,39 @@ export function Cassa() {
 
         <footer className="border-t border-riga bg-carta-2 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3">
           <div className="grid grid-cols-3 gap-2">
-            <Bottone taglia="m" className="!h-12 !gap-1.5 !px-2" disabled={!righe.length} onClick={() => setScontoDi("totale")} icona={<Percent size={18} />}>
+            <Bottone taglia="m" className="!h-12 !gap-1.5 !px-2" disabled={!righe.length} onClick={() => setScontoDi("totale")}>
               {scontoTotale ? testoSconto(scontoTotale) : "Sconto"}
             </Bottone>
-            <Bottone taglia="m" className="!h-12 !gap-1.5 !px-2" onClick={() => setNotaAperta(true)} icona={<Note size={18} />}>{nota ? "Nota ✓" : "Nota"}</Bottone>
-            <Bottone taglia="m" className="!h-12 !gap-1.5 !px-2" disabled={!righe.length} onClick={sospendiAttuale} icona={<PauseCircle size={18} />}>Sospendi</Bottone>
+            <Bottone taglia="m" className="!h-12 !gap-1.5 !px-2" onClick={() => setNotaAperta(true)}>{nota ? "Nota ✓" : "Nota"}</Bottone>
+            <Bottone taglia="m" className="!h-12 !gap-1.5 !px-2" disabled={!righe.length} onClick={sospendiAttuale}>Sospendi</Bottone>
           </div>
-          <div className="mt-3 flex items-baseline justify-between">
-            <span className="text-[15px] font-medium">
+          <div className="mt-3">
+            <p className="flex items-baseline justify-between text-[16px] font-medium">
               Totale
-              {conto.scontoTotale > 0 && <span className="num ml-2 text-[12.5px] text-grafite">sconto −{cifre(conto.scontoTotale)}</span>}
-            </span>
-            <span className="num text-[34px] font-semibold tracking-[-0.02em] text-inchiostro" aria-live="polite">{euro(conto.totale)}</span>
+              {conto.scontoTotale > 0 && <span className="num text-[14px] text-grafite">sconto −{cifre(conto.scontoTotale)}</span>}
+            </p>
+            <p className="num whitespace-nowrap text-right text-[52px] font-semibold leading-[1.05] tracking-[-0.06em] text-nero banco:max-largo:text-[46px]" aria-live="polite">{euro(conto.totale)}</p>
           </div>
           <div className="mt-2 grid grid-cols-[1fr_auto] gap-2">
             <Bottone variante="primario" taglia="cassa" disabled={!righe.length || chiusa || fase === "pagamento"} onClick={() => apriPagamento("contanti")}>
               Incassa
             </Bottone>
             <Bottone taglia="cassa" disabled={!righe.length || chiusa} onClick={() => apriPagamento("carta")} aria-label="Incassa con carta (F2)" className="!px-4">
-              <span className="text-[14px]">Carta</span>
+              <span className="text-[15px]">Carta</span>
             </Bottone>
           </div>
           {righe.length > 0 && (
-            <button onClick={() => setSvuota(true)} className="mt-2 h-10 w-full text-[13.5px] text-rosso-testo hover:underline">Svuota il carrello (Esc)</button>
+            <button onClick={() => setSvuota(true)} className="mt-2 h-10 w-full text-[14.5px] text-rosso-testo hover:underline">Svuota il carrello (Esc)</button>
           )}
         </footer>
       </section>
 
       {/* ---------- Destra: stampante, scontrino live, archivio del giorno ---------- */}
-      <section aria-label="Scontrino" className={`relative flex min-h-0 flex-col bg-[#e7e1d2] md:max-banco:col-start-1 md:max-banco:row-start-1 ${vista !== "scontrino" ? "max-banco:hidden" : ""}`}>
+      <section aria-label="Scontrino" className={`relative flex min-h-0 flex-col bg-carta-3 md:max-banco:col-start-1 md:max-banco:row-start-1 ${vista !== "scontrino" ? "max-banco:hidden" : ""}`}>
         <div className="hidden items-center justify-between px-4 pt-3 md:flex banco:hidden">
           <Bottone variante="secondario" taglia="s" onClick={() => setVista("articoli")}>Torna agli articoli</Bottone>
         </div>
-        <div className="mx-3 mt-3 h-4 rounded-t-[6px] bg-[#2b2f3c] shadow-[inset_0_-3px_0_#11131a]" aria-hidden />
+        <div className="mx-3 mt-3 h-4 rounded-t-[6px] bg-inchiostro" aria-hidden />
         <div ref={rotolo} className="scrollbar-sottile relative mx-5 min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
           <AnimatePresence mode="popLayout">
             <motion.div
@@ -318,7 +318,7 @@ export function Cassa() {
 
       <AnimatePresence>
         {avviso && (
-          <motion.p role="status" className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2 rounded-l bg-nero px-4 py-3 text-[14.5px] text-bianco shadow-[var(--ombra-pop)]" initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ opacity: 0 }}>
+          <motion.p role="status" className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2 rounded-l bg-nero px-4 py-3 text-[15.5px] text-bianco shadow-[var(--ombra-pop)]" initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ opacity: 0 }}>
             {avviso}
           </motion.p>
         )}
@@ -347,7 +347,7 @@ export function Cassa() {
         }}
       />
       <Modale aperta={notaAperta} chiudi={() => setNotaAperta(false)} titolo="Nota sullo scontrino" piede={<Bottone variante="primario" taglia="l" onClick={() => setNotaAperta(false)}>Salva nota</Bottone>}>
-        <label className="block text-[13px] font-medium" htmlFor="nota">Esce stampata sullo scontrino (max 60 caratteri)</label>
+        <label className="block text-[14px] font-medium" htmlFor="nota">Esce stampata sullo scontrino (max 60 caratteri)</label>
         <input id="nota" value={nota} maxLength={60} onChange={(e) => setNota(e.target.value)} className="mt-1.5 h-12 w-full rounded-m bg-bianco px-3 ring-1 ring-riga-forte outline-none focus:ring-2 focus:ring-inchiostro" placeholder="Es. Ritiro vassoio venerdì" />
       </Modale>
       <Modale
@@ -362,7 +362,7 @@ export function Cassa() {
           </>
         }
       >
-        <p className="text-[15px]">Togli {righe.length} {righe.length === 1 ? "riga" : "righe"} per <span className="num font-semibold">{euro(conto.totale)}</span>. Lo scontrino non è ancora stato emesso, quindi non serve un annullo.</p>
+        <p className="text-[16px]">Togli {righe.length} {righe.length === 1 ? "riga" : "righe"} per <span className="num font-semibold">{euro(conto.totale)}</span>. Lo scontrino non è ancora stato emesso, quindi non serve un annullo.</p>
       </Modale>
       <Modale aperta={sospesiAperti} chiudi={() => setSospesiAperti(false)} titolo="Scontrini in attesa">
         {dati.sospesi.length ? (
@@ -373,7 +373,7 @@ export function Cassa() {
                   <PlayCircle size={26} className="text-inchiostro" />
                   <span className="flex-1">
                     <span className="block font-medium">{s.etichetta}</span>
-                    <span className="text-[13px] text-grafite">{s.righe.length} righe</span>
+                    <span className="text-[14px] text-grafite">{s.righe.length} righe</span>
                   </span>
                   <span className="num font-semibold">{euro(calcolaScontrino(s.righe, s.scontoTotale).totale)}</span>
                 </button>
@@ -381,7 +381,7 @@ export function Cassa() {
             ))}
           </ul>
         ) : (
-          <p className="pb-3 text-[15px] text-grafite">Nessuno scontrino in attesa. Usa «Sospendi» quando devi servire un altro cliente a metà conto.</p>
+          <p className="pb-3 text-[16px] text-grafite">Nessuno scontrino in attesa. Usa «Sospendi» quando devi servire un altro cliente a metà conto.</p>
         )}
       </Modale>
     </div>

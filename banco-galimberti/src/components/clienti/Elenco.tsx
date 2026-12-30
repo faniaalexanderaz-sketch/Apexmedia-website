@@ -51,7 +51,7 @@ export function ElencoClienti() {
           <MagnifyingGlass size={19} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-grafite" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cerca per nome, partita IVA o comune" className="h-11 w-full rounded-m bg-bianco pl-10 pr-3 ring-1 ring-inset ring-riga-forte outline-none focus:ring-2 focus:ring-inchiostro" />
         </label>
-        <label className="flex items-center gap-2 text-[13.5px] text-grafite">
+        <label className="flex items-center gap-2 text-[14.5px] text-grafite">
           Ordina per
           <select value={ordine} onChange={(e) => setOrdine(e.target.value as Ordine)} className="h-11 rounded-m bg-bianco px-2.5 text-nero ring-1 ring-inset ring-riga-forte">
             <option value="fatturato">Fatturato {anno}</option>
@@ -66,9 +66,9 @@ export function ElencoClienti() {
           <Vuoto titolo={`Nessun cliente con «${q}».`} testo="Controlla come è scritto, oppure aggiungilo: bastano partita IVA e codice destinatario." azione={<Bottone icona={<Plus size={18} />} onClick={() => setNuovo(true)}>Nuovo cliente</Bottone>} />
         ) : (
           <>
-            <table className="registro hidden w-full text-[14px] md:table">
+            <table className="hidden w-full text-[15px] md:table">
               <thead>
-                <tr className="border-b-[1.5px] border-inchiostro text-left text-[12px] uppercase tracking-[0.06em] text-grafite">
+                <tr className="border-b-[1.5px] border-inchiostro text-left text-[13px] text-grafite">
                   <th className="h-11 font-medium">Cliente</th>
                   <th className="font-medium">Partita IVA</th>
                   <th className="font-medium">Comune</th>
@@ -85,7 +85,7 @@ export function ElencoClienti() {
                     <td className="num text-grafite">{c.piva}</td>
                     <td className="text-grafite">{c.comune} ({c.provincia})</td>
                     <td className="num text-right font-medium">{fatturato ? cifre(fatturato) : <span className="text-matita">—</span>}</td>
-                    <td className="pl-6 text-[13px]">
+                    <td className="pl-6 text-[14px]">
                       {aperto > 0 ? (
                         <span className="flex items-center gap-2">
                           <span className="num">{euro(aperto)}</span>
@@ -105,8 +105,8 @@ export function ElencoClienti() {
                 <li key={c.id}>
                   <Link href={`/clienti/${c.id}`} className="block rounded-l bg-bianco p-4 ring-1 ring-riga active:bg-carta-2">
                     <span className="block font-semibold text-inchiostro">{c.ragioneSociale}</span>
-                    <span className="num mt-0.5 block text-[13px] text-grafite">P.IVA {c.piva} · {c.comune}</span>
-                    <span className="mt-2 flex flex-wrap items-center gap-2 text-[13px]">
+                    <span className="num mt-0.5 block text-[14px] text-grafite">P.IVA {c.piva} · {c.comune}</span>
+                    <span className="mt-2 flex flex-wrap items-center gap-2 text-[14px]">
                       <span>Fatturato {anno} <span className="num font-medium">{euro(fatturato)}</span></span>
                       {aperto > 0 ? <Pastiglia tono={scaduto ? "rosso" : "inchiostro"}>da incassare {euro(aperto)}</Pastiglia> : <Pastiglia tono="verde">in regola</Pastiglia>}
                     </span>
