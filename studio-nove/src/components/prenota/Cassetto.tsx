@@ -7,7 +7,6 @@ import { AVVISI } from "@data/salone";
 import { GIORNI_BREVI, MESI, ORE_TEST } from "@data/orari";
 import { assoluto, codice, componi, prossimiGiorni, prossimoPosto, slot, type IdStylist, type Prenotazione, type Scelta } from "@/lib/agenda";
 import { aggiungiGiorni, dataLunga, hhmm, quando, type Ora } from "@/lib/tempo";
-import { getLenis } from "@/lib/gsap";
 import { durataTesto, euro, useStato } from "../Stato";
 import { SceltaLunghezza } from "../Listino";
 import { Timeline } from "./Timeline";
@@ -118,7 +117,6 @@ export default function Cassetto() {
     if (cassetto.aperto && !d.open) {
       d.showModal();
       document.documentElement.classList.add("bloccato");
-      getLenis()?.stop();
     }
     if (!cassetto.aperto && d.open) d.close();
   }, [cassetto.aperto, cassetto.versione]);
@@ -135,7 +133,7 @@ export default function Cassetto() {
   const giornoAttivo = giorno || giorniOk.find((g) => !g.chiuso && postiGiorno(g.data) > 0)?.data || "";
   const posti = ora && giornoAttivo && comp.fasi.length ? slot(scelta, giornoAttivo, comp.fasi, prenotazioni, ora) : [];
 
-  // test di sensibilità: deve finire almeno 48 ore prima dell'inizio del colore
+  // test di sensibilità: deve finire almeno 48 ore prima dell’inizio del colore
   const limiteTest = quando_ ? assoluto(quando_.data, quando_.inizio) - ORE_TEST * 60 - 10 : 0;
   const ultimoGiornoTest = quando_ ? aggiungiGiorni(quando_.data, -2) : "";
   const postiTest = (d: string) => (ora ? slot("primo", d, TEST, prenotazioni, ora).filter((p) => assoluto(d, p.inizio) <= limiteTest) : []);
@@ -146,7 +144,6 @@ export default function Cassetto() {
 
   const chiudi = () => {
     document.documentElement.classList.remove("bloccato");
-    getLenis()?.start();
     chiudiCassetto();
   };
 
@@ -232,7 +229,7 @@ export default function Cassetto() {
           {fatta ? (
             <Conferma p={fatta} onNuova={() => st.apriCassetto()} onChiudi={chiudi} />
           ) : !ora ? (
-            <p role="status">Apro l&apos;agenda…</p>
+            <p role="status">Apro l’agenda…</p>
           ) : (
             <>
               {passo === 0 && (
@@ -495,7 +492,7 @@ export default function Cassetto() {
                       {comp.daPreventivo && <p className="riepilogo-nota">{AVVISI.preventivo}</p>}
                       <p className="riepilogo-nota">{AVVISI.cancellazione}</p>
                     </div>
-                    <button type="submit" className="bottone bottone--rame bottone--pieno">
+                    <button type="submit" className="bottone bottone--primo bottone--pieno">
                       Conferma la prenotazione
                     </button>
                   </form>
@@ -518,7 +515,7 @@ export default function Cassetto() {
                 </button>
               )}
               {passo < 4 && (
-                <button className="bottone bottone--rame" disabled={!puoAvanti} onClick={() => setPasso((p) => p + 1)}>
+                <button className="bottone bottone--primo" disabled={!puoAvanti} onClick={() => setPasso((p) => p + 1)}>
                   {passo === 3 ? "Ultimo passo" : "Avanti"}
                 </button>
               )}

@@ -8,13 +8,13 @@ import { scheda } from "@/lib/colore";
 import { ciocche, fili, MASSA, mescola, ORECCHIO, PROFILO, SPALLE, VISO } from "@/lib/silhouette";
 import { durataTesto, euro, useStato } from "./Stato";
 import { SceltaLunghezza } from "./Listino";
-import { Folio, Titolo } from "./Tipo";
 import { movimentoRidotto } from "@/lib/gsap";
 
 const CIOCCHE = ciocche();
 const FILI = fili();
-const LATTE = "#FAF7F2";
-const ESPRESSO = "#141110";
+const FONDO = "#BCD0DE";
+const LUCE = "#FBF7F1";
+const INCHIOSTRO = "#17120F";
 
 type Mappa = Record<string, string>;
 
@@ -92,8 +92,8 @@ function Silhouette({ mappa, tecnica, svgRef, iniziale }: { mappa: Mappa; tecnic
           </linearGradient>
         ))}
       </defs>
-      <rect x="60" y="60" width="360" height="470" fill={LATTE} />
-      <path d={SPALLE.split(" M")[1] ? `M${SPALLE.split(" M")[1]}` : ""} fill="none" stroke={ESPRESSO} strokeWidth="1.6" strokeLinecap="round" />
+      <rect x="60" y="60" width="360" height="470" fill={FONDO} />
+      <path d={SPALLE.split(" M")[1] ? `M${SPALLE.split(" M")[1]}` : ""} fill="none" stroke={INCHIOSTRO} strokeWidth="1.6" strokeLinecap="round" />
       <path d={MASSA} fill="url(#g-m)" />
       <g>
         {CIOCCHE.map((c, i) => (
@@ -103,7 +103,7 @@ function Silhouette({ mappa, tecnica, svgRef, iniziale }: { mappa: Mappa; tecnic
       {/* lucentezza e profondità: fili fermi, sempre uguali */}
       <g fill="none" strokeLinecap="round">
         {FILI.map((x, i) => (
-          <path key={i} d={x.d} stroke={i % 3 ? LATTE : ESPRESSO} strokeOpacity={i % 3 ? 0.13 : 0.16} strokeWidth={0.8} />
+          <path key={i} d={x.d} stroke={i % 3 ? LUCE : INCHIOSTRO} strokeOpacity={i % 3 ? 0.13 : 0.16} strokeWidth={0.8} />
         ))}
       </g>
       {/* babylights: fili sottili di luce, compaiono solo con questa tecnica */}
@@ -112,8 +112,8 @@ function Silhouette({ mappa, tecnica, svgRef, iniziale }: { mappa: Mappa; tecnic
           <path key={i} d={x.d} stroke={`url(#g-f${i})`} strokeWidth={i % 3 ? 0.8 : 1.5} />
         ))}
       </g>
-      <path d={VISO} fill={LATTE} />
-      <g fill="none" stroke={ESPRESSO} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d={VISO} fill={FONDO} />
+      <g fill="none" stroke={INCHIOSTRO} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <path d={PROFILO} />
         <path d={SPALLE.split(" M")[0]} />
         <path d={ORECCHIO} />
@@ -162,15 +162,16 @@ export function TrovaColore() {
 
   return (
     <section className="pagina trova" id="trova" aria-labelledby="titolo-trova">
-      <Folio rubrica="Prova" pagina={8} />
       <header className="trova-apertura">
-        <Titolo id="titolo-trova" className="titolo--xl" parti={["Trova il tuo ", { em: "colore" }]} />
-        <p className="occhiello">Tre scelte. La silhouette cambia mentre decidi, e sotto ti diciamo quanto ci vuole davvero.</p>
+        <h2 id="titolo-trova" className="titolo">
+          Trova il tuo colore
+        </h2>
+        <p className="sommarietto">Tre scelte. La testa cambia colore mentre decidi, e sotto leggi sedute, ore e prezzo.</p>
       </header>
       <div className="trova-griglia">
         <div className="trova-vista">
           <Silhouette mappa={mappa} tecnica={tecnica} svgRef={svgRef} iniziale={iniziale} />
-          <p className="trova-onesto">È un&apos;anteprima indicativa. Il risultato reale dipende dai tuoi capelli: lo vediamo insieme in consulenza.</p>
+          <p className="trova-onesto">È un’anteprima indicativa. Il risultato reale dipende dai tuoi capelli: lo vediamo insieme in consulenza.</p>
         </div>
 
         <div className="trova-comandi">
@@ -252,7 +253,7 @@ export function TrovaColore() {
               ))}
             </ul>
             <div className="scheda-azioni">
-              <button className="bottone bottone--rame" onClick={portaInConsulenza}>
+              <button className="bottone bottone--primo" onClick={portaInConsulenza}>
                 Prenota una consulenza colore
               </button>
               <button className="bottone bottone--linea" onClick={scarica}>
@@ -260,7 +261,7 @@ export function TrovaColore() {
               </button>
             </div>
             <p className="scheda-esito" role="status">
-              {salvo === "fatto" ? "Immagine salvata: la trovi nei download." : salvo === "errore" ? "Non sono riuscito a creare l'immagine. Riprova tra un attimo." : ""}
+              {salvo === "fatto" ? "Immagine salvata: la trovi nei download." : salvo === "errore" ? "Non sono riuscito a creare l’immagine. Riprova tra un attimo." : ""}
             </p>
           </div>
         </div>

@@ -174,13 +174,16 @@ Progetto Vercel `banco-galimberti` (root directory `banco-galimberti`).
 ## Studio N°9 (`studio-nove/`)
 
 Demo per il portfolio: salone di parrucchieri unisex inventato ad Alessandria (Via Dante 9), colore e
-tagli, stile "editoriale di moda". Next.js 16 + Tailwind 4 + GSAP + Lenis, nessun database
+tagli. Rifatta il 30/12/2026 come "rivista da edicola": testata N°9 enorme coperta dal ritratto ritagliato,
+strilli che sono link veri, sommario, una doppia pagina per tecnica con i capelli davanti al titolo.
+Next.js 16 + CSS puro + GSAP (un solo movimento: la testata dietro la testa), nessun database
 (prenotazioni e consulenze in localStorage, .ics vero, PNG del colore). Leggi `studio-nove/README.md`
 prima di toccarlo. Agenda a fasi in `src/lib/agenda.ts` (durante la posa lo stylist è libero) con test
-vitest (`npm test`). Contenuti SOLO in `studio-nove/data/`. Font SOLO Bodoni Moda e Karla. Colori:
-latte #FAF7F2, espresso #141110, rame #B5562B, lavanda #C8C6E8 e acido #D4F25A solo come piccoli fondi.
-Disclaimer "Attività non reale" obbligatorio, sito `noindex`. Progetto Vercel `studio-nove` (root
-directory `studio-nove`).
+vitest (`npm test`). Contenuti SOLO in `studio-nove/data/`. Font SOLO Gloock e Figtree. Colori:
+albicocca #F4B58A, burro #F2DC8D, salvia #BFD0B4, cielo #BCD0DE come fondali piatti, carta #FBF7F1,
+inchiostro #17120F per testo e bottoni; niente lavanda. Ritratti in `public/ritagli/` (Higgsfield, origine in
+`CREDITS.md`; team in bianco e nero da Unsplash). Disclaimer "Attività non reale" obbligatorio, sito
+`noindex`. Progetto Vercel `studio-nove` (root directory `studio-nove`).
 
 ## Cascina Valbrina (`cascina-valbrina/`)
 

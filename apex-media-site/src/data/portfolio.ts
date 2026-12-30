@@ -249,13 +249,13 @@ export const portfolio: PortfolioItem[] = [
     name: "Studio N°9",
     sector:
       "Progetto dimostrativo: salone di parrucchieri specializzato in colore ad Alessandria",
-    work: "Sito editoriale con prenotazione in 5 passi che calcola i tempi di posa, prova del colore e consulenza con foto",
+    work: "Sito a rivista con ritratti ritagliati, prenotazione in 5 passi che calcola i tempi di posa, prova del colore e preventivo con foto",
     url: "https://studio-nove.vercel.app",
     domain: "studio-nove.vercel.app",
     caption: "Studio N°9 — progetto dimostrativo con prenotazione online",
     shots: {
       ...shot("studio-nove"),
-      full: { src: "/work/studio-nove-full.webp", width: 1200, height: 12000 },
+      full: { src: "/work/studio-nove-full.webp", width: 1200, height: 7996 },
     },
   },
   {
