@@ -573,3 +573,11 @@ Appuntamenti `/appuntamenti` (tabella `appointments`, "È arrivata" → Registra
 pronti `/messaggi` (promemoria di domani, compleanni, clienti fedeli che non tornano, da richiamare, pacchetti quasi
 finiti/in scadenza, buoni, grazie; "già mandato" in `message_log`). Barra del telefono: Home, Appuntamenti, +, Clienti,
 Altro. In produzione senza database l'app NON parte (avviso "database non collegato"): mai dati di prova.
+
+## Demo del portfolio: skill `portfolio-persona`
+
+Prima di rifare o creare un sito demo leggi `.claude/skills/portfolio-persona/SKILL.md` (regole anti-slop, ritagli
+veri con ombra, verifiche, pubblicazione) e la tabella in `audit.md` lì accanto: due demo non possono avere la stessa
+apertura, lo stesso font dei titoli, lo stesso fondo o lo stesso ordine delle sezioni. Script comuni in `scripts/`:
+`ritaglia.py` (toglie lo sfondo e prepara l'ombra), `fotografa.cjs` (390 e 1440 con controlli), `portfolio.py`
+(le tre immagini di `apex-media-site/public/work`). Nei deploy lo SHA è quello dell'ultimo commit che tocca la cartella.
