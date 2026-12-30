@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Autoscuola Marengo · Patente B da <!--@prezzoB--> € ad Alessandria (demo)</title>
-<meta name="description" content="Autoscuola Marengo, <!--@via-->, Alessandria. Patente B da <!--@prezzoB--> € con 6 guide incluse, moto, AM e recupero punti. Quiz di prova e iscrizione online. Demo realizzata da Apex Media.">
-<meta name="claude:search" content="Sito dimostrativo di un'autoscuola inventata ad Alessandria, impaginato come un foglio rosa: carta rosa, blocchi color asfalto, arancio dei coni. Si apre con il prezzo della patente B scritto enorme e un'auto ritagliata con tre coni; poi listino patenti in una tabella, le 7 tappe con i coni come segnaposto, quiz vero/falso, orari della teoria, istruttori, genitori, sede e iscrizione in 5 passi. Portfolio di una web agency.">
+<title><!--@nome--> · Patente B da <!--@prezzoB--> € ad Alessandria (demo)</title>
+<meta name="description" content="<!--@nome-->, <!--@via-->, Alessandria. Patente B da <!--@prezzoB--> € con 6 guide incluse, moto, AM e recupero punti. Quiz di prova e iscrizione online. Demo realizzata da Apex Media.">
+<meta name="claude:search" content="Sito dimostrativo di un'autoscuola inventata ad Alessandria, impaginato come un foglio rosa: carta rosa, blocchi color asfalto, arancio dei coni. Si apre con il nome dell'autoscuola, il prezzo della patente B scritto enorme e un'auto ritagliata con tre coni; poi listino patenti in una tabella, le 7 tappe con i coni come segnaposto, quiz vero/falso, orari della teoria, istruttori, genitori, sede e iscrizione in 5 passi. Portfolio di una web agency.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F9C9D4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cpath d='M17 3h6l9.5 32h-25z' fill='%23FF5A12'/%3E%3Cpath d='M13.2 17h13.6l2.4 8H10.8z' fill='%23fff'/%3E%3Crect x='2' y='35' width='36' height='6' rx='1.5' fill='%231B1B1E'/%3E%3C/svg%3E">
@@ -24,12 +24,12 @@
 
 <main id="main">
 
-<!-- 1 · apertura: il prezzo -->
+<!-- 1 · apertura: il nome e il prezzo -->
 <section class="apertura" id="top" aria-labelledby="h1">
   <header class="testa">
-    <a class="logo" href="#top" aria-label="Autoscuola Marengo, torna all'inizio"><!--@logo--></a>
+    <span class="logo logo-simbolo"><!--@simbolo--></span>
     <nav class="nav" aria-label="Sezioni">
-      <a href="#patenti">Patenti e prezzi</a><a href="#percorso">Le tappe</a><a href="#quiz">Quiz</a><a href="#teoria">Orari</a><a href="#dove">Dove siamo</a>
+      <a href="#patenti">Patenti e prezzi</a><a href="#percorso">Le tappe</a><a href="#quiz">Quiz</a><a href="#teoria">Teoria</a><a href="#dove">Dove siamo</a>
     </nav>
     <p class="stato" id="stato"><span class="stato-t"><!--@segreteriaBreve--></span></p>
   </header>
@@ -62,7 +62,7 @@
 <!-- 3 · la strada per la patente -->
 <section class="sez strada" id="percorso" aria-labelledby="hStr">
   <div class="dentro">
-    <h2 id="hStr">La strada per la patente</h2>
+    <h2 id="hStr">Le tappe</h2>
     <p class="sotto">Sono <!--@nTappe--> tappe, dall'iscrizione al giorno in cui guidi da solo. Accanto a ognuna, quanto dura.</p>
     <ol class="tappe">
 <!--@tappe-->
@@ -74,7 +74,7 @@
 <section class="sez quiz" id="quiz" aria-labelledby="hQuiz">
   <div class="dentro quiz-g">
     <div class="quiz-testa">
-      <h2 id="hQuiz">Prova il quiz</h2>
+      <h2 id="hQuiz">Quiz</h2>
       <p class="sotto"><!--@quizSotto--></p>
     </div>
     <div class="scheda-box">
@@ -93,7 +93,7 @@
 <section class="sez teoria" id="teoria" aria-labelledby="hTeo">
   <div class="dentro teoria-g">
     <div class="teoria-t">
-      <h2 id="hTeo">Teoria in aula</h2>
+      <h2 id="hTeo">Lezioni di teoria</h2>
       <p class="sotto"><!--@teoriaIntro--></p>
       <p class="oggi" id="oggi" hidden><span class="oggi-k"></span><b class="oggi-a"></b></p>
 <!--@settimana-->
@@ -109,7 +109,7 @@
 <section class="sez persone" id="istruttori" aria-labelledby="hIst">
   <div class="dentro">
     <div class="ist-testa">
-      <h2 id="hIst">Chi ti siede accanto</h2>
+      <h2 id="hIst">Istruttori</h2>
       <img class="ist-casco" src="assets/img/casco.webp" width="680" height="649" alt="" loading="lazy" decoding="async">
     </div>
     <ul class="ist">
@@ -145,8 +145,8 @@
 <section class="sez iscriviti" id="iscriviti" aria-labelledby="hIsc">
   <div class="dentro isc-g">
     <div class="isc-t">
-      <h2 id="hIsc">Iscriviti in 5 passi</h2>
-      <p class="sotto">Compili il foglio, scegli giorno e ora del primo appuntamento in segreteria. Lì bastano venti minuti.</p>
+      <h2 id="hIsc">Iscrizione</h2>
+      <p class="sotto">Cinque passi: compili il foglio, scegli giorno e ora del primo appuntamento in segreteria. Lì bastano venti minuti.</p>
     </div>
     <div class="isc-col">
       <img class="isc-chiave" src="assets/img/chiave.webp" width="640" height="427" alt="" loading="lazy" decoding="async">
@@ -166,10 +166,10 @@
 <!-- 10 · piede -->
 <footer class="piede">
   <div class="dentro piede-g">
-    <a class="logo" href="#top" aria-label="Autoscuola Marengo, torna all'inizio"><!--@logo--></a>
+    <a class="logo" href="#top" aria-label="<!--@nome-->, torna all'inizio"><!--@logo--></a>
     <p class="piede-dati"><!--@via-->, <!--@cap--><br>Autoscuola dal <!--@dal--> · Segreteria <!--@segreteriaBreve--></p>
     <nav class="piede-nav" aria-label="Sezioni, in fondo">
-      <a href="#patenti">Patenti e prezzi</a><a href="#quiz">Quiz</a><a href="#teoria">Orari</a><a href="#iscriviti">Iscrizione</a>
+      <a href="#patenti">Patenti e prezzi</a><a href="#quiz">Quiz</a><a href="#teoria">Teoria</a><a href="#iscriviti">Iscrizione</a>
     </nav>
 <!--@piede-->
   </div>

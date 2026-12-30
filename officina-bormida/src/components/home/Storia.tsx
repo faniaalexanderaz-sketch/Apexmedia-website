@@ -12,7 +12,7 @@ export default function Storia() {
       <div className="dentro grid gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-6">
           <h2 id="titolo-storia" className="t-espanso text-[clamp(46px,7vw,96px)]">
-            In Via dei Carradori dal 1962
+            La nostra storia
           </h2>
           <ol className="mt-10">
             {STORIA.map((s) => (

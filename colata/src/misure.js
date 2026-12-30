@@ -1,0 +1,30 @@
+/* Misure vere dei file in public/assets/img (larghezza, altezza): servono a width/height degli <img>.
+   Si rifà con lo script in fondo al README quando cambia un'immagine. */
+export const MISURE_IMG = {
+ "laboratorio-l": [1024, 688],
+ "laboratorio-s": [800, 538],
+ "ritagli/cialda": [660, 700],
+ "ritagli/cono-caduto": [1292, 1397],
+ "ritagli/cono-tre-gusti": [570, 1500],
+ "ritagli/coppetta-due-gusti": [1063, 1416],
+ "ritagli/torta-torrone": [1528, 1123],
+ "ritagli/vaschetta-asporto": [1534, 1121],
+ "v-bacio-l": [313, 336],
+ "v-basilico-l": [305, 312],
+ "v-caffe-l": [315, 332],
+ "v-cremino-l": [313, 319],
+ "v-fiordilatte-l": [305, 309],
+ "v-fondente-l": [308, 320],
+ "v-fragola-l": [309, 320],
+ "v-gianduia-l": [345, 327],
+ "v-lampone-l": [307, 316],
+ "v-limone-l": [308, 320],
+ "v-mela-l": [310, 319],
+ "v-mirtillo-l": [289, 332],
+ "v-nocciola-l": [303, 309],
+ "v-pesca-l": [338, 336],
+ "v-pistacchio-l": [305, 309],
+ "v-ricotta-l": [303, 312],
+ "v-stracciatella-l": [300, 329],
+ "v-zabaione-l": [314, 322]
+};

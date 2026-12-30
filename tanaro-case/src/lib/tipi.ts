@@ -26,9 +26,8 @@ export type Agente = {
   cognome: string;
   ruolo: string;
   telefono: string;
-  /** Colore della persona nell'agenda e nei grafici (validato per daltonismo). */
+  /** Colore della persona: targhetta della chiave, agenda e grafici (validato per daltonismo). */
   colore: string;
-  foto: string;
 };
 
 /** Preferenza sul piano: "qualsiasi", niente piano terra, oppure solo piani alti (dal 3°). */

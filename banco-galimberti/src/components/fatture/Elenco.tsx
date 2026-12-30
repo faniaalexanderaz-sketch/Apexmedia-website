@@ -97,7 +97,7 @@ export function ElencoFatture() {
             <dd className={`num mt-1 text-[22px] font-semibold md:text-[26px] ${k.col ?? "text-nero"}`}>
               <span className={k.ev ? "evidenzia" : ""}>{euro(k.v)}</span>
             </dd>
-            <dd className="text-[12.5px] text-grafite">{k.nota}</dd>
+            <dd className="text-[14px] text-grafite">{k.nota}</dd>
           </div>
         ))}
       </dl>
@@ -105,13 +105,13 @@ export function ElencoFatture() {
       <div className="mt-6 flex flex-wrap items-center gap-2">
         <div role="tablist" aria-label="Stato" className="flex flex-wrap gap-1.5">
           {FILTRI.map((x) => (
-            <button key={x.id} role="tab" aria-selected={filtro === x.id} onClick={() => setFiltro(x.id)} className={`h-10 rounded-full px-3.5 text-[13.5px] font-medium ${filtro === x.id ? "bg-inchiostro text-bianco" : "bg-carta-3 text-nero hover:bg-riga"}`}>
+            <button key={x.id} role="tab" aria-selected={filtro === x.id} onClick={() => setFiltro(x.id)} className={`h-10 rounded-m px-3.5 text-[14.5px] font-medium ${filtro === x.id ? "bg-inchiostro text-bianco" : "bg-carta-3 text-nero hover:bg-riga"}`}>
               {x.nome}
               {conta(x.id) ? <span className="num ml-1.5 opacity-75">{conta(x.id)}</span> : null}
             </button>
           ))}
         </div>
-        <label className="ml-auto flex items-center gap-2 text-[13.5px] text-grafite">
+        <label className="ml-auto flex items-center gap-2 text-[14.5px] text-grafite">
           Periodo
           <select value={periodo} onChange={(e) => setPeriodo(e.target.value as Periodo)} className="h-10 rounded-m bg-bianco px-2.5 text-nero ring-1 ring-inset ring-riga-forte">
             {PERIODI.map((p) => <option key={p.id} value={p.id}>{p.nome}</option>)}
@@ -123,9 +123,9 @@ export function ElencoFatture() {
         {elenco.length ? (
           <>
             {/* Tabella (tablet e desktop) */}
-            <table className="registro hidden w-full text-[14px] md:table">
+            <table className="hidden w-full text-[15px] md:table">
               <thead>
-                <tr className="border-b-[1.5px] border-inchiostro text-left text-[12px] uppercase tracking-[0.06em] text-grafite">
+                <tr className="border-b-[1.5px] border-inchiostro text-left text-[13px] text-grafite">
                   <th className="h-11 font-medium">Numero</th>
                   <th className="font-medium">Data</th>
                   <th className="font-medium">Cliente</th>
@@ -143,12 +143,12 @@ export function ElencoFatture() {
                         <Link href={`/fatture/${f.id}`} className="num font-medium text-inchiostro hover:underline" onClick={(e) => e.stopPropagation()}>
                           {numeroLeggibile(f)}
                         </Link>
-                        {f.tipo === "TD04" && <span className="ml-2 text-[12px] text-bordeaux">nota di credito</span>}
+                        {f.tipo === "TD04" && <span className="ml-2 text-[13px] text-bordeaux">nota di credito</span>}
                       </td>
                       <td className="num text-grafite">{dataBreve(f.data)}</td>
                       <td className="max-w-[280px] truncate">{getCliente(dati, f.clienteId)?.ragioneSociale ?? <span className="text-grafite">Cliente da scegliere</span>}</td>
                       <td><Pastiglia tono={STATI_SDI[f.stato].tono}>{STATI_SDI[f.stato].nome}</Pastiglia></td>
-                      <td className="text-[13px]">
+                      <td className="text-[14px]">
                         {inc === "pagata" && <span className="text-verde">Pagata {dataBreve(f.incasso!.data)}</span>}
                         {inc === "da incassare" && <span>entro il <span className="num">{dataBreve(f.scadenza)}</span></span>}
                         {inc === "scaduta" && <span className="font-medium text-rosso-testo">scaduta il <span className="num">{dataBreve(f.scadenza)}</span></span>}
@@ -171,8 +171,8 @@ export function ElencoFatture() {
                         <span className="num font-semibold text-inchiostro">{numeroLeggibile(f)}</span>
                         <span className="num text-[17px] font-semibold">{f.tipo === "TD04" ? "−" : ""}{euro(contoFattura(f).totale)}</span>
                       </span>
-                      <span className="mt-0.5 block truncate text-[14.5px]">{getCliente(dati, f.clienteId)?.ragioneSociale ?? "Cliente da scegliere"}</span>
-                      <span className="mt-2 flex flex-wrap items-center gap-2 text-[12.5px] text-grafite">
+                      <span className="mt-0.5 block truncate text-[15.5px]">{getCliente(dati, f.clienteId)?.ragioneSociale ?? "Cliente da scegliere"}</span>
+                      <span className="mt-2 flex flex-wrap items-center gap-2 text-[14px] text-grafite">
                         <Pastiglia tono={STATI_SDI[f.stato].tono}>{STATI_SDI[f.stato].nome}</Pastiglia>
                         {inc === "scaduta" && <Pastiglia tono="rosso">Scaduta</Pastiglia>}
                         {inc === "pagata" && <Pastiglia tono="verde">Pagata</Pastiglia>}

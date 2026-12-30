@@ -138,7 +138,7 @@ export function creaPreordine({ root, box, ridotto, onApri, onChiudi }) {
     if (t.dataset.taglio) { s.taglio[t.dataset.taglio] = t.checked; salva(); }
   });
   box.addEventListener('input', (e) => {
-    if (e.target.id === 'poNome') { s.nome = e.target.value; salva(); }
+    if (e.target.id === 'poNome') { s.nome = e.target.value; box.querySelector('#poErr').textContent = ''; salva(); }
     if (e.target.id === 'poNote') { s.note = e.target.value; salva(); }
   });
 
@@ -157,6 +157,7 @@ export function creaPreordine({ root, box, ridotto, onApri, onChiudi }) {
       creato: new Date().toISOString(),
     };
     scrivi(K_ORDINI, [ordine, ...leggi(K_ORDINI, [])].slice(0, 20));
+    box.querySelector('.po-corpo').classList.add('fatto');
     box.querySelector('.po-corpo').innerHTML = `
       <div class="po-cesto" id="poCesto"></div>
       <div class="po-ok">
@@ -174,7 +175,8 @@ export function creaPreordine({ root, box, ridotto, onApri, onChiudi }) {
     cesto.sincronizza(s.qta);
     box.querySelector('.po-piede').hidden = true;
     s.qta = {}; s.taglio = {}; salva();
-    box.querySelector('.po-codice').focus?.();
+    box.querySelector('.po-corpo').scrollTop = 0;
+    box.querySelector('.po-codice').focus({ preventScroll: true });
   };
 
   function scaricaIcs() {

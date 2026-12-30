@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Suspense } from "react";
 import { Prenota } from "@/components/visita/Prenota";
 import { Eventi } from "@/components/visita/Eventi";
@@ -15,14 +14,12 @@ export default function Visita() {
   return (
     <>
       <DatiEsperienze />
-      <section className="relative isolate overflow-hidden bg-inchiostro text-carta">
-        <Image src="/foto/porta-cantina.jpg" alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-55" />
-        <div className="contenitore pt-[calc(var(--header)+6rem)] pb-16 md:pb-24">
-          <p className="occhiello text-tufo">Visita la cantina</p>
-          <h1 className="titolo t-xl mt-5 max-w-[15ch]">
-            Si scende nell&apos;infernot, <span className="corsivo">si assaggia in cortile.</span>
-          </h1>
-          <p className="lead mt-6 max-w-[34rem] text-carta/85">
+      <section className="su-scuro bg-vigna text-carta">
+        <div className="contenitore pt-[calc(var(--header)+2.5rem)] pb-12 lg:pt-[calc(var(--header)+4rem)] lg:pb-16">
+          <h1 className="titolo t-xxl">Degustazioni</h1>
+          <p className="mt-5 max-w-[36rem] text-[1.125rem] leading-normal text-carta/90">
+            Si scende nell&apos;infernot e si assaggia in cortile.
+{" "}
             Ti accompagna Lucia o suo padre Pietro. Gruppi di {CAPIENZA_TURNO} persone al massimo, scegli il giorno e il turno qui sotto.
           </p>
         </div>
@@ -34,13 +31,11 @@ export default function Visita() {
         </Suspense>
       </section>
 
-      <section id="eventi" className="scroll-mt-[var(--header)] border-t border-[var(--linea-forte)] bg-carta-2/60">
+      <section id="eventi" className="scroll-mt-[var(--header)] border-t border-[var(--linea-forte)] bg-carta-2">
         <div className="contenitore grid gap-12 py-16 md:py-24 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="occhiello text-rosso">Eventi privati e matrimoni</p>
-            <h2 className="titolo t-l mt-4">
-              Il cortile e il prato del noce, <span className="corsivo">solo per voi.</span>
-            </h2>
+            <h2 className="titolo t-l">Eventi privati e matrimoni</h2>
+            <p className="lead mt-4">Il cortile e il prato del noce, solo per voi.</p>
             <p className="mt-5 max-w-[30rem]">
               Fino a 120 persone sedute sotto il portico e sul prato, 40 nella sala delle botti. Cucina di Ines o catering vostro, i nostri vini a prezzo di cantina.
               Da aprile a ottobre, un evento per fine settimana.

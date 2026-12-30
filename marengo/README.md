@@ -1,17 +1,26 @@
-# Autoscuola Marengo · demo Apex Media
+# Autoscuola Ravera · demo Apex Media
 
-Autoscuola inventata ad Alessandria (Spalto Marengo 52). Demo realizzata da Apex Media, attività non reale,
-`noindex`. Vite + GSAP, una pagina sola, niente database.
+Autoscuola inventata ad Alessandria (Spalto Marengo 52, titolare Gianni Ravera). Demo realizzata da Apex Media,
+attività non reale, `noindex`. Vite + GSAP, una pagina sola, niente database.
+
+Fino al 30/12/2026 si chiamava "Autoscuola Marengo". Il nome è cambiato dove lo vede chi guarda; restano col nome
+vecchio la cartella `marengo/`, lo slug del portfolio, il progetto Vercel e le chiavi `marengo:` di localStorage.
+"Spalto Marengo" è la via: resta.
 
 ## Com'è fatta (dal 30/12/2026: "il foglio rosa")
 
 Il sito è impaginato come il foglio rosa: carta rosa, blocchi color asfalto, arancio dei coni solo per le azioni.
-Si apre con il **prezzo della patente B scritto enorme** (preso dai dati), cosa comprende, il tasto "Iscriviti alla B"
-e un'auto ritagliata ferma davanti al prezzo, con tre coni sulla strada.
+Il titolo grande dell'apertura è il **nome**, "Autoscuola Ravera", con sotto una riga su cosa fa e dove. Accanto (sotto,
+sul telefono) il **prezzo della patente B scritto enorme** (preso dai dati), cosa comprende, il tasto "Iscriviti alla B"
+e un'auto ritagliata ferma davanti al prezzo, con tre coni sulla strada. In alto c'è solo il cono (il nome è già il
+titolo); il logo intero sta nel piede.
+
+Titoli delle sezioni corti e normali: "Patenti e prezzi", "Le tappe", "Quiz", "Lezioni di teoria", "Istruttori",
+"Per i genitori", "Dove siamo", "Iscrizione". Niente frasi a effetto nei titoli.
 
 Ordine delle sezioni (non cambiarlo: nel portfolio due demo non possono avere lo stesso ordine):
 
-1. apertura col prezzo
+1. apertura col nome e col prezzo
 2. patenti e prezzi: una tabella sola (patente, per chi è, guide ed età, prezzo, tasto); sul telefono ogni riga
    diventa un blocco, senza scorrimento laterale
 3. la strada per la patente: le 7 tappe vere, con i coni come segnaposto; la tappa "Foglio rosa" è un foglietto rosa
@@ -39,7 +48,7 @@ Una sola azione arancione per schermata. Dove una sezione non ha un suo tasto co
 - `src/quiz.js`: motore del quiz (10 domande, 4:00, al massimo 1 errore: numeri in `QUIZ` di `data.js`;
   classifica di oggi in `localStorage marengo:classifica-…`). `src/picto.js`: i disegni delle domande.
 - `src/iscrizione.js`: il foglio in 5 passi (patente, teoria, dati, quando, conferma), controlli sull'età,
-  riquadro del genitore per i minorenni, codice `MR-AAAA-NNNN`, file `.ics` vero. Niente viene inviato:
+  riquadro del genitore per i minorenni, codice `AR-AAAA-NNNN`, file `.ics` vero. Niente viene inviato:
   resta in `localStorage marengo:iscrizioni`. I tasti con `data-iscrivi="B"` portano al foglio con la
   patente già segnata.
 
@@ -69,5 +78,6 @@ Non ci sono test automatici né lint in questo progetto.
 
 ## Vercel
 
-Progetto `apex-demo-marengo`, root directory `marengo`, framework Vite, dominio autoscuola-marengo.vercel.app.
+Progetto `apex-demo-marengo`, root directory `marengo`, framework Vite, dominio autoscuola-ravera.vercel.app
+(prima autoscuola-marengo.vercel.app).
 Deploy automatici spenti (`vercel.json`): si pubblica con `create_deployment`. `X-Robots-Tag: noindex` su tutto.

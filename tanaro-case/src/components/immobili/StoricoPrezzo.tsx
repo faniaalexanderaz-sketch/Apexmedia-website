@@ -36,7 +36,7 @@ export function StoricoPrezzo({ storico, affitto }: { storico: { data: string; p
       </figcaption>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`Storico del prezzo: da ${f(storico[0].prezzo)} a ${f(storico[storico.length - 1].prezzo)}`}>
         <line x1={sx} x2={W - dx} y1={H - bottom} y2={H - bottom} stroke="var(--color-linea)" />
-        <path d={d} fill="none" stroke="var(--color-petrolio)" strokeWidth={2} strokeLinejoin="round" />
+        <path d={d} fill="none" stroke="var(--color-carbone)" strokeWidth={2} strokeLinejoin="round" />
         {storico.map((s, i) => {
           const prev = storico[i - 1];
           const delta = prev ? ((s.prezzo - prev.prezzo) / prev.prezzo) * 100 : 0;
@@ -44,7 +44,7 @@ export function StoricoPrezzo({ storico, affitto }: { storico: { data: string; p
           return (
             <g key={i} tabIndex={0} role="button" aria-label={`${dataBreve(s.data)}: ${f(s.prezzo)}`} onMouseEnter={() => setAttivo(i)} onMouseLeave={() => setAttivo(null)} onFocus={() => setAttivo(i)} onBlur={() => setAttivo(null)} className="outline-none">
               <circle cx={cx} cy={cy} r={14} fill="transparent" />
-              <circle cx={cx} cy={cy} r={attivo === i ? 5.5 : 4} fill={i === 0 ? "var(--color-carta)" : "var(--color-petrolio)"} stroke="var(--color-petrolio)" strokeWidth={2} />
+              <circle cx={cx} cy={cy} r={attivo === i ? 5.5 : 4} fill={i === 0 ? "var(--color-bianco)" : "var(--color-carbone)"} stroke="var(--color-carbone)" strokeWidth={2} />
               {i > 0 && <text x={cx + 6} y={cy - 8} fontSize={11} fontWeight={600} fill="var(--color-no-testo)" className="num">{percentuale(delta, 1)}</text>}
               <text x={Math.min(W - 44, Math.max(sx, cx - 18))} y={H - 7} fontSize={10.5} fill="var(--color-carbone-3)">{dataBreve(s.data, false)}</text>
             </g>

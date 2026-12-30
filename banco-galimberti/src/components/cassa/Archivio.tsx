@@ -38,12 +38,12 @@ export function Archivio({ scontrini, ultimo, chiudiUltimo }: { scontrini: Scont
   };
   const azioni = (s: Scontrino, piccole = false) => (
     <div className={`grid gap-2 ${ruolo !== "titolare" ? (piccole ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2") : piccole ? "grid-cols-3" : "grid-cols-1 sm:grid-cols-3"}`}>
-      <a href={linkWhatsApp(testoWhatsApp(s, dati.negozio))} target="_blank" rel="noopener" className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-m bg-bianco px-2 text-[13.5px] font-medium text-inchiostro ring-1 ring-inset ring-riga-forte hover:ring-inchiostro">
-        <WhatsappLogo size={19} /> WhatsApp
+      <a href={linkWhatsApp(testoWhatsApp(s, dati.negozio))} target="_blank" rel="noopener" className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-m bg-bianco px-2 text-[14.5px] font-medium text-inchiostro ring-1 ring-inset ring-riga-forte hover:ring-inchiostro">
+        <WhatsappLogo size={19} className={piccole ? "hidden" : ""} /> WhatsApp
       </a>
-      <Bottone taglia="m" className="!min-h-12 !px-2 !text-[13.5px]" icona={<FilePdf size={19} />} onClick={() => pdf(s)}>PDF</Bottone>
+      <Bottone taglia="m" className="!min-h-12 !px-2 !text-[14.5px]" icona={piccole ? undefined : <FilePdf size={19} />} onClick={() => pdf(s)}>PDF</Bottone>
       {ruolo === "titolare" ? (
-        <Bottone taglia="m" className="!min-h-12 !px-2 !text-[13.5px]" icona={<Receipt size={19} />} onClick={() => fattura(s)} disabled={!!s.annullo}>
+        <Bottone taglia="m" className="!min-h-12 !px-2 !text-[14.5px]" icona={piccole ? undefined : <Receipt size={19} />} onClick={() => fattura(s)} disabled={!!s.annullo}>
           {s.fatturaId ? "Vedi fattura" : "Fattura"}
         </Bottone>
       ) : null}
@@ -51,16 +51,16 @@ export function Archivio({ scontrini, ultimo, chiudiUltimo }: { scontrini: Scont
   );
 
   return (
-    <div className="relative border-t border-[#d3cbb7] bg-carta-2">
+    <div className="relative border-t border-riga-forte bg-carta-2">
       <AnimatePresence>
         {ultimo && (
           <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ opacity: 0 }} className="border-b border-riga px-3 py-3" role="status">
             <div className="mb-2 flex items-baseline justify-between">
-              <p className="text-[13.5px]">
+              <p className="text-[14.5px]">
                 <span className="font-semibold text-verde">Incassato</span> · n. {ultimo.numero} · <span className="num font-semibold">{euro(ultimo.totale)}</span>
                 {ultimo.resto > 0 && <span className="text-grafite"> · resto <span className="num">{cifre(ultimo.resto)}</span></span>}
               </p>
-              <button onClick={chiudiUltimo} className="h-9 px-2 text-[12.5px] text-grafite hover:text-nero">Chiudi</button>
+              <button onClick={chiudiUltimo} className="h-9 px-2 text-[14px] text-grafite hover:text-nero">Chiudi</button>
             </div>
             {azioni(ultimo, true)}
           </motion.div>
@@ -68,8 +68,8 @@ export function Archivio({ scontrini, ultimo, chiudiUltimo }: { scontrini: Scont
       </AnimatePresence>
       <button onClick={() => setAperto(true)} className="flex min-h-[60px] w-full items-center justify-between gap-2 px-4 text-left hover:bg-carta-3" aria-haspopup="dialog">
         <span>
-          <span className="block text-[13.5px] font-semibold text-nero">Archivio di oggi</span>
-          <span className="text-[12.5px] text-grafite">{validi.length} scontrini{ruolo === "commessa" ? " tuoi" : ""}</span>
+          <span className="block text-[14.5px] font-semibold text-nero">Archivio di oggi</span>
+          <span className="text-[14px] text-grafite">{validi.length} scontrini{ruolo === "commessa" ? " tuoi" : ""}</span>
         </span>
         <span className="flex items-center gap-2">
           <span className="num text-[16px] font-semibold text-inchiostro">{euro(totale)}</span>
@@ -92,15 +92,15 @@ export function Archivio({ scontrini, ultimo, chiudiUltimo }: { scontrini: Scont
                   Annulla scontrino
                 </Bottone>
               )}
-              {sc.annullo && <p className="rounded-m bg-rosso-velo px-3 py-2 text-[13.5px] text-rosso-testo">Annullato alle {ora(sc.annullo.quando)}: {sc.annullo.motivo}. Approvato da {sc.annullo.approvatoDa}.</p>}
-              {sc.fatturaId && <p className="text-[13.5px] text-grafite">Da questo scontrino è stata fatta una fattura.</p>}
+              {sc.annullo && <p className="rounded-m bg-rosso-velo px-3 py-2 text-[14.5px] text-rosso-testo">Annullato alle {ora(sc.annullo.quando)}: {sc.annullo.motivo}. Approvato da {sc.annullo.approvatoDa}.</p>}
+              {sc.fatturaId && <p className="text-[14.5px] text-grafite">Da questo scontrino è stata fatta una fattura.</p>}
             </div>
           </div>
         ) : scontrini.length ? (
-          <ul className="registro -mx-1 pb-2">
+          <ul className="-mx-1 pb-2">
             {[...scontrini].reverse().map((s) => (
               <li key={s.id}>
-                <button onClick={() => setDettaglio(s.id)} className="grid h-11 w-full grid-cols-[48px_64px_1fr_auto] items-center gap-2 px-1 text-left text-[14px] hover:bg-carta-3">
+                <button onClick={() => setDettaglio(s.id)} className="grid h-11 w-full grid-cols-[48px_64px_1fr_auto] items-center gap-2 px-1 text-left text-[15px] hover:bg-carta-3">
                   <span className="num text-grafite">{s.numero}</span>
                   <span className="num">{ora(s.quando)}</span>
                   <span className="truncate text-grafite">{s.righe.map((r) => r.descrizione).join(", ")}</span>
@@ -110,7 +110,7 @@ export function Archivio({ scontrini, ultimo, chiudiUltimo }: { scontrini: Scont
             ))}
           </ul>
         ) : (
-          <p className="pb-3 text-[15px] text-grafite">Ancora nessuno scontrino oggi. Il primo cliente è il più importante.</p>
+          <p className="pb-3 text-[16px] text-grafite">Ancora nessuno scontrino oggi. Il primo cliente è il più importante.</p>
         )}
       </Modale>
 
@@ -157,22 +157,22 @@ function ModaleAnnullo({ s, chiudi, ruolo }: { s: Scontrino | null; chiudi: () =
     >
       {s && (
         <>
-          <p className="text-[15px]">
+          <p className="text-[16px]">
             Scontrino di <span className="num font-semibold">{euro(s.totale)}</span> delle {ora(s.quando)}. Verrà emesso un documento di annullo e la merce torna in scorta. L&apos;azione resta nel registro.
           </p>
           <fieldset className="mt-4">
-            <legend className="mb-2 text-[13px] font-medium">Motivo</legend>
+            <legend className="mb-2 text-[14px] font-medium">Motivo</legend>
             <div className="grid gap-2">
               {MOTIVI.map((m) => (
                 <label key={m} className={`flex min-h-12 items-center gap-3 rounded-m px-3 ring-1 ring-inset ${motivo === m ? "bg-inchiostro-velo ring-inchiostro" : "bg-bianco ring-riga"}`}>
-                  <input type="radio" name="motivo" checked={motivo === m} onChange={() => setMotivo(m)} className="h-5 w-5 accent-[#1D2E6B]" />
+                  <input type="radio" name="motivo" checked={motivo === m} onChange={() => setMotivo(m)} className="h-5 w-5 accent-[#1B2340]" />
                   {m}
                 </label>
               ))}
             </div>
           </fieldset>
           {ruolo === "commessa" && richiesta && (
-            <p className="mt-4 rounded-m bg-giallo-velo px-3 py-2.5 text-[14px] text-nero" role="status">
+            <p className="mt-4 rounded-m bg-giallo-velo px-3 py-2.5 text-[15px] text-nero" role="status">
               Richiesta inviata al titolare. In questa demo l&apos;approvazione arriva con il bottone qui sotto; nella versione reale arriva sul suo telefono.
             </p>
           )}

@@ -13,7 +13,7 @@ export default function Segui() {
       <div className="dentro grid gap-10 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-5">
           <h2 id="titolo-segui" className="t-espanso text-[clamp(46px,7vw,96px)]">
-            Segui la tua auto dal telefono
+            Segui la tua auto
           </h2>
           <p className="mt-5 max-w-[42ch] text-[18px] text-[#e9e6e0]">
             Con il numero di pratica e la targa vedi a che punto è il lavoro. Se troviamo altro, approvi le voci una per una: senza il tuo sì

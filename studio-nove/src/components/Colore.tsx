@@ -1,57 +1,40 @@
+"use client";
+
+import Image from "next/image";
 import { TECNICHE_ARTICOLO } from "@data/contenuti";
-import { Folio, Foto, Titolo } from "./Tipo";
+import { servizio } from "@data/servizi";
+import { componi } from "@/lib/agenda";
+import { durataTesto, useStato } from "./Stato";
 
-const MISURE: Record<string, [number, number]> = {
-  balayage: [1200, 801],
-  shatush: [1200, 798],
-  babylights: [380, 640],
-  pieno: [1200, 700],
-};
-
+/** Il servizio sul colore: quattro pagine, un fondale e una testa per tecnica. */
 export function Colore() {
+  const { apriCassetto } = useStato();
   return (
-    <section className="pagina colore" id="colore" aria-labelledby="titolo-colore">
-      <Folio rubrica="Colore" pagina={6} />
-      <header className="colore-apertura">
-        <p className="etichetta">Il servizio di questo numero</p>
-        <Titolo id="titolo-colore" className="titolo--xxl" parti={["Quattro modi di dire ", { em: "luce." }]} />
-        <p className="colore-sommario">
-          Balayage, shatush, babylights o colore pieno non sono mode: sono quattro risposte diverse a una domanda sola, cioè dove deve cadere la luce sui tuoi capelli.
-          Qui sotto le spieghiamo con una frase ciascuna. Il resto lo decidiamo allo specchio.
-        </p>
-      </header>
-
-      <div className="articolo">
-        {TECNICHE_ARTICOLO.map((t, i) => (
+    <section className="servizio" id="colore" aria-labelledby="titolo-colore">
+      <h2 id="titolo-colore" className="sr-only">
+        Quattro modi di fare il colore
+      </h2>
+      {TECNICHE_ARTICOLO.map((t) => {
+        const s = servizio(t.servizio);
+        return (
           <article className={`tecnica tecnica--${t.id}`} key={t.id} aria-labelledby={`tec-${t.id}`}>
-            <Foto
-              src={t.foto}
-              alt={t.alt}
-              w={MISURE[t.id][0]}
-              h={MISURE[t.id][1]}
-              className="tecnica-foto"
-              sizes={i === 0 || t.id === "pieno" ? "(max-width: 760px) 100vw, 58vw" : "(max-width: 760px) 100vw, 40vw"}
-              posizione={t.id === "shatush" ? "50% 60%" : undefined}
-            />
+            <h3 id={`tec-${t.id}`} className="tecnica-nome">
+              {t.nome}
+            </h3>
+            <Image className="tecnica-ritratto" src={t.foto} alt={t.alt} width={t.w} height={t.h} sizes="(max-width: 860px) 75vw, 560px" quality={70} />
             <div className="tecnica-testo">
-              <h3 id={`tec-${t.id}`} className="tecnica-nome">
-                {t.nome}
-              </h3>
               <p className="tecnica-frase">{t.frase}</p>
-              <p className="tecnica-tempo">
-                <span className="etichetta">In salone</span> {t.tempo}
+              <p className="tecnica-dati">
+                <strong>da {s.prezzo.corti} €</strong>
+                <span>da {durataTesto(componi([t.servizio], "corti").totale)}, posa compresa</span>
               </p>
+              <button className="link" onClick={() => apriCassetto({ servizi: [t.servizio] })}>
+                Prenota {t.id === "pieno" ? "il colore" : `il ${t.nome.toLowerCase()}`.replace("il babylights", "le babylights")}
+              </button>
             </div>
-            {t.id === "balayage" && (
-              <span className="adesivo adesivo--acido" aria-hidden="true">
-                senza
-                <br />
-                ammoniaca
-              </span>
-            )}
           </article>
-        ))}
-      </div>
+        );
+      })}
     </section>
   );
 }

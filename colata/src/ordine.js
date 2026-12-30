@@ -66,7 +66,7 @@ function doneHTML() {
       <p>Ti aspettiamo ${d.label.toLowerCase()} ${d.sub} tra le ${s.label.replace('–', ' e le ')}, in ${INFO.via}. Paghi al ritiro, anche con carta. Se tardi, la teniamo in freezer fino alla chiusura.</p>
       <div class="o-recap">${recap()}</div>
     </div>
-    <button class="btn btn-cream" type="button" id="oIcs">Aggiungi al calendario (.ics)</button>
+    <button class="btn" type="button" id="oIcs">Aggiungi al calendario (.ics)</button>
     <p class="note">Demo: nessun dato inviato. ${esc(ord.name)}, l'ordine resta solo in questo browser.</p>
   </div>`;
 }

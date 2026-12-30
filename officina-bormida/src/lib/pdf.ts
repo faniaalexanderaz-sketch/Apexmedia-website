@@ -80,7 +80,7 @@ export async function creaPdfPreventivo(p: Preventivo) {
   linea(M + 300, top, M + 300, top - 74, 1.2);
   linea(M, top - 74, W - M, top - 74, 1.2);
   testo("OFFICINA", M + 14, top - 32, 20, fExp);
-  testo("BORMIDA", M + 14, top - 54, 20, fExp);
+  testo("MORANDINI", M + 14, top - 54, 20, fExp);
   testo(`MECCANICA E GOMME · ALESSANDRIA · DAL ${OFFICINA.dal}`, M + 14, top - 67, 6.5, fCond);
 
   const xr = M + 314;

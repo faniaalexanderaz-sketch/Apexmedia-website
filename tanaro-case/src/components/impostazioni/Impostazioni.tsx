@@ -59,7 +59,7 @@ export function Impostazioni() {
       <p className="mt-1 text-carbone-2">Valgono per tutta l&apos;agenzia. Ogni modifica si può annullare dal messaggio in basso.</p>
 
       <section className="pannello mt-8 p-5" aria-labelledby="t-agenti">
-        <h2 id="t-agenti" className="serif text-xl">Agenti</h2>
+        <h2 id="t-agenti" className="display text-xl">Agenti</h2>
         <ul className="mt-3 divide-y divide-linea">
           {d.agenti.map((a) => {
             const contatti = getContacts(d).filter((c) => c.agenteId === a.id && isBuyer(c)).length;
@@ -68,7 +68,7 @@ export function Impostazioni() {
               <li key={a.id} className="flex items-center gap-3 py-3">
                 <AvatarAgente agente={a} size={40} />
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold">{a.nome} {a.cognome}{a.id === io && <span className="chip chip-petrolio ml-2">tu</span>}</p>
+                  <p className="font-semibold">{a.nome} {a.cognome}{a.id === io && <span className="chip chip-cobalto ml-2">tu</span>}</p>
                   <p className="text-sm text-carbone-2">{a.ruolo} · <span className="num">{a.telefono}</span></p>
                 </div>
                 <p className="hidden text-right text-sm text-carbone-2 sm:block"><span className="num">{contatti}</span> acquirenti · <span className="num">{tratt}</span> trattative</p>
@@ -81,25 +81,25 @@ export function Impostazioni() {
       </section>
 
       <section className="pannello mt-6 p-5" aria-labelledby="t-provv">
-        <h2 id="t-provv" className="serif text-xl">Provvigioni</h2>
+        <h2 id="t-provv" className="display text-xl">Provvigioni</h2>
         <div className="mt-2">
           <Numero label="Lato acquirente" aiuto="Percentuale sul prezzo di vendita" valore={imp.provvigioneAcquirente} min={0} max={6} unita="% + IVA" onCambia={(n) => set({ provvigioneAcquirente: n })} />
           <Numero label="Lato venditore" aiuto="Percentuale sul prezzo di vendita" valore={imp.provvigioneVenditore} min={0} max={6} unita="% + IVA" onCambia={(n) => set({ provvigioneVenditore: n })} />
           <Numero label="Affitti" aiuto="Mensilità di canone per parte" valore={imp.mensilitaAffitto} min={0} max={3} unita="mensilità" onCambia={(n) => set({ mensilitaAffitto: n })} />
           <Numero label="IVA" valore={imp.iva} min={0} max={30} passo={1} unita="%" onCambia={(n) => set({ iva: n })} />
         </div>
-        <p className="mt-3 rounded-[var(--radius-s)] bg-pietra px-3 py-2 text-sm text-carbone-2">
+        <p className="mt-3 rounded-[var(--radius-s)] bg-nebbia px-3 py-2 text-sm text-carbone-2">
           Esempio: su una vendita da <span className="num">{euro(esempio)}</span> l&apos;agenzia incassa <span className="num font-semibold text-carbone">{euro(provvigione(esempio, "vendita", imp))}</span> + IVA tra acquirente e venditore.
         </p>
       </section>
 
       <section className="pannello mt-6 p-5" aria-labelledby="t-pipe">
-        <h2 id="t-pipe" className="serif text-xl">Pipeline</h2>
+        <h2 id="t-pipe" className="display text-xl">Pipeline</h2>
         <Numero label="Trattativa ferma dopo" aiuto="Oltre questa soglia la card si colora d'ambra, al doppio di rosso" valore={imp.giorniFermaColonna} min={3} max={60} passo={1} unita="giorni" onCambia={(n) => set({ giorniFermaColonna: n })} />
       </section>
 
       <section className="pannello mt-6 p-5" aria-labelledby="t-fonti">
-        <h2 id="t-fonti" className="serif text-xl">Fonti dei contatti</h2>
+        <h2 id="t-fonti" className="display text-xl">Fonti dei contatti</h2>
         <p className="mt-1 text-sm text-carbone-2">Le fonti spente non compaiono quando inserisci un contatto nuovo. I contatti già registrati restano.</p>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {FONTI.map((f: Fonte) => {
@@ -108,7 +108,7 @@ export function Impostazioni() {
             return (
               <li key={f}>
                 <label className="flex cursor-pointer items-center gap-3 rounded-[var(--radius-s)] border border-linea px-3 py-2.5 hover:border-linea-forte">
-                  <input type="checkbox" className="h-4 w-4 accent-[var(--color-petrolio)]" checked={attiva} onChange={() => {
+                  <input type="checkbox" className="h-4 w-4 accent-[var(--color-cobalto)]" checked={attiva} onChange={() => {
                     if (attiva && imp.fontiAttive.length === 1) { toast("Serve almeno una fonte attiva", "errore"); return; }
                     set({ fontiAttive: attiva ? imp.fontiAttive.filter((x) => x !== f) : [...imp.fontiAttive, f] });
                     toastAnnulla(`${f} ${attiva ? "spenta" : "attivata"}`);
@@ -123,7 +123,7 @@ export function Impostazioni() {
       </section>
 
       <section className="mt-6 rounded-[var(--radius-m)] border border-no/40 p-5" aria-labelledby="t-reset">
-        <h2 id="t-reset" className="serif text-xl">Reset demo</h2>
+        <h2 id="t-reset" className="display text-xl">Reset demo</h2>
         <p className="mt-1 text-sm text-carbone-2">Cancella tutto quello che hai fatto in questo browser e ricarica i dati di partenza: 40 immobili, 120 contatti, 30 trattative.</p>
         <button className="btn btn-pericolo mt-3" onClick={() => setReset(true)}><RotateCcw size={16} /> Ripristina i dati di partenza</button>
       </section>

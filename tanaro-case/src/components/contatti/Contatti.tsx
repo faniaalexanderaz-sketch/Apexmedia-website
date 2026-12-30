@@ -2,6 +2,7 @@
 
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { Bookmark, ListFilter, Plus, Search, Trash2, X } from "lucide-react";
+import Image from "next/image";
 import { useMemo, useRef, useState } from "react";
 import { AvatarAgente, AvatarContatto } from "@/components/ui/Avatar";
 import { Conferma, Finestra } from "@/components/ui/Finestra";
@@ -48,7 +49,7 @@ export function Contatti() {
       .sort((a, b) => (a.creatoIl < b.creatoIl ? 1 : -1));
   }, [d.contatti, q, f]);
 
-  const v = useVirtualizer({ count: lista.length, getScrollElement: () => scroller.current, estimateSize: () => 64, overscan: 8 });
+  const v = useVirtualizer({ count: lista.length, getScrollElement: () => scroller.current, estimateSize: () => 68, overscan: 8 });
   const filtriAttivi = Object.entries(f).filter(([k, val]) => val !== BASE[k as keyof Filtro]).length;
   const tuttiSelezionati = lista.length > 0 && lista.every((c) => sel.has(c.id));
   const ids = [...sel];
@@ -87,14 +88,14 @@ export function Contatti() {
   );
 
   return (
-    <div className="flex h-[calc(100dvh-57px-76px-env(safe-area-inset-bottom))] flex-col md:h-dvh">
+    <div className="flex h-[calc(100dvh-61px-63px-env(safe-area-inset-bottom))] flex-col md:h-dvh">
       <div className="px-4 pb-3 pt-6 sm:px-6 lg:px-8 lg:pt-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="titolo-pagina">Contatti</h1>
             <p className="num mt-1 text-carbone-2">{lista.length === d.contatti.length ? `${numero(lista.length)} persone in archivio` : `${numero(lista.length)} di ${numero(d.contatti.length)}`}</p>
           </div>
-          <button className="btn btn-azione" onClick={nuovo}><Plus size={16} /> Nuovo contatto <span className="kbd hidden bg-albicocca-chiaro sm:inline-flex">N</span></button>
+          <button className="btn btn-azione" onClick={nuovo}><Plus size={16} /> Nuovo contatto <span className="kbd hidden sm:inline-flex">N</span></button>
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <label className="relative min-w-0 flex-1 sm:max-w-sm">
@@ -107,11 +108,11 @@ export function Contatti() {
         {mostraFiltri && <div className="mt-2 sm:hidden">{Selettori}</div>}
         {d.filtri.length > 0 && (
           <div className="mt-3 flex flex-wrap items-center gap-1.5" aria-label="Filtri salvati">
-            <span className="etichetta mr-1">Salvati</span>
+            <span className="mr-1 text-sm font-semibold text-carbone-2">Filtri salvati:</span>
             {d.filtri.map((x) => (
-              <span key={x.id} className={`inline-flex items-center rounded-full ring-1 ${filtroAttivo === x.id ? "bg-petrolio text-white ring-petrolio" : "bg-carta ring-linea-forte"}`}>
-                <button className="min-h-8 pl-3 pr-2 text-[0.82rem] font-semibold" onClick={() => (filtroAttivo === x.id ? (setF(BASE), setFiltroAttivo(null)) : applica(x))} aria-pressed={filtroAttivo === x.id}>{x.nome}</button>
-                <button className="grid h-8 w-7 place-items-center rounded-full opacity-60 hover:opacity-100" aria-label={`Elimina il filtro ${x.nome}`} onClick={() => { deleteFilter(x.id); if (filtroAttivo === x.id) { setF(BASE); setFiltroAttivo(null); } toastAnnulla(`Filtro "${x.nome}" eliminato`); }}><X size={13} /></button>
+              <span key={x.id} className={`inline-flex items-center rounded-[var(--radius-s)] ring-1 ${filtroAttivo === x.id ? "bg-carbone text-white ring-carbone" : "bg-bianco ring-linea-forte"}`}>
+                <button className="min-h-10 pl-3 pr-2 text-[0.875rem] font-semibold" onClick={() => (filtroAttivo === x.id ? (setF(BASE), setFiltroAttivo(null)) : applica(x))} aria-pressed={filtroAttivo === x.id}>{x.nome}</button>
+                <button className="grid h-10 w-9 place-items-center rounded-[var(--radius-s)] opacity-70 hover:opacity-100" aria-label={`Elimina il filtro ${x.nome}`} onClick={() => { deleteFilter(x.id); if (filtroAttivo === x.id) { setF(BASE); setFiltroAttivo(null); } toastAnnulla(`Filtro "${x.nome}" eliminato`); }}><X size={15} /></button>
               </span>
             ))}
           </div>
@@ -119,30 +120,31 @@ export function Contatti() {
       </div>
 
       {sel.size > 0 && (
-        <div className="mx-4 mb-2 flex flex-wrap items-center gap-2 rounded-[var(--radius-m)] bg-carbone px-3 py-2 text-carta sm:mx-6 lg:mx-8" role="region" aria-label="Azioni sui selezionati">
+        <div className="mx-4 mb-2 flex flex-wrap items-center gap-2 rounded-[var(--radius-m)] bg-carbone px-3 py-2 text-bianco sm:mx-6 lg:mx-8" role="region" aria-label="Azioni sui selezionati">
           <span className="num mr-1 text-sm font-semibold">{sel.size} selezionati</span>
-          <select aria-label="Assegna a" className="campo w-auto border-0 bg-white/10 text-carta" value="" onChange={(e) => { assignContacts(ids, e.target.value as IdAgente); toastAnnulla(`${ids.length} contatti assegnati a ${getAgent(d, e.target.value as IdAgente).nome}`); setSel(new Set()); }}>
+          <select aria-label="Assegna a" className="campo w-auto border-0 bg-white/10 text-bianco" value="" onChange={(e) => { assignContacts(ids, e.target.value as IdAgente); toastAnnulla(`${ids.length} contatti assegnati a ${getAgent(d, e.target.value as IdAgente).nome}`); setSel(new Set()); }}>
             <option value="" disabled>Assegna a…</option>{d.agenti.map((a) => <option key={a.id} value={a.id} className="text-carbone">{a.nome} {a.cognome}</option>)}
           </select>
-          <select aria-label="Cambia stato" className="campo w-auto border-0 bg-white/10 text-carta" value="" onChange={(e) => { setContactsStatus(ids, e.target.value as StatoContatto); toastAnnulla(`${ids.length} contatti in stato "${STATO_NOME[e.target.value as StatoContatto]}"`); setSel(new Set()); }}>
+          <select aria-label="Cambia stato" className="campo w-auto border-0 bg-white/10 text-bianco" value="" onChange={(e) => { setContactsStatus(ids, e.target.value as StatoContatto); toastAnnulla(`${ids.length} contatti in stato "${STATO_NOME[e.target.value as StatoContatto]}"`); setSel(new Set()); }}>
             <option value="" disabled>Cambia stato…</option>{Object.entries(STATO_NOME).map(([k, n]) => <option key={k} value={k} className="text-carbone">{n}</option>)}
           </select>
-          <button className="btn btn-s text-albicocca hover:bg-white/10" onClick={() => setElimina(true)}><Trash2 size={15} /> Elimina</button>
+          <button className="btn btn-s text-[#FFB4AE] hover:bg-white/10" onClick={() => setElimina(true)}><Trash2 size={15} /> Elimina</button>
           <button className="btn btn-s ml-auto hover:bg-white/10" onClick={() => setSel(new Set())}>Deseleziona</button>
         </div>
       )}
 
-      <div className="mx-4 mb-4 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[var(--radius-m)] border border-linea bg-carta sm:mx-6 lg:mx-8">
-        <div role="row" className="hidden grid-cols-[44px_minmax(200px,1.4fr)_110px_minmax(160px,1.2fr)_96px_120px_80px_130px] items-center gap-3 border-b border-linea bg-pietra/50 px-3 py-2 text-[0.78rem] font-semibold text-carbone-3 lg:grid">
-          <span><input type="checkbox" className="h-4 w-4 accent-[var(--color-petrolio)]" aria-label="Seleziona tutti i contatti filtrati" checked={tuttiSelezionati} onChange={() => setSel(tuttiSelezionati ? new Set() : new Set(lista.map((c) => c.id)))} /></span>
+      <div className="mx-4 mb-4 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[var(--radius-m)] border border-linea bg-bianco sm:mx-6 lg:mx-8">
+        <div role="row" className="hidden grid-cols-[44px_minmax(200px,1.4fr)_110px_minmax(160px,1.2fr)_96px_120px_80px_130px] items-center gap-3 border-b border-linea-forte bg-nebbia px-3 py-2.5 text-xs font-semibold text-carbone-2 lg:grid">
+          <span><input type="checkbox" className="h-5 w-5 accent-[var(--color-cobalto)]" aria-label="Seleziona tutti i contatti filtrati" checked={tuttiSelezionati} onChange={() => setSel(tuttiSelezionati ? new Set() : new Set(lista.map((c) => c.id)))} /></span>
           <span>Nome</span><span>Tipo</span><span>Cerca / immobile</span><span>Stato</span><span>Fonte</span><span>Agente</span><span>Prossima azione</span>
         </div>
         {lista.length === 0 ? (
           <div className="grid flex-1 place-items-center p-8 text-center">
             <div>
-              <p className="font-semibold">Nessun contatto con questi filtri.</p>
+              <Image src="/ritagli/mazzo.webp" alt="" width={1000} height={769} unoptimized className="ombra-ritaglio mx-auto mb-4 h-auto w-32" />
+              <p className="display text-xl">Nessun contatto con questi filtri.</p>
               <p className="mt-1 text-sm text-carbone-2">Togli un filtro o cerca per numero di telefono. Se è una persona nuova, aggiungila.</p>
-              <div className="mt-4 flex justify-center gap-2"><button className="btn btn-linea" onClick={() => { setF(BASE); setQ(""); setFiltroAttivo(null); }}>Azzera filtri</button><button className="btn btn-azione" onClick={nuovo}>Nuovo contatto</button></div>
+              <div className="mt-4 flex justify-center gap-2"><button className="btn btn-linea" onClick={() => { setF(BASE); setQ(""); setFiltroAttivo(null); }}>Azzera filtri</button></div>
             </div>
           </div>
         ) : (
@@ -161,13 +163,13 @@ export function Contatti() {
                     aria-rowindex={r.index + 1}
                     data-index={r.index}
                     ref={v.measureElement}
-                    className={`absolute inset-x-0 grid grid-cols-[36px_1fr_auto] items-center gap-x-3 gap-y-1 border-b border-linea/70 px-3 py-2.5 lg:grid-cols-[44px_minmax(200px,1.4fr)_110px_minmax(160px,1.2fr)_96px_120px_80px_130px] ${sel.has(c.id) ? "bg-petrolio-velo/60" : "hover:bg-pietra/40"}`}
+                    className={`absolute inset-x-0 grid grid-cols-[36px_1fr_auto] items-center gap-x-3 gap-y-1 border-b border-linea px-3 py-2.5 lg:grid-cols-[44px_minmax(200px,1.4fr)_110px_minmax(160px,1.2fr)_96px_120px_80px_130px] ${sel.has(c.id) ? "bg-cobalto-velo" : "hover:bg-nebbia"}`}
                     style={{ transform: `translateY(${r.start}px)` }}
                   >
-                    <span role="cell" className="row-span-2 lg:row-span-1"><input type="checkbox" className="h-4 w-4 accent-[var(--color-petrolio)]" aria-label={`Seleziona ${nomeCompleto(c)}`} checked={sel.has(c.id)} onChange={() => toggle(c.id)} /></span>
+                    <span role="cell" className="row-span-2 lg:row-span-1"><input type="checkbox" className="h-5 w-5 accent-[var(--color-cobalto)]" aria-label={`Seleziona ${nomeCompleto(c)}`} checked={sel.has(c.id)} onChange={() => toggle(c.id)} /></span>
                     <button role="cell" className="flex min-w-0 items-center gap-2.5 text-left" onClick={() => apriContatto(c.id)}>
-                      <AvatarContatto nome={c.nome} cognome={c.cognome} size={32} />
-                      <span className="min-w-0"><span className="block truncate font-semibold hover:text-petrolio">{nomeCompleto(c)}</span><span className="num block truncate text-[0.82rem] text-carbone-3">{c.telefono}</span></span>
+                      <AvatarContatto nome={c.nome} cognome={c.cognome} size={36} />
+                      <span className="min-w-0"><span className="block truncate font-semibold hover:underline">{nomeCompleto(c)}</span><span className="num block truncate text-[0.875rem] text-carbone-2">{c.telefono}</span></span>
                     </button>
                     <span role="cell" className="text-sm text-carbone-2 max-lg:hidden">{TIPO_NOME[c.tipo]}</span>
                     <span role="cell" className="num col-start-2 min-w-0 truncate text-sm text-carbone-2 lg:col-start-auto">
@@ -176,7 +178,7 @@ export function Contatti() {
                     </span>
                     <span role="cell" className="col-start-3 row-start-1 lg:col-start-auto lg:row-start-auto"><span className={`chip ${STATO_CHIP[c.stato]}`}>{STATO_NOME[c.stato]}</span></span>
                     <span role="cell" className="text-sm text-carbone-2 max-lg:hidden">{c.fonte}</span>
-                    <span role="cell" className="flex items-center gap-1.5 text-sm max-lg:hidden"><AvatarAgente agente={a} size={22} /> {a.nome}</span>
+                    <span role="cell" className="flex items-center gap-1.5 text-sm max-lg:hidden"><AvatarAgente agente={a} size={24} /> {a.nome}</span>
                     <span role="cell" className={`num text-sm max-lg:col-start-3 max-lg:row-start-2 max-lg:text-right ${ritardo ? "font-semibold text-no-testo" : "text-carbone-2"}`}>{pa ? relativo(pa.data) : <span className="text-carbone-3">—</span>}</span>
                   </div>
                 );

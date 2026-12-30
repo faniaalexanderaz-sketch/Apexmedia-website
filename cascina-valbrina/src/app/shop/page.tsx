@@ -1,8 +1,8 @@
-import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { VINI } from "@data/vini";
+import { VINI_IN_ORDINE } from "@data/vini";
 import { PARCELLE } from "@data/parcelle";
+import { CASSA, SPEDIZIONE } from "@data/spedizioni";
 import { Bottiglia } from "@/components/Bottiglia";
 import { AggiungiVino } from "@/components/shop/AggiungiVino";
 import { ComponiCassa } from "@/components/shop/ComponiCassa";
@@ -16,53 +16,51 @@ export const metadata: Metadata = {
 export default function Shop() {
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-inchiostro text-carta">
-        <Image src="/foto/scaffale.jpg" alt="" fill priority sizes="100vw" quality={72} className="-z-10 object-cover opacity-70" />
-        <span className="absolute inset-0 -z-10 bg-gradient-to-r from-inchiostro/85 via-inchiostro/45 to-transparent" aria-hidden />
-        <div className="contenitore pt-[calc(var(--header)+5rem)] pb-14 md:pb-20">
-          <p className="occhiello text-oro">Shop</p>
-          <h1 className="titolo t-xl mt-5 max-w-[14ch]">
-            Dalla cantina <span className="corsivo text-tufo">a casa tua.</span>
-          </h1>
-          <ul className="mt-8 flex flex-wrap gap-2 text-[0.9375rem]">
-            {["Spedizione 12 €, gratis da 90 €", "Consegna in 2–3 giorni", "Ritiro in cantina gratis", "Cassa da 6: −10%"].map((t) => (
-              <li key={t} className="rounded-full border border-carta/35 bg-inchiostro/40 px-4 py-2">
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section className="contenitore pt-[calc(var(--header)+2.5rem)] lg:pt-[calc(var(--header)+4rem)]">
+        <h1 className="titolo t-xxl">I sei vini</h1>
+        <p className="lead mt-5 max-w-[44rem]">
+          Spedizione {euro(SPEDIZIONE.costo, false)}, gratis da {euro(SPEDIZIONE.gratisDa, false)}. Consegna in 2 o 3 giorni in tutta Italia, oppure ritiro gratis in cantina.{" "}
+          <a href="#cassa" className="link font-medium text-inchiostro">
+            Cassa da {CASSA.posti}: {CASSA.sconto}% in meno
+          </a>
+          .
+        </p>
       </section>
 
-      <section aria-label="I vini" className="contenitore pt-10">
+      <section aria-label="I vini" className="contenitore pt-10 lg:pt-14">
         <ul className="border-t border-inchiostro">
-          {VINI.map((v) => {
+          {VINI_IN_ORDINE.map((v) => {
             const vigne = v.parcelle.map((id) => PARCELLE.find((p) => p.id === id)!.nome).join(" e ");
             return (
-              <li key={v.slug} className="ruota grid gap-6 border-b border-[var(--linea-forte)] py-10 md:grid-cols-[12rem_1fr_auto] md:items-center md:gap-10">
+              <li key={v.slug} className="grid grid-cols-[6.5rem_1fr] gap-x-5 gap-y-5 border-b border-[var(--linea-forte)] pt-12 pb-7 md:grid-cols-[10rem_1fr_auto] md:items-center md:gap-x-10 md:pt-14 md:pb-9">
                 <Link
                   href={`/vini/${v.slug}`}
                   id={`bott-${v.slug}`}
-                  className="group relative flex aspect-[16/10] items-end justify-center overflow-hidden rounded-[4px] bg-inchiostro pb-4 md:aspect-[4/5]"
+                  className="alza relative block h-44 self-start md:h-52 md:self-center"
+                  style={{ background: v.tinta }}
                   aria-label={`Scheda di ${v.breve}`}
                 >
-                  <Image src={v.foto} alt="" fill sizes="(min-width: 768px) 12rem, 100vw" quality={60} className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <Bottiglia vino={v} id="shop" className="relative h-40 w-auto drop-shadow-[0_12px_14px_rgb(0_0_0/0.45)] md:h-48" />
+                  {/* la bottiglia esce dal riquadro colorato, sopra e sotto */}
+                  <span className="absolute -top-8 -bottom-4 left-1/2 block -translate-x-1/2">
+                    <Bottiglia vino={v} decorativa />
+                  </span>
                 </Link>
-                <div>
+                <div className="min-w-0">
                   <h2 className="titolo t-l">
-                    <Link href={`/vini/${v.slug}`} className="no-underline hover:text-rosso">
-                      {v.breve} <span className="annata text-rosso">{v.annata}</span>
+                    <Link href={`/vini/${v.slug}`} className="no-underline hover:underline">
+                      {v.breve}
                     </Link>
                   </h2>
-                  <p className="mt-1 text-[0.9375rem] text-inchiostro-2">
-                    {v.nome} {v.denominazione} · {v.vitigno} · {v.gradazione}
+                  <p className="num mt-2 text-[0.9375rem] text-inchiostro-2">
+                    {v.annata} · {v.denominazione} · {v.gradazione}
                   </p>
                   <p className="mt-3 max-w-[38rem]">{v.riga}</p>
-                  <p className="matita mt-2">dalla vigna {vigne}</p>
+                  <p className="mt-2 text-[0.875rem] text-matita max-md:hidden">
+                    {v.vitigno}, dalla vigna {vigne}.
+                  </p>
                 </div>
-                <div className="md:text-right">
-                  <p className="num font-[family-name:var(--f-titolo)] text-[2rem] leading-none">{euro(v.prezzo)}</p>
+                <div className="col-span-2 md:col-span-1 md:text-right">
+                  <p className="num text-[1.75rem] leading-none font-medium md:text-[2rem]">{euro(v.prezzo)}</p>
                   <p className="mt-1 mb-4 text-[0.8125rem] text-inchiostro-2">bottiglia da 0,75 l</p>
                   <AggiungiVino slug={v.slug} origine={`bott-${v.slug}`} />
                 </div>
@@ -74,12 +72,11 @@ export default function Shop() {
 
       <section id="cassa" aria-labelledby="cassa-titolo" className="sezione">
         <div className="contenitore">
-          <p className="occhiello text-rosso">Componi la tua cassa da 6</p>
-          <h2 id="cassa-titolo" className="titolo t-xl mt-5 max-w-[16ch]">
-            Sei posti, <span className="corsivo">10% in meno.</span>
+          <h2 id="cassa-titolo" className="titolo t-xl">
+            Cassa da {CASSA.posti}, {CASSA.sconto}% in meno
           </h2>
           <p className="lead mt-5 max-w-[36rem]">Tocca le bottiglie (o trascinale) per riempire la cassa. Lo sconto parte quando sono sei.</p>
-          <div className="mt-14">
+          <div className="mt-12">
             <ComponiCassa />
           </div>
         </div>

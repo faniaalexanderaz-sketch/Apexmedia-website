@@ -1,37 +1,38 @@
 @import "tailwindcss";
 
-/* ============ Token di Banco: "bottega precisa" ============
-   Carta, inchiostro, timbri. Un solo set di token per cassa, fatture e conti. */
+/* ============ Token di Banco: "il banco dall'alto" ============
+   Fondo bianco, inchiostro, rosso affettatrice solo per le azioni, giallo cartellino.
+   Un solo set di token per ingresso, cassa, fatture e conti. */
 @theme {
-  --color-carta: #fbf8f1;
-  --color-carta-2: #f4efe3; /* pannelli */
-  --color-carta-3: #ebe4d3; /* tasti, campi pieni */
-  --color-bianco: #fffdf8; /* foglio A4, scontrino */
-  --color-riga: #e2dac6; /* filetti da registro */
-  --color-riga-forte: #c9bfa6;
-  --color-inchiostro: #1d2e6b; /* colore guida */
-  --color-inchiostro-scuro: #16214d;
-  --color-inchiostro-velo: #e3e7f3;
-  --color-nero: #191d2b; /* testo principale */
-  --color-grafite: #55544e; /* testo secondario: 7:1 su carta */
+  --color-carta: #ffffff;
+  --color-carta-2: #f3f3ef; /* pannelli */
+  --color-carta-3: #e8e8e2; /* tasti, campi pieni */
+  --color-bianco: #ffffff; /* foglio A4, scontrino */
+  --color-riga: #dededa; /* filetti da registro */
+  --color-riga-forte: #b4b5b0;
+  --color-inchiostro: #1b2340; /* colore guida */
+  --color-inchiostro-scuro: #10162b;
+  --color-inchiostro-velo: #e6e9f2;
+  --color-nero: #171a26; /* testo principale */
+  --color-grafite: #55575f; /* testo secondario: 7:1 su carta */
   --color-matita: #8a8a85; /* filetti e segni, mai testo piccolo */
   --color-verde: #2f7a55;
   --color-verde-velo: #e2efe6;
-  --color-bordeaux: #7a1f2b;
-  --color-bordeaux-scuro: #5f1620;
-  --color-bordeaux-velo: #f3e2e3;
-  --color-rosso: #d2402f;
-  --color-rosso-testo: #b3311f; /* rosso usabile per testo piccolo su carta (5,3:1) */
-  --color-rosso-velo: #fbe6e1;
+  --color-bordeaux: #c4122f;
+  --color-bordeaux-scuro: #9e0c24;
+  --color-bordeaux-velo: #fbe5e8;
+  --color-rosso: #b3261e;
+  --color-rosso-testo: #a01f18; /* errori e ritardi, sempre con una parola accanto */
+  --color-rosso-velo: #fbe9e6;
   --color-giallo: #f7e37a;
   --color-giallo-velo: #fbf2c2;
 
-  --font-sans: var(--f-spline), system-ui, sans-serif;
+  --font-sans: var(--f-figtree), system-ui, sans-serif;
   --font-mono: var(--f-mono), ui-monospace, monospace;
 
-  --radius-s: 4px;
-  --radius-m: 8px;
-  --radius-l: 14px;
+  --radius-s: 3px;
+  --radius-m: 6px;
+  --radius-l: 8px;
 
   --ease-scatto: cubic-bezier(0.2, 0.8, 0.1, 1);
 
@@ -54,10 +55,9 @@
     background: var(--color-carta);
     color: var(--color-nero);
     font-family: var(--font-sans);
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-    font-feature-settings: "ss01";
   }
   ::selection { background: var(--color-giallo); color: var(--color-nero); }
   :focus-visible { outline: 2.5px solid var(--color-inchiostro); outline-offset: 2px; border-radius: 4px; }
@@ -70,20 +70,48 @@
   .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
   .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
-  /* Etichetta da registro: maiuscoletto mono, spaziata. */
-  .occhiello { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-grafite); }
+  /* Nome di un dato: minuscolo, leggibile, sopra la cifra. */
+  .occhiello { font-size: 14px; font-weight: 500; color: var(--color-grafite); }
 
-  /* Righe da registro sottilissime dietro le tabelle. */
-  .registro {
-    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 43px, var(--color-riga) 43px, var(--color-riga) 44px);
+  /* ---- Ingresso: il tagliere visto dall'alto ---- */
+  .tagliere { position: relative; isolation: isolate; min-height: 100dvh; overflow: hidden; background: #fff; }
+  .cibo { position: absolute; z-index: -1; height: auto; max-width: none; pointer-events: none; user-select: none; }
+  .cartellino {
+    position: absolute; z-index: 0; padding: 7px 12px 8px; background: var(--color-giallo); color: var(--color-nero);
+    font-size: 14px; font-weight: 600; line-height: 1.15; white-space: nowrap; box-shadow: 0 2px 0 rgb(23 26 38 / 0.16), 0 8px 14px -8px rgb(23 26 38 / 0.5);
   }
+  .cartellino b { display: block; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 
-  /* Doppio filetto rosso del margine, come sui registri contabili. */
-  .margine-registro { position: relative; }
-  .margine-registro::after {
-    content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 5px;
-    border-left: 1px solid rgb(122 31 43 / 0.55); border-right: 1px solid rgb(122 31 43 / 0.55);
-    pointer-events: none;
+  .ingresso { position: relative; display: flex; min-height: 100dvh; max-width: 640px; flex-direction: column; padding: 20px 20px 0; }
+  .ingresso h1 { margin-top: 30px; max-width: 8.2ch; font-size: clamp(50px, 14.6vw, 72px); font-weight: 800; line-height: 0.92; letter-spacing: -0.05em; color: var(--color-inchiostro); }
+  .ingresso-testo { margin-top: 16px; max-width: 32ch; font-size: 17px; line-height: 1.4; }
+  .ingresso-tasti { display: grid; gap: 10px; margin-top: 20px; max-width: 420px; }
+  .ingresso-avviso { margin-top: 14px; max-width: 42ch; font-size: 14px; line-height: 1.4; }
+  .cibo-mortadella { width: 250px; top: -62px; right: -112px; transform: rotate(18deg); }
+  .cibo-olive { width: 128px; bottom: 156px; right: -34px; }
+  .cibo-erborinato { width: 158px; bottom: -44px; left: 40%; transform: rotate(20deg); }
+  .cibo-grana { width: 236px; bottom: -66px; right: -76px; transform: rotate(-14deg); }
+  .cibo-crudo { width: 330px; bottom: -46px; left: -120px; transform: rotate(-12deg); }
+  .cart-crudo { bottom: 26px; left: 20px; transform: rotate(-3deg); }
+  .cart-mortadella, .cart-grana { display: none; }
+
+  @media (min-width: 900px) {
+    .ingresso { max-width: none; justify-content: center; padding: 96px 5vw 40px; }
+    .ingresso > :first-child { position: absolute; top: 32px; left: 5vw; }
+    .ingresso h1 { margin-top: 0; font-size: min(9.4vw, 17.4vh); line-height: 0.88; }
+    .ingresso-testo { margin-top: 28px; font-size: 20px; }
+    .ingresso-tasti { margin-top: 26px; width: 420px; }
+    .ingresso-avviso { max-width: 52ch; }
+    .cibo-mortadella { width: 34vw; top: -7vw; right: 17vw; transform: rotate(8deg); }
+    .cibo-olive { width: 17vw; top: 4vw; right: -3.5vw; }
+    .cibo-crudo { width: 47vw; top: 50%; right: -8vw; transform: translateY(-46%) rotate(-6deg); left: auto; bottom: auto; }
+    .cibo-grana { width: 25vw; bottom: -5vw; right: 1vw; }
+    .cibo-erborinato { width: 17vw; bottom: -4.5vw; right: 27vw; left: auto; transform: rotate(-24deg); }
+      .cartellino { font-size: 16px; padding: 9px 15px 10px; }
+    .cartellino b { font-size: 30px; }
+    .cart-crudo { top: 53%; right: 9vw; bottom: auto; left: auto; transform: rotate(3deg); }
+    .cart-mortadella { display: block; top: 5vw; right: 30vw; transform: rotate(-4deg); }
+    .cart-grana { display: block; bottom: 4vw; right: 14vw; transform: rotate(-2deg); }
   }
 
   /* Evidenziatore giallo: si disegna da sinistra a destra dietro le parole chiave e le cifre importanti. */
