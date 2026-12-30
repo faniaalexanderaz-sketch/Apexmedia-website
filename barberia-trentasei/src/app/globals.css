@@ -9,6 +9,13 @@
    Si anima solo transform e opacity. Lo stato di partenza nel CSS è quello finale.
    ============================================================ */
 
+/* Riserva stretta: se Anybody tarda o non arriva, i titoli restano dentro il foglio invece di uscirne. */
+@font-face {
+  font-family: "Riserva Stretta";
+  src: local("Arial Narrow Bold"), local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Roboto Bold"), local("Roboto-Bold"), local("Helvetica Neue Bold"), local("HelveticaNeue-Bold");
+  size-adjust: 50%;
+}
+
 :root {
   --carta: #e8e0cc;
   --carta-chiara: #f4eedf;
@@ -16,7 +23,7 @@
   --ink-2: #4a463d;
   --rosso: #e0301e;
   --m: 14px;
-  --f-t: var(--f-titoli), "Arial Narrow", Impact, sans-serif;
+  --f-t: var(--f-titoli), "Riserva Stretta", "Arial Narrow", Impact, sans-serif;
   --f-b: var(--f-testo), "Franklin Gothic Medium", system-ui, sans-serif;
   --colpo: cubic-bezier(0.16, 0.9, 0.3, 1);
 }
