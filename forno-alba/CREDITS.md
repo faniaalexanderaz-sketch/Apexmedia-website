@@ -13,3 +13,18 @@ immagini 2×2 su fondo trasparente.
 | mani | Close-up of a baker's floured forearms and hands shaping sourdough on a worn bench, flour dust in a warm lamp beam, dark background, no face. |
 | pala | Long worn wooden peel pulling three dark-crusted loaves out of a glowing wood-fired oven, sparks, dawn. |
 | sacco | Open old jute flour sack with a metal scoop, flour spilled on a wooden floor, morning side light, plain sack without print. |
+
+## Ritagli grandi (30/12/2026)
+
+Higgsfield, sei generazioni; sfondo tolto in locale (rembg birefnet-general) con ombra ricostruita. File `t-*` e `crosta*`.
+
+| File | Soggetto chiesto |
+|---|---|
+| t-pagnotta | Rustic sourdough loaf, dark blistered crust, low three-quarter angle, plain light grey background |
+| t-fette | Three slices of rustic sourdough fanned out, from above |
+| t-filone | Long rustic loaf with diagonal cuts, from above |
+| t-focaccia, t-focaccia-v | Very long rectangular focaccia slab with rosemary and coarse salt, from above |
+| t-grissini | Loose bundle of hand-stretched breadsticks, from above |
+| crosta | Extreme macro of a sourdough crust, daylight from the left |
+
+Font Vollkorn (SIL OFL), Commissioner (SIL OFL).

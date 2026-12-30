@@ -1,27 +1,17 @@
-// Forno Alba: la pagina è una giornata del forno. Lo scroll è un orologio.
+// Forno Alba: la pagina va dall'alba (7:00) all'alba dopo. Lo scroll è un orologio, il colore è il cielo di quell'ora.
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
-import { ORE, FINE_GIORNATA, GIORNI } from './data.js';
-import { montaScene, aggiornaStato } from './scene.js';
-import { creaCielo } from './cielo.js';
+import { ORE, GIORNI } from './data.js';
+import { aggiornaVivi } from './scene.js';
 import { farinaSu, soffia } from './farina.js';
 import { creaPreordine, trappola } from './preordine.js';
-import { adessoRoma, cosaInForno, oraTesto, giorniRitiro, minutiAllaScadenza, due } from './tempo.js';
+import { adessoRoma, cosaAdesso, giorniRitiro, minutiAllaScadenza, due } from './tempo.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const piccolo = matchMedia('(max-width: 760px)').matches || (navigator.hardwareConcurrency || 8) <= 4;
 const $ = (s, r = document) => r.querySelector(s);
-
-// --- scene
-const giornata = $('#giornata');
-montaScene(giornata);
-const sezioni = [...giornata.querySelectorAll('.ora')];
-
-// --- cielo
-const cielo = creaCielo({ canvas: $('#cieloCv'), fallback: $('#cieloFb'), foto: ORE.map((o) => o.foto), piccolo, ridotto });
+const sezioni = [...document.querySelectorAll('.ora')];
 
 // --- orologio a tamburi
 const cifre = $('#cifre');
@@ -30,16 +20,12 @@ cifre.innerHTML = [0, 1, ':', 2, 3].map((k) => k === ':' ? '<span class="due-pun
 const tamburi = [...cifre.querySelectorAll('.tamburo-in')];
 const giri = tamburi.map(() => ({ d: 0, rot: 0 }));
 tamburi.forEach((t) => { t.style.transform = 'translateZ(-1.69em) rotateX(0deg)'; });
-const orologioTesto = document.createElement('span');
-orologioTesto.className = 'sr';
-$('#orologio').appendChild(orologioTesto);
 let oraMostrata = -1;
 function mostraOra(h) {
   const tot = Math.round((h * 60) / 5) * 5;
   if (tot === oraMostrata) return;
   oraMostrata = tot;
-  const hh = Math.floor(tot / 60) % 24, mm = tot % 60;
-  const s = due(hh) + due(mm);
+  const s = due(Math.floor(tot / 60) % 24) + due(tot % 60);
   [...s].forEach((c, k) => {
     const d = +c, g = giri[k];
     let delta = (d - g.d + 10) % 10;
@@ -47,170 +33,107 @@ function mostraOra(h) {
     g.rot -= delta * 36; g.d = d;
     tamburi[k].style.transform = `translateZ(-1.69em) rotateX(${g.rot}deg)`;
   });
-  orologioTesto.textContent = `Ora della scena: ${hh}:${due(mm)}`;
+}
+
+// --- la stessa inquadratura del laboratorio in tre ore diverse
+const notte = $('.s-h03');
+const ORE_NOTTE = [27, 28.5, 31];
+let tempoOra = -1;
+function tempoDiNotte() {
+  const r = notte.getBoundingClientRect();
+  const corsa = Math.max(1, r.height - innerHeight);
+  const i = Math.max(0, Math.min(2, Math.floor((-r.top / corsa) * 3)));
+  if (i !== tempoOra) { tempoOra = i; notte.querySelectorAll('[data-tempo]').forEach((x) => x.classList.toggle('on', +x.dataset.tempo === i)); }
+  return ORE_NOTTE[i];
 }
 
 // --- mappa scroll ↔ ora
-let ancore = []; // { y, h }
+let altezza = 0, ancore = [], scenaCorrente = -1, oraCorrente = 7, inCoda = false;
 function misura() {
+  altezza = document.documentElement.scrollHeight;
   const max = document.documentElement.scrollHeight - innerHeight;
-  ancore = sezioni.map((s, i) => ({ y: Math.min(s.offsetTop, max - 1), h: ORE[i].h }));
-  ancore.push({ y: max, h: FINE_GIORNATA });
+  const testa = $('.testa').offsetHeight;
+  ancore = sezioni.map((s, i) => ({ y: i ? Math.min(s.getBoundingClientRect().top + scrollY - testa, max) : 0, h: ORE[i].h }));
 }
-function oraDaY(y) {
-  for (let i = 0; i < ancore.length - 1; i++) {
-    const a = ancore[i], b = ancore[i + 1];
-    if (y < b.y || i === ancore.length - 2) {
-      const f = Math.max(0, Math.min(1, (y - a.y) / Math.max(1, b.y - a.y)));
-      return { h: a.h + f * (b.h - a.h), i, f };
-    }
+function aggiorna() {
+  inCoda = false;
+  if (document.documentElement.scrollHeight !== altezza) misura();
+  const y = scrollY + 1;
+  let i = ancore.length - 1;
+  while (i > 0 && ancore[i].y > y) i--;
+  if (i >= 5) tempoDiNotte();
+  const a = ancore[i], b = ancore[i + 1];
+  // l'ora resta ferma per il primo pezzo della sezione, poi corre verso la prossima
+  const f = b ? Math.max(0, Math.min(1, ((y - a.y) / Math.max(1, b.y - a.y) - 0.55) / 0.45)) : 0;
+  oraCorrente = b ? a.h + f * (b.h - a.h) : a.h;
+  if (ORE[i].id === 'h03') oraCorrente = tempoDiNotte();
+  mostraOra(oraCorrente);
+  if (i !== scenaCorrente) {
+    scenaCorrente = i;
+    document.body.dataset.cielo = ORE[i].id;
+    document.querySelectorAll('.q-ore button').forEach((x, k) => x.setAttribute('aria-current', k === i ? 'true' : 'false'));
   }
-  return { h: ORE[0].h, i: 0, f: 0 };
 }
-function yDaOra(h) {
-  if (h <= ancore[0].h) return 0;
-  for (let i = 0; i < ancore.length - 1; i++) {
-    const a = ancore[i], b = ancore[i + 1];
-    if (h <= b.h) return a.y + ((h - a.h) / (b.h - a.h)) * (b.y - a.y);
-  }
-  return ancore[ancore.length - 1].y;
-}
-const liscio = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-
-let scenaCorrente = -1, oraCorrente = 3;
-function aggiorna(y) {
-  const { h, i, f } = oraDaY(y);
-  oraCorrente = h;
-  const ultima = i >= ORE.length - 1;
-  const mix = ultima ? 0 : liscio(0.5, 0.94, f);
-  cielo.set(Math.min(i, ORE.length - 1), mix);
-  mostraOra(h);
-  const vis = i + mix;
-  const notte = vis < 1.5 || vis > 4.5;
-  document.body.classList.toggle('is-notte', notte);
-  const sc = Math.round(vis);
-  if (sc !== scenaCorrente) {
-    scenaCorrente = sc;
-    document.querySelectorAll('.q-ore button').forEach((b, k) => b.setAttribute('aria-current', k === sc ? 'true' : 'false'));
-  }
-  aggiornaAdesso();
+addEventListener('scroll', () => { if (!inCoda) { inCoda = true; requestAnimationFrame(aggiorna); } }, { passive: true });
+function vaiAScena(i, subito = false) {
+  misura();
+  scrollTo({ top: ancore[i].y, behavior: subito || ridotto ? 'instant' : 'smooth' });
 }
 
-// --- "adesso in forno"
-const adessoEl = $('#adesso');
+// --- quello che dipende dall'ora vera
 let oraVera = adessoRoma();
-function aggiornaAdesso() {
-  const n = oraVera;
-  const lontano = Math.abs(oraCorrente - n.h) > 0.75 && n.h >= 3 && n.h < FINE_GIORNATA;
-  const html = `<span class="pallino"></span><span>Sono le ${n.hh}:${due(n.mm)} · adesso in forno: <strong>${cosaInForno(n.h)}</strong></span>${lontano ? '<button type="button" data-adesso>Torna ad adesso</button>' : ''}`;
-  if (adessoEl.dataset.html !== html) { adessoEl.innerHTML = html; adessoEl.dataset.html = html; }
-}
-adessoEl.addEventListener('click', (e) => { if (e.target.closest('[data-adesso]')) vaiAOra(oraVera.h); });
-
 function aggiornaScadenza() {
   oraVera = adessoRoma();
+  $('#adesso').innerHTML = `Sono le ${oraVera.hh}:${due(oraVera.mm)}. <strong>${cosaAdesso(oraVera)}</strong>`;
   const primo = giorniRitiro(oraVera)[0];
   const nomeG = `${GIORNI[primo.getUTCDay()].toLowerCase()} ${primo.getUTCDate()}`;
   const min = minutiAllaScadenza(oraVera);
-  const conto = $('#conto');
-  if (conto) {
-    conto.innerHTML = min > 0 && min <= 20 * 60
-      ? `Mancano <strong>${min >= 60 ? `${Math.floor(min / 60)} h ` : ''}${min % 60} min</strong> alla chiusura degli ordini. Il primo ritiro è <strong>${nomeG}</strong>.`
-      : `Gli ordini di oggi sono chiusi alle 20. Il primo ritiro libero è <strong>${nomeG}</strong>.`;
-  }
-  $('#ctaNota').textContent = `ritiro da ${GIORNI[primo.getUTCDay()].slice(0, 3).toLowerCase()} ${primo.getUTCDate()}`;
-  aggiornaStato();
-  aggiornaAdesso();
+  $('#primoRitiro').textContent = `Primo ritiro ${nomeG}, paghi in bottega`;
+  $('#ctaNota').textContent = `ritiro da ${nomeG}`;
+  $('#conto').innerHTML = min > 0
+    ? `Mancano <strong>${min >= 60 ? `${Math.floor(min / 60)} h ` : ''}${min % 60} min</strong>. Il primo ritiro libero è <strong>${nomeG}</strong>.`
+    : `Per oggi sono chiusi. Il primo ritiro libero è <strong>${nomeG}</strong>.`;
+  aggiornaVivi();
 }
 
-// --- scroll morbido
-const lenis = ridotto ? null : new Lenis({ lerp: 0.09, wheelMultiplier: 0.9 });
-if (lenis) {
-  lenis.on('scroll', (e) => { ScrollTrigger.update(); aggiorna(e.scroll); });
-  gsap.ticker.add((t) => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
-} else {
-  addEventListener('scroll', () => aggiorna(scrollY), { passive: true });
-}
-function vaiA(y, immediato = false) {
-  if (lenis) {
-    const dist = Math.abs(y - lenis.scroll);
-    lenis.scrollTo(y, { immediate: immediato, duration: Math.min(2.6, 0.8 + dist / 3000), easing: (t) => 1 - Math.pow(1 - t, 3) });
-  } else {
-    scrollTo({ top: y, behavior: immediato || ridotto ? 'auto' : 'smooth' });
-  }
-}
-const vaiAOra = (h, imm) => vaiA(yDaOra(h), imm);
-const vaiAScena = (i) => vaiA(Math.max(0, ancore[i].y + (i ? 2 : 0)));
-
-// --- quadrante
+// --- menu
 const quadrante = $('#quadrante');
-const qSvg = $('#qSvg');
 const qOre = $('#qOre');
-(function disegnaQuadrante() {
-  const C = 200, R = 168;
-  const pol = (h, r) => { const a = (h / 24) * Math.PI * 2; return [C + Math.sin(a) * r, C - Math.cos(a) * r]; };
-  const arco = (h1, h2, r) => { const [x1, y1] = pol(h1, r), [x2, y2] = pol(h2, r); return `M${x1} ${y1}A${r} ${r} 0 ${(h2 - h1) / 24 > 0.5 ? 1 : 0} 1 ${x2} ${y2}`; };
-  let s = `<circle cx="200" cy="200" r="${R + 14}" class="q-bordo"/>`;
-  s += `<path d="${arco(3, FINE_GIORNATA, R - 2)}" class="q-arco"/>`;
-  for (let h = 0; h < 24; h += 0.5) {
-    const lungo = h % 3 === 0, [x1, y1] = pol(h, R + 8), [x2, y2] = pol(h, R + (lungo ? -6 : 2));
-    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${lungo ? 'q-tacca-l' : 'q-tacca'}"/>`;
-  }
-  for (let h = 0; h < 24; h += 3) { const [x, y] = pol(h, R - 24); s += `<text x="${x}" y="${y}" class="q-num">${h}</text>`; }
-  s += `<g id="qLancetta" class="q-lancetta"><line x1="200" y1="214" x2="200" y2="${200 - R + 30}"/><circle cx="200" cy="200" r="6"/></g>`;
-  qSvg.innerHTML = s;
-  qOre.innerHTML = ORE.map((o, i) => {
-    const a = (o.h / 24) * Math.PI * 2;
-    const x = 50 + Math.sin(a) * 50, y = 50 - Math.cos(a) * 50;
-    return `<li style="--x:${x}%;--y:${y}%"><button type="button" data-scena="${i}"><span class="q-h">${oraTesto(o.h)}</span><span class="q-e">${o.etichetta}</span></button></li>`;
-  }).join('');
-})();
-const lancetta = $('#qLancetta');
-const angolo = (h) => (h / 24) * 360;
 let qUltimoFocus = null;
 function apriQuadrante() {
   qUltimoFocus = document.activeElement;
   quadrante.hidden = false;
-  const dentro = oraVera.h >= 3 && oraVera.h < FINE_GIORNATA;
-  $('#qAdesso').innerHTML = `Sono le <strong>${oraVera.hh}:${due(oraVera.mm)}</strong><br>${cosaInForno(oraVera.h)}${dentro ? '<br><button type="button" class="q-ora-vera" data-ora-vera>Vai ad adesso</button>' : ''}`;
-  gsap.set(lancetta, { rotation: angolo(oraCorrente), svgOrigin: '200 200' });
+  $('#qAdesso').textContent = `Sono le ${oraVera.hh}:${due(oraVera.mm)}. ${cosaAdesso(oraVera)}`;
+  document.documentElement.classList.add('bloccato');
   requestAnimationFrame(() => quadrante.classList.add('on'));
-  lenis?.stop();
   $('#orologio').setAttribute('aria-expanded', 'true');
-  setTimeout(() => (qOre.querySelector('[aria-current="true"]') || qOre.querySelector('button')).focus(), 50);
+  (qOre.querySelector('[aria-current="true"]') || qOre.querySelector('button')).focus({ preventScroll: true });
 }
 function chiudiQuadrante(dopo) {
   quadrante.classList.remove('on');
+  document.documentElement.classList.remove('bloccato');
   $('#orologio').setAttribute('aria-expanded', 'false');
-  setTimeout(() => { quadrante.hidden = true; lenis?.start(); dopo?.(); }, ridotto ? 0 : 380);
-  if (!dopo) qUltimoFocus?.focus?.();
+  setTimeout(() => { quadrante.hidden = true; }, ridotto ? 0 : 280);
+  if (dopo) dopo(); else qUltimoFocus?.focus?.({ preventScroll: true });
 }
 $('#orologio').addEventListener('click', apriQuadrante);
 $('#qChiudi').addEventListener('click', () => chiudiQuadrante());
 quadrante.addEventListener('keydown', (e) => { if (e.key === 'Escape') chiudiQuadrante(); if (e.key === 'Tab') trappola(e, quadrante); });
 quadrante.addEventListener('click', (e) => {
-  if (e.target === quadrante) return chiudiQuadrante();
-  if (e.target.closest('[data-ora-vera]')) return chiudiQuadrante(() => vaiAOra(oraVera.h));
   const b = e.target.closest('[data-scena]');
   if (!b) return;
   const i = +b.dataset.scena;
-  let a = angolo(ORE[i].h);
-  const da = gsap.getProperty(lancetta, 'rotation');
-  gsap.to(lancetta, { rotation: a, duration: ridotto ? 0 : 0.6, ease: 'power3.inOut', svgOrigin: '200 200',
-    onComplete: () => chiudiQuadrante(() => { vaiAScena(i); sezioni[i].querySelector('.titolo')?.setAttribute('tabindex', '-1'); sezioni[i].querySelector('.titolo')?.focus({ preventScroll: true }); }) });
-  void da;
+  chiudiQuadrante(() => {
+    vaiAScena(i);
+    const t = sezioni[i].querySelector('.titolo');
+    t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true });
+  });
 });
 
 // --- preordine
-const preordine = creaPreordine({
-  root: $('#preordina'), box: $('#poIn'), ridotto,
-  onApri: () => { lenis?.stop(); cielo.pausa(); },
-  onChiudi: () => { lenis?.start(); cielo.riprendi(); },
-});
+const preordine = creaPreordine({ root: $('#preordina'), box: $('#poIn'), ridotto });
 document.addEventListener('click', (e) => {
-  const p = e.target.closest('[data-preordina]');
-  if (p) {
+  if (e.target.closest('[data-preordina]')) {
     e.preventDefault();
     if (!quadrante.hidden) return chiudiQuadrante(() => preordine.apri());
     return preordine.apri();
@@ -223,53 +146,62 @@ document.addEventListener('click', (e) => {
   if (v) { e.preventDefault(); vaiAScena(+v.dataset.vai); }
 });
 
-// --- entrate: righe dei titoli e farina che si posa
-function entrate() {
-  sezioni.forEach((sez) => {
-    const t = sez.querySelector('.titolo');
-    const righe = t.querySelectorAll('.riga-in');
-    const resto = sez.querySelectorAll('.ora-tag, .lead, .azioni, .fatti, .pani > *, .passi > li, .bottega, .focaccia, .sabato, .chiusura, .faq, .foto-pala');
-    if (ridotto) return;
-    gsap.set(righe, { yPercent: 108 });
-    gsap.set(resto, { autoAlpha: 0, y: 26 });
-    ScrollTrigger.create({
-      trigger: t, start: 'top 82%', once: true,
-      onEnter: () => {
-        gsap.to(righe, { yPercent: 0, duration: 1.05, ease: 'expo.out', stagger: 0.09,
-          onComplete: () => farinaSu(t, { scura: sez.classList.contains('notte') }) });
-      },
-    });
-    ScrollTrigger.batch(resto, { start: 'top 90%', once: true, onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.07 }) });
-  });
+// --- la focaccia: scegliendo mezzo metro si taglia davvero
+const metro = $('#metro');
+const misure = [...document.querySelectorAll('[data-misura]')];
+function taglia(id) {
+  metro.dataset.taglio = id;
+  misure.forEach((b) => { const on = b.dataset.misura === id; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+  const ok = $('#focacciaOk');
+  ok.dataset.aggiungi = id;
+  ok.textContent = id === 'focaccia' ? 'Metti da parte un metro' : 'Metti da parte mezzo metro';
 }
+misure.forEach((b, i) => {
+  b.addEventListener('click', () => taglia(b.dataset.misura));
+  b.addEventListener('keydown', (e) => {
+    if (!/^Arrow/.test(e.key)) return;
+    e.preventDefault();
+    const n = misure[(i + 1) % misure.length]; taglia(n.dataset.misura); n.focus();
+  });
+});
+taglia('focaccia');
 
-// --- avvio: la pagina parte dall'ora vera di Alessandria
-async function avvia() {
-  await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 1500))]);
-  misura();
-  const q = new URLSearchParams(location.search).get('ora');
-  let h = q !== null ? parseFloat(q.replace(':', '.').replace(/\.(\d\d)$/, (_, m) => '.' + (m / 60).toFixed(3).slice(2))) : oraVera.h;
-  if (!(h >= 3 && h < FINE_GIORNATA)) h = 3;
-  const y = h <= 3.05 ? 0 : yDaOra(h);
-  const { i } = oraDaY(y);
-  cielo.avvia(i);
-  if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y);
-  aggiorna(y);
-  entrate();
-  ScrollTrigger.refresh();
-  document.body.classList.add('pronto');
-  {
-    adessoEl.classList.add('appena');
-    setTimeout(() => adessoEl.classList.remove('appena'), 7000);
-  }
+// --- il tasto fisso compare solo quando sullo schermo non c'è già un tasto pieno
+const visti = new Set();
+const oss = new IntersectionObserver((es) => {
+  es.forEach((e) => (e.isIntersecting ? visti.add(e.target) : visti.delete(e.target)));
+  $('#ctaFissa').classList.toggle('su', !visti.size);
+}, { rootMargin: '-60px 0px 0px 0px' });
+document.querySelectorAll('main .btn-pieno, .piede').forEach((b) => oss.observe(b));
+
+// --- movimento: solo transform e opacity, e la pagina si legge anche se non parte
+function movimento() {
+  if (ridotto) return;
+  gsap.to('.ap-pane', { yPercent: -9, rotation: 2.5, ease: 'none', scrollTrigger: { trigger: '.s-h07', start: 'top top', end: 'bottom top', scrub: 0.6 } });
+  gsap.fromTo('.pn-filone img', { xPercent: -7 }, { xPercent: 3, ease: 'none', scrollTrigger: { trigger: '.pn-filone', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
 }
 aggiornaScadenza();
 setInterval(aggiornaScadenza, 30000);
-avvia();
+document.documentElement.classList.add('vivo');
+(async () => {
+  await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 1500))]);
+  movimento();
+  ScrollTrigger.refresh();
+  misura();
+  // ?ora=11:00 apre la pagina a quell'ora (serve per le prove)
+  const q = /^(\d{1,2})(?::(\d\d))?$/.exec(new URLSearchParams(location.search).get('ora') || '');
+  if (q) {
+    let h = +q[1] + (+q[2] || 0) / 60; if (h < 7) h += 24;
+    let i = 0; ORE.forEach((o, k) => { if (o.h <= h + 0.01) i = k; });
+    vaiAScena(i, true);
+  }
+  aggiorna();
+  if (!ridotto && !q) farinaSu($('[data-farina]'), { scura: true });
+})();
 
-let rt;
+let rt, larghezza = innerWidth;
 addEventListener('resize', () => {
   clearTimeout(rt);
-  rt = setTimeout(() => { soffia(); misura(); ScrollTrigger.refresh(); aggiorna(lenis ? lenis.scroll : scrollY); }, 200);
+  rt = setTimeout(() => { if (innerWidth !== larghezza) { larghezza = innerWidth; soffia(); } misura(); aggiorna(); }, 200);
 });
-document.addEventListener('visibilitychange', () => (document.hidden ? cielo.pausa() : !preordine.aperto && cielo.riprendi()));
+addEventListener('load', () => { ScrollTrigger.refresh(); misura(); aggiorna(); });

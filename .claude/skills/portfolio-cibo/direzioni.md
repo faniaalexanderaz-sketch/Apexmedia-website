@@ -16,7 +16,7 @@ sezioni uguale, nessun fondo principale uguale.**
 | tondo | Barlow Condensed 800 corsivo | Onest | giallo segnale + nero + cartone | si ordina subito: pizza dall'alto con prezzo e tasto |
 | cascina-valbrina | Marcellus (maiuscole incise) | Switzer | un colore pieno per ogni vino | sei bottiglie in fila, grappolo sopra il titolo |
 | colata | Modak (grasso, colante) | Chivo | bianco latte, colore solo dal gelato | cono gigante che cola nella sezione sotto |
-| forno-alba | Vollkorn 900 | Commissioner | farina chiara di giorno, notte solo di notte | pagnotta tagliata dal bordo, crosta a tutto schermo |
+| forno-alba | Vollkorn 900 | Commissioner | il cielo dell'ora: celeste alba, farina, azzurro, pesca, blu sera, notte | pagnotta tagliata dal bordo, crosta a tutto schermo |
 | banco-galimberti | Figtree 800 | Figtree + Spline Sans Mono | carta da banco bianca + rosso affettatrice | tagliere visto dall'alto attorno ai due ingressi |
 | palazzo-gaia | Cormorant Garamond | Jost | giallo palazzo + verde persiana | facciata ritagliata, le finestre sono le camere |
 

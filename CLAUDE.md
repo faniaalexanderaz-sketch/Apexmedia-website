@@ -413,14 +413,16 @@ ago-e-carta.vercel.app. Disclaimer "Attività non reale", `noindex`. Fa parte de
 
 ## Colata (`colata/`)
 
-Demo per il portfolio, rifatta a dicembre 2026: gelateria inventata ad Alessandria (Via dei Guasco 18). Il sito è
-"la vetrina del bancone": 18 vaschette ritagliate in fila, scorrimento orizzontale con inerzia, gusto in primo
-piano, coppetta con fisica vera (matter.js), titoli che colano (shader WebGL in `src/melt.js`), ordine vaschette
-in 4 passi con .ics. Vite + GSAP. Contenuti SOLO in `src/data.js`. Font Shrikhand + Chivo. Foto Higgsfield in
-`public/assets/img/` (prompt in `CREDITS.md`). Leggi `colata/README.md` prima di toccarlo. Progetto Vercel
-`apex-demo-colata` (root `colata`, senza collegamento GitHub: il repo ha già 25 progetti, si pubblica con
-`create_deployment` + gitSource), dominio colata-gelato.vercel.app. Niente ombre `filter: drop-shadow` sulle
-vaschette (pesano mentre la vetrina scorre).
+Demo per il portfolio, rifatta il 30/12/2026: gelateria inventata ad Alessandria (Via dei Guasco 18). "Banco bianco":
+pagina verticale normale, fondo latte, il colore arriva solo dal gelato più una fascia fragola e una pistacchio piatte.
+Apertura col nome enorme e il cono a tre gusti ritagliato che finisce nella sezione sotto, 18 vaschette in fila
+(`scroll-snap`), filtri allergeni, coppetta con fisica vera (matter.js), ordine vaschette in 4 passi con .ics. Vite +
+GSAP. Contenuti SOLO in `src/data.js`; `src/pagina.js` scrive l'HTML nel build. Font Modak (solo parole grandi) + Chivo.
+Colori: latte #FFFBF3, cioccolato #2E1B14, fragola #EE5A6F, pistacchio #9DB05C. Ritagli in
+`public/assets/img/ritagli/` (`CREDITS.md`). Leggi `colata/README.md` prima di toccarlo. Tolti: bancone di lato, titoli
+che colano in WebGL, barra a pillole, "Salta l'esperienza". Niente sfumature né `filter: drop-shadow` sulle vaschette.
+Disclaimer "Attività non reale", `noindex`. Progetto Vercel `apex-demo-colata` (root `colata`, senza collegamento
+GitHub: si pubblica con `create_deployment` + gitSource), dominio colata-gelato.vercel.app.
 
 ## Stanza 17 (`stanza-17/`)
 
@@ -484,15 +486,17 @@ nebbia #D9D8D4, latte #F5F4F0, grafite #1E1E1C, ruggine #8C4A2F solo carrello. I
 
 ## Forno Alba (`forno-alba/`)
 
-Demo per il portfolio: panificio a legna inventato ad Alessandria (Via Trotti 34). "Il sito è una giornata del
-forno": lo scroll è un orologio dalle 3:00 alle 20:00, la STESSA foto del laboratorio in 6 ore diverse cambia luce in
-WebGL (`src/cielo.js`, dissolvenza a rumore + vapore), orologio con cifre a tamburo, menu = quadrante a 24 ore, la
-pagina parte dall'ora vera di Alessandria ("adesso in forno", `?ora=10:30` per forzarla), farina che si posa sui
-titoli (`src/farina.js`). Preordine del pane con cestino fisico (matter.js), codice ALBA-XXXX e .ics; panettone e
-colomba solo il sabato in stagione. Vite + GSAP + Lenis. Contenuti SOLO in `src/data.js`. Font SOLO Sorts Mill Goudy
-e Commissioner. Colori: farina #F3EEE4, crosta #8A5A32, notte #14120F, brace #D9502B solo nelle scene notturne.
-Foto Higgsfield (prompt in `CREDITS.md`). Leggi `forno-alba/README.md`. Progetto Vercel `forno-alba` (root
-`forno-alba`, senza collegamento GitHub), dominio forno-alba-panificio.vercel.app. Disclaimer "Attività non reale", `noindex`.
+Demo per il portfolio, rifatta il 30/12/2026: panificio a legna inventato ad Alessandria (Via Trotti 34). "Il colore
+della pagina è il cielo di quell'ora": si va dalle 7 del mattino alle 7 del giorno dopo, fondi in tinta piatta (alba,
+farina, mezzogiorno, merenda, sera, notte), orologio nella testata che segue lo scroll e apre il menu a fasce
+(`?ora=11:00` per aprire a un'ora). Apertura con la pagnotta ritagliata enorme e "Preordina il pane"; focaccia che si
+taglia sul righello; la stessa foto del laboratorio alle 3, 4:30 e 7. Preordine con cestino fisico (matter.js), codice
+ALBA-XXXX e .ics; panettone e colomba solo il sabato in stagione. Vite + GSAP, scorrimento nativo; l'HTML nasce nel
+build da `src/scene.js`. Contenuti SOLO in `src/data.js`. Font SOLO Vollkorn 900 e Commissioner. Colori: alba #C6D9E4,
+farina #F8F7F2, mezzogiorno #96C6DF, merenda #F4C9AC, sera #37456A, notte #11141C, brace #F0592F solo azioni. Tolti:
+fondo WebGL, Lenis, quadrante, corsivi colorati. Leggi `forno-alba/README.md`. Ritagli in `CREDITS.md`. Progetto Vercel
+`forno-alba` (root `forno-alba`, senza collegamento GitHub), dominio forno-alba-panificio.vercel.app. Disclaimer
+"Attività non reale", `noindex`.
 
 ## Palazzo Gaia (`palazzo-gaia/`)
 
