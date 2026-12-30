@@ -5,7 +5,7 @@ export default function Piede() {
   return (
     <footer className="su-scuro bg-gomma px-[var(--margine)] pb-10 pt-12 text-white md:pt-16">
       <div className="dentro">
-        <p className="t-espanso text-[clamp(44px,11.6vw,168px)] leading-[0.82]">Officina Bormida</p>
+        <p className="t-espanso text-[clamp(44px,11.6vw,168px)] leading-[0.82]">Officina Morandini</p>
         <div className="mt-10 grid gap-10 md:grid-cols-12">
           <address className="not-italic md:col-span-4">
             <p className="text-[17px] font-semibold">{OFFICINA.sottotitolo}, dal {OFFICINA.dal}</p>

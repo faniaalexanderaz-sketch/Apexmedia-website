@@ -15,8 +15,8 @@ export default function Metodo() {
         className="chiave ritaglio-ombra"
       />
       <div className="dentro">
-        <h2 id="titolo-metodo" className="t-espanso max-w-[12ch] text-[clamp(46px,7vw,96px)]">
-          La tua auto passa da quattro stazioni
+        <h2 id="titolo-metodo" className="t-espanso text-[clamp(46px,7vw,96px)]">
+          Come lavoriamo
         </h2>
         <ol className="mt-12 grid lg:mt-16 lg:grid-cols-4">
           {STAZIONI.map((s, i) => {

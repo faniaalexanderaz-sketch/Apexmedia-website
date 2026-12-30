@@ -76,18 +76,21 @@ prima di toccarlo. Contenuti, prezzi e orari SOLO in `src/lib/dati.ts`. Font SOL
 #FBF6EC, rosso #CF2E1D (testo piccolo #A82414), nero #1A1512. Ritagli in `public/img/ritagli/` (`CREDITS.md`), mai sopra
 i tasti. Progetto Vercel `forno-zingarelli` (root directory `forno-zingarelli`). Disclaimer "Attività non reale" obbligatorio.
 
-## Officina Bormida (`officina-bormida/`)
+## Officina Morandini (`officina-bormida/`)
 
-Demo per il portfolio: officina meccanica e gommista inventata ad Alessandria, famiglia Ferraris dal
-1962. Rifatta il 30/12/2026 come "cartello del gommista": apre col campo targa ("Preventivo in 1 minuto")
-e una gomma ritagliata che gira con lo scroll, listino a righe con prezzi enormi e pezzi ritagliati
-(`public/ritagli/`, Higgsfield, `CREDITS.md`). Tolti: carta millimetrata, TAV., esplosi SVG, giallo e blu,
-ombre dure. Tre funzioni finte in localStorage: preventivo con PDF vero (`/preventivo`, anche `?targa=`),
-prenotazione con .ics (`/prenota`), stato con approvazione voce per voce (`/stato`, noindex; pratica di
-esempio OB-2412-0378 / GE482KT). Leggi `officina-bormida/README.md` prima di toccarlo. Contenuti e listino
-SOLO in `src/data/`. Font: Barlow Condensed corsivo maiuscolo e Barlow (Archivo e Plex solo nel PDF). Colori:
-cemento #E7E5E0, bianco, nero gomma #141414, rosso minio #E5431A solo azioni con testo nero sopra. Classi CSS
-dentro `@layer components`. Progetto Vercel `officina-bormida`. Disclaimer "Attività non reale" obbligatorio.
+Demo per il portfolio: officina meccanica e gommista inventata ad Alessandria, famiglia Morandini dal 1962
+(fino al 30/12/2026 si chiamava Officina Bormida: cartella, slug `officina` e progetto Vercel non cambiano).
+Rifatta il 30/12/2026 come "cartello del gommista": il titolo grande è il nome, sotto "Preventivo in 1 minuto" col
+campo targa, gomma ritagliata che gira con lo scroll (mai sopra le lettere del nome), fascia rossa con gli orari,
+listino a righe con prezzi enormi e pezzi ritagliati (`public/ritagli/`, Higgsfield, `CREDITS.md`). Titoli di
+sezione corti e normali. Tolti: carta millimetrata, TAV., esplosi SVG, giallo e blu, ombre dure, slogan. Tre
+funzioni finte in localStorage: preventivo con PDF vero (`/preventivo`, anche `?targa=`), prenotazione con .ics
+(`/prenota`), stato con approvazione voce per voce (`/stato`, noindex; pratica di esempio OB-2412-0378 / GE482KT,
+il prefisso OB resta). Leggi `officina-bormida/README.md` prima di toccarlo. Contenuti e listino SOLO in
+`src/data/`. Font: Barlow Condensed corsivo maiuscolo e Barlow (Archivo e Plex solo nel PDF). Colori: cemento
+#E7E5E0, bianco, nero gomma #141414, rosso minio #E5431A solo azioni con testo nero sopra. Classi CSS dentro
+`@layer components`. Progetto Vercel `officina-bormida`, indirizzo previsto officina-morandini.vercel.app.
+Disclaimer "Attività non reale" obbligatorio.
 
 ## Vetro Bar & Club (`vetro-bar/`)
 

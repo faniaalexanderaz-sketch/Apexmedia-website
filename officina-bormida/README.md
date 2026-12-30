@@ -1,8 +1,10 @@
-# Officina Bormida (demo)
+# Officina Morandini (demo)
 
 Sito dimostrativo per il portfolio di Apex Media: officina meccanica e gommista **inventata** ad
-Alessandria, a conduzione familiare dal 1962. Rifatto il 30/12/2026 come "il cartello del gommista"
-(prima era una "tavola tecnica" con carta millimetrata ed esplosi SVG). Next.js 16 (App Router) + TypeScript + Tailwind v4 +
+Alessandria, della famiglia Morandini dal 1962. Rifatto il 30/12/2026 come "il cartello del gommista"
+(prima era una "tavola tecnica" con carta millimetrata ed esplosi SVG). Lo stesso giorno ha cambiato nome:
+si chiamava Officina Bormida. Cartella, progetto Vercel, slug del portfolio e prefisso `OB-` delle pratiche
+restano quelli; il fiume Bormida sulla mappa è un luogo vero e resta. Next.js 16 (App Router) + TypeScript + Tailwind v4 +
 GSAP/ScrollTrigger. Nessun database: preventivo, prenotazione e stato della riparazione lavorano nel
 browser (localStorage). Va su Vercel come progetto separato (root directory `officina-bormida`).
 
@@ -12,11 +14,12 @@ Prima di toccare il codice leggi `AGENTS.md`: le guide di questa versione di Nex
 ## Com'è fatto
 
 Manifesto da officina: titoli stretti in corsivo maiuscolo, prezzi enormi, pezzi fotografati a colori,
-ritagliati e grandi. Ordine della home: apertura con il campo targa ("Preventivo in 1 minuto", la targa
-porta al configuratore già scritta) e la gomma che passa sopra il titolo → listino a righe grandi con
+ritagliati e grandi. Ordine della home: apertura con il nome grande ("Officina Morandini"), cosa fa e dove,
+"Preventivo in 1 minuto" col campo targa (la targa porta al configuratore già scritta), la gomma a destra
+che non copre mai le lettere del nome e la fascia rossa con orari e telefono → listino a righe grandi con
 un pezzo ritagliato per gruppo (ogni riga apre il preventivo con quel lavoro) → "Segui la tua auto"
-(fascia nera con la pratica di esempio) → quattro stazioni → dal 1962 → auto sostitutiva → orari e
-mappa → domande → piede. Una sola azione principale: il preventivo (sul telefono resta in una barra
+(fascia nera con la pratica di esempio) → come lavoriamo (quattro stazioni) → la nostra storia → auto
+sostitutiva → orari e mappa → domande frequenti → piede. Una sola azione principale: il preventivo (sul telefono resta in una barra
 in basso quando il campo targa esce dallo schermo).
 
 Movimento: la gomma rotola dentro al caricamento (CSS) e gira legata allo scroll (GSAP, solo
@@ -56,6 +59,9 @@ Senza JavaScript la pagina è completa e il campo targa porta comunque a `/preve
   Barlow per i testi. Niente monospace. Il PDF tiene Archivo e Plex.
 - Colori: cemento #E7E5E0, bianco, nero gomma #141414, rosso minio #E5431A solo per azioni e
   blocchi, sempre con testo nero sopra (mai testo rosso su chiaro; errori in #A8200B). Niente giallo.
+- Nomi e titoli (richiesta di Alex): il titolo grande dell'apertura è il nome dell'attività, niente slogan;
+  i titoli delle sezioni sono di due o tre parole ("Listino", "Come lavoriamo", "La nostra storia").
+  In home il logo in alto è la sigla OM (`<Header sigla />`), nelle altre pagine il nome intero.
 - Un solo stile di bottone principale (`.btn`, rosso); `.btn-linea` e `.btn-nero` per il resto.
 - Vietati: carta millimetrata, "TAV.", quote, ombre dure, gradienti, glassmorphism, emoji come icone,
   recensioni o stelline, numeri inventati, etichettine sopra i titoli.

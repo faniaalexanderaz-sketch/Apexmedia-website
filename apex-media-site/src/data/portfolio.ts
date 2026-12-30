@@ -200,16 +200,16 @@ export const portfolio: PortfolioItem[] = [
   {
     slug: "officina",
     category: "servizi",
-    name: "Officina Bormida",
+    name: "Officina Morandini",
     sector:
       "Progetto dimostrativo: officina meccanica e gommista ad Alessandria",
     work: "Sito con preventivo in 1 minuto dalla targa e PDF scaricabile, prenotazione online e stato della riparazione con lavori da approvare voce per voce",
-    url: "https://officina-bormida.vercel.app",
-    domain: "officina-bormida.vercel.app",
-    caption: "Officina Bormida — progetto dimostrativo con preventivi online",
+    url: "https://officina-morandini.vercel.app",
+    domain: "officina-morandini.vercel.app",
+    caption: "Officina Morandini — progetto dimostrativo con preventivi online",
     shots: {
       ...shot("officina"),
-      full: { src: "/work/officina-full.webp", width: 1200, height: 9000 },
+      full: { src: "/work/officina-full.webp", width: 1200, height: 8725 },
     },
   },
   {
