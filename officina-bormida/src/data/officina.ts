@@ -165,3 +165,31 @@ export const SEZIONI = [
   { id: "officina", tav: "05", nome: "L'officina" },
   { id: "info", tav: "06", nome: "Orari e dove" },
 ];
+
+/** Le quattro stazioni da cui passa ogni auto, nell'ordine vero. */
+export const STAZIONI = [
+  {
+    nome: "Accettazione",
+    tempo: "10 min",
+    chi: "Giulia",
+    testo: "Segniamo con te chilometri, carburante e graffi, davanti all'auto. Ti lasciamo il foglio con il numero di pratica.",
+  },
+  {
+    nome: "Diagnosi",
+    tempo: "30–60 min",
+    chi: "Luca",
+    testo: "Sul ponte, con il tester e con le mani. Quello che troviamo lo fotografiamo e lo misuriamo.",
+  },
+  {
+    nome: "Approvazione del preventivo",
+    tempo: "quando decidi tu",
+    chi: "Tu",
+    testo: "Ti scriviamo voce per voce cosa serve e quanto costa. Approvi dal telefono, una voce alla volta. Senza il tuo sì non si tocca niente.",
+  },
+  {
+    nome: "Consegna",
+    tempo: "15 min",
+    chi: "Giulia",
+    testo: "Ti spieghiamo cosa abbiamo fatto e ti ridiamo i pezzi vecchi, se li vuoi. Paghi solo quello che hai approvato.",
+  },
+];

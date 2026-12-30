@@ -16,10 +16,9 @@ export function vaiAlPreventivo(trattamento: string, opzione?: string) {
 export const prezzoDa = (t: Trattamento) => (t.da === 0 ? "prima visita gratuita" : `da ${euroTondo(t.da)}`);
 
 export function Trattamenti() {
-  const [aperto, setAperto] = useState<string | null>("igiene");
+  const [aperto, setAperto] = useState<string | null>(null);
   const lista = useRef<HTMLUListElement>(null);
   const flip = useRef<unknown>(null);
-  const intento = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { apriCassetto } = useStato();
 
   const apri = async (id: string | null) => {
@@ -43,24 +42,16 @@ export function Trattamenti() {
     });
   }, [aperto]);
 
-  const sopra = (id: string) => {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    if (intento.current) clearTimeout(intento.current);
-    intento.current = setTimeout(() => apri(id), 220);
-  };
-  const via = () => intento.current && clearTimeout(intento.current);
-
   return (
-    <section className="sezione" id="trattamenti" aria-labelledby="tratt-titolo">
+    <section className="sezione trattamenti" id="trattamenti" aria-labelledby="tratt-titolo">
       <div className="gabbia">
-        <div style={{ display: "grid", gap: "1.25rem", maxWidth: "44rem", marginBottom: "var(--sp-5)" }}>
-          <p className="occhiello">Trattamenti</p>
-          <h2 id="tratt-titolo" className="t-xl" data-split style={{ color: "var(--color-bosco)" }}>
-            Cosa facciamo, quanto dura, quanto costa.
+        <div className="tratt-intro">
+          <h2 id="tratt-titolo" className="t-xl">
+            Cosa facciamo, quanto dura, quanto costa
           </h2>
-          <p className="lead">Prezzi indicativi &ldquo;da&rdquo;: il preventivo definitivo lo scriviamo dopo la visita, e prima di iniziare.</p>
+          <p className="lead">Prezzi indicativi &ldquo;da&rdquo;. Tocca una riga per vedere durata, sedute e fasce di prezzo.</p>
         </div>
-        <ul className="lista-tratt" ref={lista} onMouseLeave={via}>
+        <ul className="lista-tratt" ref={lista}>
           {TRATTAMENTI.map((t) => {
             const on = aperto === t.id;
             return (
@@ -71,12 +62,10 @@ export function Trattamenti() {
                     aria-expanded={on}
                     aria-controls={`pannello-${t.id}`}
                     onClick={() => apri(on ? null : t.id)}
-                    onMouseEnter={() => sopra(t.id)}
-                    onFocus={(e) => e.currentTarget.matches(":focus-visible") && apri(t.id)}
                   >
-                    <span className="t-l">{t.nome}</span>
-                    <span className="cosa morbido">{t.cosa}</span>
-                    <span className="tratt-prezzo num">{t.da === 0 ? "visita gratuita" : <><small>da</small>{euroTondo(t.da)}</>}</span>
+                    <span className="tratt-nome">{t.nome}</span>
+                    <span className="cosa">{t.cosa}</span>
+                    <span className="tratt-prezzo">{t.da === 0 ? "visita gratuita" : <><small>da</small>{euroTondo(t.da)}</>}</span>
                     <span className="tratt-segno" aria-hidden>
                       <Piu size={20} />
                     </span>
@@ -85,7 +74,7 @@ export function Trattamenti() {
                 {on && (
                   <div className="tratt-pannello" id={`pannello-${t.id}`} data-flip-id={`p-${t.id}`}>
                     <div className="tratt-pannello-dentro">
-                      <div style={{ display: "grid", gap: "1rem", alignContent: "start" }}>
+                      <div className="tratt-scheda">
                         <dl className="scheda">
                           <div>
                             <dt>Durata</dt>
@@ -97,11 +86,11 @@ export function Trattamenti() {
                           </div>
                           <div>
                             <dt>Prezzo indicativo</dt>
-                            <dd className="num">{prezzoDa(t)}</dd>
+                            <dd>{prezzoDa(t)}</dd>
                           </div>
                         </dl>
-                        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem 1.25rem", alignItems: "center" }}>
-                          <button className="btn btn--piccolo" onClick={() => apriCassetto({ motivo: t.motivo })}>
+                        <div className="tratt-azioni">
+                          <button className="btn btn--contorno btn--piccolo" onClick={() => apriCassetto({ motivo: t.motivo })}>
                             <Calendario size={18} /> Prenota
                           </button>
                           {t.opzioni.some((o) => o.a >= 300) && (
@@ -118,7 +107,7 @@ export function Trattamenti() {
                               {o.nome}
                               <small>{o.nota}</small>
                             </span>
-                            <span className="num" style={{ whiteSpace: "nowrap" }}>
+                            <span className="opz-prezzo">
                               {o.a === 0 ? "gratuita" : `${euroTondo(o.da)} – ${euroTondo(o.a)}`}
                             </span>
                           </li>

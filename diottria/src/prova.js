@@ -1,5 +1,5 @@
 /* Prova montature sul ritratto vero: le montature sono ritagli frontali trasparenti, posati sugli occhi.
-   Calibrazione sul file ritratto-prova (880×1168): pupille a (333, 470) e (550, 470), punto medio x 441.
+   Calibrazione sul file prova-volto (lo stesso ritratto-prova scontornato, stessa tela 880×1168): pupille a (333, 470) e (550, 470), punto medio x 441.
    Le lenti delle montature hanno i centri a circa il 25% e il 74% della larghezza: con la montatura larga
    il 50% della foto a 138 mm i centri cadono proprio sulle pupille. */
 import { gsap } from 'gsap';
@@ -65,7 +65,7 @@ export function initProva({ onPrenota, onClic }) {
   let start = null;
   fr.addEventListener('pointerdown', e => {
     e.preventDefault(); e.stopPropagation();
-    fr.setPointerCapture(e.pointerId); fr.classList.add('drag'); stage.classList.add('toccato');
+    fr.setPointerCapture(e.pointerId); fr.classList.add('drag'); stage.parentElement.classList.add('toccato');
     const r = stage.getBoundingClientRect();
     start = { x: e.clientX, y: e.clientY, ox: off.x, oy: off.y, w: r.width, h: r.height };
   });
@@ -77,7 +77,7 @@ export function initProva({ onPrenota, onClic }) {
   });
   const fine = () => { start = null; fr.classList.remove('drag'); };
   fr.addEventListener('pointerup', fine); fr.addEventListener('pointercancel', fine);
-  const centra = () => { off.x = off.y = 0; if (RM) posa(false); else gsap.to(fr, { left: OCCHI.x + '%', top: OCCHI.y + '%', duration: 0.5, ease: 'power3.out' }); };
+  const centra = () => { off.x = off.y = 0; posa(false); };
   fr.addEventListener('dblclick', centra);
   fr.addEventListener('keydown', e => {
     const k = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, -0.5], ArrowDown: [0, 0.5] }[e.key];
@@ -87,12 +87,6 @@ export function initProva({ onPrenota, onClic }) {
     off.x = Math.max(-12, Math.min(12, off.x + k[0])); off.y = Math.max(-12, Math.min(12, off.y + k[1]));
     fr.style.left = (OCCHI.x + off.x) + '%'; fr.style.top = (OCCHI.y + off.y) + '%';
   });
-
-  /* riflesso sulle lenti: si sposta con il puntatore come una finestra che passa sul vetro */
-  if (!RM) {
-    const setR = gsap.quickTo(fr, '--rx', { duration: 0.6, ease: 'power3.out' });
-    stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); setR(((e.clientX - r.left) / r.width) * 100); });
-  }
 
   posa(false);
 }

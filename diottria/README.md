@@ -1,41 +1,54 @@
 # Ottica Diottria · demo Apex Media
 
-Ottica inventata in Via Milano 41 ad Alessandria. Il sito è **una rivista di moda sfogliata in orizzontale**:
-lo scroll verticale fa scorrere di lato nove doppie pagine (copertina, collezioni, esame della vista, lenti,
-prova montature, gioco "Quanto vedi?", negozio e laboratorio, prenota, dove siamo e colophon). Al centro dello
-schermo c'è una **lente di prova**: dentro le foto sono nitide e a colori, fuori sfocate e quasi senza colore.
-Il testo resta sempre nitido. Demo realizzata da Apex Media, attività non reale, `noindex`.
+Ottica inventata in Via Milano 41 ad Alessandria. Dal 30/12/2026 il sito è **"il banco di prova"**: una pagina
+verticale normale, con volti e montature **ritagliati** (sfondo trasparente) posati su campi di colore pieni.
+Nell'apertura c'è il volto grande con gli occhiali, il titolo "occhiali scelti uno per uno", l'esame in 30 minuti
+e una sola azione: "Prenota l'esame della vista". Sul volto si sposta una **lente di prova leggera**: dentro si
+vede a fuoco, fuori morbido. Il testo non è mai sfocato. Demo realizzata da Apex Media, attività non reale,
+`noindex`.
+
+Ordine delle sezioni: apertura → prova le montature → collezioni (cinque fasce di misure e colori diversi) →
+esame della vista → lenti → gioco "Quanto vedi?" → negozio e laboratorio → prenota → dove siamo e orari → piede.
+
+Tolti rispetto alla versione di dicembre: rivista sfogliata in orizzontale, Lenis, lente WebGL (`lente.js`),
+suono (`suono.js`), indice a tavola ottotipica, loader, mirino, tasti di servizio nella testata.
 
 ## Ossatura
-- `index.html`: loader, testata fissa (lente, suono, Indice), la rivista vuota, anello della lente, mirino,
-  indice (tavola ottotipica) e inserto prenotazione.
-- `src/pagine.js`: costruisce le doppie pagine da `data.js` (numeri di pagina, piedi, didascalie).
-- `src/main.js`: Lenis + ScrollTrigger (contenitore fissato, traccia orizzontale, aggancio dolce alla pagina),
-  capitolo corrente, frecce e Tab, titoli che vanno a fuoco, lente che segue il cursore con ritardo (sul
-  telefono resta al centro), mirino, indice, schede delle lenti, orari, loader (solo alla prima visita,
-  `localStorage diottria:visto`). Su schermi bassi le colonne lunghe si rimpiccioliscono un poco (`adatta`).
-- `src/lente.js`: WebGL2 caricato in lazy. Disegna sotto il testo solo le foto `img[data-lens]` (texture con
-  mipmap, `object-fit: cover` rifatto a mano): fuori dalla lente sfocate e desaturate, dentro nitide con
-  aberrazione cromatica e distorsione a barile sul bordo. Ridisegna solo quando qualcosa si muove.
-  Senza WebGL2 o con `prefers-reduced-motion` le foto restano normali.
-- `src/prova.js`: prova montature sul ritratto `ritratto-prova` (pupille calibrate a mano: 333/550 × 470 su
-  880 × 1168), larghezza 128–148 mm, trascina o frecce per centrare, riflesso sulle lenti, consiglio per forma
-  del viso, "Prenota per provarla dal vivo" apre la prenotazione con la nota già scritta.
-- `src/gioco.js`: "Quanto vedi?", 10 righe di lettere di Sloan (non è un esame).
-- `src/prenota.js`: inserto in 4 passi (cosa, giorno, ora sulle fasce vere, dati), validazione, codice
-  `DIO-xxxx`, file .ics, ultima prenotazione mostrata nella pagina Prenota. Niente viene inviato.
-- `src/suono.js`: fruscio di pagina sintetizzato quando cambia capitolo, spento di default.
-- `src/data.js`: TUTTI i contenuti (orari, esame, collezioni, lenti, montature, gioco, negozio, prenotazione).
+- `index.html`: testata (logo, poche voci, "Prenota"), `<main>` con il segnaposto `<!--PAGINA-->`, foglio della
+  prenotazione.
+- `vite.config.js`: il plugin `pagina-statica` scrive l'HTML della pagina dentro `index.html` (al build e in dev)
+  chiamando `costruisciPagina()` di `src/pagine.js`. Così i contenuti restano in `data.js` e la pagina si legge
+  anche senza JavaScript.
+- `src/pagine.js`: funzione pura che costruisce le sezioni da `data.js` (niente DOM). Le misure dei ritagli
+  sono nella tabella `RITAGLI`.
+- `src/main.js`: testata (dopo l'apertura "Prenota" diventa pieno), lente leggera, schede delle lenti, orari
+  ("oggi", "aperto adesso"), ultima prenotazione, movimento GSAP dentro `gsap.matchMedia()`.
+- La lente (`avviaLente` in `main.js`): niente WebGL e niente `filter` animato. Sotto c'è `volto-morbido.webp`
+  (la stessa foto già sfocata, piccola, con la sagoma nitida); nel cerchio (`overflow: hidden`) c'è `volto.webp`
+  nitido, contro-traslato. Due coppie di `gsap.quickTo` muovono cerchio e immagine con `transform`. Con il mouse
+  segue il puntatore, col dito si trascina e parte sugli occhi. Le misure si leggono solo al ridimensionamento
+  (mai dopo una scrittura). Con movimento ridotto la foto resta nitida e la lente ferma.
+- `src/prova.js`: prova montature sul ritratto `prova-volto.webp` (è `ritratto-prova` scontornato sulla STESSA
+  tela 880 × 1168: le pupille restano calibrate; se si cambia tela va ricalibrato `OCCHI`), larghezza
+  128–148 mm, trascina o frecce per centrare, consiglio per forma del viso, "Prenota per provarla dal vivo" apre
+  la prenotazione con la nota già scritta.
+- `src/gioco.js`: "Quanto vedi?", 10 righe di lettere (non è un esame).
+- `src/prenota.js`: foglio in 4 passi (cosa, giorno, ora sulle fasce vere, dati), validazione, codice
+  `DIO-xxxx`, file .ics, ultima prenotazione mostrata nella sezione Prenota. Niente viene inviato.
+- `src/data.js`: TUTTI i contenuti (apertura, orari, esame, collezioni, lenti, montature, gioco, negozio,
+  prenotazione).
 
-Movimento ridotto: niente Lenis, niente lente, la rivista si legge in verticale pagina dopo pagina.
+Movimento: solo `transform` e `opacity`. Entrata dell'apertura e montature delle collezioni che scivolano di
+poco con lo scorrimento (`scrub`). Con `prefers-reduced-motion` non parte niente.
 
-Font: Big Shoulders Display (titoli) e Atkinson Hyperlegible (testi). Colori: carta #EFE9DE, carta scura
-#E4DCCB, inchiostro #17140F, ocra #D49B3A, tartaruga #5B3219, petrolio #0F4542. Foto: vedi `CREDITS.md`.
+Font: League Spartan (titoli, minuscolo) e Instrument Sans (testi), pacchetti `@fontsource-variable` importati
+dal CSS. Colori: crema acetato #F5EEDD, carta #FFFCF4, tartaruga #2C190F, ambra #E79A2B (azioni, testo tartaruga
+sopra), celeste lente #BFE5EC. Foto e ritagli: vedi `CREDITS.md`. Le immagini in `public/assets/img/` hanno la
+cache di un anno (`vercel.json`): un file cambiato vuole un nome nuovo.
 
 ## Comandi
-`npm run dev`, `npm run build` (Vite, uscita in `dist/`), `npx vite preview`.
-I font nel CSS sono `url('fonts/...')`: si risolvono a runtime da `dist/assets/` (in `npm run dev` non si vedono).
+`npm run dev`, `npm run build` (Vite, uscita in `dist/`), `npx vite preview`. Non ci sono test né lint.
 
 ## Vercel
-Progetto previsto `diottria` (root directory `diottria`, framework Vite). Deploy automatici spenti
-(`vercel.json`): si pubblica con `create_deployment`.
+Progetto `apex-demo-ottica-diottria` (root directory `diottria`, framework Vite), dominio diottria.vercel.app.
+Deploy automatici spenti (`vercel.json`): si pubblica con `create_deployment`.

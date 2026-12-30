@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { MOTIVI, motivo as trovaMotivo } from "@data/motivi";
 import { nomeCompleto, persona, qualifica } from "@data/equipe";
@@ -8,7 +7,6 @@ import { STUDIO } from "@data/studio";
 import { giorniAgenda, nuovoCodice, professionisti, prossimoLibero, slotDelGiorno, type Prenotazione, type Slot } from "@/lib/agenda";
 import { aggiungiGiorni, dataLunga, giornoDi, hhmm, quandoBreve } from "@/lib/tempo";
 import { scaricaIcs } from "@/lib/ics";
-import { getLenis } from "@/lib/gsap";
 import { useStato } from "../Stato";
 import { Attenzione, Bimbo, Calendario, Cartella, Chiudi, Freccia, Fulmine, Gruppo, Indietro, Kit, Pillola, Scarica, Sorriso, Spunta, Telefono, Tessera, Foglio } from "../Icone";
 
@@ -52,7 +50,6 @@ export default function Cassetto() {
   useEffect(() => {
     prima.current = document.activeElement as HTMLElement;
     document.documentElement.classList.add("bloccato");
-    getLenis()?.stop();
     const tasti = (e: KeyboardEvent) => {
       if (e.key === "Escape") chiudiCassetto();
       if (e.key !== "Tab" || !scatola.current) return;
@@ -71,7 +68,6 @@ export default function Cassetto() {
     return () => {
       document.removeEventListener("keydown", tasti);
       document.documentElement.classList.remove("bloccato");
-      getLenis()?.start();
       prima.current?.focus?.();
     };
   }, [chiudiCassetto]);
@@ -192,7 +188,7 @@ export default function Cassetto() {
               <p className="morbido">Ci serve per darti il tempo giusto e la persona giusta.</p>
               {urgenti && (
                 <div className="urgenza" role="region" aria-label="Urgenza">
-                  <p style={{ display: "flex", gap: "0.5rem", alignItems: "center", fontWeight: 600 }}>
+                  <p style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
                     <Attenzione size={20} /> Hai dolore adesso? Chiamaci, è più veloce.
                   </p>
                   <a className="tel num" href={`tel:${STUDIO.urgenzeLink}`}>
@@ -206,7 +202,7 @@ export default function Cassetto() {
                       </button>
                     ))}
                   </div>
-                  <button className="link" style={{ color: "var(--color-porcellana)" }} onClick={() => setPasso(1)}>
+                  <button className="link" onClick={() => setPasso(1)}>
                     Scegli un altro giorno <Freccia size={18} />
                   </button>
                 </div>
@@ -254,7 +250,9 @@ export default function Cassetto() {
                       }}
                     >
                       {p ? (
-                        <Image src={p.foto} alt="" width={96} height={96} />
+                        <span className="icona sigla" aria-hidden>
+                          {p.nome.split(" ").map((x) => x[0]).join("")}
+                        </span>
                       ) : (
                         <span className="icona">
                           <Gruppo size={24} />
@@ -293,7 +291,7 @@ export default function Cassetto() {
               </div>
               {giornoScelto && (
                 <>
-                  <p style={{ fontWeight: 600, marginTop: "0.5rem" }}>{dataLunga(giornoScelto)}</p>
+                  <p className="giorno-scelto">{dataLunga(giornoScelto)}</p>
                   {[
                     { t: "Mattina", f: (s: Slot) => s.inizio < 780 },
                     { t: "Pomeriggio", f: (s: Slot) => s.inizio >= 780 },
@@ -361,7 +359,7 @@ export default function Cassetto() {
                   <input id="campo-email" type="email" inputMode="email" autoComplete="email" value={dati.email} onChange={(e) => setDati({ ...dati, email: e.target.value })} aria-invalid={!!errori.email} aria-describedby={errori.email ? "err-email" : undefined} />
                 </Campo>
                 <fieldset className="campo" aria-describedby={errori.primaVolta ? "err-primaVolta" : undefined}>
-                  <legend style={{ fontWeight: 600, fontSize: "0.9375rem", marginBottom: "0.35rem" }}>È la tua prima volta da noi?</legend>
+                  <legend style={{ fontSize: "0.9375rem", marginBottom: "0.35rem" }}>È la tua prima volta da noi?</legend>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.5rem" }}>
                     {[
                       { v: true, t: "Sì, è la prima volta" },
@@ -431,7 +429,7 @@ export default function Cassetto() {
                   )}
                 </dl>
               )}
-              <p style={{ fontWeight: 600, marginTop: "1.5rem" }}>Cosa portare</p>
+              <p className="portare-titolo">Cosa portare</p>
               <ul className="portare">
                 <li>
                   <Tessera size={22} /> Tessera sanitaria e documento
@@ -452,7 +450,7 @@ export default function Cassetto() {
 
         <div className="cassetto-piede">
           {fatta ? (
-            <button className="btn btn--bosco" onClick={chiudiCassetto}>
+            <button className="btn" onClick={chiudiCassetto}>
               Chiudi
             </button>
           ) : passo === 3 ? (
@@ -501,7 +499,7 @@ function Conferma({ p, quando, titolo }: { p: Prenotazione; quando: string; tito
       <p className="morbido">
         {trovaMotivo(p.motivo).nome} con {chi ? nomeCompleto(chi) : "lo studio"}, {STUDIO.via}, {STUDIO.piano}.
       </p>
-      <p className="occhiello" style={{ marginTop: "0.75rem" }}>
+      <p className="conferma-etichetta">
         Codice prenotazione
       </p>
       <p className="conferma-codice num">{p.codice}</p>
