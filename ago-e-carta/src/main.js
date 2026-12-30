@@ -35,6 +35,7 @@ function put(html, x, y, w, rot = 0, mini = null) {
 /* ritaglio vero con la sua ombra: due immagini della stessa misura, l'ombra sotto */
 const cut = (n, w, h, sizes, ws, wl) => `<img class="cut-sh" src="assets/img/${n}-ombra.webp" width="${w}" height="${h}" alt="" draggable="false" decoding="async"><img class="cut-im" src="assets/img/${n}-s.webp" srcset="assets/img/${n}-s.webp ${ws}w, assets/img/${n}-l.webp ${wl}w" sizes="${sizes}" width="${w}" height="${h}" alt="" draggable="false" decoding="async">`;
 const BOB = { w: 616, h: 1000 }, BRA = { w: 1600, h: 605 }, BOC = { w: 1200, h: 635 };
+const MESE = new Intl.DateTimeFormat('it-IT', { month: 'long', timeZone: 'Europe/Rome' }).format(new Date());
 const DA = Math.min(...FLASH.map(f => f.price));
 const [GIORNI, ORE] = INFO.orari[0];
 
@@ -42,7 +43,7 @@ const [GIORNI, ORE] = INFO.orari[0];
 put(`<div class="sign" id="centro" data-k="sign">
   <h1 class="sign-t"><span>Ago</span><span><i>&amp;</i> Carta</span></h1>
   <p class="sign-l">Tatuaggi su appuntamento ad Alessandria.</p>
-  <ul class="sign-f"><li>Flash da ${DA} €</li><li>${GIORNI.toLowerCase()}, ${ORE.replace(/:00/g, '')}</li><li>${INFO.via}</li></ul>
+  <ul class="sign-f"><li>Flash da ${DA} €</li><li>${GIORNI.toLowerCase()}, ${ORE.replace(/:00/g, '')}</li><li class="via">${INFO.via}</li></ul>
 </div>`, 1450, 590, 640, 0, '#F1E7D3');
 
 /* macchinetta a bobine appesa a un chiodo, sopra il nome */
@@ -62,7 +63,7 @@ put(`<button class="it board" type="button" data-k="book" data-id="cartello" ari
 </button>`, 1744, 1432, 336, -3, '#C1272D');
 
 /* invito a trascinare, scritto col pennarello sul muro */
-put(`<p class="hand drag-h" data-k="deco" aria-hidden="true"><svg viewBox="0 0 120 30"><path d="M40 15 H4 m10 -9 l-10 9 l10 9 M80 15 h36 m-10 -9 l10 9 l-10 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${FINE ? 'Trascina il muro: a sinistra i flash, a destra lavori e artisti.' : 'Trascina il muro con un dito: a sinistra i flash, a destra lavori e artisti.'}</p>`, 1452, 1548, 270, -2);
+put(`<p class="hand drag-h" data-k="deco" aria-hidden="true"><svg viewBox="0 0 120 30"><path d="M40 15 H4 m10 -9 l-10 9 l10 9 M80 15 h36 m-10 -9 l10 9 l-10 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${FINE ? 'Trascina il muro: a sinistra i flash, a destra lavori e artisti.' : 'Trascina il muro con un dito'}</p>`, 1452, FINE ? 1548 : 1500, 270, -2);
 
 /* provalo sulla pelle: un braccio vero ritagliato, con il flash appoggiato sopra */
 put(`<button class="it prova" type="button" data-k="skin" data-id="prova" aria-label="Provalo sulla pelle: scegli un flash e guardalo sul braccio o sulla schiena">
@@ -84,7 +85,7 @@ put(`<button class="it photo wide" type="button" data-k="studio" data-id="studio
 const tabs = ['tutti', 'old school', 'fine line', 'blackwork'];
 put(`<div class="sheet" data-k="sheet" data-id="foglio">
   <span class="pin p-l" aria-hidden="true"></span><span class="pin p-r" aria-hidden="true"></span>
-  <div class="sheet-h"><h2>Il foglio di dicembre</h2><p>Sedici disegni pronti, ognuno fatto una volta sola per chi arriva prima. Il prezzo a matita vale per la misura indicata.</p>
+  <div class="sheet-h"><h2>Il foglio di ${MESE}</h2><p>Sedici disegni pronti, ognuno fatto una volta sola per chi arriva prima. Il prezzo a matita vale per la misura indicata.</p>
   <div class="sheet-f" role="group" aria-label="Filtra per stile">${tabs.map((t, i) => `<button type="button" class="chip" data-f="${t}" aria-pressed="${i === 0}">${t}</button>`).join('')}</div></div>
   <ul class="sheet-g">${FLASH.map(f => `<li><button class="fl" type="button" data-k="flash" data-id="${f.id}" data-s="${f.style}" aria-label="${esc(f.name)}, ${f.style}, ${f.cm} centimetri, ${f.price} euro">${flashSvg(f)}<span class="fl-p">${f.price}</span><span class="fl-n">${esc(f.name)}</span></button></li>`).join('')}</ul>
   <p class="sheet-n">Disegni originali dello studio. Prezzi indicativi, il preventivo finale arriva dopo la consulenza.</p>
@@ -270,7 +271,7 @@ function release(e) {
 }
 addEventListener('pointerup', release); addEventListener('pointercancel', release);
 /* un trascinamento non deve diventare un click */
-viewport.addEventListener('click', e => { if (moved > 6) { e.stopPropagation(); e.preventDefault(); } }, true);
+viewport.addEventListener('click', e => { if (moved > 6 && e.detail) { e.stopPropagation(); e.preventDefault(); } }, true);
 
 function zoomAt(px, py, s) {
   s = Math.max(minS(), Math.min(MAXS, s));
@@ -555,7 +556,8 @@ document.addEventListener('click', e => {
   if (ixb) {
     const it = ITEMS.find(i => i.id === ixb.dataset.ix);
     closeIndex(false);
-    flyToItem(it, Math.max(cam.s, startScale()));
+    /* sul telefono l'oggetto riempie lo schermo in larghezza: tutto intero e leggibile */
+    flyToItem(it, PHONE() ? Math.max(0.46, Math.min(0.95, (VW - 28) / it.w)) : Math.max(cam.s, startScale()));
     setTimeout(() => (it.el.matches('button,a') ? it.el : it.el.querySelector('button'))?.focus({ preventScroll: true }), RM ? 0 : 1150);
   }
 });
@@ -629,6 +631,6 @@ document.fonts.ready.then(() => {
   measure(); drawMini(); resize();
   initInk({ selector: '.photo img', fine: FINE, rm: RM });
   initSkin({ rm: RM });
-  initBooking({ rm: RM, pickFlash: () => { const it = ITEMS.find(i => i.id === 'foglio'); flyToItem(it, Math.max(cam.s, startScale())); setTimeout(() => it.el.querySelector('.fl')?.focus({ preventScroll: true }), 1100); } });
+  initBooking({ rm: RM, pickFlash: () => { const it = ITEMS.find(i => i.id === 'foglio'); flyToItem(it, PHONE() ? Math.max(0.46, (VW - 28) / it.w) : Math.max(cam.s, startScale())); setTimeout(() => it.el.querySelector('.fl')?.focus({ preventScroll: true }), 1100); } });
   loader();
 });

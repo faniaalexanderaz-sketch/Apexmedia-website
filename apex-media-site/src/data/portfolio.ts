@@ -353,14 +353,14 @@ export const portfolio: PortfolioItem[] = [
     category: "persona",
     name: "Ago & Carta",
     sector: "Progetto dimostrativo: studio di tatuaggi ad Alessandria",
-    work: "Il sito è il muro dello studio: flash, foto e artisti da trascinare e aprire in primo piano, prova del tatuaggio sulla pelle e prenotazione in pochi passi",
+    work: "Il sito è la parete verde dello studio: flash con prezzo, lavori e artisti da trascinare e aprire in primo piano, prova del tatuaggio sulla pelle e prenotazione in 6 passi",
     url: "https://ago-e-carta.vercel.app",
     domain: "ago-e-carta.vercel.app",
     caption:
       "Ago & Carta — progetto dimostrativo con muro interattivo e prenotazioni",
     shots: {
       ...shot("ago"),
-      full: { src: "/work/ago-full.webp", width: 1200, height: 3782 },
+      full: { src: "/work/ago-full.webp", width: 1200, height: 3750 },
     },
   },
   {

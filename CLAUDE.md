@@ -432,7 +432,9 @@ risultato, recensioni, sconti. Sito `noindex`. Progetto Vercel `studio-moro` (ro
 Demo per il portfolio, rifatta a dicembre 2026: studio di tatuaggi inventato ad Alessandria. Il sito è
 "il muro dello studio": un canvas trascinabile (inerzia, pinch, mini-mappa) con flash, foto, artisti e
 cartello Prenota; ogni elemento si apre in primo piano. Vite + GSAP, WebGL a mano (inchiostro sulle foto,
-prova sulla pelle). Contenuti SOLO in `src/data.js` e `src/flash.js`. Foto Higgsfield in
+prova sulla pelle). Dal 30/12/2026 parete verde bottiglia #1E3A32 con oggetti ritagliati veri (mano con macchinetta,
+bobine, boccette, braccio), carta #F1E7D3, rosso #C1272D per le azioni; prima schermata del telefono composta
+(`WALL.phone`), mai due Prenota insieme, niente `filter: drop-shadow`. Contenuti SOLO in `src/data.js` e `src/flash.js`. Foto Higgsfield in
 `public/assets/img/`, prompt in `CREDITS.md`. Leggi `ago-e-carta/README.md` prima di toccarlo. Font Grenze
 Gotisch + Grenze. Progetto Vercel `apex-demo-ago-e-carta` (root `ago-e-carta`), online su
 ago-e-carta.vercel.app. Disclaimer "Attività non reale", `noindex`. Fa parte del rifacimento dei 5 demo
