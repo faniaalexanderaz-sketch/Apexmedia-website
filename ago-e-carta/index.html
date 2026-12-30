@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ago & Carta · Tatuaggi ad Alessandria (demo)</title>
-<meta name="claude:search" content="Sito dimostrativo di uno studio di tatuaggi inventato: un muro di intonaco trascinabile in tutte le direzioni, con flash appesi, foto dei lavori, artisti, orari e un cartello per prenotare. Si apre ogni elemento in primo piano, si prova un flash sulla foto di un braccio o di una schiena e si prenota una seduta finta. Canvas infinito, tattoo studio, portfolio di una web agency.">
+<meta name="claude:search" content="Sito dimostrativo di uno studio di tatuaggi inventato: un muro verniciato verde bottiglia trascinabile in tutte le direzioni, con flash appesi, oggetti veri ritagliati (la mano con la macchinetta, una macchinetta a bobine, le boccette di colore), foto dei lavori, artisti, orari e un cartello per prenotare. Si apre ogni elemento in primo piano, si prova un flash sulla foto di un braccio o di una schiena e si prenota una seduta finta. Canvas infinito, tattoo studio, portfolio di una web agency.">
 <meta name="description" content="Ago & Carta, studio di tatuaggi ad Alessandria. Il muro dello studio: flash, lavori, artisti e prenotazione. Demo realizzata da Apex Media.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#2a2219">
+<meta name="theme-color" content="#0E1B17">
 <link rel="preload" href="assets/fonts/grenze-gotisch-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/grenze-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/intonaco.webp" as="image">
+<link rel="preload" href="assets/img/muro-verde.webp" as="image">
 <link rel="stylesheet" href="./src/style.css">
 </head>
 <body>
@@ -27,9 +27,11 @@
 <main class="viewport" id="viewport" aria-label="Il muro dello studio. Trascina per muoverti, tocca un elemento per aprirlo. Frecce per spostarti, più e meno per avvicinarti.">
   <div class="world" id="world"></div>
 </main>
+<noscript><div class="nojs"><h1>Ago &amp; Carta</h1><p>Tatuaggi su appuntamento ad Alessandria, Vicolo del Torchio 7. Martedì – sabato, 11 – 20. Flash da 80 €, caparra 50 € scalata dal prezzo.</p><p>Per vedere il muro dei flash e prenotare serve JavaScript. Demo realizzata da Apex Media: attività non reale.</p></div></noscript>
 
 <!-- Comandi fissi -->
 <a class="mark" href="#centro" id="markHome" aria-label="Ago e Carta, torna al centro del muro">Ago <i>&amp;</i> Carta</a>
+<p class="demo-fix">Demo Apex Media · attività non reale</p>
 
 <div class="corner-tr">
   <button class="ui-btn" type="button" id="soundBtn" aria-pressed="false" title="Suono della macchinetta mentre trascini">Suono: spento</button>
@@ -96,7 +98,6 @@
 <dialog class="bk" id="bk" aria-labelledby="bkTitle">
   <form method="dialog" class="bk-in" id="bkForm" novalidate>
     <div class="bk-head">
-      <p class="bk-k">Ago &amp; Carta · foglio appuntamento</p>
       <h2 id="bkTitle">Prenota</h2>
       <button type="button" class="ui-btn" id="bkClose">Chiudi</button>
     </div>

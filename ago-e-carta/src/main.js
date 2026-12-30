@@ -17,7 +17,7 @@ const flashSvg = f => `<svg viewBox="0 0 120 120" aria-hidden="true">${f.svg}</s
 /* ------------------------------------------------------------------ */
 const ITEMS = []; // {el, x, y, w, h, kind, id, label}
 const world = $('#world'), viewport = $('#viewport');
-world.style.backgroundImage = 'url(assets/img/intonaco.webp)';
+world.style.backgroundImage = 'url(assets/img/muro-verde.webp)';
 world.style.width = WALL.w + 'px'; world.style.height = WALL.h + 'px';
 
 function put(html, x, y, w, rot = 0, mini = null) {
@@ -32,35 +32,53 @@ function put(html, x, y, w, rot = 0, mini = null) {
   return it;
 }
 
+/* ritaglio vero con la sua ombra: due immagini della stessa misura, l'ombra sotto */
+const cut = (n, w, h, sizes, ws, wl) => `<img class="cut-sh" src="assets/img/${n}-ombra.webp" width="${w}" height="${h}" alt="" draggable="false" decoding="async"><img class="cut-im" src="assets/img/${n}-s.webp" srcset="assets/img/${n}-s.webp ${ws}w, assets/img/${n}-l.webp ${wl}w" sizes="${sizes}" width="${w}" height="${h}" alt="" draggable="false" decoding="async">`;
+const BOB = { w: 616, h: 1000 }, BRA = { w: 1600, h: 605 }, BOC = { w: 1200, h: 635 };
+const DA = Math.min(...FLASH.map(f => f.price));
+const [GIORNI, ORE] = INFO.orari[0];
+
 /* insegna dipinta sul muro: il punto di partenza */
 put(`<div class="sign" id="centro" data-k="sign">
-  <p class="sign-k">Studio di tatuaggi · Alessandria</p>
-  <h1 class="sign-t"><span>Ago</span> <i>&amp;</i> <span>Carta</span></h1>
-  <p class="sign-l">Solo su appuntamento. Flash pronti, disegni su misura, tre artisti.</p>
-  <p class="sign-h" aria-hidden="true">${FINE ? 'Trascina il muro, clicca quello che vuoi vedere da vicino' : 'Trascina il muro con un dito, tocca quello che vuoi vedere'}</p>
-</div>`, 1310, 860, 900, 0, '#141210');
+  <h1 class="sign-t"><span>Ago</span><span><i>&amp;</i> Carta</span></h1>
+  <p class="sign-l">Tatuaggi su appuntamento ad Alessandria.</p>
+  <ul class="sign-f"><li>Flash da ${DA} €</li><li>${GIORNI.toLowerCase()}, ${ORE.replace(/:00/g, '')}</li><li>${INFO.via}</li></ul>
+</div>`, 1450, 590, 640, 0, '#F1E7D3');
 
-/* cartello prenota */
+/* macchinetta a bobine appesa a un chiodo, sopra il nome */
+put(`<div class="cut hang bobine" data-k="deco" aria-hidden="true">
+  <span class="nail"></span>
+  <span class="sw"><span class="filo"></span>${cut('bobine', BOB.w, BOB.h, '172px', 320, 616)}</span>
+</div>`, 1872, 596, 172, 0);
+
+/* la mano del tatuatore: esce da sotto il foglio dei flash e punta il cartello */
+put(`<div class="cut mano" data-k="deco" aria-hidden="true">${cut('mano', 1600, 618, '760px', 900, 1600)}</div>`, 1230, 1128, 760, 5);
+
+/* cartello prenota: l'unico tasto rosso della prima schermata */
 put(`<button class="it board" type="button" data-k="book" data-id="cartello" aria-label="Prenota una consulenza">
-  <span class="nail" aria-hidden="true"></span><svg class="string" viewBox="0 0 300 70" aria-hidden="true"><path d="M150 4 L22 68 M150 4 L278 68" stroke="#141210" stroke-width="2" fill="none"/></svg>
-  <span class="board-in"><b>Prenota</b><span>una consulenza</span><small>Caparra 50 €, scalata dal prezzo. Ritocco gratis entro tre mesi.</small></span>
-</button>`, 2280, 1220, 300, -3, '#C1272D');
+  <span class="nail" aria-hidden="true"></span>
+  <span class="sw"><svg class="string" viewBox="0 0 336 70" aria-hidden="true"><path d="M168 4 L24 68 M168 4 L312 68" stroke="#0b0a09" stroke-width="2.5" fill="none"/></svg>
+  <span class="board-in"><b>Prenota</b><span>una consulenza</span><small>Caparra 50 €, scalata dal prezzo. Ritocco gratis entro tre mesi.</small></span></span>
+</button>`, 1744, 1432, 336, -3, '#C1272D');
 
-/* provalo sulla pelle */
-put(`<button class="it polaroid try" type="button" data-k="skin" data-id="prova" aria-label="Provalo sulla pelle: scegli un flash e guardalo sul braccio o sulla schiena">
-  <span class="tape t1" aria-hidden="true"></span>
-  <span class="try-ph"><img src="assets/img/pelle-braccio-s.webp" alt="" draggable="false"><svg class="try-fl" viewBox="0 0 120 120" aria-hidden="true">${byId.rondine.svg}</svg></span>
-  <span class="pol-cap">Provalo sulla pelle <em>braccio o schiena, misura e prezzo dal vivo</em></span>
-</button>`, 1060, 1360, 360, 4, '#F1E7D3');
+/* invito a trascinare, scritto col pennarello sul muro */
+put(`<p class="hand drag-h" data-k="deco" aria-hidden="true"><svg viewBox="0 0 120 30"><path d="M40 15 H4 m10 -9 l-10 9 l10 9 M80 15 h36 m-10 -9 l10 9 l-10 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${FINE ? 'Trascina il muro: a sinistra i flash, a destra lavori e artisti.' : 'Trascina il muro con un dito: a sinistra i flash, a destra lavori e artisti.'}</p>`, 1452, 1548, 270, -2);
+
+/* provalo sulla pelle: un braccio vero ritagliato, con il flash appoggiato sopra */
+put(`<button class="it prova" type="button" data-k="skin" data-id="prova" aria-label="Provalo sulla pelle: scegli un flash e guardalo sul braccio o sulla schiena">
+  <span class="cut">${cut('braccio', BRA.w, BRA.h, '640px', 800, 1600)}</span>
+  <svg class="try-fl" viewBox="0 0 120 120" aria-hidden="true">${byId.rondine.svg}</svg>
+  <span class="tag"><b>Provalo sulla pelle</b><em>braccio o schiena, misura e prezzo dal vivo</em></span>
+</button>`, 800, 1740, 640, -4, '#F1E7D3');
 
 /* adesivo Apex */
 put(`<a class="it apex-st" href="https://infoapex.eu" target="_blank" rel="noopener" data-k="apex" data-id="apex" aria-label="Demo · Apex Media, apri infoapex.eu">
-  <span>Demo</span><b>Apex Media</b><small>vuoi un sito così?</small></a>`, 1560, 1440, 150, -9, '#1E5C57');
+  <span>Demo</span><b>Apex Media</b><small>vuoi un sito così?</small></a>`, 1560, 1990, 150, -9, '#E0A526');
 
 /* foto dello studio */
 put(`<button class="it photo wide" type="button" data-k="studio" data-id="studio" aria-label="Lo studio, primo piano">
-  <span class="tape t2" aria-hidden="true"></span>${img('studio-muro', 'Lo studio: muro con i flash appesi, lettino nero e finestra sul vicolo', '520px')}
-  <span class="ph-cap">Lo studio, primo piano</span></button>`, 1780, 1560, 500, -1.5);
+  <span class="tape t2" aria-hidden="true"></span>${img('studio-verde', 'Lo studio: muro verde con i flash appesi, lettino nero, credenza e finestra sul vicolo', '520px')}
+  <span class="ph-cap">Lo studio, primo piano</span></button>`, 2150, 1470, 500, -1.5);
 
 /* foglio dei flash */
 const tabs = ['tutti', 'old school', 'fine line', 'blackwork'];
@@ -70,7 +88,10 @@ put(`<div class="sheet" data-k="sheet" data-id="foglio">
   <div class="sheet-f" role="group" aria-label="Filtra per stile">${tabs.map((t, i) => `<button type="button" class="chip" data-f="${t}" aria-pressed="${i === 0}">${t}</button>`).join('')}</div></div>
   <ul class="sheet-g">${FLASH.map(f => `<li><button class="fl" type="button" data-k="flash" data-id="${f.id}" data-s="${f.style}" aria-label="${esc(f.name)}, ${f.style}, ${f.cm} centimetri, ${f.price} euro">${flashSvg(f)}<span class="fl-p">${f.price}</span><span class="fl-n">${esc(f.name)}</span></button></li>`).join('')}</ul>
   <p class="sheet-n">Disegni originali dello studio. Prezzi indicativi, il preventivo finale arriva dopo la consulenza.</p>
-</div>`, 260, 520, 780, -1, '#F1E7D3');
+</div>`, 560, 640, 780, -1, '#F1E7D3');
+
+/* mensola con le boccette di colore, a cavallo del bordo del foglio */
+put(`<div class="cut mensola" data-k="deco" aria-hidden="true">${cut('boccette', BOC.w, BOC.h, '440px', 700, 1200)}<span class="asse"></span></div>`, 760, 408, 440, 0.6);
 
 /* orari e indirizzo */
 put(`<button class="it card-biz" type="button" data-k="info" data-id="orari" aria-label="Orari, indirizzo e telefono">
@@ -78,7 +99,7 @@ put(`<button class="it card-biz" type="button" data-k="info" data-id="orari" ari
   <span class="biz-t">Ago &amp; Carta</span>
   <span class="biz-r">${INFO.orari.map(([d, h]) => `<span><em>${d}</em><b>${h}</b></span>`).join('')}<span><em>Telefono</em><b>${INFO.tel}</b></span></span>
   <span class="biz-a">${INFO.via}, Alessandria</span>
-</button>`, 1180, 430, 380, 2.5, '#F1E7D3');
+</button>`, 1420, 140, 380, 2.5, '#D8C19A');
 
 put(`<button class="it card-map" type="button" data-k="info" data-id="mappa" aria-label="Come arrivare: ${INFO.via}, Alessandria">
   <span class="pin p-c" aria-hidden="true"></span>
@@ -95,26 +116,26 @@ put(`<button class="it card-map" type="button" data-k="info" data-id="mappa" ari
     <text x="258" y="180" font-size="20" fill="#141210" font-family="'Grenze Gotisch', serif">Ago &amp; Carta</text>
   </svg>
   <span class="map-cap">${INFO.via}</span>
-</button>`, 1620, 380, 420, -2, '#F1E7D3');
+</button>`, 1850, 90, 400, -2, '#F1E7D3');
 
 /* lavori guariti */
-const LPOS = [[2140, 330, 300, -3], [2490, 250, 270, 2], [2820, 360, 300, -1.5], [2470, 700, 290, 3]];
+const LPOS = [[2180, 620, 300, -3], [2530, 530, 270, 2], [2860, 640, 300, -1.5], [2510, 990, 290, 3]];
 LAVORI.forEach((l, i) => {
   const [x, y, w, r] = LPOS[i];
   put(`<button class="it photo" type="button" data-k="lavoro" data-id="${l.id}" aria-label="${esc(l.t)}">
     <span class="tape t${1 + i % 3}" aria-hidden="true"></span>${img(l.img, l.t)}<span class="ph-cap">${esc(l.t)}</span></button>`, x, y, w, r);
 });
-put(`<p class="hand" data-k="deco" aria-hidden="true">lavori guariti, fotografati in studio ↓</p>`, 2160, 230, 420, -2);
+put(`<p class="hand" data-k="deco" aria-hidden="true">lavori guariti, fotografati in studio ↓</p>`, 2190, 520, 300, -2);
 
 /* artisti */
-const APOS = [[2760, 1000, 280, -2.5], [3120, 1080, 270, 3], [2920, 1530, 280, -1]];
+const APOS = [[2900, 1120, 280, -2.5], [3230, 1200, 270, 3], [3170, 1660, 280, -1]];
 ARTISTS.forEach((a, i) => {
   const [x, y, w, r] = APOS[i];
   put(`<button class="it photo artist" type="button" data-k="artist" data-id="${a.id}" aria-label="${a.n}: ${esc(a.who)}">
-    <span class="tape t${2 + i % 2}" aria-hidden="true"></span>${img(a.img, `${a.n} al lavoro, di spalle`)}
+    <span class="clip" aria-hidden="true"></span>${img(a.img, `${a.n} al lavoro, di spalle`)}
     <span class="ph-cap"><b>${a.n}</b> ${esc(a.who.split('.')[0].split(', ')[1] || '')}</span></button>`, x, y, w, r);
 });
-put(`<p class="hand" data-k="deco" aria-hidden="true">tre mani, tre segni →</p>`, 2700, 900, 360, 3);
+put(`<p class="hand" data-k="deco" aria-hidden="true">tre mani, tre segni →</p>`, 2664, 1440, 230, 3);
 
 /* cura */
 put(`<button class="it typed" type="button" data-k="cura" data-id="cura" aria-label="Le prime due settimane: come curare il tatuaggio">
@@ -122,14 +143,14 @@ put(`<button class="it typed" type="button" data-k="cura" data-id="cura" aria-la
   <span class="ty-h">Le prime due settimane</span>
   <span class="ty-l">${CURA.map(([b]) => `<span>${esc(b)}</span>`).join('')}</span>
   <span class="ty-more">leggi tutto</span>
-</button>`, 380, 1660, 430, 1.5, '#F1E7D3');
+</button>`, 300, 1800, 430, 1.5, '#F1E7D3');
 
 /* come funziona: striscia di carta transfer */
 put(`<button class="it strip" type="button" data-k="come" data-id="come" aria-label="Dalla carta alla pelle: i quattro passaggi">
   <span class="tape t1" aria-hidden="true"></span><span class="tape t2 tr" aria-hidden="true"></span>
   <span class="st-h">Dalla carta alla pelle</span>
   <span class="st-r">${STEPS_HOW.map(([t], i) => `<span><i>${i + 1}</i>${t}</span>`).join('<b aria-hidden="true">→</b>')}</span>
-</button>`, 900, 1980, 640, -1, '#A9C7C2');
+</button>`, 880, 2130, 640, -1, '#C9BEE0');
 
 /* igiene */
 put(`<button class="it typed lab" type="button" data-k="igiene" data-id="igiene" aria-label="Igiene: pulito come uno studio medico">
@@ -137,24 +158,24 @@ put(`<button class="it typed lab" type="button" data-k="igiene" data-id="igiene"
   <span class="ty-h">Pulito come uno studio medico</span>
   <span class="ty-l">${IGIENE.slice(0, 2).map(t => `<span>${esc(t)}</span>`).join('')}</span>
   <span class="ty-more">leggi tutto</span>
-</button>`, 2060, 1900, 380, -2, '#F1E7D3');
+</button>`, 1840, 1960, 380, -2, '#FBF7EF');
 
 /* domande: post-it */
-const FPOS = [[2560, 1960, -4], [2800, 2010, 3], [3040, 1950, -2], [2660, 2240, 2], [2930, 2260, -3]];
+const FPOS = [[2400, 2000, -4], [2640, 2050, 3], [2880, 1990, -2], [2500, 2250, 2], [2770, 2270, -3]];
 FAQ.forEach(([q], i) => {
   const [x, y, r] = FPOS[i];
-  put(`<button class="it postit n${i % 3}" type="button" data-k="faq" data-id="faq${i}" aria-label="Domanda: ${esc(q)}"><span>${esc(q)}</span></button>`, x, y, 210, r, ['#E0A526', '#F1E7D3', '#A9C7C2'][i % 3]);
+  put(`<button class="it postit n${i % 3}" type="button" data-k="faq" data-id="faq${i}" aria-label="Domanda: ${esc(q)}"><span>${esc(q)}</span></button>`, x, y, 210, r, ['#E0A526', '#F1E7D3', '#C9BEE0'][i % 3]);
 });
-put(`<p class="hand" data-k="deco" aria-hidden="true">domande che ci fanno tutti</p>`, 2600, 1880, 400, -1);
+put(`<p class="hand" data-k="deco" aria-hidden="true">domande che ci fanno tutti</p>`, 2440, 1920, 400, -1);
 
 /* scarti di carta transfer: lo stencil viola che si appoggia sulla pelle */
-[['carpa', 820, 1560, 190, 7], ['teschio', 1120, 150, 170, -6], ['serpente', 2030, 1320, 175, 5], ['nave', 3240, 1470, 200, -4]].forEach(([id, x, y, w, r]) => {
+[['carpa', 350, 1480, 180, 7], ['teschio', 1180, 250, 170, -6], ['serpente', 2190, 1200, 170, 5], ['nave', 2900, 1650, 200, -4]].forEach(([id, x, y, w, r]) => {
   const f = byId[id];
   put(`<button class="it stencil" type="button" data-k="flash" data-id="${id}" aria-label="Stencil di ${esc(f.name)}, ${f.price} euro">${flashSvg(f)}<span>stencil · ${esc(f.name.toLowerCase())}</span></button>`, x, y, w, r, '#d9d2e6');
 });
 
 /* etichetta demo */
-put(`<p class="demo-lbl" data-k="deco">Demo realizzata da Apex Media. Attività non reale: nomi, indirizzo, prezzi e prenotazioni sono dimostrativi.</p>`, 1300, 2360, 560, 0);
+put(`<p class="demo-lbl" data-k="deco">Demo realizzata da Apex Media. Attività non reale: nomi, indirizzo, prezzi e prenotazioni sono dimostrativi.</p>`, 1300, 2380, 560, 0);
 
 /* aggiorna altezze reali */
 function measure() { ITEMS.forEach(it => { it.h = it.el.offsetHeight; it.w = it.el.offsetWidth; }); }
@@ -162,13 +183,20 @@ function measure() { ITEMS.forEach(it => { it.h = it.el.offsetHeight; it.w = it.
 /* ------------------------------------------------------------------ */
 /* 2. La telecamera: trascina con inerzia, rotellina, pinch, tastiera  */
 /* ------------------------------------------------------------------ */
-const cam = { x: WALL.start.x, y: WALL.start.y, s: 1 };
 const vel = { x: 0, y: 0 };
 let VW = innerWidth, VH = innerHeight;
 const minS = () => Math.max(0.28, Math.min(VW / WALL.w, VH / WALL.h) * 1.05);
 const MAXS = 1.8;
-const startScale = () => VW < 760 ? Math.max(0.38, VW / 1000) : Math.min(0.75, Math.max(0.45, VW / 2250));
-cam.s = startScale();
+/* Prima schermata. Sul telefono è una composizione precisa (WALL.phone): nome, cosa si fa e dove,
+   la mano che entra dal bordo e un solo cartello Prenota. Sul computer si parte più larghi. */
+const PHONE = () => VW < 760;
+const startScale = () => PHONE() ? Math.max(0.4, Math.min(VW / WALL.phone.w, VH / WALL.phone.h)) : Math.min(0.75, Math.max(0.45, VW / 2250));
+function home() {
+  const s = startScale();
+  if (!PHONE()) return { x: WALL.start.x, y: WALL.start.y, s };
+  return { x: WALL.phone.x + VW / 2 / s, y: WALL.phone.y + VH / 2 / s, s };
+}
+const cam = home();
 
 function clampCam(soft = false) {
   const hw = VW / 2 / cam.s, hh = VH / 2 / cam.s, pad = 160;
@@ -181,7 +209,19 @@ function clampCam(soft = false) {
 }
 function apply() {
   world.style.transform = `translate3d(${(VW / 2 - cam.x * cam.s).toFixed(2)}px, ${(VH / 2 - cam.y * cam.s).toFixed(2)}px, 0) scale(${cam.s.toFixed(4)})`;
-  updateMini();
+  updateMini(); onePrenota();
+}
+/* Niente doppioni nella stessa schermata: finché il cartello appeso è in vista il timbro fisso sta via,
+   e finché si legge l'insegna dipinta il marchio in alto a sinistra non serve. */
+const SEEN = [['cartello', 'board-seen', 0.6], ['centro', 'sign-seen', 0.45]].map(([id, cls, min]) => ({ id, cls, min, it: null, on: null }));
+function onePrenota() {
+  const hw = VW / 2 / cam.s, hh = VH / 2 / cam.s;
+  for (const o of SEEN) {
+    o.it ||= ITEMS.find(i => (i.id || i.el.id) === o.id); const it = o.it; if (!it || !it.h) continue;
+    const ox = Math.min(it.x + it.w, cam.x + hw) - Math.max(it.x, cam.x - hw), oy = Math.min(it.y + it.h, cam.y + hh) - Math.max(it.y, cam.y - hh);
+    const on = ox > it.w * o.min && oy > it.h * o.min;
+    if (on !== o.on) { o.on = on; document.body.classList.toggle(o.cls, on); }
+  }
 }
 
 let dragging = false, moved = 0, flying = null;
@@ -304,11 +344,11 @@ const MW = 180, MH = 125, mk = Math.min(MW / WALL.w, MH / WALL.h);
 function drawMini() {
   const dpr = Math.min(2, devicePixelRatio || 1);
   mini.width = MW * dpr; mini.height = MH * dpr; mctx.scale(dpr, dpr);
-  mctx.fillStyle = '#cdbb9b'; mctx.fillRect(0, 0, MW, MH);
+  mctx.fillStyle = '#1E3A32'; mctx.fillRect(0, 0, MW, MH);
   ITEMS.forEach(it => {
     if (it.kind === 'deco') return;
-    mctx.fillStyle = it.mini || (it.kind === 'photo' || ['lavoro', 'artist', 'studio'].includes(it.kind) ? '#3b3128' : '#F1E7D3');
-    if (['lavoro', 'artist', 'studio'].includes(it.kind)) mctx.fillStyle = '#4a3d31';
+    mctx.fillStyle = it.mini || '#F1E7D3';
+    if (['lavoro', 'artist', 'studio'].includes(it.kind)) mctx.fillStyle = '#9B8A6C';
     mctx.fillRect(it.x * mk, it.y * mk, Math.max(2, it.w * mk), Math.max(2, it.h * mk));
   });
 }
@@ -357,7 +397,7 @@ function cardFor(k, id) {
   if (k === 'flash') {
     const f = byId[id], a = ARTISTS.find(x => x.style === f.style);
     return { big: `<div class="cu-flash">${flashSvg(f)}</div>`, html: `
-      <p class="cu-k">Flash · ${f.style}</p><h2 id="cuTitle">${esc(f.name)}</h2>
+      <h2 id="cuTitle">${esc(f.name)}</h2><p class="cu-meta">Flash ${f.style}, pezzo unico</p>
       <p class="cu-price">${eur(f.price)} <small>a ${f.cm} cm</small></p>
       <p>Disegnato una volta sola: chi lo prenota per primo lo porta via, poi il foglio si aggiorna. Lo tatua di solito ${a.n} (${a.who.split('.')[0].split(', ')[1]}).</p>
       <div class="cu-act"><button class="btn btn-red" type="button" data-book-flash="${f.id}">Prenota questo flash</button><button class="btn btn-ghost" type="button" data-skin="${f.id}">Provalo sulla pelle</button></div>` };
@@ -365,36 +405,36 @@ function cardFor(k, id) {
   if (k === 'lavoro') {
     const l = LAVORI.find(x => x.id === id), a = ARTISTS.find(x => x.id === l.a);
     return { big: `<div class="cu-ph">${img(l.img, l.t, '90vw')}</div>`, html: `
-      <p class="cu-k">Lavoro guarito</p><h2 id="cuTitle">${esc(l.t)}</h2><p>${esc(l.d)}</p>
+      <h2 id="cuTitle">${esc(l.t)}</h2><p>${esc(l.d)}</p>
       <div class="cu-act">${a ? `<button class="btn btn-red" type="button" data-book-artist="${a.id}">Prenota con ${a.n}</button>` : `<button class="btn btn-red" type="button" data-book="primo piano">Prenota una consulenza</button>`}${l.fl ? `<button class="btn btn-ghost" type="button" data-skin="${l.fl}">Prova questo flash</button>` : ''}</div>` };
   }
   if (k === 'artist') {
     const a = ARTISTS.find(x => x.id === id);
     return { big: `<div class="cu-ph">${img(a.img, `${a.n} al lavoro`, '90vw')}</div>`, html: `
-      <p class="cu-k">${a.style}</p><h2 id="cuTitle">${a.n}</h2><p class="cu-who">${esc(a.who)}</p>
+      <h2 id="cuTitle">${a.n}</h2><p class="cu-meta">${a.style}</p><p class="cu-who">${esc(a.who)}</p>
       <blockquote>${esc(a.q)}</blockquote>
       <div class="cu-act"><button class="btn btn-red" type="button" data-book-artist="${a.id}">Prenota con ${a.n}</button></div>
       <div class="cu-mini">${FLASH.filter(f => f.style === a.style).map(f => `<button type="button" class="mini-fl" data-goflash="${f.id}" aria-label="${esc(f.name)}, ${f.price} euro">${flashSvg(f)}</button>`).join('')}</div>` };
   }
-  if (k === 'studio') return { big: `<div class="cu-ph">${img('studio-muro', 'Lo studio', '90vw')}</div>`, html: `
-      <p class="cu-k">Lo studio</p><h2 id="cuTitle">Primo piano, finestra sul vicolo</h2>
+  if (k === 'studio') return { big: `<div class="cu-ph">${img('studio-verde', 'Lo studio: muro verde con i flash, lettino nero e finestra sul vicolo', '90vw')}</div>`, html: `
+      <h2 id="cuTitle">Lo studio: primo piano, finestra sul vicolo</h2>
       <p>${esc(INFO.via)}, ${esc(INFO.citta)}</p><p>Una stanza con il muro dei flash, postazioni separate e un tavolo per disegnare insieme durante la consulenza.</p>
       <div class="cu-act"><button class="btn btn-red" type="button" data-book="studio">Prenota una consulenza</button></div>` };
   if (k === 'info') return { html: `
-      <p class="cu-k">Dove e quando</p><h2 id="cuTitle">${esc(INFO.via)}</h2><p>${esc(INFO.citta)}</p>
+      <h2 id="cuTitle">${esc(INFO.via)}</h2><p>${esc(INFO.citta)}</p>
       <dl class="cu-dl">${INFO.orari.map(([d, h]) => `<div><dt>${d}</dt><dd>${h}</dd></div>`).join('')}<div><dt>Telefono</dt><dd>${INFO.tel}</dd></div></dl>
       <p class="note">${esc(INFO.nota)}</p>
       <div class="cu-act"><button class="btn btn-red" type="button" data-book="info">Prenota una consulenza</button></div>` };
-  if (k === 'cura') return { html: `<p class="cu-k">Dopo la seduta</p><h2 id="cuTitle">Le prime due settimane</h2>
+  if (k === 'cura') return { html: `<h2 id="cuTitle">Le prime due settimane</h2>
       <ol class="cu-ol">${CURA.map(([b, t]) => `<li><b>${esc(b)}</b> ${esc(t)}</li>`).join('')}</ol>` };
-  if (k === 'come') return { html: `<p class="cu-k">Come funziona</p><h2 id="cuTitle">Dalla carta alla pelle</h2>
+  if (k === 'come') return { html: `<h2 id="cuTitle">Dalla carta alla pelle</h2>
       <ol class="cu-ol">${STEPS_HOW.map(([b, t]) => `<li><b>${b}.</b> ${esc(t)}</li>`).join('')}</ol>
       <div class="cu-act"><button class="btn btn-red" type="button" data-book="come">Inizia dalla consulenza</button></div>` };
-  if (k === 'igiene') return { html: `<p class="cu-k">Igiene</p><h2 id="cuTitle">Pulito come uno studio medico</h2>
+  if (k === 'igiene') return { html: `<h2 id="cuTitle">Pulito come uno studio medico</h2>
       <ul class="cu-ul">${IGIENE.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` };
   if (k === 'faq') {
     const i = +id.replace('faq', '');
-    return { html: `<p class="cu-k">Domande che ci fanno tutti</p><h2 id="cuTitle">${esc(FAQ[i][0])}</h2><p class="cu-ans">${esc(FAQ[i][1])}</p>
+    return { html: `<h2 id="cuTitle">${esc(FAQ[i][0])}</h2><p class="cu-ans">${esc(FAQ[i][1])}</p>
       <div class="cu-faq">${FAQ.map(([q], j) => j === i ? '' : `<button type="button" class="lnk" data-faq="${j}">${esc(q)}</button>`).join('')}</div>` };
   }
 }
@@ -521,7 +561,7 @@ document.addEventListener('click', e => {
 });
 $('#zIn').addEventListener('click', () => flyTo(cam.x, cam.y, cam.s * 1.35, .5));
 $('#zOut').addEventListener('click', () => flyTo(cam.x, cam.y, cam.s / 1.35, .5));
-$('#markHome').addEventListener('click', e => { e.preventDefault(); flyTo(WALL.start.x, WALL.start.y, startScale()); });
+$('#markHome').addEventListener('click', e => { e.preventDefault(); const h = home(); flyTo(h.x, h.y, h.s); });
 
 addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
@@ -551,11 +591,19 @@ addEventListener('resize', resize);
 
 function entrance() {
   if (RM) return;
-  const vis = ITEMS.filter(it => it.kind !== 'sign');
+  const vis = ITEMS.filter(it => it.kind !== 'sign' && !it.el.classList.contains('mano'));
   gsap.from(vis.map(i => i.el), { opacity: 0, y: -30, rotate: (i, el) => (parseFloat(el.style.getPropertyValue('--r')) || 0) * 3, duration: 0.9, ease: 'back.out(1.4)', stagger: { each: 0.025, from: 'center' }, delay: 0.1, clearProps: 'opacity,transform' });
-  gsap.from('.sign-t span, .sign-t i', { yPercent: 40, opacity: 0, filter: 'blur(8px)', duration: 1, ease: 'expo.out', stagger: 0.08 });
-  gsap.from(cam, { s: cam.s * 1.18, duration: 1.6, ease: 'expo.out', onUpdate: apply });
-  gsap.from('.mark, .corner-tr > *, .minimap, .stamp', { opacity: 0, y: 12, duration: 0.6, stagger: 0.06, delay: 0.5 });
+  gsap.from('.sign-t > span', { yPercent: 30, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.09 });
+  gsap.from('.sign-l, .sign-f', { y: 18, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08, delay: 0.25 });
+  /* la mano entra dal bordo, poi il muro fa un piccolo scatto di lato: si capisce che si trascina */
+  gsap.from('.mano', { x: -260, opacity: 0, duration: 1.1, ease: 'expo.out', delay: 0.35, clearProps: 'opacity,transform' });
+  gsap.delayedCall(1.6, () => {
+    if (dragging || flying || moved || anyOverlay()) return;
+    const x0 = cam.x;
+    const tl = gsap.timeline({ onUpdate: () => { if (dragging || flying) tl.kill(); else apply(); } });
+    tl.to(cam, { x: x0 + 46 / cam.s, duration: 0.5, ease: 'power2.out' }).to(cam, { x: x0, duration: 0.9, ease: 'elastic.out(1, 0.6)' });
+  });
+  gsap.from('.mark, .demo-fix, .corner-tr > *, .minimap', { opacity: 0, y: 12, duration: 0.6, stagger: 0.06, delay: 0.5 });
 }
 
 function loader() {
