@@ -69,10 +69,12 @@ registrare (DNS: A @ 216.198.79.1, CNAME www → 61bd43ed40254e43.vercel-dns-017
 
 ## Forno Zingarelli (`forno-zingarelli/`)
 
-Demo per il portfolio: pizzeria napoletana inventata ad Alessandria (Next.js 16 + GSAP, nessun
-database, prenotazione e asporto finti in stato locale). Leggi `forno-zingarelli/README.md` prima di
-toccarlo. Contenuti, prezzi e orari SOLO in `src/lib/dati.ts`. Progetto Vercel previsto
-`forno-zingarelli` (root directory `forno-zingarelli`). Disclaimer "Attività non reale" obbligatorio.
+Demo per il portfolio: pizzeria napoletana inventata ad Alessandria (Next.js 16 + GSAP, nessun database, prenotazione e
+asporto finti in stato locale). Rifatta a dicembre 2026 come "insegna di pizzeria": pizza ritagliata enorme che esce dal
+bordo e cade sul menu, tre pizze grandi con prezzo e tasto, ingredienti ritagliati. Leggi `forno-zingarelli/README.md`
+prima di toccarlo. Contenuti, prezzi e orari SOLO in `src/lib/dati.ts`. Font SOLO Bevan e Libre Franklin. Colori: farina
+#FBF6EC, rosso #CF2E1D (testo piccolo #A82414), nero #1A1512. Ritagli in `public/img/ritagli/` (`CREDITS.md`), mai sopra
+i tasti. Progetto Vercel `forno-zingarelli` (root directory `forno-zingarelli`). Disclaimer "Attività non reale" obbligatorio.
 
 ## Officina Bormida (`officina-bormida/`)
 
@@ -89,12 +91,14 @@ dentro `@layer components`. Progetto Vercel `officina-bormida`. Disclaimer "Atti
 
 ## Vetro Bar & Club (`vetro-bar/`)
 
-Demo per il portfolio: bar caffetteria inventato ad Alessandria che venerdì e sabato diventa club
-(Next.js 16 + GSAP + Lenis, nessun database, lista e tavoli finti in stato locale con .ics e biglietto PNG).
-Leggi `vetro-bar/README.md` prima di toccarlo. Firma: interruttore Giorno/Notte nell'header, modalità
-scelta dall'ora di Alessandria, `?modo=notte` per forzarla. Contenuti SOLO in `vetro-bar/data/*.ts`.
-Progetto Vercel previsto `vetro-bar` (root directory `vetro-bar`). Disclaimer "Attività non reale"
-obbligatorio, `noindex` salvo `INDICIZZA=1`.
+Demo per il portfolio: bar caffetteria inventato ad Alessandria che venerdì e sabato diventa club (Next.js 16 + GSAP,
+nessun database, lista e tavoli finti in stato locale con .ics e biglietto PNG). Rifatto a dicembre 2026 come "vetro di
+bottiglia": un bicchiere solo in apertura, cappuccino di giorno e negroni di notte. Leggi `vetro-bar/README.md` prima di
+toccarlo. Firma: interruttore Giorno/Notte nell'header, modalità scelta dall'ora di Alessandria, `?modo=notte` per
+forzarla. Contenuti SOLO in `vetro-bar/data/*.ts`. Font SOLO Krona One e Albert Sans. Colori: giorno #EEF1EA, #BFD9CB,
+arancio #F0641E; notte #0B1F19, #12352B, ambra #F2A93B (arancio e ambra solo azioni e disco). Progetto Vercel `vetro-bar`
+(root directory `vetro-bar`), online su vetro-bar-plum.vercel.app. Disclaimer "Attività non reale" obbligatorio,
+`noindex` salvo `INDICIZZA=1`.
 
 ## Barberia Trentasei (`barberia-trentasei/`)
 
@@ -137,16 +141,15 @@ generiche, recensioni o stelline, gradienti viola-blu, glassmorphism. Progetto V
 
 ## Tondo (`tondo/`)
 
-Demo per il portfolio: pizzeria d'asporto contemporanea inventata ad Alessandria, sito che è una
-macchina per ordinare (Next.js 16 + Tailwind v4 + GSAP per le sezioni narrative + Framer Motion per
-configuratore e carrello, nessun database: Zustand + localStorage `tondo-demo`). Configuratore con
-pizza SVG vista dall'alto (max 6 ingredienti, prezzo riga per riga), cassa in 4 passi con fasce del
-forno (12 pizze ogni 15'), tracking, I miei ordini, tessera 10 timbri con codice pizza gratis vero.
-Leggi `tondo/README.md` prima di toccarlo. Dati SOLO in `src/data/`, importi in centesimi, test in
-`src/lib/__test__/`. Font SOLO Unbounded e Onest. Colori: pistacchio #A8C66C, pesca #F7B7A3,
-oltremare #2B3FBF, pomodoro #E5482F (testo piccolo rosso #B8321C), crema #FFF6E9, nero #1A1A1A.
-Disclaimer "Attività non reale" e badge "Demo · Apex Media" obbligatori, `noindex` salvo
-`INDICIZZA=1`. Progetto Vercel `tondo` (root directory `tondo`).
+Demo per il portfolio: pizzeria d'asporto contemporanea inventata ad Alessandria, sito che è una macchina per ordinare
+(Next.js 16 + Tailwind v4 + GSAP + Framer Motion per configuratore e carrello, nessun database: Zustand + localStorage
+`tondo-demo`). Rifatta a dicembre 2026 come "corriere della pizza": la prima schermata è già l'ordine (pizza ritagliata,
+prezzo, "Aggiungi al cartone"). Configuratore con pizza SVG vista dall'alto (max 6 ingredienti, prezzo riga per riga),
+cassa in 4 passi con fasce del forno (12 pizze ogni 15'), tracking, I miei ordini, tessera 10 timbri con codice pizza
+gratis vero. Leggi `tondo/README.md` prima di toccarlo. Dati SOLO in `src/data/`, importi in centesimi, test in
+`src/lib/__test__/`. Font SOLO Barlow Condensed 800 corsivo e Onest. Colori: giallo #FFCB1F, nero #141414, cartone
+#C9A26E, carta #FFFDF6. Disclaimer "Attività non reale" e badge "Demo · Apex Media" obbligatori, `noindex` salvo
+`INDICIZZA=1`. Progetto Vercel `tondo` (root directory `tondo`), online su tondo-pizza.vercel.app.
 
 ## Tanaro Case (`tanaro-case/`)
 

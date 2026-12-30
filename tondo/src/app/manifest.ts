@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/fedelta",
     scope: "/",
     display: "standalone",
-    background_color: "#FFF6E9",
-    theme_color: "#E5482F",
+    background_color: "#FFFDF6",
+    theme_color: "#FFCB1F",
     lang: "it",
     icons: [
       { src: "/icone/icona-192.png", sizes: "192x192", type: "image/png" },

@@ -7,6 +7,19 @@ import { useBanco } from "./Stato";
 
 // Il cassetto si scarica solo la prima volta che serve: la pagina parte più leggera.
 const Banco = dynamic(() => import("./banco/Banco"), { ssr: false });
+// GSAP serve solo per il movimento legato allo scorrimento: arriva dopo, la pagina è già tutta visibile.
+const Movimento = dynamic(() => import("./Movimento"), { ssr: false });
+
+export function MovimentoPigro() {
+  const [pronto, setPronto] = useState(false);
+  useEffect(() => {
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+    const via = () => setPronto(true);
+    if (w.requestIdleCallback) w.requestIdleCallback(via, { timeout: 1500 });
+    else setTimeout(via, 300);
+  }, []);
+  return pronto ? <Movimento /> : null;
+}
 
 export function BancoPigro() {
   const { aperto } = useBanco();

@@ -1,25 +1,32 @@
 "use client";
 
-import { useModo, useOra } from "@/lib/modo";
+import { useOra } from "@/lib/modo";
 import { serataDiOggi } from "@/lib/serate";
 import { statoLocale } from "@/lib/tempo";
 import { Interruttore } from "./Interruttore";
-import { Logo } from "./Logo";
 
-const NAV = [
-  { href: "#menu", testo: "Menu" },
-  { href: "#serate", testo: "Serate" },
-  { href: "#prenota", testo: "Prenota" },
-  { href: "#dove", testo: "Dove siamo" },
-];
+const NAV = {
+  giorno: [
+    { href: "#listino", testo: "Listino" },
+    { href: "#spazio", testo: "Lo spazio" },
+    { href: "#prenota", testo: "Prenota" },
+    { href: "#dove", testo: "Dove" },
+  ],
+  notte: [
+    { href: "#serate", testo: "Serate" },
+    { href: "#cocktail", testo: "Cocktail" },
+    { href: "#tavoli", testo: "Tavoli" },
+    { href: "#dove", testo: "Dove" },
+  ],
+};
 
-function StatoLive() {
+/** "Aperto · chiude alle 21:00": lo dice l'orologio di Alessandria, non il build. */
+export function StatoLive({ className = "" }: { className?: string }) {
   const o = useOra();
-  const modo = useModo();
-  if (!o) return <p className="stato stato-vuoto" aria-hidden="true">&nbsp;</p>;
+  if (!o) return <p className={`stato stato-vuoto ${className}`} aria-hidden="true">&nbsp;</p>;
   const s = statoLocale(o, serataDiOggi(o));
   return (
-    <p className={`stato${s.aperto ? " aperto" : ""}${s.notte ? " di-notte" : ""}`} data-modo-attivo={modo}>
+    <p className={`stato${s.aperto ? " aperto" : ""} ${className}`}>
       <span className="stato-punto" aria-hidden="true" />
       {s.testo}
     </p>
@@ -29,18 +36,18 @@ function StatoLive() {
 export function Header() {
   return (
     <header className="testata">
-      <div className="testata-riga">
-        <a href="#top" className="testata-logo">
-          <Logo />
-        </a>
-        <nav className="nav" aria-label="Sezioni">
-          {NAV.map((n) => (
+      <a href="#top" className="marchio" aria-label="Vetro Bar & Club, torna su">
+        Vetro
+      </a>
+      {(["giorno", "notte"] as const).map((m) => (
+        <nav key={m} className={`nav ${m === "giorno" ? "g" : "n"}`} aria-label="Sezioni">
+          {NAV[m].map((n) => (
             <a key={n.href} href={n.href}>{n.testo}</a>
           ))}
         </nav>
-        <StatoLive />
-        <Interruttore />
-      </div>
+      ))}
+      <StatoLive className="stato-testata" />
+      <Interruttore />
     </header>
   );
 }

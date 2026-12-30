@@ -1,54 +1,31 @@
 "use client";
 
-import { useRef } from "react";
 import { cambiaModo, useModo } from "@/lib/modo";
 import { clic } from "@/lib/suono";
 import { useStato } from "./Stato";
 
 /**
- * L'interruttore Giorno ⟷ Notte: una placca da muro con il bilanciere, disegnata in SVG.
- * È un role="switch": acceso = Notte.
+ * L'interruttore Giorno ⟷ Notte: due caselle e un cursore che scivola.
+ * È un role="switch": acceso = Notte. Il colore del cursore lo decide il CSS da html[data-modo].
  */
 export function Interruttore() {
   const modo = useModo();
   const { suono, setSuono } = useStato();
-  const bottone = useRef<HTMLButtonElement>(null);
   const notte = modo === "notte";
 
   const premi = () => {
     const nuovo = notte ? "giorno" : "notte";
     if (suono) clic(nuovo);
-    const r = bottone.current?.getBoundingClientRect();
-    cambiaModo(nuovo, r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : undefined);
+    cambiaModo(nuovo);
   };
 
   return (
     <div className="interruttore-gruppo">
-      <span className="int-etichetta int-giorno" aria-hidden="true">Giorno</span>
-      <button
-        ref={bottone}
-        type="button"
-        role="switch"
-        aria-checked={notte}
-        aria-label="Notte"
-        className="interruttore"
-        onClick={premi}
-      >
-        <svg viewBox="0 0 96 52" aria-hidden="true" focusable="false">
-          <rect className="int-placca" x="1" y="1" width="94" height="50" rx="9" />
-          <circle className="int-vite" cx="10" cy="26" r="2.6" />
-          <circle className="int-vite" cx="86" cy="26" r="2.6" />
-          <path className="int-vite-taglio" d="M8.4 26h3.2M84.4 24.4l3.2 3.2" />
-          <rect className="int-sede" x="20" y="9" width="56" height="34" rx="4" />
-          <g className="int-bilanciere">
-            <rect className="int-tasto" x="22" y="11" width="52" height="30" rx="3" />
-            <rect className="int-ombra" x="22" y="11" width="26" height="30" rx="3" />
-            <rect className="int-lucido" x="26" y="13" width="18" height="2" rx="1" />
-            <circle className="int-spia" cx="62" cy="26" r="3" />
-          </g>
-        </svg>
+      <button type="button" role="switch" aria-checked={notte} aria-label="Notte" className="interruttore" onClick={premi}>
+        <span className="int-cursore" aria-hidden="true" />
+        <span className="int-cella int-giorno" aria-hidden="true">Giorno</span>
+        <span className="int-cella int-notte" aria-hidden="true">Notte</span>
       </button>
-      <span className="int-etichetta int-notte" aria-hidden="true">Notte</span>
       <button
         type="button"
         className="volume"

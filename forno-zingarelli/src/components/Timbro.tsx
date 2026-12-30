@@ -1,53 +1,39 @@
 import { useId } from "react";
 
-/**
- * Il timbro della casa: "Dal 1987 · Forno a legna · Alessandria".
- * Gira piano da solo (CSS); nella conferma "stampa" la prenotazione con il codice al centro.
- */
+/** Il timbro delle conferme: il codice (o l'ora del ritiro) al centro, il nome del forno attorno. */
 export function Timbro({
   className,
   centro,
   sotto,
   colore = "currentColor",
-  gira = true,
 }: {
   className?: string;
-  centro?: string;
+  centro: string;
   sotto?: string;
   colore?: string;
+  /** resta per compatibilità: il timbro non gira più */
   gira?: boolean;
 }) {
   const id = useId().replace(/:/g, "");
   return (
     <svg viewBox="0 0 200 200" className={className} aria-hidden="true" focusable="false" style={{ color: colore }}>
       <defs>
-        <path id={`giro-${id}`} d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1 -148 0" />
+        <path id={`giro-${id}`} d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1 -152 0" />
       </defs>
-      <g className={gira ? "timbro-gira" : undefined}>
-        <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" strokeWidth="4" />
-        <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 4" />
-        <text fontFamily="var(--f-display)" fontSize="19" fill="currentColor">
-          <textPath href={`#giro-${id}`} startOffset="0" textLength="458" lengthAdjust="spacing">
-            DAL 1987 ✦ FORNO A LEGNA ✦ ALESSANDRIA ✦ 450° ✦
-          </textPath>
+      <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" strokeWidth="4" />
+      <text fontFamily="var(--f-testi)" fontWeight="800" fontSize="15" fill="currentColor">
+        <textPath href={`#giro-${id}`} startOffset="0" textLength="470" lengthAdjust="spacing">
+          FORNO ZINGARELLI · VIA MILANO 41 · ALESSANDRIA ·
+        </textPath>
+      </text>
+      <circle cx="100" cy="100" r="58" fill="none" stroke="currentColor" strokeWidth="3" />
+      <text x="100" y={sotto ? 100 : 111} textAnchor="middle" fontFamily="var(--f-titoli)" fontSize={centro.length > 5 ? 22 : 28} fill="currentColor">
+        {centro}
+      </text>
+      {sotto && (
+        <text x="100" y="123" textAnchor="middle" fontFamily="var(--f-testi)" fontWeight="800" fontSize="11.5" letterSpacing="1" fill="currentColor">
+          {sotto}
         </text>
-      </g>
-      <circle cx="100" cy="100" r="54" fill="none" stroke="currentColor" strokeWidth="3" />
-      {centro ? (
-        <>
-          <text x="100" y={sotto ? 100 : 112} textAnchor="middle" fontFamily="var(--f-display)" fontSize={centro.length > 5 ? 26 : 34} fill="currentColor" letterSpacing="1">
-            {centro}
-          </text>
-          {sotto && (
-            <text x="100" y="124" textAnchor="middle" fontFamily="var(--f-mono)" fontSize="12" fill="currentColor">
-              {sotto}
-            </text>
-          )}
-        </>
-      ) : (
-        <g transform="translate(78 66) scale(.74)">
-          <path d="M30 88C10 86 2 68 8 52C12 42 21 37 18 23C28 29 31 39 30 45C35 30 41 18 38 2C55 16 61 40 57 58C54 76 46 88 30 88Z" fill="currentColor" />
-        </g>
       )}
     </svg>
   );
