@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CAMERE, cameraDaSlug } from "@data/camere";
-import { PIANI } from "@data/palazzo";
 import { Testata } from "@/components/Testata";
 import { Visita } from "@/components/Visita";
 import { Congedo } from "@/components/Congedo";
@@ -34,10 +33,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PaginaCamera({ params }: Props) {
   const c = cameraDaSlug((await params).slug);
   if (!c) notFound();
-  const i = PIANI.findIndex((p) => p.id === c.piano);
   return (
     <>
-      <Testata fondo posizione={i} attivo={i} etichetta={`${PIANI[i].nome}, camera ${c.id}`} />
+      <Testata />
       <main>
         <h1 className="solo-lettori">
           Camera {c.id}, {c.nome}: Palazzo Gaia, Alessandria

@@ -76,4 +76,6 @@ export const INFO = {
 };
 
 /* Il muro: dimensioni e posizione di ogni cosa appesa (coordinate in px del muro). */
-export const WALL = { w: 3600, h: 2500, start: { x: 1760, y: 1180 } };
+/* Il muro. `start` è il centro della prima schermata sul computer; `phone` è il riquadro che il telefono
+   inquadra all'apertura (nome, cosa si fa, mano, cartello Prenota). */
+export const WALL = { w: 3600, h: 2500, start: { x: 1665, y: 1100 }, phone: { x: 1426, y: 478, w: 668, h: 1410 } };

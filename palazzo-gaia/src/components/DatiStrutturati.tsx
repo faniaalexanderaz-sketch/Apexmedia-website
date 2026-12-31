@@ -11,7 +11,7 @@ export function DatiStrutturati() {
     description: "Boutique hotel con 12 camere in un palazzo del 1871 nel centro di Alessandria. Attività dimostrativa (demo Apex Media).",
     url: PALAZZO.url,
     telephone: PALAZZO.telefono,
-    image: `${PALAZZO.url}/img/facciata.jpg`,
+    image: `${PALAZZO.url}/img/ritagli/facciata.webp`,
     address: {
       "@type": "PostalAddress",
       streetAddress: PALAZZO.indirizzo,

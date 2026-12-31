@@ -284,7 +284,7 @@ export const portfolio: PortfolioItem[] = [
     caption: "Banco — progetto dimostrativo di cassa e fatturazione",
     shots: {
       ...shot("banco"),
-      full: { src: "/work/banco-full.webp", width: 1200, height: 900 },
+      full: { src: "/work/banco-full.webp", width: 1200, height: 750 },
     },
   },
   {
@@ -353,14 +353,14 @@ export const portfolio: PortfolioItem[] = [
     category: "persona",
     name: "Ago & Carta",
     sector: "Progetto dimostrativo: studio di tatuaggi ad Alessandria",
-    work: "Il sito è il muro dello studio: flash, foto e artisti da trascinare e aprire in primo piano, prova del tatuaggio sulla pelle e prenotazione in pochi passi",
+    work: "Il sito è la parete verde dello studio: flash con prezzo, lavori e artisti da trascinare e aprire in primo piano, prova del tatuaggio sulla pelle e prenotazione in 6 passi",
     url: "https://ago-e-carta.vercel.app",
     domain: "ago-e-carta.vercel.app",
     caption:
       "Ago & Carta — progetto dimostrativo con muro interattivo e prenotazioni",
     shots: {
       ...shot("ago"),
-      full: { src: "/work/ago-full.webp", width: 1200, height: 3782 },
+      full: { src: "/work/ago-full.webp", width: 1200, height: 3750 },
     },
   },
   {
@@ -440,13 +440,13 @@ export const portfolio: PortfolioItem[] = [
     category: "persona",
     name: "Palazzo Gaia",
     sector: "Progetto dimostrativo: boutique hotel con 12 camere ad Alessandria",
-    work: "Si sale con l’ascensore del palazzo: lo scroll porta di piano in piano, ogni camera si visita in tre foto e la prenotazione diretta mostra il prezzo notte per notte, le tariffe e la tassa di soggiorno",
+    work: "La facciata del palazzo è il menu: si tocca un piano e si arriva alle sue camere, con foto, prezzo e tasto per prenotare; la prenotazione diretta mostra il prezzo notte per notte, le tariffe e la tassa di soggiorno",
     url: "https://palazzo-gaia.vercel.app",
     domain: "palazzo-gaia.vercel.app",
     caption: "Palazzo Gaia — progetto dimostrativo con prenotazione diretta delle camere",
     shots: {
       ...shot("gaia"),
-      full: { src: "/work/gaia-full.webp", width: 1200, height: 3420 },
+      full: { src: "/work/gaia-full.webp", width: 1200, height: 8248 },
     },
   },
   {
