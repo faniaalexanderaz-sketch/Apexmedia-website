@@ -36,14 +36,15 @@ export default function Prenota({ proiezione, modo, chiudi }: { proiezione?: str
   const esci = () => {
     const el = ref.current;
     if (!el) return chiudi();
-    gsap.to(el, { clipPath: "inset(100% 0 0 0)", duration: 0.5, ease: "power3.in", onComplete: chiudi });
+    const ridotto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    gsap.to(el, { yPercent: 100, duration: ridotto ? 0 : 0.4, ease: "power3.in", onComplete: chiudi });
   };
 
-  // entrata: la biglietteria sale da sotto le poltrone, con una maschera
+  // entrata: la biglietteria sale da sotto le poltrone
   useEffect(() => {
     const el = ref.current!;
     const ridotto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    gsap.fromTo(el, { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: ridotto ? 0 : 0.75, ease: "expo.out" });
+    gsap.fromTo(el, { yPercent: 100 }, { yPercent: 0, duration: ridotto ? 0 : 0.6, ease: "expo.out", clearProps: "transform" });
     el.querySelector<HTMLElement>(".pr-chiudi")?.focus({ preventScroll: true });
     const esc = (e: KeyboardEvent) => e.key === "Escape" && esci();
     addEventListener("keydown", esc);
@@ -152,12 +153,12 @@ export default function Prenota({ proiezione, modo, chiudi }: { proiezione?: str
   return (
     <div className="prenota" ref={ref} role="dialog" aria-modal="true" aria-label="Biglietteria">
       <header className="pr-testa">
-        <p className="pr-marchio">Biglietteria · Cinema Moderno</p>
+        <p className="pr-marchio">Cinema Moderno</p>
         {passo >= 0 && (
           <ol className="pr-passi" aria-label="Passaggi">
             {PASSI.map((p, i) => (
               <li key={p} className={i === passo ? "ora" : i < passo ? "fatto" : ""} aria-current={i === passo ? "step" : undefined}>
-                <span>{String(i + 1).padStart(2, "0")}</span> {p}
+                {p}
               </li>
             ))}
           </ol>
@@ -172,13 +173,13 @@ export default function Prenota({ proiezione, modo, chiudi }: { proiezione?: str
           <div className="pr-sinistra">
             <h2 className="titolo-l">Tessera 10 ingressi</h2>
             <p className="testo">
-              Dieci film a {euro(TARIFFE.dieci.prezzo)}, cioè {euro(TARIFFE.dieci.prezzo / 10).replace(",50", ",50")} l&apos;uno. Vale dodici mesi, su tutti gli spettacoli, e si può usare anche in due la stessa sera. Quando prenoti il posto la scegli come pagamento.
+              Dieci film a {euro(TARIFFE.dieci.prezzo)}, cioè {euro(TARIFFE.dieci.prezzo / 10)} l&apos;uno. Vale dodici mesi, su tutti gli spettacoli, e si può usare anche in due la stessa sera. Quando prenoti il posto la scegli come pagamento.
             </p>
             {!dieci ? (
               <form onSubmit={compraDieci} className="pr-modulo" noValidate>
                 <label>
                   <span>Nome sulla tessera</span>
-                  <input name="nome" autoComplete="name" required />
+                  <input name="nome" autoComplete="name" required onChange={() => setAvviso("")} />
                 </label>
                 {avviso && (
                   <p className="errore" role="alert">
@@ -243,7 +244,7 @@ export default function Prenota({ proiezione, modo, chiudi }: { proiezione?: str
                       <span className="ora">{s.ora}</span>
                       <span className="sp-titolo">{f.titolo}</span>
                       <span className="sp-tipo">
-                        {passato ? "Già iniziato" : `${ETICHETTA[s.tipo]} · ${f.durata}′ · ${s.tipo === "cineforum" ? "5 €" : "da 6 €"}`}
+                        {passato ? "Già iniziato" : `${ETICHETTA[s.tipo]} · ${f.durata} minuti · ${s.tipo === "cineforum" ? "5\u00a0€" : "da 6\u00a0€"}`}
                       </span>
                     </button>
                   </li>
@@ -251,23 +252,22 @@ export default function Prenota({ proiezione, modo, chiudi }: { proiezione?: str
               })}
             </ul>
           </div>
-          <div className="pr-destra">{film && <Locandina film={film} sizes="(max-width: 760px) 70vw, 26vw" className="pr-locandina" />}</div>
+          <div className="pr-destra"><Locandina film={film ?? filmDa(giornata.spettacoli[0].film)} sizes="(max-width: 760px) 70vw, 26vw" className="pr-locandina" /></div>
         </div>
       )}
 
       {passo === 1 && scelta && film && (
         <div className="pr-corpo pr-posti">
-          <div className="pr-sinistra">
-            <button className="link indietro" onClick={() => setPasso(0)}>
-              ← Cambia spettacolo
-            </button>
+          <div className="pr-quale">
             <h2 className="titolo-m">{film.titolo}</h2>
-            <p className="crediti">
-              {dataLunga(scelta.giorno)} · ore {scelta.ora} · {film.durata}′ · {ETICHETTA[scelta.tipo]}
+            <p>
+              {dataLunga(scelta.giorno)}, ore {scelta.ora}. {liberi} posti liberi.{" "}
+              <button className="link" onClick={() => setPasso(0)}>
+                Cambia spettacolo
+              </button>
             </p>
-            <p className="piccolo">
-              {liberi} posti liberi su 180. Ne puoi prendere fino a {MAX_POSTI}.
-            </p>
+          </div>
+          <div className="pr-sinistra">
             <label className="spunta">
               <input type="checkbox" checked={carrozzina} onChange={(e) => setCarrozzina(e.target.checked)} />
               <span>Mi serve uno spazio per carrozzina (fila L, ingresso a raso)</span>
@@ -303,9 +303,9 @@ export default function Prenota({ proiezione, modo, chiudi }: { proiezione?: str
                 {avviso}
               </p>
             )}
-            <div className="pr-totale">
+            <div className="pr-totale pr-fisso">
               <span>
-                {posti.size} {posti.size === 1 ? "posto" : "posti"}
+                {posti.size === 0 ? "Tocca una poltrona libera, fino a " + MAX_POSTI : posti.size} {posti.size === 0 ? "" : posti.size === 1 ? "posto" : "posti"}
               </span>
               <strong>{euro(totale)}</strong>
               <button className="bottone" disabled={posti.size === 0} onClick={() => setPasso(2)}>
@@ -323,12 +323,12 @@ export default function Prenota({ proiezione, modo, chiudi }: { proiezione?: str
         <div className="pr-corpo">
           <form className="pr-sinistra pr-modulo" onSubmit={conferma} noValidate>
             <button type="button" className="link indietro" onClick={() => setPasso(1)}>
-              ← Cambia posti
+              Cambia posti
             </button>
             <h2 className="titolo-m">A che nome?</h2>
             <label>
               <span>Nome e cognome</span>
-              <input name="nome" autoComplete="name" required />
+              <input name="nome" autoComplete="name" required onChange={() => setAvviso("")} />
             </label>
             <label>
               <span>Email (facoltativa: è una demo, non scriviamo a nessuno)</span>
@@ -390,7 +390,7 @@ export default function Prenota({ proiezione, modo, chiudi }: { proiezione?: str
                 Aggiungi al calendario <span>.ics</span>
               </button>
               <button className="link" onClick={esci}>
-                Torna in sala
+                Torna al programma
               </button>
             </div>
             {vecchi.length > 0 && (

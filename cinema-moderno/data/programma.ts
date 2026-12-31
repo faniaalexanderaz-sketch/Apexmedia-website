@@ -47,6 +47,6 @@ export const ETICHETTA: Record<Tipo, string> = {
   normale: "Prima visione",
   vo: "V.O. sottotitolata",
   cineforum: "Cineforum",
-  muto: "Muto · pianoforte dal vivo",
+  muto: "Muto con pianoforte dal vivo",
   registe: "Registe italiane",
 };

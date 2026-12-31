@@ -74,7 +74,7 @@ export default function IscrizioneSocio() {
 
   return (
     <form className="socio-modulo" onSubmit={invia} noValidate>
-      <p className="etichetta">Tessera socio {SOCIO.stagione} · {euro(SOCIO.prezzo)} l&apos;anno</p>
+      <h3>Tessera socio, {euro(SOCIO.prezzo)} l&apos;anno</h3>
       <ul className="vantaggi">
         {SOCIO.vantaggi.map((v) => (
           <li key={v}>{v}</li>
