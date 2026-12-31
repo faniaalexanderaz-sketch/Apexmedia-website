@@ -26,11 +26,11 @@ export function Testata() {
       </Vai>
       <nav className="testata__azioni" aria-label="Bottega e carrello">
         <button type="button" className="testata__link" onClick={bottega} data-cursore="apri">
-          La bottega <kbd>N</kbd>
+          La bottega
         </button>
         <button
           type="button"
-          className="tag tag--ruggine testata__carrello"
+          className="tag testata__carrello"
           onClick={() => apri(true)}
           data-carrello
           data-cursore="apri"

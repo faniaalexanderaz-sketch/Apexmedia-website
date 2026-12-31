@@ -35,8 +35,16 @@ import rArancia from "@/assets/ritaglio-buccia-arancia.webp";
 import rBasilico from "@/assets/ritaglio-basilico.webp";
 import rGinepro from "@/assets/ritaglio-ginepro.webp";
 import rFioriArancio from "@/assets/ritaglio-fiori-arancio.webp";
+import fAgrumi from "@/assets/famiglia-agrumi.webp";
+import fErbe from "@/assets/famiglia-erbe.webp";
+import fSpezie from "@/assets/famiglia-spezie.webp";
+import fFiori from "@/assets/famiglia-fiori.webp";
+import fLegni from "@/assets/famiglia-legni.webp";
+import fResine from "@/assets/famiglia-resine.webp";
+import fMuschi from "@/assets/famiglia-muschi.webp";
+import fMinerali from "@/assets/famiglia-minerali.webp";
 import { MISURE } from "./ritagli-misure";
-import type { Liquido } from "@data/materie";
+import type { Famiglia, Liquido } from "@data/materie";
 
 export const FLACONI: Record<string, StaticImageData> = {
   "prima-nebbia": primaNebbia,
@@ -105,4 +113,16 @@ export const BOCCETTE: Record<Liquido, StaticImageData> = {
   verde: bVerde,
   scuro: bScuro,
   latte: bLatte,
+};
+
+// Dove non c'è il ritaglio (36 materie su 48) il cartellino mostra la foto della famiglia.
+export const FOTO_FAMIGLIE: Record<Famiglia, StaticImageData> = {
+  agrumi: fAgrumi,
+  erbe: fErbe,
+  spezie: fSpezie,
+  fiori: fFiori,
+  legni: fLegni,
+  resine: fResine,
+  muschi: fMuschi,
+  minerali: fMinerali,
 };

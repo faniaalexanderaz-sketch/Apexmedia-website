@@ -110,6 +110,7 @@ export function Guscio({ children }: { children: React.ReactNode }) {
       const s = useNegozio.getState();
       if (e.key === "Escape") {
         if (s.aperto) apri(false);
+        else useBanco.getState().guarda(null, true);
       } else if (e.key.toLowerCase() === "n") {
         const b = useBanco.getState();
         apriCassetto(b.cassetto === "bottega" ? null : "bottega");

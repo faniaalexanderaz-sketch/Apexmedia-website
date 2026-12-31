@@ -189,7 +189,7 @@ export function Carrello() {
             </div>
             <button type="button" className="tag tag--ruggine" style={{ justifyContent: "space-between", marginTop: "0.5rem" }} onClick={() => (s.apri(false), vai("/cassa"))}>
               <span>Vai alla cassa</span>
-              <span>3 passi →</span>
+              <span>3 passi</span>
             </button>
             <p className="nota-demo">Demo: nessun dato inviato, nessun pagamento.</p>
           </div>

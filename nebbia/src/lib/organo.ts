@@ -47,7 +47,7 @@ export function disponi(w: number, h: number, hb: number): Ripiano[] {
 // Su uno schermo stretto l'organo si vede tutto, senza scorrere di lato: ogni gradino diventa
 // due file sfalsate da otto boccette (una dietro, una davanti), come sugli organi veri a più piani.
 // Così ogni boccetta ha il suo spazio per il dito e le note vicine non si coprono.
-export const STRETTO = { w: 366, fascia: 152, testa: 34, passo: 50, hb: 70 };
+export const STRETTO = { w: 366, fascia: 178, testa: 34, passo: 50, hb: 70 };
 
 export function disponiStretto(): { w: number; h: number; ripiani: Ripiano[] } {
   const { w, fascia, testa, passo, hb } = STRETTO;

@@ -23,14 +23,14 @@ export const metadata: Metadata = {
     locale: "it_IT",
     type: "website",
     siteName: "Nebbia",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Sei flaconi di vetro spesso che emergono dalla nebbia" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "I sei flaconi di Nebbia e l'organo delle materie prime sul banco del profumiere" }],
   },
   twitter: { card: "summary_large_image", images: ["/og.jpg"] },
   // Attività inventata: fuori dai risultati di ricerca salvo NEXT_PUBLIC_INDICIZZA=1.
   robots: process.env.NEXT_PUBLIC_INDICIZZA === "1" ? { index: true, follow: true } : { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: "#F3ECDF", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#DDB47A", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 const schema = {
   "@context": "https://schema.org",

@@ -23,7 +23,7 @@ const VH = 380;
 const HB = 66;
 const NOMI_GRADINI: Record<Gradino, string> = { testa: "Testa · davanti", cuore: "Cuore · in mezzo", fondo: "Fondo · dietro" };
 // come si legge l'organo: scritto accanto a ogni gradino
-const QUANTO_DURA: Record<Gradino, string> = { testa: "i primi quindici minuti", cuore: "qualche ora", fondo: "fino a sera" };
+const QUANTO_DURA: Record<Gradino, string> = { testa: "primi 15 minuti", cuore: "qualche ora", fondo: "fino a sera" };
 // la luce gira sul banco: ogni profumo ha la sua ora, quindi ombre più lunghe o più corte.
 // sk = inclinazione dell'ombra, lu = lunghezza, op = quanto è scura, x = dove cade il fascio dalla finestra
 const LUCE: Record<string, { sk: number; lu: number; op: number; x: number }> = {
@@ -60,6 +60,8 @@ export function Laboratorio({ children }: { children: React.ReactNode }) {
     if (!profumo) return new Set<string>();
     return new Set((["testa", "cuore", "fondo"] as const).flatMap((g) => profumo.note[g].map((n) => materiaDaNota(n)!.id)));
   }, [profumo]);
+  // il nome del gradino sul telefono sta dal lato opposto alle boccette accese
+  const metaDestra = PROFUMI.findIndex((p) => p.slug === scelto) >= 3;
   const nelAccordo = new Set(Object.values(accordo).filter(Boolean) as string[]);
   const componi = cassetto === "componi";
 
@@ -272,7 +274,7 @@ export function Laboratorio({ children }: { children: React.ReactNode }) {
                   <path className="ripiano-linea" d={rs.d} />
                 </svg>
                 <p
-                  className="gradino__nome"
+                  className={`gradino__nome${metaDestra ? "" : " gradino__nome--destra"}`}
                   style={
                     {
                       "--x": `${(r.punti[0].x / VW) * 100 - 2.2}%`,
@@ -285,6 +287,8 @@ export function Laboratorio({ children }: { children: React.ReactNode }) {
                   <span>{QUANTO_DURA[r.g]}</span>
                 </p>
                 {r.punti.map((p, i) => {
+                  // le due note accese sono sempre vicine: la prima porta il nome verso sinistra, la seconda verso destra
+                  const coppia = accese.has(p.m.id) ? (accese.has(r.punti[i + 1]?.m.id ?? "") ? 1 : 2) : undefined;
                   const accesa = accese.has(p.m.id);
                   const t = stretto.posti.get(p.m.id)!;
                   const stile = {
@@ -316,6 +320,8 @@ export function Laboratorio({ children }: { children: React.ReactNode }) {
                       aria-pressed={componi ? nelAccordo.has(p.m.id) : materia === p.m.id}
                       aria-label={`${p.m.nome}, nota di ${p.m.gradino}${accesa && profumo ? `, in ${profumo.nome}` : ""}`}
                       data-materia={p.m.id}
+                      data-coppia={coppia}
+                      data-fila={(t.y / stretto.h) * 3 % 1 > 0.7 ? "bassa" : "alta"}
                       data-bordo={t.x / stretto.w < 0.16 ? "s" : t.x / stretto.w > 0.84 ? "d" : undefined}
                       onPointerEnter={(e) => e.pointerType === "mouse" && guarda(p.m.id)}
                       onFocus={() => guarda(p.m.id)}

@@ -35,9 +35,11 @@ export function Cassetti() {
     if (aperto) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setMostrato(aperto);
-      // sul telefono l'organo sta in cima: per comporre bisogna vederlo
-      if (aperto === "componi" && innerWidth < 860) scorri.a(0, true);
-      scorri.ferma(true);
+      // sul telefono per comporre bisogna vedere l'organo: lo portiamo in cima, sopra il cassetto
+      const organo = document.querySelector(".organo-scorre");
+      if (aperto === "componi" && innerWidth < 860 && organo) scorri.a(organo.getBoundingClientRect().top + scrollY - 8, true);
+      // (e poterla scorrere: i tre gradini non ci stanno tutti sopra il cassetto)
+      scorri.ferma(!(aperto === "componi" && innerWidth < 860));
       requestAnimationFrame(() => {
         if (!pannello.current) return;
         gsap.fromTo(pannello.current, { yPercent: 104 }, { yPercent: 0, duration: rapido ? 0 : 0.75, ease: "nebbia" });
@@ -75,7 +77,7 @@ export function Cassetti() {
         ))}
       </nav>
       <p className="avviso-demo">
-        Demo realizzata da Apex Media. Attività non reale · nessun dato inviato, nessun pagamento ·{" "}
+        Demo realizzata da Apex Media. Attività non reale · nessun dato inviato, nessun pagamento.{" "}
         <a href={BOTTEGA.apex} target="_blank" rel="noopener">
           Demo · Apex Media
         </a>

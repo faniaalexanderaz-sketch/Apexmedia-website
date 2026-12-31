@@ -7,7 +7,7 @@ Tutte le immagini del sito sono **generate** per questa demo: nessuna foto presa
 1. **Generazione**: Higgsfield, modello scelto in automatico (`auto`), dicembre 2026. Prompt qui sotto.
 2. **Scontorno** dei 6 flaconi: Higgsfield `remove_background`.
 3. **Ingrandimento 4K** delle 6 foto d'ambiente: Higgsfield `upscale_image`.
-4. **Preset unico** (`scripts/preset.py`): stessa curva, stessa temperatura verso il grigio nebbia #D9D8D4, neri sollevati, saturazione 0,78 e grana uguale per tutte, così sembrano un solo servizio fotografico. I flaconi vengono ritagliati sul contorno; l'ombra di contatto è disegnata in CSS (`.scena__ombra`).
+4. **Preset unico** (`scripts/preset.py`): stessa curva, stessa temperatura verso il grigio nebbia #D9D8D4, neri sollevati, saturazione 0,78 e grana uguale per tutte, così sembrano un solo servizio fotografico. I flaconi vengono ritagliati sul contorno; dal 31/12/2026 `scripts/ombre.py` li scalda e ne ricava l'ombra colorata.
 5. **Formati**: master WebP in `src/assets/`; `next/image` serve AVIF/WebP in più larghezze (640/1280/2400 e intermedie) con caricamento lazy e segnaposto sfocato.
 
 `public/og.jpg` è composta da queste stesse immagini con Pillow.
@@ -83,9 +83,15 @@ Real editorial macro photograph seen from above at a slight angle: [ingredients]
 - muschi: ambrette seeds, rice grains, a piece of grey felt, brown paper
 - minerali: a wet river stone, damp soil, frost on grass
 
+### Materie prime ritagliate (ritaglio-*.webp, dicembre 2026)
+
+Sei immagini Higgsfield, due soggetti ciascuna: iris e pera acerba; incenso e pepe nero; vetiver e muschio di quercia;
+tabacco biondo e fava tonka; buccia d'arancia e basilico; ginepro e fiori d'arancio. Sfondo tolto e ombra lunga
+aggiunta con `scripts/ombre.py`. I prompt esatti di queste sei non sono stati conservati.
+
 ## Caratteri
 
-- **Italiana** e **Fragment Mono**, Google Fonts, licenza SIL Open Font License 1.1, caricati con `next/font` (file serviti dal sito).
+- **Italiana**, **Alegreya Sans** e **Fragment Mono**, Google Fonts, licenza SIL Open Font License 1.1, caricati con `next/font` (file serviti dal sito).
 
 ## Codice
 

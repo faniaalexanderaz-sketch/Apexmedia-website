@@ -509,16 +509,17 @@ bianco busta #EFEBE3, un solo arancio #D9622B (testo nero sopra). Foto Higgsfiel
 ## Nebbia · Profumi d'Alessandria (`nebbia/`)
 
 Demo per il portfolio: casa di profumi inventata ad Alessandria (Via San Lorenzo 21), sei profumi (Prima Nebbia,
-Cittadella, Argine, Feltro, Sabato, Brina). Rifatta il 16/12/2026 come "organo del profumiere" (scartata da Alex la
-versione a colonna unica con tasti a pillola): la home è il banco con 48 boccette di materie prime su tre gradini
-(testa, cuore, fondo; dati in `src/data/materie.ts`, geometria in `src/lib/organo.ts`), sei flaconi sul banco che
-accendono le loro note con fili, cartellino-lezione su ogni materia, cassetti (Componi l'accordo con
-`src/lib/accordo.ts`, Campioni, Regalo, Prova, Bottega) e la formula che scorre da destra (route group `(banco)`).
-Tasti = cartellini col foro (`.tag`), mai pillole. Nebbia WebGL1 a mano sopra tutto (`src/lib/nebbia-motore.ts`).
-Next.js 16 + GSAP + Lenis + zustand (localStorage `nebbia-demo`). Leggi `nebbia/README.md` prima di toccarlo. Testi e
-prezzi SOLO in `src/data/`, importi in centesimi, test con `npm test`. Font SOLO Italiana e Fragment Mono. Colori:
-nebbia #D9D8D4, latte #F5F4F0, grafite #1E1E1C, ruggine #8C4A2F solo carrello. Immagini Higgsfield con preset unico
-(`scripts/preset.py`, prompt in `CREDITS.md`). Disclaimer "Attività non reale", `noindex`. Progetto Vercel
+Cittadella, Argine, Feltro, Sabato, Brina). "Organo del profumiere" (scartata da Alex la versione a colonna unica con
+tasti a pillola), aspetto rifatto il 31/12/2026: banco di legno miele con sole basso, profumo scelto con nome, materia
+prima ritagliata, prezzo e un solo tasto; sei flaconi di vetro con ombra colorata; 48 boccette su tre gradini (testa,
+cuore, fondo; dati in `src/data/materie.ts`, geometria in `src/lib/organo.ts`: `disponiStretto` per il telefono, senza
+scorrimento laterale); cassetti di legno (Componi l'accordo con `src/lib/accordo.ts`, Campioni, Regalo, Prova, Bottega)
+e la formula che scorre da destra (route group `(banco)`). Ombre e ritagli con `scripts/ombre.py`. Tasti = cartellini
+col foro (`.tag`), mai pillole. Velo di nebbia WebGL1 a mano (`src/lib/nebbia-motore.ts`). Next.js 16 + GSAP + Lenis +
+zustand (localStorage `nebbia-demo`). Leggi `nebbia/README.md` prima di toccarlo. Testi e prezzi SOLO in `src/data/`,
+importi in centesimi, test con `npm test`. Font SOLO Italiana, Alegreya Sans (testi) e Fragment Mono (solo prezzi e
+tabelle). Colori: miele #CF9C5B, legno #B57F3E, carta #FBF3E3, inchiostro #24170F, ruggine #8C3F1E solo carrello e
+cassa. Immagini Higgsfield (`CREDITS.md`). Disclaimer "Attività non reale", `noindex`. Progetto Vercel
 `apex-demo-nebbia` (root `nebbia`), online su nebbia-profumi.vercel.app.
 
 ## Forno Alba (`forno-alba/`)

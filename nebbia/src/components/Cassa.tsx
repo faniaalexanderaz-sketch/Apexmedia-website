@@ -122,7 +122,7 @@ export function Cassa() {
     return (
       <div className="vuoto" style={{ textAlign: "left" }}>
         <h1 className="titolo-l">La cassa è vuota.</h1>
-        <p className="testo" style={{ fontFamily: "var(--f-mono)", fontSize: "var(--t-testo)" }}>
+        <p className="testo">
           Aggiungi un profumo o il set dei campioncini, poi torna qui.
         </p>
         <Vai href="/" className="tag tag--pieno">
@@ -188,7 +188,7 @@ export function Cassa() {
             </label>
             <div className="navigazione-passi">
               <Vai href="/" className="collegamento">
-                ← Continua a guardare
+                Continua a guardare
               </Vai>
               <button type="submit" className="tag tag--pieno">
                 Avanti: consegna
@@ -243,7 +243,7 @@ export function Cassa() {
             {consegna === "casa" && (!dati.via || !dati.cap) && <p className="errore">Torna indietro e scrivi l&apos;indirizzo di consegna.</p>}
             <div className="navigazione-passi">
               <button type="button" className="collegamento" onClick={() => vaiA(0)}>
-                ← Dati
+                Torna ai dati
               </button>
               <button
                 type="button"
@@ -325,7 +325,7 @@ export function Cassa() {
             </fieldset>
             <div className="navigazione-passi">
               <button type="button" className="collegamento" onClick={() => vaiA(1)}>
-                ← Consegna
+                Torna alla consegna
               </button>
               <button type="button" className="tag tag--ruggine" onClick={conferma}>
                 Conferma l&apos;ordine · {euro(totale)}
