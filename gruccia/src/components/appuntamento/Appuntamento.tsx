@@ -60,14 +60,14 @@ export function Appuntamento() {
     registra();
     const el = radice.current?.querySelector<HTMLElement>(`.app-foto img[data-s="${servizio}"]`);
     if (!el || ridotto()) return;
-    gsap.fromTo(el, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "sipario" });
+    gsap.from(el, { opacity: 0, duration: 0.6, ease: "power2.out" });
     gsap.fromTo(el, { scale: 1.08 }, { scale: 1, duration: 1.6, ease: "sipario" });
   }, [servizio]);
 
   useEffect(() => {
     if (!fatto || ridotto()) return;
     const el = radice.current?.querySelector(".invito");
-    if (el) gsap.fromTo(el, { clipPath: "inset(0% 50% 0% 50%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "expo.inOut" });
+    if (el) gsap.from(el, { x: 60, opacity: 0, duration: 0.9, ease: "expo.out" });
   }, [fatto]);
 
   const conferma = () => {

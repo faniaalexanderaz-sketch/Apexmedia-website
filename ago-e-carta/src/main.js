@@ -5,6 +5,7 @@ import { openSkin, initSkin } from './skin.js';
 import { openBooking, initBooking } from './booking.js';
 import { Sound } from './sound.js';
 
+document.getElementById('statico')?.remove(); // il riassunto fisso serve solo se questo script non parte
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -63,7 +64,7 @@ put(`<button class="it board" type="button" data-k="book" data-id="cartello" ari
 </button>`, 1744, 1432, 336, -3, '#C1272D');
 
 /* invito a trascinare, scritto col pennarello sul muro */
-put(`<p class="hand drag-h" data-k="deco" aria-hidden="true"><svg viewBox="0 0 120 30"><path d="M40 15 H4 m10 -9 l-10 9 l10 9 M80 15 h36 m-10 -9 l10 9 l-10 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${FINE ? 'Trascina il muro: a sinistra i flash, a destra lavori e artisti.' : 'Trascina il muro con un dito'}</p>`, 1452, FINE ? 1548 : 1500, 270, -2);
+put(`<p class="hand drag-h" data-k="deco" aria-hidden="true"><svg viewBox="0 0 120 30"><path d="M40 15 H4 m10 -9 l-10 9 l10 9 M80 15 h36 m-10 -9 l10 9 l-10 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${innerWidth >= 760 ? 'Trascina il muro: a sinistra i flash, a destra lavori e artisti.' : 'Trascina il muro con un dito'}</p>`, 1452, innerWidth >= 760 ? 1548 : 1420, 290, -2);
 
 /* provalo sulla pelle: un braccio vero ritagliato, con il flash appoggiato sopra */
 put(`<button class="it prova" type="button" data-k="skin" data-id="prova" aria-label="Provalo sulla pelle: scegli un flash e guardalo sul braccio o sulla schiena">

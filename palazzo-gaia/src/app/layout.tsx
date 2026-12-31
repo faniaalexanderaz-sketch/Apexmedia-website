@@ -1,22 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Cormorant_Garamond } from "next/font/google";
 import { PALAZZO } from "@data/palazzo";
-import { Cursore } from "@/components/Cursore";
-import { Porte } from "@/components/Porte";
 import { DatiStrutturati } from "@/components/DatiStrutturati";
 import "./globals.css";
+import "./home.css";
 
-const caslon = localFont({
-  src: [
-    { path: "./fonts/LibreCaslonDisplay.woff2", weight: "400", style: "normal" },
-    // Libre Caslon Display non ha il corsivo: per i nomi delle camere usiamo il corsivo
-    // del Libre Caslon Text, stesso disegno e stesso autore.
-    { path: "./fonts/LibreCaslonText-Italic.woff2", weight: "400", style: "italic" },
-  ],
-  variable: "--font-caslon",
-  display: "swap",
-  fallback: ["Georgia", "Times New Roman", "serif"],
-});
+const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], style: ["normal"], variable: "--font-cormorant", display: "swap" });
 
 const jost = localFont({
   src: [
@@ -43,7 +33,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "it_IT",
     siteName: "Palazzo Gaia",
-    title: "Palazzo Gaia · Si sale con l'ascensore del 1912",
+    title: "Palazzo Gaia · Dodici camere in un palazzo del 1871",
     description: "12 camere in un palazzo dell'Ottocento ad Alessandria. Prenota direttamente: cancellazione gratuita fino a 48 ore prima.",
   },
   twitter: { card: "summary_large_image" },
@@ -53,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#EFE7DA",
+  themeColor: "#2C4636",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -61,11 +51,11 @@ export const viewport: Viewport = {
 
 // Prima del primo disegno: si anima solo se il sistema non chiede movimento ridotto
 // (e se non c'è ?statico). Così la versione statica non lampeggia.
-const SCRIPT_TESTA = `try{var d=document.documentElement;var s=location.search.indexOf("statico")>-1;if(!s&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("anima");if(!localStorage.getItem("pg-visto"))d.classList.add("prima-visita")}catch(e){}`;
+const SCRIPT_TESTA = `try{var d=document.documentElement;var s=location.search.indexOf("statico")>-1;if(!s&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("anima");}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="it" className={`${caslon.variable} ${jost.variable}`} suppressHydrationWarning>
+    <html lang="it" className={`${cormorant.variable} ${jost.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TESTA }} />
         <DatiStrutturati />
@@ -75,8 +65,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Vai alla prenotazione
         </a>
         {children}
-        <Porte />
-        <Cursore />
       </body>
     </html>
   );

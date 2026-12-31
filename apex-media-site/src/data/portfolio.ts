@@ -284,7 +284,7 @@ export const portfolio: PortfolioItem[] = [
     caption: "Banco — progetto dimostrativo di cassa e fatturazione",
     shots: {
       ...shot("banco"),
-      full: { src: "/work/banco-full.webp", width: 1200, height: 900 },
+      full: { src: "/work/banco-full.webp", width: 1200, height: 750 },
     },
   },
   {
@@ -440,13 +440,13 @@ export const portfolio: PortfolioItem[] = [
     category: "persona",
     name: "Palazzo Gaia",
     sector: "Progetto dimostrativo: boutique hotel con 12 camere ad Alessandria",
-    work: "Si sale con l’ascensore del palazzo: lo scroll porta di piano in piano, ogni camera si visita in tre foto e la prenotazione diretta mostra il prezzo notte per notte, le tariffe e la tassa di soggiorno",
+    work: "La facciata del palazzo è il menu: si tocca un piano e si arriva alle sue camere, con foto, prezzo e tasto per prenotare; la prenotazione diretta mostra il prezzo notte per notte, le tariffe e la tassa di soggiorno",
     url: "https://palazzo-gaia.vercel.app",
     domain: "palazzo-gaia.vercel.app",
     caption: "Palazzo Gaia — progetto dimostrativo con prenotazione diretta delle camere",
     shots: {
       ...shot("gaia"),
-      full: { src: "/work/gaia-full.webp", width: 1200, height: 3420 },
+      full: { src: "/work/gaia-full.webp", width: 1200, height: 8248 },
     },
   },
   {
@@ -488,7 +488,7 @@ export const portfolio: PortfolioItem[] = [
     caption: "Solco — progetto dimostrativo di e-commerce di vinili",
     shots: {
       ...shot("solco"),
-      full: { src: "/work/solco-full.webp", width: 1200, height: 3000 },
+      full: { src: "/work/solco-full.webp", width: 1200, height: 2250 },
     },
   },
   {
@@ -510,13 +510,13 @@ export const portfolio: PortfolioItem[] = [
     category: "persona",
     name: "GRUCCIA – Maison",
     sector: "Progetto dimostrativo: maison di lusso in Corso Roma ad Alessandria",
-    work: "E-commerce di moda in versione Natale: campagna a tutto schermo, idee regalo per lei, per lui e sotto i 1.500 €, collezione con filtri, scheda con guida alla taglia e prova in boutique, cassa in 3 passi con la scatola che si apre e shopping privato su appuntamento",
+    work: "E-commerce di moda inverno 2026-27: campagna in studio con figure intere, i capi appesi a una stanga da scorrere, scheda con guida alla taglia e prova in boutique, cassa in 3 passi con la scatola che si apre e shopping privato su appuntamento",
     url: "https://apex-demo-gruccia.vercel.app",
     domain: "apex-demo-gruccia.vercel.app",
     caption: "GRUCCIA — progetto dimostrativo di e-commerce di moda e appuntamenti privati",
     shots: {
       ...shot("gruccia"),
-      full: { src: "/work/gruccia-full.webp", width: 1200, height: 3000 },
+      full: { src: "/work/gruccia-full.webp", width: 1200, height: 7985 },
     },
   },
 ];

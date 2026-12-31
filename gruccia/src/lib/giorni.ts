@@ -2,14 +2,17 @@ const GIORNI = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"];
 const GIORNI_LUNGHI = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
 const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
 
-/** I prossimi n giorni di apertura (la domenica la boutique è chiusa), a partire da domani. */
+/** Feste con la boutique chiusa, "giorno-mese". */
+const CHIUSI = ["1-1", "6-1", "25-4", "1-5", "2-6", "15-8", "1-11", "8-12", "25-12", "26-12"];
+
+/** I prossimi n giorni di apertura (chiusi la domenica e le feste), a partire da domani. */
 export function prossimiGiorni(n: number, da = new Date()) {
   const out: Date[] = [];
   const d = new Date(da);
   d.setHours(0, 0, 0, 0);
   d.setDate(d.getDate() + 1);
   while (out.length < n) {
-    if (d.getDay() !== 0) out.push(new Date(d));
+    if (d.getDay() !== 0 && !CHIUSI.includes(`${d.getDate()}-${d.getMonth() + 1}`)) out.push(new Date(d));
     d.setDate(d.getDate() + 1);
   }
   return out;

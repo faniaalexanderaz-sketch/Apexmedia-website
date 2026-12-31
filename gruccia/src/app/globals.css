@@ -1,16 +1,22 @@
-/* GRUCCIA · Maison — token e base. Avorio e nero, con il rosso di Natale. */
+/* GRUCCIA · Maison — token e base. Avorio e nero, con il rosso della maison. */
+/* se Bodoni Moda tarda, il nome resta comunque dentro il foglio */
+@font-face {
+  font-family: "Riserva Bodoni";
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"), local("Noto Serif"), local("Georgia");
+  size-adjust: 92%;
+}
 :root {
   --avorio: #f4f1ea;
   --nero: #0f0f0e;
   --tortora: #a39b90;
-  --ottone: #8a7550; /* solo cornici e piccoli dettagli */
-  --rosso: #9a1a1f; /* Natale: fondi, bottoni, filtro attivo (testo avorio sopra) */
+  --ottone: #a88d57; /* solo stanga e ganci */
+  --rosso: #9a1a1f; /* fondali e azioni (testo avorio sopra) */
   --rosso-scuro: #741216;
   --nero-2: rgba(15, 15, 14, 0.66); /* testo secondario: nero velato, non un altro colore */
   --nero-3: rgba(15, 15, 14, 0.14); /* filetti */
   --avorio-2: rgba(244, 241, 234, 0.72);
 
-  --f-titolo: var(--font-bellefair), "Times New Roman", serif;
+  --f-titolo: var(--font-bodoni), "Riserva Bodoni", "Times New Roman", serif;
   --f-testo: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
 
   --sipario: cubic-bezier(0.76, 0, 0.18, 1);
@@ -27,6 +33,9 @@
   border-radius: 0 !important; /* nessun angolo arrotondato, da nessuna parte */
 }
 
+h1, h2, h3, .t-xxl, .t-xl, .t-l, .t-m, .t-s, .marchio, .piede-marchio, .n-anno {
+  font-variation-settings: "opsz" 26; /* tratti sottili ma leggibili: la virgola resta una virgola */
+}
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -38,8 +47,8 @@ body {
   background: var(--avorio);
   color: var(--nero);
   font-family: var(--f-testo);
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 16px;
+  line-height: 1.5;
   font-feature-settings: "kern", "liga";
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -89,24 +98,24 @@ button {
 .t-m,
 .t-s {
   font-family: var(--f-titolo);
-  font-weight: 400;
+  font-weight: 500;
   margin: 0;
   font-kerning: normal;
 }
 .t-xxl {
   font-size: clamp(76px, 13.2vw, 220px);
   line-height: 0.84;
-  letter-spacing: -0.018em;
+  letter-spacing: -0.03em;
 }
 .t-xl {
   font-size: clamp(54px, 8.4vw, 140px);
   line-height: 0.88;
-  letter-spacing: -0.014em;
+  letter-spacing: -0.025em;
 }
 .t-l {
   font-size: clamp(40px, 4.6vw, 72px);
   line-height: 0.95;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 .t-m {
   font-size: clamp(28px, 2.6vw, 40px);
@@ -118,18 +127,16 @@ button {
 }
 .etichetta {
   font-family: var(--f-testo);
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
   line-height: 1.4;
 }
 .piccolo {
-  font-size: 12px;
+  font-size: 14.5px;
   line-height: 1.5;
 }
 .corpo {
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.62;
   max-width: 52ch;
   margin: 0;
@@ -143,10 +150,8 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
   padding: 6px 0 7px;
   background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
   transition: background-size 0.9s var(--sipario);
@@ -173,10 +178,8 @@ button {
   padding: 0 22px;
   background: var(--rosso);
   color: var(--avorio);
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
   cursor: pointer;
   transition: background-color 0.3s;
 }
@@ -200,10 +203,8 @@ button {
   gap: 4px;
 }
 .campo > span {
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
 }
 .campo input,
 .campo textarea,
@@ -212,7 +213,7 @@ button {
   border: 0;
   border-bottom: 1px solid var(--nero-3);
   padding: 10px 0 9px;
-  font-size: 15px;
+  font-size: 16px;
   outline: none;
   transition: border-color 0.6s var(--morbido);
 }
@@ -263,7 +264,6 @@ button {
 }
 .vuoto-anta {
   height: calc(100svh - var(--barra) - 8vh);
-  border: 5px solid var(--ottone);
   overflow: hidden;
 }
 .vuoto-anta img {
@@ -288,4 +288,18 @@ button {
   .vuoto-anta {
     height: 48svh;
   }
+}
+/* i campi non allargano mai la pagina */
+.campo {
+  min-width: 0;
+}
+.campo input,
+.campo textarea {
+  width: 100%;
+  min-width: 0;
+}
+/* i pezzi che entrano di lato non fanno scorrere la pagina */
+.cassa,
+.app {
+  overflow-x: clip;
 }

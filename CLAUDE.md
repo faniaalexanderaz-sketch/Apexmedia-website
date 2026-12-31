@@ -498,12 +498,15 @@ Demo per il portfolio: negozio di dischi usati e ristampe inventato ad Alessandr
 dischi, 84 online in 6 cassette-genere). "Frugare nella cassetta": niente griglia, una cassetta di legno in CSS 3D
 di 3/4; i dischi si sfogliano trascinando (InertiaPlugin), con la rotella o le frecce e si appoggiano al bordo
 mostrando il retro; di lato si cambia cassetta con rimbalzo. Il disco si "tira fuori": busta in primo piano,
-vinile che esce e gira sul giradischi SVG, puntina che si appoggia, estratto finto generato con Web Audio
+vinile che esce e gira su un giradischi vero ritagliato, braccio che si appoggia, estratto finto generato con Web Audio
 (`src/audio.js`, mai musica reale). Copertine originali disegnate su canvas (`src/covers.js`), artisti e titoli
 inventati. Carrello, desideri, avvisami, cassa finta (spedizione 8 €, gratis sopra 70 €, ritiro in negozio).
 Vite + GSAP, niente database (localStorage `solco-demo`). Leggi `solco/README.md` prima di toccarlo. Contenuti
-SOLO in `src/data.js`. Font SOLO Darker Grotesque e Space Mono. Colori: cartone #C9B79C, nero vinile #111110,
-bianco busta #EFEBE3, un solo arancio #D9622B (testo nero sopra). Foto Higgsfield in `public/assets/img/`
+SOLO in `src/data.js`. Rifatta il 31/12/2026: bancone di legno chiaro (foto `banco-*`) al posto del nero, cassetta grande
+al centro, giradischi, vinile, braccio e cuffie ritagliati, un tasto principale "Tira fuori e ascolta". Font SOLO
+Darker Grotesque e Space Mono (questo solo per prezzi, sigle, codici, tempi). Colori: legno #E3C79B, cartone, busta
+#FBF6EA, inchiostro #17140F, arancio #EE6C2C solo sul tasto principale (testo nero sopra). Vietati: sfocature, scritte
+fantasma, cursore finto, maiuscolo ovunque. Foto Higgsfield in `public/assets/img/`
 (`CREDITS.md`). Disclaimer "Attività non reale", `noindex`. Progetto Vercel `solco` (root directory `solco`, senza collegamento GitHub), online su solco-vinili.vercel.app.
 
 ## Nebbia · Profumi d'Alessandria (`nebbia/`)
@@ -538,17 +541,17 @@ fondo WebGL, Lenis, quadrante, corsivi colorati. Leggi `forno-alba/README.md`. R
 
 ## Palazzo Gaia (`palazzo-gaia/`)
 
-Demo per il portfolio: boutique hotel inventato ad Alessandria (Via Plana 21, palazzo del 1871, 12 camere). "Si sale
-con l'ascensore": il sito è il palazzo in sezione, lo scroll fa salire una cabina a gabbia (quadrante con lancetta,
-cancello a soffietto su canvas, pulsantiera d'ottone come menu; motore in `Ascensore.tsx`, GSAP + Lenis). Piani T/1/2/3/M;
-ogni camera si visita in 3 inquadrature in dissolvenza (`Visita.tsx`), pagine `/camere/[slug]`. Motore di prenotazione
-`/prenota` (`components/ricevimento/`): calendario coi prezzi per notte, tariffe Flessibile / Non rimborsabile −12%, extra,
-tassa di soggiorno a parte, conferma con codice e .ics; la disponibilità cambia davvero (zustand + localStorage
-`palazzo-gaia-demo`). Contenuti SOLO in `palazzo-gaia/data/`, calcoli in `src/lib/prezzi.ts` e `disponibilita.ts` con test
-(`npm test`). Font SOLO Libre Caslon Display (corsivo dei nomi: Libre Caslon Text Italic) e Jost. Colori: intonaco #EFE7DA,
-ferro #23211F, ottone #A88A55 (testo #7A6236), un solo accento verde persiana #44594A. Foto tutte Higgsfield (prompt in
-`CREDITS.md`). Leggi `palazzo-gaia/README.md` prima di toccarlo. Disclaimer "Attività non reale", `noindex` salvo
-`INDICIZZA=1`. Progetto Vercel `apex-demo-palazzo-gaia` (root directory `palazzo-gaia`).
+Demo per il portfolio: boutique hotel inventato ad Alessandria (Via Plana 21, palazzo del 1871, 12 camere). Rifatta il
+30/12/2026 come "la facciata è il menu": palazzo giallo ritagliato intero, ogni fila di finestre porta al suo piano col prezzo
+accanto; poi suite, affrescate, classiche a righe, colazione, mansarda, dove siamo, con chiavi numerate (`Chiave.tsx`, numero
+in testo vero), limone, vassoio, poltrona e valigia ritagliati. Home in HTML statico (`page.tsx`, `home.css`), ascensore ridotto a
+quattro tasti (`Piani.tsx`, solo computer). Pagine `/camere/[slug]` e motore `/prenota` (`components/ricevimento/`) invariati:
+prezzi per notte, tariffe Flessibile / Non rimborsabile −12%, extra, tassa di soggiorno a parte, codice e .ics; la disponibilità
+cambia davvero (zustand + localStorage `palazzo-gaia-demo`). Contenuti SOLO in `palazzo-gaia/data/`, calcoli in `src/lib/prezzi.ts`
+e `disponibilita.ts` con test (`npm test`). Font SOLO Cormorant Garamond e Jost. Colori: giallo #E2B45C, verde persiana #2C4636,
+bianco #FBF8F1, ferro #22201E. Tolti: cabina con cancello, quadrante, cursore a chiave, battenti, suono, loader, Lenis. Foto e
+ritagli Higgsfield (`CREDITS.md`). Leggi `palazzo-gaia/README.md` prima di toccarlo. Disclaimer "Attività non reale", `noindex`
+salvo `INDICIZZA=1`. Progetto Vercel `apex-demo-palazzo-gaia` (root directory `palazzo-gaia`).
 
 ## Cinema Moderno (`cinema-moderno/`)
 
@@ -579,15 +582,16 @@ una versione `-m` (e `-xs` per le teste) per il telefono. Disclaimer "Attività 
 ## GRUCCIA – Maison (`gruccia/`)
 
 Demo per il portfolio: boutique di lusso inventata in Corso Roma 112 ad Alessandria (linea d'atelier da sette
-laboratori inventati, 18 capi 690–9.800 €, shopping privato e sartoria). Rifatta il 17/12/2026: Alex ha scartato
-lo specchio a tre ante (lento, foto poco leggibili) e voleva "una copia di Gucci": NON si copiano maison vere.
-Ora è una maison a Natale, tutta originale: campagna a tutto schermo con GRUCCIA enorme e "Boutique di lusso", idee regalo su fondo rosso, lookbook dei cappotti (foto in formati diversi sopra la scritta GRUCCIA
-rossa ferma, `Lookbook.tsx`), griglia con filtri, vetrina, confezione regalo, shopping privato. Scorrimento nativo (niente Lenis, niente cursore finto),
-GSAP solo in scheda, cassa e appuntamento. Cassa in 3 passi con apertura della scatola, appuntamenti con .ics.
+laboratori inventati, 18 capi 690–9.800 €, shopping privato e sartoria). Rifatta il 30/12/2026 come "campagna in
+studio": fondale rosso pieno, due figure intere ritagliate davanti a GRUCCIA enorme, poi i capi appesi a una stanga
+d'ottone che attraversa la pagina (`Stanga.tsx`, tre fondali: avorio, tortora, rosso), il Marengo da vicino, il nome e i
+laboratori, la scatola, la boutique. Scartati: specchio a tre ante e versione di Natale. Alex voleva "una copia di
+Gucci": NON si copiano maison vere. Scorrimento nativo (niente Lenis, niente cursore finto), GSAP solo in scheda, cassa
+e appuntamento. Cassa in 3 passi con apertura della scatola, appuntamenti con .ics.
 Next.js 16, niente database (localStorage `gruccia-demo`). Leggi `gruccia/README.md` prima di toccarlo. Dati SOLO
-in `gruccia/data/` (home in `natale.ts`), test con `npm test`. Font SOLO Bellefair e Schibsted Grotesk. Colori:
-rosso #9A1A1F (testo avorio sopra), avorio #F4F1EA, nero #0F0F0E, tortora #A39B90, ottone #8A7550 solo cornici.
-Foto Higgsfield (prompt in `CREDITS.md`, Natale in `foto/natale-*`). Disclaimer "Attività e collezione non
+in `gruccia/data/` (home in `inverno.ts`), test con `npm test`. Font SOLO Bodoni Moda e Schibsted Grotesk. Colori:
+rosso #9A1A1F (testo avorio sopra), avorio #F4F1EA, nero #0F0F0E, tortora #BFB5A7, ottone solo stanga e ganci.
+Foto Higgsfield (`CREDITS.md`), ritagli in `public/img/ritagli/`. Disclaimer "Attività e collezione non
 reali", `noindex`. Progetto Vercel `apex-demo-gruccia` (root directory `gruccia`), nel portfolio (slug `gruccia`).
 
 ## Ghilardi Viaggi (`ghilardi-viaggi/`)

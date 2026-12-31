@@ -4,22 +4,21 @@ Demo per il portfolio di Apex Media. Boutique hotel **inventato** in un palazzo 
 
 Disclaimer "Attività non reale" obbligatorio. Sito `noindex`, a meno che sia impostato `INDICIZZA=1`.
 
-## Idea: si sale con l'ascensore
+## Idea: la facciata è il menu (rifatta il 30/12/2026)
 
-Il sito è il palazzo visto in sezione. Lo scroll fa salire una cabina a gabbia del 1912: quadrante d'ottone con la lancetta, cancello a soffietto e pulsantiera.
+Si apre con il palazzo giallo ritagliato, intero: ogni fila di finestre porta al suo piano (3 suite, 2 affrescate, 1 classiche,
+T cortile, M biblioteca), con il prezzo più basso accanto. Un solo tasto pieno, "Scegli le date".
 
-- **Piani:** T (androne, cortile, colazione) · 1° (Classiche) · 2° (affrescate) · 3° (Suite e terrazza) · M (biblioteca).
-- **Scroll:** muove la scena fissa. Il motore è in `src/components/Ascensore.tsx`, con GSAP e Lenis.
-  - Tra un piano e l'altro passano i solai in ombra e la cabina si scurisce.
-  - Quando ci si ferma, si aggancia al piano più vicino.
-  - All'arrivo il cancello disegnato su canvas si apre a scatti (`src/lib/cancello.ts`) e i testi entrano da sotto una maschera.
-- **Menu:** è la pulsantiera d'ottone (a destra su computer, in basso sul telefono). Tasti da tastiera: T, 1, 2, 3, M, e P per prenotare.
-- **Visita della camera** (`Visita.tsx`): tre inquadrature (ingresso, letto, finestra) in dissolvenza da pellicola, con un lento Ken Burns e un dettaglio per ognuna. La porta si apre da una fessura.
-- **Cursore** su computer: una chiave d'albergo con il pendaglio che oscilla (`Cursore.tsx`).
-- **Passaggio tra pagine:** due battenti di ferro (`Porte.tsx`).
-- **Suono:** campanello "ding" e scatto del cancello, sintetizzati con WebAudio. Spento di default (tasto nella testata).
-- **Loader:** solo alla prima visita, circa 1,4 s: la lancetta scende da M a T.
-- **Versione statica:** con movimento ridotto o `?statico` tutto è una pagina normale, che si legge dall'alto in basso.
+- **Home** (`src/app/page.tsx`, stile in `src/app/home.css`): suite su giallo, affrescate su bianco, classiche a righe su verde,
+  colazione, mansarda, dove siamo. Ogni camera ha foto, prezzo vero (`prezzoDa`) e "Prenota questa camera". È HTML statico: si
+  legge e si usa anche senza script.
+- **Chiavi** (`Chiave.tsx`): ritaglio con targa vuota, il numero è testo vero. Dondolano di pochi gradi scorrendo (solo CSS,
+  `animation-timeline: view()`); con movimento ridotto stanno ferme.
+- **Ascensore** (`Piani.tsx`): ridotto a quattro tasti piatti a destra, solo su computer.
+- **Telefono:** dopo l'apertura resta in basso la barra "Scegli le date".
+- **Scheda della camera** (`Visita.tsx`): tre inquadrature in dissolvenza (GSAP).
+- **Tolti e da non rimettere:** cabina a gabbia con cancello su canvas, quadrante e pulsantiera d'ottone, cursore a chiave, battenti
+  tra le pagine, suono, loader, Lenis.
 
 ## Motore di prenotazione (`/prenota`)
 
@@ -46,7 +45,7 @@ Le prenotazioni restano in localStorage (`palazzo-gaia-demo`, zustand) e **occup
 
 I contenuti si cambiano SOLO qui:
 
-- `data/palazzo.ts`: indirizzo, orari e i testi dei 5 piani.
+- `data/palazzo.ts`: indirizzo, orari e i testi della home (`HOME`).
 - `data/camere.ts`: le 12 camere (testi, prezzo base, capienza, culla, dotazioni, le 3 inquadrature).
 - `data/tariffe.ts`: stagioni, weekend, prefestivi, fiere, supplementi, tariffe, extra e tassa di soggiorno.
 
@@ -54,22 +53,17 @@ I calcoli sono in `src/lib/prezzi.ts` e `src/lib/disponibilita.ts`, con test (`n
 
 ## Stile
 
-- **Font:** SOLO Libre Caslon Display (titoli) e Jost (testi).
-  - Caslon Display non ha il corsivo: i nomi delle camere in corsivo usano il corsivo di Libre Caslon Text, dello stesso disegnatore.
-  - I file sono in `src/app/fonts/`.
-- **Colori:**
-  - intonaco #EFE7DA (fondo)
-  - ferro battuto #23211F (testo, bottoni)
-  - ottone #A88A55 (per il testo: #7A6236)
-  - un solo accento, verde persiana #44594A (bottoni di conferma)
-- **Bottoni:** rettangoli con filetto, mai a pillola.
-- **Curve:** mai lineari, con durate da 0,4 a 1,2 s.
+- **Font:** SOLO Cormorant Garamond 600 (titoli, prezzi, numeri: cifre `lining-nums`) da `next/font/google` e Jost (testi, in
+  `src/app/fonts/`). Niente corsivi, niente etichette maiuscole spaziate.
+- **Colori:** giallo palazzo #E2B45C, verde persiana #2C4636, bianco #FBF8F1, ferro #22201E (testo e tasti). Tinte piatte.
+- **Tasti:** rettangoli, mai pillole. Un solo tasto pieno per schermata.
 
 ## Immagini
 
 - Tutte generate con Higgsfield: i prompt sono in `CREDITS.md`.
 - Gli originali passano da `node scripts/immagini.mjs <cartella>`: stesso viraggio e stessa grana, AVIF e WebP a 640/1280/2400, poi `src/lib/foto.json` con il segnaposto sfocato.
-- `scripts/og.mjs` rifà l'anteprima social (`src/app/opengraph-image.jpg`). Servono i font TTF installati.
+- Ritagli in `public/img/ritagli/` (facciata, chiave, limone, poltrona, valigia, vassoio), origine in `CREDITS.md`.
+- L'anteprima social (`src/app/opengraph-image.jpg`) è una foto dell'apertura a 1200×630.
 
 ## Comandi
 
@@ -86,12 +80,3 @@ npm run build
 - In `vercel.json` c'è `"git": { "deploymentEnabled": false }`, quindi i push non pubblicano niente.
 - Si pubblica con `create_deployment` indicando lo SHA completo del commit.
 - Variabile facoltativa: `INDICIZZA=1` per aprirlo ai motori di ricerca (solo per un cliente vero).
-
-## Riferimenti studiati
-
-BMSG FES'24 (guida ai piani come ascensore), The Drake Hotel, Casa Momo, White Desert, Tengile/MalaMala. Principi presi da questi siti:
-
-- Una sola metafora che fa da menu e indica dove sei.
-- Il bottone Prenota sempre visibile.
-- Una sola data da scegliere per volta.
-- I passaggi spiegati prima di chiedere i dati.
