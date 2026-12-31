@@ -292,6 +292,12 @@
   }
   .cassa-passi .etichetta,
   .cassa-passi .azione {
-    letter-spacing: 0.12em;
   }
+}
+.cassa-corpo,
+.cassa-avanti {
+  grid-template-columns: minmax(0, 1fr);
+}
+.due {
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr);
 }

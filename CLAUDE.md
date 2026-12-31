@@ -578,15 +578,16 @@ una versione `-m` (e `-xs` per le teste) per il telefono. Disclaimer "Attività 
 ## GRUCCIA – Maison (`gruccia/`)
 
 Demo per il portfolio: boutique di lusso inventata in Corso Roma 112 ad Alessandria (linea d'atelier da sette
-laboratori inventati, 18 capi 690–9.800 €, shopping privato e sartoria). Rifatta il 17/12/2026: Alex ha scartato
-lo specchio a tre ante (lento, foto poco leggibili) e voleva "una copia di Gucci": NON si copiano maison vere.
-Ora è una maison a Natale, tutta originale: campagna a tutto schermo con GRUCCIA enorme e "Boutique di lusso", idee regalo su fondo rosso, lookbook dei cappotti (foto in formati diversi sopra la scritta GRUCCIA
-rossa ferma, `Lookbook.tsx`), griglia con filtri, vetrina, confezione regalo, shopping privato. Scorrimento nativo (niente Lenis, niente cursore finto),
-GSAP solo in scheda, cassa e appuntamento. Cassa in 3 passi con apertura della scatola, appuntamenti con .ics.
+laboratori inventati, 18 capi 690–9.800 €, shopping privato e sartoria). Rifatta il 30/12/2026 come "campagna in
+studio": fondale rosso pieno, due figure intere ritagliate davanti a GRUCCIA enorme, poi i capi appesi a una stanga
+d'ottone che attraversa la pagina (`Stanga.tsx`, tre fondali: avorio, tortora, rosso), il Marengo da vicino, il nome e i
+laboratori, la scatola, la boutique. Scartati: specchio a tre ante e versione di Natale. Alex voleva "una copia di
+Gucci": NON si copiano maison vere. Scorrimento nativo (niente Lenis, niente cursore finto), GSAP solo in scheda, cassa
+e appuntamento. Cassa in 3 passi con apertura della scatola, appuntamenti con .ics.
 Next.js 16, niente database (localStorage `gruccia-demo`). Leggi `gruccia/README.md` prima di toccarlo. Dati SOLO
-in `gruccia/data/` (home in `natale.ts`), test con `npm test`. Font SOLO Bellefair e Schibsted Grotesk. Colori:
-rosso #9A1A1F (testo avorio sopra), avorio #F4F1EA, nero #0F0F0E, tortora #A39B90, ottone #8A7550 solo cornici.
-Foto Higgsfield (prompt in `CREDITS.md`, Natale in `foto/natale-*`). Disclaimer "Attività e collezione non
+in `gruccia/data/` (home in `inverno.ts`), test con `npm test`. Font SOLO Bodoni Moda e Schibsted Grotesk. Colori:
+rosso #9A1A1F (testo avorio sopra), avorio #F4F1EA, nero #0F0F0E, tortora #BFB5A7, ottone solo stanga e ganci.
+Foto Higgsfield (`CREDITS.md`), ritagli in `public/img/ritagli/`. Disclaimer "Attività e collezione non
 reali", `noindex`. Progetto Vercel `apex-demo-gruccia` (root directory `gruccia`), nel portfolio (slug `gruccia`).
 
 ## Ghilardi Viaggi (`ghilardi-viaggi/`)

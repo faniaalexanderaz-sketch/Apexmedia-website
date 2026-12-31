@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { LABORATORI, trovaCapo, euro, type LabId } from "@data/collezione";
 import type { Stanga as Dati } from "@data/inverno";
+import { Gancio } from "./Gancio";
 import { Freccia } from "@/components/Freccia";
 
 /**
@@ -23,7 +24,7 @@ export function Stanga({ s, specchio = false }: { s: Dati; specchio?: boolean })
       cancelAnimationFrame(attesa);
       attesa = requestAnimationFrame(() => {
         const max = el.scrollWidth - el.clientWidth;
-        setStato({ scorre: max > 8, inizio: el.scrollLeft < 8, fine: el.scrollLeft > max - 8 });
+        setStato({ scorre: max > 110, inizio: el.scrollLeft < 8, fine: el.scrollLeft > max - 8 });
       });
     };
     misura();
@@ -44,11 +45,11 @@ export function Stanga({ s, specchio = false }: { s: Dati; specchio?: boolean })
     el.scrollBy({ left: verso * el.clientWidth * 0.72, behavior: fermo ? "auto" : "smooth" });
   };
 
-  const stile = { "--n": s.capi.length, "--prop": s.img.w / s.img.h } as React.CSSProperties;
+  const stile = { "--n": s.capi.length } as React.CSSProperties;
   const lab = s.lab.map((k) => LABORATORI[k as LabId]);
 
   return (
-    <section id={s.id} className={`stanga${specchio ? " stanga-specchio" : ""}`} style={stile} aria-labelledby={`st-${s.id}`}>
+    <section id={s.id} data-n={s.capi.length} className={`stanga st-${s.fondo}${specchio ? " stanga-specchio" : ""}`} style={stile} aria-labelledby={`st-${s.id}`}>
       <header className="st-testa">
         <h3 id={`st-${s.id}`} className="st-titolo">
           {s.titolo}
@@ -70,6 +71,11 @@ export function Stanga({ s, specchio = false }: { s: Dati; specchio?: boolean })
         <div className="st-scorri" ref={scorri}>
           <div className="st-binario" data-passa>
             <Image className="st-foto" src={s.img.src} width={s.img.w} height={s.img.h} alt={s.alt} sizes="(max-width: 699px) 260vw, (max-width: 1099px) 170vw, 100vw" quality={70} />
+            <div className="st-ganci" aria-hidden="true">
+              {s.capi.map((a) => (
+                <Gancio key={a.slug} sinistra={`${a.gancio * 100}%`} />
+              ))}
+            </div>
             <ul className="st-capi">
               {s.capi.map((a) => {
                 const c = trovaCapo(a.slug)!;

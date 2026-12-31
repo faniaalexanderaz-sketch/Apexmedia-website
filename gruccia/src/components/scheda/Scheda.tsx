@@ -5,7 +5,7 @@ import { LABORATORI, euro, tabellaMisure, trovaCapo, type Capo } from "@data/col
 import { MAISON } from "@data/maison";
 import { foto, fotoCapo, srcset, VISTE, NOME_VISTA } from "@/lib/foto";
 import { negozio, useNegozio, MAX_PROVA } from "@/lib/borsa";
-import { registra, gsap, SplitText, ScrollTrigger, ridotto, telefono } from "@/lib/moto";
+import { registra, gsap, SplitText, ScrollTrigger, ridotto } from "@/lib/moto";
 import { Freccia } from "@/components/Freccia";
 import { Badge } from "@/components/guscio/Badge";
 import { TrovaTaglia } from "./TrovaTaglia";
@@ -42,37 +42,20 @@ export function Scheda({ slug, dopo }: { slug: string; dopo: string }) {
     const el = radice.current!;
     if (ridotto()) return;
     const ctx = gsap.context(() => {
-      const ante = el.querySelectorAll<HTMLElement>(".trittico .anta");
       const tl = gsap.timeline({ defaults: { ease: "sipario" } });
-      if (!telefono()) {
-        tl.fromTo(ante[0], { rotateY: 178 }, { rotateY: 4, duration: 1.3 }, 0.05);
-        tl.fromTo(ante[2], { rotateY: -178 }, { rotateY: -4, duration: 1.3 }, 0.15);
-        tl.fromTo(ante[1].querySelector("img"), { scale: 1.06 }, { scale: 1, duration: 1.6 }, 0);
-      } else {
-        tl.fromTo(el.querySelector(".trittico"), { clipPath: "inset(0% 50% 0% 50%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "expo.inOut", clearProps: "clipPath" }, 0);
-      }
-      // il nome: lettera per lettera, la spaziatura si stringe
+      // le tre viste entrano una dopo l'altra, come capi passati sulla stanga
+      tl.from(el.querySelectorAll(".trittico .anta"), { x: 60, opacity: 0, duration: 0.8, ease: "expo.out", stagger: 0.09, clearProps: "all" }, 0);
+      // il nome, lettera per lettera
       const nome = el.querySelector<HTMLElement>(".scheda-nome");
       if (nome) {
         const split = new SplitText(nome, { type: "chars,words", charsClass: "lettera" });
-        tl.fromTo(nome, { letterSpacing: "0.16em" }, { letterSpacing: "-0.012em", duration: 1.6, ease: "expo.out" }, 0.35);
         tl.fromTo(split.chars, { opacity: 0 }, { opacity: 1, duration: 1, ease: "power2.out", stagger: 0.028 }, 0.35);
       }
       tl.fromTo(el.querySelectorAll(".scheda-testo > *:not(.scheda-nome)"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.05 }, 0.7);
 
-      // dettagli: si aprono dal centro, come due ante
       el.querySelectorAll<HTMLElement>(".dettaglio-foto").forEach((f, i) => {
-        gsap.fromTo(
-          f,
-          { clipPath: "inset(0% 50% 0% 50%)" },
-          { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.inOut", delay: (i % 3) * 0.12, scrollTrigger: { trigger: f, start: "top 82%", once: true } },
-        );
-        gsap.fromTo(f.querySelector("img"), { scale: 1.12 }, { scale: 1, duration: 1.8, ease: "sipario", delay: (i % 3) * 0.12, scrollTrigger: { trigger: f, start: "top 82%", once: true } });
+        gsap.from(f, { x: 50, opacity: 0, duration: 0.9, ease: "expo.out", delay: (i % 3) * 0.1, scrollTrigger: { trigger: f, start: "top 88%", once: true } });
       });
-      const prossimo = el.querySelector<HTMLElement>(".prossimo-nome");
-      if (prossimo) {
-        gsap.fromTo(prossimo, { letterSpacing: "0.12em" }, { letterSpacing: "-0.02em", ease: "none", scrollTrigger: { trigger: prossimo, start: "top bottom", end: "bottom 70%", scrub: 0.8 } });
-      }
     }, el);
     const t = setTimeout(() => ScrollTrigger.refresh(), 400);
     return () => {

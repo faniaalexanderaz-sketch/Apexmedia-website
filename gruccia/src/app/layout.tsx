@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Bellefair, Schibsted_Grotesk } from "next/font/google";
+import { Bodoni_Moda, Schibsted_Grotesk } from "next/font/google";
 import { Guscio } from "@/components/guscio/Guscio";
 import { MAISON } from "@data/maison";
 import { COLLEZIONE } from "@data/collezione";
 import "./globals.css";
 
-const bellefair = Bellefair({ subsets: ["latin"], weight: "400", variable: "--font-bellefair", display: "swap" });
+const bodoni = Bodoni_Moda({ subsets: ["latin"], axes: ["opsz"], variable: "--font-bodoni", display: "swap" });
 const schibsted = Schibsted_Grotesk({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-schibsted", display: "swap" });
 
 const descrizione =
@@ -16,12 +16,12 @@ export const metadata: Metadata = {
   title: { default: "GRUCCIA · Maison · Alessandria", template: "%s · GRUCCIA" },
   description: descrizione,
   openGraph: {
-    title: "GRUCCIA · Natale 2026",
+    title: "GRUCCIA · Inverno 2026-27",
     description: `${descrizione} (Sito dimostrativo di Apex Media, attività non reale.)`,
     locale: "it_IT",
     type: "website",
     siteName: "GRUCCIA",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Una donna in cappotto rosso sotto i portici illuminati per Natale" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Una modella e un modello con i cappotti della collezione davanti alla scritta GRUCCIA" }],
   },
   twitter: { card: "summary_large_image" },
   robots: process.env.NEXT_PUBLIC_INDICIZZA === "1" ? { index: true, follow: true } : { index: false, follow: true },
@@ -57,7 +57,7 @@ const schema = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="it" className={`${bellefair.variable} ${schibsted.variable}`} suppressHydrationWarning>
+    <html lang="it" className={`${bodoni.variable} ${schibsted.variable}`} suppressHydrationWarning>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       </head>

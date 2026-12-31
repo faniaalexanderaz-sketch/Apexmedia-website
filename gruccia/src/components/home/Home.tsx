@@ -9,6 +9,7 @@ import { BOUTIQUE, CAMPAGNA, DA_VICINO, FIGURE, MENSOLA, NOME, SCATOLA, STANGHE 
 import { foto } from "@/lib/foto";
 import { Freccia } from "@/components/Freccia";
 import { Badge } from "@/components/guscio/Badge";
+import { Gancio } from "./Gancio";
 import { Stanga } from "./Stanga";
 import "./home.css";
 
@@ -134,6 +135,7 @@ function DaVicino() {
         {nome}
       </h2>
       <div className="v-capo" data-passa>
+        <Gancio classe="gancio" />
         <Image src={DA_VICINO.img.src} width={DA_VICINO.img.w} height={DA_VICINO.img.h} alt={DA_VICINO.alt} sizes="(max-width: 899px) 62vw, 30vw" quality={80} />
       </div>
       <div className="v-testo">
@@ -216,8 +218,8 @@ function Scatola() {
   return (
     <section id="confezione" className="scat" aria-labelledby="sc-titolo">
       <div className="sc-foto" role="img" aria-label={SCATOLA.alt}>
-        <Image className="sc-fondo" src={fondo.src} width={fondo.width} height={fondo.height} alt="" sizes="(max-width: 899px) 70vw, 34vw" quality={70} data-passa />
-        <Image className="sc-coperchio" src={coperchio.src} width={coperchio.width} height={coperchio.height} alt="" sizes="(max-width: 899px) 70vw, 34vw" quality={70} data-passa />
+        <Image className="sc-fondo" src={fondo.src} width={fondo.width} height={fondo.height} alt="" sizes="(max-width: 899px) 70vw, 34vw" quality={70} />
+        <Image className="sc-coperchio" src={coperchio.src} width={coperchio.width} height={coperchio.height} alt="" sizes="(max-width: 899px) 70vw, 34vw" quality={70} />
       </div>
       <div className="sc-testo">
         <h2 id="sc-titolo" className="tit">
@@ -290,7 +292,7 @@ export function Home() {
             La collezione
           </h2>
           <p className="coll-meta">
-            {CAMPAGNA.stagione} · {COLLEZIONE.length} capi · da {euro(Math.min(...prezzi))} a {euro(Math.max(...prezzi))}
+            {CAMPAGNA.stagione} · {COLLEZIONE.length}&nbsp;capi · da {euro(Math.min(...prezzi))} a {euro(Math.max(...prezzi))}
           </p>
           <p className="coll-come">I capi sono appesi qui sotto. Toccatene uno per vedere misure, taglie e chi l&apos;ha cucito.</p>
           <nav className="coll-salti" aria-label="Vai a una parte della collezione">

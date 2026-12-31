@@ -8,10 +8,10 @@ import { foto } from "@/lib/foto";
 import { negozio } from "@/lib/borsa";
 
 const VOCI = [
-  { href: "/#regali", nome: "Idee regalo", nota: "Per lei, per lui, sotto i 1.500 €", img: "foto/natale-regali" },
-  { href: "/#collezione", nome: "La collezione", nota: "18 capi, Autunno–Inverno 2026", img: "foto/natale-uscita" },
-  { href: "/su-appuntamento", nome: "Su appuntamento", nota: "Shopping privato, prove, sartoria", img: "foto/natale-salotto" },
-  { href: "/#boutique", nome: "La boutique", nota: "Corso Roma 112, Alessandria", img: "foto/natale-vetrina" },
+  { href: "/#collezione", nome: "La collezione", nota: "18 capi, inverno 2026-27", img: "capi/cappotto-scrivia-fronte" },
+  { href: "/su-appuntamento", nome: "Su appuntamento", nota: "Shopping privato, prove, sartoria", img: "foto/boutique-poltrona" },
+  { href: "/#laboratori", nome: "I laboratori", nota: "Sette, da Biella a Scandicci", img: "foto/atelier-cucitura" },
+  { href: "/#boutique", nome: "La boutique", nota: "Corso Roma 112, Alessandria", img: "foto/boutique-sera" },
 ];
 
 /** Il velo avorio dell'indice: scende dall'alto come una tenda di seta (maschera con bordo morbido). */

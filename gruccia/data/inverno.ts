@@ -14,7 +14,7 @@ export const FIGURE = {
   },
   lui: {
     slug: "cappotto-marengo",
-    img: { src: "/img/ritagli/modello.webp", w: 0, h: 0 } as Ritaglio,
+    img: { src: "/img/ritagli/modello.webp", w: 736, h: 1690 } as Ritaglio,
     ombra: "/img/ritagli/modello-ombra.webp",
     alt: "Un modello in piedi con il cappotto Marengo doppiopetto color cammello, dolcevita grigio perla e pantaloni di flanella",
   },
@@ -22,17 +22,19 @@ export const FIGURE = {
 
 export const CAMPAGNA = {
   nome: "GRUCCIA",
-  riga: "Boutique di lusso in Corso Roma 112, Alessandria.",
+  riga: "Boutique di lusso in Corso Roma 112, Alessandria.",
   cosa: "Cappotti, sartoria e cashmere cuciti da sette laboratori italiani.",
   stagione: "Inverno 2026-27",
   azione: "Guardate la collezione",
 };
 
-/** Un capo appeso: quale capo e dove sta nella foto della stanga (frazioni della larghezza, da 0 a 1). */
-export type Appeso = { slug: string; da: number; a: number };
+/** Un capo appeso: quale capo e dove sta nella foto della stanga (frazioni della larghezza, da 0 a 1; gancio = centro della gruccia). */
+export type Appeso = { slug: string; da: number; a: number; gancio: number };
 export type Stanga = {
   id: string;
   titolo: string;
+  /** Il fondale di carta dietro la stanga. */
+  fondo: "avorio" | "tortora" | "rosso";
   /** Chi li cuce: chiavi di LABORATORI. */
   lab: string[];
   img: Ritaglio;
@@ -43,45 +45,48 @@ export type Stanga = {
 export const STANGHE: Stanga[] = [
   {
     id: "cappotti",
+    fondo: "avorio",
     titolo: "Cappotti",
     lab: ["valcerrina", "caprile"],
-    img: { src: "/img/ritagli/stanga-cappotti.webp", w: 0, h: 0 },
+    img: { src: "/img/ritagli/stanga-cappotti.webp", w: 2420, h: 1187 },
     alt: "Quattro cappotti appesi alle grucce di legno: cammello doppiopetto, antracite, tabacco a vestaglia e caban blu notte",
     capi: [
-      { slug: "cappotto-marengo", da: 0, a: 0.25 },
-      { slug: "cappotto-bormida", da: 0.25, a: 0.5 },
-      { slug: "cappotto-scrivia", da: 0.5, a: 0.75 },
-      { slug: "cappotto-orba", da: 0.75, a: 1 },
+      { slug: "cappotto-marengo", da: 0, a: 0.25, gancio: 0.123 },
+      { slug: "cappotto-bormida", da: 0.25, a: 0.5, gancio: 0.375 },
+      { slug: "cappotto-scrivia", da: 0.5, a: 0.755, gancio: 0.626 },
+      { slug: "cappotto-orba", da: 0.755, a: 1, gancio: 0.879 },
     ],
   },
   {
     id: "sartoria",
+    fondo: "tortora",
     titolo: "Giacche, abiti e cashmere",
     lab: ["lanza", "caprile", "sesia"],
-    img: { src: "/img/ritagli/stanga-sartoria.webp", w: 0, h: 0 },
+    img: { src: "/img/ritagli/stanga-sartoria.webp", w: 2400, h: 988 },
     alt: "Sei capi appesi: giacca di tweed, abito grigio fumo, blazer principe di Galles, cardigan cioccolato, dolcevita grigio perla e maglione avena",
     capi: [
-      { slug: "giacca-tanaro", da: 0, a: 0.2 },
-      { slug: "abito-cittadella", da: 0.2, a: 0.36 },
-      { slug: "blazer-gagliaudo", da: 0.36, a: 0.52 },
-      { slug: "cardigan-fubine", da: 0.52, a: 0.68 },
-      { slug: "dolcevita-nebbia", da: 0.68, a: 0.82 },
-      { slug: "maglia-pietra", da: 0.82, a: 1 },
+      { slug: "giacca-tanaro", da: 0, a: 0.19, gancio: 0.110 },
+      { slug: "abito-cittadella", da: 0.19, a: 0.345, gancio: 0.265 },
+      { slug: "blazer-gagliaudo", da: 0.345, a: 0.5, gancio: 0.423 },
+      { slug: "cardigan-fubine", da: 0.5, a: 0.655, gancio: 0.581 },
+      { slug: "dolcevita-nebbia", da: 0.655, a: 0.805, gancio: 0.731 },
+      { slug: "maglia-pietra", da: 0.805, a: 1, gancio: 0.882 },
     ],
   },
   {
     id: "camicie",
+    fondo: "rosso",
     titolo: "Camicie, pantaloni e gonne",
     lab: ["morando", "ghiglione", "caprile"],
-    img: { src: "/img/ritagli/stanga-camicie.webp", w: 0, h: 0 },
+    img: { src: "/img/ritagli/stanga-camicie.webp", w: 2354, h: 1042 },
     alt: "Sei capi appesi: gilet a trecce écru, camicia bianca, camicia di seta crema, pantalone di flanella grigia, pantalone nero largo e gonna spigata",
     capi: [
-      { slug: "gilet-piovera", da: 0, a: 0.18 },
-      { slug: "camicia-orti", da: 0.18, a: 0.35 },
-      { slug: "camicia-rovereto", da: 0.35, a: 0.52 },
-      { slug: "pantalone-spalto", da: 0.52, a: 0.68 },
-      { slug: "pantalone-valenza", da: 0.68, a: 0.84 },
-      { slug: "gonna-lobbi", da: 0.84, a: 1 },
+      { slug: "gilet-piovera", da: 0, a: 0.17, gancio: 0.085 },
+      { slug: "camicia-orti", da: 0.17, a: 0.33, gancio: 0.251 },
+      { slug: "camicia-rovereto", da: 0.33, a: 0.5, gancio: 0.418 },
+      { slug: "pantalone-spalto", da: 0.5, a: 0.665, gancio: 0.583 },
+      { slug: "pantalone-valenza", da: 0.665, a: 0.825, gancio: 0.745 },
+      { slug: "gonna-lobbi", da: 0.825, a: 1, gancio: 0.863 },
     ],
   },
 ];
@@ -92,15 +97,15 @@ export const MENSOLA = {
   titolo: "Pelletteria",
   lab: ["ardizzone"],
   borse: [
-    { slug: "borsa-cittadella", img: { src: "/img/ritagli/borsa-cittadella.webp", w: 0, h: 0 } as Ritaglio, ombra: "/img/ritagli/borsa-cittadella-ombra.webp" },
-    { slug: "borsa-solero", img: { src: "/img/ritagli/borsa-solero.webp", w: 0, h: 0 } as Ritaglio, ombra: "/img/ritagli/borsa-solero-ombra.webp" },
+    { slug: "borsa-cittadella", img: { src: "/img/ritagli/borsa-cittadella.webp", w: 548, h: 524 } as Ritaglio, ombra: "/img/ritagli/borsa-cittadella-ombra.webp" },
+    { slug: "borsa-solero", img: { src: "/img/ritagli/borsa-solero.webp", w: 698, h: 750 } as Ritaglio, ombra: "/img/ritagli/borsa-solero-ombra.webp" },
   ],
 };
 
 /** Il capo raccontato da vicino: il Marengo sulla sua gruccia. */
 export const DA_VICINO = {
   slug: "cappotto-marengo",
-  img: { src: "/img/ritagli/cappotto-marengo.webp", w: 0, h: 0 } as Ritaglio,
+  img: { src: "/img/ritagli/cappotto-marengo.webp", w: 594, h: 1182 } as Ritaglio,
   alt: "Il cappotto Marengo color cammello appeso alla gruccia di legno",
   macro: "foto/macro-cappotto-marengo",
   macroAlt: "Il bottone in corno del cappotto Marengo, da vicino",
@@ -109,7 +114,7 @@ export const DA_VICINO = {
 
 export const NOME = {
   titolo: "Il nome viene da una gruccia di legno",
-  img: { src: "/img/ritagli/gruccia-legno.webp", w: 0, h: 0 } as Ritaglio,
+  img: { src: "/img/ritagli/gruccia-legno.webp", w: 1200, h: 740 } as Ritaglio,
   alt: "Una gruccia di legno di faggio con il gancio d'ottone",
   laboratori: "Sette laboratori, tutti a meno di un giorno di strada",
 };
@@ -125,7 +130,7 @@ export const SCATOLA = {
 };
 
 export const BOUTIQUE = {
-  titolo: "Un'ora, la boutique chiusa al pubblico",
+  titolo: "Un’ora, la boutique chiusa al pubblico",
   testo: "Scegliete i capi online: quando arrivate sono già nel camerino, nella vostra taglia. La consulente è solo per voi.",
   foto: "foto/boutique-sera",
   alt: "La boutique di sera: luci basse e cappotti appesi alla stanga accanto alla vetrina",

@@ -17,15 +17,7 @@
 .app-cornice {
   position: relative;
   overflow: hidden;
-  border: 5px solid var(--ottone);
   background: #2a2622;
-}
-.app-cornice::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid rgba(15, 15, 14, 0.38);
-  pointer-events: none;
 }
 .app-cornice img {
   position: absolute;
@@ -55,6 +47,7 @@
   margin: 0;
 }
 .app-titolo {
+  font-size: clamp(42px, 5.2vw, 92px);
   margin: 0;
 }
 .blocco {
@@ -86,7 +79,7 @@
 }
 .servizio .t-m {
   color: var(--nero);
-  opacity: 0.55;
+  opacity: 0.72;
   transition: opacity 0.5s var(--morbido);
 }
 .servizio::before {
@@ -156,7 +149,7 @@
   color: var(--nero-2);
 }
 .giorno .etichetta {
-  font-size: 10px;
+  font-size: 13px;
 }
 .giorno.scelto {
   color: var(--nero);
@@ -181,7 +174,8 @@
   gap: 6px 24px;
 }
 .ora {
-  font-size: 15px;
+  font-size: 16px;
+  min-height: 44px;
   padding: 6px 0;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
   transition: background-size 0.8s var(--sipario);
@@ -230,7 +224,7 @@
   margin: 0;
 }
 .invito-testa {
-  letter-spacing: 0.6em;
+  letter-spacing: 0.02em;
   margin: 0 -0.6em 14px 0 !important;
 }
 .invito-nome {
