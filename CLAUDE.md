@@ -498,12 +498,15 @@ Demo per il portfolio: negozio di dischi usati e ristampe inventato ad Alessandr
 dischi, 84 online in 6 cassette-genere). "Frugare nella cassetta": niente griglia, una cassetta di legno in CSS 3D
 di 3/4; i dischi si sfogliano trascinando (InertiaPlugin), con la rotella o le frecce e si appoggiano al bordo
 mostrando il retro; di lato si cambia cassetta con rimbalzo. Il disco si "tira fuori": busta in primo piano,
-vinile che esce e gira sul giradischi SVG, puntina che si appoggia, estratto finto generato con Web Audio
+vinile che esce e gira su un giradischi vero ritagliato, braccio che si appoggia, estratto finto generato con Web Audio
 (`src/audio.js`, mai musica reale). Copertine originali disegnate su canvas (`src/covers.js`), artisti e titoli
 inventati. Carrello, desideri, avvisami, cassa finta (spedizione 8 €, gratis sopra 70 €, ritiro in negozio).
 Vite + GSAP, niente database (localStorage `solco-demo`). Leggi `solco/README.md` prima di toccarlo. Contenuti
-SOLO in `src/data.js`. Font SOLO Darker Grotesque e Space Mono. Colori: cartone #C9B79C, nero vinile #111110,
-bianco busta #EFEBE3, un solo arancio #D9622B (testo nero sopra). Foto Higgsfield in `public/assets/img/`
+SOLO in `src/data.js`. Rifatta il 31/12/2026: bancone di legno chiaro (foto `banco-*`) al posto del nero, cassetta grande
+al centro, giradischi, vinile, braccio e cuffie ritagliati, un tasto principale "Tira fuori e ascolta". Font SOLO
+Darker Grotesque e Space Mono (questo solo per prezzi, sigle, codici, tempi). Colori: legno #E3C79B, cartone, busta
+#FBF6EA, inchiostro #17140F, arancio #EE6C2C solo sul tasto principale (testo nero sopra). Vietati: sfocature, scritte
+fantasma, cursore finto, maiuscolo ovunque. Foto Higgsfield in `public/assets/img/`
 (`CREDITS.md`). Disclaimer "Attività non reale", `noindex`. Progetto Vercel `solco` (root directory `solco`, senza collegamento GitHub), online su solco-vinili.vercel.app.
 
 ## Nebbia · Profumi d'Alessandria (`nebbia/`)

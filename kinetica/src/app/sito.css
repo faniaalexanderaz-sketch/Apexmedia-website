@@ -136,6 +136,22 @@
   visibility: hidden;
   transform: translateY(-6px);
 }
+@media (max-width: 385px) {
+  .testata-dentro {
+    gap: 0.25rem;
+  }
+  .testata-logo .logo-sito {
+    font-size: 1.35rem;
+  }
+  .sito .tasto-testata {
+    padding: 0 0.8rem;
+    font-size: 0.9rem;
+  }
+  .testata-menu {
+    gap: 0.3rem;
+    padding: 0 4px;
+  }
+}
 .testata :focus-visible,
 .apertura-campo a:focus-visible,
 .corsi :focus-visible {
@@ -163,10 +179,11 @@
 .apertura {
   position: relative;
 }
+/* 36px sotto: il testo non deve mai finire sul taglio in diagonale. */
 .apertura-campo {
   position: relative;
   z-index: 1;
-  padding: 18px var(--bordo) 0;
+  padding: 18px var(--bordo) 36px;
   min-height: 512px;
   color: var(--color-gesso);
 }
@@ -179,6 +196,7 @@
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 34px), 0 100%);
 }
 .urlo {
+  white-space: nowrap;
   font-size: clamp(3.9rem, 19.6vw, 6.5rem);
 }
 .apertura-testo {

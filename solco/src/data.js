@@ -150,6 +150,7 @@ GENERI.forEach((g, gi) => {
   });
 });
 
+export const PREZZO_MIN = Math.min(...DISCHI.filter(d => d.stato !== 'v').map(d => d.prezzo));
 export const perGenere = id => DISCHI.filter(d => d.genere === id);
 export const disco = id => DISCHI.find(d => d.id === id);
 export const genere = id => GENERI.find(g => g.id === id);

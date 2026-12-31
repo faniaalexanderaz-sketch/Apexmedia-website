@@ -384,3 +384,8 @@
   align-items: center;
   min-height: 44px;
 }
+@media (max-width: 760px) {
+  .barra .barra-appuntamento {
+    display: none;
+  }
+}

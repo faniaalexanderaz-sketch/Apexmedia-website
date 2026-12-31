@@ -1,11 +1,14 @@
 /* Copertine originali disegnate nel codice (canvas): solo forme astratte e tipografia,
-   nei quattro colori del negozio come una serigrafia a quattro passaggi. */
+   stampate in tre colori per volta, come una serigrafia. Il vinile è una foto vera con l'etichetta colorata qui. */
 import { rng, genere } from './data.js';
 
-export const COL = { cartone: '#C9B79C', nero: '#111110', busta: '#EFEBE3', arancio: '#D9622B', kraft: '#A8977C', fumo: '#3A3833' };
+export const COL = { cartone: '#C9B79C', nero: '#111110', busta: '#EFEBE3', arancio: '#D9622B', kraft: '#A8977C', fumo: '#3A3833',
+  blu: '#1F4B87', verde: '#1D6650', giallo: '#EDB431', rosa: '#EDB0A6', rosso: '#C4342B', cielo: '#A9CBDD' };
 const PAIRS = [
-  ['busta', 'nero', 'arancio'], ['nero', 'busta', 'arancio'], ['arancio', 'nero', 'busta'], ['cartone', 'nero', 'arancio'],
-  ['nero', 'arancio', 'cartone'], ['busta', 'arancio', 'nero'], ['cartone', 'busta', 'nero'], ['fumo', 'cartone', 'arancio'],
+  ['giallo', 'nero', 'rosso'], ['blu', 'busta', 'arancio'], ['busta', 'blu', 'rosso'], ['rosa', 'rosso', 'nero'],
+  ['verde', 'rosa', 'busta'], ['cielo', 'nero', 'giallo'], ['arancio', 'nero', 'busta'], ['arancio', 'busta', 'nero'],
+  ['rosso', 'busta', 'rosa'], ['busta', 'verde', 'arancio'], ['cielo', 'rosso', 'busta'], ['cielo', 'blu', 'busta'],
+  ['giallo', 'blu', 'busta'], ['cartone', 'nero', 'arancio'], ['verde', 'busta', 'giallo'], ['busta', 'nero', 'blu'],
 ];
 const cache = new Map();
 const SIZE = 480;
@@ -36,7 +39,6 @@ export function drawCover(d, S = SIZE) {
 }
 
 const GRO = w => `900 ${w}px "Darker Grotesque", sans-serif`;
-const MONO = (w, b) => `${b ? 700 : 400} ${w}px "Space Mono", monospace`;
 
 const STYLES = [
   // 0 · sole spostato e orizzonte
@@ -56,8 +58,8 @@ const STYLES = [
   (c, S, u, r, fg, ac, bg, d) => {
     const w = d.titolo.split(/\s+/).sort((a, b) => b.length - a.length)[0].toUpperCase();
     c.fillStyle = ac; c.fillRect(0, S * 0.62, S, S * 0.38);
-    c.fillStyle = fg; c.font = GRO(Math.min(S * 0.62, (S * 1.5) / Math.max(3, w.length) * 1.4));
-    c.textBaseline = 'alphabetic'; c.fillText(w, -2 * u, S * 0.78);
+    c.fillStyle = fg; c.font = GRO(100); c.font = GRO(Math.min(S * 0.62, 100 * S * 0.9 / c.measureText(w).width));
+    c.textBaseline = 'alphabetic'; c.fillText(w, 5 * u, S * 0.8);
   },
   // 3 · bande diagonali
   (c, S, u, r, fg, ac) => {
@@ -120,7 +122,7 @@ const STYLES = [
 ];
 
 function credits(c, S, u, r, fg, bg, d, style) {
-  const pos = r();
+  const pos = style === 2 ? 0 : r();
   const pad = 6 * u;
   c.textBaseline = 'top';
   // l'artista in grande, il titolo in mono: come un'etichetta serigrafata
@@ -131,11 +133,14 @@ function credits(c, S, u, r, fg, bg, d, style) {
   if (w > max) { c.font = GRO(big * max / w); w = max; }
   const y = pos < 0.5 ? pad - 1.5 * u : S - pad - big * 1.25 - 5 * u;
   // fondino per leggere sempre
+  c.font = GRO(5 * u); const tw = Math.min(max, c.measureText(d.titolo).width);
+  if (style !== 2) { c.fillStyle = bg; c.fillRect(0, y - 1.5 * u, Math.max(w, tw) + pad * 2, big * 1.02 + 8.5 * u); }
+  c.font = GRO(big); if (c.measureText(txt).width > max) c.font = GRO(big * max / c.measureText(txt).width);
   c.fillStyle = fg; c.fillText(txt, pad, y);
-  c.font = MONO(2.6 * u, true); c.fillStyle = fg;
-  c.fillText(d.titolo.toUpperCase().slice(0, 34), pad, y + big * 0.95);
-  c.font = MONO(2.2 * u); c.textAlign = 'right';
-  c.fillText(`${d.etichetta.toUpperCase()} · ${d.anno}`, S - pad, pos < 0.5 ? S - pad - 2.4 * u : pad);
+  c.font = GRO(5 * u); c.fillText(d.titolo, pad, y + big * 1.0, max);
+  c.font = GRO(3.6 * u); c.textAlign = 'right';
+  const nota = `${d.etichetta}, ${d.anno}`, ny = pos < 0.5 ? S - pad - 3.6 * u : pad, nw = c.measureText(nota).width;
+  c.fillStyle = bg; c.fillRect(S - pad - nw - 2 * u, ny - 1 * u, nw + 4 * u, 6 * u); c.fillStyle = fg; c.fillText(nota, S - pad, ny);
   c.textAlign = 'left';
 }
 
@@ -154,33 +159,29 @@ function wear(c, S, u, r) {
   c.fillStyle = g; c.fillRect(0, 0, S, S);
 }
 
-/* il vinile: solchi, riflesso, etichetta col colore della copertina */
-export function drawVinyl(d, S = 520) {
+/* l'etichetta: il centro della foto del vinile, tinto e scritto per ogni disco.
+   Gira solo lei: sui solchi veri i riflessi restano fermi. */
+const FOTO = new Image();
+FOTO.src = 'assets/img/vinile.webp';
+export const vinilePronto = FOTO.decode().catch(() => {});
+export function drawLabel(d, S = 640) {
   const cv = document.createElement('canvas'); cv.width = cv.height = S;
-  const c = cv.getContext('2d'), R = S / 2, r = rng(d.seed + 7);
+  const c = cv.getContext('2d'), R = S / 2, RL = R * 0.361;
   c.translate(R, R);
-  c.fillStyle = COL.nero; c.beginPath(); c.arc(0, 0, R - 1, 0, Math.PI * 2); c.fill();
-  for (let i = 0; i < 90; i++) {
-    const rr = R * 0.36 + (R * 0.6) * (i / 90);
-    c.strokeStyle = `rgba(255,255,255,${0.025 + (i % 9 === 0 ? 0.05 : r() * 0.03)})`; c.lineWidth = 1;
-    c.beginPath(); c.arc(0, 0, rr, 0, Math.PI * 2); c.stroke();
-  }
-  // tracce separate
-  c.strokeStyle = 'rgba(0,0,0,.9)'; c.lineWidth = 2.5;
-  [0.5, 0.63, 0.77].forEach(k => { c.beginPath(); c.arc(0, 0, R * k, 0, Math.PI * 2); c.stroke(); });
-  c.strokeStyle = 'rgba(255,255,255,.08)'; c.lineWidth = 1; c.beginPath(); c.arc(0, 0, R - 3, 0, Math.PI * 2); c.stroke();
-  // etichetta
-  const lab = [COL.arancio, COL.busta, COL.cartone][d.seed % 3];
-  c.fillStyle = lab; c.beginPath(); c.arc(0, 0, R * 0.33, 0, Math.PI * 2); c.fill();
-  c.fillStyle = lab === COL.arancio ? COL.nero : COL.nero; c.textAlign = 'center'; c.textBaseline = 'middle';
-  c.font = GRO(R * 0.11); c.fillText(d.etichetta.toUpperCase(), 0, -R * 0.17);
-  c.font = MONO(R * 0.045, true); c.fillText(d.artista.toUpperCase().slice(0, 26), 0, R * 0.1);
-  c.font = MONO(R * 0.04); c.fillText(d.titolo.slice(0, 30), 0, R * 0.17);
-  c.fillText(`LATO ${d.lato} · 33⅓ · ${d.anno}`, 0, R * 0.24);
-  c.strokeStyle = 'rgba(17,17,16,.35)'; c.lineWidth = 1; c.beginPath(); c.moveTo(-R * 0.25, -R * 0.06); c.lineTo(R * 0.25, -R * 0.06); c.stroke();
-  c.fillStyle = '#0b0b0a'; c.beginPath(); c.arc(0, 0, R * 0.022, 0, Math.PI * 2); c.fill();
+  c.beginPath(); c.arc(0, 0, RL, 0, Math.PI * 2); c.clip();
+  if (FOTO.naturalWidth) c.drawImage(FOTO, -R, -R, S, S);
+  else { c.fillStyle = COL.busta; c.fillRect(-R, -R, S, S); }
+  c.globalCompositeOperation = 'multiply';
+  c.fillStyle = [COL.arancio, COL.busta, COL.giallo, COL.cielo, COL.rosa][d.seed % 5];
+  c.fillRect(-R, -R, S, S);
+  c.globalCompositeOperation = 'source-over';
+  c.fillStyle = COL.nero; c.textAlign = 'center'; c.textBaseline = 'middle';
+  const riga = (t, px, y, max) => { c.font = GRO(px); c.fillText(t, 0, y, max); };
+  riga(d.etichetta, R * 0.11, -R * 0.2, RL * 1.4);
+  riga(d.artista, R * 0.075, R * 0.13, RL * 1.7);
+  riga(d.titolo, R * 0.065, R * 0.2, RL * 1.5);
+  riga(`Lato ${d.lato}, 33 giri, ${d.anno}`, R * 0.055, R * 0.27, RL * 1.1);
   return cv;
 }
-
 /* retro della copertina, per la cassetta e la scheda */
 export function genreLabel(id) { return genere(id).nome; }

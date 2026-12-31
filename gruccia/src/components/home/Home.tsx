@@ -292,7 +292,7 @@ export function Home() {
             La collezione
           </h2>
           <p className="coll-meta">
-            {CAMPAGNA.stagione} · {COLLEZIONE.length}&nbsp;capi · da {euro(Math.min(...prezzi))} a {euro(Math.max(...prezzi))}
+            {CAMPAGNA.stagione}, {COLLEZIONE.length}&nbsp;capi da {euro(Math.min(...prezzi))} a {euro(Math.max(...prezzi))}
           </p>
           <p className="coll-come">I capi sono appesi qui sotto. Toccatene uno per vedere misure, taglie e chi l&apos;ha cucito.</p>
           <nav className="coll-salti" aria-label="Vai a una parte della collezione">

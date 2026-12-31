@@ -62,6 +62,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       </head>
       <body>
+        <noscript>
+          <style>{".barra{position:absolute!important}"}</style>
+        </noscript>
         <Guscio>{children}</Guscio>
       </body>
     </html>
