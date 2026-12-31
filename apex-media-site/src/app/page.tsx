@@ -23,6 +23,12 @@ export default async function Home() {
       <a href="#lavori" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-20 focus:z-[60] focus:bg-giallo focus:px-4 focus:py-2">
         Salta al contenuto
       </a>
+      {/* React manda le sezioni sotto la piega in blocchi nascosti che lo script mette al loro posto:
+          se JavaScript non parte si mostrano lo stesso, compreso il modulo per prenotare.
+          Il livello "theme" serve a vincere su [hidden] di Tailwind, che è !important nel livello "base" */}
+      <noscript>
+        <style dangerouslySetInnerHTML={{ __html: '@layer theme{div[hidden][id^="S:"]{display:block!important}}' }} />
+      </noscript>
       <Nav />
       <main className="pt-[var(--nav-alta)]">
         <Hero />
