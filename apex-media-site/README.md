@@ -81,7 +81,10 @@ servizi, metodo, test, FAQ, contatti. Il tasto principale dice sempre "Prenota l
   dettagli), verde (conferme), rosso (errori). Niente ombre dietro i riquadri, niente monospace, niente cursore finto.
 - Riga gialla: `components/home/RigaOfferta.tsx`; testi, prezzi e scadenza in `content/pacchetto-2027.ts`. Dopo il
   31/1/2027 alle 23:59 sparisce da sola, insieme alla domanda nelle FAQ.
-- Siti nei telefoni dell'apertura: `public/hero/*.webp` (schermate vere, 640 px; `essenza-lunga` è la pagina che scorre).
+- Apertura (`sections/Hero.tsx`): fondo blu, negoziante ritagliato col telefono che squilla (`public/hero/persona.webp`: è
+  `pacchetto-2027/persone/telefono.webp` con la schermata "Nuovo cliente"), tre portatili in CSS con siti veri, loghi social
+  ufficiali non modificati. La persona è illustrativa e lo dice: mai nome, frasi o risultati. Alex ha scartato la versione
+  color carta con tre telefoni.
 - Servizi ed esempi: `src/data/servizi-home.ts`. Servizi e test dicono al modulo cosa serve con `src/lib/esigenza.ts`.
 
 ## Prenotazione della videochiamata

@@ -4,10 +4,10 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 /**
- * Il sito nel telefono davanti: si vede subito la prima schermata, poi, a pagina caricata,
- * arriva la pagina intera e scorre piano (CSS, .tel-lunga). Con il movimento ridotto resta ferma.
+ * Il sito nel portatile davanti: si vede subito la prima schermata, poi, a pagina caricata,
+ * arriva la pagina intera e scorre piano (CSS, .pc-lunga). Con il movimento ridotto resta ferma.
  */
-export function SitoCheScorre({ src, width, height }: { src: string; width: number; height: number }) {
+export function SitoCheScorre({ src, width, height, sizes }: { src: string; width: number; height: number; sizes: string }) {
   const [carica, setCarica] = useState(false);
   const [pronta, setPronta] = useState(false);
   useEffect(() => {
@@ -24,5 +24,5 @@ export function SitoCheScorre({ src, width, height }: { src: string; width: numb
     };
   }, []);
   if (!carica) return null;
-  return <Image src={src} width={width} height={height} alt="" sizes="(min-width: 1024px) 320px, 190px" className="tel-lunga" data-pronta={pronta || undefined} onLoad={() => setPronta(true)} />;
+  return <Image src={src} width={width} height={height} alt="" sizes={sizes} className="pc-lunga" data-pronta={pronta || undefined} onLoad={() => setPronta(true)} />;
 }

@@ -373,7 +373,8 @@ e "Prenotazione della videochiamata" di `apex-media-site/README.md` prima di toc
 `components/prenota/` (stesso componente in home e in `/pacchetto-2027`), orari e giorni chiusi in `data/videocall.ts`, orari
 presi nel database. Riga gialla dell'offerta: testi, prezzi e scadenza solo in `content/pacchetto-2027.ts`. Colori: inchiostro
 #0B0C10, carta #F6F1E7, bianco, giallo #FFD21F, blu #1F3DF5 solo dettagli, verde #1E9E5A conferme, rosso #C8321F errori. Raggio
-unico 6 px. Vietati: cursore finto, orologio, monospace, etichette maiuscole sopra i titoli, ombre nere dietro i riquadri,
+unico 6 px. Apertura su fondo blu pieno: persona ritagliata col telefono che squilla, tre portatili coi siti dei clienti, loghi
+social a colori (scartati da Alex: i tre telefoni su fondo carta, "fa schifo"; vuole persone ritagliate, Mac piccoli, social). Vietati: cursore finto, orologio, monospace, etichette maiuscole sopra i titoli, ombre nere dietro i riquadri,
 schede tutte uguali, grafici o notifiche finte, lineette lunghe. Le anteprime di Vercel usano il database vero: prove solo in locale.
 
 ### Landing Pacchetto Partenza 2027 (`/pacchetto-2027`, dicembre 2026)
