@@ -146,7 +146,7 @@ export function ConsentBanner() {
       className="fixed inset-x-0 bottom-0 z-[60] mx-auto max-h-[calc(100svh-2rem)] overflow-y-auto border-t border-ink/15 bg-surface p-3 pb-[max(12px,env(safe-area-inset-bottom))] sm:inset-x-6 sm:bottom-6 sm:ml-auto sm:mr-0 sm:max-w-[560px] sm:border sm:p-5 lg:right-12"
     >
       {/* Sul telefono il riquadro è basso: non deve coprire il tasto principale della pagina */}
-      <p id="consent-title" className="label-mono sr-only text-ink/60 sm:not-sr-only">
+      <p id="consent-title" className="sr-only font-bold sm:not-sr-only">
         Cookie
       </p>
       <p className="text-[13px] leading-snug text-ink/85 sm:mt-2 sm:text-[15px] sm:leading-relaxed">
@@ -248,7 +248,7 @@ export function ConsentReset({ className = "" }: { className?: string }) {
   return (
     <button
       type="button"
-      className={`u-link font-semibold text-ink hover:text-viola ${className}`}
+      className={`u-link font-semibold text-ink ${className}`}
       onClick={() => {
         try {
           localStorage.removeItem(CHIAVE_CONSENSO);

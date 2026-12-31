@@ -138,7 +138,7 @@ export function Apertura({ v, p, prenota, lavori }: Props) {
 
         <div className="p27-tasti">
           <a href={prenota} className="p27-tasto" data-stile="pieno" data-track="click_cta" data-track-posizione="apertura">
-            Prenota la videocall gratuita
+            Prenota la videochiamata
           </a>
           <a href={lavori} className="p27-tasto" data-stile="bordo" data-track="guarda_lavori" data-track-posizione="apertura">
             Guarda i lavori

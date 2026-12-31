@@ -27,7 +27,7 @@ const LAVORI = "#lavori";
  * quale mostrare lo decide il server dal parametro ?v= (rewrites in next.config.ts).
  */
 export async function Landing({ v }: { v: Variante }) {
-  const { prezzi: p, giorni } = await statoOfferta();
+  const { prezzi: p, oggi, giorni } = await statoOfferta();
   return (
     <>
       <Intestazione p={p} prenota={PRENOTA} lavori={LAVORI} />
@@ -37,7 +37,7 @@ export async function Landing({ v }: { v: Variante }) {
         <Lavori prenota={PRENOTA} />
         <Risultati prenota={PRENOTA} />
         <Riquadri p={p} prenota={PRENOTA} />
-        <Prenotazione giorni={giorni} />
+        <Prenotazione oggi={oggi} giorni={giorni} />
         <Gestionale prenota={PRENOTA} />
         <Percorso />
         <Domande p={p} />

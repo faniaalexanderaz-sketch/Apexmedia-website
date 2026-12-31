@@ -27,7 +27,5 @@ export const navLinks = [
   { label: "Lavori", href: "/#lavori" },
   { label: "Servizi", href: "/#servizi" },
   { label: "Metodo", href: "/#metodo" },
-  { label: "Il test", href: "/#test" },
   { label: "FAQ", href: "/#faq" },
-  { label: "Videocall", href: "/#videochiamata" },
 ] as const;

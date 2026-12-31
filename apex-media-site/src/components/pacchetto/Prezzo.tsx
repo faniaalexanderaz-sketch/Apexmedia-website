@@ -62,7 +62,7 @@ export function Prezzo({ p, prenota, as: Titolo = "h2" }: { p: Prezzi; prenota: 
         </p>
         <p className="mt-7">
           <a href={prenota} className="p27-tasto w-full sm:w-auto" data-stile="pieno" data-track="click_cta" data-track-posizione="prezzo">
-            Prenota la videocall gratuita
+            Prenota la videochiamata
           </a>
         </p>
       </Container>

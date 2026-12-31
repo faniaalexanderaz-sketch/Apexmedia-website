@@ -5,7 +5,7 @@ import { WhatsAppIcon } from "@/components/ui/Icons";
 import { site } from "@/data/site";
 
 /**
- * Barra fissa in basso sul telefono: "Prenota la videocall" larga e l'icona di WhatsApp.
+ * Barra fissa in basso sul telefono: "Prenota la videochiamata" larga e l'icona di WhatsApp.
  * Compare dopo la prima schermata e sparisce quando si vede la sezione di prenotazione o il piè di pagina.
  * Nelle pagine senza apertura (i sitelink) c'è da subito.
  */
@@ -39,7 +39,7 @@ export function BarraMobile({ prenota }: { prenota: string }) {
     <div className="p27-barra lg:hidden" data-mostra={mostra ? "true" : "false"} inert={!mostra}>
       <div className="flex items-center gap-3">
         <a href={prenota} className="p27-tasto min-w-0 flex-1" data-stile="pieno" data-misura="piccolo" data-track="click_cta" data-track-posizione="barra-mobile">
-          Prenota la videocall
+          Prenota la videochiamata
         </a>
         <a
           href={site.whatsappUrl}

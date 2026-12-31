@@ -1,25 +1,41 @@
-/** Testi e scelte della prenotazione della videochiamata in home (components/sections/Videocall.tsx). */
+/* Prenotazione della videochiamata: orari, giorni e scelte.
+   Vale per la home e per /pacchetto-2027 (components/prenota/Prenota.tsx) e per il controllo sul server. */
 
-export const ESIGENZE = [
-  { id: "clienti", testo: "Più clienti e più chiamate", breve: "Trovare più clienti" },
-  { id: "sito", testo: "Un sito nuovo o da rifare", breve: "Sito web" },
-  { id: "social", testo: "Social e video che funzionano", breve: "Social e video" },
-  { id: "pubblicita", testo: "Pubblicità su Meta e Google", breve: "Pubblicità" },
-  { id: "gestionale", testo: "Prenotazioni, gestionale o app", breve: "Prenotazioni e gestionale" },
-  { id: "consiglio", testo: "Non lo so, consigliatemi voi", breve: "Un consiglio su da dove partire" },
-] as const;
+/** Quanti giorni avanti si può prenotare, partendo da domani. */
+export const GIORNI_AVANTI = 60;
 
-export type EsigenzaId = (typeof ESIGENZE)[number]["id"];
-
-/** Orari proposti: l'orario vero lo confermiamo noi su WhatsApp. */
+/** Orari proposti, ora di Roma. Prima delle 13 stanno in "Mattina", dopo in "Pomeriggio". */
 export const ORARI = ["9:30", "11:00", "12:30", "14:30", "16:00", "17:30", "18:30"] as const;
 
-export const MEZZI = [
-  { id: "meet", testo: "Google Meet" },
-  { id: "whatsapp", testo: "Videochiamata WhatsApp" },
-  { id: "telefono", testo: "Telefonata" },
-] as const;
+/**
+ * Giorni o singoli orari in cui NON siete disponibili (ferie, altri impegni).
+ * Un giorno intero: "2027-02-11". Un orario: "2027-02-11|16:00".
+ * Domeniche e festivi nazionali sono già esclusi.
+ */
+export const CHIUSURE: readonly string[] = [];
 
+export const DURATA_MINUTI = 20;
+
+export const MEZZI = [
+  { id: "meet", testo: "Google Meet", frase: "su Google Meet" },
+  { id: "whatsapp", testo: "Videochiamata WhatsApp", frase: "in videochiamata WhatsApp" },
+  { id: "telefono", testo: "Telefonata", frase: "al telefono" },
+] as const;
 export type MezzoId = (typeof MEZZI)[number]["id"];
 
-export const DURATA = "20 minuti";
+/** "Di cosa hai bisogno?": facoltativo, più scelte. */
+export const ESIGENZE = [
+  { id: "clienti", testo: "Più clienti" },
+  { id: "sito", testo: "Sito web" },
+  { id: "social", testo: "Social e video" },
+  { id: "pubblicita", testo: "Pubblicità" },
+  { id: "gestionale", testo: "Gestionale" },
+  { id: "offerta", testo: "Offerta sito + CRM" },
+  { id: "consiglio", testo: "Non lo so ancora" },
+] as const;
+export type EsigenzaId = (typeof ESIGENZE)[number]["id"];
+
+export const mezzoValido = (v: unknown): v is MezzoId => MEZZI.some((m) => m.id === v);
+export const esigenzaValida = (v: unknown): v is EsigenzaId => ESIGENZE.some((e) => e.id === v);
+export const testoMezzo = (id: string | null | undefined) => MEZZI.find((m) => m.id === id)?.testo ?? "";
+export const testoEsigenze = (ids: readonly string[]) => ESIGENZE.filter((e) => ids.includes(e.id)).map((e) => e.testo).join(", ");

@@ -30,7 +30,7 @@ const montserrat = Montserrat({
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-jakarta",
   display: "swap",
   preload: true,
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F6F5F1",
+  themeColor: "#F6F1E7",
   width: "device-width",
   initialScale: 1,
   minimumScale: 1,

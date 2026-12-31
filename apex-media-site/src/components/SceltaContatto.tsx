@@ -40,14 +40,14 @@ export function SceltaContatto() {
       aria-labelledby="scelta-titolo"
       data-lenis-prevent
       onClick={(e) => e.target === e.currentTarget && chiudi()}
-      className="m-auto max-h-[92dvh] w-[min(30rem,calc(100vw-24px))] overflow-y-auto border-2 border-ink bg-crema p-0 text-ink shadow-[8px_8px_0_var(--ink)] backdrop:bg-ink/60"
+      className="m-auto max-h-[92dvh] w-[min(30rem,calc(100vw-24px))] overflow-y-auto rounded-sm bg-surface p-0 text-ink backdrop:bg-ink/70"
     >
       <div className="p-5 sm:p-7">
         <div className="flex items-start justify-between gap-4">
-          <h2 id="scelta-titolo" className="font-display text-[clamp(1.75rem,1.2rem+2vw,2.5rem)] uppercase leading-[0.95]">
+          <h2 id="scelta-titolo" className="h-display text-[clamp(2rem,1.4rem+2vw,2.75rem)]">
             Come vuoi sentirci?
           </h2>
-          <button type="button" onClick={chiudi} aria-label="Chiudi" className="-mr-2 -mt-2 grid size-11 shrink-0 place-content-center text-[26px] leading-none">
+          <button type="button" onClick={chiudi} aria-label="Chiudi" className="-mr-2 -mt-2 grid size-12 shrink-0 place-content-center text-[26px] leading-none">
             ×
           </button>
         </div>
@@ -58,12 +58,12 @@ export function SceltaContatto() {
           onClick={() => window.setTimeout(chiudi, 300)}
           data-track="click_whatsapp"
           data-track-posizione={scelta.posizione}
-          className="mt-5 flex min-h-14 items-center justify-center gap-3 border-2 border-ink bg-lime px-5 font-display text-[20px] uppercase leading-none text-ink"
+          className="mt-5 flex min-h-14 items-center justify-center gap-3 rounded-sm bg-ink px-5 text-[18px] font-bold text-surface hover:bg-giallo hover:text-ink"
         >
           <WhatsAppIcon size={22} /> Scrivici su WhatsApp
         </a>
-        <h3 className="mt-7 border-t-2 border-ink pt-5 text-[19px] font-semibold leading-tight">Oppure ti ricontattiamo noi</h3>
-        <p className="mb-4 mt-1 text-[15px] text-ink/70">Lascia nome e numero, ti chiamiamo entro 24 ore.</p>
+        <h3 className="mt-7 border-t-[1.5px] border-ink/20 pt-5 text-[19px] font-bold leading-tight">Oppure ti ricontattiamo noi</h3>
+        <p className="mb-4 mt-1 text-[16px] text-ink/75">Lascia nome e numero, ti chiamiamo entro 24 ore.</p>
         <Ricontatto key={scelta.n} posizione={scelta.posizione} messaggio={scelta.messaggio} />
       </div>
     </dialog>

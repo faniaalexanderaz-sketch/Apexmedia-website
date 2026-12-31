@@ -3,11 +3,12 @@ import { and, eq, gte, sql } from "drizzle-orm";
 import { db, modalitaDemo, schema } from "@/db";
 import { tabelle } from "@/lib/studio/dati";
 import { site } from "@/data/site";
+import { esigenzaValida, mezzoValido, testoEsigenze, testoMezzo, type EsigenzaId, type MezzoId } from "@/data/videocall";
 import { variante } from "@content/pacchetto-2027";
-import { giornoDa, giornoPrenotabile, orarioValido } from "./giorni";
+import { giornoDa, giornoPrenotabile, oggiRoma, orariLiberi, orarioValido } from "./giorni";
 
 /* =============================================================
-   Contatti della landing /pacchetto-2027, lato server:
+   Prenotazioni della videochiamata (home e /pacchetto-2027) e richieste di richiamata, lato server:
    controllo dei dati, salvataggio nel database, email di avviso.
    Le chiavi (database, Resend) stanno solo nelle variabili d'ambiente.
    ============================================================= */
@@ -21,7 +22,11 @@ export type Contatto = {
   telefono: string;
   giorno: string | null;
   ora: string | null;
-  variante: string;
+  mezzo: MezzoId | null;
+  esigenze: EsigenzaId[];
+  /** Da dove arriva la prenotazione */
+  pagina: "home" | "landing";
+  variante: string | null;
   origine: Origine;
 };
 
@@ -52,11 +57,17 @@ export function controlla(c: Record<string, unknown>): { contatto: Contatto; err
 
   let giorno: string | null = null;
   let ora: string | null = null;
+  let mezzo: MezzoId | null = null;
   if (tipo === "videocall") {
     giorno = pulisci(c.giorno, 10);
     ora = pulisci(c.ora, 5);
-    if (!giornoPrenotabile(giorno) || !orarioValido(ora)) errori.quando = "Scegli un giorno e un orario.";
+    // Il modulo senza JavaScript non chiede il mezzo: vale Google Meet, quello già scelto nella pagina
+    mezzo = mezzoValido(c.mezzo) ? c.mezzo : "meet";
+    if (!orarioValido(ora) || !giornoDa(giorno)) errori.quando = "Scegli un giorno e un orario.";
+    else if (!giornoPrenotabile(giorno) || !orariLiberi(giorno, new Set()).includes(ora)) errori.quando = "Questo giorno non si può più prenotare. Scegline un altro.";
   }
+  const esigenze = [...new Set((Array.isArray(c.esigenze) ? c.esigenze : []).filter(esigenzaValida))];
+  const pagina = c.pagina === "home" ? "home" : "landing";
 
   const origine: Origine = {};
   const grezza = (c.origine && typeof c.origine === "object" ? c.origine : c) as Record<string, unknown>;
@@ -68,7 +79,7 @@ export function controlla(c: Record<string, unknown>): { contatto: Contatto; err
   if (Object.keys(errori).length || !tipo) return { contatto: null, errori };
   // Il numero si salva compatto (solo cifre, col + davanti se c'era): così due invii dello stesso numero si riconoscono
   const compatto = (telefono.startsWith("+") ? "+" : "") + telefono.replace(/\D/g, "");
-  return { contatto: { tipo, nome, attivita, telefono: compatto, giorno, ora, variante: variante(c.variante), origine }, errori: null };
+  return { contatto: { tipo, nome, attivita, telefono: compatto, giorno, ora, mezzo, esigenze, pagina, variante: pagina === "landing" ? variante(c.variante) : null, origine }, errori: null };
 }
 
 /** Impronta dell'indirizzo IP per il limite di invii: cambia ogni giorno e non si può ricondurre a una persona senza il database. */
@@ -120,6 +131,9 @@ export async function salva(c: Contatto, ipHash: string): Promise<Esito> {
       telefono: c.telefono,
       giorno: c.giorno,
       ora: c.ora,
+      mezzo: c.mezzo,
+      esigenze: c.esigenze.join(",") || null,
+      pagina: c.pagina,
       variante: c.variante,
       utmSource: c.origine.utm_source ?? null,
       utmMedium: c.origine.utm_medium ?? null,
@@ -140,18 +154,19 @@ export async function salva(c: Contatto, ipHash: string): Promise<Esito> {
   }
 }
 
-/** Orari già presi nei prossimi giorni: "2027-01-12|11:00". Nessun dato personale. */
-export async function orariPresi(): Promise<string[]> {
-  if (modalitaDemo() && process.env.VERCEL) return [];
+/** Orari già presi nei prossimi giorni: "2027-01-12|11:00". Nessun dato personale.
+    null = il database non risponde: la pagina lo dice, non fa finta che sia tutto libero. */
+export async function orariPresi(): Promise<string[] | null> {
+  if (modalitaDemo() && process.env.VERCEL) return null;
   try {
     await tabelle();
     const T = schema.pacchettoContatti;
-    const oggi = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome" }).format(new Date());
+    const oggi = oggiRoma();
     const righe = await (await db()).select({ giorno: T.giorno, ora: T.ora }).from(T).where(and(eq(T.tipo, "videocall"), gte(T.giorno, oggi)));
     return righe.filter((r) => r.giorno && r.ora).map((r) => `${r.giorno}|${r.ora}`);
   } catch (e) {
     console.error("[pacchetto-2027] orari:", (e as Error)?.message ?? e);
-    return [];
+    return null;
   }
 }
 
@@ -168,15 +183,17 @@ export async function avvisa(c: Contatto, id: string): Promise<boolean> {
     return false;
   }
   const quando = c.tipo === "videocall" && c.giorno ? `${giornoDa(c.giorno)?.lungo ?? c.giorno} alle ${c.ora}` : "";
-  const oggetto = c.tipo === "videocall" ? `Videocall prenotata: ${c.nome}, ${quando}` : `Richiesta di richiamata: ${c.nome}`;
+  const oggetto = c.tipo === "videocall" ? `Videochiamata prenotata: ${c.nome}, ${quando}` : `Richiesta di richiamata: ${c.nome}`;
   const origine = Object.entries(c.origine).map(([k, v]) => `${k}: ${v}`);
   const righe: [string, string][] = [
-    ["Cosa", c.tipo === "videocall" ? "Videocall gratuita di 20 minuti" : "Vuole essere richiamato"],
+    ["Cosa", c.tipo === "videocall" ? "Videochiamata gratuita di 20 minuti" : "Vuole essere richiamato"],
     ...(quando ? ([["Quando", quando]] as [string, string][]) : []),
     ["Nome", c.nome],
     ["Attività", c.attivita],
     ["Telefono", c.telefono],
-    ["Pagina", `Pacchetto Partenza 2027 (versione ${c.variante})`],
+    ...(c.mezzo ? ([["Come", testoMezzo(c.mezzo)]] as [string, string][]) : []),
+    ...(c.esigenze.length ? ([["Ha bisogno di", testoEsigenze(c.esigenze)]] as [string, string][]) : []),
+    ["Pagina", c.pagina === "home" ? "Home" : `Pacchetto Partenza 2027 (versione ${c.variante})`],
     ["Da dove arriva", origine.length ? origine.join(" · ") : "non indicato"],
     ["Codice", id],
   ];

@@ -99,6 +99,21 @@ export function risultatoDaMostrare() {
   return { percentuale: r.percentuale, periodo: r.periodo.trim(), numeroAziende: r.numeroAziende, fonte: r.fonte.trim() };
 }
 
+/**
+ * La riga gialla della home (components/home/RigaOfferta.tsx): i pezzi scorrono in quest'ordine.
+ * `prezzo` è la parte scritta più grande. Tutto si ricava dai numeri e dalla data qui sopra.
+ */
+export function rigaOfferta(): { prima: string; prezzo?: string; dopo?: string }[] {
+  return [
+    { prima: `Offerta ${offerta.scadenza.slice(0, 4)}` },
+    { prima: "Sito web + CRM", prezzo: euro(pacchetto.sitoOfferta) },
+    { prima: "Gestione", prezzo: euro(pacchetto.gestioneMese), dopo: "al mese" },
+    { prima: `Contratto minimo ${pacchetto.mesi} mesi` },
+    { prima: `Fino al ${scadenzaTesto().lunga}` },
+    { prima: "Scopri l'offerta" },
+  ];
+}
+
 /* ----------------------------------------------------------- apertura: tre versioni, una per annuncio */
 
 export type Variante = "prezzo" | "48ore" | "clienti";
@@ -251,7 +266,7 @@ export const LAVORI: Lavoro[] = [
  * `demo: true` = progetto dimostrativo, attività non reale: in pagina porta l'etichetta "Demo".
  */
 export const TITOLO_LAVORI = ["Siti veri.", "Aprili e provali."];
-export const TESTO_BOTTONE = "Prenota la videocall gratuita";
+export const TESTO_BOTTONE = "Prenota la videochiamata";
 export const MINIATURE: { slug: string; nome: string; settore: string; demo: boolean }[] = [
   { slug: "attounico", nome: "Atto Unico", settore: "Compagnia teatrale", demo: false },
   { slug: "starclean", nome: "Star Clean", settore: "Impresa di pulizie", demo: false },
@@ -284,7 +299,7 @@ export type Vista = {
 export const GESTIONALE = {
   titolo: "Tutto quello che succede nella tua attività, in una schermata",
   avviso: "Progetto dimostrativo. Dati di esempio.",
-  bottone: "Voglio vederlo in videocall",
+  bottone: "Prenota la videochiamata",
   /** Base dei file: `${base}/${schermo}-1200.avif`, `-2400.avif`, `.webp` */
   base: G,
   schermo: { width: 2400, height: 1350 },
@@ -432,7 +447,7 @@ export const NON_COMPRESO = {
 /* ----------------------------------------------------------- come funzionano i 3 mesi */
 
 export const TAPPE = [
-  { nome: "Videocall", testo: "Capiamo la tua attività e dove perdi clienti." },
+  { nome: "Videochiamata", testo: "Capiamo la tua attività e dove perdi clienti." },
   {
     nome: "Mese 1",
     testo: `Sito e CRM online in ${pacchetto.oreOnline} ore da pagamento e materiali, poi strategia e si parte con i social: ${SOCIAL}.`,
@@ -485,8 +500,6 @@ export function domande(p: Prezzi): Domanda[] {
 
 export const PRENOTA = {
   titolo: "20 minuti per capire se fa per te",
-  /** Sopra il calendario */
-  sopra: "Scegli un orario. 20 minuti, gratis.",
   /** Foto vera di Alex e Federico accanto al calendario. Vuoto = non compare (in anteprima: segnaposto). */
   foto: { src: "", width: 0, height: 0, alt: "Alex e Federico di Apex Media" },
   testo: "Guardiamo insieme la tua attività e ti diciamo cosa faremmo. Se non fa per te, te lo diciamo subito.",
@@ -511,11 +524,11 @@ export function informazioni(attiva: boolean) {
   return attiva
     ? {
         title: `Sito con CRM a ${euro(pacchetto.sitoOfferta)}, online in ${pacchetto.oreOnline} ore | Apex Media`,
-        description: `Sito con CRM e area riservata, strategia e social: ogni mese ${SOCIAL}. Prenota la videocall gratuita.`,
+        description: `Sito con CRM e area riservata, strategia e social: ogni mese ${SOCIAL}. Prenota la videochiamata gratuita.`,
       }
     : {
         title: `Sito con CRM, online in ${pacchetto.oreOnline} ore | Apex Media`,
-        description: `Sito con CRM e area riservata, strategia e social: ogni mese ${SOCIAL}. Prenota la videocall gratuita.`,
+        description: `Sito con CRM e area riservata, strategia e social: ogni mese ${SOCIAL}. Prenota la videochiamata gratuita.`,
       };
 }
 

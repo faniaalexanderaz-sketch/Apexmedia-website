@@ -5,6 +5,8 @@ import { useId, useState, type FormEvent } from "react";
 import { inviaConRisposta, telefonoValido } from "@/lib/richiesta";
 import { track } from "@/lib/track";
 import { site } from "@/data/site";
+import { Button } from "@/components/ui/Button";
+import { Campo } from "@/components/ui/Campo";
 
 /**
  * "Fatti ricontattare": solo nome e telefono. La richiesta va nel gestionale e qui si aspetta la risposta,
@@ -47,35 +49,28 @@ export function Ricontatto({ posizione, messaggio = "" }: { posizione: string; m
 
   if (stato === "fatto")
     return (
-      <p role="status" className="border-2 border-ink bg-lime p-4 text-[17px] font-semibold leading-snug">
+      <p role="status" className="border-l-[6px] border-verde py-1 pl-4 text-[18px] font-bold leading-snug">
         Fatto, {nome.trim().split(" ")[0]}. Ti richiamiamo noi al {telefono.trim()} entro 24 ore.
       </p>
     );
 
-  const campo =
-    "mt-1.5 block min-h-12 w-full border-2 border-ink bg-white px-3 text-[17px] outline-none focus:shadow-[4px_4px_0_var(--ink)] aria-[invalid=true]:border-[#c8102e]";
   return (
-    <form onSubmit={invia} noValidate className="grid gap-3">
-      <label className="block" htmlFor={`${uid}-nome`}>
-        <span className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink/70">Il tuo nome</span>
-        <input id={`${uid}-nome`} value={nome} onChange={(e) => setNome(e.target.value)} maxLength={80} autoComplete="name" required
-          aria-invalid={errore?.campo === "nome"} aria-describedby={errore ? `${uid}-errore` : undefined} className={campo} />
-      </label>
-      <label className="block" htmlFor={`${uid}-telefono`}>
-        <span className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink/70">Il tuo numero di telefono</span>
-        <input id={`${uid}-telefono`} type="tel" inputMode="tel" value={telefono} onChange={(e) => setTelefono(e.target.value)} maxLength={30} autoComplete="tel" required
-          aria-invalid={errore?.campo === "telefono"} aria-describedby={errore ? `${uid}-errore` : undefined} className={campo} />
-      </label>
+    <form onSubmit={invia} noValidate className="grid gap-4">
+      <Campo id={`${uid}-nome`} etichetta="Il tuo nome" value={nome} onChange={(e) => setNome(e.target.value)} maxLength={80} autoComplete="name" required errore={errore?.campo === "nome" ? errore.testo : undefined} />
+      <Campo id={`${uid}-telefono`} etichetta="Il tuo numero di telefono" type="tel" inputMode="tel" value={telefono} onChange={(e) => setTelefono(e.target.value)} maxLength={30} autoComplete="tel" required errore={errore?.campo === "telefono" ? errore.testo : undefined} />
       {/* Campo per i robot */}
       <div hidden aria-hidden="true">
         <input name="sito_web" tabIndex={-1} autoComplete="off" value={trappola} onChange={(e) => setTrappola(e.target.value)} />
       </div>
-      {errore && <p id={`${uid}-errore`} role="alert" className="font-semibold text-[#c8102e]">{errore.testo}</p>}
-      <button type="submit" aria-disabled={stato === "invio"}
-        className="mt-1 inline-flex min-h-14 items-center justify-center border-2 border-ink bg-ink px-6 font-display text-[20px] uppercase leading-none text-crema">
+      {errore && !errore.campo && (
+        <p role="alert" className="font-semibold text-rosso">
+          {errore.testo}
+        </p>
+      )}
+      <Button type="submit" variant="secondary" size="lg" aria-disabled={stato === "invio"}>
         {stato === "invio" ? "Invio in corso" : "Richiamatemi"}
-      </button>
-      <p className="text-[14px] text-ink/70">
+      </Button>
+      <p className="text-[15px] text-ink/75">
         Usiamo il numero solo per risponderti: <Link href="/privacy" className="underline">privacy</Link>.
       </p>
     </form>

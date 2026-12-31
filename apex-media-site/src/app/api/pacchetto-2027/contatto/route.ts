@@ -7,8 +7,8 @@ import { site } from "@/data/site";
 
 /* =============================================================
    POST /api/pacchetto-2027/contatto
-   Riceve la prenotazione della videocall o la richiesta di richiamata
-   dalla landing /pacchetto-2027.
+   Riceve la prenotazione della videochiamata (home e /pacchetto-2027)
+   e la richiesta di richiamata della landing.
    - i dati si controllano qui, non ci si fida del browser
    - campo nascosto anti-spam ("sito_web"): se è pieno, è un robot
    - limite di invii per indirizzo IP (in memoria + nel database)
@@ -20,6 +20,7 @@ import { site } from "@/data/site";
 
 const FINESTRA = 10 * 60_000;
 const MAX_FINESTRA = 5;
+const OCCUPATO = "Questo orario è stato appena preso. Scegline un altro.";
 
 function stessaOrigine(req: NextRequest): boolean {
   const host = req.headers.get("host") ?? "";
@@ -68,6 +69,8 @@ export async function POST(req: NextRequest) {
       ? new NextResponse(null, { status: 303, headers: { location: PERCORSI.grazie } })
       : NextResponse.json({ ok: true, id: c.id });
     r.headers.set("cache-control", "no-store");
+    // La conferma della home sta nella pagina stessa: il biscotto serve solo alla pagina "grazie" della landing
+    if (corpo.pagina === "home" && !daModulo) return r;
     r.cookies.set(BISCOTTO_CONFERMA, scriviConferma(c), {
       path: PERCORSI.landing,
       maxAge: DURATA_CONFERMA,
@@ -98,7 +101,7 @@ export async function POST(req: NextRequest) {
   const salvato = await salva(c, improntaIp(ip));
   if (salvato.stato === "troppi") return troppi();
   if (salvato.stato === "occupato")
-    return errore(409, "occupato", "Questo orario è appena stato preso. Scegline un altro.", { quando: "Questo orario è appena stato preso. Scegline un altro." });
+    return errore(409, "occupato", OCCUPATO, { quando: OCCUPATO });
 
   const dati: Conferma = { id: salvato.id, tipo: c.tipo, ...(c.giorno && c.ora ? { giorno: c.giorno, ora: c.ora } : {}) };
 

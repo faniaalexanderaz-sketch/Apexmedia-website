@@ -24,7 +24,7 @@ export function Grazie() {
   }, []);
 
   const g = c?.giorno ? giornoDa(c.giorno) : null;
-  const messaggio = c?.tipo === "videocall" ? "Ciao Apex, ho appena prenotato la videocall per il Pacchetto Partenza 2027." : "Ciao Apex, ho appena chiesto di essere richiamato per il Pacchetto Partenza 2027.";
+  const messaggio = c?.tipo === "videocall" ? "Ciao Apex, ho appena prenotato la videochiamata per il Pacchetto Partenza 2027." : "Ciao Apex, ho appena chiesto di essere richiamato per il Pacchetto Partenza 2027.";
 
   return (
     <div className="mt-8 max-w-[46rem]" aria-live="polite">
@@ -34,7 +34,7 @@ export function Grazie() {
             {g.lungo}, alle {c.ora}
           </p>
           <p className="mt-4 text-[19px] font-medium leading-snug lg:text-[22px]">
-            Abbiamo ricevuto la prenotazione. Ti confermiamo l&apos;orario entro 24 ore al numero che ci hai lasciato e ti mandiamo il link della videocall.
+            Abbiamo ricevuto la prenotazione. Ti confermiamo l&apos;orario entro 24 ore al numero che ci hai lasciato.
           </p>
           <p className="mt-7">
             <a href={`/pacchetto-2027/calendario.ics?g=${c.giorno}&o=${c.ora}`} className="p27-tasto w-full sm:w-auto" data-stile="pieno" style={{ ["--tasto" as string]: "var(--ink)", ["--tasto-testo" as string]: "#fff", ["--tasto-ombra" as string]: "transparent" }}>

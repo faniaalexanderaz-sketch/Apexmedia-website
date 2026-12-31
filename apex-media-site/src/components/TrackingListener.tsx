@@ -21,6 +21,11 @@ export function TrackingListener() {
           props[k.slice(5).toLowerCase()] = v;
       }
       track(name, props);
+      // Nomi nuovi accanto ai vecchi: i report già fatti continuano a funzionare
+      const posizione: Record<string, string> = props.posizione ? { posizione: props.posizione } : {};
+      if (name === "click_whatsapp") track("whatsapp_click", posizione);
+      if (name === "click_telefono") track("telefono_click", posizione);
+      if (el instanceof HTMLAnchorElement && (/^#(videochiamata|prenota)$/.test(el.hash) || el.pathname === "/pacchetto-2027/prenota")) track("prenota_click", posizione);
     };
     document.addEventListener("click", onClick, { capture: true });
     return () =>

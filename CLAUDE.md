@@ -362,9 +362,19 @@ Come lavorare con il titolare:
 ### Contatti di infoapex.eu (dicembre 2026)
 
 Ogni link WhatsApp generico ha `data-scelta-contatto` e apre `SceltaContatto.tsx` (nel footer): WhatsApp oppure
-"Oppure ti ricontattiamo noi" con nome e telefono (`Ricontatto.tsx`). Videochiamata e modulo contatti hanno il secondo tasto
-"Ricontattatemi voi" (telefono obbligatorio). Tutto arriva nel gestionale con "Vuole essere ricontattato al
-telefono" (`inviaConRisposta` in `lib/richiesta.ts` aspetta la conferma). Nuovo link WhatsApp = metti l'attributo.
+"Oppure ti ricontattiamo noi" con nome e telefono (`Ricontatto.tsx`). Il modulo contatti ha solo nome, telefono e messaggio.
+Tutto arriva nel gestionale (`inviaConRisposta` in `lib/richiesta.ts` aspetta la conferma). Nuovo link WhatsApp = metti
+l'attributo.
+
+### Home e prenotazione di infoapex.eu (rifatte il 31/12/2026)
+
+Unico obiettivo: videochiamate prenotate; il tasto principale dice sempre "Prenota la videochiamata". Leggi le sezioni "Home"
+e "Prenotazione della videochiamata" di `apex-media-site/README.md` prima di toccarle. Calendario mensile vero in
+`components/prenota/` (stesso componente in home e in `/pacchetto-2027`), orari e giorni chiusi in `data/videocall.ts`, orari
+presi nel database. Riga gialla dell'offerta: testi, prezzi e scadenza solo in `content/pacchetto-2027.ts`. Colori: inchiostro
+#0B0C10, carta #F6F1E7, bianco, giallo #FFD21F, blu #1F3DF5 solo dettagli, verde #1E9E5A conferme, rosso #C8321F errori. Raggio
+unico 6 px. Vietati: cursore finto, orologio, monospace, etichette maiuscole sopra i titoli, ombre nere dietro i riquadri,
+schede tutte uguali, grafici o notifiche finte, lineette lunghe. Le anteprime di Vercel usano il database vero: prove solo in locale.
 
 ### Landing Pacchetto Partenza 2027 (`/pacchetto-2027`, dicembre 2026)
 

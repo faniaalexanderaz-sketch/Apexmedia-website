@@ -1,14 +1,10 @@
+import Image from "next/image";
 import type { CSSProperties } from "react";
+import { Container } from "@/components/ui/Container";
 import { CLIENTI, type Cliente } from "@/data/clienti";
 
 function Marchio({ c, nascosto }: { c: Cliente; nascosto: boolean }) {
-  if (!c.logo) {
-    return (
-      <span className="loghi-marchio whitespace-nowrap font-sans text-[26px] font-extrabold leading-none tracking-[0.32em] text-ink sm:text-[30px]">
-        {c.nome}
-      </span>
-    );
-  }
+  if (!c.logo) return <span className="loghi-marchio loghi-scritta">{c.nome}</span>;
   return (
     // eslint-disable-next-line @next/next/no-img-element -- SVG a un colore, servito così com'è
     <img
@@ -16,7 +12,6 @@ function Marchio({ c, nascosto }: { c: Cliente; nascosto: boolean }) {
       width={c.logo.w}
       height={c.logo.h}
       alt={nascosto ? "" : c.nome}
-      loading="eager"
       decoding="async"
       draggable={false}
       className="loghi-marchio"
@@ -25,37 +20,21 @@ function Marchio({ c, nascosto }: { c: Cliente; nascosto: boolean }) {
   );
 }
 
-/**
- * Fascia sotto l'hero con i loghi veri dei clienti, tutti nello stesso grigio, che scorrono piano.
- * Solo CSS (classi .loghi-* in globals.css): si ferma al passaggio del mouse
- * e, con il movimento ridotto, diventa una griglia ferma.
- */
+/** Loghi veri dei clienti, a un colore, che scorrono piano nel verso opposto alla riga gialla. Sotto, le due certificazioni. */
 export function LoghiClienti() {
   return (
-    <section
-      id="clienti"
-      aria-label="Attività che seguiamo"
-      className="border-y border-ink/10 bg-surface py-7 lg:py-9"
-      data-section="clienti"
-    >
-      <p className="label-mono px-5 text-center text-ink/60">
-        Attività che seguiamo
-      </p>
-      <div className="loghi-finestra mt-5 overflow-hidden">
-        <div className="loghi-nastro flex w-max items-center">
+    <section id="clienti" aria-labelledby="clienti-titolo" className="bg-surface py-10 lg:py-14" data-section="clienti">
+      <Container>
+        <h2 id="clienti-titolo" className="text-center text-[17px] font-semibold lg:text-[19px]">
+          Attività che seguiamo
+        </h2>
+      </Container>
+      <div className="loghi-finestra">
+        <div className="loghi-nastro">
           {[0, 1].map((giro) => (
-            <ul
-              key={giro}
-              role="list"
-              aria-hidden={giro === 1 ? true : undefined}
-              className="flex shrink-0 items-center"
-            >
+            <ul key={giro} role="list" aria-hidden={giro === 1 ? true : undefined}>
               {CLIENTI.map((c) => (
-                <li
-                  key={c.nome}
-                  className="flex h-16 items-center px-7 sm:px-11"
-                  title={giro === 0 ? c.nome : undefined}
-                >
+                <li key={c.nome}>
                   <Marchio c={c} nascosto={giro === 1} />
                 </li>
               ))}
@@ -63,6 +42,17 @@ export function LoghiClienti() {
           ))}
         </div>
       </div>
+      {/* Badge ufficiali, usati così come sono: nessun ritaglio, filtro o ricolorazione */}
+      <Container>
+        <ul role="list" className="partner" aria-label="Certificazioni">
+          <li>
+            <Image src="/badges/google-partner.png" alt="Google Partner" width={900} height={900} sizes="150px" className="partner-google" />
+          </li>
+          <li>
+            <Image src="/badges/meta-business-partner-badge.webp" alt="Meta Business Partner" width={1200} height={900} sizes="280px" className="partner-meta" />
+          </li>
+        </ul>
+      </Container>
     </section>
   );
 }

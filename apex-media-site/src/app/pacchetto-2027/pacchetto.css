@@ -247,7 +247,7 @@
 }
 .p27-etichetta {
   display: inline-block;
-  background: var(--lime);
+  background: var(--giallo);
   color: var(--ink);
   padding: 10px 16px 8px;
   font-family: var(--font-display);
@@ -413,7 +413,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .p27-scelta input:not(:checked):not(:disabled):hover + span {
-    background: var(--lime);
+    background: var(--giallo);
   }
 }
 /* Con JavaScript si vede un passo alla volta; senza, giorni, orari e campi stanno tutti insieme */

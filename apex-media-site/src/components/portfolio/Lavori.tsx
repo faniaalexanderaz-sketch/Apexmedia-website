@@ -11,19 +11,12 @@ import { ArrowIcon, ExternalIcon } from "@/components/ui/Icons";
 
 /*
  * Portfolio "a manifesti": schede grandi con il sito su computer e telefono,
- * filtri a blocchi colorati e un visore a schermo intero per guardare tutta la pagina.
+ * filtri per settore e un visore a schermo intero per guardare tutta la pagina.
  * Niente WebGL e niente animazioni legate allo scroll: solo CSS (classi .pf-* in globals.css).
  */
 
-/** Colori pieni delle schede, a rotazione come nelle grafiche: mai due uguali vicini. */
-const FONDI = [
-  "bg-lime",
-  "bg-arancio",
-  "bg-rosa",
-  "bg-prato",
-  "bg-sole",
-  "bg-elettrico",
-];
+/** Fondi delle schede: nero e bianco a turno. Il colore lo portano i siti. */
+const FONDI = ["bg-ink", "bg-surface", "bg-surface", "bg-ink"];
 
 /** Nomi corti per i filtri (sul telefono stanno in una riga che scorre). */
 const BREVE: Record<CategoryId, string> = {
@@ -130,11 +123,11 @@ function Scheda({
       className="pf-scheda scroll-mt-32"
       style={{ animationDelay: `${Math.min(indice, 5) * 60}ms` }}
     >
-      <article className="pf-card flex h-full flex-col border-2 border-ink bg-crema">
+      <article className="pf-card flex h-full flex-col bg-surface">
         <button
           type="button"
           onClick={onApri}
-          className={`pf-anteprima group relative block w-full overflow-hidden border-b-2 border-ink text-left ${FONDI[indice % FONDI.length]}`}
+          className={`pf-anteprima group relative block w-full overflow-hidden text-left ${FONDI[indice % FONDI.length]}`}
           aria-label={`Guarda ${item.name} da vicino`}
           data-track="click_portfolio"
           data-track-cliente={item.name}
@@ -146,11 +139,6 @@ function Scheda({
         >
           <span className="block px-[7%] pb-[15%] pt-[13%]">
             <span className="pf-schermo block">
-              <span className="pf-barra" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
               <span
                 ref={box}
                 className="relative block aspect-[16/10] overflow-hidden bg-white"
@@ -197,11 +185,11 @@ function Scheda({
             </span>
           </span>
           <span
-            className={`absolute left-3 top-3 border-2 border-ink px-2 py-1 font-mono text-[10px] font-semibold uppercase leading-none tracking-[0.08em] text-ink ${isDemo(item) ? "bg-crema" : "bg-white"}`}
+            className="absolute left-3 top-3 rounded-sm bg-carta px-2.5 py-1.5 text-[14px] font-bold leading-none text-ink"
           >
             {isDemo(item) ? "Progetto demo" : "Sito online"}
           </span>
-          <span className="pf-lente absolute right-3 top-3 grid size-9 place-content-center border-2 border-ink bg-ink text-crema">
+          <span className="pf-lente absolute right-3 top-3 grid size-9 place-content-center rounded-sm bg-carta text-ink">
             <svg
               width="16"
               height="16"
@@ -220,14 +208,14 @@ function Scheda({
           <Titolo className="font-display text-[clamp(1.6rem,1.2rem+1vw,2.1rem)] leading-[0.95]">
             {item.name}
           </Titolo>
-          <p className="mt-2 text-[15px] leading-snug text-ink/70">
+          <p className="mt-2 text-[16px] leading-snug text-ink/75">
             {settore(item)}
           </p>
           <div className="mt-auto flex flex-wrap gap-3 pt-5">
             <button
               type="button"
               onClick={onApri}
-              className="pf-tasto bg-crema text-ink"
+              className="pf-tasto"
               data-track="click_portfolio"
               data-track-cliente={item.name}
               data-track-azione="guarda"
@@ -238,7 +226,7 @@ function Scheda({
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="pf-tasto bg-elettrico text-crema"
+              className="pf-tasto bg-ink text-surface"
               data-track="click_portfolio"
               data-track-cliente={item.name}
               data-track-azione="visita"
@@ -316,7 +304,7 @@ function Visore({
           <p className="truncate font-display text-[24px] leading-none sm:text-[28px]">
             {item.name}
           </p>
-          <p className="mt-1 truncate text-[13px] text-crema/60">
+          <p className="mt-1 truncate text-[15px] text-crema/75">
             {isDemo(item) ? "Progetto demo · " : "Sito online · "}
             {settore(item)}
           </p>
@@ -325,7 +313,7 @@ function Visore({
           ref={chiudiRef}
           type="button"
           onClick={chiudi}
-          className="order-2 grid size-11 shrink-0 place-content-center border-2 border-crema/80 text-crema hover:bg-crema hover:text-ink sm:order-4"
+          className="order-2 grid size-11 shrink-0 place-content-center rounded-sm border-[1.5px] border-crema/80 text-crema hover:bg-crema hover:text-ink sm:order-4"
           aria-label="Chiudi"
         >
           <svg
@@ -341,7 +329,7 @@ function Visore({
         </button>
         <div className="order-3 flex w-full items-center gap-3 sm:w-auto">
           <div
-            className="flex border-2 border-crema/80"
+            className="flex rounded-sm border-[1.5px] border-crema/80"
             role="group"
             aria-label="Come vederlo"
           >
@@ -356,7 +344,7 @@ function Visore({
                 type="button"
                 aria-pressed={vista === id}
                 onClick={() => setVista(id)}
-                className={`min-h-10 px-3.5 font-display text-[16px] uppercase leading-none ${vista === id ? "bg-crema text-ink" : "text-crema hover:bg-crema/10"}`}
+                className={`min-h-11 px-3.5 text-[16px] font-bold leading-none ${vista === id ? "bg-crema text-ink" : "text-crema hover:bg-crema/10"}`}
               >
                 {testo}
               </button>
@@ -366,7 +354,7 @@ function Visore({
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="pf-tasto ml-auto bg-elettrico text-crema sm:ml-0"
+            className="pf-tasto ml-auto sm:ml-0"
             data-track="click_portfolio"
             data-track-cliente={item.name}
             data-track-azione="visita-visore"
@@ -389,7 +377,7 @@ function Visore({
                 <i className="size-2.5 rounded-full bg-ink/20" />
                 <i className="size-2.5 rounded-full bg-ink/20" />
                 <i className="size-2.5 rounded-full bg-ink/20" />
-                <span className="ml-3 truncate font-mono text-[11px] text-ink/60">
+                <span className="ml-3 truncate text-[14px] text-ink/70">
                   {item.domain}
                 </span>
               </div>
@@ -415,7 +403,7 @@ function Visore({
                 />
               )}
             </div>
-            <p className="mt-4 text-center text-[14px] text-crema/60">
+            <p className="mt-4 text-center text-[15px] text-crema/75">
               {INTERATTIVI.has(item.slug)
                 ? "Alcuni momenti del sito. È interattivo: aprilo con “Visita il sito” per provarlo."
                 : intera
@@ -445,7 +433,7 @@ function Visore({
         <button
           type="button"
           onClick={prima}
-          className="grid size-11 shrink-0 place-content-center border-2 border-crema/80 hover:bg-crema hover:text-ink"
+          className="grid size-11 shrink-0 place-content-center rounded-sm border-[1.5px] border-crema/80 hover:bg-crema hover:text-ink"
           aria-label="Lavoro precedente"
         >
           <ArrowIcon className="rotate-180" />
@@ -453,13 +441,13 @@ function Visore({
         <p className="line-clamp-2 flex-1 text-center text-[13px] leading-snug text-crema/75 sm:text-[14px]">
           {item.work}
         </p>
-        <span className="hidden font-mono text-[12px] text-crema/50 sm:block">
+        <span className="hidden text-[14px] text-crema/70 sm:block">
           {indice + 1}/{items.length}
         </span>
         <button
           type="button"
           onClick={dopo}
-          className="grid size-11 shrink-0 place-content-center border-2 border-crema/80 hover:bg-crema hover:text-ink"
+          className="grid size-11 shrink-0 place-content-center rounded-sm border-[1.5px] border-crema/80 hover:bg-crema hover:text-ink"
           aria-label="Lavoro successivo"
         >
           <ArrowIcon />
@@ -472,18 +460,15 @@ function Visore({
 /* ------------------------------------------------------------------ insieme */
 
 /**
- * Griglia dei lavori. Con `filtri` mostra i blocchi per settore (pagina /portfolio);
- * con `carosello` sul telefono le schede scorrono di lato (home).
+ * Griglia dei lavori. Con `filtri` mostra i blocchi per settore.
  */
 export function Lavori({
   items,
   filtri = false,
-  carosello = false,
   livello = "h3",
 }: {
   items: PortfolioItem[];
   filtri?: boolean;
-  carosello?: boolean;
   livello?: Livello;
 }) {
   const [attivo, setAttivo] = useState<CategoryId | "tutti">("tutti");
@@ -514,12 +499,12 @@ export function Lavori({
                   type="button"
                   aria-pressed={on}
                   onClick={() => setAttivo(c.id)}
-                  className={`flex min-h-11 shrink-0 items-center gap-2 border-2 border-ink px-4 font-display text-[17px] uppercase leading-none transition-[transform,box-shadow] duration-150 ${on ? "bg-ink text-crema shadow-[3px_3px_0_var(--elettrico)]" : "bg-crema text-ink hover:-translate-y-0.5"}`}
+                  className={`flex min-h-11 shrink-0 items-center gap-2 rounded-sm border-[1.5px] border-ink px-4 text-[16px] font-bold leading-none ${on ? "bg-ink text-surface" : "hover:bg-ink hover:text-surface"}`}
                   data-track="click_portfolio"
                   data-track-cliente={`filtro-${c.id}`}
                 >
                   {c.id === "tutti" ? "Tutti" : BREVE[c.id]}
-                  <span className="font-mono text-[11px] opacity-70">
+                  <span className="text-[14px] font-medium opacity-75">
                     {c.n}
                   </span>
                 </button>
@@ -527,7 +512,7 @@ export function Lavori({
             })}
           </div>
           <p
-            className="mt-2 min-h-5 text-[14px] text-ink/65"
+            className="mt-3 min-h-6 text-[16px] text-ink/75"
             aria-live="polite"
           >
             {intro ??
@@ -536,22 +521,10 @@ export function Lavori({
         </div>
       ) : null}
 
-      {carosello ? (
-        <p
-          className="mt-8 flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.1em] text-ink/60 sm:hidden"
-          aria-hidden="true"
-        >
-          Scorri di lato <ArrowIcon size={14} /> {items.length} lavori
-        </p>
-      ) : null}
       <ul
         key={attivo}
         role="list"
-        className={
-          carosello
-            ? "pf-carosello -mx-5 mt-3 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:mt-10 sm:px-0 lg:mt-14 lg:grid-cols-3 lg:gap-8"
-            : "mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8"
-        }
+        className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8"
       >
         {visibili.map((item, i) => (
           <Scheda

@@ -35,6 +35,9 @@ async function aggiungiColonne(d: Awaited<ReturnType<typeof db>>): Promise<void>
   await d.execute(sql.raw('ALTER TABLE "studio_fatture" ADD COLUMN IF NOT EXISTS "numero" text'));
   await d.execute(sql.raw('ALTER TABLE "studio_fatture" ADD COLUMN IF NOT EXISTS "sottotitolo" text'));
   await d.execute(sql.raw('ALTER TABLE "studio_fatture" ADD COLUMN IF NOT EXISTS "righe" text'));
+  await d.execute(sql.raw('ALTER TABLE "pacchetto_contatti" ADD COLUMN IF NOT EXISTS "mezzo" text'));
+  await d.execute(sql.raw('ALTER TABLE "pacchetto_contatti" ADD COLUMN IF NOT EXISTS "esigenze" text'));
+  await d.execute(sql.raw('ALTER TABLE "pacchetto_contatti" ADD COLUMN IF NOT EXISTS "pagina" text'));
 }
 export function tabelle(): Promise<void> {
   if (!pronto) pronto = assicuraTabelle().catch((e) => { pronto = null; throw e; });

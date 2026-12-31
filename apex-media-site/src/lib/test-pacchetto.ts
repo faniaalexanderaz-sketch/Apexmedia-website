@@ -1,3 +1,5 @@
+import type { EsigenzaId } from "@/data/videocall";
+
 /**
  * "Il test": cinque domande, poi il pacchetto consigliato.
  * Tutto il calcolo sta qui (niente React), così si può provare e cambiare senza toccare la grafica.
@@ -70,8 +72,6 @@ export type Consiglio = {
   perche: string[];
   /** Nota in più, per esempio il sito da sistemare */
   extra?: string;
-  /** Voce del modulo contatti da preselezionare */
-  preselect: "Pacchetto Starter" | "Pacchetto Growth" | "Pacchetto Domination" | "Sito web";
 };
 
 const PACCHETTI: Record<Consiglio["id"], Omit<Consiglio, "perche" | "extra">> = {
@@ -81,7 +81,6 @@ const PACCHETTI: Record<Consiglio["id"], Omit<Consiglio, "perche" | "extra">> = 
     prezzo: "300 €",
     quando: "al mese",
     punti: ["8 contenuti al mese", "3 piattaforme gestite", "Report mensile"],
-    preselect: "Pacchetto Starter",
   },
   growth: {
     id: "growth",
@@ -89,7 +88,6 @@ const PACCHETTI: Record<Consiglio["id"], Omit<Consiglio, "perche" | "extra">> = 
     prezzo: "500 €",
     quando: "al mese",
     punti: ["14 contenuti al mese", "Strategia personalizzata", "Report ogni 15 giorni"],
-    preselect: "Pacchetto Growth",
   },
   domination: {
     id: "domination",
@@ -97,7 +95,6 @@ const PACCHETTI: Record<Consiglio["id"], Omit<Consiglio, "perche" | "extra">> = 
     prezzo: "700 €",
     quando: "al mese",
     punti: ["18 contenuti al mese", "Pubblicità Meta e TikTok complete", "Landing page inclusa"],
-    preselect: "Pacchetto Domination",
   },
   sito: {
     id: "sito",
@@ -105,7 +102,6 @@ const PACCHETTI: Record<Consiglio["id"], Omit<Consiglio, "perche" | "extra">> = 
     prezzo: "300 €",
     quando: "a partire da",
     punti: ["Sito o landing page su misura", "Pensato per farti contattare", "Pronto per Google"],
-    preselect: "Sito web",
   },
 };
 
@@ -146,7 +142,7 @@ export function consiglia(r: Risposte): Consiglio {
 
   const extra =
     id !== "domination" && (r.sito === "no" || r.sito === "male")
-      ? "In più: il sito. Da 300 €, ne parliamo nella call."
+      ? "In più: il sito. Da 300 €, ne parliamo in videochiamata."
       : undefined;
 
   return { ...PACCHETTI[id], perche, extra };
@@ -159,4 +155,13 @@ export function riassunto(r: Risposte, c: Consiglio) {
     return scelta ? `${d.testo} ${scelta.testo}` : null;
   }).filter(Boolean);
   return [`Ho fatto il test: mi consigliate ${c.nome} (${c.prezzo}${c.id === "sito" ? "" : " al mese"}).`, ...righe].join("\n");
+}
+
+/** Cosa segnare in "Di cosa hai bisogno?" quando dal risultato si passa alla prenotazione. */
+export function esigenze(r: Risposte, c: Consiglio): EsigenzaId[] {
+  if (c.id === "sito") return ["sito"];
+  const v: EsigenzaId[] = ["social"];
+  if (r.pubblicita === "si") v.push("pubblicita");
+  if (r.obiettivo !== "social" || r.sito === "no" || r.sito === "male") v.push("sito");
+  return v;
 }

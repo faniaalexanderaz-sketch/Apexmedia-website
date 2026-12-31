@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Nav } from "@/components/sections/Nav";
 import { Footer } from "@/components/sections/Footer";
 import { Container } from "@/components/ui/Container";
-import { SectionLabel } from "@/components/ui/SectionLabel";
 import { site } from "@/data/site";
 import { ConsentReset } from "@/components/ConsentBanner";
 
@@ -17,15 +16,12 @@ export default function PrivacyPage() {
   return (
     <>
       <Nav />
-      <main className="pt-[calc(var(--nav-h)+4px)]">
+      <main className="pt-[var(--nav-alta)]">
         <Container className="py-20 lg:py-28">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-3">
-              <SectionLabel numero="00" testo="Privacy" />
-            </div>
-            <article className="lg:col-span-7">
-              <h1 className="h-display text-[clamp(2rem,1rem+3.6vw,4.25rem)]">Informativa sulla privacy.</h1>
-              <p className="label-mono mt-6 text-ink/60">Aggiornata il 23 dicembre 2026</p>
+            <article className="lg:col-span-8">
+              <h1 className="h-display text-[clamp(2rem,1rem+3.6vw,4.25rem)]">Informativa sulla privacy</h1>
+              <p className="label-mono mt-6 text-ink/60">Aggiornata il 31 dicembre 2026</p>
 
               <div className="mt-10 space-y-8 text-[17px] text-ink/85">
                 <section>
@@ -46,7 +42,8 @@ export default function PrivacyPage() {
                   <h2 className="font-display text-[22px] font-bold tracking-tight text-ink">Quali dati raccogliamo</h2>
                   <p className="mt-2">
                     Quando invii il modulo dei contatti, prenoti la videochiamata o chiedi di essere ricontattato riceviamo quello che hai scritto o
-                    scelto: nome, attività, di cosa hai bisogno, budget, messaggio, giorno e ora e, se lo lasci, il telefono. I dati arrivano nel gestionale di Apex Media, ospitato
+                    scelto: nome, telefono, nome della tua attività, messaggio, di cosa hai bisogno, giorno, ora e modo in cui preferisci sentirci. I dati arrivano
+                    nel gestionale di Apex Media; le prenotazioni restano anche nel database di questo sito, per non dare lo stesso orario a due persone. Sono ospitati
                     da Vercel e Neon, che li trattano per nostro conto. Li usiamo solo per risponderti e prepararti una
                     proposta, su tua richiesta (art. 6, par. 1, lett. b del GDPR). Non li usiamo per mandarti pubblicità
                     e non li vendiamo.
@@ -92,7 +89,7 @@ export default function PrivacyPage() {
               </div>
 
               <p className="mt-12">
-                <Link href="/" className="font-semibold underline decoration-1 underline-offset-[5px] hover:text-viola">
+                <Link href="/" className="font-semibold underline decoration-1 underline-offset-[5px]">
                   Torna alla home
                 </Link>
               </p>

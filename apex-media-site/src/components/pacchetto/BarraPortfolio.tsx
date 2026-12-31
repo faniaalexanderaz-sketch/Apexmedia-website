@@ -33,7 +33,7 @@ export function BarraPortfolio() {
           data-track="click_cta"
           data-track-posizione="barra-portfolio"
         >
-          Prenota la videocall
+          Prenota la videochiamata
         </a>
       </div>
     </aside>

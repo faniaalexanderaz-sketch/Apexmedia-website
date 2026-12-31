@@ -13,12 +13,12 @@ export const metadata: Metadata = {
 
 /** Sitelink "Richiamata": solo titolo e modulo. */
 export default async function RichiamataPage() {
-  const { prezzi: p, giorni } = await statoOfferta();
+  const { prezzi: p, oggi, giorni } = await statoOfferta();
   return (
     <>
       <Intestazione p={p} prenota={PERCORSI.prenota} lavori={`${PERCORSI.landing}#lavori`} />
       <main>
-        <Prenotazione giorni={giorni} mostra="richiamata" as="h1" />
+        <Prenotazione oggi={oggi} giorni={giorni} mostra="richiamata" as="h1" />
       </main>
       <Piede />
     </>

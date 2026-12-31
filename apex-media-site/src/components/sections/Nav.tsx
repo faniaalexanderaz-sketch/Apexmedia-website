@@ -3,153 +3,76 @@
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
-import { TricolorStripe } from "@/components/ui/TricolorStripe";
-import { InstagramIcon, MenuIcon, WhatsAppIcon } from "@/components/ui/Icons";
-import { Clock } from "@/components/Clock";
+import { MenuIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { navLinks, site } from "@/data/site";
-import { gsap, useGSAP, ScrollTrigger, MEDIA } from "@/lib/gsap";
 
+/** Menu fisso in alto: alto in cima alla pagina, compatto mentre scorri. */
 export function Nav() {
   const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLElement>(null);
-  const openRef = useRef(false);
-  const hideTween = useRef<gsap.core.Tween | null>(null);
+  const [compatto, setCompatto] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    openRef.current = open;
-    document.documentElement.style.overflow = open ? "hidden" : "";
-    if (open) hideTween.current?.reverse();
-    return () => {
-      document.documentElement.style.overflow = "";
-    };
-  }, [open]);
 
-  // Focus: all’apertura va sul primo link, Tab resta dentro al pannello, Esc chiude e torna al bottone
+  useEffect(() => {
+    const leggi = () => setCompatto(window.scrollY > 40);
+    leggi();
+    window.addEventListener("scroll", leggi, { passive: true });
+    return () => window.removeEventListener("scroll", leggi);
+  }, []);
+
+  // Menu del telefono: la pagina sotto sta ferma, Tab resta dentro, Esc chiude e torna al bottone
   useEffect(() => {
     if (!open) return;
-    const panel = panelRef.current;
+    const html = document.documentElement;
+    html.style.overflow = "hidden";
     const toggle = toggleRef.current;
-    const focusables = () =>
-      Array.from(
-        panel?.querySelectorAll<HTMLElement>(
-          "a[href], button:not([disabled])",
-        ) ?? [],
-      );
-    focusables()[0]?.focus();
+    const voci = () => [toggle, ...(panelRef.current?.querySelectorAll<HTMLElement>("a[href]") ?? [])].filter(Boolean) as HTMLElement[];
+    voci()[1]?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
         toggle?.focus();
-        return;
       }
       if (e.key !== "Tab") return;
-      const items = [toggle, ...focusables()].filter(Boolean) as HTMLElement[];
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
+      const v = voci();
+      const [prima, ultima] = [v[0], v[v.length - 1]];
+      if (document.activeElement === (e.shiftKey ? prima : ultima)) {
         e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
+        (e.shiftKey ? ultima : prima).focus();
       }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      html.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
-  useGSAP(
-    () => {
-      const header = ref.current;
-      if (!header) return;
-      const mm = gsap.matchMedia();
-      mm.add([MEDIA.desktop, MEDIA.mobile], () => {
-        // Si nasconde scendendo, riappare salendo
-        hideTween.current = gsap.to(header, {
-          yPercent: -100,
-          duration: 0.45,
-          ease: "power3.out",
-          paused: true,
-        });
-        ScrollTrigger.create({
-          start: 0,
-          end: "max",
-          onUpdate: (self) => {
-            if (openRef.current) return;
-            if (self.direction === 1 && self.scroll() > 120)
-              hideTween.current?.play();
-            else hideTween.current?.reverse();
-          },
-        });
-        // La striscia tricolore è la barra di avanzamento della pagina
-        gsap.fromTo(
-          "[data-progress]",
-          { scaleX: 0, transformOrigin: "left center" },
-          {
-            scaleX: 1,
-            ease: "none",
-            scrollTrigger: { start: 0, end: "max", scrub: 0.3 },
-          },
-        );
-        return () => {
-          hideTween.current = null;
-        };
-      });
-    },
-    { scope: ref },
-  );
-
+  const chiudi = () => setOpen(false);
   return (
     <>
-      <header
-        ref={ref}
-        className="fixed inset-x-0 top-0 z-50 bg-paper"
-        data-nav
-      >
-        <div className="mx-auto flex h-nav w-full max-w-[1480px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+      <header className="fixed inset-x-0 top-0 z-50 bg-carta transition-shadow duration-200 data-compatto:shadow-[0_1.5px_0_var(--ink)]" data-nav data-compatto={compatto || open || undefined}>
+        <div className={`mx-auto flex w-full max-w-[1480px] items-center justify-between gap-4 px-5 transition-[height] duration-200 sm:px-8 lg:px-12 ${compatto ? "h-[60px]" : "h-[var(--nav-alta)]"}`}>
           <Logo />
-
-          <nav aria-label="Sezioni del sito" className="hidden lg:block">
-            <ul className="flex items-center gap-7">
-              {navLinks.map((l) => (
-                <li key={l.href}>
-                  <a
-                    href={l.href}
-                    className="u-draw text-[15px] font-medium text-ink/75 hover:text-ink"
-                  >
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="flex items-center gap-2 sm:gap-5">
-            <Clock className="hidden lg:inline" />
-            <a
-              href={site.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden size-11 items-center justify-center text-ink/75 hover:text-ink lg:inline-flex"
-              aria-label={`Apex Media su Instagram, ${site.instagramHandle} (si apre in una nuova scheda)`}
-              data-track="click_instagram"
-              data-track-posizione="nav"
-            >
-              <InstagramIcon />
-            </a>
-            <Button
-              href="/#videochiamata"
-              size="sm"
-              data-track="click_cta"
-              data-track-posizione="nav"
-            >
-              Prenota la videocall
+          <div className="flex items-center gap-9">
+            <nav aria-label="Sezioni del sito" className="hidden lg:block">
+              <ul className="flex items-center gap-8">
+                {navLinks.map((l) => (
+                  <li key={l.href}>
+                    <a href={l.href} className="inline-flex min-h-11 items-center text-[17px] font-semibold decoration-2 underline-offset-[7px] hover:underline">
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <Button href="/#videochiamata" size="sm" className="hidden! sm:inline-flex!" data-track="click_cta" data-track-posizione="nav">
+              Prenota la videochiamata
             </Button>
             <button
               ref={toggleRef}
               type="button"
-              className="-mr-2 inline-flex size-11 items-center justify-center text-ink lg:hidden"
+              className="-mr-3 inline-flex size-12 items-center justify-center lg:hidden"
               aria-expanded={open}
               aria-controls="menu-mobile"
               aria-label={open ? "Chiudi il menu" : "Apri il menu"}
@@ -159,63 +82,31 @@ export function Nav() {
             </button>
           </div>
         </div>
-        <div className="h-px w-full bg-ink/10" />
-        <TricolorStripe data-progress="page" />
       </header>
-      {/* Pannello mobile a tutta pagina */}
-      {/* Fuori dall’header: l’header viene trasformato da GSAP e un elemento fixed al suo interno
-          si posizionerebbe rispetto a lui, non alla finestra */}
       <div
         ref={panelRef}
         id="menu-mobile"
         hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-[calc(var(--nav-h)+4px)] z-40 flex flex-col overflow-y-auto bg-paper lg:hidden"
+        className={`fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-y-auto bg-carta px-5 pb-8 pt-4 sm:px-8 lg:hidden ${compatto ? "top-[60px]" : "top-[var(--nav-alta)]"}`}
       >
-        <nav
-          aria-label="Sezioni del sito (mobile)"
-          className="px-5 pt-6 sm:px-8"
-        >
-          <ul className="divide-y divide-ink/10 border-y border-ink/10">
-            {navLinks.map((l, i) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="flex items-baseline gap-4 py-4 font-display text-[40px] font-bold leading-none tracking-tightest text-ink"
-                >
-                  <span className="font-mono text-[11px] tracking-label text-blu-deep">
-                    0{i + 1}
-                  </span>
+        <nav aria-label="Sezioni del sito">
+          <ul>
+            {navLinks.map((l) => (
+              <li key={l.href} className="border-b-[1.5px] border-ink">
+                <a href={l.href} onClick={chiudi} className="h-display block py-4 text-[46px]">
                   {l.label}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
-        <div className="mt-auto space-y-4 px-5 pb-8 sm:px-8">
-          <a
-            href={site.whatsappUrl}
-            className="inline-flex items-center gap-2 text-[17px] font-medium text-ink"
-            data-scelta-contatto
-            data-track="click_cta"
-            data-track-posizione="nav"
-          >
+        <div className="mt-auto grid gap-3 pt-8">
+          <Button href="/#videochiamata" size="lg" onClick={chiudi} data-track="click_cta" data-track-posizione="menu">
+            Prenota la videochiamata
+          </Button>
+          <a href={site.whatsappUrl} className="inline-flex min-h-12 items-center justify-center gap-2 text-[17px] font-semibold" data-scelta-contatto data-track="click_cta" data-track-posizione="menu">
             <WhatsAppIcon /> {site.whatsappDisplay}
           </a>
-          <a
-            href={site.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-[17px] font-medium text-ink"
-            data-track="click_instagram"
-            data-track-posizione="nav"
-          >
-            <InstagramIcon /> {site.instagramHandle}
-          </a>
-          <p className="label-mono text-ink/60">
-            <span className="mr-2 inline-block size-2 rounded-full bg-verde align-middle" />
-            {site.responseTime}
-          </p>
         </div>
       </div>
     </>

@@ -318,7 +318,7 @@
   left: 30%;
   z-index: 3;
   border: 2px solid var(--ink);
-  background: var(--lime);
+  background: var(--bianco);
   padding: 7px 11px 5px;
   color: var(--ink);
   font-family: var(--font-display);
@@ -884,7 +884,7 @@ figure.p27-pren-foto {
   left: 6%;
   z-index: 3;
   border: 2px solid var(--ink);
-  background: var(--lime);
+  background: var(--bianco);
   padding: 6px 9px 4px;
   color: var(--ink);
   font-family: var(--font-display);

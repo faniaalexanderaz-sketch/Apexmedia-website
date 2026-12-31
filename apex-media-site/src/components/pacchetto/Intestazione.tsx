@@ -3,7 +3,7 @@ import { striscia, type Prezzi } from "@content/pacchetto-2027";
 
 type Props = {
   p: Prezzi;
-  /** Dove porta "Prenota la videocall": #prenota nella landing, la pagina /prenota altrove */
+  /** Dove porta "Prenota la videochiamata": #prenota nella landing, la pagina /prenota altrove */
   prenota: string;
   lavori: string;
   /** Senza tasti nella pagina di conferma: lì non c'è più nulla da prenotare */
@@ -12,7 +12,7 @@ type Props = {
 
 /**
  * Striscia con l'offerta e intestazione della landing: logo a sinistra (NON cliccabile, qui non si esce dalla pagina),
- * a destra solo due tasti. Sul computer resta in alto mentre scorri, così "Prenota la videocall" è sempre a portata.
+ * a destra solo due tasti. Sul computer resta in alto mentre scorri, così "Prenota la videochiamata" è sempre a portata.
  */
 export function Intestazione({ p, prenota, lavori, tasti = true }: Props) {
   return (
@@ -42,7 +42,7 @@ export function Intestazione({ p, prenota, lavori, tasti = true }: Props) {
               </a>
               <a
                 href={prenota}
-                aria-label="Prenota la videocall"
+                aria-label="Prenota la videochiamata"
                 className="p27-tasto"
                 data-stile="pieno"
                 data-misura="piccolo"
@@ -50,7 +50,7 @@ export function Intestazione({ p, prenota, lavori, tasti = true }: Props) {
                 data-track-posizione="intestazione"
               >
                 <span className="sm:hidden">Prenota</span>
-                <span className="hidden sm:inline">Prenota la videocall</span>
+                <span className="hidden sm:inline">Prenota la videochiamata</span>
               </a>
             </nav>
           )}

@@ -24,6 +24,16 @@ export type EventName =
   | "test_iniziato"
   | "test_completato"
   | "videochiamata_prenotata"
+  // Prenotazione e offerta (home e landing), dicembre 2026. Mai nome, telefono o testo scritto.
+  | "offerta_click" // riga gialla e domanda sull'offerta
+  | "prenota_click" // ogni tasto che porta alla prenotazione, con `posizione`
+  | "giorno_scelto"
+  | "orario_scelto"
+  | "dati_iniziati"
+  | "prenotazione_inviata" // il server ha risposto sì
+  | "prenotazione_errore" // motivo: rete, occupato, campi, altro
+  | "whatsapp_click" // insieme a click_whatsapp
+  | "telefono_click" // insieme a click_telefono
   // landing /pacchetto-2027
   | "prenotazione_videocall" // conversione principale
   | "richiesta_richiamata" // conversione principale

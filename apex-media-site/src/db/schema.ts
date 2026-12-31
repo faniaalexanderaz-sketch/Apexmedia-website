@@ -216,7 +216,10 @@ export const pacchettoContatti = pgTable(
     telefono: text("telefono").notNull(),
     giorno: text("giorno"), // YYYY-MM-DD
     ora: text("ora"), // 11:00
-    variante: text("variante"), // prezzo | 48ore | clienti
+    mezzo: text("mezzo"), // meet | whatsapp | telefono
+    esigenze: text("esigenze"), // "sito,social": facoltativo
+    pagina: text("pagina"), // home | landing: da dove arriva la prenotazione
+    variante: text("variante"), // prezzo | 48ore | clienti (solo landing)
     utmSource: text("utm_source"),
     utmMedium: text("utm_medium"),
     utmCampaign: text("utm_campaign"),

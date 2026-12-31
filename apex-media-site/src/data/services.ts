@@ -137,14 +137,8 @@ export const services: Service[] = [
 ];
 
 export const methodSteps = [
-  { n: "01", title: "Call gratuita", text: "Capiamo la tua attività e dove perdi clienti." },
-  { n: "02", title: "Proposta", text: "Ti mandiamo un piano scritto, con costi chiari." },
-  { n: "03", title: "Produzione", text: "Scriviamo, giriamo, lanciamo. Tu fai il tuo lavoro." },
-  { n: "04", title: "Report", text: "Ti mostriamo i numeri, spiegati semplici." },
-] as const;
-
-export const methodNumbers = [
-  { value: "30", label: "attività seguite" },
-  { value: "4", label: "canali: Meta, Google, TikTok, web" },
-  { value: "1", label: "team, dalla strategia al montaggio" },
+  { n: "1", title: "Videochiamata", text: "Capiamo la tua attività e dove perdi clienti. Dura 20 minuti ed è gratuita." },
+  { n: "2", title: "Proposta", text: "Ti mandiamo un piano scritto, con i costi chiari. Decidi tu se partire." },
+  { n: "3", title: "Produzione", text: "Scriviamo, giriamo e pubblichiamo. Tu continui a fare il tuo lavoro." },
+  { n: "4", title: "Report", text: "Ti mostriamo i numeri e te li spieghiamo in parole semplici." },
 ] as const;

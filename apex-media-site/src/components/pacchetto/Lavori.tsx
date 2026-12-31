@@ -216,7 +216,7 @@ export function Lavori({ prenota }: { prenota: string }) {
           </button>
           <span className="hidden min-w-0 truncate font-mono text-[12px] uppercase tracking-[0.08em] text-crema/75 md:block">{aperto?.dominio}</span>
           <a href={prenota} className="p27-tasto" data-stile="pieno" data-misura="piccolo" data-track="click_cta" data-track-posizione="visore" onClick={() => setAperto(null)}>
-            Prenota la videocall
+            Prenota la videochiamata
           </a>
         </div>
         {aperto && <iframe key={aperto.slug} src={aperto.url} title={`Il sito ${aperto.nome}`} loading="eager" referrerPolicy="strict-origin-when-cross-origin" />}

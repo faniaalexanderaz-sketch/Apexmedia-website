@@ -2,7 +2,7 @@
 
 Sito di Apex Media, agenzia di marketing per attività locali ad Alessandria.
 Next.js 16 (App Router) + TypeScript + Tailwind CSS 4, animazioni GSAP (ScrollTrigger, SplitText) e Lenis su desktop.
-Deploy su Vercel: ogni push su `main` pubblica il sito.
+Deploy su Vercel: i deploy automatici da GitHub sono spenti, si pubblica con `create_deployment` (vedi "Deploy").
 
 ## Avvio in locale
 
@@ -68,14 +68,41 @@ Metti le foto (verticali, proporzione 3:4, WebP) in `public/team/` e compila:
 ```
 
    `height` del full è l'altezza reale del file a pagina intera (serve per lo scorrimento dentro la cornice).
-3. Il cliente compare da solo nella rotazione dell'hero, nella barra clienti, nella griglia "Lavori" della home
-   e nella pagina `/portfolio`. L'ordine dell'array è l'ordine in pagina.
+3. Il cliente compare da solo nella pagina `/portfolio`. L'ordine dell'array è l'ordine in pagina.
+   Quali lavori stanno in home si decide in `src/data/lavori-home.ts`, i loghi in `src/data/clienti.ts`.
+
+## Home (rifatta il 31/12/2026)
+
+Un solo obiettivo: far prenotare la videochiamata. Ordine: apertura, riga gialla dell'offerta, loghi, lavori, prenotazione,
+servizi, metodo, test, FAQ, contatti. Il tasto principale dice sempre "Prenota la videochiamata".
+
+- Stile in `src/components/home/home.css` (la prenotazione in `src/components/prenota/prenota.css`), colori e raggio in
+  `globals.css`: inchiostro, carta, bianco, giallo (solo tasti, evidenziatore, riga offerta, elemento scelto), blu (solo
+  dettagli), verde (conferme), rosso (errori). Niente ombre dietro i riquadri, niente monospace, niente cursore finto.
+- Riga gialla: `components/home/RigaOfferta.tsx`; testi, prezzi e scadenza in `content/pacchetto-2027.ts`. Dopo il
+  31/1/2027 alle 23:59 sparisce da sola, insieme alla domanda nelle FAQ.
+- Siti nei telefoni dell'apertura: `public/hero/*.webp` (schermate vere, 640 px; `essenza-lunga` è la pagina che scorre).
+- Servizi ed esempi: `src/data/servizi-home.ts`. Servizi e test dicono al modulo cosa serve con `src/lib/esigenza.ts`.
+
+## Prenotazione della videochiamata
+
+Lo stesso componente (`src/components/prenota/Prenota.tsx`) sta in home e in `/pacchetto-2027`.
+
+- Orari, giorni in avanti (60), modi di sentirsi e giorni chiusi a mano (`CHIUSURE`) in `src/data/videocall.ts`; domeniche,
+  festività e fuso di Roma in `src/lib/pacchetto/giorni.ts`, con test (`npm test`).
+- Gli orari presi stanno nella tabella `pacchetto_contatti` (indice unico su giorno e ora: due persone non possono avere lo
+  stesso orario). Il server ricontrolla tutto all'invio (`src/lib/pacchetto/contatto.ts`). Poi la richiesta va nel gestionale.
+- `/?offerta=2027` segna già "Offerta sito + CRM".
+- Prove: solo in locale con `DB_LOCAL_DIR=<cartella>`; su `localhost` la prenotazione non va al gestionale, ma i moduli
+  "Contatti" e "Ti ricontattiamo" sì: nelle prove vanno bloccati.
 
 ## Tracciamento
 
 - Vercel Analytics e Speed Insights sono sempre attivi (senza cookie).
 - Eventi personalizzati (vedi `src/lib/track.ts`): `click_whatsapp` (posizione), `form_submit` (servizio, budget),
   `click_email`, `click_portfolio` (cliente), `click_pacchetto` (pacchetto), `click_cta` (posizione).
+  Prenotazione: `prenota_click` (posizione), `giorno_scelto`, `orario_scelto`, `dati_iniziati`, `prenotazione_inviata`,
+  `prenotazione_errore` (motivo); poi `offerta_click`, `whatsapp_click`, `telefono_click`. Mai nome, telefono o testi scritti.
   Un elemento si traccia aggiungendo `data-track="nome_evento"` e, se serve, `data-track-posizione="..."`.
 - GA4 e Meta Pixel si attivano solo con le variabili d'ambiente `NEXT_PUBLIC_GA4_ID` e `NEXT_PUBLIC_META_PIXEL_ID`
   (vedi `.env.example`) e solo dopo il consenso dal banner cookie. Senza variabili il banner non compare.
@@ -84,8 +111,9 @@ Metti le foto (verticali, proporzione 3:4, WebP) in `public/team/` e compila:
 
 Il progetto Vercel `apex-media-site` è collegato al repository GitHub con root directory `apex-media-site/`.
 
-- Push su `main` → deploy di produzione automatico.
-- Push su un altro branch → deploy di anteprima con URL dedicato.
+- I deploy automatici sono spenti (`vercel.json`): dopo il push su `main` si pubblica con `create_deployment`
+  (progetto `apex-media-site`, SHA completo del commit).
+- Le anteprime usano lo stesso database della produzione: le prove di prenotazione si fanno solo in locale.
 - Deploy manuale dalla dashboard Vercel: progetto → Deployments → "Redeploy" sull'ultimo, oppure da terminale
   con `npx vercel --prod` dentro la cartella `apex-media-site/` (serve il login Vercel).
 
@@ -101,7 +129,7 @@ Le variabili d'ambiente si impostano in Vercel → Settings → Environment Vari
 
 ### Velocità delle immagini
 
-- L'ingresso dell'hero della home è solo CSS (`globals.css`, "Hero: ingresso"): titolo e pulsante si vedono al primo
+- L'ingresso dell'hero della home è solo CSS (`components/home/home.css`, "apertura"): titolo e pulsante si vedono al primo
   disegno, senza aspettare il JavaScript. Non rimetterlo dentro GSAP.
 - `components/ScaldaImmagini.tsx` (home e landing): a pagina caricata fa arrivare in anticipo le immagini "lazy",
   tre alla volta, così scorrendo sono già pronte. Salta le pagine intere dei siti (`data-full-img`) e chi risparmia dati.
@@ -125,7 +153,7 @@ Pannello dei risultati di Essenza d'Oriente, su **Vercel Postgres** (Drizzle ORM
 3. Senza database (test): `DB_LOCAL_DIR=./.pglite npm run db:push` e `DB_LOCAL_DIR=./.pglite npm run dev` usano PGlite.
 4. Senza nessuna variabile: **modalità demo**, Postgres in memoria con 12 mesi di dati di esempio (`src/db/demo.ts`), banner "Modalità demo" nel pannello. Dopo `npm run db:sql` lo schema SQL della demo si rigenera da `src/db/schema.ts`.
 
-Variabili d'ambiente richieste: `POSTGRES_*` (generate da Vercel), `ADMIN_PASSWORD`, `CLIENT_PASSWORD`. Opzionale `TRACK_ALLOWED_ORIGINS`. Deploy: ogni push su `main` pubblica; a mano `vercel --prod`.
+Variabili d'ambiente richieste: `POSTGRES_*` (generate da Vercel), `ADMIN_PASSWORD`, `CLIENT_PASSWORD`. Opzionale `TRACK_ALLOWED_ORIGINS`. 
 
 ## Landing "Pacchetto Partenza 2027" (`/pacchetto-2027`)
 

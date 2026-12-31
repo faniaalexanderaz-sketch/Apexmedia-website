@@ -4,8 +4,6 @@ import { useEffect } from "react";
 import type Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
-const NAV_OFFSET = -72;
-
 /**
  * Lenis solo su desktop (puntatore preciso, niente reduced-motion), agganciato al ticker di GSAP.
  * ScrollTrigger viene aggiornato a ogni scroll di Lenis e rinfrescato dopo font e immagini.
@@ -57,7 +55,8 @@ export function MotionProvider() {
       if (!target) return;
       event.preventDefault();
       history.pushState(null, "", url.hash);
-      lenis.scrollTo(target as HTMLElement, { offset: NAV_OFFSET });
+      // Lo spazio per il menu lo toglie già Lenis, leggendo scroll-padding-top (globals.css)
+      lenis.scrollTo(target as HTMLElement);
     };
 
     let starting = false;
