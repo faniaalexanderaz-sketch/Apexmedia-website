@@ -21,7 +21,8 @@ Servono le variabili di `.env.esempio` in `.env.local`. Senza `DATABASE_URL` par
 - Logo e foto del cliente stanno solo in `materiali.bin`, cifrato: `npm run dev` e `npm run build` lo aprono con
   `CHIAVE_MATERIALI`. Per aggiornarlo: file in `.materiali/`, poi `node scripts/cifra-materiali.mjs`.
 - Codici di accesso, nome del referente e chiavi sono solo variabili su Vercel.
-- Prezzi e PDF di presentazione non entrano mai nel repository (`presentazione/uscita`, `presentazione/prezzi.json`).
+- Prezzi e PDF di presentazione non entrano mai in chiaro nel repository: stanno in `presentazione.bin`, cifrato. Si apre
+  con `node scripts/cifra-presentazione.mjs apri` e si richiude con lo stesso comando senza `apri`.
 
 ## Dove sta cosa
 

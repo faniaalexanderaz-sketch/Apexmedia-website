@@ -8,5 +8,4 @@ next-env.d.ts
 /public/materiali
 /.materiali
 # documento commerciale e prezzi: mai nel repository pubblico
-/presentazione/uscita
-/presentazione/prezzi.json
+/presentazione

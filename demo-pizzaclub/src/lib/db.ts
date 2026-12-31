@@ -56,7 +56,9 @@ async function memoria(): Promise<Archivio> {
   };
 }
 
+/* Il blocco all'inizio mette in fila i server che partono insieme: tutto l'invio è una sola transazione. */
 const SCHEMA = `
+select pg_advisory_xact_lock(36001);
 create table if not exists stato (id int primary key, base text not null default '', rev int not null default 1);
 insert into stato (id) values (1) on conflict do nothing;
 create table if not exists clienti (

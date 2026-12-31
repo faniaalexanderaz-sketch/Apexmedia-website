@@ -557,6 +557,11 @@ dialog::backdrop { background: rgb(0 0 0 / .72); }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
   .due { gap: 36px; grid-template-columns: minmax(0, 1fr) 310px; }
+  .testata.bassa:has(.affiancati) h1 { font-size: 5.4vw; }
+  .anteprima { grid-template-columns: minmax(0, 1fr); }
+  .anteprima strong { font-size: 35px; }
+  .due:has(.prenotazione) { grid-template-columns: minmax(0, 1fr); }
+  .anteprima .qr { max-width: 260px; }
   .messaggi { grid-template-columns: 1fr 1fr; }
   .messaggi .controlla { grid-column: 2; }
   .messaggi .passo:first-child { grid-row: 1 / 3; }
