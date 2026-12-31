@@ -92,7 +92,7 @@
 }
 .ap-tel > p {
   margin-bottom: 6px;
-  font-size: clamp(12px, 3.6vw, 14px);
+  font-size: clamp(11.5px, 3.4vw, 14px);
   font-weight: 700;
   line-height: 1.15;
 }
@@ -204,7 +204,7 @@
   }
   .ap-tel > p {
     margin-bottom: 12px;
-    font-size: 18px;
+    font-size: clamp(13px, 1.3vw, 18px);
   }
   .ap-tel-fioreria {
     top: 17%;
@@ -397,6 +397,11 @@
   }
   .ro-pezzo:last-child .ro-freccia {
     display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) and (max-width: 1279px) {
+  .ro-pezzo {
+    font-size: 1.5vw;
   }
 }
 
