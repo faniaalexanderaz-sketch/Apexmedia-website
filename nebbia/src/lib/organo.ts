@@ -42,3 +42,45 @@ export function disponi(w: number, h: number, hb: number): Ripiano[] {
     return { g, d, punti };
   });
 }
+
+// ---------- telefono ----------
+// Su uno schermo stretto l'organo si vede tutto, senza scorrere di lato: ogni gradino diventa
+// due file sfalsate da otto boccette (una dietro, una davanti), come sugli organi veri a più piani.
+// Così ogni boccetta ha il suo spazio per il dito e le note vicine non si coprono.
+export const STRETTO = { w: 366, fascia: 152, testa: 34, passo: 50, hb: 70 };
+
+export function disponiStretto(): { w: number; h: number; ripiani: Ripiano[] } {
+  const { w, fascia, testa, passo, hb } = STRETTO;
+  const ordine: Gradino[] = ["fondo", "cuore", "testa"]; // dietro in alto, davanti in basso
+  const p = w / 8.5;
+  const curva = 7; // il centro della fila è più lontano: sale di poco e rimpicciolisce
+  const ripiani = ordine.map((g, b) => {
+    const elenco = MATERIE.filter((m) => m.gradino === g);
+    const yDietro = b * fascia + testa + hb * 0.94;
+    const yDavanti = yDietro + passo;
+    const punti = elenco.map((m, i) => {
+      const dietro = i % 2 === 1;
+      const k = Math.floor(i / 2);
+      const x = dietro ? p * (k + 1) : p * (k + 0.5);
+      const depth = Math.cos(((x / w - 0.5) * Math.PI) / 1.15);
+      return {
+        m,
+        x,
+        y: (dietro ? yDietro : yDavanti) - curva * depth,
+        h: hb * (dietro ? 0.9 : 1) * (1 - 0.06 * depth),
+        z: dietro ? 1 : 2,
+      };
+    });
+    const arco = (y0: number, x0: number, x1: number) => {
+      const pts = [];
+      for (let k = 0; k <= 16; k++) {
+        const x = x0 + ((x1 - x0) * k) / 16;
+        pts.push(`${k ? "L" : "M"}${x.toFixed(1)} ${(y0 + 1.5 - curva * Math.cos(((x / w - 0.5) * Math.PI) / 1.15)).toFixed(1)}`);
+      }
+      return pts.join(" ");
+    };
+    const d = `${arco(yDietro, p * 0.55, w - 2)} ${arco(yDavanti, 2, w - p * 0.55)}`;
+    return { g, d, punti };
+  });
+  return { w, h: fascia * 3, ripiani };
+}

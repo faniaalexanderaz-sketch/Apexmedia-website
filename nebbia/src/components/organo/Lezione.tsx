@@ -1,5 +1,5 @@
 "use client";
-// La lezione. Guida: come si legge l'organo. Cartellino: cosa c'è nella boccetta che stai guardando,
+// La lezione. Cartellino: cosa c'è nella boccetta che stai guardando,
 // appeso accanto alla boccetta (sul telefono sale dal basso).
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
@@ -7,27 +7,7 @@ import { usePathname } from "next/navigation";
 import { FAMIGLIE, MATERIE, SPIEGA_TIPI, TIPI, materiaDaNota } from "@data/materie";
 import { PROFUMI } from "@data/profumi";
 import { useBanco } from "@/lib/banco";
-import { FOTO_FAMIGLIE } from "@/lib/immagini";
-
-export function Guida({ toccato }: { toccato: boolean }) {
-  return (
-    <aside className="guida" aria-label="Come si legge l'organo">
-      <p className="occhio entra">Come si legge l&apos;organo</p>
-      <ol className="guida__gradini entra">
-        <li>
-          <b>Testa</b> · davanti. I primi quindici minuti, poi svanisce.
-        </li>
-        <li>
-          <b>Cuore</b> · in mezzo. Arriva dopo mezz&apos;ora, resta qualche ora.
-        </li>
-        <li>
-          <b>Fondo</b> · dietro. Sulla pelle fino a sera.
-        </li>
-      </ol>
-      <p className="guida__invito entra">{toccato ? "Passa su una boccetta: ti diciamo cosa contiene." : "Tocca un flacone sul banco: le sue sei note si accendono."}</p>
-    </aside>
-  );
-}
+import { FOTO_FAMIGLIE, RITAGLI } from "@/lib/immagini";
 
 export function Cartellino() {
   const id = useBanco((s) => s.materia);
@@ -76,12 +56,12 @@ export function Cartellino() {
         ×
       </button>
       <div className="cartellino__testa">
-        <div className="cartellino__foto">
-          <Image src={FOTO_FAMIGLIE[m.famiglia]} alt="" sizes="72px" />
+        <div className={`cartellino__foto${RITAGLI[m.id] ? " cartellino__foto--vera" : ""}`}>
+          <Image src={RITAGLI[m.id]?.src ?? FOTO_FAMIGLIE[m.famiglia]} alt="" sizes="110px" />
         </div>
         <div>
           <p className="occhio">
-            {m.gradino} · {fam.nome}
+            Nota di {m.gradino}, {fam.nome.toLowerCase()}
           </p>
           <p className="cartellino__nome">{m.nome}</p>
         </div>

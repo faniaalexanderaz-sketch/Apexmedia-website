@@ -26,7 +26,7 @@ void main(){
   float scia=texture2D(m,vec2(v.x,1.-v.y)).r;
   float a=min(1.,d*(.16+.82*nb));
   a*=1.-smoothstep(0.,.85,scia)*.96;
-  vec3 latte=vec3(.961,.957,.941),grigio=vec3(.851,.847,.831),ombra=vec3(.78,.776,.76);
+  vec3 latte=vec3(1.,.965,.89),grigio=vec3(.98,.91,.79),ombra=vec3(.93,.83,.67);
   vec3 c=mix(latte,grigio,smoothstep(.1,.9,nb));c=mix(c,ombra,smoothstep(.5,.95,g)*.55);
   gl_FragColor=vec4(c*a,a);
 }`;
