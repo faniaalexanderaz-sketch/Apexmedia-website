@@ -284,7 +284,7 @@ export const portfolio: PortfolioItem[] = [
     caption: "Banco — progetto dimostrativo di cassa e fatturazione",
     shots: {
       ...shot("banco"),
-      full: { src: "/work/banco-full.webp", width: 1200, height: 900 },
+      full: { src: "/work/banco-full.webp", width: 1200, height: 750 },
     },
   },
   {
@@ -440,13 +440,13 @@ export const portfolio: PortfolioItem[] = [
     category: "persona",
     name: "Palazzo Gaia",
     sector: "Progetto dimostrativo: boutique hotel con 12 camere ad Alessandria",
-    work: "Si sale con l’ascensore del palazzo: lo scroll porta di piano in piano, ogni camera si visita in tre foto e la prenotazione diretta mostra il prezzo notte per notte, le tariffe e la tassa di soggiorno",
+    work: "La facciata del palazzo è il menu: si tocca un piano e si arriva alle sue camere, con foto, prezzo e tasto per prenotare; la prenotazione diretta mostra il prezzo notte per notte, le tariffe e la tassa di soggiorno",
     url: "https://palazzo-gaia.vercel.app",
     domain: "palazzo-gaia.vercel.app",
     caption: "Palazzo Gaia — progetto dimostrativo con prenotazione diretta delle camere",
     shots: {
       ...shot("gaia"),
-      full: { src: "/work/gaia-full.webp", width: 1200, height: 3420 },
+      full: { src: "/work/gaia-full.webp", width: 1200, height: 8248 },
     },
   },
   {

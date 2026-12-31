@@ -1,3 +1,6 @@
+/* caratteri di riserva, ristretti alle misure dei nostri: se i font non arrivano i testi restano al loro posto */
+@font-face { font-family: 'Riserva G'; src: local('Georgia Bold'), local('Times New Roman Bold'), local('Noto Serif Bold'), local('Liberation Serif Bold'); size-adjust: 76%; }
+@font-face { font-family: 'Riserva B'; src: local('Georgia'), local('Times New Roman'), local('Noto Serif'), local('Liberation Serif'); size-adjust: 92%; }
 @font-face { font-family: 'Grenze Gotisch'; src: url('fonts/grenze-gotisch-latin-900-normal.woff2') format('woff2'); font-weight: 900; font-display: swap; }
 @font-face { font-family: 'Grenze Gotisch'; src: url('fonts/grenze-gotisch-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 @font-face { font-family: 'Grenze Gotisch'; src: url('fonts/grenze-gotisch-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
@@ -9,7 +12,7 @@
 :root {
   --red: #C1272D; --red-d: #9E1E23; --teal: #1E5C57; --ochre: #E0A526; --ink: #141210; --paper: #F1E7D3;
   --teal-l: #A9C7C2; --lilla: #C9BEE0; --kraft: #D8C19A; --wall: #1E3A32; --dark: #0E1B17; --chalk: #EFE6D2;
-  --g: 'Grenze Gotisch', 'Grenze', serif; --b: 'Grenze', Georgia, serif;
+  --g: 'Grenze Gotisch', 'Riserva G', serif; --b: 'Grenze', 'Riserva B', Georgia, serif;
   /* tre ombre diverse: carta puntinata e piatta, carta tenuta col nastro (angoli alzati), oggetto pesante */
   --sh: 0 1px 1px rgba(0,0,0,.35), 0 12px 20px -9px rgba(0,0,0,.6), 0 30px 46px -30px rgba(0,0,0,.65);
   --sh-flat: 0 1px 0 rgba(0,0,0,.4), 0 5px 10px -4px rgba(0,0,0,.55);
@@ -169,7 +172,8 @@ body.dragging .it { transition: none; }
 .demo-lbl { background: #0b0a09; color: var(--paper); font-size: 18px; padding: 10px 16px; margin: 0; }
 .demo-fix { position: fixed; z-index: 20; left: max(16px, env(safe-area-inset-left)); top: max(12px, env(safe-area-inset-top)); margin: 0; font-size: 13px; line-height: 1; color: var(--paper); background: #0E1B17; padding: 6px 9px 7px; pointer-events: none; }
 
-noscript .nojs, .nojs { position: fixed; inset: 0; z-index: 200; background: var(--wall); color: var(--chalk); padding: 12vh 24px; font-size: 20px; }
+@keyframes riserva { to { visibility: visible; } }
+.nojs { visibility: hidden; animation: riserva 0s 4s forwards; position: fixed; inset: 0; z-index: 200; background: var(--wall); color: var(--chalk); padding: 12vh 24px; font-size: 20px; }
 .nojs h1 { font-family: var(--g); font-size: 72px; line-height: .9; margin: 0 0 16px; }
 .nojs p { max-width: 520px; }
 

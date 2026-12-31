@@ -13,10 +13,9 @@ export const metadata: Metadata = {
 export default function Prenota() {
   return (
     <>
-      <Testata fondo posizione={0} attivo={0} etichetta="Ricevimento, piano terra" />
+      <Testata />
       <main className="pagina">
         <header className="pagina-testa">
-          <p className="occhiello">Ricevimento · Piano terra</p>
           <h1 className="pagina-titolo display">Prenota una camera</h1>
           <p className="pagina-sotto">
             Prezzo diretto, senza commissioni. Colazione sempre inclusa, cancellazione gratuita fino a 48 ore prima con la

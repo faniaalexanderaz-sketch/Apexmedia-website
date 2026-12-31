@@ -13,6 +13,17 @@ Tutte le 47 foto del sito sono **generate con Higgsfield** (modello `nano_banana
 - Tutte le foto hanno avuto lo stesso trattamento in `scripts/immagini.mjs`: saturazione 0,92, viraggio caldo e grana leggera. Sono esportate in AVIF e WebP a 640, 1280 e 2400 px, con un segnaposto sfocato.
 - `chiave-ritaglio` è la chiave d'ottone scontornata, senza grana.
 
+## Ritagli (30/12/2026)
+
+In `public/img/ritagli/`, sei immagini generate con Higgsfield e scontornate con rembg (birefnet-general); ombre aggiunte dopo.
+
+- `facciata`: palazzo piemontese di cinque piani, intonaco ocra, persiane verdi, vista frontale su fondo grigio
+- `chiave`: chiave in ferro con targa d'ottone vuota (il numero è testo del sito)
+- `poltrona`: poltrona antica in velluto verde
+- `valigia`: valigia in cuoio senza scritte
+- `limone`: limone in vaso di terracotta
+- `vassoio`: vassoio d'argento con la colazione, visto dall'alto (bordo del vassoio ritagliato a ellisse)
+
 ## Prompt usati
 
 - **#-** · nano_banana_2, 16:9

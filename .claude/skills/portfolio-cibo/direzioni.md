@@ -17,8 +17,8 @@ sezioni uguale, nessun fondo principale uguale.**
 | cascina-valbrina | Marcellus (maiuscole incise) | Switzer | un colore pieno per ogni vino | sei bottiglie in fila, grappolo sopra il titolo |
 | colata | Modak (grasso, colante) | Chivo | bianco latte, colore solo dal gelato | cono gigante che cola nella sezione sotto |
 | forno-alba | Vollkorn 900 | Commissioner | il cielo dell'ora: celeste alba, farina, azzurro, pesca, blu sera, notte | pagnotta tagliata dal bordo, crosta a tutto schermo |
-| banco-galimberti | Figtree 800 | Figtree + Spline Sans Mono | carta da banco bianca + rosso affettatrice | tagliere visto dall'alto attorno ai due ingressi |
-| palazzo-gaia | Cormorant Garamond | Jost | giallo palazzo + verde persiana | facciata ritagliata, le finestre sono le camere |
+| banco-galimberti | Figtree 800 | Figtree + Spline Sans Mono | carta da banco bianca + rosso affettatrice | salumi e formaggi visti dall'alto attorno ai due ingressi, cartellini coi prezzi |
+| palazzo-gaia | Cormorant Garamond | Jost | giallo palazzo + verde persiana | facciata ritagliata intera: ogni fila di finestre porta al suo piano |
 
 ---
 
