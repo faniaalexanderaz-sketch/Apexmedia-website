@@ -24,80 +24,37 @@ export const PALAZZO = {
 
 export type IdPiano = "T" | "1" | "2" | "3" | "M";
 
-export type Piano = {
-  id: IdPiano;
-  /** Come compare sul quadrante e sul bottone. */
-  sigla: string;
-  nome: string;
-  /** Riga corta sopra il titolo. */
-  occhiello: string;
-  /** Titolo grande: gli a capo sono voluti (\n). */
-  titolo: string;
-  testo: string;
-  /** Foto che si vedono dalla cabina quando le porte si aprono (in ordine). */
-  vedute: string[];
-  /** Fatti brevi del piano (orari, numeri). */
-  note?: { etichetta: string; valore: string }[];
-};
-
-export const PIANI: Piano[] = [
-  {
-    id: "T",
-    sigla: "T",
-    nome: "Piano terra",
-    occhiello: "Piano terra · Androne, cortile, colazione",
-    titolo: "Si entra dal portone.\nSi fa colazione\nin cortile.",
-    testo:
-      "Il portone di Via Plana dà sull'androne con lo scalone in pietra di Luserna e, in fondo, sul cortile. Lì ci sono quattro tavolini di marmo, un fico e il gelsomino sul muro a sud: la colazione si serve all'aperto da aprile a ottobre.",
-    vedute: ["androne", "cortile", "colazione"],
-    note: [
-      { etichetta: "Colazione", valore: "7:30 – 10:30" },
-      { etichetta: "Ricevimento", valore: "7:00 – 23:00" },
-      { etichetta: "Check-in", valore: "15:00 – 23:00" },
-    ],
-  },
-  {
-    id: "1",
-    sigla: "1",
-    nome: "Primo piano",
-    occhiello: "1° piano · Le Classiche",
-    titolo: "Cinque camere,\ncinque letti\ndiversi.",
-    testo:
-      "Parquet a spina di pesce, graniglia originale, un balconcino sulla via. Sono le camere più raccolte del palazzo: da 14 a 20 metri quadri, tutte con le persiane verdi che si aprono sul cortile o sulla strada.",
-    vedute: ["camera-101-a", "camera-103-a", "camera-104-a"],
-  },
-  {
-    id: "2",
-    sigla: "2",
-    nome: "Secondo piano",
-    occhiello: "2° piano · Le Affrescate",
-    titolo: "Il soffitto\nè la prima cosa\nche vedi.",
-    testo:
-      "Al piano nobile i soffitti sono ancora quelli dipinti nel 1871: un cielo con le nuvole, le rondini, un pergolato di vite, ghirlande di fiori. Li abbiamo restaurati senza coprire le crepe.",
-    vedute: ["camera-201-a", "camera-202-a", "camera-203-a"],
-  },
-  {
-    id: "3",
-    sigla: "3",
-    nome: "Terzo piano",
-    occhiello: "3° piano · Suite e terrazza",
-    titolo: "In alto,\ni tetti\ndi Alessandria.",
-    testo:
-      "Tre suite sotto le travi, una con la terrazza dei limoni e una con il camino di marmo. Da qui si vedono i coppi, i comignoli e il campanile in fondo: al tramonto la terrazza comune è aperta a tutti gli ospiti.",
-    vedute: ["camera-301-a", "terrazza", "camera-303-a"],
-  },
-  {
-    id: "M",
-    sigla: "M",
-    nome: "Mansarda",
-    occhiello: "Mansarda · La biblioteca",
-    titolo: "Sotto le travi,\n1.400 libri\ne due poltrone.",
-    testo:
-      "L'ultima fermata è la biblioteca della famiglia che ha costruito il palazzo: romanzi, atlanti, guide del Monferrato. Si prende un libro, si lascia un libro. È aperta fino a mezzanotte e non c'è niente da prenotare.",
-    vedute: ["biblioteca"],
-    note: [
-      { etichetta: "Libri", valore: "circa 1.400" },
-      { etichetta: "Aperta", valore: "fino alle 24:00" },
-    ],
-  },
+export const PIANI: { id: IdPiano; nome: string }[] = [
+  { id: "T", nome: "Piano terra" },
+  { id: "1", nome: "Primo piano" },
+  { id: "2", nome: "Secondo piano" },
+  { id: "3", nome: "Terzo piano" },
+  { id: "M", nome: "Mansarda" },
 ];
+
+/** Testi della home, dall'alto in basso come la facciata. */
+export const HOME = {
+  titolo: "Dodici camere in un palazzo del 1871",
+  testo: "Boutique hotel nel centro di Alessandria, a 8 minuti a piedi dalla stazione. Tocca un piano e guarda le camere.",
+  suite: {
+    titolo: "Terzo piano: tre suite sui tetti",
+    testo: "Stanno sotto le travi. Una ha la terrazza dei limoni, una due finestre sui coppi, una il camino di marmo.",
+  },
+  affrescate: {
+    titolo: "Secondo piano: quattro soffitti dipinti",
+    testo: "Sono ancora quelli del 1871: un cielo, le rondini, un pergolato, ghirlande di fiori. Restaurati senza coprire le crepe.",
+  },
+  classiche: {
+    titolo: "Primo piano: cinque classiche",
+    testo: "Parquet a spina di pesce, graniglia originale e persiane verdi. Da 14 a 20 metri quadri, sul cortile o sulla via.",
+  },
+  colazione: {
+    titolo: "La colazione è in cortile",
+    testo: "Inclusa per tutti, dalle 7:30 alle 10:30. Da aprile a ottobre ai tavolini di marmo sotto il fico, d'inverno nella sala delle stufe.",
+  },
+  biblioteca: {
+    titolo: "In mansarda, 1.400 libri",
+    testo: "Romanzi, atlanti e guide del Monferrato della famiglia che ha costruito il palazzo. Si prende un libro, si lascia un libro. Fino a mezzanotte, per tutti gli ospiti.",
+  },
+  cancellazione: "Cancelli gratis fino a 48 ore prima con la tariffa Flessibile.",
+} as const;

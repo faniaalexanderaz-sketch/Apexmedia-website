@@ -528,17 +528,17 @@ fondo WebGL, Lenis, quadrante, corsivi colorati. Leggi `forno-alba/README.md`. R
 
 ## Palazzo Gaia (`palazzo-gaia/`)
 
-Demo per il portfolio: boutique hotel inventato ad Alessandria (Via Plana 21, palazzo del 1871, 12 camere). "Si sale
-con l'ascensore": il sito è il palazzo in sezione, lo scroll fa salire una cabina a gabbia (quadrante con lancetta,
-cancello a soffietto su canvas, pulsantiera d'ottone come menu; motore in `Ascensore.tsx`, GSAP + Lenis). Piani T/1/2/3/M;
-ogni camera si visita in 3 inquadrature in dissolvenza (`Visita.tsx`), pagine `/camere/[slug]`. Motore di prenotazione
-`/prenota` (`components/ricevimento/`): calendario coi prezzi per notte, tariffe Flessibile / Non rimborsabile −12%, extra,
-tassa di soggiorno a parte, conferma con codice e .ics; la disponibilità cambia davvero (zustand + localStorage
-`palazzo-gaia-demo`). Contenuti SOLO in `palazzo-gaia/data/`, calcoli in `src/lib/prezzi.ts` e `disponibilita.ts` con test
-(`npm test`). Font SOLO Libre Caslon Display (corsivo dei nomi: Libre Caslon Text Italic) e Jost. Colori: intonaco #EFE7DA,
-ferro #23211F, ottone #A88A55 (testo #7A6236), un solo accento verde persiana #44594A. Foto tutte Higgsfield (prompt in
-`CREDITS.md`). Leggi `palazzo-gaia/README.md` prima di toccarlo. Disclaimer "Attività non reale", `noindex` salvo
-`INDICIZZA=1`. Progetto Vercel `apex-demo-palazzo-gaia` (root directory `palazzo-gaia`).
+Demo per il portfolio: boutique hotel inventato ad Alessandria (Via Plana 21, palazzo del 1871, 12 camere). Rifatta il
+30/12/2026 come "la facciata è il menu": palazzo giallo ritagliato intero, ogni fila di finestre porta al suo piano col prezzo
+accanto; poi suite, affrescate, classiche a righe, colazione, mansarda, dove siamo, con chiavi numerate (`Chiave.tsx`, numero
+in testo vero), limone, vassoio, poltrona e valigia ritagliati. Home in HTML statico (`page.tsx`, `home.css`), ascensore ridotto a
+quattro tasti (`Piani.tsx`, solo computer). Pagine `/camere/[slug]` e motore `/prenota` (`components/ricevimento/`) invariati:
+prezzi per notte, tariffe Flessibile / Non rimborsabile −12%, extra, tassa di soggiorno a parte, codice e .ics; la disponibilità
+cambia davvero (zustand + localStorage `palazzo-gaia-demo`). Contenuti SOLO in `palazzo-gaia/data/`, calcoli in `src/lib/prezzi.ts`
+e `disponibilita.ts` con test (`npm test`). Font SOLO Cormorant Garamond e Jost. Colori: giallo #E2B45C, verde persiana #2C4636,
+bianco #FBF8F1, ferro #22201E. Tolti: cabina con cancello, quadrante, cursore a chiave, battenti, suono, loader, Lenis. Foto e
+ritagli Higgsfield (`CREDITS.md`). Leggi `palazzo-gaia/README.md` prima di toccarlo. Disclaimer "Attività non reale", `noindex`
+salvo `INDICIZZA=1`. Progetto Vercel `apex-demo-palazzo-gaia` (root directory `palazzo-gaia`).
 
 ## Cinema Moderno (`cinema-moderno/`)
 

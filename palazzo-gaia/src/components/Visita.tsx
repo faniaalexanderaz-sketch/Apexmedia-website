@@ -155,7 +155,6 @@ export function Visita({ camera, modo = "sovrapposta", onChiudi }: Props) {
       role={sovrapposta ? "dialog" : undefined}
       aria-modal={sovrapposta ? true : undefined}
       aria-labelledby={titoloId}
-      data-lenis-prevent
     >
       <div className="visita-scena" ref={scena} aria-roledescription="sequenza di foto" aria-label={`Tre inquadrature della camera ${camera.nome}`}>
         {camera.inquadrature.map((q, i) => (
@@ -194,10 +193,10 @@ export function Visita({ camera, modo = "sovrapposta", onChiudi }: Props) {
             ← Torna nel palazzo
           </Link>
         )}
-        <p className="occhiello" data-entra style={{ marginTop: 18 }}>
+        <p className="visita-dove" data-entra>
           Camera {camera.id} · {piano.nome} · {camera.categoria}
         </p>
-        <h2 id={titoloId} className="visita-nome corsivo" data-entra>
+        <h2 id={titoloId} className="visita-nome" data-entra>
           {camera.nome}
         </h2>
         <p className="visita-segno" data-entra>
