@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": { "deploymentEnabled": false },
+  "regions": ["fra1"],
+  "crons": [
+    { "path": "/api/pulizia?t=1", "schedule": "10 2 * * *" },
+    { "path": "/api/pulizia?t=2", "schedule": "10 8 * * *" },
+    { "path": "/api/pulizia?t=3", "schedule": "10 14 * * *" },
+    { "path": "/api/pulizia?t=4", "schedule": "10 20 * * *" }
+  ]
+}

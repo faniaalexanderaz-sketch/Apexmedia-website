@@ -640,6 +640,15 @@ pronti `/messaggi` (promemoria di domani, compleanni, clienti fedeli che non tor
 finiti/in scadenza, buoni, grazie; "già mandato" in `message_log`). Barra del telefono: Home, Appuntamenti, +, Clienti,
 Altro. In produzione senza database l'app NON parte (avviso "database non collegato"): mai dati di prova.
 
+## Demo PizzaClub (`demo-pizzaclub/`)
+
+Demo riservata per un cliente (NON per il portfolio): gestionale clienti, tessera fedeltà a margherita, prenotazioni,
+messaggi e incassi per 15 pizzerie. Next.js 16, CSS puro, nessuna libreria di animazione, Postgres (Neon) o PGlite in
+memoria se manca. Leggi `demo-pizzaclub/README.md` prima di toccarlo. Il repo è pubblico: mai scrivere qui o nei file
+prezzi, codici, nome del referente o immagini del cliente in chiaro (stanno in `materiali.bin`, cifrato). Locali e orari
+SOLO in `src/data/locali.ts`. Colori: nero, bianco, #221F20, #E9E9E9, rosso #DB001B solo azioni; font Poppins. Nessun
+messaggio viene spedito davvero. Progetto Vercel `apex-demo-pizzaclub` (root `demo-pizzaclub`), `noindex`.
+
 ## Demo del portfolio: skill `portfolio-persona`
 
 Prima di rifare o creare un sito demo leggi `.claude/skills/portfolio-persona/SKILL.md` (regole anti-slop, ritagli
