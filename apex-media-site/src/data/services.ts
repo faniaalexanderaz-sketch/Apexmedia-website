@@ -136,9 +136,10 @@ export const services: Service[] = [
   },
 ];
 
+/** Le foto sono illustrative (origine in public/metodo/CREDITS.md). */
 export const methodSteps = [
-  { n: "1", title: "Videochiamata", text: "Capiamo la tua attività e dove perdi clienti. Dura 20 minuti ed è gratuita." },
-  { n: "2", title: "Proposta", text: "Ti mandiamo un piano scritto, con i costi chiari. Decidi tu se partire." },
-  { n: "3", title: "Produzione", text: "Scriviamo, giriamo e pubblichiamo. Tu continui a fare il tuo lavoro." },
-  { n: "4", title: "Report", text: "Ti mostriamo i numeri e te li spieghiamo in parole semplici." },
+  { n: "1", title: "Videochiamata", text: "Capiamo la tua attività e dove perdi clienti. 20 minuti, gratis.", foto: { src: "/metodo/videochiamata.webp", width: 336, height: 720 } },
+  { n: "2", title: "Proposta", text: "Un piano scritto, con i costi chiari. Decidi tu se partire.", foto: { src: "/metodo/proposta.webp", width: 700, height: 720 } },
+  { n: "3", title: "Produzione", text: "Scriviamo, giriamo e pubblichiamo. Tu fai il tuo lavoro.", foto: { src: "/metodo/produzione.webp", width: 661, height: 720 } },
+  { n: "4", title: "Report", text: "Ti mostriamo i numeri, spiegati in parole semplici.", foto: { src: "/metodo/report.webp", width: 720, height: 646 } },
 ] as const;

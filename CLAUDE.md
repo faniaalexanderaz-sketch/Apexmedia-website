@@ -371,11 +371,16 @@ l'attributo.
 Unico obiettivo: videochiamate prenotate; il tasto principale dice sempre "Prenota la videochiamata". Leggi le sezioni "Home"
 e "Prenotazione della videochiamata" di `apex-media-site/README.md` prima di toccarle. Calendario mensile vero in
 `components/prenota/` (stesso componente in home e in `/pacchetto-2027`), orari e giorni chiusi in `data/videocall.ts`, orari
-presi nel database. Riga gialla dell'offerta: testi, prezzi e scadenza solo in `content/pacchetto-2027.ts`. Colori: inchiostro
-#0B0C10, carta #F6F1E7, bianco, giallo #FFD21F, blu #1F3DF5 solo dettagli, verde #1E9E5A conferme, rosso #C8321F errori. Raggio
-unico 6 px. Apertura su fondo blu pieno: persona ritagliata col telefono che squilla, tre portatili coi siti dei clienti, loghi
-social a colori (scartati da Alex: i tre telefoni su fondo carta, "fa schifo"; vuole persone ritagliate, Mac piccoli, social). Vietati: cursore finto, orologio, monospace, etichette maiuscole sopra i titoli, ombre nere dietro i riquadri,
-schede tutte uguali, grafici o notifiche finte, lineette lunghe. Le anteprime di Vercel usano il database vero: prove solo in locale.
+presi nel database. Riga gialla dell'offerta: testi, prezzi e scadenza solo in `content/pacchetto-2027.ts`. Pagina CORTA e a colori
+pieni: apertura blu, lavori lime (cinque dispositivi piccoli senza scritte + "Vedi tutti i progetti"), prenotazione blu
+("Prenota la videochiamata di 20 minuti con noi", si parte da cosa serve: sito, app, gestionale, social, pacchetti, anche più
+di uno), sei riquadri servizi colorati con disegni e loghi, metodo a quattro gradini colorati con foto ritagliate, test giallo,
+contatti verdi. Colori: inchiostro #0B0C10, carta #F6F1E7, blu #1F3DF5, giallo #FFD21F, lime #D8F51F, arancio #FF5A1F, rosa
+#FF4A73, prato #12B07A. Raggio unico 6 px. Sotto il logo c'è sempre scritto "Performance Agency", anche sul telefono. Scartati
+da Alex: tre telefoni su fondo carta ("fa schifo"), lavori con le scritte sotto, servizi a righe spente, metodo bianco, "Scegli
+quando ci sentiamo"; vuole colori accesi, persone e oggetti ritagliati, disegni, loghi. Vietati: cursore finto, orologio,
+monospace, etichette maiuscole sopra i titoli, sfumature, ombre nere dietro i riquadri, grafici o notifiche finte, lineette
+lunghe. Le anteprime di Vercel usano il database vero: prove solo in locale.
 
 ### Landing Pacchetto Partenza 2027 (`/pacchetto-2027`, dicembre 2026)
 

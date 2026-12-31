@@ -160,8 +160,9 @@ export function riassunto(r: Risposte, c: Consiglio) {
 /** Cosa segnare in "Di cosa hai bisogno?" quando dal risultato si passa alla prenotazione. */
 export function esigenze(r: Risposte, c: Consiglio): EsigenzaId[] {
   if (c.id === "sito") return ["sito"];
+  if (r.obiettivo === "tutto") return ["completo"];
   const v: EsigenzaId[] = ["social"];
-  if (r.pubblicita === "si") v.push("pubblicita");
+  if (r.pubblicita === "si") v.push("performance");
   if (r.obiettivo !== "social" || r.sito === "no" || r.sito === "male") v.push("sito");
   return v;
 }

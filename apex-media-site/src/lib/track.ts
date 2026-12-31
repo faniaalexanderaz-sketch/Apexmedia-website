@@ -1,5 +1,6 @@
 import { track as vercelTrack } from "@vercel/analytics";
 import { contaSulSito } from "@/components/VisiteSito";
+import { eUnPasso } from "@/lib/passi-prenotazione";
 import { EVENTO_STRUMENTI } from "@/lib/consenso";
 
 type Props = Record<string, string | number | boolean>;
@@ -27,6 +28,7 @@ export type EventName =
   // Prenotazione e offerta (home e landing), dicembre 2026. Mai nome, telefono o testo scritto.
   | "offerta_click" // riga gialla e domanda sull'offerta
   | "prenota_click" // ogni tasto che porta alla prenotazione, con `posizione`
+  | "esigenze_scelte" // primo passo della prenotazione, con le voci scelte
   | "giorno_scelto"
   | "orario_scelto"
   | "dati_iniziati"
@@ -92,6 +94,8 @@ function aiTag(name: EventName, props: Props, id?: string) {
   }
 }
 
+const passiContati = new Set<string>();
+
 /**
  * Un solo punto d’ingresso: Vercel Analytics sempre (senza cookie);
  * GA4, Google Ads e Meta Pixel solo se sono stati caricati dopo il consenso.
@@ -103,6 +107,11 @@ export function track(name: EventName, props: Props = {}) {
   } catch {}
   // i contatti finiscono anche nei numeri dello Studio (scheda Numeri)
   if (name === "click_whatsapp" || name === "form_submit" || name === "click_email" || name === "click_instagram") contaSulSito(name);
+  // i passi della prenotazione in home: una volta sola per visita alla pagina
+  if (eUnPasso(name) && !passiContati.has(name) && typeof window !== "undefined" && window.location.pathname === "/") {
+    passiContati.add(name);
+    contaSulSito(name);
+  }
   aiTag(name, props);
 }
 

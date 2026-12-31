@@ -1,16 +1,17 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { db, schema } from "@/db";
+import { PASSI_PRENOTAZIONE } from "@/lib/passi-prenotazione";
 import { tabelle } from "@/lib/studio/dati";
 
 /* =============================================================
-   POST /api/track/sito — il sito Apex conta da solo le sue visite
-   e i contatti (WhatsApp, modulo, email). Arriva solo dal sito
+   POST /api/track/sito — il sito Apex conta da solo le sue visite,
+   i contatti (WhatsApp, modulo, email) e i passi della prenotazione. Arriva solo dal sito
    stesso, senza cookie e senza dati personali: pagina, da dove
    arriva la visita, telefono o computer. I numeri si vedono nello
    Studio, scheda Numeri.
    ============================================================= */
 
-const EVENTI = new Set(["pagina", "click_whatsapp", "form_submit", "click_email", "click_instagram"]);
+const EVENTI = new Set<string>(["pagina", "click_whatsapp", "form_submit", "click_email", "click_instagram", ...PASSI_PRENOTAZIONE]);
 const SORGENTI = new Set(["google_ads", "google", "social", "diretto", "altro"]);
 const ROBOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|vercel|monitor|curl|wget|python|axios|node-fetch/i;
 

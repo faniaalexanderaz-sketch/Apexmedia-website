@@ -14,6 +14,7 @@ import { useStudio } from "./StudioApp";
 
 const NOMI_SORGENTE: Record<string, string> = { google: "Google", diretto: "Diretto", social: "Instagram e social", google_ads: "Google Ads", altro: "Altri siti" };
 const NOMI_CONTATTO: Record<string, string> = { click_whatsapp: "WhatsApp", form_submit: "Modulo", click_email: "Email", click_instagram: "Instagram" };
+const NOMI_PASSO: Record<string, string> = { prenota_click: "Tocca “Prenota”", esigenze_scelte: "Dice cosa gli serve", giorno_scelto: "Sceglie il giorno", orario_scelto: "Sceglie l’orario", dati_iniziati: "Inizia a scrivere i dati", prenotazione_inviata: "Prenota" };
 const n = (x: number) => x.toLocaleString("it-IT", { useGrouping: "always" } as Intl.NumberFormatOptions);
 const nomePagina = (p: string) => (p === "/" ? "Home" : p.replace(/^\//, "").replace(/[-/]/g, " ").replace(/^./, (l) => l.toUpperCase()));
 
@@ -151,6 +152,19 @@ export function Numeri() {
             <Grafico giorni={sito.giorni} />
             <p className="st-num-legenda"><i className="st-num-pallino" /> giorni con un contatto · {n(sito.pagine)} pagine viste · {sito.telefono}% da telefono{sito.dal && sito.dal > sito.giorni[0].data ? ` · conto dal ${sito.dal.split("-").reverse().join("/")}` : ""}</p>
             {sito.perTipo.length ? <div className="st-num-chip">{sito.perTipo.map((t) => <span key={t.tipo}><b>{t.n}</b> {NOMI_CONTATTO[t.tipo] ?? t.tipo}</span>)}</div> : null}
+            {sito.passi.length ? (
+              <>
+                <h3>Prenotazione, passo per passo</h3>
+                <ul className="st-num-barre">
+                  {sito.passi.map((p) => (
+                    <li key={p.passo}>
+                      <span>{NOMI_PASSO[p.passo] ?? p.passo}</span>
+                      <i style={{ width: `${Math.max(4, (p.n / Math.max(1, ...sito.passi.map((x) => x.n))) * 100)}%` }} /><b>{n(p.n)}</b>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
             <h3>Da dove arrivano</h3>
             <ul className="st-num-barre">
               {sito.sorgenti.map((s) => (

@@ -9,7 +9,7 @@ export function SenzaScript({ giorni, pagina }: { giorni: Giorno[]; pagina: "hom
   ];
   return (
     <>
-      <style>{".pr>div{display:none!important}"}</style>
+      <style>{".pr>div,.pr>ol{display:none!important}"}</style>
       <form method="post" action="/api/pacchetto-2027/contatto" className="pr-riserva">
         <input type="hidden" name="tipo" value="videocall" />
         <input type="hidden" name="pagina" value={pagina} />

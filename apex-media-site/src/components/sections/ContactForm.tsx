@@ -63,7 +63,7 @@ export function ContactForm() {
     <form onSubmit={manda} noValidate className="grid gap-5">
       <Campo {...campo("nome")} etichetta="Nome" autoComplete="name" maxLength={80} />
       <Campo {...campo("telefono")} etichetta="Telefono" type="tel" inputMode="tel" autoComplete="tel" maxLength={30} />
-      <Campo {...campo("messaggio")} etichetta="Messaggio" righe={4} maxLength={1500} />
+      <Campo {...campo("messaggio")} etichetta="Messaggio" righe={2} maxLength={1500} />
       {/* Campo per i robot */}
       <div hidden aria-hidden="true">
         <input name="sito_web" tabIndex={-1} autoComplete="off" value={trappola} onChange={(e) => setTrappola(e.target.value)} />

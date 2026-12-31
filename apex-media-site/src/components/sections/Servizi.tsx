@@ -1,77 +1,67 @@
 "use client";
 
-import Image from "next/image";
-import { useState } from "react";
+import type { ComponentType } from "react";
+import { LOGHI } from "@content/pacchetto-2027";
 import { Container } from "@/components/ui/Container";
-import { ExternalIcon, PlusIcon } from "@/components/ui/Icons";
+import { DisegnoAnalisi, DisegnoApp, DisegnoCampagne, DisegnoFunnel, DisegnoSiti, DisegnoSocial } from "@/components/home/Disegni";
+import { Visto } from "@/components/home/Visto";
 import { SERVIZI, type Servizio } from "@/data/servizi-home";
-import { portfolio } from "@/data/portfolio";
 import { segnaEsigenze } from "@/lib/esigenza";
 
-function Esempio({ s }: { s: Servizio }) {
-  const p = s.esempio && portfolio.find((x) => x.slug === s.esempio!.slug);
-  return (
-    <>
-      {p && s.esempio && (
-        <a
-          href={p.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={s.esempio.telefono ? "sv-foto sv-foto-tel" : "sv-foto"}
-          data-track="click_portfolio"
-          data-track-cliente={p.name}
-          data-track-azione={`servizi-${s.id}`}
-        >
-          <Image
-            src={s.esempio.telefono ? p.shots.mobile.src : p.shots.desktop.src}
-            width={s.esempio.telefono ? 640 : 1600}
-            height={s.esempio.telefono ? 1385 : 1000}
-            alt=""
-            sizes={s.esempio.telefono ? "240px" : "(min-width: 1024px) 40vw, 90vw"}
-          />
-          <span>
-            <strong>{p.name}.</strong> {s.esempio.cosa} <span className="sv-apri">Apri il sito</span> <ExternalIcon className="inline" />
-          </span>
-        </a>
-      )}
-      <a href="#videochiamata" onClick={() => segnaEsigenze([s.esigenza])} className={p ? "sv-prenota" : "sv-prenota sv-prenota-solo"} data-track="click_cta" data-track-posizione={`servizi-${s.id}`}>
-        Prenota la videochiamata
-      </a>
-    </>
-  );
-}
+const DISEGNI: Record<Servizio["id"], ComponentType<{ className?: string }>> = {
+  campagne: DisegnoCampagne,
+  siti: DisegnoSiti,
+  app: DisegnoApp,
+  funnel: DisegnoFunnel,
+  social: DisegnoSocial,
+  analisi: DisegnoAnalisi,
+};
 
-/** Servizi: un elenco grande, riga per riga. Passando sopra (o toccando) si apre un esempio vero. */
+/** "Cosa facciamo": sei riquadri a colori pieni col disegno, come le grafiche. Ognuno porta alla prenotazione con la voce già scelta. */
 export function Servizi() {
-  const [aperto, setAperto] = useState(0);
   return (
-    <section id="servizi" className="sez bg-carta" data-section="servizi" aria-labelledby="servizi-titolo">
-      <Container>
+    <section id="servizi" className="bg-carta" data-section="servizi" aria-labelledby="servizi-titolo">
+      <Container className="sv-testa">
         <h2 id="servizi-titolo" className="h-display titolo">
           Cosa facciamo
         </h2>
-        <ul role="list" className="sv">
-          {SERVIZI.map((s, i) => (
-            <li key={s.id} data-aperto={i === aperto || undefined} onPointerEnter={(e) => e.pointerType === "mouse" && setAperto(i)}>
-              <h3>
-                <button type="button" className="sv-riga" aria-expanded={i === aperto} aria-controls={`sv-${s.id}`} onClick={() => setAperto(i === aperto && !window.matchMedia("(min-width: 1024px)").matches ? -1 : i)}>
-                  <span className="h-display sv-nome">{s.nome}</span>
-                  <PlusIcon className="sv-segno" />
-                  <span className="sv-testo">{s.testo}</span>
-                  {s.prezzo && (
-                    <span className="sv-prezzo">
-                      a partire da <strong>{s.prezzo}</strong>
-                    </span>
-                  )}
-                </button>
-              </h3>
-              <div id={`sv-${s.id}`} className="sv-esempio" hidden={i !== aperto}>
-                <Esempio s={s} />
-              </div>
-            </li>
-          ))}
-        </ul>
+        <p>Tocca quello che ti serve: lo trovi già scelto nella prenotazione.</p>
       </Container>
+      <Visto as="ul" role="list" className="sv" soglia={0.1}>
+        {SERVIZI.map((s) => {
+          const Disegno = DISEGNI[s.id];
+          return (
+            <li key={s.id}>
+              <a href="#videochiamata" className="sv-riquadro" data-servizio={s.id} onClick={() => segnaEsigenze([s.esigenza])} data-track="click_cta" data-track-posizione={`servizi-${s.id}`}>
+                <Disegno className="sv-disegno" />
+                {s.loghi && (
+                  <span className="sv-loghi">
+                    {s.loghi.map((l) => (
+                      <span key={l} data-logo={l}>
+                        {/* eslint-disable-next-line @next/next/no-img-element -- file ufficiale, servito così com'è */}
+                        <img src={LOGHI[l].file!} width={LOGHI[l].width} height={LOGHI[l].height} alt={LOGHI[l].nome} loading="lazy" decoding="async" />
+                      </span>
+                    ))}
+                  </span>
+                )}
+                {s.prezzo && (
+                  <span className="sv-bollino">
+                    <span>da</span> {s.prezzo.replace(" ", " ")}
+                  </span>
+                )}
+                <div className="sv-parole">
+                  <h3 className="h-display">
+                    {s.righe.map((r) => (
+                      <span key={r}>{r} </span>
+                    ))}
+                  </h3>
+                  <p>{s.testo}</p>
+                </div>
+              </a>
+            </li>
+          );
+        })}
+      </Visto>
     </section>
   );
 }

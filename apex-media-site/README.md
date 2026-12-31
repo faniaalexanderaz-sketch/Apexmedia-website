@@ -73,19 +73,25 @@ Metti le foto (verticali, proporzione 3:4, WebP) in `public/team/` e compila:
 
 ## Home (rifatta il 31/12/2026)
 
-Un solo obiettivo: far prenotare la videochiamata. Ordine: apertura, riga gialla dell'offerta, loghi, lavori, prenotazione,
-servizi, metodo, test, FAQ, contatti. Il tasto principale dice sempre "Prenota la videochiamata".
+Un solo obiettivo: far prenotare la videochiamata. Pagina corta e a colori pieni. Ordine: apertura (blu), riga gialla
+dell'offerta, loghi, lavori (lime), prenotazione (blu), servizi (sei riquadri colorati), metodo (quattro gradini colorati),
+test (giallo), FAQ, contatti (verde). Il tasto principale dice sempre "Prenota la videochiamata".
 
 - Stile in `src/components/home/home.css` (la prenotazione in `src/components/prenota/prenota.css`), colori e raggio in
-  `globals.css`: inchiostro, carta, bianco, giallo (solo tasti, evidenziatore, riga offerta, elemento scelto), blu (solo
-  dettagli), verde (conferme), rosso (errori). Niente ombre dietro i riquadri, niente monospace, niente cursore finto.
+  `globals.css`: inchiostro, carta, blu, giallo, lime, arancio, rosa, prato (verde). Sempre tinte piatte, testo
+  inchiostro sopra i colori (bianco solo su blu e inchiostro). Niente sfumature, ombre dietro i riquadri, monospace.
 - Riga gialla: `components/home/RigaOfferta.tsx`; testi, prezzi e scadenza in `content/pacchetto-2027.ts`. Dopo il
-  31/1/2027 alle 23:59 sparisce da sola, insieme alla domanda nelle FAQ.
-- Apertura (`sections/Hero.tsx`): fondo blu, negoziante ritagliato col telefono che squilla (`public/hero/persona.webp`: è
-  `pacchetto-2027/persone/telefono.webp` con la schermata "Nuovo cliente"), tre portatili in CSS con siti veri, loghi social
-  ufficiali non modificati. La persona è illustrativa e lo dice: mai nome, frasi o risultati. Alex ha scartato la versione
-  color carta con tre telefoni.
-- Servizi ed esempi: `src/data/servizi-home.ts`. Servizi e test dicono al modulo cosa serve con `src/lib/esigenza.ts`.
+  31/1/2027 alle 23:59 sparisce da sola, insieme alla domanda nelle FAQ e alla voce nella prenotazione.
+- Apertura (`sections/Hero.tsx`): negoziante ritagliato col telefono che squilla (`public/hero/persona.webp`), tre
+  portatili in CSS con siti veri, loghi social ufficiali non modificati.
+- Lavori (`home/Lavori.tsx`, dati in `src/data/lavori-home.ts`): cinque dispositivi piccoli senza scritte, un solo tasto
+  "Vedi tutti i progetti".
+- Servizi (`sections/Servizi.tsx`, dati in `src/data/servizi-home.ts`, disegni in `home/Disegni.tsx`): toccarne uno porta
+  alla prenotazione con la voce già scelta (`src/lib/esigenza.ts`).
+- Metodo (`sections/Method.tsx`, testi in `src/data/services.ts`): foto ritagliate in `public/metodo/` (`CREDITS.md`).
+- Le persone sono illustrative: mai nome, frasi o risultati.
+- Scartati da Alex, da non rimettere: tre telefoni su fondo carta; lavori con le scritte sotto; servizi a righe spente;
+  metodo su fondo bianco; titolo "Scegli quando ci sentiamo".
 
 ## Prenotazione della videochiamata
 
@@ -95,6 +101,10 @@ Lo stesso componente (`src/components/prenota/Prenota.tsx`) sta in home e in `/p
   festività e fuso di Roma in `src/lib/pacchetto/giorni.ts`, con test (`npm test`).
 - Gli orari presi stanno nella tabella `pacchetto_contatti` (indice unico su giorno e ora: due persone non possono avere lo
   stesso orario). Il server ricontrolla tutto all'invio (`src/lib/pacchetto/contatto.ts`). Poi la richiesta va nel gestionale.
+- In home i passi sono tre: Cosa (le voci di `ESIGENZE` in `src/data/videocall.ts`, anche più di una o nessuna), Quando,
+  Chi sei. Sulla landing si parte dal calendario. Le voci con `vecchia: true` servono solo a leggere le prenotazioni passate.
+- I passi si contano senza dati personali (`src/lib/passi-prenotazione.ts`, tabella `sito_eventi`) e si vedono nello
+  Studio, scheda Numeri, "Prenotazione, passo per passo".
 - `/?offerta=2027` segna già "Offerta sito + CRM".
 - Prove: solo in locale con `DB_LOCAL_DIR=<cartella>`; su `localhost` la prenotazione non va al gestionale, ma i moduli
   "Contatti" e "Ti ricontattiamo" sì: nelle prove vanno bloccati.

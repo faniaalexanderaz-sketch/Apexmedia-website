@@ -25,7 +25,174 @@
   outline: 3px solid var(--blu);
 }
 
-/* ---------- passo 1: calendario e orari */
+/* ---------- le linguette dei passi (solo in home) */
+.pr-passi {
+  display: grid;
+  overflow: hidden;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1.5px solid var(--ink);
+  border-radius: var(--raggio) var(--raggio) 0 0;
+  background: var(--carta);
+}
+.pr-passi li + li {
+  border-left: 1.5px solid var(--ink);
+}
+.pr-passi li > * {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.pr-passo-n {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+}
+.pr-passi [data-stato="ora"] {
+  background: var(--ink);
+  color: #fff;
+}
+.pr-passi [data-stato="ora"] .pr-passo-n {
+  color: var(--giallo);
+}
+.pr-passi [data-stato="fatto"] {
+  background: var(--lime);
+}
+.pr-passi button:focus-visible {
+  outline-offset: -4px;
+}
+
+/* ---------- passo 1 in home: di cosa hai bisogno */
+.pr-cosa fieldset {
+  padding: 22px 12px 14px;
+}
+.pr-cosa legend {
+  display: contents;
+}
+.pr-cosa legend > span {
+  display: block;
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+.pr-cosa legend > * {
+  padding-inline: 6px;
+}
+.pr-cosa .pr-mese {
+  font-size: clamp(36px, 1.3rem + 3vw, 60px);
+}
+.pr-scelte {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
+}
+.pr-scelte label {
+  position: relative;
+  cursor: pointer;
+}
+.pr-scelte [data-cosa="sito"] {
+  --tinta: var(--lime);
+}
+.pr-scelte [data-cosa="app"] {
+  --tinta: var(--giallo);
+}
+.pr-scelte [data-cosa="gestionale"] {
+  --tinta: #8fd4ff;
+}
+.pr-scelte [data-cosa="social"] {
+  --tinta: var(--rosa);
+}
+.pr-scelte [data-cosa="performance"] {
+  --tinta: #2cc98d;
+}
+.pr-scelte [data-cosa="completo"] {
+  --tinta: var(--arancio);
+}
+.pr-scelte [data-cosa="offerta"] {
+  --tinta: var(--giallo);
+}
+.pr-scelte [data-cosa="consiglio"] {
+  --tinta: #d9d3c5;
+}
+.pr-scelte input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pr-scelta {
+  display: grid;
+  height: 100%;
+  min-height: 104px;
+  grid-template: 1fr auto / 1fr auto;
+  gap: 8px;
+  border: 2px solid transparent;
+  border-radius: var(--raggio);
+  background: var(--tinta);
+  padding: 10px 10px 10px 12px;
+}
+.pr-icona {
+  width: 38px;
+  height: 38px;
+}
+.pr-spunta {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: #fff;
+  color: transparent;
+}
+.pr-scelta-nome {
+  grid-column: 1 / -1;
+  align-self: end;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.pr-scelta-nome small {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.pr-scelte input:checked + .pr-scelta {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.pr-scelte input:checked + .pr-scelta .pr-spunta {
+  background: var(--ink);
+  color: #fff;
+}
+.pr-scelte input:focus-visible + .pr-scelta {
+  outline: 3px solid var(--blu);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pr-scelte label:hover .pr-scelta {
+    border-color: var(--ink);
+  }
+}
+.pr-per {
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* ---------- calendario e orari */
 .pr-quando {
   display: grid;
 }
@@ -304,6 +471,12 @@
 }
 /* Sul telefono, scelto l'orario, "Continua" resta a portata di pollice finché si è dentro il pannello */
 @media (max-width: 1023px) {
+  .pr-cosa .pr-barra {
+    padding-inline: 16px;
+  }
+  .pr-cosa .pr-tasto {
+    padding-inline: 20px;
+  }
   .pr-barra[data-pronta="true"] {
     position: sticky;
     bottom: 0;
@@ -311,7 +484,7 @@
   }
 }
 
-/* ---------- passo 2: chi sei */
+/* ---------- chi sei */
 .pr-chi {
   display: grid;
 }
@@ -547,7 +720,52 @@
     padding: 64px 56px 60px;
   }
 }
+@media (min-width: 768px) {
+  .pr-scelte {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+}
 @media (min-width: 1024px) {
+  .pr-passi li > * {
+    min-height: 56px;
+    justify-content: flex-start;
+    padding-left: 28px;
+    font-size: 18px;
+  }
+  .pr-passo-n {
+    font-size: 26px;
+  }
+  .pr-cosa fieldset {
+    padding: 24px 28px 18px;
+  }
+  .pr-cosa fieldset {
+    position: relative;
+  }
+  .pr-cosa legend > * {
+    padding-inline: 0;
+  }
+  .pr-cosa legend > span {
+    position: absolute;
+    top: 44px;
+    right: 30px;
+    margin: 0;
+    font-size: 19px;
+  }
+  .pr-scelta {
+    min-height: 118px;
+    padding: 14px 14px 14px 16px;
+  }
+  .pr-icona {
+    width: 48px;
+    height: 48px;
+  }
+  .pr-scelta-nome {
+    font-size: 20px;
+  }
+  .pr-scelta-nome small {
+    font-size: 16px;
+  }
   .pr-quando {
     grid-template-columns: 60fr 40fr;
     grid-template-rows: auto 1fr auto;

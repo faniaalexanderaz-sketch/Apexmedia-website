@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from "react";
 import { WhatsAppIcon } from "@/components/ui/Icons";
-import { ESIGENZE, MEZZI, esigenzaValida, testoEsigenze, type EsigenzaId, type MezzoId } from "@/data/videocall";
+import { MEZZI, esigenzaValida, esigenzeDaMostrare, testoEsigenze, type EsigenzaId, type MezzoId } from "@/data/videocall";
 import { site } from "@/data/site";
 import {
   giorniLiberi,
@@ -22,18 +22,25 @@ import {
 import { EVENTO_ESIGENZA, type DettaglioEsigenza } from "@/lib/esigenza";
 import { invia, vaiAllaConferma } from "@/lib/pacchetto/invio";
 import { track } from "@/lib/track";
+import { IconaEsigenza } from "./IconeEsigenze";
 import { SenzaScript } from "./SenzaScript";
 import "./prenota.css";
 
 /* =============================================================
    La prenotazione della videochiamata, uguale in home e su /pacchetto-2027.
-   Passo 1: giorno, orario, come sentirci. Passo 2: chi sei. Poi la conferma.
+   In home: 1 di cosa hai bisogno (più scelte, facoltativo), 2 giorno e orario, 3 chi sei, poi la conferma.
+   Sulla landing si parte dal giorno (l'offerta è già scelta) e i bisogni restano nel passo "chi sei".
    Gli orari presi arrivano dal database (GET .../orari) e il server ricontrolla tutto all'invio:
    due persone non possono avere lo stesso orario. La conferma si vede solo se il server ha risposto sì.
    Il mese, il primo giorno libero e gli orari si ricavano sempre dalla data di oggi: niente da aggiornare a mano.
    ============================================================= */
 
-type Passo = "quando" | "chi" | "fatto";
+type Passo = "cosa" | "quando" | "chi" | "fatto";
+const PASSI: { id: Passo; nome: string }[] = [
+  { id: "cosa", nome: "Cosa" },
+  { id: "quando", nome: "Quando" },
+  { id: "chi", nome: "Chi sei" },
+];
 type Campo = "nome" | "telefono" | "attivita";
 type Dati = Record<Campo, string>;
 
@@ -73,12 +80,15 @@ export function Prenota({
   oggi: oggiServer,
   riserva,
   pagina,
+  offerta = true,
 }: {
   /** La data di oggi a Roma quando il server ha scritto la pagina */
   oggi: string;
   /** Primi giorni prenotabili, per il modulo senza JavaScript */
   riserva: Giorno[];
   pagina: "home" | "landing";
+  /** Finché l'offerta è attiva si può scegliere */
+  offerta?: boolean;
 }) {
   const uid = useId();
   const [oggi, setOggi] = useState(oggiServer);
@@ -91,7 +101,7 @@ export function Prenota({
   /** Giorno e ora portati al passo 2: da lì non cambiano da soli, neanche se gli orari si rileggono */
   const [fissato, setFissato] = useState<{ giorno: string; ora: string } | null>(null);
   const [mezzo, setMezzo] = useState<MezzoId>("meet");
-  const [passo, setPasso] = useState<Passo>("quando");
+  const [passo, setPasso] = useState<Passo>(pagina === "home" ? "cosa" : "quando");
   const [dati, setDati] = useState<Dati>({ nome: "", telefono: "", attivita: "" });
   const [esigenze, setEsigenze] = useState<EsigenzaId[]>(pagina === "landing" ? ["offerta"] : []);
   const [nota, setNota] = useState("");
@@ -118,7 +128,7 @@ export function Prenota({
   const liberi = useMemo(() => giorniLiberi(oggi, presi), [oggi, presi]);
   const insieme = useMemo(() => new Set(liberi), [liberi]);
   // Il giorno scelto resta valido finché ha orari liberi; altrimenti si torna al primo giorno libero
-  const fermo = passo === "quando" ? null : fissato;
+  const fermo = passo === "chi" || passo === "fatto" ? fissato : null;
   const giorno = fermo?.giorno ?? (scelto && insieme.has(scelto) ? scelto : (liberi[0] ?? null));
   const g = giorno ? giornoDa(giorno) : null;
   const mese = meseAperto ?? meseDi(giorno ?? oggi);
@@ -127,6 +137,7 @@ export function Prenota({
   const righe = useMemo(() => settimane(mese), [mese]);
   const disponibili = giorno ? orariLiberi(giorno, presi) : [];
   const oraScelta = fermo?.ora ?? (disponibili.includes(ora) ? ora : "");
+  const bisogni = esigenzeDaMostrare(offerta);
   const fraseMezzo = MEZZI.find((m) => m.id === mezzo)!.frase;
   // Un solo giorno del mese si raggiunge con Tab, gli altri con le frecce
   const conTab = giorno && meseDi(giorno) === mese ? giorno : liberi.find((x) => meseDi(x) === mese);
@@ -168,7 +179,8 @@ export function Prenota({
       if (!d) return;
       setEsigenze(d.esigenze.filter(esigenzaValida));
       if (d.nota !== undefined) setNota(d.nota);
-      setPasso((p) => (p === "fatto" ? "quando" : p));
+      // Dal test si va dritti al giorno; da un servizio si vede la voce già scelta e se ne possono aggiungere altre
+      setPasso(d.nota ? "quando" : "cosa");
     };
     window.addEventListener(EVENTO_ESIGENZA, segna);
     return () => window.removeEventListener(EVENTO_ESIGENZA, segna);
@@ -229,6 +241,8 @@ export function Prenota({
     vaiA(dove[e.key]());
   };
 
+  const segnaBisogno = (id: EsigenzaId, si: boolean) => setEsigenze((v) => (si ? [...v, id] : v.filter((y) => y !== id)));
+
   const scegliGiorno = (id: string) => {
     setVerso("");
     setScelto(id);
@@ -281,6 +295,15 @@ export function Prenota({
     setFissato({ giorno, ora: oraScelta });
     setPasso("chi");
     if (pagina === "landing") track("inizio_prenotazione", { tipo: "videocall" });
+  };
+
+  /** Indietro o avanti fra i passi già visti, dalle linguette in alto. Quello che hai scelto resta. */
+  const vai = (dove: "cosa" | "quando") => {
+    if (dove === "quando" && passo === "chi") return cambia();
+    spostaFuoco.current = true;
+    setGuasto("");
+    if (passo === "cosa") track("esigenze_scelte", { scelte: esigenze.join(",") || "nessuna" });
+    setPasso(dove);
   };
 
   const cambia = () => {
@@ -445,6 +468,70 @@ export function Prenota({
         <SenzaScript giorni={riserva} pagina={pagina} />
       </noscript>
 
+      {pagina === "home" && passo !== "fatto" && (
+        <ol className="pr-passi" aria-label="Passaggi della prenotazione">
+          {PASSI.map((x, i) => {
+            const ora = PASSI.findIndex((y) => y.id === passo);
+            const dentro = (
+              <>
+                <span className="pr-passo-n">{i + 1}</span> {x.nome}
+              </>
+            );
+            return (
+              <li key={x.id} data-stato={i === ora ? "ora" : i < ora ? "fatto" : undefined}>
+                {i < ora ? (
+                  <button type="button" onClick={() => vai(x.id as "cosa" | "quando")}>
+                    {dentro}
+                  </button>
+                ) : (
+                  <span aria-current={i === ora ? "step" : undefined}>{dentro}</span>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      )}
+
+      {passo === "cosa" && (
+        <div className="pr-cosa">
+          <fieldset>
+            <legend>
+              <h3 ref={titolo} tabIndex={-1} className="pr-mese">
+                Di cosa hai bisogno?
+              </h3>
+              <span>Scegli anche più cose insieme.</span>
+            </legend>
+            <div className="pr-scelte">
+              {bisogni.map((x) => (
+                <label key={x.id} data-cosa={x.id}>
+                  <input type="checkbox" checked={esigenze.includes(x.id)} onChange={(e) => segnaBisogno(x.id, e.target.checked)} />
+                  <span className="pr-scelta">
+                    <IconaEsigenza id={x.id} />
+                    <span className="pr-spunta" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 26 26">
+                        <path d="M4 13.5 10.5 20 22 6.500" fill="none" stroke="currentColor" strokeWidth="5" />
+                      </svg>
+                    </span>
+                    <span className="pr-scelta-nome">
+                      {x.testo}
+                      {x.sotto && <small>{x.sotto}</small>}
+                    </span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div className="pr-barra" data-pronta="true">
+            <p className="pr-frase" aria-live="polite">
+              {esigenze.length ? `${esigenze.length === 1 ? "Una scelta" : `${esigenze.length} scelte`}` : "Gratis, 20 minuti"}
+            </p>
+            <button type="button" onClick={() => vai("quando")} className="pr-tasto">
+              Scegli il giorno
+            </button>
+          </div>
+        </div>
+      )}
+
       {passo === "quando" && (
         <div className="pr-quando">
           {avviso && (
@@ -588,23 +675,25 @@ export function Prenota({
               {campo("telefono", "Telefono", { type: "tel", inputMode: "tel", autoComplete: "tel", maxLength: 30 })}
               {campo("attivita", "Nome della tua attività", { autoComplete: "organization", maxLength: 120 })}
             </div>
-            <fieldset className="pr-esigenze">
-              <legend>
-                Di cosa hai bisogno? <span>Facoltativo, anche più di una risposta</span>
-              </legend>
-              <div>
-                {ESIGENZE.map((x) => (
-                  <label key={x.id}>
-                    <input
-                      type="checkbox"
-                      checked={esigenze.includes(x.id)}
-                      onChange={(e) => setEsigenze((v) => (e.target.checked ? [...v, x.id] : v.filter((y) => y !== x.id)))}
-                    />
-                    <span>{x.testo}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
+            {pagina === "landing" && (
+              <fieldset className="pr-esigenze">
+                <legend>
+                  Di cosa hai bisogno? <span>Facoltativo, anche più di una risposta</span>
+                </legend>
+                <div>
+                  {bisogni.map((x) => (
+                    <label key={x.id}>
+                      <input
+                        type="checkbox"
+                        checked={esigenze.includes(x.id)}
+                        onChange={(e) => segnaBisogno(x.id, e.target.checked)}
+                      />
+                      <span>{x.testo}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )}
             {/* Campo per i robot: chi usa il sito non lo vede e non lo raggiunge */}
             <div className="pr-miele" aria-hidden="true">
               <label>
@@ -653,6 +742,7 @@ export function Prenota({
                 </span>
               </p>
               <p className="pr-come">{maiuscola(fraseMezzo)}, 20 minuti</p>
+              {pagina === "home" && esigenze.length > 0 && <p className="pr-per">Parliamo di: {testoEsigenze(esigenze)}</p>}
               <button type="button" onClick={cambia} className="pr-cambia">
                 Cambia<span className="sr-only"> giorno, orario o modo di sentirci</span>
               </button>

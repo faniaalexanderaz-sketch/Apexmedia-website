@@ -57,13 +57,13 @@ export function Logo({ className = "", onDark = false, href = "/" }: Props) {
   return (
     <Link
       href={href}
-      aria-label="Apex Media, vai all’inizio"
+      aria-label="Apex Media Performance Agency, vai all’inizio"
       className={`inline-flex items-center gap-3 ${onDark ? "text-paper" : "text-ink"} ${className}`}
     >
       <ApexLogoMark className="h-[30px] w-auto sm:h-[34px]" />
       <span className="logo-scritta flex flex-col leading-none">
         <span className="whitespace-nowrap text-[15px] font-semibold tracking-[0.2em] sm:text-[17px]">APEX MEDIA</span>
-        <span className="mt-1.5 hidden text-[7.5px] font-medium tracking-[0.26em] opacity-70 sm:block">
+        <span className="mt-1.5 whitespace-nowrap text-[8.5px] font-semibold tracking-[0.155em] sm:text-[9.5px] sm:tracking-[0.17em]">
           PERFORMANCE AGENCY
         </span>
       </span>

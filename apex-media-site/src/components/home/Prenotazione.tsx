@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { Prenota } from "@/components/prenota/Prenota";
@@ -7,17 +8,25 @@ import { Visto } from "./Visto";
 
 /** La sezione più importante della home: tutti i tasti "Prenota la videochiamata" portano qui. */
 export async function Prenotazione() {
-  const { oggi, giorni } = await statoOfferta();
+  const { oggi, giorni, attiva } = await statoOfferta();
   return (
-    <section id="videochiamata" className="sez su-nero bg-ink text-carta" data-section="videochiamata" aria-labelledby="prenota-titolo">
+    <section id="videochiamata" className="pz-sez su-nero" data-section="videochiamata" aria-labelledby="prenota-titolo">
       <div className="pz">
-        <Visto className="pz-testa" soglia={0.5}>
-          <h2 id="prenota-titolo" className="h-display titolo">
-            Scegli <span className="hl">quando</span> ci sentiamo.
+        <Visto className="pz-testa" soglia={0.4}>
+          <h2 id="prenota-titolo" className="h-display">
+            <span>Prenota la </span>
+            <span>
+              <span className="hl">videochiamata</span>{" "}
+            </span>
+            <span>
+              di 20 minuti <span>con noi</span>
+            </span>
           </h2>
-          <p>Videochiamata gratuita di 20 minuti con Alex o Federico. Guardiamo insieme la tua attività e ti diciamo cosa faremmo e quanto costa.</p>
+          <p>Capiamo le tue esigenze, guardiamo insieme la tua attività e ti diciamo cosa faremmo e quanto costa. È gratis.</p>
+          {/* La persona è illustrativa: niente nome, niente frasi. Lo schermo è scritto da noi */}
+          <Image src="/prenota/persona.webp" width={820} height={1152} alt="" sizes="(min-width: 1024px) 400px, 190px" className="pz-persona" />
         </Visto>
-        <Prenota oggi={oggi} riserva={giorni} pagina="home" />
+        <Prenota oggi={oggi} riserva={giorni} pagina="home" offerta={attiva} />
       </div>
       <Container>
         <p className="pz-altro">

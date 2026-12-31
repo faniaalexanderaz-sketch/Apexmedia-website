@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -62,9 +63,11 @@ export function Test() {
   const titolo = { id: "test-title", ref: titoloRef, tabIndex: -1 };
 
   return (
-    <section id="test" className="sez su-nero bg-ink text-carta" data-section="test" aria-labelledby="test-title">
+    <section id="test" className="ts-sez" data-section="test" data-aperto={passo >= 0 || undefined} aria-labelledby="test-title">
       <Container>
         <div className="ts">
+          {/* La persona è illustrativa */}
+          {passo < 0 && <Image src="/pacchetto-2027/persone/incredula.webp" width={1100} height={1311} alt="" sizes="(min-width: 1024px) 340px, 170px" className="ts-persona" />}
           {passo >= 0 && (
             <div className="ts-testa">
               <span>{fine ? "Il tuo risultato" : `Domanda ${passo + 1} di ${DOMANDE.length}`}</span>
@@ -83,8 +86,8 @@ export function Test() {
                 <h2 {...titolo} className="h-display titolo">
                   Quale pacchetto fa per te?
                 </h2>
-                <p className="ts-intro">Cinque domande, un minuto. Alla fine ti diciamo quanto investire: 300, 500, 700 € al mese o solo il sito.</p>
-                <button type="button" onClick={inizia} className="tasto-chiaro">
+                <p className="ts-intro">Cinque domande, un minuto: ti diciamo quale scegliere e quanto costa.</p>
+                <button type="button" onClick={inizia} className="tasto-scuro">
                   Inizia il test
                 </button>
               </>

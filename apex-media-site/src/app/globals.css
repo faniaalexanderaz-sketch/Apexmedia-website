@@ -3,8 +3,8 @@
 /* ---------- Design token ---------- */
 @theme {
   --color-*: initial;
-  /* I colori di Apex Media. Giallo: tasti principali, evidenziatore, riga dell'offerta, cosa è scelto.
-     Blu: solo piccoli accenti. Verde: solo conferme. Rosso: solo errori. */
+  /* I colori di Apex Media, a blocchi pieni come nelle grafiche, mai sfumati. Giallo: tasti principali ed evidenziatore.
+     Blu, lime, prato, arancio e rosa: fondi delle sezioni e dei riquadri. Verde: conferme. Rosso: errori. */
   --color-ink: #0b0c10;
   --color-carta: #f6f1e7;
   --color-surface: #ffffff;
@@ -16,9 +16,10 @@
   --color-paper: #f6f1e7;
   --color-crema: #f6f1e7;
   --color-elettrico: #1f3df5;
-  /* Solo landing /pacchetto-2027 */
   --color-prato: #12b07a;
   --color-arancio: #ff5a1f;
+  --color-lime: #d8f51f;
+  --color-rosa: #ff4a73;
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -54,6 +55,8 @@
   --elettrico: #1f3df5;
   --prato: #12b07a;
   --arancio: #ff5a1f;
+  --lime: #d8f51f;
+  --rosa: #ff4a73;
   /* Menu: alto in cima alla pagina, compatto mentre scorri */
   --nav-alta: 68px;
   --line: color-mix(in srgb, var(--ink) 8%, transparent);
