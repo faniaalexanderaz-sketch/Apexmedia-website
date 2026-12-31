@@ -39,15 +39,15 @@ export function Iscrizione() {
     const f = FORMULE.find((x) => x.id === club.formula)!;
     return (
       <div className="max-w-[40rem]">
-        <p className="occhiello text-vigna">Iscrizione registrata</p>
-        <h2 ref={titolo} tabIndex={-1} className="titolo t-l mt-4 outline-none">
-          Sei nel club, <span className="corsivo">{club.nome.split(" ")[0]}.</span>
+        <h2 ref={titolo} tabIndex={-1} className="titolo t-l outline-none">
+          Sei nel club, {club.nome.split(" ")[0]}
         </h2>
+        <p className="mt-3 font-semibold text-vigna">Iscrizione registrata.</p>
         <p className="lead mt-5">
           {f.nome}, {PREFERENZE.find((p) => p.id === club.preferenza)?.nome.toLowerCase()}. La prima cassa parte a {prossima}. Codice socio{" "}
           <strong className="num text-inchiostro">{club.codice}</strong>.
         </p>
-        <p className="mt-6 rounded-md border border-rosso/40 bg-rosso/5 p-4 text-[0.9375rem]">
+        <p className="mt-6 border border-inchiostro bg-carta-2 p-4 text-[0.9375rem]">
           <strong>Demo: nessun abbonamento attivo e nessun addebito.</strong> L&apos;iscrizione resta solo su questo dispositivo.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
@@ -87,7 +87,7 @@ export function Iscrizione() {
               <label key={f.id} className="pillola">
                 <input type="radio" name="formula" checked={formula === f.id} onChange={() => setFormula(f.id)} />
                 <span className="!grid !items-start gap-1 !py-4">
-                  <strong className="font-[family-name:var(--f-titolo)] text-[1.25rem] font-medium">{f.nome}</strong>
+                  <strong className="text-[1.125rem] font-semibold">{f.nome}</strong>
                   <em className="num not-italic">{euro(f.prezzo)} a trimestre</em>
                   <small className="text-[0.875rem] text-inchiostro-2">{f.testo}</small>
                 </span>

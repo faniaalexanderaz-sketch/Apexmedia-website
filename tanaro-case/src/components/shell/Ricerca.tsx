@@ -24,7 +24,7 @@ export function Ricerca() {
       {ricerca && (
         <div className="fixed inset-0 z-[85] flex items-start justify-center p-3 pt-[10vh]">
           <motion.div className="absolute inset-0 bg-carbone/35" onClick={chiudi} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} />
-          <motion.div ref={ref} role="dialog" aria-modal="true" aria-label="Cerca" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }} className="relative w-full max-w-[620px] overflow-hidden rounded-[var(--radius-l)] bg-carta shadow-[var(--ombra-l)]">
+          <motion.div ref={ref} role="dialog" aria-modal="true" aria-label="Cerca" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }} className="relative w-full max-w-[620px] overflow-hidden rounded-[var(--radius-l)] bg-bianco shadow-[var(--ombra-l)]">
             <Corpo onChiudi={chiudi} />
           </motion.div>
         </div>
@@ -103,9 +103,9 @@ function Corpo({ onChiudi }: { onChiudi: () => void }) {
                 aria-selected={i === sel}
                 onMouseEnter={() => setSel(i)}
                 onClick={() => apri(r)}
-                className={`flex min-h-11 w-full items-center gap-3 rounded-[var(--radius-s)] px-3 text-left ${i === sel ? "bg-petrolio-velo" : ""}`}
+                className={`flex min-h-11 w-full items-center gap-3 rounded-[var(--radius-s)] px-3 text-left ${i === sel ? "bg-cobalto-velo" : ""}`}
               >
-                <I size={16} className="shrink-0 text-petrolio" aria-hidden />
+                <I size={16} className="shrink-0 text-cobalto" aria-hidden />
                 <span className={`min-w-0 flex-1 truncate ${r.tipo === "immobile" ? "indirizzo" : "font-medium"}`}>{r.titolo}</span>
                 <span className="num hidden truncate text-sm text-carbone-3 sm:block">{r.dettaglio}</span>
                 {i === sel && <CornerDownLeft size={14} className="text-carbone-3" aria-hidden />}

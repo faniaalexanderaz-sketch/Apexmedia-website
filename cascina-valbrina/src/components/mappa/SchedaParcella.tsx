@@ -19,8 +19,8 @@ export function SchedaParcella({ id, onPrecedente, onSuccessiva }: { id: string;
   return (
     <div key={id} className="scheda-entra p-6 lg:p-8">
       <div className="flex items-center justify-between">
-        <p className="occhiello text-rosso">
-          Parcella <span className="num">{numero}</span> di 8
+        <p className="num text-[0.875rem] font-medium text-inchiostro-2">
+          Vigna {numero} di 8
         </p>
         <div className="flex gap-1">
           <button type="button" className="btn-icona" onClick={onPrecedente} aria-label="Parcella precedente">
@@ -32,7 +32,7 @@ export function SchedaParcella({ id, onPrecedente, onSuccessiva }: { id: string;
         </div>
       </div>
       <h3 className="titolo t-l mt-4">{p.nome}</h3>
-      {p.detto && <p className="matita mt-1">in cascina la chiamano {p.detto}</p>}
+      {p.detto && <p className="matita mt-1">In cascina la chiamano {p.detto}.</p>}
 
       <dl className="mt-6 grid grid-cols-2 gap-x-5 gap-y-4 border-t border-[var(--linea)] pt-5 text-[0.9375rem]">
         {[
@@ -56,18 +56,18 @@ export function SchedaParcella({ id, onPrecedente, onSuccessiva }: { id: string;
       <p className="matita mt-5 border-l border-[var(--linea-forte)] pl-4">{p.nota}</p>
 
       <div className="mt-7 flex gap-5 border-t border-[var(--linea)] pt-6">
-        <div ref={bottiglia} className="ruota w-16 flex-none">
-          <Bottiglia vino={v} id={`scheda-${id}`} className="h-44 w-auto" />
+        <div ref={bottiglia} className="h-48 flex-none">
+          <Bottiglia vino={v} decorativa />
         </div>
         <div className="min-w-0">
-          <p className="occhiello text-inchiostro-2">Il vino che ne nasce</p>
-          <p className="titolo t-m mt-2">
+          <p className="text-[0.875rem] text-inchiostro-2">Il vino che ne nasce</p>
+          <p className="titolo t-m mt-1">
             {v.breve} <span className="annata">{v.annata}</span>
           </p>
           <p className="mt-1 text-[0.9375rem] text-inchiostro-2">{v.riga}</p>
           <p className="num mt-3 text-[1.125rem] font-medium">{euro(v.prezzo)}</p>
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <button type="button" className="btn btn-rosso btn-piccolo" onClick={() => aggiungiBottiglia(v.slug, bottiglia.current?.querySelector("svg"))}>
+            <button type="button" className="btn btn-rosso btn-piccolo" onClick={() => aggiungiBottiglia(v.slug, bottiglia.current?.querySelector(".bottiglia"))}>
               <Plus size={16} weight="light" aria-hidden /> Aggiungi al carrello
             </button>
             <Link href={`/vini/${v.slug}`} className="link inline-flex min-h-11 items-center text-[0.9375rem]">

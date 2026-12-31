@@ -8,37 +8,33 @@ export const contentType = "image/png";
 
 export default async function Immagine() {
   const cartella = join(process.cwd(), "src/lib/og");
-  const [regolare, corsivo, foto] = await Promise.all([
-    readFile(join(cartella, "InstrumentSerif-Regular.ttf")),
-    readFile(join(cartella, "InstrumentSerif-Italic.ttf")),
-    readFile(join(cartella, "foto.jpg")),
+  const [leggero, medio, oggetto] = await Promise.all([
+    readFile(join(cartella, "HankenGrotesk-300.ttf")),
+    readFile(join(cartella, "HankenGrotesk-500.ttf")),
+    readFile(join(cartella, "oggetto.jpg")),
   ]);
-  const src = `data:image/jpeg;base64,${foto.toString("base64")}`;
   return new ImageResponse(
     (
-      <div style={{ display: "flex", width: "100%", height: "100%", background: "#F4F1EC", color: "#1B1B1A", fontFamily: "Serif" }}>
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1, padding: "56px 64px" }}>
-          <div style={{ display: "flex", alignItems: "flex-end", fontSize: 44 }}>
-            Netto
-            <div style={{ width: 9, height: 9, borderRadius: 9, background: "#5B6B4F", marginLeft: 4, marginBottom: 9 }} />
+      <div style={{ display: "flex", width: "100%", height: "100%", background: "#E9EBEA", color: "#1C1D1F", fontFamily: "Hanken" }}>
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 580, padding: "56px 0 56px 64px" }}>
+          <span style={{ fontSize: 40, fontWeight: 500, letterSpacing: -1.5 }}>Netto Barberia</span>
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 78, fontWeight: 300, lineHeight: 1.02, letterSpacing: -3 }}>
+            <span>Barbiere su</span>
+            <span>appuntamento.</span>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", fontSize: 112, lineHeight: 0.9, letterSpacing: -3 }}>
-            <span>Tagli netti,</span>
-            <span style={{ fontStyle: "italic" }}>mani calme.</span>
-          </div>
-          <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, borderTop: "1px solid rgba(27,27,26,0.2)", paddingTop: 18 }}>
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 28, lineHeight: 1.4 }}>
             <span>Corso Roma 88, Alessandria</span>
-            <span style={{ fontStyle: "italic" }}>solo su appuntamento</span>
+            <span>Taglio 25 €, taglio e barba 38 €</span>
           </div>
         </div>
-        <img src={src} width={520} height={630} alt="" style={{ objectFit: "cover" }} />
+        <img src={`data:image/jpeg;base64,${oggetto.toString("base64")}`} width={620} height={630} alt="" />
       </div>
     ),
     {
       ...size,
       fonts: [
-        { name: "Serif", data: regolare, style: "normal", weight: 400 },
-        { name: "Serif", data: corsivo, style: "italic", weight: 400 },
+        { name: "Hanken", data: leggero, style: "normal", weight: 300 },
+        { name: "Hanken", data: medio, style: "normal", weight: 500 },
       ],
     },
   );

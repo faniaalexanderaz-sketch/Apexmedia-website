@@ -1,8 +1,8 @@
-// Officina Bormida: attività INVENTATA per il portfolio Apex Media.
+// Officina Morandini: attività INVENTATA per il portfolio Apex Media.
 // Per riadattare il sito a un cliente vero si cambiano solo i file in src/data/.
 
 export const OFFICINA = {
-  nome: "Officina Bormida",
+  nome: "Officina Morandini",
   sottotitolo: "Meccanica e gomme",
   dal: 1962,
   indirizzo: "Via dei Carradori 14",
@@ -13,9 +13,9 @@ export const OFFICINA = {
   telefono: "0131 000 462",
   telefonoHref: "tel:+390131000462",
   whatsapp: "393330000462", // numero finto, solo per la demo
-  email: "officina@bormida.demo",
+  email: "info@officinamorandini.example",
   geo: { lat: 44.8957, lng: 8.6213 },
-  sito: process.env.NEXT_PUBLIC_SITE_URL ?? "https://officina-bormida.vercel.app",
+  sito: process.env.NEXT_PUBLIC_SITE_URL ?? "https://officina-morandini.vercel.app",
 };
 
 /** Orari per giorno della settimana (0 = domenica). Una o due fasce. */
@@ -68,7 +68,7 @@ export const STORIA = [
   {
     anno: "1962",
     titolo: "Carlo apre il box",
-    testo: "Due ponti a pedale e una fossa in Via dei Carradori. Carlo Ferraris ripara Seicento e camion dell'ortofrutta.",
+    testo: "Due ponti a pedale e una fossa in Via dei Carradori. Carlo Morandini ripara Seicento e camion dell'ortofrutta.",
   },
   {
     anno: "1991",
@@ -83,9 +83,9 @@ export const STORIA = [
 ];
 
 export const SQUADRA = [
-  { nome: "Luca Ferraris", ruolo: "Capo officina, diagnosi" },
-  { nome: "Giulia Ferraris", ruolo: "Accettazione e preventivi" },
-  { nome: "Piero Ferraris", ruolo: "Gomme e convergenza" },
+  { nome: "Luca Morandini", ruolo: "Capo officina, diagnosi" },
+  { nome: "Giulia Morandini", ruolo: "Accettazione e preventivi" },
+  { nome: "Piero Morandini", ruolo: "Gomme e convergenza" },
   { nome: "Samir El Idrissi", ruolo: "Meccanico" },
 ];
 
@@ -164,4 +164,32 @@ export const SEZIONI = [
   { id: "metodo", tav: "04", nome: "Come lavoriamo" },
   { id: "officina", tav: "05", nome: "L'officina" },
   { id: "info", tav: "06", nome: "Orari e dove" },
+];
+
+/** Le quattro stazioni da cui passa ogni auto, nell'ordine vero. */
+export const STAZIONI = [
+  {
+    nome: "Accettazione",
+    tempo: "10 min",
+    chi: "Giulia",
+    testo: "Segniamo con te chilometri, carburante e graffi, davanti all'auto. Ti lasciamo il foglio con il numero di pratica.",
+  },
+  {
+    nome: "Diagnosi",
+    tempo: "30–60 min",
+    chi: "Luca",
+    testo: "Sul ponte, con il tester e con le mani. Quello che troviamo lo fotografiamo e lo misuriamo.",
+  },
+  {
+    nome: "Approvazione del preventivo",
+    tempo: "quando decidi tu",
+    chi: "Tu",
+    testo: "Ti scriviamo voce per voce cosa serve e quanto costa. Approvi dal telefono, una voce alla volta. Senza il tuo sì non si tocca niente.",
+  },
+  {
+    nome: "Consegna",
+    tempo: "15 min",
+    chi: "Giulia",
+    testo: "Ti spieghiamo cosa abbiamo fatto e ti ridiamo i pezzi vecchi, se li vuoi. Paghi solo quello che hai approvato.",
+  },
 ];

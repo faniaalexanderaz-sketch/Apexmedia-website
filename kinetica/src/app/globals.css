@@ -262,6 +262,20 @@ body {
   stroke-linecap: round;
 }
 
+.linee-hero [data-linea] {
+  animation: linea-entra 1.3s var(--ease-scatto) both;
+  --lung: 1;
+}
+.linee-hero [data-linea]:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.linee-hero [data-linea]:nth-child(3) {
+  animation-delay: 0.22s;
+}
+.linee-hero [data-linea]:nth-child(4) {
+  animation-delay: 0.32s;
+}
+
 /* ============ Badge Apex ============ */
 .badge-apex {
   position: fixed;
@@ -389,186 +403,6 @@ body {
     animation: entra-su 0.26s var(--ease-scatto);
   }
 }
-
-/* ============ Sito: righe dei titoli ============ */
-.riga {
-  display: block;
-  clip-path: inset(-0.2em -100vw 0 -100vw);
-  padding-bottom: 0.06em;
-  margin-bottom: -0.06em;
-}
-.riga-dentro {
-  display: block;
-}
-.riga-subito {
-  animation: riga-sale 0.95s var(--ease-scatto) both;
-}
-@keyframes riga-sale {
-  from {
-    transform: translateY(105%);
-  }
-}
-.fermo [data-linea] {
-  stroke-dashoffset: 0 !important;
-}
-.linee-hero [data-linea] {
-  animation: linea-entra 1.3s var(--ease-scatto) both;
-  --lung: 1;
-}
-.linee-hero [data-linea]:nth-child(2) {
-  animation-delay: 0.12s;
-}
-.linee-hero [data-linea]:nth-child(3) {
-  animation-delay: 0.22s;
-}
-.linee-hero [data-linea]:nth-child(4) {
-  animation-delay: 0.32s;
-}
-.sale {
-  animation: entra-su 0.8s var(--ease-scatto) both;
-}
-
-/* ============ Sito: metodo ============ */
-.metodo-passi {
-  display: grid;
-  gap: 4.5rem;
-  padding: 3rem 0 5rem;
-}
-.metodo-passo {
-  display: grid;
-  gap: 2rem;
-}
-.metodo-img {
-  aspect-ratio: 4 / 3;
-}
-.metodo-linee,
-.metodo-indice {
-  display: none !important;
-}
-.metodo-attivo .metodo-indice {
-  display: grid !important;
-}
-@media (min-width: 1024px) {
-  .metodo-passo {
-    grid-template-columns: 1.25fr 1fr;
-    align-items: center;
-    gap: 4rem;
-  }
-  .metodo-img {
-    aspect-ratio: 4 / 5;
-    max-height: 70vh;
-  }
-  .metodo-attivo .metodo-scena {
-    position: relative;
-    height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
-    overflow: hidden;
-  }
-  .metodo-attivo .metodo-testa {
-    display: grid;
-    grid-template-columns: 1.25fr 1fr;
-    column-gap: 4rem;
-    align-items: end;
-    padding-top: 5.5rem;
-  }
-  .metodo-attivo .metodo-testa h2 {
-    grid-column: 1;
-  }
-  .metodo-attivo .metodo-indice {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: end;
-    margin-top: 0;
-  }
-  .metodo-attivo .metodo-passi {
-    position: relative;
-    padding: 0;
-  }
-  .metodo-attivo .metodo-passo {
-    position: absolute;
-    inset: 2rem 0 3.5rem;
-  }
-  .metodo-attivo .metodo-img {
-    height: 100%;
-    max-height: none;
-    aspect-ratio: auto;
-  }
-  .metodo-attivo .metodo-linee {
-    display: block;
-    position: absolute;
-    right: 34%;
-    bottom: 4%;
-    width: 22%;
-    z-index: 2;
-  }
-  .metodo-barra-wrap {
-    position: absolute;
-    left: 0;
-    top: 10rem;
-    bottom: 3.5rem;
-    width: 3px;
-    background: var(--color-linea);
-    display: none;
-  }
-  .metodo-attivo .metodo-barra-wrap {
-    display: block;
-    left: 16px;
-  }
-  .metodo-barra {
-    display: block;
-    height: 100%;
-    width: 100%;
-    background: var(--color-arancio);
-    transform-origin: top;
-    transform: scaleY(0);
-  }
-}
-
-/* ============ Sito: cartellini dei prezzi ============ */
-.cartellino-wrap {
-  position: relative;
-  padding-top: 34px;
-}
-.cartellino-cordino {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 2px;
-  height: 52px;
-  background: var(--color-cipria);
-  opacity: 0.75;
-}
-.cartellino {
-  position: relative;
-  padding: 1.6rem 1.5rem 1.6rem;
-  border-radius: 14px 14px var(--radius-m) var(--radius-m);
-  clip-path: polygon(16% 0, 84% 0, 100% 9%, 100% 100%, 0 100%, 0 9%);
-  transform: rotate(var(--giro, 0deg));
-  transform-origin: 50% 0;
-  transition: transform 0.4s var(--ease-scatto);
-}
-.cartellino-wrap:hover .cartellino {
-  transform: rotate(0deg);
-}
-.cartellino-foro {
-  position: absolute;
-  left: 50%;
-  top: 16px;
-  width: 16px;
-  height: 16px;
-  margin-left: -8px;
-  border-radius: 99px;
-  background: var(--color-cobalto);
-  box-shadow: inset 0 0 0 3px rgb(22 24 29 / 0.12);
-}
-@media (prefers-reduced-motion: reduce) {
-  .cartellino {
-    transform: none;
-  }
-}
-
 }
 
 /* ============ Gestionale: impaginazione ============ */

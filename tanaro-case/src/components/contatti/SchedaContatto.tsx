@@ -54,7 +54,7 @@ export function SchedaContatto({ id }: { id: string }) {
         <div className="flex items-start gap-3">
           <AvatarContatto nome={c.nome} cognome={c.cognome} size={48} />
           <div className="min-w-0 flex-1">
-            <h2 className="serif text-[1.7rem] leading-tight">{nomeCompleto(c)}</h2>
+            <h2 className="display text-[1.7rem] leading-tight">{nomeCompleto(c)}</h2>
             <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-sm text-carbone-2">
               <span className="font-semibold text-carbone">{TIPO_NOME[c.tipo]}</span>·<span>da {c.fonte}</span>·<span>dal {dataBreve(c.creatoIl.slice(0, 10))}</span>
             </p>
@@ -62,7 +62,7 @@ export function SchedaContatto({ id }: { id: string }) {
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           <a className="btn btn-linea btn-s" href={`tel:${c.telefono.replace(/\s/g, "")}`} onClick={() => addActivity({ contattoId: c.id, tipo: "chiamata", testo: "Chiamata in uscita.", agenteId: agenteUI })}><Phone size={15} /> <span className="num">{c.telefono}</span></a>
-          <a className="btn btn-linea btn-s" href={linkWa(c.telefono, `Buongiorno ${c.nome}, sono ${getAgent(d, agenteUI).nome} di Tanaro Case.`)} target="_blank" rel="noopener"><MessageCircle size={15} /> WhatsApp</a>
+          <a className="btn btn-linea btn-s" href={linkWa(c.telefono, `Buongiorno ${c.nome}, sono ${getAgent(d, agenteUI).nome} di Immobiliare Bellingeri.`)} target="_blank" rel="noopener"><MessageCircle size={15} /> WhatsApp</a>
           {c.email && <a className="btn btn-linea btn-s" href={`mailto:${c.email}`}><Mail size={15} /> Email</a>}
         </div>
         <div className="mt-4 grid grid-cols-2 gap-3">
@@ -96,7 +96,7 @@ export function SchedaContatto({ id }: { id: string }) {
             </p>
             <div className="flex gap-2">
               {c.prossimaAzione && <button className="btn btn-linea btn-s" onClick={() => { completeNextAction(c.id, agenteUI); setAzione({ testo: "", data: oggi() }); toastAnnulla("Azione segnata come fatta"); }}><Check size={15} /> Fatto</button>}
-              <button className="btn btn-pieno btn-s" disabled={!azione.testo.trim()} onClick={() => { setNextAction(c.id, azione.testo.trim(), azione.data); toastAnnulla(`Prossima azione: ${relativo(azione.data)}`); }}>Salva azione</button>
+              <button className="btn btn-linea btn-s" disabled={!azione.testo.trim()} onClick={() => { setNextAction(c.id, azione.testo.trim(), azione.data); toastAnnulla(`Prossima azione: ${relativo(azione.data)}`); }}>Salva azione</button>
             </div>
           </div>
         </div>
@@ -145,7 +145,7 @@ export function SchedaContatto({ id }: { id: string }) {
           <Segmenti<TipoAttivita> etichetta="Tipo di attività" piccolo valore={nota.tipo} onCambia={(t) => setNota({ ...nota, tipo: t })} opzioni={(["chiamata", "email", "whatsapp", "nota"] as TipoAttivita[]).map((t) => ({ valore: t, label: ATTIVITA[t].nome }))} />
           <div className="mt-2 flex gap-2">
             <input className="campo" value={nota.testo} onChange={(e) => setNota({ ...nota, testo: e.target.value })} placeholder="Com'è andata?" aria-label="Descrizione dell'attività" />
-            <button className="btn btn-pieno" disabled={!nota.testo.trim()}><Plus size={16} /> Aggiungi</button>
+            <button className="btn btn-linea" disabled={!nota.testo.trim()}><Plus size={16} /> Aggiungi</button>
           </div>
         </form>
         <ol className="relative space-y-4 before:absolute before:bottom-2 before:left-[15px] before:top-2 before:w-px before:bg-linea">
@@ -155,11 +155,11 @@ export function SchedaContatto({ id }: { id: string }) {
             const futuro = a.data.slice(0, 10) > oggi();
             return (
               <li key={a.id} className="relative flex gap-3">
-                <span className={`relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full ring-4 ring-carta ${a.tipo === "proposta" ? "bg-albicocca-velo text-carbone" : a.tipo === "visita" ? "bg-petrolio-velo text-petrolio" : "bg-pietra text-carbone-2"}`}><I size={15} aria-hidden /></span>
+                <span className={`relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full ring-4 ring-bianco ${a.tipo === "proposta" ? "bg-cobalto-velo text-cobalto-scuro" : a.tipo === "visita" ? "bg-cobalto-velo text-cobalto" : "bg-nebbia text-carbone-2"}`}><I size={15} aria-hidden /></span>
                 <div className="min-w-0 flex-1 pt-1">
-                  <p className="text-[0.82rem] text-carbone-3"><span className="font-semibold text-carbone-2">{ATTIVITA[a.tipo].nome}</span> · <span className="num">{relativo(a.data.slice(0, 10))}, {ora(a.data)}</span>{futuro && " · in programma"} · {getAgent(d, a.agenteId).nome}</p>
-                  <p className="mt-0.5 text-[0.93rem]">{a.testo}</p>
-                  {imm && <button className="mt-0.5 text-sm font-semibold text-petrolio underline decoration-petrolio/30 underline-offset-2 hover:decoration-petrolio" onClick={() => apriImmobile(imm.id)}>{imm.indirizzo}</button>}
+                  <p className="text-[0.875rem] text-carbone-3"><span className="font-semibold text-carbone-2">{ATTIVITA[a.tipo].nome}</span> · <span className="num">{relativo(a.data.slice(0, 10))}, {ora(a.data)}</span>{futuro && " · in programma"} · {getAgent(d, a.agenteId).nome}</p>
+                  <p className="mt-0.5 text-sm">{a.testo}</p>
+                  {imm && <button className="mt-0.5 text-sm font-semibold text-cobalto underline decoration-cobalto/30 underline-offset-2 hover:decoration-cobalto" onClick={() => apriImmobile(imm.id)}>{imm.indirizzo}</button>}
                 </div>
               </li>
             );
@@ -172,7 +172,7 @@ export function SchedaContatto({ id }: { id: string }) {
           <ul className="grid gap-2 sm:grid-cols-2">
             {c.documenti.map((x) => (
               <li key={x.id} className="flex items-center gap-3 rounded-[var(--radius-s)] border border-linea bg-white px-3 py-2">
-                {x.tipo === "pdf" ? <FileText size={18} className="text-petrolio" aria-hidden /> : <FileImage size={18} className="text-petrolio" aria-hidden />}
+                {x.tipo === "pdf" ? <FileText size={18} className="text-cobalto" aria-hidden /> : <FileImage size={18} className="text-cobalto" aria-hidden />}
                 <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{x.nome}</span><span className="num text-xs text-carbone-3">{x.peso} · {dataBreve(x.caricatoIl)}</span></span>
               </li>
             ))}
@@ -180,7 +180,7 @@ export function SchedaContatto({ id }: { id: string }) {
         ) : <p className="text-sm text-carbone-2">Nessun documento. Per i venditori servono visura, APE e planimetria catastale prima di pubblicare.</p>}
       </Sezione>
 
-      {c.note && <Sezione titolo="Note"><p className="text-[0.93rem] text-carbone-2">{c.note}</p></Sezione>}
+      {c.note && <Sezione titolo="Note"><p className="text-sm text-carbone-2">{c.note}</p></Sezione>}
 
       <section className="border-t border-linea px-5 py-5">
         <button className="btn btn-vuoto btn-s text-no-testo hover:bg-no-velo" onClick={() => setElimina(true)}><Trash2 size={15} /> Elimina contatto</button>

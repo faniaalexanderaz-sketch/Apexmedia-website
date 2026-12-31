@@ -2,12 +2,12 @@
 // Attività inventata per il portfolio di Apex Media.
 
 export const FARMACIA = {
-  nome: "Farmacia San Rocco",
+  nome: "Farmacia Bovone",
   via: "Via San Rocco 18",
   cap: "15121 Alessandria",
   quartiere: "quartiere Pista",
-  telefono: "0131 254 187",
-  email: "banco@farmaciasanrocco.it",
+  telefono: "0131 000 187",
+  email: "banco@farmaciabovone.example",
   dal: 1962,
 };
 
@@ -142,22 +142,22 @@ export const SERVIZI: Servizio[] = [
 
 export const TEAM = [
   {
-    nome: "Dott. Piero Ferraris",
-    ruolo: "Titolare e direttore",
-    foto: "/img/piero.webp",
-    alt: "Piero Ferraris, in camice, mostra l’etichetta di un flacone a una cliente",
-    segue: "Autoanalisi, piani terapeutici e chi prende tanti farmaci insieme.",
-    frase: "Dietro il banco dal 1994. Se prendi tanti farmaci e non ricordi più quale e quando, ti prepara lo schema su un foglio.",
-    quando: "Dal lunedì al sabato, la mattina",
-  },
-  {
     nome: "Dott. Carlo Bovone",
-    ruolo: "Farmacista, telemedicina",
+    ruolo: "Titolare e direttore",
     foto: "/img/carlo.webp",
     alt: "Carlo Bovone, in camice, legge una confezione davanti agli scaffali del magazzino",
     segue: "ECG, holter pressorio e misurazione della pressione.",
     frase: "Quarant’anni di farmacia, gli ultimi dieci con la telemedicina. Quando arriva il referto ti spiega le righe che contano.",
     quando: "Lunedì, martedì e giovedì",
+  },
+  {
+    nome: "Dott. Piero Ferraris",
+    ruolo: "Farmacista, autoanalisi",
+    foto: "/img/piero.webp",
+    alt: "Piero Ferraris, in camice, mostra l’etichetta di un flacone a una cliente",
+    segue: "Autoanalisi, piani terapeutici e chi prende tanti farmaci insieme.",
+    frase: "Dietro il banco dal 1994. Se prendi tanti farmaci e non ricordi più quale e quando, ti prepara lo schema su un foglio.",
+    quando: "Dal lunedì al sabato, la mattina",
   },
   {
     nome: "Dott.ssa Giulia Ravazzi",

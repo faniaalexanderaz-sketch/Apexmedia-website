@@ -18,8 +18,8 @@ export function MotivoPersaFinestra({ aperta, onChiudi, onConferma }: { aperta: 
         <legend className="sr-only">Motivo</legend>
         <div className="grid gap-1.5">
           {MOTIVI_PERSA.map((m) => (
-            <label key={m} className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-[var(--radius-s)] border px-3 ${motivo === m ? "border-petrolio bg-petrolio-velo" : "border-linea bg-white hover:border-linea-forte"}`}>
-              <input type="radio" name="motivo" value={m} checked={motivo === m} onChange={() => { setMotivo(m); setErrore(false); }} className="accent-[var(--color-petrolio)]" data-autofocus={m === MOTIVI_PERSA[0] ? true : undefined} />
+            <label key={m} className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-[var(--radius-s)] border px-3 ${motivo === m ? "border-cobalto bg-cobalto-velo" : "border-linea bg-white hover:border-linea-forte"}`}>
+              <input type="radio" name="motivo" value={m} checked={motivo === m} onChange={() => { setMotivo(m); setErrore(false); }} className="accent-[var(--color-cobalto)]" data-autofocus={m === MOTIVI_PERSA[0] ? true : undefined} />
               {m}
             </label>
           ))}

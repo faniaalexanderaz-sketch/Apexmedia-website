@@ -8,33 +8,35 @@ export const contentType = "image/png";
 
 export default async function Og() {
   const dir = join(process.cwd(), "src/lib/og");
-  const [erode, switzer, foto] = await Promise.all([
-    readFile(join(dir, "Erode-Italic.ttf")),
+  const [marcellus, switzer] = await Promise.all([
+    readFile(join(dir, "Marcellus.ttf")),
     readFile(join(dir, "Switzer.ttf")),
-    readFile(join(process.cwd(), "public/foto/colline.jpg")),
   ]);
-  const src = `data:image/jpeg;base64,${foto.toString("base64")}`;
+  // Barbera pieno, il nome in capitali, in basso la fascia con i sei colori dei vini.
+  const tinte = ["#E7E0CC", "#D9C56A", "#C8503F", "#3B2A3A", "#3A0D15", "#161311"];
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "#F2EBDD", color: "#1C1714" }}>
-        <div style={{ width: 640, display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 56px" }}>
-          <div style={{ fontFamily: "Switzer", fontSize: 20, letterSpacing: 4, textTransform: "uppercase", color: "#5E1A24" }}>Vignale Monferrato · dal 1931</div>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#6B1422", color: "#F4F0E6" }}>
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "60px 64px 44px" }}>
+          <div style={{ fontFamily: "Switzer", fontSize: 24 }}>Vignale Monferrato · dal 1931</div>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontFamily: "Erode", fontSize: 92, lineHeight: 1 }}>Cascina</div>
-            <div style={{ fontFamily: "Erode", fontSize: 92, lineHeight: 1, color: "#5E1A24" }}>Valbrina</div>
-            <div style={{ fontFamily: "Switzer", fontSize: 26, marginTop: 28, lineHeight: 1.35, color: "#4a3f37" }}>
-              Barbera, Grignolino, Dolcetto, Cortese e un metodo classico da 14 ettari in 8 vigne.
-            </div>
+            <div style={{ fontFamily: "Marcellus", fontSize: 128, lineHeight: 1, letterSpacing: 4 }}>CASCINA</div>
+            <div style={{ fontFamily: "Marcellus", fontSize: 128, lineHeight: 1, letterSpacing: 4 }}>VALBRINA</div>
+            <div style={{ fontFamily: "Switzer", fontSize: 30, marginTop: 26, lineHeight: 1.3 }}>Sei vini da otto vigne: si comprano online o si assaggiano in cantina.</div>
           </div>
-          <div style={{ fontFamily: "Switzer", fontSize: 18, color: "#6b5f55" }}>Demo Apex Media · cantina non reale</div>
+          <div style={{ fontFamily: "Switzer", fontSize: 20, opacity: 0.85 }}>Sito dimostrativo Apex Media · cantina non reale</div>
         </div>
-        <img src={src} width={560} height={630} style={{ objectFit: "cover" }} alt="" />
+        <div style={{ display: "flex", height: 44 }}>
+          {tinte.map((t) => (
+            <div key={t} style={{ flex: 1, background: t }} />
+          ))}
+        </div>
       </div>
     ),
     {
       ...size,
       fonts: [
-        { name: "Erode", data: erode, style: "italic", weight: 400 },
+        { name: "Marcellus", data: marcellus, style: "normal", weight: 400 },
         { name: "Switzer", data: switzer, style: "normal", weight: 400 },
       ],
     },

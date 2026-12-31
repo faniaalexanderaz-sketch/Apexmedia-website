@@ -7,10 +7,10 @@ import { numeroPreventivo, righe, totali, type Preventivo } from "./preventivo";
 // Usa gli stessi font del sito (Archivo, IBM Plex Sans, IBM Plex Mono) da /public/font.
 
 const NERO = [0.07, 0.07, 0.07] as const;
-const BLU = [0.12, 0.227, 0.373] as const;
-const GIALLO = [1, 0.769, 0] as const;
-const ROSSO = [0.784, 0.204, 0.122] as const;
-const CARTA = [0.945, 0.933, 0.902] as const;
+const BLU = [0, 0.2, 0.6] as const; // bande della targa
+const GIALLO = [0.898, 0.263, 0.102] as const; // rosso minio del sito (il nome resta per non toccare il resto)
+const ROSSO = [0.659, 0.125, 0.043] as const;
+const CARTA = [1, 1, 1] as const;
 const GRIGIO = [0.42, 0.41, 0.39] as const;
 
 const eur = (n: number) => `${n.toLocaleString("it-IT")} €`;
@@ -70,22 +70,17 @@ export async function creaPdfPreventivo(p: Preventivo) {
     return out;
   };
 
-  // carta e cornice con le tacche della griglia
+  // foglio bianco con una cornice semplice
   pg.drawRectangle({ x: 0, y: 0, width: W, height: H, color: col(CARTA) });
   pg.drawRectangle({ x: M, y: M, width: W - 2 * M, height: H - 2 * M, borderColor: col(NERO), borderWidth: 1.2 });
-  for (let x = M + 10; x < W - M; x += 10) {
-    const lunga = Math.round((x - M) / 10) % 5 === 0;
-    linea(x, H - M, x, H - M - (lunga ? 6 : 3), 0.35);
-    linea(x, M, x, M + (lunga ? 6 : 3), 0.35);
-  }
 
-  // testata: blocco giallo con il nome
+  // testata: blocco rosso con il nome
   const top = H - M;
   pg.drawRectangle({ x: M, y: top - 74, width: 300, height: 74, color: col(GIALLO) });
   linea(M + 300, top, M + 300, top - 74, 1.2);
   linea(M, top - 74, W - M, top - 74, 1.2);
   testo("OFFICINA", M + 14, top - 32, 20, fExp);
-  testo("BORMIDA", M + 14, top - 54, 20, fExp);
+  testo("MORANDINI", M + 14, top - 54, 20, fExp);
   testo(`MECCANICA E GOMME · ALESSANDRIA · DAL ${OFFICINA.dal}`, M + 14, top - 67, 6.5, fCond);
 
   const xr = M + 314;
@@ -94,7 +89,6 @@ export async function creaPdfPreventivo(p: Preventivo) {
   testo(numero, xr + 14, top - 42, 11, fMonoB);
   testo("DATA", xr, top - 60, 7, fMono, GRIGIO);
   testo(dataTesto, xr + 28, top - 60, 10, fMono);
-  destra("MOD. OB-07", W - M - 10, top - 22, 7, fMono, GRIGIO);
 
   // riquadro veicolo
   let y = top - 74;
@@ -182,7 +176,7 @@ export async function creaPdfPreventivo(p: Preventivo) {
     ["DIAGNOSI", "35 € a sintomo, scalati dal conto se la riparazione la fai da noi."],
   ];
   for (const [k, v] of condizioni) {
-    testo(k, M + 10, y - 10, 7, fCond, BLU);
+    testo(k, M + 10, y - 10, 7, fCond, GRIGIO);
     testo(v, M + 80, y - 10, 8.5, fSans);
     y -= 16;
   }
@@ -196,7 +190,7 @@ export async function creaPdfPreventivo(p: Preventivo) {
     testo(k, x + 8, y - 12, 6.5, fCond, GRIGIO);
   }
 
-  // cartiglio in basso, come su una tavola tecnica
+  // piede del foglio: officina, avviso demo, numero
   const hc = 70;
   const yc = M + hc;
   linea(M, yc, W - M, yc, 1.2);
@@ -212,11 +206,9 @@ export async function creaPdfPreventivo(p: Preventivo) {
   testo("DEMO REALIZZATA DA APEX MEDIA", c1 + 10, yc - 18, 7.5, fCond, ROSSO);
   testo("Attività non reale: il preventivo non è stato inviato", c1 + 10, yc - 32, 7.5, fSans);
   testo("a nessuno e non ha valore commerciale.", c1 + 10, yc - 44, 7.5, fSans);
-  testo("infoapex.eu", c1 + 10, yc - 58, 7.5, fMono, BLU);
+  testo("infoapex.eu", c1 + 10, yc - 58, 7.5, fMono, NERO);
   testo("FOGLIO", c2 + 8, yc - 12, 6, fCond, GRIGIO);
   testo("1 / 1", c2 + 8, yc - 27, 10, fMonoB);
-  testo("SCALA", c2 + 66, yc - 12, 6, fCond, GRIGIO);
-  testo("1 : 1", c2 + 66, yc - 27, 10, fMonoB);
   testo("RIF.", c2 + 8, M + 23, 6, fCond, GRIGIO);
   testo(numero, c2 + 8, M + 10, 9, fMonoB);
 

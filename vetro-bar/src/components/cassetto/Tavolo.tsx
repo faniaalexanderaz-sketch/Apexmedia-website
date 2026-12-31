@@ -113,7 +113,7 @@ export function Tavolo({ tipoIniziale }: { tipoIniziale?: Tipo }) {
       {passo === 0 && (
         <fieldset className="passo">
           <legend className="sr-only">Che tavolo vuoi</legend>
-          <h3 className="passo-titolo titolo" ref={titolo} tabIndex={-1}>Che tavolo ti serve?</h3>
+          <h3 className="passo-titolo" ref={titolo} tabIndex={-1}>Che tavolo ti serve?</h3>
           <div className="scelte">
             <label className="scelta scelta-grande">
               <input type="radio" name="tipo" checked={tipo === "aperitivo"} onChange={() => scegliTipo("aperitivo")} />
@@ -133,11 +133,11 @@ export function Tavolo({ tipoIniziale }: { tipoIniziale?: Tipo }) {
 
       {passo === 1 && (
         <div className="passo">
-          <h3 className="passo-titolo titolo" ref={titolo} tabIndex={-1}>
+          <h3 className="passo-titolo" ref={titolo} tabIndex={-1}>
             {tipo === "aperitivo" ? "Che giorno, a che ora?" : "Quale serata?"}
           </h3>
           <p className="passo-sotto">
-            {tipo === "aperitivo" ? "I prossimi 14 giorni. Il sabato si riempie per primo." : "Solo venerdì, sabato e le date speciali."}
+            {tipo === "aperitivo" ? "I prossimi 14 giorni. Gli orari barrati sono già pieni." : "Solo venerdì, sabato e le date speciali."}
           </p>
           <fieldset className="giorni">
             <legend className="sr-only">Giorno</legend>
@@ -182,7 +182,7 @@ export function Tavolo({ tipoIniziale }: { tipoIniziale?: Tipo }) {
 
       {passo === 2 && (
         <div className="passo">
-          <h3 className="passo-titolo titolo" ref={titolo} tabIndex={-1}>Quanti siete?</h3>
+          <h3 className="passo-titolo" ref={titolo} tabIndex={-1}>Quanti siete?</h3>
           <Contatore
             etichetta="Persone"
             valore={persone}
@@ -201,9 +201,8 @@ export function Tavolo({ tipoIniziale }: { tipoIniziale?: Tipo }) {
             <fieldset className="pacchetti">
               <legend>Scegli il pacchetto</legend>
               {PACCHETTI.map((p) => (
-                <label key={p.id} className={`pacchetto${p.scelto ? " scelto" : ""}${p.persone < persone ? " stretto" : ""}`}>
+                <label key={p.id} className={`pacchetto${p.persone < persone ? " stretto" : ""}`}>
                   <input type="radio" name="pacchetto" checked={pacchetto === p.id} onChange={() => setPacchetto(p.id)} />
-                  {p.scelto && <span className="pacchetto-tag">Il più scelto</span>}
                   <span className="pacchetto-nome">{p.nome}</span>
                   <span className="pacchetto-prezzo">{p.prezzo} €</span>
                   <span className="pacchetto-cosa">{p.cosa}</span>
@@ -217,7 +216,7 @@ export function Tavolo({ tipoIniziale }: { tipoIniziale?: Tipo }) {
 
       {passo === 3 && (
         <div className="passo">
-          <h3 className="passo-titolo titolo" ref={titolo} tabIndex={-1}>A chi intestiamo il tavolo?</h3>
+          <h3 className="passo-titolo" ref={titolo} tabIndex={-1}>A chi intestiamo il tavolo?</h3>
           <div className="campi-due">
             <Campo etichetta="Nome" valore={nome} cambia={setNome} auto="given-name" esci={() => setToccati((t) => ({ ...t, nome: true }))} errore={toccati.nome ? errori.nome : ""} />
             <Campo etichetta="Cognome" valore={cognome} cambia={setCognome} auto="family-name" esci={() => setToccati((t) => ({ ...t, cognome: true }))} errore={toccati.cognome ? errori.cognome : ""} />
@@ -256,11 +255,11 @@ export function Tavolo({ tipoIniziale }: { tipoIniziale?: Tipo }) {
 
       <div className="flusso-azioni">
         {passo > 0 && (
-          <button type="button" className="btn btn-secondario" onClick={() => { setAvviso(""); setPasso((p) => p - 1); }}>
+          <button type="button" className="btn btn-linea" onClick={() => { setAvviso(""); setPasso((p) => p - 1); }}>
             Indietro
           </button>
         )}
-        <button type="submit" className="btn btn-primario">
+        <button type="submit" className="btn btn-azione">
           {passo === 3 ? (tipo === "serata" ? `Prenota il tavolo · ${totale} €` : "Prenota il tavolo") : "Continua"}
         </button>
       </div>

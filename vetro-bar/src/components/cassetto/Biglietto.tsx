@@ -26,7 +26,7 @@ export function Qr({ seme, taglia = 132 }: { seme: string; taglia?: number }) {
     <svg className="qr" width={taglia} height={taglia} viewBox={`-2 -2 ${n + 4} ${n + 4}`} role="img" aria-label="Codice QR finto, solo dimostrativo">
       <rect x="-2" y="-2" width={n + 4} height={n + 4} fill="#fff" />
       <path
-        fill="#0B0B12"
+        fill="#0B1F19"
         d={m.flatMap((r, y) => r.map((on, x) => (on ? `M${x} ${y}h1v1h-1z` : ""))).join("")}
       />
     </svg>
@@ -46,39 +46,37 @@ async function salvaPng(b: DatiBiglietto, notte: boolean) {
   c.width = W;
   c.height = H;
   const x = c.getContext("2d")!;
-  const fondo = notte ? "#0B0B12" : "#F6EFE4";
-  const testo = notte ? "#F2F0EA" : "#1F1A17";
-  const accento = notte ? "#FF2E88" : "#A3462A";
-  const secondo = notte ? "#C6FF3D" : "#5C6B3A";
-  const titolo = notte ? font("--f-anton", "Impact") : font("--f-gloock", "Georgia");
-  const corpo = font("--f-instrument", "Arial");
-  const mono = font("--f-plex", "monospace");
+  const fondo = notte ? "#0B1F19" : "#EEF1EA";
+  const banco = notte ? "#12352B" : "#BFD9CB";
+  const testo = notte ? "#E9EFE6" : "#15201B";
+  const accento = notte ? "#F2A93B" : "#F0641E";
+  const secondo = notte ? "#9DB5A9" : "#4A5A52";
+  const titolo = font("--f-krona", "Arial Black");
+  const corpo = font("--f-albert", "Arial");
 
   x.fillStyle = fondo;
   x.fillRect(0, 0, W, H);
-  // linee di luce spezzate
-  x.strokeStyle = accento;
-  x.lineWidth = 3;
-  x.beginPath();
-  x.moveTo(1010, 0); x.lineTo(960, 200); x.lineTo(1040, 300); x.lineTo(980, 560);
-  x.stroke();
-  x.strokeStyle = secondo;
-  x.beginPath();
-  x.moveTo(960, 200); x.lineTo(880, 230);
-  x.stroke();
-
-  x.fillStyle = testo;
-  x.font = `${notte ? 120 : 110}px ${titolo}`;
-  x.fillText(notte ? "VETRO" : "Vetro", 80, 190);
-  x.font = `600 30px ${corpo}`;
+  // il disco dell'apertura: sole di giorno, lampada di notte, tagliato dal bordo
   x.fillStyle = accento;
-  x.fillText(b.tipo.toUpperCase(), 80, 260);
+  x.beginPath();
+  x.arc(W - 40, 150, 210, 0, Math.PI * 2);
+  x.fill();
+  // il banco in fondo, dove sta il codice
+  x.fillStyle = banco;
+  x.fillRect(0, 1180, W, H - 1180);
 
   x.fillStyle = testo;
-  const t = notte ? b.titolo.toUpperCase() : b.titolo;
-  let size = notte ? 150 : 120;
+  x.font = `96px ${titolo}`;
+  x.fillText("VETRO", 80, 180);
+  x.font = `700 30px ${corpo}`;
+  x.fillStyle = secondo;
+  x.fillText(b.tipo.toUpperCase(), 80, 250);
+
+  x.fillStyle = testo;
+  const t = b.titolo.toUpperCase();
+  let size = 110;
   x.font = `${size}px ${titolo}`;
-  while (x.measureText(t).width > W - 160 && size > 60) {
+  while (x.measureText(t).width > W - 160 && size > 40) {
     size -= 6;
     x.font = `${size}px ${titolo}`;
   }
@@ -89,8 +87,8 @@ async function salvaPng(b: DatiBiglietto, notte: boolean) {
   // righe
   let y = 680;
   for (const r of [{ k: "Nome", v: b.nome }, ...b.righe]) {
-    x.fillStyle = notte ? "#A9A6B5" : "#5A4F47";
-    x.font = `500 28px ${corpo}`;
+    x.fillStyle = secondo;
+    x.font = `600 28px ${corpo}`;
     x.fillText(r.k.toUpperCase(), 80, y);
     x.fillStyle = testo;
     x.font = `600 42px ${corpo}`;
@@ -98,30 +96,21 @@ async function salvaPng(b: DatiBiglietto, notte: boolean) {
     y += 124;
   }
 
-  // strappo
-  x.setLineDash([14, 12]);
-  x.strokeStyle = notte ? "#44425A" : "#CDBB9C";
-  x.lineWidth = 3;
-  x.beginPath();
-  x.moveTo(60, 1180); x.lineTo(W - 60, 1180);
-  x.stroke();
-  x.setLineDash([]);
-
   // QR
   const m = matriceQr(b.codice);
   const cell = 11, q = m.length * cell, qx = 80, qy = 1240;
   x.fillStyle = "#fff";
   x.fillRect(qx - 18, qy - 18, q + 36, q + 36);
-  x.fillStyle = "#0B0B12";
+  x.fillStyle = "#0B1F19";
   m.forEach((r, yy) => r.forEach((on, xx) => on && x.fillRect(qx + xx * cell, qy + yy * cell, cell, cell)));
 
   x.fillStyle = testo;
-  x.font = `500 30px ${mono}`;
+  x.font = `600 30px ${corpo}`;
   x.fillText("CODICE", 470, 1290);
-  x.font = `600 56px ${mono}`;
+  x.font = `700 56px ${corpo}`;
   x.fillText(b.codice, 470, 1360);
   x.font = `400 28px ${corpo}`;
-  x.fillStyle = notte ? "#A9A6B5" : "#5A4F47";
+  x.fillStyle = secondo;
   x.fillText(`${LOCALE.via}, ${LOCALE.citta}`, 470, 1430);
   x.fillText("Demo: nessuna prenotazione è stata inviata.", 470, 1480);
   x.fillText("Sito dimostrativo di Apex Media.", 470, 1520);
@@ -137,7 +126,7 @@ export function Biglietto({ b, titoloRef }: { b: DatiBiglietto; titoloRef: React
 
   return (
     <div className="conferma">
-      <h3 className="passo-titolo titolo" ref={titoloRef} tabIndex={-1}>
+      <h3 className="passo-titolo" ref={titoloRef} tabIndex={-1}>
         {b.tipo === "In lista" ? "Sei in lista." : "Tavolo prenotato."}
       </h3>
       <p className="conferma-sotto">
@@ -149,7 +138,7 @@ export function Biglietto({ b, titoloRef }: { b: DatiBiglietto; titoloRef: React
       <div className="biglietto">
         <div className="biglietto-testa">
           <p className="biglietto-tipo">{b.tipo}</p>
-          <p className="biglietto-titolo titolo">{b.titolo}</p>
+          <p className="biglietto-titolo">{b.titolo}</p>
           <p className="biglietto-data">{b.data}</p>
         </div>
         <dl className="biglietto-righe">
@@ -170,7 +159,7 @@ export function Biglietto({ b, titoloRef }: { b: DatiBiglietto; titoloRef: React
       <div className="conferma-azioni">
         <button
           type="button"
-          className="btn btn-primario"
+          className="btn btn-azione"
           disabled={salvando}
           onClick={async () => {
             setSalvando(true);
@@ -183,7 +172,7 @@ export function Biglietto({ b, titoloRef }: { b: DatiBiglietto; titoloRef: React
         </button>
         <button
           type="button"
-          className="btn btn-secondario"
+          className="btn btn-linea"
           onClick={() => {
             scarica(
               `vetro-${b.codice}.ics`,

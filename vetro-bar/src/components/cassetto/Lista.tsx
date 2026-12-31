@@ -96,7 +96,7 @@ export function Lista({ serataIniziale }: { serataIniziale?: string }) {
       {passo === 0 && (
         <fieldset className="passo">
           <legend className="sr-only">Scegli la serata</legend>
-          <h3 className="passo-titolo titolo" ref={titolo} tabIndex={-1}>Quale serata?</h3>
+          <h3 className="passo-titolo" ref={titolo} tabIndex={-1}>Quale serata?</h3>
           <div className="scelte">
             {serate.map((x) => {
               const r = postiRimasti(x, inLista);
@@ -116,7 +116,7 @@ export function Lista({ serataIniziale }: { serataIniziale?: string }) {
 
       {passo === 1 && (
         <div className="passo">
-          <h3 className="passo-titolo titolo" ref={titolo} tabIndex={-1}>Chi mettiamo in lista?</h3>
+          <h3 className="passo-titolo" ref={titolo} tabIndex={-1}>Chi mettiamo in lista?</h3>
           <p className="passo-sotto">{s?.nome}, {s && dataBreve(s.data)}. Basta il nome di chi prenota: gli altri entrano con te.</p>
           <div className="campi-due">
             <Campo etichetta="Nome" valore={nome} cambia={setNome} auto="given-name" esci={() => setToccati((t) => ({ ...t, nome: true }))} errore={toccati.nome ? errori.nome : ""} />
@@ -140,7 +140,7 @@ export function Lista({ serataIniziale }: { serataIniziale?: string }) {
 
       {passo === 2 && s && (
         <div className="passo">
-          <h3 className="passo-titolo titolo" ref={titolo} tabIndex={-1}>Controlla e conferma</h3>
+          <h3 className="passo-titolo" ref={titolo} tabIndex={-1}>Controlla e conferma</h3>
           <dl className="riepilogo">
             <div><dt>Serata</dt><dd>{s.nome} · {dataBreve(s.data)}</dd></div>
             <div><dt>DJ</dt><dd>{s.dj} · {s.genere}</dd></div>
@@ -165,11 +165,11 @@ export function Lista({ serataIniziale }: { serataIniziale?: string }) {
 
       <div className="flusso-azioni">
         {passo > 0 && (
-          <button type="button" className="btn btn-secondario" onClick={() => setPasso((p) => p - 1)}>
+          <button type="button" className="btn btn-linea" onClick={() => setPasso((p) => p - 1)}>
             Indietro
           </button>
         )}
-        <button type="submit" className="btn btn-primario" disabled={passo === 0 && !s}>
+        <button type="submit" className="btn btn-azione" disabled={passo === 0 && !s}>
           {passo === 2 ? "Mettimi in lista" : "Continua"}
         </button>
       </div>

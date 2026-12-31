@@ -97,11 +97,11 @@ export function fileCalendario(p: { numero: string; data: string; fascia: (typeo
   const righe = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Officina Bormida//Prenotazioni demo//IT",
+    "PRODID:-//Officina Morandini//Prenotazioni demo//IT",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    `UID:${p.numero}@officina-bormida.demo`,
+    `UID:${p.numero}@officinamorandini.example`,
     `DTSTAMP:${ics(new Date())}`,
     `DTSTART:${ics(inizio)}`,
     `DTEND:${ics(fine)}`,

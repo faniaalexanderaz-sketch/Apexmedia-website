@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useTondo } from "@/lib/store";
 
-/** Messaggio breve in basso ("Margherita nel carrello"). */
+/** Messaggio breve in basso ("Margherita nel cartone"). */
 export function Avviso() {
   const avviso = useTondo((s) => s.avviso);
   const [visibile, setVisibile] = useState<{ testo: string; n: number } | null>(null);
@@ -25,11 +25,11 @@ export function Avviso() {
         {visibile && (
           <motion.p
             key={visibile.n}
-            initial={{ y: 30, opacity: 0, scale: 0.9 }}
-            animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={{ y: 20, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 500, damping: 30 }}
-            className="rounded-full bg-[var(--color-nero)] px-5 py-3 text-center font-semibold text-[var(--color-crema)] shadow-[0_6px_0_rgb(0_0_0/0.25)]"
+            initial={{ y: 24, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 16, opacity: 0 }}
+            transition={{ type: "spring", stiffness: 520, damping: 34 }}
+            className="rounded-[4px] border-2 border-[var(--color-giallo)] bg-[var(--color-nero)] px-4 py-3 text-center font-bold text-[var(--color-carta)]"
           >
             {visibile.testo}
           </motion.p>

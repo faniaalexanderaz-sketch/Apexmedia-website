@@ -14,7 +14,6 @@ export default function PaginaStato() {
     <>
       <Header />
       <Foglio
-        codice="MOD. OB-09"
         titolo="Segui la tua auto"
         sotto="A che punto è, chi ci sta lavorando e cosa devi decidere tu. Si aggiorna mentre lavoriamo."
       >

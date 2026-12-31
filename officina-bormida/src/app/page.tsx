@@ -1,9 +1,12 @@
 import Header from "@/components/Header";
-import Hero from "@/components/home/Hero";
+import Apertura from "@/components/home/Apertura";
 import Listino from "@/components/home/Listino";
+import Segui from "@/components/home/Segui";
 import Metodo from "@/components/home/Metodo";
-import Officina from "@/components/home/Officina";
-import Info from "@/components/home/Info";
+import Storia from "@/components/home/Storia";
+import Sostitutiva from "@/components/home/Sostitutiva";
+import Dove from "@/components/home/Dove";
+import Domande from "@/components/home/Domande";
 import Piede from "@/components/Piede";
 import BarraAzioni from "@/components/BarraAzioni";
 import { FAQ, OFFICINA } from "@/data/officina";
@@ -53,13 +56,16 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([schema, schemaFaq]) }} />
-      <Header tav />
+      <Header sigla />
       <main id="contenuto">
-        <Hero />
+        <Apertura />
         <Listino />
+        <Segui />
         <Metodo />
-        <Officina />
-        <Info />
+        <Storia />
+        <Sostitutiva />
+        <Dove />
+        <Domande />
       </main>
       <Piede />
       <BarraAzioni />

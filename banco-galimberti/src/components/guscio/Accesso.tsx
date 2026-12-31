@@ -1,15 +1,35 @@
 "use client";
 
-import { ArrowRight, Storefront, UserCircle } from "@phosphor-icons/react";
+/* eslint-disable @next/next/no-img-element -- ritagli già in WebP alla misura giusta, posizionati col CSS */
+import { ArrowRight } from "@phosphor-icons/react";
 import { useRouter } from "next/navigation";
-import { Logotipo } from "@/components/ui/Logo";
 import { useAvvio } from "@/components/guscio/Avvio";
+import { prezzoEtichetta } from "@/components/cassa/PesoModale";
+import { Logotipo } from "@/components/ui/Logo";
+import { CATALOGO } from "@/data/catalogo";
 import { useBanco } from "@/lib/store";
 import type { Ruolo } from "@/lib/tipi";
 
-const RUOLI: { ruolo: Ruolo; titolo: string; testo: string; Icona: typeof Storefront }[] = [
-  { ruolo: "titolare", titolo: "Entra come titolare (demo)", testo: "Cassa, fatture, clienti, conti e chiusura della giornata.", Icona: Storefront },
-  { ruolo: "commessa", titolo: "Entra come commessa (demo)", testo: "Solo la cassa e i propri scontrini di oggi. Gli annulli li approva il titolare.", Icona: UserCircle },
+// Il cartellino mostra il prezzo vero del catalogo: se cambia lì, cambia anche qui.
+const VOCI = (["salumeria", "formaggi"] as const).flatMap((reparto) => CATALOGO[reparto].map(([nome, unita, prezzo]) => ({ nome, unita, prezzo, reparto })));
+function Cartellino({ nome, breve, className }: { nome: string; breve: string; className: string }) {
+  const a = VOCI.find((x) => x.nome.startsWith(nome));
+  if (!a) return null;
+  const p = prezzoEtichetta(a);
+  return (
+    <p className={`cartellino ${className}`}>
+      {breve}
+      <b>{p.valore} {p.unita}</b>
+    </p>
+  );
+}
+
+const CIBI = [
+  { f: "mortadella", w: 1416, h: 1076 },
+  { f: "olive", w: 941, h: 941 },
+  { f: "erborinato", w: 1176, h: 1180 },
+  { f: "grana", w: 1298, h: 1277 },
+  { f: "crudo", w: 1534, h: 1029 },
 ];
 
 export function Accesso() {
@@ -20,71 +40,32 @@ export function Accesso() {
     router.push("/cassa");
   };
   return (
-    <main className="min-h-dvh px-5 py-8 md:px-12 md:py-12">
-      <div className="mx-auto grid max-w-[1080px] items-start gap-12 lg:grid-cols-[1fr_340px] lg:gap-20">
-        <section>
-          <Logotipo />
-          <h1 className="mt-14 max-w-[15ch] text-[44px] font-semibold leading-[1.02] tracking-[-0.035em] text-inchiostro md:text-[64px]">
-            Apri il banco.
-          </h1>
-          <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-grafite">
-            Il gestionale di cassa e fatturazione di <span className="evidenzia text-nero">Bottega Galimberti</span>, gastronomia in via dei Guasco ad Alessandria:
-            scontrini al banco, fatture elettroniche ai clienti business, conti e chiusura di fine giornata.
-          </p>
-          <div className="mt-10 grid max-w-[620px] gap-3">
-            {RUOLI.map(({ ruolo, titolo, testo, Icona }) => (
-              <button
-                key={ruolo}
-                onClick={() => entra(ruolo)}
-                className="group flex min-h-[84px] items-center gap-4 rounded-l bg-bianco px-5 py-4 text-left ring-1 ring-riga-forte transition-[box-shadow,transform] hover:ring-2 hover:ring-inchiostro active:translate-y-px"
-              >
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-m bg-inchiostro-velo text-inchiostro">
-                  <Icona size={26} weight="duotone" />
-                </span>
-                <span className="flex-1">
-                  <span className="block text-[17px] font-semibold text-nero">{titolo}</span>
-                  <span className="mt-0.5 block text-[14px] text-grafite">{testo}</span>
-                </span>
-                <ArrowRight size={22} className="text-inchiostro transition-transform group-hover:translate-x-1" />
-              </button>
-            ))}
-          </div>
-          <p className="mt-8 flex max-w-[620px] items-start gap-2.5 border-l-[3px] border-bordeaux pl-3 text-[14px] text-nero">
-            Demo con dati inventati. Nessun documento ha valore fiscale.
-          </p>
-          <p className="mt-3 max-w-[620px] text-[13px] text-grafite">
-            Non invia niente all&apos;Agenzia delle Entrate né allo SdI e non è un registratore telematico. Nessuna password: i dati restano in questo browser.
-          </p>
-        </section>
+    <main className="tagliere">
+      {CIBI.map(({ f, w, h }) => (
+        <img key={f} src={`/ritagli/${f}.webp`} width={w} height={h} alt="" className={`cibo cibo-${f}`} fetchPriority={f === "crudo" ? "high" : "auto"} />
+      ))}
+      <div aria-hidden>
+        <Cartellino nome="Prosciutto crudo" breve="Crudo di Parma" className="cart-crudo" />
+        <Cartellino nome="Mortadella" breve="Mortadella" className="cart-mortadella" />
+        <Cartellino nome="Parmigiano" breve="Parmigiano" className="cart-grana" />
+      </div>
 
-        <aside aria-label="Orari della bottega" className="hidden lg:block">
-          <div className="mx-auto w-[300px] rotate-[1.2deg] drop-shadow-[0_14px_22px_rgb(25_29_43/0.18)]">
-            <div className="carta-termica seghettato mono px-6 pb-9 pt-7 text-[12.5px] leading-[1.65]">
-              <p className="text-center text-[14px] font-semibold tracking-[0.06em]">BOTTEGA GALIMBERTI</p>
-              <p className="text-center">Via dei Guasco 14 · Alessandria</p>
-              <p className="my-3 border-t border-dashed border-[#23242a]/50" />
-              <p className="text-center font-semibold tracking-[0.08em]">ORARI DEL BANCO</p>
-              <div className="mt-2 space-y-0.5">
-                {[
-                  ["Lunedì", "chiuso"],
-                  ["Mar – Sab", "8:00–13:00"],
-                  ["", "16:00–19:30"],
-                  ["Domenica", "9:00–13:00"],
-                ].map(([g, o], i) => (
-                  <p key={i} className="flex justify-between">
-                    <span>{g}</span>
-                    <span>{o}</span>
-                  </p>
-                ))}
-              </div>
-              <p className="my-3 border-t border-dashed border-[#23242a]/50" />
-              <p>SALUMI · FORMAGGI · PIATTI PRONTI</p>
-              <p>VINI · CESTI REGALO · CATERING</p>
-              <p className="my-3 border-t border-dashed border-[#23242a]/50" />
-              <p className="text-center text-[11px] font-semibold uppercase tracking-[0.06em] text-bordeaux">DEMO – documento senza valore fiscale</p>
-            </div>
-          </div>
-        </aside>
+      <div className="ingresso">
+        <div className="text-inchiostro"><Logotipo sotto={false} /></div>
+        <h1>Il banco di Bottega Galimberti</h1>
+        <p className="ingresso-testo">Cassa, fatture e conti della gastronomia di via dei Guasco ad Alessandria, in un solo posto.</p>
+        <div className="ingresso-tasti">
+          <button onClick={() => entra("titolare")} className="flex min-h-[68px] items-center justify-between gap-4 rounded-m bg-bordeaux px-6 text-left text-[19px] font-bold text-bianco transition-colors hover:bg-bordeaux-scuro active:translate-y-px">
+            Entra come titolare <ArrowRight size={24} weight="bold" aria-hidden />
+          </button>
+          <button onClick={() => entra("commessa")} className="min-h-[52px] rounded-m bg-bianco px-6 text-left text-[16px] font-semibold text-inchiostro ring-2 ring-inset ring-inchiostro transition-colors hover:bg-inchiostro-velo active:translate-y-px">
+            Entra come commessa: solo la cassa
+          </button>
+        </div>
+        <p className="ingresso-avviso">
+          <strong>Demo con dati inventati: nessun documento ha valore fiscale.</strong> Niente password, niente invii allo SdI. Realizzata da{" "}
+          <a href="https://infoapex.eu" target="_blank" rel="noopener" className="underline underline-offset-2">Apex Media</a>.
+        </p>
       </div>
     </main>
   );

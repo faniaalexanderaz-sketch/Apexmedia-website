@@ -10,8 +10,6 @@ import { createLead } from "@/lib/repo";
 import type { IdCorso } from "@/lib/tipi";
 import { avviaStore } from "@/lib/store";
 import { Icona } from "@/components/ui/Icona";
-import { LineeCinetiche } from "@/components/ui/LineeCinetiche";
-import { Righe } from "./Righe";
 import { useSceltaProva } from "./scelta";
 
 const GIORNI = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
@@ -64,37 +62,29 @@ export function ProvaGratuita() {
   };
 
   return (
-    <section id="prova" className="relative overflow-hidden bg-cipria" aria-labelledby="prova-titolo">
-      <LineeCinetiche scorre variante="sezione" className="absolute -right-[8%] top-10 hidden w-[44%] lg:block" />
-      <div className="relative mx-auto grid max-w-[1440px] gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-10 lg:py-28">
-        <div className="lg:col-span-5">
-          <p className="occhiello">Prova gratuita</p>
-          <Righe id="prova-titolo" className="titolo titolo-sezione mt-4" righe={["Prima", "lezione", "gratis."]} />
-          <ol className="mt-10 grid gap-5">
-            {[
-              ["Compili il modulo", "Tre domande, meno di un minuto."],
-              ["Ti chiamiamo entro oggi", "Fissiamo giorno e corso, e ti diciamo cosa portare."],
-              ["Vieni alla prova", "Il trainer ti segue per tutta la lezione. Dopo, decidi con calma."],
-            ].map(([t, d], i) => (
-              <li key={t} className="grid grid-cols-[2.5rem_1fr] gap-3">
-                <span className="num grid h-10 w-10 place-items-center rounded-full bg-grafite text-[0.95rem] font-semibold text-gesso">{i + 1}</span>
-                <div>
-                  <p className="font-semibold">{t}</p>
-                  <p className="text-[0.95rem] text-grafite-2">{d}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+    <section id="prova" className="prova" aria-labelledby="prova-titolo">
+      <div className="prova-dentro">
+        <div>
+          <h2 id="prova-titolo" className="grido">
+            Prima
+            <br />
+            lezione
+            <br />
+            gratis
+          </h2>
+          <p className="prova-come">
+            Tre domande, meno di un minuto. Ti chiamiamo entro oggi per fissare corso e giorno e dirti cosa portare. Dopo la lezione decidi con calma.
+          </p>
         </div>
 
-        <div className="lg:col-span-6 lg:col-start-7">
-          <div className="rounded-[var(--radius-l)] bg-carta p-5 shadow-[var(--ombra-l)] sm:p-8">
+        <div>
+          <div className="modulo">
             {inviato ? (
               <div className="py-4" role="status">
                 <span className="grid h-14 w-14 place-items-center rounded-full bg-cobalto text-gesso">
                   <Icona nome="ok" size={28} />
                 </span>
-                <h3 className="titolo-m mt-6 text-[2rem]" tabIndex={-1}>
+                <h3 className="domanda mt-6" tabIndex={-1}>
                   Grazie, {inviato}.
                 </h3>
                 <p className="mt-3 text-[1.15rem]">Ti chiamiamo entro oggi per fissare la prova.</p>
@@ -102,7 +92,7 @@ export function ProvaGratuita() {
                   Ti chiamerà il numero {"0131 555 042"}. Se non rispondi, ti scriviamo su WhatsApp.
                 </p>
                 <div className="mt-8 rounded-[var(--radius-m)] border border-dashed border-cobalto bg-cobalto-velo p-4">
-                  <p className="occhiello text-cobalto">Questa è una demo</p>
+                  <p className="font-semibold">Questa è una demo</p>
                   <p className="mt-1 text-[0.95rem]">Il tuo contatto è appena arrivato nel CRM del titolare, colonna &ldquo;Nuovi&rdquo;. Vuoi vederlo?</p>
                   <Link href="/gestionale/crm" className="btn btn-primario btn-s mt-3">
                     Apri il gestionale <Icona nome="freccia" size={16} />
@@ -123,7 +113,7 @@ export function ProvaGratuita() {
                 {passo === 0 && (
                   <fieldset className="mt-5">
                     <legend>
-                      <h3 ref={titoloPasso} tabIndex={-1} className="titolo-m text-[1.6rem] outline-none">
+                      <h3 ref={titoloPasso} tabIndex={-1} className="domanda">
                         Cosa vuoi ottenere?
                       </h3>
                     </legend>
@@ -141,7 +131,7 @@ export function ProvaGratuita() {
 
                 {passo === 1 && (
                   <div className="mt-5">
-                    <h3 ref={titoloPasso} tabIndex={-1} className="titolo-m text-[1.6rem] outline-none">
+                    <h3 ref={titoloPasso} tabIndex={-1} className="domanda">
                       Quale corso e quando?
                     </h3>
                     <fieldset className="mt-5">
@@ -174,7 +164,7 @@ export function ProvaGratuita() {
 
                 {passo === 2 && (
                   <div className="mt-5">
-                    <h3 ref={titoloPasso} tabIndex={-1} className="titolo-m text-[1.6rem] outline-none">
+                    <h3 ref={titoloPasso} tabIndex={-1} className="domanda">
                       A chi telefoniamo?
                     </h3>
                     <div className="mt-5 grid gap-4">
@@ -207,10 +197,10 @@ export function ProvaGratuita() {
                       <Icona nome="indietro" size={18} /> Indietro
                     </button>
                   ) : (
-                    <span className="text-[0.85rem] text-grafite-3">Gratis, senza impegno</span>
+                    <span className="text-[0.95rem] text-grafite-2">Gratis</span>
                   )}
-                  <button type="submit" className="btn btn-azione h-[52px] px-6">
-                    {passo < 2 ? "Avanti" : "Richiedi la prova gratuita"} <Icona nome="freccia" size={18} />
+                  <button type="submit" className="tasto">
+                    {passo < 2 ? "Avanti" : "Richiedi la prova"}
                   </button>
                 </div>
               </form>

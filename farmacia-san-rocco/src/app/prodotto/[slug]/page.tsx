@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const p = prodotto((await params).slug);
   if (!p) return {};
   return {
-    title: `${p.nome}, ${p.formato} · Farmacia San Rocco`,
+    title: `${p.nome}, ${p.formato} · Farmacia Bovone`,
     description: `${p.descrizione} ${euro(p.prezzo)}. Ritiro in farmacia in 2 ore o consegna a casa.`,
   };
 }
@@ -51,7 +51,7 @@ export default async function SchedaProdotto({ params }: { params: Promise<{ slu
           </div>
 
           <div className="scheda-testo">
-            <p className="card-cat">{c.nome} · Linea San Rocco</p>
+            <p className="card-cat">{c.nome} · Linea Bovone</p>
             <h1 className="scheda-titolo">{p.nome}</h1>
             <p className="scheda-formato">{p.formato}</p>
             <Prezzo p={p} grande />

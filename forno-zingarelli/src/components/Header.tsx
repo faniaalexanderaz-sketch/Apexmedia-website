@@ -1,8 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { statoForno, type StatoForno } from "@/lib/tempo";
-import { Fiamma } from "./Disegni";
 import { useBanco } from "./Stato";
 
 // L'ora cambia ogni minuto: un piccolo "negozio" che si aggiorna da solo, niente setState negli effetti.
@@ -24,15 +23,21 @@ export function useStatoForno() {
 export function Header() {
   const stato = useStatoForno();
   const { apri, pezzi } = useBanco();
+  // Finché il tasto dell'apertura è sullo schermo, la testata non lo ripete: mostra lo stato del forno.
+  const [oltre, setOltre] = useState(false);
+
+  useEffect(() => {
+    const tasto = document.getElementById("azione-apertura");
+    if (!tasto || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(([e]) => setOltre(!e.isIntersecting), { rootMargin: "-56px 0px 0px 0px" });
+    io.observe(tasto);
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <header className="testata">
-      <a href="#inizio" className="logo">
-        <Fiamma className="logo-fiamma" />
-        <span className="logo-parole">
-          <span className="logo-forno">Forno</span>
-          <span className="logo-nome">Zingarelli</span>
-        </span>
+    <header className={`testata${oltre ? " testata-oltre" : ""}`}>
+      <a href="#inizio" className="logo" aria-label="Forno Zingarelli, torna all'inizio">
+        Forno Zingarelli
       </a>
 
       <nav aria-label="Sezioni" className="nav">
@@ -48,7 +53,7 @@ export function Header() {
               <span className="stato-luce" aria-hidden="true" />
               <span className="stato-testo">
                 <strong>{stato.testo}</strong>
-                {stato.sotto && <span> · {stato.sotto}</span>}
+                {stato.sotto && <span className="stato-sotto"> · {stato.sotto}</span>}
               </span>
             </>
           ) : (
@@ -58,12 +63,12 @@ export function Header() {
           )}
         </p>
         {pezzi > 0 && (
-          <button type="button" className="btn-sacchetto" onClick={() => apri("asporto")}>
+          <button type="button" className="btn-asporto" onClick={() => apri("asporto")}>
             Asporto <span className="conta">{pezzi}</span>
           </button>
         )}
-        <button type="button" className="btn btn-rosso" onClick={() => apri("tavolo")}>
-          Prenota<span className="solo-largo"> un tavolo</span>
+        <button type="button" className="btn btn-rosso testata-prenota" onClick={() => apri("tavolo")} tabIndex={oltre ? 0 : -1} aria-hidden={!oltre}>
+          <span>Prenota<span className="solo-largo"> un tavolo</span></span>
         </button>
       </div>
     </header>

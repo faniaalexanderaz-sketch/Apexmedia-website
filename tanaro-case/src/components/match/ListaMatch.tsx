@@ -11,7 +11,7 @@ import { apriContatto, apriImmobile } from "@/lib/ui";
 
 export function MiniaturaImmobile({ i, className }: { i: MatchImmobile["immobile"]; className?: string }) {
   return (
-    <span className={`relative block overflow-hidden rounded-[var(--radius-s)] bg-carta ring-1 ring-linea ${className ?? ""}`}>
+    <span className={`relative block overflow-hidden rounded-[var(--radius-s)] bg-bianco ring-1 ring-linea ${className ?? ""}`}>
       {i.foto[0] ? (
         <Image src={i.foto[0]} alt="" fill sizes="120px" className="object-cover" />
       ) : (
@@ -28,13 +28,13 @@ export function MatchAcquirenti({ lista, vuoto, esiti }: { lista: MatchContatto[
     <ul className="divide-y divide-linea rounded-[var(--radius-m)] border border-linea bg-white">
       {lista.map(({ contatto: c, match }) => (
         <li key={c.id}>
-          <button onClick={() => apriContatto(c.id)} className="flex w-full items-start gap-3 px-3 py-3 text-left transition-colors hover:bg-pietra/50">
+          <button onClick={() => apriContatto(c.id)} className="flex w-full items-start gap-3 px-3 py-3 text-left transition-colors hover:bg-nebbia/50">
             <Punteggio valore={match.punteggio} size={42} />
             <span className="min-w-0 flex-1">
               <span className="flex items-baseline gap-2">
                 <span className="font-semibold">{nomeCompleto(c)}</span>
                 <span className="num text-sm text-carbone-3">fino a {c.criteri!.contratto === "affitto" ? `${euro(c.criteri!.budgetMax)}/mese` : euro(c.criteri!.budgetMax)}</span>
-                {esiti?.(c.id) && <span className="chip chip-lilla ml-auto">{esiti(c.id)}</span>}
+                {esiti?.(c.id) && <span className="chip chip-neutro ml-auto">{esiti(c.id)}</span>}
               </span>
               <span className="mt-1.5 block"><Motivi motivi={match.motivi} compatto /></span>
             </span>
@@ -52,7 +52,7 @@ export function MatchImmobili({ lista, vuoto }: { lista: MatchImmobile[]; vuoto:
     <ul className="divide-y divide-linea rounded-[var(--radius-m)] border border-linea bg-white">
       {lista.map(({ immobile: i, match }) => (
         <li key={i.id}>
-          <button onClick={() => apriImmobile(i.id)} className="flex w-full items-start gap-3 px-3 py-3 text-left transition-colors hover:bg-pietra/50">
+          <button onClick={() => apriImmobile(i.id)} className="flex w-full items-start gap-3 px-3 py-3 text-left transition-colors hover:bg-nebbia/50">
             <MiniaturaImmobile i={i} className="h-14 w-20 shrink-0" />
             <span className="min-w-0 flex-1">
               <span className="flex flex-wrap items-baseline gap-x-2">

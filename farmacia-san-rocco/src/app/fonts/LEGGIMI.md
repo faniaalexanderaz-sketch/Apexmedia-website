@@ -1,10 +1,7 @@
-# Font
+# Font del sito
 
-- `fraunces.woff2` / `fraunces-corsivo.woff2`: Fraunces (OFL) da `@fontsource-variable/fraunces`, file
-  "latin-full". Fissati con fontTools a wght 400, WONK 0, SOFT 50 (tondo) e SOFT 100 (corsivo); resta
-  variabile solo l'asse `opsz` (ottica), così i titoli grandi hanno il disegno da display.
-- `instrument-sans.woff2`: Instrument Sans (OFL), assi `wdth` e `wght` interi.
-- Tutti ridotti a: latino base, Latin-1 (accenti italiani), ’ “ ” – — … € · → ↓.
+- `gabarito.woff2`: Gabarito variabile (pesi 400-900), titoli. Da `@fontsource-variable/gabarito` 6.0.0, file `gabarito-latin-wght-normal.woff2`.
+- `albert-sans.woff2` e `albert-sans-corsivo.woff2`: Albert Sans variabile (pesi 100-900), testi. Da `@fontsource-variable/albert-sans` 6.0.0, file `albert-sans-latin-wght-normal.woff2` e `-italic`.
 
-Per rifarli: `pip install fonttools brotli`, poi `fontTools.varLib.instancer` e `fontTools.subset`
-con `--flavor=woff2`.
+Licenza SIL Open Font License 1.1 per entrambi. Solo caratteri latini: niente frecce o simboli, che nel sito sono SVG.
+I file stanno qui e si caricano con `next/font/local` in `layout.tsx`: nessuna chiamata a Google Fonts.

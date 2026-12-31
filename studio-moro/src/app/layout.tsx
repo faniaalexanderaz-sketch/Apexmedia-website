@@ -1,22 +1,40 @@
 import type { Metadata, Viewport } from "next";
-import { Red_Hat_Display, Red_Hat_Text } from "next/font/google";
+import localFont from "next/font/local";
 import { StatoProvider } from "@/components/Stato";
 import { STUDIO } from "@data/studio";
 import { TRATTAMENTI } from "@data/trattamenti";
 import "./globals.css";
 
-const display = Red_Hat_Display({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--f-display", display: "swap" });
-const testo = Red_Hat_Text({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--f-text", display: "swap" });
+// Hedvig Letters (OFL), dai pacchetti @fontsource: i file stanno nel sito, niente Google Fonts.
+// Hanno un solo peso (400): la gerarchia si fa con la misura, mai con il grassetto finto.
+const titoli = localFont({
+  src: [
+    { path: "./fonts/hedvig-letters-serif-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/hedvig-letters-serif-latin-ext-400-normal.woff2", weight: "400", style: "normal" },
+  ],
+  variable: "--f-titoli",
+  display: "swap",
+  fallback: ["Georgia", "serif"],
+});
+const testo = localFont({
+  src: [
+    { path: "./fonts/hedvig-letters-sans-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/hedvig-letters-sans-latin-ext-400-normal.woff2", weight: "400", style: "normal" },
+  ],
+  variable: "--f-testo",
+  display: "swap",
+  fallback: ["system-ui", "sans-serif"],
+});
 
 const descrizione =
   "Studio dentistico ad Alessandria, Corso Roma 41. Prima visita 60 € con piano di cura scritto, prezzi indicativi online, rate fino a 36 mesi, prenotazione in un minuto.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(STUDIO.sito),
-  title: "Studio Dentistico Moro & Associati · Dentista ad Alessandria",
+  title: "Studio Dentistico Maffei · Dentisti ad Alessandria",
   description: descrizione,
   openGraph: {
-    title: "Moro & Associati · Cure chiare, prezzi chiari.",
+    title: "Studio Dentistico Maffei · Corso Roma 41, Alessandria",
     description: `${descrizione} (Sito dimostrativo di Apex Media.)`,
     locale: "it_IT",
     type: "website",
@@ -46,11 +64,11 @@ const schema = {
   availableService: TRATTAMENTI.map((t) => ({ "@type": "MedicalProcedure", name: t.nome, description: t.cosa })),
 };
 
-export const viewport: Viewport = { themeColor: "#F4F1EC", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#D6E9F8", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="it" className={`${display.variable} ${testo.variable}`}>
+    <html lang="it" className={`${titoli.variable} ${testo.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         <StatoProvider>{children}</StatoProvider>

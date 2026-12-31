@@ -17,23 +17,20 @@ Prima di toccare il codice leggi `AGENTS.md`: le guide di questa versione di Nex
 - `src/lib/prenotazione.ts`: prossimi 14 giorni, slot 19:00–22:30, slot pieni "stabili" (hash di
   data + ora, sabato più pieno, `PIENEZZA`), primo tavolo libero proposto se un giorno è pieno,
   codice, file `.ics` vero, orari di ritiro asporto.
-- `src/components/`: `Header`, `Hero`, `Menu` (schede con frecce da tastiera, + Asporto),
-  `Impasto` (sezione pinnata GSAP), `Sezioni` (pizzaiolo, info con mappa SVG, piè di pagina),
-  `Disegni` (pomodoro, basilico, fiamma, peperoncino in SVG), `Timbro`, `Titolo` (lettere animate),
-  `Movimento` (titoli e ingredienti che cadono), `Contorno` (badge Apex e cassetto caricato al primo
-  uso), `banco/` (cassetto: `Prenotazione`, `Asporto`, `Campi` con la validazione).
-- `src/lib/gsap.ts`: GSAP si carica dopo il primo disegno (l'hero si anima solo con CSS): serve a
-  tenere Lighthouse mobile sopra 90.
-- Foto: `public/img/` (Unsplash, ritagliate e compresse in WebP). La pizza dell'hero è un ritaglio
-  con trasparenza (`pizza-ritaglio.webp`).
+- `src/components/`: `Header`, `Apertura` (pizza ritagliata enorme che esce dal bordo e cade sul menu),
+  `Menu` (`DiPunta`: tre pizze grandi con prezzo e tasto; `Listino`: tutto il menu a schede), `Prenota` (si parte dal
+  numero di persone), `Impasto`, `Sezioni` (Totò e Carmela, dove e quando, piè di pagina), `Movimento` (`data-gira` e
+  `data-sposta`, solo transform), `Contorno` (badge Apex e cassetto caricato al primo uso), `banco/` (cassetto:
+  `Prenotazione`, `Asporto`, `Campi` con la validazione).
+- Immagini: `public/img/ritagli/` (pizze e ingredienti ritagliati, prompt in `CREDITS.md`), foto Unsplash in
+  `public/img/`. I ritagli hanno `pointer-events: none`: il riquadro trasparente non deve rubare i clic ai tasti.
 - Anteprima social: `src/app/opengraph-image.tsx` (font e pizza in `src/lib/og/`).
 
 ## Regole
 
 - Niente recensioni, numeri o clienti inventati spacciati per veri; il disclaimer nel piè di
   pagina resta. `robots` è `noindex`: l'attività non esiste.
-- Palette: pomodoro #D7261E, crema #FFF4DC, basilico #2E7D32, arancio #F29E38, carbone #141414.
-  L'arancio non va mai come testo su crema (1,98:1); il rosso piccolo su crema usa #B01E17.
-- Font: Anton (titoli), Young Serif (nomi delle pizze), Familjen Grotesk (testi), Courier Prime
-  (prezzi, biglietti).
-- "Riduci movimento" spegne tutto: l'impasto diventa tre blocchi uno sotto l'altro.
+- Aspetto "insegna di pizzeria" (dicembre 2026). Colori: farina #FBF6EC, rosso #CF2E1D (testo piccolo #A82414), nero
+  #1A1512, crosta #C8894A solo filetti, basilico #2E6B3B. Niente sfumature, niente pillole.
+- Font: SOLO Bevan (titoli, in minuscolo) e Libre Franklin (tutto il resto).
+- "Riduci movimento" spegne tutto; i contenuti sono visibili anche senza script.

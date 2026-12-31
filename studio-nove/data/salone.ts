@@ -21,7 +21,7 @@ export const PRODOTTI = [
 ];
 
 export const AVVISI = {
-  test: "Primo colore da noi? Serve un test di sensibilità almeno 48 ore prima: una goccia di colore dietro l'orecchio, dieci minuti, gratis.",
+  test: "Primo colore da noi? Serve un test di sensibilità almeno 48 ore prima: una goccia di colore dietro l’orecchio, dieci minuti, gratis.",
   preventivo: "Per i servizi colore il prezzo è indicativo: quello definitivo te lo diciamo dopo la consulenza, prima di iniziare.",
   cancellazione: "Puoi spostare o cancellare gratis fino a 24 ore prima. Dopo, ti chiediamo di chiamarci.",
 };

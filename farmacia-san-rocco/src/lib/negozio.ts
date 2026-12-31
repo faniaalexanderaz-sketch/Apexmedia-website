@@ -1,5 +1,5 @@
 // Il negozio online della farmacia: categorie, prodotti, spedizione.
-// Tutto inventato per il portfolio di Apex Media: prodotti della linea "San Rocco", nessun marchio reale.
+// Tutto inventato per il portfolio di Apex Media: prodotti della "Linea Bovone", nessun marchio reale.
 // Online solo prodotti senza ricetta, come prevede la legge per le farmacie.
 
 export type IdCategoria = "gola" | "integratori" | "viso" | "capelli" | "bimbo" | "igiene" | "sanitari";
@@ -8,20 +8,20 @@ export type Categoria = {
   id: IdCategoria;
   nome: string;
   breve: string;
-  /** Fondo della card e della categoria. */
+  /** Fondo della testata di reparto e della scheda prodotto. */
   fondo: string;
   /** Colore principale delle confezioni. */
   colore: string;
 };
 
 export const CATEGORIE: Categoria[] = [
-  { id: "gola", nome: "Raffreddore e gola", breve: "Spray, pastiglie, sciroppi", fondo: "#DCE9F2", colore: "#3D7EA6" },
-  { id: "integratori", nome: "Integratori", breve: "Vitamine, fermenti, sonno", fondo: "#FBEBC2", colore: "#D98A1F" },
-  { id: "viso", nome: "Viso e corpo", breve: "Creme, detergenti, labbra", fondo: "#F9DCD3", colore: "#D9604A" },
-  { id: "capelli", nome: "Capelli", breve: "Shampoo, fiale, pidocchi", fondo: "#E6DFF3", colore: "#7558B0" },
-  { id: "bimbo", nome: "Mamma e bimbo", breve: "Cambio, bagnetto, naso", fondo: "#DDEDE3", colore: "#3E9470" },
-  { id: "igiene", nome: "Igiene", breve: "Bocca, mani, intima", fondo: "#D5ECEE", colore: "#22848F" },
-  { id: "sanitari", nome: "Misurare e medicare", breve: "Termometri, pressione, cerotti", fondo: "#ECE6DB", colore: "#2F5D50" },
+  { id: "gola", nome: "Raffreddore e gola", breve: "Spray, pastiglie, sciroppi", fondo: "#C9E8FF", colore: "#3D7EA6" },
+  { id: "integratori", nome: "Integratori", breve: "Vitamine, fermenti, sonno", fondo: "#FFE566", colore: "#D98A1F" },
+  { id: "viso", nome: "Viso e corpo", breve: "Creme, detergenti, labbra", fondo: "#FFC9D6", colore: "#D9604A" },
+  { id: "capelli", nome: "Capelli", breve: "Shampoo, fiale, pidocchi", fondo: "#EEF5F1", colore: "#A8612A" },
+  { id: "bimbo", nome: "Mamma e bimbo", breve: "Cambio, bagnetto, naso", fondo: "#FFF4B8", colore: "#3E9470" },
+  { id: "igiene", nome: "Igiene", breve: "Bocca, mani, intima", fondo: "#C9E8FF", colore: "#22848F" },
+  { id: "sanitari", nome: "Misurare e medicare", breve: "Termometri, pressione, cerotti", fondo: "#EEF5F1", colore: "#06402B" },
 ];
 
 export type Forma = "scatola" | "flacone" | "tubo" | "barattolo" | "spray" | "termometro" | "misuratore";
@@ -164,7 +164,7 @@ export const PRODOTTI: Prodotto[] = [
     cat: "integratori",
     prezzo: 9.9,
     forma: "barattolo",
-    colore: "#4A4E8F",
+    colore: "#2B4C8C",
     etichetta: ["Melatonina", "1 mg"],
     descrizione: "Aiuta a ridurre il tempo per addormentarsi. Utile anche contro il jet lag.",
     uso: "Una compressa mezz’ora prima di dormire.",
@@ -274,7 +274,7 @@ export const PRODOTTI: Prodotto[] = [
     prezzo: 22.9,
     pieno: 26.9,
     forma: "scatola",
-    colore: "#5E4694",
+    colore: "#7A4A1E",
     etichetta: ["Fiale", "rinforzanti"],
     descrizione: "Un ciclo di trattamento nei cambi di stagione, quando i capelli si indeboliscono.",
     uso: "Una fiala due volte a settimana sul cuoio capelluto, senza risciacquo.",
@@ -301,7 +301,7 @@ export const PRODOTTI: Prodotto[] = [
     cat: "capelli",
     prezzo: 6.9,
     forma: "tubo",
-    colore: "#9A7FD1",
+    colore: "#D08A4E",
     etichetta: ["Balsamo", "districante"],
     descrizione: "Scioglie i nodi senza appesantire. Ottimo per i capelli lunghi dei bambini.",
     uso: "Dopo lo shampoo, lascia agire un minuto e risciacqua.",

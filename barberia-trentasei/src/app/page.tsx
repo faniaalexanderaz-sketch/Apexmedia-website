@@ -1,13 +1,12 @@
-import { Apertura, Nastro } from "@/components/Apertura";
 import { BadgeApex, PrenotaPigra } from "@/components/Apex";
-import { Barbieri } from "@/components/Barbieri";
-import { Domande, Dove, Fascia, Piede } from "@/components/Dove";
+import { Dove, Finale } from "@/components/Dove";
+import { Fascetta } from "@/components/Fascetta";
+import { Incontro } from "@/components/Incontro";
 import { Lavori } from "@/components/Lavori";
-import { Listino } from "@/components/Listino";
+import { Manifesto } from "@/components/Manifesto";
 import { Movimento } from "@/components/Movimento";
+import { Prezzi } from "@/components/Prezzi";
 import { StatoProvider } from "@/components/Stato";
-import { Tempo } from "@/components/Tempo";
-import { Testata } from "@/components/Testata";
 import { LOCALE } from "@data/locale";
 import { SERVIZI } from "@data/servizi";
 
@@ -19,7 +18,7 @@ const schema = {
   url: LOCALE.sito,
   telephone: LOCALE.telefonoLink,
   priceRange: "€",
-  image: `${LOCALE.sito}/opengraph-image`,
+  image: `${LOCALE.sito}/opengraph-image.png`,
   address: { "@type": "PostalAddress", streetAddress: LOCALE.via, postalCode: LOCALE.cap, addressLocality: LOCALE.citta, addressRegion: LOCALE.provincia, addressCountry: "IT" },
   geo: { "@type": "GeoCoordinates", latitude: LOCALE.coordinate.lat, longitude: LOCALE.coordinate.lng },
   openingHoursSpecification: [
@@ -43,23 +42,19 @@ const schema = {
 export default function Pagina() {
   return (
     <StatoProvider>
-      <a className="salta" href="#listino">
-        Vai al listino
+      <a className="salta" href="#prezzi">
+        Vai ai prezzi
       </a>
       <div id="contenuto">
-        <Testata />
         <main>
-          <Apertura />
-          <Nastro />
-          <Listino />
-          <Barbieri />
-          <Tempo />
+          <Manifesto />
+          <Prezzi />
+          <Incontro />
           <Lavori />
-          <Fascia />
           <Dove />
-          <Domande />
         </main>
-        <Piede />
+        <Finale />
+        <Fascetta />
         <BadgeApex />
       </div>
       <PrenotaPigra />

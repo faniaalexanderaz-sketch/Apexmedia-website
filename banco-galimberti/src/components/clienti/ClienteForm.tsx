@@ -68,7 +68,7 @@ export function ClienteForm({ iniziale, salvato, annulla }: { iniziale?: Cliente
       <Campo className="sm:col-span-3" etichetta="Email amministrazione" type="email" value={c.email ?? ""} onChange={set("email")} />
       <Campo className="sm:col-span-3" etichetta="Telefono (per i solleciti su WhatsApp)" type="tel" value={c.telefono ?? ""} onChange={set("telefono")} />
       <Campo className="sm:col-span-6" etichetta="Referente" value={c.referente ?? ""} onChange={set("referente")} />
-      {tentato && !valido && <p className="text-[14px] text-rosso-testo sm:col-span-6" role="alert">Alcuni dati non vanno: li trovi segnati in rosso. Senza dati fiscali corretti lo SdI scarterebbe la fattura.</p>}
+      {tentato && !valido && <p className="text-[15px] text-rosso-testo sm:col-span-6" role="alert">Alcuni dati non vanno: li trovi segnati in rosso. Senza dati fiscali corretti lo SdI scarterebbe la fattura.</p>}
       <div className="flex justify-end gap-2 sm:col-span-6">
         {annulla && <Bottone variante="quieto" taglia="l" onClick={annulla}>Annulla</Bottone>}
         <Bottone type="submit" variante="primario" taglia="l">{iniziale?.id ? "Salva modifiche" : "Salva cliente"}</Bottone>
