@@ -30,13 +30,12 @@ export function Mappa() {
         <text x="328" y="342">P.za Garibaldi</text>
         <text x="352" y="305" className="mappa-p">P</text>
         <text x="16" y="196" transform="rotate(-70 16 196)">Tanaro</text>
-        <text x="310" y="226" transform="rotate(7 310 226)">Via Vochieri</text>
+        <text x="350" y="212" transform="rotate(7 350 212)">Via Vochieri</text>
       </g>
-      <path className="mappa-percorso" data-luce pathLength={1} d="M264 162 L262 214 L330 222" />
-      <g className="mappa-pin" transform="translate(338 222)">
-        <polygon points="0,-30 14,-8 4,6 -12,-6" />
-        <path d="M0,-30 L4,6" />
-        <text x="18" y="-14">Vetro</text>
+      <path className="mappa-percorso" d="M264 162 L263 184 L328 192" />
+      <g className="mappa-pin" transform="translate(338 193)">
+        <circle r="11" />
+        <text x="14" y="-10">Vetro</text>
       </g>
     </svg>
   );

@@ -95,11 +95,11 @@ export function fileCalendario(p: { servizio: Servizio; data: Data; ora: string;
   const righe = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Farmacia San Rocco//Prenotazioni//IT",
+    "PRODID:-//Farmacia Bovone//Prenotazioni//IT",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    `UID:${p.codice}@farmaciasanrocco.demo`,
+    `UID:${p.codice}@farmaciabovone.example`,
     `DTSTAMP:${ics(new Date())}`,
     `DTSTART:${ics(inizio)}`,
     `DTEND:${ics(fine)}`,

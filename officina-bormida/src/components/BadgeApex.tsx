@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** Etichetta tecnica fissa in basso a sinistra. Su mobile sta sopra la barra delle azioni. */
+/** Piccola etichetta fissa in basso (a sinistra sul telefono, a destra sul computer): dice che è una demo e chi l'ha fatta. */
 export default function BadgeApex() {
   const [aperto, setAperto] = useState(false);
   const pannello = useRef<HTMLDivElement>(null);
@@ -22,23 +22,24 @@ export default function BadgeApex() {
   }, [aperto]);
 
   return (
-    <div className="badge-apex fixed left-3 z-50 print:hidden">
+    <div className="badge-apex fixed z-50 print:hidden">
       {aperto ? (
         <div
           ref={pannello}
           id="pannello-apex"
           role="dialog"
           aria-label="Chi ha fatto questa demo"
-          className="mb-2 w-[min(320px,calc(100vw-24px))] border-[1.5px] border-nero bg-carta p-4 shadow-[4px_4px_0_var(--nero)]"
+          className="mb-2 w-[min(320px,calc(100vw-24px))] rounded-[var(--r-m)] bg-white p-5 shadow-[0_14px_40px_rgba(20,20,20,0.22)]"
         >
-          <p className="t-etichetta mb-2 text-grigio">Nota a margine · Apex Media</p>
-          <p className="t-largo mb-4 text-[18px]">
-            Preventivi online e stato della riparazione: il tuo telefono squilla meno, i clienti si fidano di più.
+          <p className="t-largo mb-2 text-[24px]">Sito dimostrativo</p>
+          <p className="mb-4 text-[16px]">
+            L&apos;Officina Morandini non esiste. Preventivo, prenotazione e stato della riparazione funzionano davvero, ma restano nel tuo
+            telefono.
           </p>
-          <a href="https://infoapex.eu" className="btn btn-giallo btn-piccolo w-full" target="_blank" rel="noopener">
+          <a href="https://infoapex.eu" className="btn btn-piccolo w-full" target="_blank" rel="noopener">
             Vedi cosa fa Apex Media
           </a>
-          <button type="button" onClick={() => setAperto(false)} className="mt-2 min-h-11 w-full font-mono text-[13px] underline underline-offset-4">
+          <button type="button" onClick={() => setAperto(false)} className="mt-2 min-h-11 w-full text-[15px] font-semibold underline underline-offset-4">
             Chiudi
           </button>
         </div>
@@ -49,10 +50,9 @@ export default function BadgeApex() {
         onClick={() => setAperto((v) => !v)}
         aria-expanded={aperto}
         aria-controls="pannello-apex"
-        className="flex min-h-11 items-stretch border-[1.5px] border-nero bg-carta font-mono text-[12px] shadow-[2px_2px_0_var(--nero)]"
+        className="flex min-h-9 items-center rounded-[var(--r-s)] bg-gomma px-2.5 text-[12px] font-semibold text-white opacity-90"
       >
-        <span className="t-etichetta flex items-center bg-nero px-2 !text-[11px] text-carta">Demo</span>
-        <span className="flex items-center px-2.5">Apex Media</span>
+        Demo · Apex Media
       </button>
     </div>
   );

@@ -73,7 +73,7 @@ function render(anima = true) {
     $('#icsLink').href = URL.createObjectURL(new Blob([ics(t)], { type: 'text/calendar;charset=utf-8' }));
     $('#copyB').onclick = async () => { try { await navigator.clipboard.writeText(`${t.nome}, ${quando} alle ${hm(S.time)}, ${INFO.nome}, ${INFO.via}, Alessandria. Codice ${S.code}`); $('#copyMsg').textContent = 'Dettagli copiati.'; } catch (e) { $('#copyMsg').textContent = 'Copia non riuscita: annota il codice qui sopra.'; } };
     $('#newB').onclick = () => { Object.assign(S, { step: 0, type: null, date: null, time: null, code: null }); S.data.note = ''; render(); };
-    if (!RM) gsap.fromTo('.codice', { filter: 'blur(18px)', opacity: 0, scale: 1.15 }, { filter: 'blur(0px)', opacity: 1, scale: 1, duration: 0.9, ease: 'power3.out' });
+    if (!RM) gsap.fromTo('.codice', { autoAlpha: 0, scale: 1.12 }, { autoAlpha: 1, scale: 1, duration: 0.7, ease: 'power3.out' });
   }
   if (anima && !RM) gsap.fromTo(body.children, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.04, ease: 'power2.out', clearProps: 'transform,opacity' });
   const h = $('h3', body); if (h && anima) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
@@ -115,7 +115,8 @@ function ics(t) {
     'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
 }
 
-/* ---- apertura e chiusura dell'inserto ---- */
+/* ---- apertura e chiusura dell'inserto: sale dal basso sul telefono, entra da destra sul computer ---- */
+const lato = () => (innerWidth < 900 ? { yPercent: 100 } : { xPercent: 100 });
 function trap(e) {
   if (e.key === 'Escape') { e.preventDefault(); chiudiPrenota(); return; }
   if (e.key !== 'Tab') return;
@@ -134,12 +135,12 @@ export function apriPrenota({ tipo = null, note = '' } = {}) {
   hooks.onApri?.();
   render(false);
   if (!RM) {
-    gsap.fromTo(foglio, { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 0.75, ease: 'expo.out', clearProps: 'clipPath' });
+    gsap.fromTo(foglio, lato(), { xPercent: 0, yPercent: 0, duration: 0.6, ease: 'expo.out', clearProps: 'transform' });
     gsap.fromTo('.ins-velo', { opacity: 0 }, { opacity: 1, duration: 0.4 });
-    gsap.fromTo(body.children, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.6, stagger: 0.05, delay: 0.15, ease: 'power3.out', clearProps: 'transform,opacity' });
+    gsap.fromTo(body.children, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.05, delay: 0.15, ease: 'power3.out', clearProps: 'transform,opacity' });
   }
   document.addEventListener('keydown', trap);
-  setTimeout(() => ($('h3', body) || $('.ui', foglio)).focus({ preventScroll: true }), 60);
+  setTimeout(() => ($('h3', body) || $('.chiudi', foglio)).focus({ preventScroll: true }), 60);
 }
 export function chiudiPrenota() {
   if (ins.hidden) return;
@@ -147,7 +148,7 @@ export function chiudiPrenota() {
   const fine = () => { ins.hidden = true; document.documentElement.classList.remove('modale'); hooks.onChiudi?.(); ultimoFocus?.focus?.({ preventScroll: true }); };
   if (RM) return fine();
   gsap.to('.ins-velo', { opacity: 0, duration: 0.35 });
-  gsap.to(foglio, { clipPath: 'inset(0 0 0 100%)', duration: 0.5, ease: 'power3.in', onComplete: () => { gsap.set(foglio, { clearProps: 'clipPath' }); fine(); } });
+  gsap.to(foglio, { ...lato(), duration: 0.35, ease: 'power3.in', onComplete: () => { gsap.set(foglio, { clearProps: 'transform' }); fine(); } });
 }
 export function ultimaPrenotazione() { return store.get('diottria-ultima', null); }
 export function initPrenota(h = {}) {

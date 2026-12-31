@@ -14,7 +14,6 @@ export default function PaginaPrenota() {
     <>
       <Header />
       <Foglio
-        codice="MOD. OB-08"
         titolo="Prenota il lavoro"
         sotto="Scegli quando porti l'auto. Ricevi subito il numero di pratica: con quello segui la riparazione dal telefono."
       >

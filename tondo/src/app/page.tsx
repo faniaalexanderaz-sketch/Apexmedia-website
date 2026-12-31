@@ -1,21 +1,21 @@
 import { Footer } from "@/components/Footer";
+import { Apertura } from "@/components/home/Apertura";
 import { Consegna } from "@/components/home/Consegna";
-import { Hero } from "@/components/home/Hero";
 import { Impasto } from "@/components/home/Impasto";
 import { Info } from "@/components/home/Info";
 import { Menu } from "@/components/home/Menu";
-import { Stagione } from "@/components/home/Stagione";
+import { Scatola } from "@/components/home/Scatola";
 import { FedeltaHome } from "@/components/home/TesseraMini";
 
 export default function Home() {
   return (
     <>
-      <Hero />
-      <Stagione />
+      <Apertura />
       <Menu />
-      <Impasto />
+      <Scatola />
       <Consegna />
       <FedeltaHome />
+      <Impasto />
       <Info />
       <Footer />
     </>

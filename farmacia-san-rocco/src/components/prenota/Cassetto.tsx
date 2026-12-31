@@ -331,7 +331,7 @@ function PassoGiorno({ titolo, servizio }: TitoloRef & { servizio: Servizio }) {
         </div>
       ) : (
         <p className="vuoto">
-          Nei prossimi 14 giorni non ci sono posti per questo servizio. Chiamaci allo 0131 254 187: troviamo un buco.
+          Nei prossimi 14 giorni non ci sono posti per questo servizio. Chiamaci allo 0131 000 187: troviamo un buco.
         </p>
       )}
 
@@ -341,7 +341,7 @@ function PassoGiorno({ titolo, servizio }: TitoloRef & { servizio: Servizio }) {
             {errore}
           </p>
         )}
-        <button type="button" className="btn btn-corallo btn-pieno" onClick={avanti}>
+        <button type="button" className="btn btn-primo btn-pieno" onClick={avanti}>
           {stato.ora && stato.giorno ? `Continua con le ${stato.ora}` : "Continua"}
         </button>
       </div>
@@ -471,7 +471,7 @@ function PassoDati({ titolo, servizio }: TitoloRef & { servizio: Servizio }) {
       </div>
 
       <div className="cassetto-azioni">
-        <button type="submit" className="btn btn-corallo btn-pieno">
+        <button type="submit" className="btn btn-primo btn-pieno">
           Vai al riepilogo
         </button>
       </div>
@@ -523,11 +523,11 @@ function PassoRiepilogo({
       <div className="cassetto-azioni">
         {invio ? (
           <div className="invio" role="status">
-            <Croce size={36} className="croce-carica" colori={["#2F5D50", "#2F5D50", "#E8735A", "#2F5D50", "#2F5D50"]} />
+            <Croce size={36} className="croce-carica" />
             <span>Fissiamo l’appuntamento…</span>
           </div>
         ) : (
-          <button type="button" className="btn btn-corallo btn-pieno" onClick={onConferma}>
+          <button type="button" className="btn btn-primo btn-pieno" onClick={onConferma}>
             Conferma prenotazione
           </button>
         )}
@@ -571,7 +571,7 @@ function PassoFatto({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `farmacia-san-rocco-${stato.codice}.ics`;
+    a.download = `farmacia-bovone-${stato.codice}.ics`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -580,7 +580,7 @@ function PassoFatto({
 
   return (
     <div className="conferma" ref={box}>
-      <Croce size={64} colori={["#F4D58D", "#E8735A", "#2F5D50", "#E8735A", "#F4D58D"]} />
+      <Croce size={64} />
       <h2 className="passo-titolo conferma-entra" ref={titolo} tabIndex={-1}>
         Ti aspettiamo {nomeData(data)} alle {stato.ora}.
       </h2>
@@ -595,7 +595,7 @@ function PassoFatto({
         <strong>Cosa portare:</strong> {servizio.portare}
       </p>
       <div className="cassetto-azioni conferma-entra">
-        <button type="button" className="btn btn-corallo btn-pieno" onClick={scarica}>
+        <button type="button" className="btn btn-primo btn-pieno" onClick={scarica}>
           <IconaCalendario size={22} /> Aggiungi al calendario
         </button>
         <div className="conferma-secondari">

@@ -45,7 +45,7 @@ function AggiungiAllaHome() {
     <div>
       <button
         type="button"
-        className="btn btn-crema"
+        className="btn btn-chiaro"
         onClick={async () => {
           if (evento.current) {
             await evento.current.prompt();
@@ -60,7 +60,7 @@ function AggiungiAllaHome() {
         <IcoCasa size={20} /> Aggiungi alla Home
       </button>
       {aiuto && (
-        <p className="mt-3 max-w-[46ch] rounded-[18px] bg-white p-4 text-[0.95rem] ring-2 ring-[var(--color-nero)]">
+        <p className="mt-3 max-w-[46ch] border-l-[3px] border-[var(--color-nero)] pl-4 text-[0.95rem]">
           {ios ? (
             <>
               Su iPhone: tocca il tasto <strong>Condividi</strong> in basso in Safari, poi <strong>Aggiungi alla schermata Home</strong>. La tessera si apre come un&apos;app.
@@ -122,7 +122,7 @@ export function PaginaFedelta() {
       router.push("/cassa");
     } else {
       avvisa("Codice pronto: scegli la pizza e lo trovi già alla cassa.");
-      router.push("/#stagione");
+      router.push("/#menu");
     }
   }
 
@@ -138,11 +138,11 @@ export function PaginaFedelta() {
 
   return (
     <div>
-      <section data-tinta="pomodoro" className="bg-[var(--color-pomodoro)]">
+      <section className="bg-[var(--color-cartone)]">
         <div className="contenitore grid items-center gap-10 py-10 md:py-16 lg:grid-cols-[1fr_1.15fr]">
-          <div className="text-[var(--color-crema)]">
-            <h1 className="titolo titolo-xl">La tua tessera.</h1>
-            <ul className="mt-6 max-w-[46ch] space-y-2 rounded-[24px] bg-[var(--color-crema)] p-5 text-[var(--color-nero)]">
+          <div>
+            <h1 className="titolo titolo-xl">La tua tessera</h1>
+            <ul className="mt-6 max-w-[46ch] space-y-2 text-[1.05rem] leading-snug">
               <li>Ogni pizza ordinata qui vale un timbro. Fritti, dolci e bibite no.</li>
               <li>Al decimo timbro nasce un codice: la pizza più cara del prossimo ordine è gratis.</li>
               <li>La pizza gratis non dà timbri. I codici non scadono.</li>
@@ -152,12 +152,12 @@ export function PaginaFedelta() {
             </div>
           </div>
           <div>
-            {pronto ? <Tessera timbri={tessera.timbri} premi={liberi.length} animati={animati} nome={cliente.nome || undefined} /> : <div className="aspect-[5/3] rounded-[30px] bg-[var(--color-crema)]/60" />}
+            {pronto ? <Tessera timbri={tessera.timbri} premi={liberi.length} animati={animati} nome={cliente.nome || undefined} /> : <div className="aspect-[5/3] rounded-[4px] bg-[var(--color-carta)]/60" />}
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <button type="button" className="btn btn-nero" onClick={timbroDemo}>
                 Aggiungi un timbro (demo)
               </button>
-              <p className="titolo text-[1.2rem] font-bold text-[var(--color-crema)]">
+              <p className="font-bold">
                 {pronto ? `Mancano ${TIMBRI_PER_PREMIO - tessera.timbri} timbri alla pizza gratis` : ""}
               </p>
             </div>
@@ -175,23 +175,23 @@ export function PaginaFedelta() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[80] grid place-items-center bg-[rgb(26_26_26/0.6)] p-4"
+            className="fixed inset-0 z-[80] grid place-items-center bg-[rgb(20_20_20/0.7)] p-4"
           >
             <motion.div
               initial={{ scale: 0.6, rotate: -8 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={{ type: "spring", stiffness: 420, damping: 16 }}
-              className="w-[min(420px,100%)] rounded-[32px] border-[3px] border-[var(--color-nero)] bg-[var(--color-crema)] p-7 text-center"
+              className="w-[min(420px,100%)] rounded-[4px] bg-[var(--color-giallo)] p-7"
             >
-              <p className="occhiello text-[var(--color-pomodoro-testo)]">Dieci timbri</p>
-              <h2 id="festa-titolo" className="titolo titolo-l mt-2">
-                Pizza gratis.
+              <p className="font-bold">Dieci timbri</p>
+              <h2 id="festa-titolo" className="titolo titolo-xl mt-1">
+                Pizza gratis
               </h2>
               <p className="mt-3">Il tuo codice:</p>
-              <p className="titolo mt-1 rounded-2xl bg-[var(--color-pistacchio)] py-3 text-[1.7rem] tracking-wide">{festa}</p>
-              <p className="mt-3 text-[0.95rem] text-[var(--color-nero-2)]">Vale la pizza più cara del prossimo ordine. Lo trovi anche qui sotto e alla cassa.</p>
+              <p className="prezzo mt-1 rounded-[4px] bg-[var(--color-nero)] px-4 py-3 text-[1.6rem] tracking-wide text-[var(--color-giallo)]">{festa}</p>
+              <p className="mt-3 text-[0.95rem]">Vale la pizza più cara del prossimo ordine. Lo trovi anche qui sotto e alla cassa.</p>
               <div className="mt-5 flex flex-col gap-2">
-                <button type="button" className="btn btn-blu" onClick={() => usa(festa)} autoFocus>
+                <button type="button" className="btn btn-nero" onClick={() => usa(festa)} autoFocus>
                   Usalo adesso
                 </button>
                 <button type="button" className="btn btn-chiaro" onClick={() => setFesta(null)}>
@@ -210,14 +210,14 @@ export function PaginaFedelta() {
             Ancora nessuna: ti mancano {TIMBRI_PER_PREMIO - tessera.timbri} timbri. Per provare la demo, premi «Aggiungi un timbro» qui sopra fino al decimo.
           </p>
         ) : (
-          <ul className="mt-5 grid gap-3 md:grid-cols-2">
+          <ul className="mt-5 max-w-[720px] border-t-[3px] border-[var(--color-nero)]">
             {liberi.map((c) => (
-              <li key={c.codice} className="flex flex-wrap items-center gap-3 rounded-[24px] bg-white p-4 ring-2 ring-[var(--color-nero)]">
-                <p className="titolo mr-auto text-[1.3rem] tracking-wide">{c.codice}</p>
+              <li key={c.codice} className="flex flex-wrap items-center gap-3 border-b border-black/15 py-3">
+                <p className="prezzo mr-auto text-[1.3rem] tracking-wide">{c.codice}</p>
                 <button type="button" className="btn btn-chiaro btn-piccolo" onClick={() => copia(c.codice)}>
                   {copiato === c.codice ? "Copiato" : "Copia"}
                 </button>
-                <button type="button" className="btn btn-blu btn-piccolo" onClick={() => usa(c.codice)}>
+                <button type="button" className="btn btn-nero btn-piccolo" onClick={() => usa(c.codice)}>
                   Usalo adesso
                 </button>
               </li>

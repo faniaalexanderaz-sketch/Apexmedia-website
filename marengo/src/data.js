@@ -1,8 +1,9 @@
-/* Autoscuola Marengo: TUTTI i contenuti del sito (presi dal sito vecchio, ritoccati dove serviva).
+/* Autoscuola Ravera (cartella marengo): TUTTI i contenuti del sito (presi dal sito vecchio, ritoccati dove serviva).
    Attività inventata: demo Apex Media. */
 
 export const SCUOLA = {
-  nome: 'Autoscuola Marengo',
+  nome: 'Autoscuola Ravera',
+  cosa: 'Patenti per auto e moto',
   citta: 'Alessandria',
   via: 'Spalto Marengo 52',
   cap: '15121 Alessandria',
@@ -56,7 +57,7 @@ export const TEORIA = {
 };
 
 export const ISTRUTTORI = [
-  { n: 'Gianni Ravera', s: 'GR', d: 'Istruttore dal 1998. Ha accompagnato all\'esame mezza Alessandria, genitori compresi.', r: 'Patente B' },
+  { n: 'Gianni Ravera', s: 'GR', d: 'Istruttore dal 1998. Ha accompagnato all\'esame mezza Alessandria, genitori compresi.', r: 'Titolare · Patente B' },
   { n: 'Sara Bonelli', s: 'SB', d: 'Moto e patente A. Ti insegna prima a cadere bene, poi a non cadere.', r: 'Moto' },
   { n: 'Luca Cermelli', s: 'LC', d: 'Guide serali e autostrada. Calmo anche quando tu non lo sei.', r: 'Sera e autostrada' }
 ];
@@ -105,22 +106,9 @@ export const PORTARE = [
 /* Orari in cui la segreteria riceve per il primo appuntamento (lun–ven). */
 export const SLOT = ['9:30', '10:30', '11:30', '15:30', '16:30', '17:30', '18:30'];
 
-/* Le tappe della strada: frazione del percorso (0..1) e cartello. */
-export const STOPS = [
-  { id: 'patenti', t: 'Patenti', s: 0.075, sign: 'patenti' },
-  { id: 'strada', t: 'La strada per la patente', s: 0.175, sign: 'strada', until: 0.27 },
-  { id: 'orari', t: 'Orari della teoria', s: 0.31, sign: 'orari' },
-  { id: 'istruttori', t: 'Istruttori', s: 0.395, sign: 'istruttori' },
-  { id: 'genitori', t: 'Per i genitori', s: 0.48, sign: 'genitori' },
-  { id: 'dove', t: 'Dove siamo', s: 0.565, sign: 'dove' },
-  { id: 'quiz', t: 'Quiz all\'incrocio', s: 0.655, sign: 'quiz' },
-  { id: 'arrivo', t: 'Arrivo: iscriviti', s: 0.955, sign: 'arrivo' }
-];
-
 export const APEX = {
   url: 'https://infoapex.eu',
-  t: 'Demo · Apex Media',
-  d: 'Una strada da guidare al posto di una pagina da scorrere, e un quiz che porta iscritti ogni giorno. Lo facciamo anche per la tua autoscuola.'
+  t: 'Demo · Apex Media'
 };
 
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;' }[c]));

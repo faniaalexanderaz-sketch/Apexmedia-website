@@ -1,5 +1,5 @@
-// GSAP e Lenis arrivano dopo il primo disegno: la pagina si vede subito,
-// le animazioni partono quando il browser è libero.
+// GSAP arriva dopo il primo disegno: la pagina si vede subito,
+// gli oggetti cominciano a ruotare quando il browser è libero.
 
 type Pacchetto = {
   gsap: typeof import("gsap").gsap;
@@ -26,16 +26,7 @@ export function quandoLibero(fn: () => void) {
 
 export const movimentoRidotto = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-type Lenis = import("lenis").default;
-let lenis: Lenis | null = null;
-export const setLenis = (l: Lenis | null) => (lenis = l);
-export const getLenis = () => lenis;
-
-/** Scorre fino a un elemento (con Lenis se c'è). */
+/** Scorre fino a un elemento, con lo scorrimento del browser. */
 export function vaiA(id: string) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const l = getLenis();
-  if (l) l.scrollTo(el, { offset: -72, duration: 1.1 });
-  else el.scrollIntoView({ behavior: movimentoRidotto() ? "auto" : "smooth", block: "start" });
+  document.getElementById(id)?.scrollIntoView({ behavior: movimentoRidotto() ? "auto" : "smooth", block: "start" });
 }

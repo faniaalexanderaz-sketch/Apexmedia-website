@@ -21,12 +21,3 @@ export const COME_ARRIVARE = [
   { titolo: "In macchina", testo: "Parcheggio a pagamento in Piazza della Libertà, poi tre minuti a piedi. In Via San Lorenzo è zona a traffico limitato." },
   { titolo: "In bici", testo: "Rastrelliera davanti alla vetrina: legala pure lì." },
 ] as const;
-
-/** Prodotti usati in bottega, per tipologia (niente marchi). */
-export const PRODOTTI = ["pomata opaca", "cera all'acqua", "olio da barba", "balsamo dopobarba senza alcol", "schiuma calda da rasatura"];
-
-export const REGOLE = [
-  "Se arrivi con più di 10 minuti di ritardo, accorciamo il servizio.",
-  "Non puoi venire? Spostalo dal link nel messaggio, anche un'ora prima.",
-  "Bambini sotto i 12 anni: con un adulto, il seggiolino ce l'abbiamo noi.",
-];

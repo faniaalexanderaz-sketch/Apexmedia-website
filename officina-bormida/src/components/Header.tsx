@@ -1,46 +1,39 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import StatoApertura from "./StatoApertura";
-import IndicatoreTav from "./IndicatoreTav";
 
 const VOCI = [
   { href: "/#listino", testo: "Listino" },
+  { href: "/#segui", testo: "Segui la tua auto" },
   { href: "/#metodo", testo: "Come lavoriamo" },
-  { href: "/#info", testo: "Orari" },
-  { href: "/stato", testo: "Segui la tua auto" },
+  { href: "/#dove", testo: "Orari e mappa" },
 ];
 
-export default function Header({ tav = false, cta = true }: { tav?: boolean; cta?: boolean }) {
+/** Una sola barra in alto. `sigla`: logo ridotto alle iniziali (in home il nome è già il titolo). `cta`: mostra il tasto del preventivo (in home sta nell'apertura, qui resta di contorno). */
+export default function Header({ cta = true, sigla = false }: { cta?: boolean; sigla?: boolean }) {
   return (
-    <header id="testata" data-tav="01" className="sticky top-0 z-40 border-b-[1.5px] border-nero bg-carta">
-      <div className="flex h-16 items-center gap-3 px-[var(--margine)]">
-        <Logo />
-        <div className="hidden md:block">
-          <StatoApertura compatto />
-        </div>
-        <nav aria-label="Principale" className="ml-auto hidden lg:block">
+    <header className="sticky top-0 z-40 border-b border-[var(--filo)] bg-cemento">
+      <div className="flex h-[var(--header)] items-center gap-4 px-[var(--margine)]">
+        <Logo sigla={sigla} />
+        <nav aria-label="Principale" className="ml-auto hidden xl:block">
           <ul className="flex items-center">
             {VOCI.map((v) => (
               <li key={v.href}>
-                <Link href={v.href} className="t-etichetta flex min-h-11 items-center px-3 !text-[14px] underline-offset-4 hover:underline">
+                <Link href={v.href} className="flex min-h-11 items-center whitespace-nowrap px-3 text-[15px] font-semibold underline-offset-4 hover:underline">
                   {v.testo}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-        {tav ? <IndicatoreTav /> : null}
+        <div className="ml-auto whitespace-nowrap xl:ml-2">
+          <StatoApertura />
+        </div>
         {cta ? (
-          <Link href="/preventivo" className="btn btn-giallo btn-piccolo ml-auto whitespace-nowrap lg:ml-2">
-            <span className="sm:hidden">Preventivo</span>
-            <span className="hidden sm:inline">Preventivo in 1 minuto</span>
+          <Link href="/preventivo" className="btn btn-linea btn-piccolo hidden whitespace-nowrap sm:inline-flex">
+            Preventivo in 1 minuto
           </Link>
-        ) : (
-          <span className="ml-auto lg:hidden" />
-        )}
-      </div>
-      <div className="flex items-center gap-2 border-t border-[var(--filo)] px-[var(--margine)] py-1.5 md:hidden">
-        <StatoApertura />
+        ) : null}
       </div>
     </header>
   );

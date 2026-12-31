@@ -11,7 +11,7 @@ import { euro, minimoNotti, preventivo, servonoCulle, persone, type Ospiti } fro
 import { cameraLibera, type Occupazione } from "@/lib/disponibilita";
 import { nuovoCodice, usePalazzo, type Prenotazione } from "@/lib/store";
 import { scaricaIcs } from "@/lib/ics";
-import { ding, scatto } from "@/lib/suono";
+import { Chiave } from "../Chiave";
 import { Foto } from "../Foto";
 import { Calendario } from "./Calendario";
 
@@ -58,6 +58,8 @@ export function Ricevimento() {
   const [ospite, setOspite] = useState<Ospite>(OSPITE_VUOTO);
   const [privacy, setPrivacy] = useState(false);
   const [errori, setErrori] = useState<Record<string, string>>({});
+  /** L'avviso di un campo sparisce appena lo si corregge. */
+  const togliErrore = (campo: string) => setErrori((e) => (e[campo] ? { ...e, [campo]: "" } : e));
   const [conferma, setConferma] = useState<Prenotazione | null>(null);
   const [invio, setInvio] = useState(false);
 
@@ -134,7 +136,6 @@ export function Ricevimento() {
   }, [passo, conferma, pronto]);
 
   const scegliData = (d: ISO) => {
-    scatto(0.5);
     if (!arrivo || partenza || d <= arrivo) {
       // nuovo arrivo: la notte deve essere libera almeno in una camera
       setArrivo(d);
@@ -180,11 +181,9 @@ export function Ricevimento() {
   const avanti = () => {
     if (passo === 3 && !valida()) return;
     if (!puoAvanzare) return;
-    scatto(0.7);
     setPasso((p) => Math.min(p + 1, PASSI.length - 1));
   };
   const indietro = () => {
-    scatto(0.5);
     setPasso((p) => Math.max(0, p - 1));
   };
 
@@ -215,7 +214,6 @@ export function Ricevimento() {
       aggiungiPrenotazione(p);
       setConferma(p);
       setInvio(false);
-      ding();
     }, 900);
   };
 
@@ -275,8 +273,7 @@ export function Ricevimento() {
               </p>
             </div>
             <div className="chiave-appesa" aria-hidden>
-              <Foto nome="chiave-ritaglio" alt="" sizes="200px" />
-              <span className="chiave-numero">{c.id}</span>
+              <Chiave numero={c.id} />
             </div>
           </div>
           <MiePrenotazioni prenotazioni={prenotazioni} annulla={annulla} />
@@ -493,7 +490,6 @@ export function Ricevimento() {
                     ospiti={ospiti}
                     scelta={cameraId === c.id ? tariffa : null}
                     scegli={(t) => {
-                      scatto(0.6);
                       setCameraId(c.id);
                       setTariffa(t);
                     }}
@@ -548,7 +544,6 @@ export function Ricevimento() {
                         type="checkbox"
                         checked={!!extra[e.id]}
                         onChange={(ev) => {
-                          scatto(0.4);
                           setExtra((x) => ({ ...x, [e.id]: ev.target.checked }));
                         }}
                       />
@@ -587,7 +582,10 @@ export function Ricevimento() {
                     value={ospite.nome}
                     aria-invalid={!!errori.nome}
                     aria-describedby={errori.nome ? "errore-nome" : undefined}
-                    onChange={(e) => setOspite({ ...ospite, nome: e.target.value })}
+                    onChange={(e) => {
+                      setOspite({ ...ospite, nome: e.target.value });
+                      togliErrore("nome");
+                    }}
                   />
                 </Campo>
                 <Campo id="cognome" etichetta="Cognome" errore={errori.cognome}>
@@ -597,7 +595,10 @@ export function Ricevimento() {
                     value={ospite.cognome}
                     aria-invalid={!!errori.cognome}
                     aria-describedby={errori.cognome ? "errore-cognome" : undefined}
-                    onChange={(e) => setOspite({ ...ospite, cognome: e.target.value })}
+                    onChange={(e) => {
+                      setOspite({ ...ospite, cognome: e.target.value });
+                      togliErrore("cognome");
+                    }}
                   />
                 </Campo>
                 <Campo id="email" etichetta="Email" errore={errori.email}>
@@ -609,7 +610,10 @@ export function Ricevimento() {
                     value={ospite.email}
                     aria-invalid={!!errori.email}
                     aria-describedby={errori.email ? "errore-email" : undefined}
-                    onChange={(e) => setOspite({ ...ospite, email: e.target.value })}
+                    onChange={(e) => {
+                      setOspite({ ...ospite, email: e.target.value });
+                      togliErrore("email");
+                    }}
                   />
                 </Campo>
                 <Campo id="telefono" etichetta="Telefono" errore={errori.telefono}>
@@ -621,7 +625,10 @@ export function Ricevimento() {
                     value={ospite.telefono}
                     aria-invalid={!!errori.telefono}
                     aria-describedby={errori.telefono ? "errore-telefono" : undefined}
-                    onChange={(e) => setOspite({ ...ospite, telefono: e.target.value })}
+                    onChange={(e) => {
+                      setOspite({ ...ospite, telefono: e.target.value });
+                      togliErrore("telefono");
+                    }}
                   />
                 </Campo>
                 <Campo id="orario" etichetta="Arrivo previsto">
@@ -654,7 +661,10 @@ export function Ricevimento() {
                       checked={privacy}
                       aria-invalid={!!errori.privacy}
                       aria-describedby={errori.privacy ? "errore-privacy" : undefined}
-                      onChange={(e) => setPrivacy(e.target.checked)}
+                      onChange={(e) => {
+                        setPrivacy(e.target.checked);
+                        togliErrore("privacy");
+                      }}
                     />
                     <span>Acconsento a conservare questi dati per gestire il soggiorno.</span>
                   </label>

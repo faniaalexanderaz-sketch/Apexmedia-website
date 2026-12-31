@@ -7,17 +7,16 @@ import { BottonePrenota } from "../prenota/BottonePrenota";
 export function Piede() {
   return (
     <footer className="piede">
+      <div className="dentro">
       <div className="piede-cta">
-        <p className="piede-titolo">
-          Ordini adesso, <em>ritiri in 2 ore.</em>
-        </p>
-        <Link href="/negozio" className="btn btn-corallo">
+        <p className="piede-titolo">Negozio online, ritiro in 2 ore</p>
+        <Link href="/negozio" className="btn btn-limone">
           Vai al negozio
         </Link>
       </div>
       <div className="piede-griglia">
         <div>
-          <Croce size={34} colori={["#F4D58D", "#F4D58D", "#E8735A", "#F4D58D", "#F4D58D"]} />
+          <Croce size={40} />
           <p className="piede-nome">{FARMACIA.nome}</p>
           <p>
             {FARMACIA.via}
@@ -75,7 +74,7 @@ export function Piede() {
       </div>
       <div className="piede-legale">
         <p>
-          Dott. Piero Ferraris, direttore responsabile. I servizi non sostituiscono la visita del medico: in caso di
+          Dott. Carlo Bovone, direttore responsabile. I servizi non sostituiscono la visita del medico: in caso di
           sintomi acuti chiama il 112.
         </p>
         <p className="demo">
@@ -83,8 +82,10 @@ export function Piede() {
           <a href="https://infoapex.eu" rel="noopener">
             Apex Media
           </a>
-          . Attività non reale: nomi, indirizzo, numeri e persone sono inventati, le foto vengono da Unsplash.
+          . Attività non reale: nomi, indirizzo, numeri e persone sono inventati. Le foto di confezioni ed erbe sono
+          dimostrative, generate per questo sito.
         </p>
+      </div>
       </div>
     </footer>
   );

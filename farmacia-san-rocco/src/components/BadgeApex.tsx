@@ -53,7 +53,7 @@ export function BadgeApex() {
             Questa farmacia non esiste: è un progetto dimostrativo di Apex Media. Prenotazioni, orari e turni funzionano
             davvero, solo che non mandano niente a nessuno.
           </p>
-          <a className="btn btn-corallo apex-link" href="https://infoapex.eu" target="_blank" rel="noopener">
+          <a className="btn btn-primo apex-link" href="https://infoapex.eu" target="_blank" rel="noopener">
             Parla con Apex Media
           </a>
         </div>

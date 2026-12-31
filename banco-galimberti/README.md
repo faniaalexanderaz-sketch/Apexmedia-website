@@ -75,11 +75,16 @@ campi dei tipi in `src/lib/tipi.ts`, funzioni di `repo/` riscritte come Server A
 
 - Next.js 16 (App Router) + TypeScript + Tailwind v4 (token in `src/app/globals.css`), Framer Motion
   per animazioni brevi; `prefers-reduced-motion` rispettato (lo scontrino appare e basta).
-- Font **solo** Spline Sans (interfaccia) e Spline Sans Mono (scontrini, importi, codici). Nel PDF
-  gli stessi font, in TTF in `public/font-pdf/`. Icone: solo Phosphor.
-- Colori: carta #FBF8F1, inchiostro #1D2E6B, verde #2F7A55 (incassato), bordeaux #7A1F2B (azioni
-  principali), rosso #D2402F (errori), giallo evidenziatore #F7E37A, grigio matita #8A8A85.
-  Grafici: banco #2F4BA8 e fatture #B07D12, verificati per daltonismo e contrasto.
+- **Aspetto (30/12/2026, "il banco dall'alto")**: ingresso su fondo bianco con salumi, formaggi e olive ritagliati visti
+  dall'alto che escono dai bordi (`public/ritagli/`, prompt in `CREDITS.md`) e cartellini gialli col prezzo VERO letto da
+  `src/data/catalogo.ts`. Un tasto principale, "Entra come titolare". Dentro: menu inchiostro, articoli come tasti a colore
+  pieno del reparto, totale come cifra più grande, "Incassa" unico tasto pieno. Nei Conti una cifra grande e quattro piccole.
+- Font **solo** Figtree (interfaccia, 800 nei titoli) e Spline Sans Mono (importi, codici, scontrini). Nel PDF restano
+  Spline Sans e Spline Sans Mono in TTF (`public/font-pdf/`). Icone: solo Phosphor.
+- Colori: bianco, inchiostro #1B2340, rosso affettatrice #C4122F SOLO per le azioni (nel CSS si chiama ancora "bordeaux"),
+  verde #2F7A55 (incassato), rosso scuro #A01F18 (errori, sempre con una parola accanto), giallo cartellino #F7E37A.
+  Reparti: colori pieni in `REPARTI`. Grafici: banco #2F4BA8 e fatture #B07D12, verificati per daltonismo e contrasto.
+- Tolti e da non rimettere: carta avorio, righe da registro, etichette maiuscole spaziate, bordo colorato a sinistra delle card.
 - PDF (pdf-lib) e zip (fflate) generati nel browser. Sito `noindex`, PWA installabile.
 - WhatsApp apre `wa.me/?text=...` senza numero per i clienti finti.
 

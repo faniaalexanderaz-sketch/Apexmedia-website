@@ -1,0 +1,14 @@
+/* Autoscuola Ravera · i disegni delle domande del quiz. */
+/* Segnali del quiz (SVG). Disegni originali con forme e colori del Codice. */
+export const PICTO = {
+  precedenza: '<svg viewBox="0 0 100 100"><path d="M6 12h88L50 90Z" fill="#fff" stroke="#C8102E" stroke-width="9" stroke-linejoin="round"/></svg>',
+  stop: '<svg viewBox="0 0 100 100"><path d="M30 4h40l26 26v40L70 96H30L4 70V30Z" fill="#C8102E" stroke="#fff" stroke-width="3"/><text x="50" y="61" text-anchor="middle" font-family="Rubik,Arial,sans-serif" font-weight="700" font-size="29" fill="#fff">STOP</text></svg>',
+  senso: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#C8102E"/><rect x="20" y="41" width="60" height="18" fill="#fff"/></svg>',
+  sosta: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#0B4EA2" stroke="#C8102E" stroke-width="10"/><path d="M22 22 78 78" stroke="#C8102E" stroke-width="10"/></svg>',
+  pericolo: '<svg viewBox="0 0 100 100"><path d="M50 8 94 88H6Z" fill="#fff" stroke="#C8102E" stroke-width="9" stroke-linejoin="round"/><rect x="46" y="38" width="8" height="28" rx="2" fill="#1B1B1E"/><circle cx="50" cy="75" r="5" fill="#1B1B1E"/></svg>',
+  striscia: '<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="12" fill="#2E2E33"/><rect x="47" y="0" width="6" height="100" fill="#fff"/><rect x="8" y="0" width="3" height="100" fill="#fff"/><rect x="89" y="0" width="3" height="100" fill="#fff"/><path d="M22 60h14v22H22zM64 22h14v22H64z" fill="#F6C400"/></svg>',
+  semaforo: '<svg viewBox="0 0 100 100"><rect x="30" y="4" width="40" height="92" rx="10" fill="#1B1B1E"/><circle cx="50" cy="24" r="10" fill="#5a2a2a"/><circle cx="50" cy="50" r="10" fill="#F6C400"/><circle cx="50" cy="76" r="10" fill="#244a33"/></svg>',
+  incrocio: '<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="12" fill="#FDE6EB"/><rect x="36" y="0" width="28" height="100" fill="#2E2E33"/><rect x="0" y="36" width="100" height="28" fill="#2E2E33"/><rect x="40" y="70" width="12" height="20" rx="3" fill="#F6C400"/><rect x="72" y="40" width="20" height="12" rx="3" fill="#0B4EA2"/></svg>',
+  cintura: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#0B4EA2"/><circle cx="50" cy="28" r="8" fill="#fff"/><path d="M36 82V52q0-12 14-12t14 12v30Z" fill="#fff"/><path d="M38 44 64 76" stroke="#C8102E" stroke-width="7" stroke-linecap="round"/></svg>',
+  pioggia: '<svg viewBox="0 0 100 100"><path d="M50 8 94 88H6Z" fill="#fff" stroke="#C8102E" stroke-width="9" stroke-linejoin="round"/><rect x="38" y="44" width="24" height="14" rx="4" fill="#1B1B1E"/><circle cx="43" cy="60" r="3.5" fill="#1B1B1E"/><circle cx="57" cy="60" r="3.5" fill="#1B1B1E"/><path d="M34 74q5-6 10 0t10 0 10 0M30 66q4-4 8 0" stroke="#1B1B1E" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>'
+};

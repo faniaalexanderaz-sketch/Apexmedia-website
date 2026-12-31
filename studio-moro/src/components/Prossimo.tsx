@@ -1,104 +1,116 @@
 "use client";
 
-import { useState } from "react";
-import { nomeCompleto, persona } from "@data/equipe";
-import { quandoBreve } from "@/lib/tempo";
-import { useStato } from "./Stato";
-import { Calendario, Freccia, Telefono, Foglio } from "./Icone";
+import { useEffect, useMemo, useState } from "react";
 import { STUDIO } from "@data/studio";
+import { giorniAgenda, slotDelGiorno, type Slot } from "@/lib/agenda";
+import { hhmm, quando, quandoBreve } from "@/lib/tempo";
+import { useStato } from "./Stato";
+import { Calendario, Telefono } from "./Icone";
 
-/** Testo che cambia con un rullo morbido: il nuovo sale, il vecchio esce. */
-export function Rullo({ testo }: { testo: string }) {
-  const [s, setS] = useState<{ cur: string; prev: string | null; k: number }>({ cur: testo, prev: null, k: 0 });
-  if (s.cur !== testo) setS({ cur: testo, prev: s.cur, k: s.k + 1 });
-  return (
-    <span className="rullo" aria-live="polite">
-      {s.prev !== null && (
-        <span key={s.k - 1} data-esce="" aria-hidden onAnimationEnd={() => setS((x) => ({ ...x, prev: null }))}>
-          {s.prev}
-        </span>
-      )}
-      <span key={s.k}>{s.cur}</span>
-    </span>
-  );
+type Posto = Slot & { data: string };
+
+/** I primi tre posti liberi veri per una prima visita, con chiunque dei dentisti. */
+export function usePrimiPosti(n = 3) {
+  const { ora, prenotazioni } = useStato();
+  return useMemo(() => {
+    if (!ora) return null;
+    const lista: Posto[] = [];
+    for (const data of giorniAgenda(ora)) {
+      for (const s of slotDelGiorno("prima", "primo", data, prenotazioni, ora)) {
+        lista.push({ ...s, data });
+        if (lista.length === n) return lista;
+      }
+    }
+    return lista;
+  }, [ora, prenotazioni, n]);
 }
 
-export function useProssimoTesto() {
-  const { prossimo, ora } = useStato();
-  if (!prossimo || !ora) return null;
-  return { quando: quandoBreve(prossimo.data, prossimo.inizio, ora.data), chi: persona(prossimo.persona)! };
-}
-
-/** Pillola in testata: "Prossimo posto libero: domani 9:30". */
-export function ProssimoPill() {
-  const t = useProssimoTesto();
-  const { apriCassetto, prossimo } = useStato();
+/** I tre gettoni color burro dell'apertura: si toccano e si è già al passo dei dati. */
+export function PostiLiberi() {
+  const posti = usePrimiPosti();
+  const { ora, apriCassetto } = useStato();
   return (
-    <button
-      className="prossimo"
-      onClick={() => apriCassetto(prossimo ? { motivo: "prima", persona: prossimo.persona, data: prossimo.data, inizio: prossimo.inizio } : { motivo: "prima" })}
-    >
-      <span className="pallino" aria-hidden />
-      <span>
-        Prossimo posto libero
-        <br />
-        <b className="num">{t ? <Rullo testo={t.quando} /> : "…"}</b>
-      </span>
-    </button>
-  );
-}
-
-/** Scheda sopra la foto dell'hero. */
-export function PostoCard() {
-  const t = useProssimoTesto();
-  const { apriCassetto, prossimo } = useStato();
-  return (
-    <div className="posto-card">
-      <p className="occhiello">Prossimo posto per una prima visita</p>
-      <p className="quando num">{t ? <Rullo testo={t.quando} /> : " "}</p>
-      <p className="morbido" style={{ fontSize: "0.9375rem", lineHeight: 1.4 }}>
-        {t ? `con ${nomeCompleto(t.chi)}` : " "} · 45 minuti · 60 €
+    <div className="posti" aria-live="polite">
+      <p className="posti-titolo" id="posti-titolo">
+        Primi posti liberi per una prima visita
       </p>
-      <button
-        className="btn btn--bosco btn--piccolo"
-        onClick={() => apriCassetto(prossimo ? { motivo: "prima", persona: prossimo.persona, data: prossimo.data, inizio: prossimo.inizio } : { motivo: "prima" })}
-      >
-        Prenota questo orario <Freccia size={18} />
-      </button>
+      {posti && ora ? (
+        posti.length ? (
+          <ul className="posti-lista" aria-labelledby="posti-titolo">
+            {posti.map((p, i) => (
+              <li key={`${p.data}-${p.inizio}-${p.persona}`} style={{ "--i": i } as React.CSSProperties}>
+                <button
+                  className="posto"
+                  data-posto={`${p.data}-${p.inizio}`}
+                  onClick={() => apriCassetto({ motivo: "prima", persona: p.persona, data: p.data, inizio: p.inizio })}
+                  aria-label={`Prenota ${quandoBreve(p.data, p.inizio, ora.data)}`}
+                >
+                  <span className="posto-giorno">{quando(p.data, ora.data)}</span>
+                  <span className="posto-ora">{hhmm(p.inizio)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="posti-vuoto">Nei prossimi 21 giorni l&apos;agenda online è piena: chiamaci, un posto lo troviamo.</p>
+        )
+      ) : (
+        <ul className="posti-lista" aria-hidden>
+          {[0, 1, 2].map((i) => (
+            <li key={i}>
+              <span className="posto posto--attesa">
+                <span className="posto-giorno">agenda</span>
+                <span className="posto-ora">…</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
 
-/** Barra fissa in basso su telefono: prezzi, prenotazione, telefono. A un tocco da ovunque. */
+/**
+ * Barra fissa in basso sul telefono. Compare solo quando il bottone dell'apertura è uscito
+ * dallo schermo: così in ogni schermata c'è una sola azione principale.
+ */
 export function BarraMobile() {
-  const t = useProssimoTesto();
-  const { apriCassetto, prossimo, cassetto } = useStato();
+  const { apriCassetto, prossimo, ora, cassetto } = useStato();
+  const [serve, setServe] = useState(false);
+
+  useEffect(() => {
+    const el = document.getElementById("azione-apertura");
+    if (!el) {
+      const id = requestAnimationFrame(() => setServe(true));
+      return () => cancelAnimationFrame(id);
+    }
+    const oss = new IntersectionObserver(([e]) => setServe(!e.isIntersecting && e.boundingClientRect.top < 0));
+    oss.observe(el);
+    return () => oss.disconnect();
+  }, []);
+
+  const testo = prossimo && ora ? `Prenota · ${quandoBreve(prossimo.data, prossimo.inizio, ora.data)}` : "Prenota la prima visita";
   return (
-    <nav className="barra" aria-label="Azioni rapide" hidden={cassetto.aperto}>
-      <a className="barra-voce" href="#prezzi">
-        <Foglio size={22} />
-        Prezzi
-      </a>
+    <nav className="barra" aria-label="Azioni rapide" data-serve={serve && !cassetto.aperto ? "" : undefined} inert={!serve || cassetto.aperto}>
       <button
-        className="barra-prenota"
+        className="btn barra-prenota"
         onClick={() => apriCassetto(prossimo ? { motivo: "prima", persona: prossimo.persona, data: prossimo.data, inizio: prossimo.inizio } : { motivo: "prima" })}
       >
-        <small>Prossimo posto libero</small>
-        <b className="num">{t ? <>Prenota {t.quando}</> : "Prenota la prima visita"}</b>
+        <Calendario size={20} />
+        <span data-prossimo>{testo}</span>
       </button>
-      <a className="barra-voce" href={`tel:${STUDIO.telefonoLink}`}>
-        <Telefono size={22} />
-        Chiama
+      <a className="barra-tel" href={`tel:${STUDIO.telefonoLink}`} aria-label={`Chiama lo studio, ${STUDIO.telefono}`}>
+        <Telefono size={24} />
       </a>
     </nav>
   );
 }
 
-export function BottonePrenota({ className = "btn", testo = "Prenota la prima visita", motivo = "prima", persona: p }: { className?: string; testo?: string; motivo?: string; persona?: string }) {
+export function BottonePrenota({ className = "btn", testo = "Prenota la prima visita", motivo = "prima", persona: p, nota, icona = true }: { className?: string; testo?: string; motivo?: string; persona?: string; nota?: string; icona?: boolean }) {
   const { apriCassetto } = useStato();
   return (
-    <button className={className} onClick={() => apriCassetto({ motivo, persona: p })}>
-      <Calendario size={20} />
+    <button className={className} onClick={() => apriCassetto({ motivo, persona: p, nota })}>
+      {icona && <Calendario size={20} />}
       {testo}
     </button>
   );

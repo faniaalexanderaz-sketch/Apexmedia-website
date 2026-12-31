@@ -1,38 +1,38 @@
 # Forno Alba · demo Apex Media
 
-Panificio a legna inventato in Via Trotti 34 ad Alessandria: pane con lievito madre, focaccia al metro, dolci del
-sabato. **Il sito è una giornata del forno**: lo scroll è un orologio che va dalle 3:00 di notte alle 20:00, e sullo
-sfondo la STESSA inquadratura del laboratorio cambia luce ora dopo ora. Attività non reale, `noindex`.
+Panificio a legna inventato in Via Trotti 34 ad Alessandria. Attività non reale, `noindex`.
 
-## Come funziona
-- Sei ore, un momento ciascuna: 3:00 si accende il forno, 4:30 si sforna, 7:00 apre la bottega, 11:00 focaccia,
-  16:00 merenda, 19:30 si chiude. Tra un'ora e l'altra l'orologio scorre in modo continuo (a passi di 5 minuti).
-- All'apertura la pagina si posiziona sull'ora VERA di Alessandria (fuori dalle 3–20 parte dalle 3) e mostra
-  "adesso in forno: …". `?ora=10:30` forza un'ora (utile per screenshot).
-- L'orologio in alto a destra ha le cifre a tamburo 3D; toccandolo si apre il **quadrante** (menu a 24 ore) che
-  porta la lancetta all'ora scelta e scorre fin lì.
-- **Preordine**: giorno (da domani, o dopodomani dopo le 20; lunedì chiuso), fascia di ritiro ogni 30', prodotti con
-  quantità e "tagliato a fette", nome. Panettone e colomba solo di sabato e solo nella loro stagione (Natale: 15/11–6/1;
-  Pasqua: le 4 settimane prima, calcolata). Conferma con codice ALBA-XXXX e file .ics. Niente viene inviato:
-  `localStorage` (`forno-alba:bozza`, `forno-alba:ordini`).
+**Idea: il colore della pagina è il cielo di quell'ora.** Si parte alle 7 e si arriva alle 7 del giorno dopo: alba,
+farina, mezzogiorno, merenda, sera, notte. Fondi in tinta piatta, mai sfumati.
+
+## Sezioni, in ordine
+1. **7:00** apertura: pagnotta ritagliata enorme, titolo, un tasto "Preordina il pane", prezzo. Poi la riga "Sono le … In forno: …" con l'ora vera di Alessandria.
+2. **8:00** il pane: fette, grissini e filone ritagliati, ognuno con prezzo e "Metti da parte". Poi la crosta da vicino.
+3. **11:00** focaccia sul righello: scegliendo mezzo metro si taglia. Sul telefono il righello sta in piedi.
+4. **16:00** merenda e dolci del sabato (quelli fuori stagione restano solo come testo).
+5. **20:00** chiusura degli ordini, col tempo che manca davvero.
+6. **3:00** la stessa inquadratura del laboratorio alle 3, 4:30 e 7 (dissolvenza con lo scroll).
+7. **7:00** dove, orari, domande.
+
+L'orologio nella testata segue lo scroll e apre il menu a fasce colorate. `?ora=11:00` apre la pagina a quell'ora.
+
+## Preordine
+Giorno (da domani, o dopodomani dopo le 20; lunedì chiuso), fascia ogni 30', quantità, "tagliato a fette", nome.
+Panettone e colomba solo di sabato in stagione (Natale 15/11–6/1; Pasqua, 4 settimane prima, calcolata). Conferma con
+codice ALBA-XXXX e file .ics. Niente viene inviato: `localStorage` (`forno-alba:bozza`, `forno-alba:ordini`).
 
 ## File
-- `src/data.js`: TUTTI i contenuti (orari, prodotti e prezzi in centesimi, testi delle scene, FAQ, focaccia del giorno).
-- `src/main.js`: mappa scroll ↔ ora, orologio, quadrante, entrate GSAP, avvio sull'ora vera. Lenis per lo scroll.
-- `src/scene.js`: HTML delle sei ore. `src/tempo.js`: ora di Roma, Pasqua, stagioni, giorni e fasce di ritiro.
-- `src/cielo.js`: sfondo WebGL (due foto, dissolvenza a rumore con un lampo di luce, vapore tenue). Sul telefono le
-  foto `-s` e ~30 fps; senza WebGL o con movimento ridotto restano due `<img>` in dissolvenza.
-- `src/farina.js`: farina che cade e si posa sul bordo superiore delle lettere dei titoli (mappa delle altezze
-  ricavata ridisegnando ogni lettera in un canvas), poi l'animazione si ferma.
-- `src/preordine.js` + `src/cesto.js`: modulo e cestino con fisica (matter.js, i ritagli cadono dentro; max 4 per prodotto).
+- `src/data.js`: TUTTI i contenuti (orari, prezzi in centesimi, testi, FAQ).
+- `src/scene.js`: HTML delle sezioni e del menu. Lo inserisce `vite.config.js` nel build: la pagina si legge senza script. `aggiornaVivi` riempie ciò che dipende dall'ora vera.
+- `src/main.js`: orologio, scroll e ora, menu, taglio della focaccia, tasto fisso, foto di notte.
+- `src/tempo.js`: ora di Roma, Pasqua, stagioni, giorni e fasce. `src/farina.js`: farina che si posa sul titolo.
+- `src/preordine.js`, `src/cesto.js`: modulo e cestino (matter.js). `src/misure.json`: misure della pagnotta.
 
-Font SOLO Sorts Mill Goudy (titoli, anche corsivo) e Commissioner (testi e prezzi), in `public/assets/fonts/`.
-Colori: farina #F3EEE4, crosta #8A5A32, notte #14120F, brace #D9502B solo nelle scene notturne (3:00, 4:30, 19:30).
-Foto: vedi `CREDITS.md`.
+Font SOLO Vollkorn 900 e Commissioner 400/600. Colori in cima a `src/style.css`; brace #F0592F solo per le azioni.
 
 ## Comandi
-`npm install`, `npm run dev`, `npm run build` (Vite, uscita in `dist/`), `npx vite preview --port 4180`.
+`npm install`, `npm run dev`, `npm run build`, `npx vite preview --port 4180`.
 
 ## Vercel
-Progetto `forno-alba`, root directory `forno-alba`, framework Vite, online su forno-alba-panificio.vercel.app. Deploy automatici spenti (`vercel.json`):
-si pubblica con `create_deployment`.
+Progetto `forno-alba`, root directory `forno-alba`, framework Vite, online su forno-alba-panificio.vercel.app. Deploy
+automatici spenti: si pubblica con `create_deployment` e lo SHA dell'ultimo commit che tocca la cartella.

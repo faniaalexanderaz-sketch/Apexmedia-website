@@ -147,3 +147,11 @@ export function durata(minuti: number) {
   if (!h) return `${m} min`;
   return m ? `${h} h ${String(m).padStart(2, "0")}` : `${h} h`;
 }
+
+/** Come il listino è raggruppato sul cartello della home: ogni gruppo ha il suo pezzo accanto. */
+export const GRUPPI: { chiave: "tagliando" | "freni" | "gomme" | "altro"; nome: string; codici: string[] }[] = [
+  { chiave: "tagliando", nome: "Tagliando e olio", codici: ["SRV-011", "SRV-012"] },
+  { chiave: "freni", nome: "Freni", codici: ["SRV-014"] },
+  { chiave: "gomme", nome: "Gomme e assetto", codici: ["SRV-031", "SRV-032", "SRV-021"] },
+  { chiave: "altro", nome: "Clima e revisione", codici: ["SRV-041", "SRV-051"] },
+];

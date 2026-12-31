@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { LOCALE } from "@data/locale";
 
-/** Badge "Demo · Apex Media": piccolo, in basso a sinistra. Sul telefono compare solo dopo l'hero. */
+/** Badge "Demo · Apex Media": piccolo, in basso (a sinistra sul telefono, a destra sul computer). Sul telefono compare solo dopo l'hero. */
 export function BadgeApex() {
   const [aperto, setAperto] = useState(false);
   const [nascosto, setNascosto] = useState(false);

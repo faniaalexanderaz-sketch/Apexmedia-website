@@ -1,7 +1,7 @@
-import { Syne } from "next/font/google";
+import { Kanit, Syne } from "next/font/google";
 import localFont from "next/font/local";
 
-// Solo due famiglie: Syne per i titoli, General Sans (Fontshare, in locale) per tutto il resto.
+// Area clienti e gestionale: Syne per i titoli, General Sans (Fontshare, in locale) per tutto il resto.
 // "General Sans Num" è un ritaglio di General Sans con le sole cifre rese tabellari
 // (il file originale non ha la funzione tnum): serve a KPI, prezzi e tabelle che non "ballano".
 
@@ -30,3 +30,6 @@ export const generalNum = localFont({
   preload: false,
   adjustFontFallback: false,
 });
+
+// Solo per la home pubblica (src/app/sito.css): Kanit in corsivo pesante, da campagna sportiva.
+export const kanit = Kanit({ subsets: ["latin"], weight: ["700", "900"], style: "italic", variable: "--f-kanit", display: "swap" });

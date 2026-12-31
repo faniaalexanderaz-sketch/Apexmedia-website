@@ -3,7 +3,7 @@
 import { GIORNI_BREVI } from "@/lib/date";
 
 // Scala sequenziale a una sola tinta (inchiostro), dal chiaro allo scuro.
-const SCALA = ["#F1F2F8", "#D5DAEE", "#AEB8E0", "#7F8FCB", "#4F64B0", "#2F4BA8", "#1D2E6B"];
+const SCALA = ["#F1F2F5", "#D5DAEE", "#AEB8E0", "#7F8FCB", "#4F64B0", "#2F4BA8", "#1B2340"];
 const ORE = Array.from({ length: 13 }, (_, i) => i + 8);
 
 export function Affluenza({ medie, massimo, giorni, tabella }: { medie: number[][]; massimo: number; giorni: number[]; tabella: boolean }) {
@@ -39,7 +39,7 @@ export function Affluenza({ medie, massimo, giorni, tabella }: { medie: number[]
                   key={w}
                   title={giorni[w] ? `${GIORNI_BREVI[w]} ${h}–${h + 1}: ${fmt(v)} scontrini in media` : `${GIORNI_BREVI[w]}: chiuso`}
                   className="h-[22px] rounded-[3px]"
-                  style={k < 0 ? { background: "repeating-linear-gradient(135deg, transparent 0 4px, #E2DAC6 4px 5px)" } : { background: SCALA[k] }}
+                  style={k < 0 ? { background: "repeating-linear-gradient(135deg, transparent 0 4px, #DEDEDA 4px 5px)" } : { background: SCALA[k] }}
                 />
               );
             })}

@@ -15,16 +15,16 @@ export function CassaIllustrata({ pieni, className = "", decorativa = false, onT
           </pattern>
         </defs>
         {/* fondo e bordi della cassa */}
-        <rect x="4" y="4" width="322" height="222" rx="3" fill="#c9a57a" stroke="#1C1714" strokeWidth="1.2" />
+        <rect x="4" y="4" width="322" height="222" rx="3" fill="#c9a57a" stroke="#161311" strokeWidth="1.2" />
         <rect x="4" y="4" width="322" height="222" rx="3" fill="url(#venatura)" />
-        <rect x="16" y="16" width="298" height="198" fill="#a98458" stroke="#1C1714" strokeWidth=".8" />
+        <rect x="16" y="16" width="298" height="198" fill="#a98458" stroke="#161311" strokeWidth=".8" />
         {/* divisori */}
         {[115, 215].map((x) => (
-          <rect key={x} x={x - 2} y="16" width="4" height="198" fill="#c9a57a" stroke="#1C1714" strokeWidth=".6" />
+          <rect key={x} x={x - 2} y="16" width="4" height="198" fill="#c9a57a" stroke="#161311" strokeWidth=".6" />
         ))}
-        <rect x="16" y="113" width="298" height="4" fill="#c9a57a" stroke="#1C1714" strokeWidth=".6" />
+        <rect x="16" y="113" width="298" height="4" fill="#c9a57a" stroke="#161311" strokeWidth=".6" />
         {/* scritta a fuoco sul bordo */}
-        <text x="165" y="223" textAnchor="middle" fontSize="7" letterSpacing="2.4" fontFamily="var(--f-testo)" fill="#1C1714" fillOpacity=".7">
+        <text x="165" y="223" textAnchor="middle" fontSize="7" letterSpacing="2.4" fontFamily="var(--f-testo)" fill="#161311" fillOpacity=".7">
           CASCINA VALBRINA · VIGNALE M.TO
         </text>
       </svg>
@@ -34,7 +34,7 @@ export function CassaIllustrata({ pieni, className = "", decorativa = false, onT
           const v = slug ? vinoDa(slug) : null;
           const contenuto = v ? (
             <span data-posto={i} className="tappo relative grid aspect-square w-[58%] place-items-center rounded-full shadow-[inset_0_-4px_8px_rgb(0_0_0/0.35),0_2px_0_rgb(28_23_20/0.35)]" style={{ background: `radial-gradient(circle at 35% 30%, ${v.capsula}, ${v.vetro} 140%)` }}>
-              <span className="grid aspect-square w-[52%] place-items-center rounded-full border border-black/30 font-[family-name:var(--f-titolo)] text-[0.7rem] italic" style={{ color: v.capsula === "#F2EBDD" ? "#1C1714" : "#F2EBDD" }}>
+              <span className="grid aspect-square w-[52%] place-items-center rounded-full border border-black/30 font-[family-name:var(--f-titolo)] text-[0.6rem] tracking-[0.06em]" style={{ color: v.capsula === "#F2EBDD" ? "#161311" : "#F2EBDD" }}>
                 CV
               </span>
             </span>
@@ -46,7 +46,7 @@ export function CassaIllustrata({ pieni, className = "", decorativa = false, onT
           return (
             <li key={i} className="grid place-items-center">
               {v && onTogli ? (
-                <button type="button" onClick={() => onTogli(i)} className="grid h-full w-full place-items-center rounded-md" aria-label={`Togli ${v.breve} dal posto ${i + 1}`}>
+                <button type="button" onClick={() => onTogli(i)} className="grid h-full w-full place-items-center" aria-label={`Togli ${v.breve} dal posto ${i + 1}`}>
                   {contenuto}
                 </button>
               ) : (

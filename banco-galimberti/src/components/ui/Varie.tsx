@@ -14,9 +14,9 @@ export function Cifra({ children, evidenzia, className = "", ritardo }: { childr
 /** Stato vuoto: una riga che dice cosa succede e cosa fare. */
 export function Vuoto({ titolo, testo, azione }: { titolo: string; testo?: string; azione?: ReactNode }) {
   return (
-    <div className="registro flex flex-col items-start gap-2 rounded-l border border-dashed border-riga-forte px-6 py-8">
+    <div className="flex flex-col items-start gap-2 rounded-l bg-carta-2 px-6 py-8">
       <p className="text-[16px] font-semibold text-inchiostro">{titolo}</p>
-      {testo && <p className="max-w-md text-[14px] text-grafite">{testo}</p>}
+      {testo && <p className="max-w-md text-[15px] text-grafite">{testo}</p>}
       {azione && <div className="mt-2">{azione}</div>}
     </div>
   );
@@ -25,7 +25,7 @@ export function Vuoto({ titolo, testo, azione }: { titolo: string; testo?: strin
 /** Striscia DEMO obbligatoria su ogni documento. */
 export function StrisciaDemo({ className = "" }: { className?: string }) {
   return (
-    <p className={`mono border-y border-dashed border-bordeaux/60 py-1 text-center text-[11px] font-semibold uppercase tracking-[0.08em] text-bordeaux ${className}`}>
+    <p className={`mono border-y border-dashed border-bordeaux/60 py-1 text-center text-[12px] font-semibold uppercase tracking-[0.08em] text-bordeaux ${className}`}>
       DEMO – documento senza valore fiscale
     </p>
   );
@@ -40,15 +40,15 @@ export function Pastiglia({ children, tono = "neutro" }: { children: ReactNode; 
     inchiostro: "bg-inchiostro-velo text-inchiostro",
     bordeaux: "bg-bordeaux-velo text-bordeaux",
   }[tono];
-  return <span className={`inline-flex h-6 items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-[12px] font-medium ${t}`}>{children}</span>;
+  return <span className={`inline-flex h-6 items-center gap-1 whitespace-nowrap rounded-s px-2 text-[13px] font-medium ${t}`}>{children}</span>;
 }
 
 export function TitoloPagina({ titolo, sotto, azioni }: { titolo: string; sotto?: ReactNode; azioni?: ReactNode }) {
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.025em] text-inchiostro md:text-[32px]">{titolo}</h1>
-        {sotto && <p className="mt-1 text-[14.5px] text-grafite">{sotto}</p>}
+        <h1 className="text-[34px] font-extrabold leading-[1.05] tracking-[-0.035em] text-inchiostro md:text-[44px]">{titolo}</h1>
+        {sotto && <p className="mt-1 text-[15.5px] text-grafite">{sotto}</p>}
       </div>
       {azioni && <div className="flex flex-wrap gap-2">{azioni}</div>}
     </header>

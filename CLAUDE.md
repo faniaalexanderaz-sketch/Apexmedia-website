@@ -45,18 +45,21 @@ furba"), Fuori Scala 700 € o 50 € + 12 × 65 €; prezzi finali, mai "+ IVA"
 `nolo_richieste` + email con Resend. Niente numeri, recensioni o clienti inventati; niente volti generati
 finché non c'è la foto di Alex. Le immagini dell'hero le ha mandate Alex (`public/img/`).
 
-## Farmacia San Rocco (`farmacia-san-rocco/`)
+## Farmacia Bovone (`farmacia-san-rocco/`)
 
-Sito dimostrativo per il portfolio Apex Media: e-commerce di una farmacia di quartiere inventata ad
-Alessandria (home da negozio con card colorate, catalogo, scheda prodotto, carrello e cassa finta; più
-servizi prenotabili). Next.js 16 + GSAP, niente database (carrello in localStorage, ordine e prenotazione
-finti, file .ics vero). Prodotti in `src/lib/negozio.ts`, tutti "Linea San Rocco" con confezioni disegnate
-in SVG: niente marchi reali, niente recensioni o stelline inventate, online solo prodotti senza ricetta.
-Online su farmacia-san-rocco.vercel.app, nel portfolio di infoapex.eu come progetto dimostrativo. Leggi
-`farmacia-san-rocco/README.md` prima di toccarlo. Colori: salvia #2F5D50, corallo #E8735A (solo azioni,
-testo inchiostro sopra), burro #F4D58D, crema #FAF6EF, inchiostro #1C1C1A. Fraunces + Instrument Sans
-ritagliati in `src/app/fonts/`. Contenuti tutti in `src/lib/dati.ts`. Sito `noindex` (attività finta).
-Progetto Vercel `farmacia-san-rocco` (root directory `farmacia-san-rocco`).
+Sito dimostrativo per il portfolio Apex Media: e-commerce di una farmacia di quartiere inventata ad Alessandria
+(Via San Rocco 18; titolare Dott. Carlo Bovone). Fino al 30/12/2026 si chiamava "Farmacia San Rocco": cartella,
+progetto Vercel, slug `farmacia`, chiave `sr-carrello` e codici `SR-` restano quelli. Catalogo, scheda prodotto,
+carrello e cassa finta, servizi prenotabili; Next.js 16 + GSAP, niente database (localStorage, .ics vero). Rifatto
+il 30/12/2026 come "il banco della farmacia": apertura verde col nome grande, ricerca e confezioni ed erbe
+ritagliate sul bordo, reparti a scaffale, firma = croce a led che scrive APERTA/CHIUSA (`Insegna.tsx`). Titoli di
+sezione corti e normali ("Reparti", "Dove siamo"), niente slogan. Prodotti in `src/lib/negozio.ts`, tutti "Linea
+Bovone" (confezioni SVG): niente marchi reali, recensioni o stelline, niente viola, online solo prodotti senza
+ricetta. Leggi `farmacia-san-rocco/README.md` prima di toccarlo. Colori: verde croce #0A8F4E (sopra solo bianco
+grande), verde azione #07793F, verde scuro #06402B, limone #FFE566, rosa #FFC9D6, cielo #C9E8FF, pomodoro #F2452D
+solo prezzi scontati, inchiostro #14201A. Gabarito + Albert Sans in `src/app/fonts/` (tolti Fraunces e Instrument
+Sans). Ritagli Higgsfield in `public/ritagli/` (`CREDITS.md`). Contenuti in `src/lib/dati.ts`. Sito `noindex`,
+indirizzo previsto farmacia-bovone.vercel.app. Progetto Vercel `farmacia-san-rocco` (root `farmacia-san-rocco`).
 
 ## AURUM NOIR (`aurum-noir/`)
 
@@ -69,51 +72,63 @@ registrare (DNS: A @ 216.198.79.1, CNAME www → 61bd43ed40254e43.vercel-dns-017
 
 ## Forno Zingarelli (`forno-zingarelli/`)
 
-Demo per il portfolio: pizzeria napoletana inventata ad Alessandria (Next.js 16 + GSAP, nessun
-database, prenotazione e asporto finti in stato locale). Leggi `forno-zingarelli/README.md` prima di
-toccarlo. Contenuti, prezzi e orari SOLO in `src/lib/dati.ts`. Progetto Vercel previsto
-`forno-zingarelli` (root directory `forno-zingarelli`). Disclaimer "Attività non reale" obbligatorio.
+Demo per il portfolio: pizzeria napoletana inventata ad Alessandria (Next.js 16 + GSAP, nessun database, prenotazione e
+asporto finti in stato locale). Rifatta a dicembre 2026 come "insegna di pizzeria": pizza ritagliata enorme che esce dal
+bordo e cade sul menu, tre pizze grandi con prezzo e tasto, ingredienti ritagliati. Leggi `forno-zingarelli/README.md`
+prima di toccarlo. Contenuti, prezzi e orari SOLO in `src/lib/dati.ts`. Font SOLO Bevan e Libre Franklin. Colori: farina
+#FBF6EC, rosso #CF2E1D (testo piccolo #A82414), nero #1A1512. Ritagli in `public/img/ritagli/` (`CREDITS.md`), mai sopra
+i tasti. Progetto Vercel `forno-zingarelli` (root directory `forno-zingarelli`). Disclaimer "Attività non reale" obbligatorio.
 
-## Officina Bormida (`officina-bormida/`)
+## Officina Morandini (`officina-bormida/`)
 
-Demo per il portfolio: officina meccanica e gommista inventata ad Alessandria, famiglia Ferraris dal
-1962. Stile "tavola tecnica" (griglia millimetrata, quote, esplosi SVG che si montano allo scroll).
-Tre funzioni finte in localStorage: preventivo in 1 minuto con PDF vero (`/preventivo`), prenotazione
-con .ics (`/prenota`), stato della riparazione con approvazione voce per voce (`/stato`, noindex;
-pratica di esempio OB-2412-0378 / GE482KT). Leggi `officina-bormida/README.md` prima di toccarlo.
-Contenuti e listino SOLO in `src/data/`. Font solo Archivo (asse wdth), IBM Plex Sans, IBM Plex Mono.
-Colori: giallo #FFC400 (blocchi con testo nero, mai testo giallo su chiaro), blu #1F3A5F, cemento
-#D9D6CF, carta #F1EEE6, nero #121212, rosso #C8341F solo avvisi. Progetto Vercel `officina-bormida`
-(root directory `officina-bormida`). Disclaimer "Attività non reale" obbligatorio.
+Demo per il portfolio: officina meccanica e gommista inventata ad Alessandria, famiglia Morandini dal 1962
+(fino al 30/12/2026 si chiamava Officina Bormida: cartella, slug `officina` e progetto Vercel non cambiano).
+Rifatta il 30/12/2026 come "cartello del gommista": il titolo grande è il nome, sotto "Preventivo in 1 minuto" col
+campo targa, gomma ritagliata che gira con lo scroll (mai sopra le lettere del nome), fascia rossa con gli orari,
+listino a righe con prezzi enormi e pezzi ritagliati (`public/ritagli/`, Higgsfield, `CREDITS.md`). Titoli di
+sezione corti e normali. Tolti: carta millimetrata, TAV., esplosi SVG, giallo e blu, ombre dure, slogan. Tre
+funzioni finte in localStorage: preventivo con PDF vero (`/preventivo`, anche `?targa=`), prenotazione con .ics
+(`/prenota`), stato con approvazione voce per voce (`/stato`; pratica di esempio OB-2412-0378 / GE482KT,
+il prefisso OB resta). Leggi `officina-bormida/README.md` prima di toccarlo. Contenuti e listino SOLO in
+`src/data/`. Font: Barlow Condensed corsivo maiuscolo e Barlow (Archivo e Plex solo nel PDF). Colori: cemento
+#E7E5E0, bianco, nero gomma #141414, rosso minio #E5431A solo azioni con testo nero sopra. Classi CSS dentro
+`@layer components`. Progetto Vercel `officina-bormida`, indirizzo previsto officina-morandini.vercel.app.
+Disclaimer "Attività non reale" obbligatorio, tutto il sito `noindex`.
 
 ## Vetro Bar & Club (`vetro-bar/`)
 
-Demo per il portfolio: bar caffetteria inventato ad Alessandria che venerdì e sabato diventa club
-(Next.js 16 + GSAP + Lenis, nessun database, lista e tavoli finti in stato locale con .ics e biglietto PNG).
-Leggi `vetro-bar/README.md` prima di toccarlo. Firma: interruttore Giorno/Notte nell'header, modalità
-scelta dall'ora di Alessandria, `?modo=notte` per forzarla. Contenuti SOLO in `vetro-bar/data/*.ts`.
-Progetto Vercel previsto `vetro-bar` (root directory `vetro-bar`). Disclaimer "Attività non reale"
-obbligatorio, `noindex` salvo `INDICIZZA=1`.
+Demo per il portfolio: bar caffetteria inventato ad Alessandria che venerdì e sabato diventa club (Next.js 16 + GSAP,
+nessun database, lista e tavoli finti in stato locale con .ics e biglietto PNG). Rifatto a dicembre 2026 come "vetro di
+bottiglia": un bicchiere solo in apertura, cappuccino di giorno e negroni di notte. Leggi `vetro-bar/README.md` prima di
+toccarlo. Firma: interruttore Giorno/Notte nell'header, modalità scelta dall'ora di Alessandria, `?modo=notte` per
+forzarla. Contenuti SOLO in `vetro-bar/data/*.ts`. Font SOLO Krona One e Albert Sans. Colori: giorno #EEF1EA, #BFD9CB,
+arancio #F0641E; notte #0B1F19, #12352B, ambra #F2A93B (arancio e ambra solo azioni e disco). Progetto Vercel `vetro-bar`
+(root directory `vetro-bar`), online su vetro-bar-plum.vercel.app. Disclaimer "Attività non reale" obbligatorio,
+`noindex` salvo `INDICIZZA=1`.
 
 ## Barberia Trentasei (`barberia-trentasei/`)
 
-Demo per il portfolio: barberia inventata ad Alessandria (Davide e Samir), rifatta a dicembre 2026 in
-stile "kinetic editorial" bianco e nero: Big Shoulders (titoli enormi maiuscoli), Space Mono (prezzi,
-orari), Hanken Grotesk (testi); nero #0C0C0C, osso #ECE6DA, rosso #E0301E solo accento. Foto B/N con
-grana. GSAP + Lenis: titolo per lettere, nastro legato allo scroll, foto che segue il cursore nel listino,
-lavori in scroll orizzontale pinnato, prenotazione a schermo intero (localStorage, .ics vero). Scartato
-da Alex: carte figurine colorate dei barbieri e sezioni a colori pieni. Leggi `barberia-trentasei/README.md`
+Demo per il portfolio: barberia inventata ad Alessandria (Davide e Samir), rifatta il 30/12/2026 come
+"manifesto da stampatore di boxe": carta #E8E0CC, inchiostro #111111, rosso #E0301E a sovrastampa, titoli
+Anybody a larghezze diverse giustificati sulla riga (`Riga.tsx`), testi Libre Franklin. Teste, forbici,
+rasoio e macchinetta ritagliati passano sopra titoli e bordi. Ordine: manifesto con prezzi e Prenota,
+prezzi, "Davide contro Samir", lavori, dove, "Entra spettinato" tagliato dalle forbici. Prenotazione a
+schermo intero in 5 passi (localStorage, .ics vero). GSAP solo per due gesti, niente Lenis. Scartato da
+Alex: carte figurine colorate dei barbieri e sezioni a colori pieni. Leggi `barberia-trentasei/README.md`
 prima di toccarlo. Contenuti SOLO in `barberia-trentasei/data/`. Disclaimer "Attività non reale", `noindex`.
 Progetto Vercel `barberia-trentasei`, online su barberia-trentasei.vercel.app, nel portfolio (slug `barberia`).
 
 ## Netto Barberia (`netto-barberia/`)
 
-Seconda demo barberia, volutamente opposta a Trentasei: minimale e moderna, "studio di architettura".
-Corso Roma 88 ad Alessandria, Luca e Matteo. Instrument Serif (titoli, seconda riga in corsivo), Geist,
-Geist Mono; carta #F4F1EC, pietra #D9D3C9, carbone #1B1B1A, oliva #5B6B4F pochissimo; linee 1px,
-niente card. Prenotazione in pagina in 4 passi (localStorage, .ics vero). Leggi `netto-barberia/README.md`
-prima di toccarlo. Contenuti SOLO in `netto-barberia/data/`. Disclaimer "Attività non reale", `noindex`.
-Progetto Vercel `netto-barberia`, online su netto-barberia.vercel.app, nel portfolio (slug `netto`).
+Seconda demo barberia, volutamente opposta a Trentasei: Corso Roma 88 ad Alessandria, Luca e Matteo. Rifatta il
+30/12/2026 come "catalogo di oggetti": UN solo oggetto ritagliato per schermata (forbici, rasoio, pettine,
+macchinetta, poltrona in `public/oggetti/`) con la sua ombra e tanto vuoto. Una sola famiglia, Hanken Grotesk: niente
+serif, corsivi, monospace, numerini di sezione, foto in riquadro. Colori: grigio freddo #E9EBEA, bianco #FAFAF8,
+grafite #1C1D1F; il colore lo portano gli oggetti. Ordine: apertura → listino → prenotazione → barbieri → posto e
+orari. Unico movimento: gli oggetti ruotano di pochi gradi scorrendo (GSAP, niente Lenis). Prenotazione in pagina in 4
+passi (localStorage, codice NB-XXXX, .ics vero). Leggi `netto-barberia/README.md` prima di toccarlo. Contenuti SOLO in
+`netto-barberia/data/`. Disclaimer "Attività non reale", `noindex`. Progetto Vercel `netto-barberia`, online su
+netto-barberia.vercel.app, nel portfolio (slug `netto`).
 Regola per demo della stessa categoria: stili, font, colori e struttura completamente diversi.
 
 ## Kinetica (`kinetica/`)
@@ -124,8 +139,11 @@ Demo per il portfolio: palestra boutique inventata ad Alessandria che mostra un 
 Niente database: Zustand + localStorage (`kinetica-demo`) seminato da `src/data/seed.ts`; i
 componenti passano SEMPRE da `src/lib/repo/` (pronto per Vercel Postgres). Leggi
 `kinetica/README.md` prima di toccarlo. Colori: cobalto #2340D9, arancio #FF5B1F (solo azioni e
-stati, testo grafite sopra), cipria #F2C4CE, gesso #F7F7F2, grafite #16181D. Font SOLO Syne e
-General Sans (cifre tabellari da `GeneralSansNum-*`, classe `.num`). Prezzi, corsi, orari e trainer
+stati, testo grafite sopra), cipria #F2C4CE (non sulla home), gesso #F7F7F2, grafite #16181D. Font di area e
+gestionale: Syne e General Sans (cifre tabellari da `GeneralSansNum-*`, classe `.num`). Home rifatta il 30/12/2026
+come campagna sportiva + tabellone: Kanit corsivo pesante + General Sans, atleti ritagliati che escono dai campi
+di colore (`public/atleti/`), stile SOLO in `src/app/sito.css` dentro `.sito`; "oggi" si calcola dopo il montaggio
+(`montato.ts`) per non far tornare l'errore React #418. Prezzi, corsi, orari e trainer
 in `src/data/catalogo.ts`. WhatsApp senza numero per i contatti finti. Vietati: frasi da palestra
 generiche, recensioni o stelline, gradienti viola-blu, glassmorphism. Progetto Vercel `kinetica`
 (root directory `kinetica`), online su kinetica-demo.vercel.app, nel portfolio di infoapex.eu come slug
@@ -133,28 +151,35 @@ generiche, recensioni o stelline, gradienti viola-blu, glassmorphism. Progetto V
 
 ## Tondo (`tondo/`)
 
-Demo per il portfolio: pizzeria d'asporto contemporanea inventata ad Alessandria, sito che è una
-macchina per ordinare (Next.js 16 + Tailwind v4 + GSAP per le sezioni narrative + Framer Motion per
-configuratore e carrello, nessun database: Zustand + localStorage `tondo-demo`). Configuratore con
-pizza SVG vista dall'alto (max 6 ingredienti, prezzo riga per riga), cassa in 4 passi con fasce del
-forno (12 pizze ogni 15'), tracking, I miei ordini, tessera 10 timbri con codice pizza gratis vero.
-Leggi `tondo/README.md` prima di toccarlo. Dati SOLO in `src/data/`, importi in centesimi, test in
-`src/lib/__test__/`. Font SOLO Unbounded e Onest. Colori: pistacchio #A8C66C, pesca #F7B7A3,
-oltremare #2B3FBF, pomodoro #E5482F (testo piccolo rosso #B8321C), crema #FFF6E9, nero #1A1A1A.
-Disclaimer "Attività non reale" e badge "Demo · Apex Media" obbligatori, `noindex` salvo
-`INDICIZZA=1`. Progetto Vercel `tondo` (root directory `tondo`).
+Demo per il portfolio: pizzeria d'asporto contemporanea inventata ad Alessandria, sito che è una macchina per ordinare
+(Next.js 16 + Tailwind v4 + GSAP + Framer Motion per configuratore e carrello, nessun database: Zustand + localStorage
+`tondo-demo`). Rifatta a dicembre 2026 come "corriere della pizza": la prima schermata è già l'ordine (pizza ritagliata,
+prezzo, "Aggiungi al cartone"). Configuratore con pizza SVG vista dall'alto (max 6 ingredienti, prezzo riga per riga),
+cassa in 4 passi con fasce del forno (12 pizze ogni 15'), tracking, I miei ordini, tessera 10 timbri con codice pizza
+gratis vero. Leggi `tondo/README.md` prima di toccarlo. Dati SOLO in `src/data/`, importi in centesimi, test in
+`src/lib/__test__/`. Font SOLO Barlow Condensed 800 corsivo e Onest. Colori: giallo #FFCB1F, nero #141414, cartone
+#C9A26E, carta #FFFDF6. Disclaimer "Attività non reale" e badge "Demo · Apex Media" obbligatori, `noindex` salvo
+`INDICIZZA=1`. Progetto Vercel `tondo` (root directory `tondo`), online su tondo-pizza.vercel.app.
 
-## Tanaro Case (`tanaro-case/`)
+## Immobiliare Bellingeri (`tanaro-case/`)
 
-Demo per il portfolio: CRM interno di un'agenzia immobiliare inventata ad Alessandria (4 agenti: Franco,
-Chiara, Marco, Elena). Next.js 16 + Tailwind v4 + Framer Motion + dnd-kit, niente database: Zustand +
+Demo per il portfolio: CRM interno di un'agenzia immobiliare inventata ad Alessandria (4 agenti: Franco
+Bellingeri titolare, Chiara, Marco, Elena). Fino al 30/12/2026 si chiamava Tanaro Case: cartella, slug, progetto
+Vercel e chiavi di localStorage tengono il nome vecchio; nei testi visibili solo "Immobiliare Bellingeri" (titolo
+grande dell'ingresso, con sotto una riga su cos'è e le quattro chiavi). Next.js 16 + Tailwind v4 + Framer Motion + dnd-kit, niente database: Zustand +
 localStorage (`tanaro-case-demo`) seminato da `src/data/seed.ts`; i componenti passano SEMPRE da
 `src/lib/repo/`. Firma: match automatico acquirente/immobile (`src/lib/match.ts`, con test) e planimetrie
-SVG generate al posto delle foto mancanti. Leggi `tanaro-case/README.md` prima di toccarlo. Colori:
-petrolio #14524F, albicocca #F2A65A (azioni), lilla #C9C2E0, pietra #EDE9E1, carbone #1E1E1C; verde,
-ambra, rosso solo stati. Font SOLO Familjen Grotesk e Newsreader, icone solo Lucide. Link WhatsApp senza
-numero. Vietati: gradienti viola-blu, glassmorphism, emoji come icone, copy da "potenzia la tua agenzia".
-Sito `noindex`. Progetto Vercel `tanaro-case` (root directory `tanaro-case`).
+SVG generate al posto delle foto mancanti. Leggi `tanaro-case/README.md` prima di toccarlo. Rifatto il
+30/12/2026 come "bacheca delle chiavi": nell'ingresso ogni agente è una chiave ritagliata con targhetta del
+suo colore, in fondo facciate ritagliate e cartello VENDESI in HTML (ritagli Higgsfield in `public/ritagli/`,
+prompt in `CREDITS.md`). Gestionale più leggibile: testo 16 px, righe da 48 px, un solo tasto pieno per
+schermata, barra in basso a 5 voci. Colori: bianco #FFFFFF, nebbia #F3F4F6, carbone #17181A, cobalto #2346E8
+(azioni); verde, ambra, rosso solo stati; agenti Franco #01544D, Chiara #CC7A00, Marco #17181A, Elena #E942A2
+(provati per daltonismo). Font SOLO Wix Madefor Display e Text (`@fontsource-variable`), cifre in colonna da
+"Tanaro Num" (`scripts/cifre.py`), icone solo Lucide. Tolti: ritratti degli agenti, petrolio/albicocca/lilla,
+Familjen Grotesk e Newsreader. Link WhatsApp senza numero. Vietati: gradienti viola-blu, glassmorphism, emoji
+come icone, copy da "potenzia la tua agenzia". Sito `noindex`. Progetto Vercel `tanaro-case` (root directory
+`tanaro-case`).
 
 ## Banco · Bottega Galimberti (`banco-galimberti/`)
 
@@ -164,34 +189,45 @@ Alessandria. Next.js 16 + Tailwind v4 + Framer Motion, niente database (Zustand 
 Leggi `banco-galimberti/README.md` prima di toccarlo. Importi in centesimi interi, calcoli in
 `src/lib/fiscal/` con test (`npm test`). DEMO obbligatorio su ogni scontrino, fattura, PDF, XML ed
 export: niente invii veri allo SdI, non è un registratore telematico. Ruoli: titolare (tutto) e
-commessa (solo cassa). Font SOLO Spline Sans e Spline Sans Mono; icone solo Phosphor. Colori: carta
-#FBF8F1, inchiostro #1D2E6B, verde #2F7A55 (incassato), bordeaux #7A1F2B (azioni), rosso #D2402F
-(errori), giallo evidenziatore #F7E37A, matita #8A8A85; grafici banco #2F4BA8 / fatture #B07D12.
-Vietati: gradienti viola-blu, glassmorphism, emoji, recensioni o numeri che non tornano. Sito `noindex`.
-Progetto Vercel `banco-galimberti` (root directory `banco-galimberti`).
+commessa (solo cassa). Rifatto il 30/12/2026 come "il banco dall'alto": ingresso bianco con salumi e formaggi
+ritagliati che escono dai bordi (`public/ritagli/`, `CREDITS.md`) e cartellini gialli coi prezzi veri del catalogo;
+dentro menu inchiostro, articoli a tasto pieno del colore del reparto, totale enorme, "Incassa" unico tasto pieno.
+Font SOLO Figtree e Spline Sans Mono; icone solo Phosphor. Colori: bianco, inchiostro #1B2340, rosso #C4122F solo
+azioni (nel CSS "bordeaux"), verde #2F7A55 (incassato), rosso scuro #A01F18 (errori), giallo #F7E37A; grafici banco
+#2F4BA8 / fatture #B07D12. Tolti: carta avorio, righe da registro, etichette maiuscole. Vietati: gradienti viola-blu,
+glassmorphism, emoji, recensioni o numeri che non tornano. Sito `noindex`. Progetto Vercel `banco-galimberti` (root
+directory `banco-galimberti`).
 
 ## Studio N°9 (`studio-nove/`)
 
 Demo per il portfolio: salone di parrucchieri unisex inventato ad Alessandria (Via Dante 9), colore e
-tagli, stile "editoriale di moda". Next.js 16 + Tailwind 4 + GSAP + Lenis, nessun database
+tagli. Rifatta il 30/12/2026 come "rivista da edicola": testata N°9 enorme coperta dal ritratto ritagliato,
+strilli che sono link veri, sommario, una doppia pagina per tecnica con i capelli davanti al titolo.
+Next.js 16 + CSS puro + GSAP (un solo movimento: la testata dietro la testa), nessun database
 (prenotazioni e consulenze in localStorage, .ics vero, PNG del colore). Leggi `studio-nove/README.md`
 prima di toccarlo. Agenda a fasi in `src/lib/agenda.ts` (durante la posa lo stylist è libero) con test
-vitest (`npm test`). Contenuti SOLO in `studio-nove/data/`. Font SOLO Bodoni Moda e Karla. Colori:
-latte #FAF7F2, espresso #141110, rame #B5562B, lavanda #C8C6E8 e acido #D4F25A solo come piccoli fondi.
-Disclaimer "Attività non reale" obbligatorio, sito `noindex`. Progetto Vercel `studio-nove` (root
-directory `studio-nove`).
+vitest (`npm test`). Contenuti SOLO in `studio-nove/data/`. Font SOLO Gloock e Figtree. Colori:
+albicocca #F4B58A, burro #F2DC8D, salvia #BFD0B4, cielo #BCD0DE come fondali piatti, carta #FBF7F1,
+inchiostro #17120F per testo e bottoni; niente lavanda. Ritratti in `public/ritagli/` (Higgsfield, origine in
+`CREDITS.md`; team in bianco e nero da Unsplash). Disclaimer "Attività non reale" obbligatorio, sito
+`noindex`. Progetto Vercel `studio-nove` (root directory `studio-nove`).
 
 ## Cascina Valbrina (`cascina-valbrina/`)
 
 Demo per il portfolio: cantina inventata a Vignale Monferrato (Barbera, Grignolino, Dolcetto, Cortese,
-metodo classico; 14 ettari in 8 parcelle). Next.js 16 + Tailwind v4 + GSAP + Lenis, niente database
-(Zustand + localStorage `cascina-valbrina-demo`). Firma: mappa incisa delle parcelle generata nel codice
-(`src/lib/terreno.ts`, `components/mappa/`). Leggi `cascina-valbrina/README.md` prima di toccarlo.
-Dati SOLO in `cascina-valbrina/data/`, importi in centesimi, test con `npm test`. Font SOLO Erode e
-Switzer, icone Phosphor Light. Colori: rosso Barbera #5E1A24, tufo #C9A57A, vigna #4B5A2E, carta
-#F2EBDD, inchiostro #1C1714, oro #D9B65B solo dettagli. Gate età e "Bevi responsabilmente" obbligatori,
-disclaimer "Cantina non reale", `noindex`. Progetto Vercel `cascina-valbrina` (root directory
-`cascina-valbrina`).
+metodo classico; 14 ettari in 8 parcelle). Rifatta il 30/12/2026 come "etichette": ogni vino ha la sua tinta
+piatta e la sua bottiglia ritagliata. Apre con le sei bottiglie in fila e "Compra il vino", poi sei manifesti
+con prezzo e "Aggiungi al carrello", cassa da 6, degustazioni, mappa incisa delle parcelle (generata nel
+codice: `src/lib/terreno.ts`, `components/mappa/`, non più bloccata allo scroll), come arrivare. Next.js 16 +
+Tailwind v4 + GSAP + Lenis, niente database (Zustand + localStorage `cascina-valbrina-demo`). Leggi
+`cascina-valbrina/README.md` prima di toccarlo. Dati SOLO in `cascina-valbrina/data/`, importi in centesimi,
+test con `npm test`. Font SOLO Marcellus (titoli maiuscoli) e Switzer, icone Phosphor Light. Colori: Metodo
+classico #E7E0CC, Cortese #D9C56A, Grignolino #C8503F, Dolcetto #3B2A3A, Barbera #6B1422, Superiore #3A0D15,
+carta #F4F0E6, inchiostro #161311, verde vigna #3F5228 solo degustazioni e mappa. Ritagli in
+`public/foto/ritagli/` (`CREDITS.md`): etichette vuote, nome e annata sono testo vero (`Bottiglia.tsx`, misure
+da `scripts/misura-ritagli.py`). Bollino Demo a linguetta sul bordo sinistro. Tolti: foto nel bicchiere, Erode
+e corsivi, Stagioni, pillole. Gate età e "Bevi responsabilmente" obbligatori, disclaimer "Cantina non reale",
+`noindex`. Progetto Vercel `cascina-valbrina` (root directory `cascina-valbrina`).
 
 ## Credito Cittadella (`credito-cittadella/`)
 
@@ -383,23 +419,28 @@ rendono di più. Le visite di infoapex.eu le conta il sito stesso senza cookie:
 titolare non viene contato (lo Studio scrive `apex-titolare` in localStorage).
 Instagram e social: non ancora collegati (servono gli account su Zernio).
 
-## Studio Dentistico Moro & Associati (`studio-moro/`)
+## Studio Dentistico Maffei (`studio-moro/`)
 
-Demo per il portfolio: studio dentistico inventato ad Alessandria (Corso Roma 41, 4 dentisti, 2 igieniste).
-Next.js 16 + Tailwind v4 + GSAP (SplitText, ScrollTrigger, Flip) + Lenis; React Three Fiber SOLO per il dente
-in sezione (`src/components/dente/`, caricato in lazy, fallback SVG). Niente database: `localStorage`
-(`studio-moro-demo`). Leggi `studio-moro/README.md` prima di toccarlo. Contenuti SOLO in `studio-moro/data/`,
-agenda e rate in `src/lib/` con test (`npm test`). Font SOLO Red Hat Display e Red Hat Text, icone solo
-Phosphor Light. Colori: bosco #0F2E25, porcellana #F4F1EC, salvia #C9D8CC, corallo #E98A6B solo azioni,
-grafite #1F2421. Vietati: prima/dopo, promesse di risultato, recensioni, sconti. Sito `noindex`.
-Progetto Vercel `studio-moro` (root directory `studio-moro`).
+Demo per il portfolio: studio dentistico inventato ad Alessandria (Corso Roma 41, 4 dentisti, 2 igieniste; fino al
+30/12/2026 "Moro & Associati": cartella, slug `moro` e progetto Vercel restano). Stile "luce di studio": il titolo
+dell'apertura è il nome dello studio, sotto una riga semplice, dentista ritagliata, i primi tre posti liberi veri da
+toccare e "Prenota la prima visita · 60 €"; titoli di sezione corti ("Prezzi e rate", "Lo staff", "Dove siamo"), mai
+slogan; staff in elenco coi turni, senza volti. Next.js 16 + Tailwind v4 + GSAP (ScrollTrigger, Flip); dente R3F solo
+dal tasto "in 3D". Tolti Lenis, SplitText, foto stock, blob salvia e pillole corallo. Niente database: `localStorage`
+(`studio-moro-demo`). Leggi `studio-moro/README.md` prima di toccarlo. Contenuti SOLO in `studio-moro/data/`, agenda e
+rate in `src/lib/` con test (`npm test`). Font SOLO Hedvig Letters Serif e Sans (peso 400), icone Phosphor Light.
+Colori: bianco, cielo #D6E9F8, cielo pieno #A9CFEE, inchiostro #12233A, burro #FFDF7A solo posti liberi. Ritagli
+Higgsfield in `public/ritagli/` (`CREDITS.md`), persone sempre "Foto dimostrativa". Vietati: prima/dopo, promesse di
+risultato, recensioni, sconti. Sito `noindex`. Progetto Vercel `studio-moro` (root directory `studio-moro`).
 
 ## Ago & Carta (`ago-e-carta/`)
 
 Demo per il portfolio, rifatta a dicembre 2026: studio di tatuaggi inventato ad Alessandria. Il sito è
 "il muro dello studio": un canvas trascinabile (inerzia, pinch, mini-mappa) con flash, foto, artisti e
 cartello Prenota; ogni elemento si apre in primo piano. Vite + GSAP, WebGL a mano (inchiostro sulle foto,
-prova sulla pelle). Contenuti SOLO in `src/data.js` e `src/flash.js`. Foto Higgsfield in
+prova sulla pelle). Dal 30/12/2026 parete verde bottiglia #1E3A32 con oggetti ritagliati veri (mano con macchinetta,
+bobine, boccette, braccio), carta #F1E7D3, rosso #C1272D per le azioni; prima schermata del telefono composta
+(`WALL.phone`), mai due Prenota insieme, niente `filter: drop-shadow`. Contenuti SOLO in `src/data.js` e `src/flash.js`. Foto Higgsfield in
 `public/assets/img/`, prompt in `CREDITS.md`. Leggi `ago-e-carta/README.md` prima di toccarlo. Font Grenze
 Gotisch + Grenze. Progetto Vercel `apex-demo-ago-e-carta` (root `ago-e-carta`), online su
 ago-e-carta.vercel.app. Disclaimer "Attività non reale", `noindex`. Fa parte del rifacimento dei 5 demo
@@ -407,14 +448,16 @@ ago-e-carta.vercel.app. Disclaimer "Attività non reale", `noindex`. Fa parte de
 
 ## Colata (`colata/`)
 
-Demo per il portfolio, rifatta a dicembre 2026: gelateria inventata ad Alessandria (Via dei Guasco 18). Il sito è
-"la vetrina del bancone": 18 vaschette ritagliate in fila, scorrimento orizzontale con inerzia, gusto in primo
-piano, coppetta con fisica vera (matter.js), titoli che colano (shader WebGL in `src/melt.js`), ordine vaschette
-in 4 passi con .ics. Vite + GSAP. Contenuti SOLO in `src/data.js`. Font Shrikhand + Chivo. Foto Higgsfield in
-`public/assets/img/` (prompt in `CREDITS.md`). Leggi `colata/README.md` prima di toccarlo. Progetto Vercel
-`apex-demo-colata` (root `colata`, senza collegamento GitHub: il repo ha già 25 progetti, si pubblica con
-`create_deployment` + gitSource), dominio colata-gelato.vercel.app. Niente ombre `filter: drop-shadow` sulle
-vaschette (pesano mentre la vetrina scorre).
+Demo per il portfolio, rifatta il 30/12/2026: gelateria inventata ad Alessandria (Via dei Guasco 18). "Banco bianco":
+pagina verticale normale, fondo latte, il colore arriva solo dal gelato più una fascia fragola e una pistacchio piatte.
+Apertura col nome enorme e il cono a tre gusti ritagliato che finisce nella sezione sotto, 18 vaschette in fila
+(`scroll-snap`), filtri allergeni, coppetta con fisica vera (matter.js), ordine vaschette in 4 passi con .ics. Vite +
+GSAP. Contenuti SOLO in `src/data.js`; `src/pagina.js` scrive l'HTML nel build. Font Modak (solo parole grandi) + Chivo.
+Colori: latte #FFFBF3, cioccolato #2E1B14, fragola #EE5A6F, pistacchio #9DB05C. Ritagli in
+`public/assets/img/ritagli/` (`CREDITS.md`). Leggi `colata/README.md` prima di toccarlo. Tolti: bancone di lato, titoli
+che colano in WebGL, barra a pillole, "Salta l'esperienza". Niente sfumature né `filter: drop-shadow` sulle vaschette.
+Disclaimer "Attività non reale", `noindex`. Progetto Vercel `apex-demo-colata` (root `colata`, senza collegamento
+GitHub: si pubblica con `create_deployment` + gitSource), dominio colata-gelato.vercel.app.
 
 ## Stanza 17 (`stanza-17/`)
 
@@ -427,23 +470,27 @@ Contenuti SOLO in `src/data.js`. Font Courier Prime + Special Elite. Leggi `stan
 
 ## Diottria (`diottria/`)
 
-Demo per il portfolio, rifatta a dicembre 2026: ottica inventata ad Alessandria (Via Milano 41). "Rivista
-sfogliata in orizzontale" (ScrollTrigger pinnato + Lenis), lente di prova WebGL2 al centro (`src/lente.js`: foto
-nitide dentro, sfocate fuori; il testo resta DOM e nitido; a lente tolta il WebGL va in pausa), indice = tavola
-ottotipica, prova montature su ritratto, gioco "Quanto vedi?", prenotazione con .ics. Contenuti SOLO in
-`src/data.js`. Font Atkinson Hyperlegible + Big Shoulders Display. Leggi `diottria/README.md`. Progetto Vercel
-`apex-demo-ottica-diottria` (root `diottria`), dominio diottria.vercel.app. La lente deve restare leggera:
-calcoli solo dove servono, risoluzione max 1.5, niente letture di layout dopo le scritture.
+Demo per il portfolio, rifatta il 30/12/2026 come "banco di prova": ottica inventata ad Alessandria (Via Milano 41).
+Pagina verticale normale (tolti rivista orizzontale, Lenis, lente WebGL, suono, indice ottotipico): l'h1 è il nome
+"diottria" enorme con il volto ritagliato davanti (niente slogan; in testata solo la sigla "d"), montature ritagliate
+su campi di colore pieni, lente di prova leggera sul volto (due immagini e `transform`, mai `filter` animato, `touch-action:
+pan-y`), prova montature su ritratto, cinque fasce collezione, esame, lenti, gioco "Quanto vedi?",
+prenotazione con .ics. Contenuti SOLO in `src/data.js`; l'HTML lo scrive `vite.config.js` da `src/pagine.js` (si legge
+anche senza script). Font League Spartan (titoli minuscoli) + Instrument Sans. Colori: crema #F5EEDD, tartaruga
+#2C190F, ambra #E79A2B (azioni), celeste #BFE5EC. Leggi `diottria/README.md`. Progetto Vercel
+`apex-demo-ottica-diottria` (root `diottria`), dominio diottria.vercel.app.
 
-## Autoscuola Marengo (`marengo/`)
+## Autoscuola Ravera (`marengo/`)
 
-Demo per il portfolio, rifatta a dicembre 2026: autoscuola inventata ad Alessandria (Spalto Marengo 52). Dal
-16/12/2026 la home (`index.html`, `src/home.js`, `src/home.css`) è un sito "segnaletica" semplice: logo a cartello,
-segnali SVG originali (`src/segnali.js`), patenti come cartelli blu, cippi delle tappe, pannello a messaggio variabile,
-quiz e iscrizione. Alex non vuole che il sito parta in strada: la strada 3D (three.js, `strada.html`, `src/world.js`)
-resta solo come extra linkato dal footer. Contenuti SOLO in `src/data.js`. Font Overpass + Overpass Mono. Leggi
-`marengo/README.md`. Progetto Vercel `apex-demo-marengo` (root `marengo`, senza collegamento GitHub), dominio
-autoscuola-marengo.vercel.app.
+Demo per il portfolio: autoscuola inventata ad Alessandria (Spalto Marengo 52, titolare Gianni Ravera; fino al 30/12/2026
+si chiamava Autoscuola Marengo: cartella, slug e progetto Vercel tengono il nome vecchio). Rifatta come "il foglio rosa":
+il titolo è il nome, accanto il prezzo della patente B enorme (dai dati), auto ritagliata e tre coni; poi patenti e prezzi
+in una tabella sola, 7 tappe con i coni, quiz, teoria, istruttori senza volti, genitori, dove siamo, iscrizione in 5 passi
+in pagina (codice AR-AAAA-NNNN, .ics). Titoli di sezione corti ("Le tappe", "Quiz", "Istruttori"). Vite + GSAP; l'HTML
+nasce al build da `src/render.js`. Contenuti SOLO in `src/data.js`. Font Bowlby One + Rubik. Colori: rosa #F9C9D4 e
+#FDE6EB, asfalto #1B1B1E, arancio #FF5A12 solo azioni (testo nero). Tolti e da non rimettere: strada 3D (three.js),
+home "segnaletica", Overpass, loader. Leggi `marengo/README.md`. Progetto Vercel `apex-demo-marengo` (root `marengo`,
+senza collegamento GitHub), dominio autoscuola-ravera.vercel.app.
 
 ## Solco (`solco/`)
 
@@ -476,29 +523,31 @@ nebbia #D9D8D4, latte #F5F4F0, grafite #1E1E1C, ruggine #8C4A2F solo carrello. I
 
 ## Forno Alba (`forno-alba/`)
 
-Demo per il portfolio: panificio a legna inventato ad Alessandria (Via Trotti 34). "Il sito è una giornata del
-forno": lo scroll è un orologio dalle 3:00 alle 20:00, la STESSA foto del laboratorio in 6 ore diverse cambia luce in
-WebGL (`src/cielo.js`, dissolvenza a rumore + vapore), orologio con cifre a tamburo, menu = quadrante a 24 ore, la
-pagina parte dall'ora vera di Alessandria ("adesso in forno", `?ora=10:30` per forzarla), farina che si posa sui
-titoli (`src/farina.js`). Preordine del pane con cestino fisico (matter.js), codice ALBA-XXXX e .ics; panettone e
-colomba solo il sabato in stagione. Vite + GSAP + Lenis. Contenuti SOLO in `src/data.js`. Font SOLO Sorts Mill Goudy
-e Commissioner. Colori: farina #F3EEE4, crosta #8A5A32, notte #14120F, brace #D9502B solo nelle scene notturne.
-Foto Higgsfield (prompt in `CREDITS.md`). Leggi `forno-alba/README.md`. Progetto Vercel `forno-alba` (root
-`forno-alba`, senza collegamento GitHub), dominio forno-alba-panificio.vercel.app. Disclaimer "Attività non reale", `noindex`.
+Demo per il portfolio, rifatta il 30/12/2026: panificio a legna inventato ad Alessandria (Via Trotti 34). "Il colore
+della pagina è il cielo di quell'ora": si va dalle 7 del mattino alle 7 del giorno dopo, fondi in tinta piatta (alba,
+farina, mezzogiorno, merenda, sera, notte), orologio nella testata che segue lo scroll e apre il menu a fasce
+(`?ora=11:00` per aprire a un'ora). Apertura con la pagnotta ritagliata enorme e "Preordina il pane"; focaccia che si
+taglia sul righello; la stessa foto del laboratorio alle 3, 4:30 e 7. Preordine con cestino fisico (matter.js), codice
+ALBA-XXXX e .ics; panettone e colomba solo il sabato in stagione. Vite + GSAP, scorrimento nativo; l'HTML nasce nel
+build da `src/scene.js`. Contenuti SOLO in `src/data.js`. Font SOLO Vollkorn 900 e Commissioner. Colori: alba #C6D9E4,
+farina #F8F7F2, mezzogiorno #96C6DF, merenda #F4C9AC, sera #37456A, notte #11141C, brace #F0592F solo azioni. Tolti:
+fondo WebGL, Lenis, quadrante, corsivi colorati. Leggi `forno-alba/README.md`. Ritagli in `CREDITS.md`. Progetto Vercel
+`forno-alba` (root `forno-alba`, senza collegamento GitHub), dominio forno-alba-panificio.vercel.app. Disclaimer
+"Attività non reale", `noindex`.
 
 ## Palazzo Gaia (`palazzo-gaia/`)
 
-Demo per il portfolio: boutique hotel inventato ad Alessandria (Via Plana 21, palazzo del 1871, 12 camere). "Si sale
-con l'ascensore": il sito è il palazzo in sezione, lo scroll fa salire una cabina a gabbia (quadrante con lancetta,
-cancello a soffietto su canvas, pulsantiera d'ottone come menu; motore in `Ascensore.tsx`, GSAP + Lenis). Piani T/1/2/3/M;
-ogni camera si visita in 3 inquadrature in dissolvenza (`Visita.tsx`), pagine `/camere/[slug]`. Motore di prenotazione
-`/prenota` (`components/ricevimento/`): calendario coi prezzi per notte, tariffe Flessibile / Non rimborsabile −12%, extra,
-tassa di soggiorno a parte, conferma con codice e .ics; la disponibilità cambia davvero (zustand + localStorage
-`palazzo-gaia-demo`). Contenuti SOLO in `palazzo-gaia/data/`, calcoli in `src/lib/prezzi.ts` e `disponibilita.ts` con test
-(`npm test`). Font SOLO Libre Caslon Display (corsivo dei nomi: Libre Caslon Text Italic) e Jost. Colori: intonaco #EFE7DA,
-ferro #23211F, ottone #A88A55 (testo #7A6236), un solo accento verde persiana #44594A. Foto tutte Higgsfield (prompt in
-`CREDITS.md`). Leggi `palazzo-gaia/README.md` prima di toccarlo. Disclaimer "Attività non reale", `noindex` salvo
-`INDICIZZA=1`. Progetto Vercel `apex-demo-palazzo-gaia` (root directory `palazzo-gaia`).
+Demo per il portfolio: boutique hotel inventato ad Alessandria (Via Plana 21, palazzo del 1871, 12 camere). Rifatta il
+30/12/2026 come "la facciata è il menu": palazzo giallo ritagliato intero, ogni fila di finestre porta al suo piano col prezzo
+accanto; poi suite, affrescate, classiche a righe, colazione, mansarda, dove siamo, con chiavi numerate (`Chiave.tsx`, numero
+in testo vero), limone, vassoio, poltrona e valigia ritagliati. Home in HTML statico (`page.tsx`, `home.css`), ascensore ridotto a
+quattro tasti (`Piani.tsx`, solo computer). Pagine `/camere/[slug]` e motore `/prenota` (`components/ricevimento/`) invariati:
+prezzi per notte, tariffe Flessibile / Non rimborsabile −12%, extra, tassa di soggiorno a parte, codice e .ics; la disponibilità
+cambia davvero (zustand + localStorage `palazzo-gaia-demo`). Contenuti SOLO in `palazzo-gaia/data/`, calcoli in `src/lib/prezzi.ts`
+e `disponibilita.ts` con test (`npm test`). Font SOLO Cormorant Garamond e Jost. Colori: giallo #E2B45C, verde persiana #2C4636,
+bianco #FBF8F1, ferro #22201E. Tolti: cabina con cancello, quadrante, cursore a chiave, battenti, suono, loader, Lenis. Foto e
+ritagli Higgsfield (`CREDITS.md`). Leggi `palazzo-gaia/README.md` prima di toccarlo. Disclaimer "Attività non reale", `noindex`
+salvo `INDICIZZA=1`. Progetto Vercel `apex-demo-palazzo-gaia` (root directory `palazzo-gaia`).
 
 ## Cinema Moderno (`cinema-moderno/`)
 

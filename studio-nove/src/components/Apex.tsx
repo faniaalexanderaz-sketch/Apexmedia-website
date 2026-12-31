@@ -9,7 +9,7 @@ const Cassetto = dynamic(() => import("./prenota/Cassetto"), {
   ssr: false,
   loading: () => (
     <div className="cassetto-carica" role="status">
-      Apro l&apos;agenda…
+      Apro l’agenda…
     </div>
   ),
 });
@@ -68,7 +68,7 @@ export function BadgeApex() {
       {aperto && (
         <div className="apex-pannello" ref={pannello} id="apex-pannello" role="dialog" aria-label="Demo di Apex Media">
           <p>Prenotazioni con i tempi di posa, consulenze online e anteprima colore. Lo facciamo per il tuo salone.</p>
-          <a className="bottone bottone--rame" href="https://infoapex.eu" target="_blank" rel="noopener">
+          <a className="bottone bottone--primo" href="https://infoapex.eu" target="_blank" rel="noopener">
             Parliamone su infoapex.eu
           </a>
         </div>

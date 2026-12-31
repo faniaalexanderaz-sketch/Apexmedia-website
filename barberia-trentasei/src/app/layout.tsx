@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Big_Shoulders, Hanken_Grotesk, Space_Mono } from "next/font/google";
+import { Anybody, Libre_Franklin } from "next/font/google";
 import { LOCALE } from "@data/locale";
 import "./globals.css";
 
-// Big Shoulders con l'asse "opsz": a 72 è la versione Display, quella da manifesto.
-const titoli = Big_Shoulders({ subsets: ["latin"], axes: ["opsz"], variable: "--f-titoli", display: "swap", adjustFontFallback: false });
-const mono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--f-mono", display: "swap" });
-const testo = Hanken_Grotesk({ subsets: ["latin"], style: ["normal", "italic"], variable: "--f-testo", display: "swap" });
+// Anybody ha l'asse della larghezza (wdth 50–150): ogni riga del manifesto riempie il foglio da sola.
+const titoli = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--f-titoli", display: "swap", adjustFontFallback: false });
+const testo = Libre_Franklin({ subsets: ["latin"], variable: "--f-testo", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(LOCALE.sito),
@@ -26,14 +25,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0C0C0C",
+  themeColor: "#E8E0CC",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="it" className={`${titoli.variable} ${mono.variable} ${testo.variable}`}>
+    <html lang="it" className={`${titoli.variable} ${testo.variable}`}>
       <body>{children}</body>
     </html>
   );

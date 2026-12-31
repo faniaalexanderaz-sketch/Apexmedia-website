@@ -10,7 +10,7 @@ type Props = {
   etichetta?: string;
 };
 
-export function BottonePrenota({ servizio, className = "btn btn-corallo", children, etichetta }: Props) {
+export function BottonePrenota({ servizio, className = "btn btn-primo", children, etichetta }: Props) {
   const { apri } = usePrenotazione();
   return (
     <button

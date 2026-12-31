@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { spline, splineMono } from "./fonts";
+import { figtree, splineMono } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FBF8F1",
+  themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -19,7 +19,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="it" className={`${spline.variable} ${splineMono.variable}`}>
+    <html lang="it" className={`${figtree.variable} ${splineMono.variable}`}>
       <body>{children}</body>
     </html>
   );

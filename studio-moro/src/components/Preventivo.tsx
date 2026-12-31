@@ -1,14 +1,17 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { FINANZIAMENTO, TRATTAMENTI, trattamento } from "@data/trattamenti";
 import { euro, euroTondo, piano, rateggiabile, tanPer } from "@/lib/rate";
 import { useStato } from "./Stato";
-import { Calendario, InfoI, Piu } from "./Icone";
+import { Calendario, Piu } from "./Icone";
+import strumenti from "../../public/ritagli/strumenti.webp";
 
-// Configuratore: trattamento → opzione → fascia di prezzo → rate. Tutto indicativo.
+// Calcolatore: trattamento → situazione → fascia di prezzo → rate. Tutto indicativo.
 
 const RATEGGIABILI = TRATTAMENTI.filter((t) => t.opzioni.some((o) => o.a > 0));
+const tanTesto = (t: number) => String(t).replace(".", ",");
 
 export function Preventivo() {
   const [tid, setTid] = useState("implantologia");
@@ -36,22 +39,19 @@ export function Preventivo() {
   const gratis = o.a === 0;
 
   return (
-    <section className="sezione" id="prezzi" aria-labelledby="prev-titolo" style={{ background: "var(--color-porcellana-2)" }}>
+    <section className="sezione prezzi" id="prezzi" aria-labelledby="prev-titolo">
       <div className="gabbia" id="preventivo">
-        <div style={{ display: "grid", gap: "1.25rem", maxWidth: "44rem", marginBottom: "var(--sp-5)" }}>
-          <p className="occhiello">Prezzi e rate</p>
-          <h2 id="prev-titolo" className="t-xl" data-split style={{ color: "var(--color-bosco)" }}>
-            Fatti un&apos;idea della spesa prima di venire.
+        <div className="prezzi-testa">
+          <h2 id="prev-titolo" className="t-xl">
+            Prezzi e rate
           </h2>
-          <p className="lead">Scegli il trattamento e vedi la fascia di prezzo e quanto verrebbe al mese. Sono cifre indicative: il preventivo vero si fa solo dopo la visita.</p>
+          <p className="lead">Scegli il trattamento: vedi la fascia di prezzo e la rata. Sono cifre indicative, il preventivo definitivo si scrive dopo la visita.</p>
         </div>
 
         <div className="prev">
-          <div>
+          <div className="prev-scelte">
             <fieldset className="prev-passo">
-              <legend>
-                Trattamento <span>1 di 3</span>
-              </legend>
+              <legend>Trattamento</legend>
               <div className="scelte">
                 {RATEGGIABILI.map((x) => (
                   <label key={x.id} className="scelta">
@@ -70,9 +70,7 @@ export function Preventivo() {
               </div>
             </fieldset>
             <fieldset className="prev-passo">
-              <legend>
-                Situazione <span>2 di 3</span>
-              </legend>
+              <legend>Situazione</legend>
               <div className="opz">
                 {t.opzioni.map((x) => (
                   <label key={x.id}>
@@ -81,82 +79,71 @@ export function Preventivo() {
                       {x.nome}
                       <small>{x.nota}</small>
                     </span>
-                    <span className="num" style={{ whiteSpace: "nowrap", fontSize: "0.9375rem" }}>
-                      {x.a === 0 ? "gratuita" : `${euroTondo(x.da)} – ${euroTondo(x.a)}`}
-                    </span>
+                    <span className="opz-prezzo">{x.a === 0 ? "gratuita" : `${euroTondo(x.da)} – ${euroTondo(x.a)}`}</span>
                   </label>
                 ))}
               </div>
             </fieldset>
             <fieldset className="prev-passo" disabled={!puoi}>
-              <legend>
-                Rate <span>3 di 3</span>
-              </legend>
+              <legend>Rate</legend>
               <div className="mesi">
                 {FINANZIAMENTO.durate.map((m) => (
-                  <label key={m} className="scelta">
+                  <label key={m} className="scelta scelta--mese">
                     <input type="radio" name="prev-mesi" checked={m === mesi} onChange={() => setMesi(m)} />
-                    <span className="num">
+                    <span>
                       {m} mesi
-                      <small>{m <= FINANZIAMENTO.tanZeroFinoA ? "TAN 0%" : `TAN ${String(FINANZIAMENTO.tanEsempio).replace(".", ",")}%*`}</small>
+                      <small>{m <= FINANZIAMENTO.tanZeroFinoA ? "TAN 0%" : `TAN ${tanTesto(FINANZIAMENTO.tanEsempio)}%*`}</small>
                     </span>
                   </label>
                 ))}
               </div>
-              {!puoi && <p className="piccolo" style={{ marginTop: "0.75rem" }}>Le rate partono da {FINANZIAMENTO.minimo} €.</p>}
+              {!puoi && <p className="piccolo prev-minimo">Le rate partono da {FINANZIAMENTO.minimo} €.</p>}
             </fieldset>
           </div>
 
           <div className="prev-esito" aria-live="polite">
-            <div>
-              <p className="occhiello" style={{ color: "var(--color-salvia)" }}>
-                {t.nome} · {o.nome}
-              </p>
-              <p className="cifra num" style={{ marginTop: "0.5rem" }}>
-                {gratis ? "Gratuita" : `${euroTondo(o.da)} – ${euroTondo(o.a)}`}
-              </p>
-              <p className="piccolo" style={{ marginTop: "0.35rem" }}>
-                Fascia indicativa{t.unita ? `, ${t.unita}` : ""}.
-              </p>
-            </div>
+            <Image className="prev-strumenti" src={strumenti} alt="" sizes="(max-width: 899px) 46vw, 300px" quality={70} data-deriva="-5" />
+            <p className="prev-cosa" data-prev="cosa">
+              {t.nome}, {o.nome.toLowerCase()}
+            </p>
+            <p className="cifra" data-prev="fascia">
+              {gratis ? "Gratuita" : `${euroTondo(o.da)} – ${euroTondo(o.a)}`}
+            </p>
+            <p className="piccolo">Fascia indicativa{t.unita ? `, ${t.unita}` : ""}.</p>
             <hr />
             {puoi ? (
-              <div>
-                <p className="piccolo">In {mesi} rate mensili</p>
-                <p className="cifra num" style={{ marginTop: "0.35rem" }}>
+              <>
+                <p className="prev-cosa">In {mesi} rate mensili</p>
+                <p className="cifra" data-prev="rata">
                   {euro(pDa.rata)} – {euro(pA.rata)}
-                  <span style={{ fontSize: "1rem", fontWeight: 500, letterSpacing: 0 }}> al mese</span>
+                  <span className="cifra-unita"> al mese</span>
                 </p>
-                <p className="piccolo num" style={{ marginTop: "0.5rem" }}>
+                <p className="piccolo" data-prev="tan">
                   {tan === 0
                     ? "TAN 0%, nessun interesse."
-                    : `*Esempio con TAN ${String(tan).replace(".", ",")}%: interessi tra ${euro(pDa.interessi)} e ${euro(pA.interessi)}, totale tra ${euro(pDa.totale)} e ${euro(pA.totale)}.`}
+                    : `*Esempio con TAN ${tanTesto(tan)}%: interessi tra ${euro(pDa.interessi)} e ${euro(pA.interessi)}, totale tra ${euro(pDa.totale)} e ${euro(pA.totale)}.`}
                 </p>
-              </div>
+              </>
             ) : (
-              <p className="piccolo">{gratis ? "Nessuna spesa per la visita." : `Sotto i ${FINANZIAMENTO.minimo} € si paga alla fine della seduta, anche con bancomat o carta.`}</p>
+              <p className="piccolo" data-prev="rata">
+                {gratis ? "Nessuna spesa per la visita." : `Sotto i ${FINANZIAMENTO.minimo} € si paga alla fine della seduta, anche con bancomat o carta.`}
+              </p>
             )}
-            <div className="avviso">
-              <InfoI size={20} />
-              <span>
-                <b>Il preventivo vero si fa solo dopo la visita.</b> Ti diamo un piano scritto con ogni voce e il prezzo finale, prima di iniziare. {tan > 0 && FINANZIAMENTO.nota}
-              </span>
-            </div>
-            <button
-              className="btn btn--chiaro btn--grande"
-              onClick={() => apriCassetto({ motivo: t.motivo, nota: `Preventivo indicativo visto sul sito: ${t.nome}, ${o.nome}.` })}
-            >
-              <Calendario size={20} /> Prenota la visita per il preventivo definitivo
+            <p className="avviso">
+              Il preventivo definitivo si fa solo dopo la visita: un piano scritto con ogni voce e il prezzo finale, prima di iniziare. {tan > 0 && FINANZIAMENTO.nota}
+            </p>
+            <button className="btn btn--contorno" onClick={() => apriCassetto({ motivo: t.motivo, nota: `Preventivo indicativo visto sul sito: ${t.nome}, ${o.nome}.` })}>
+              <Calendario size={20} /> Prenota la visita per il preventivo
             </button>
           </div>
         </div>
 
-        <details className="faq" style={{ marginTop: "var(--sp-5)", maxWidth: "none" }}>
+        <details className="listino">
           <summary>
             Listino indicativo completo
             <Piu size={22} />
           </summary>
-          <table className="orari num" style={{ marginBottom: "1.5rem" }}>
+          <table className="orari">
             <caption className="sr">Prezzi indicativi di tutti i trattamenti</caption>
             <tbody>
               {TRATTAMENTI.flatMap((x) =>

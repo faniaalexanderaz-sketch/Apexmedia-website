@@ -1,17 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { familjen, newsreader } from "./fonts";
+import { cifre, testo, titoli } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Tanaro Case · CRM", template: "%s · Tanaro Case" },
-  description: "Demo Apex Media: il CRM su misura di un'agenzia immobiliare di Alessandria.",
+  title: { default: "Immobiliare Bellingeri · Gestionale", template: "%s · Immobiliare Bellingeri" },
+  description: "Il gestionale di Immobiliare Bellingeri, agenzia immobiliare di Alessandria: contatti, immobili, visite e trattative. Sito dimostrativo di Apex Media.",
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
-  applicationName: "Tanaro CRM",
-  appleWebApp: { capable: true, title: "Tanaro CRM", statusBarStyle: "default" },
+  applicationName: "Immobiliare Bellingeri",
+  appleWebApp: { capable: true, title: "Bellingeri", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#14524F",
+  themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -19,7 +19,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="it" className={`${familjen.variable} ${newsreader.variable}`}>
+    <html lang="it" className={`${testo.variable} ${titoli.variable} ${cifre.variable}`}>
       <body>{children}</body>
     </html>
   );

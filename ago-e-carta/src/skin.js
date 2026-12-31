@@ -97,7 +97,7 @@ function initGL() {
   const mk = (unit, filter) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter === gl.NEAREST ? gl.NEAREST : gl.LINEAR); return t; };
   texSkin = mk(0, gl.LINEAR); texTat = mk(1, gl.LINEAR_MIPMAP_LINEAR); texProf = mk(2, gl.NEAREST);
   gl.uniform1i(U.skin, 0); gl.uniform1i(U.tat, 1); gl.uniform1i(U.prof, 2);
-  gl.uniform3f(U.bg, 0.118, 0.361, 0.341);
+  gl.uniform3f(U.bg, 0.118, 0.227, 0.196);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
   return true;
 }
