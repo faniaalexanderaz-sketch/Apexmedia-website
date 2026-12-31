@@ -4,16 +4,21 @@ Demo per il portfolio di Apex Media: un piccolo marchio di profumi inventato ad 
 (bottega in Via San Lorenzo 21), sei profumi ispirati alla nebbia della pianura e a luoghi della città.
 **Attività non reale**: niente ordini, pagamenti o dati inviati.
 
-## L'idea: l'organo del profumiere (rifatta il 16/12/2026)
+## L'idea: l'organo del profumiere (struttura del 16/12/2026, aspetto rifatto il 31/12/2026)
 
-La home non è una colonna di prodotti: è il banco di lavoro del profumiere.
+La home è il banco di lavoro del profumiere, in legno color miele, con il sole basso che entra da sinistra.
 
-- **L'organo** (`components/organo/Laboratorio.tsx`): 48 boccette di materie prime su tre gradini a
-  semicerchio. Testa davanti, cuore in mezzo, fondo dietro (`src/data/materie.ts`: 36 note dei sei
-  profumi + 12 riserve della bottega). La geometria è calcolata in uno spazio virtuale 1000 × 380
-  (`src/lib/organo.ts`) e resa in percentuali; sul telefono l'organo scorre di lato.
-- **Il banco**: i sei flaconi finiti. Toccandone uno le sue sei note si accendono sull'organo, fili sottili
-  le collegano al flacone, la nebbia si apre attorno a loro e il nome del profumo compare enorme dietro.
+- **Il profumo acceso** (`components/organo/Laboratorio.tsx`, `.eroe`): nome, una materia prima vera ritagliata,
+  una frase, "50 ml · 95 €" e un solo tasto Aggiungi. Sul telefono c'è anche il flacone grande ed è la prima
+  schermata; sul computer il flacone scelto è quello sul banco.
+- **Il banco**: i sei flaconi di vetro. Toccandone uno cambiano nome, materia prima e luce (`LUCE`: ogni profumo ha
+  inclinazione, lunghezza e forza dell'ombra proprie) e si accendono le sue sei note, collegate da fili sul computer.
+- **L'organo**: 48 boccette su tre gradini (testa, cuore, fondo; `src/data/materie.ts`: 36 note + 12 riserve).
+  Geometria in `src/lib/organo.ts`: `disponi` per il computer, `disponiStretto` per il telefono, dove tutte le
+  boccette stanno nello schermo senza scorrere di lato.
+- **Ombre vere**: `scripts/ombre.py` prepara `ritaglio-*.webp` (oggetto + ombra lunga già dentro), `ombra-*.webp`
+  (ombra colorata del vetro, larga il 140% del flacone) e le misure in `src/lib/ritagli-misure.ts`. Il componente
+  `Ritaglio.tsx` ha il riquadro grande quanto l'oggetto: l'ombra esce a destra e sotto.
 - **La lezione**: passando o toccando una boccetta si apre un cartellino appeso (`Lezione.tsx`) con
   famiglia, tipo (naturale, molecola, accordo), "sa di", "come si fa" e in quali profumi c'è.
 - **I cassetti** (`Cassetti.tsx`): Componi (scegli una boccetta per gradino, `src/lib/accordo.ts` dice
@@ -21,7 +26,7 @@ La home non è una colonna di prodotti: è il banco di lavoro del profumiere.
 - **La formula** `/profumi/[slug]`: un foglio che scorre da destra sopra l'organo (route group `(banco)`,
   l'organo resta montato): tabella delle sei materie, curva di evaporazione in SVG, formati, acquisto.
 - Tasti: niente pillole, sono cartellini di carta con il foro (`.tag`, `.tag--pieno`, `.tag--ruggine`).
-- La nebbia WebGL scritta a mano resta sopra tutto (`src/lib/nebbia-motore.ts`, API in `src/lib/nebbia.ts`).
+- La nebbia WebGL scritta a mano è appena un velo caldo che sale dal basso (in alto è sfumata da una maschera; `src/lib/nebbia-motore.ts`, API in `src/lib/nebbia.ts`).
 - Stato dell'organo in `src/lib/banco.ts` (zustand, non salvato); carrello in `src/lib/negozio.ts`.
 
 ## Funzioni (finte, solo localStorage `nebbia-demo`)
@@ -35,8 +40,11 @@ La home non è una colonna di prodotti: è il banco di lavoro del profumiere.
 
 ## Regole
 
-- Font SOLO Italiana (titoli) e Fragment Mono (note, prezzi, etichette).
-- Colori: nebbia #D9D8D4, latte #F5F4F0, grafite #1E1E1C, ruggine #8C4A2F solo per il carrello.
+- Font SOLO Italiana (titoli), Alegreya Sans (testi, 16-17 px) e Fragment Mono (solo prezzi, millilitri, tabelle).
+- Colori: legno miele #CF9C5B, legno scuro #B57F3E (cassetti), carta #FBF3E3, inchiostro #24170F, ruggine #8C3F1E
+  solo dentro carrello e cassa. Il tasto principale è inchiostro.
+- Niente maiuscolo spaziato, niente nome gigante in trasparenza, niente cursore finto, niente testi sotto i 14 px
+  (fanno eccezione i nomi delle boccette, 14 px).
 - Testi, prezzi e dati SOLO in `src/data/` (`profumi.ts`, `materie.ts`, `bottega.ts`). Importi in centesimi.
   Test con `npm test` (conti, organo, accordo).
 - Il quartiere "Feltro" richiama le fabbriche di cappelli, senza nominare marchi.

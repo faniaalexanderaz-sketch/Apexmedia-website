@@ -6,12 +6,13 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FORMATI, PROFUMI, type Formato, type Profumo } from "@data/profumi";
 import { FAMIGLIE, TIPI, materiaDaNota } from "@data/materie";
-import { BOCCETTE, FLACONI } from "@/lib/immagini";
+import { BOCCETTE, FLACONI, OMBRE, SIMBOLI, altezzaFlacone } from "@/lib/immagini";
 import { euro } from "@/lib/conti";
 import { gsap, menoMovimento } from "@/lib/movimento";
 import { scorri } from "@/lib/scorri";
 import { useBanco } from "@/lib/banco";
 import { Aggiungi } from "../Aggiungi";
+import { Ritaglio } from "./Ritaglio";
 
 export function ore(durata: string) {
   const n = durata.match(/\d+/g)?.map(Number) ?? [8];
@@ -100,28 +101,12 @@ export function Foglio({ slug }: { slug: string }) {
     return () => removeEventListener("keydown", k);
   });
 
-  // il flacone ruota appena seguendo il puntatore
-  const flacone = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = flacone.current;
-    if (!el || menoMovimento() || !matchMedia("(pointer: fine)").matches) return;
-    const ry = gsap.quickTo(el, "rotationY", { duration: 1.2, ease: "power3" });
-    const rz = gsap.quickTo(el, "rotationZ", { duration: 1.2, ease: "power3" });
-    const m = (e: PointerEvent) => {
-      const nx = (e.clientX / innerWidth - 0.5) * 2;
-      ry(nx * 16);
-      rz(nx * -1.4);
-    };
-    addEventListener("pointermove", m, { passive: true });
-    return () => removeEventListener("pointermove", m);
-  }, []);
-
   return (
     <div className="foglio-velo" onClick={(e) => e.target === e.currentTarget && chiudi()}>
       <article className="foglio" ref={foglio} data-lenis-prevent aria-labelledby="foglio-nome">
         <div className="foglio__testa">
           <p className="occhio">
-            Formula n. {p.numero} · eau de parfum · {p.luogo}
+            Formula {p.numero}, eau de parfum
           </p>
           <button type="button" className="sottolineato" onClick={chiudi}>
             Torna all&apos;organo <kbd>Esc</kbd>
@@ -130,8 +115,11 @@ export function Foglio({ slug }: { slug: string }) {
 
         <div className="foglio__griglia">
           <div className="foglio__sinistra">
-            <div className="foglio__flacone" ref={flacone} id="flacone-foglio">
-              <Image src={FLACONI[p.slug]} alt={`Flacone di ${p.nome}: vetro spesso su fondo grigio`} sizes="(max-width: 860px) 60vw, 340px" priority />
+            <Ritaglio id={SIMBOLI[p.slug][0]} className="foglio__materia foglio__materia--a" sizes="280px" />
+            <Ritaglio id={SIMBOLI[p.slug][1]} className="foglio__materia foglio__materia--b" sizes="240px" />
+            <div className="foglio__flacone vetro" style={{ ["--alt" as string]: altezzaFlacone(FLACONI[p.slug], true) }}>
+              <Image className="vetro__ombra" src={OMBRE[p.slug]} alt="" sizes="340px" />
+              <Image className="vetro__flacone" id="flacone-foglio" src={FLACONI[p.slug]} alt={`Flacone di ${p.nome}: vetro spesso sul banco`} sizes="(max-width: 860px) 60vw, 340px" priority />
             </div>
           </div>
 
@@ -237,8 +225,8 @@ export function Foglio({ slug }: { slug: string }) {
             </div>
 
             <button type="button" className="foglio__prossimo" onClick={() => router.push(`/profumi/${prossimo.slug}`, { scroll: false })}>
-              <span className="occhio">Formula successiva · {prossimo.numero}</span>
-              <span className="foglio__prossimo-nome">{prossimo.nome} →</span>
+              <span className="occhio">La formula dopo</span>
+              <span className="foglio__prossimo-nome">{prossimo.nome}</span>
             </button>
           </div>
         </div>

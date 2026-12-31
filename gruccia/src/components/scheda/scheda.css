@@ -10,7 +10,7 @@
   align-items: start;
 }
 
-/* trittico: le tre ante, ferme mentre il testo scorre */
+/* tre viste del capo su fondale, ferme mentre il testo scorre */
 .trittico-box {
   position: sticky;
   top: calc(var(--barra) + 4px);
@@ -20,7 +20,6 @@
   gap: 10px;
   height: calc(100svh - var(--barra) - 52px);
   min-height: 460px;
-  perspective: 2000px;
 }
 .trittico .anta {
   position: relative;
@@ -30,32 +29,15 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transform-style: preserve-3d;
-}
-.trittico .anta[data-a="0"] {
-  transform-origin: 100% 50%;
-  transform: rotateY(4deg);
-}
-.trittico .anta[data-a="2"] {
-  transform-origin: 0% 50%;
-  transform: rotateY(-4deg);
 }
 .cornice {
   position: relative;
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  border: 5px solid var(--ottone);
   background: #e8e3d9;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-}
-.cornice::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid rgba(15, 15, 14, 0.38);
-  pointer-events: none;
 }
 .cornice img {
   width: 100%;
@@ -64,7 +46,7 @@
   background-size: cover;
 }
 .trittico figcaption {
-  text-align: center;
+  text-align: right;
 }
 .viste-scheda {
   display: none;
@@ -79,20 +61,20 @@
   align-content: start;
 }
 .scheda-testo > * {
+  min-width: 0;
   margin: 0;
 }
 .scheda-nome {
-  font-size: clamp(56px, 6.4vw, 112px);
-  line-height: 0.9;
-  letter-spacing: -0.012em;
+  font-size: clamp(48px, 5.4vw, 92px);
+  line-height: 0.95;
   margin: 4px 0 0;
 }
 .scheda-nome .lettera {
   display: inline-block;
 }
 .scheda-prezzo {
-  font-size: 15px;
-  letter-spacing: 0.04em;
+  font-size: 24px;
+  font-weight: 500;
 }
 .scheda-scelta {
   display: grid;
@@ -108,7 +90,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  min-height: 32px;
+  min-height: 44px;
 }
 .riga-scelta > .etichetta {
   width: 72px;
@@ -125,15 +107,15 @@
 .taglie {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 4px;
+  gap: 6px;
 }
 .taglie button {
   position: relative;
-  min-width: 34px;
-  min-height: 34px;
-  padding: 0 4px;
-  font-size: 14px;
-  color: var(--nero-2);
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 8px;
+  font-size: 16px;
+  border: 1px solid var(--nero-3);
   transition: color 0.4s var(--morbido);
 }
 .taglie button::after {
@@ -152,7 +134,9 @@
   color: var(--nero);
 }
 .taglie button.scelta-taglia {
-  color: var(--nero);
+  color: var(--avorio);
+  background: var(--nero);
+  border-color: var(--nero);
 }
 .taglie button.scelta-taglia::after {
   transform: scaleX(1);
@@ -178,7 +162,7 @@
 }
 .trova-campi {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 18px;
 }
 .trova-esito p {
@@ -235,7 +219,7 @@
 .misure table {
   border-collapse: collapse;
   width: 100%;
-  font-size: 13px;
+  font-size: 15px;
 }
 .misure th,
 .misure td {
@@ -246,10 +230,8 @@
   white-space: nowrap;
 }
 .misure thead th {
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--nero-2);
 }
 .misure .scelta-riga th,
@@ -267,6 +249,7 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   padding: 12vh var(--margine) 0;
+  overflow-x: clip;
 }
 .dettaglio {
   margin: 0;
@@ -350,7 +333,7 @@
 
 @media (max-width: 760px) {
   .scheda-alto {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
     padding: 0;
   }
@@ -433,5 +416,28 @@
 @media (prefers-reduced-motion: reduce) {
   .cta-fissa {
     transition: none;
+  }
+}
+.scheda-testo,
+.scheda-scelta,
+.trova {
+  grid-template-columns: minmax(0, 1fr);
+}
+.trova-campi input {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .riga-scelta {
+    gap: 10px;
+  }
+  .riga-scelta > .etichetta {
+    width: 56px;
+  }
+  .taglie {
+    gap: 4px;
+  }
+  .taglie button {
+    min-width: 43px;
   }
 }

@@ -24,7 +24,7 @@ export const useBanco = create<Banco>()((set) => ({
   fissa: false,
   cassetto: null,
   accordo: { testa: null, cuore: null, fondo: null },
-  scegli: (scelto) => set({ scelto }),
+  scegli: (scelto) => set({ scelto, materia: null, fissa: false }),
   guarda: (materia, fissa = false) => set((s) => (s.fissa && !fissa && materia !== null ? {} : { materia, fissa: materia ? fissa : false })),
   apriCassetto: (cassetto) => set({ cassetto, materia: null, fissa: false }),
   metti: (g, id) => set((s) => ({ accordo: { ...s.accordo, [g]: id } })),

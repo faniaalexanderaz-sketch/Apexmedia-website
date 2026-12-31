@@ -2,7 +2,7 @@
    dalla busta e gira sul giradischi; la puntina si appoggia quando ascolti. */
 import { gsap } from 'gsap';
 import { GOLDMINE, SPEDIZIONE, genere, esc, euro, rng } from './data.js';
-import { coverURL, drawVinyl } from './covers.js';
+import { coverURL, drawLabel } from './covers.js';
 import * as A from './audio.js';
 import { needle, slide } from './sfx.js';
 import * as St from './store.js';
@@ -17,7 +17,8 @@ const bins = new Uint8Array(128);
 export function initDetail(opts) {
   onClose = opts.onClose; getFromEl = opts.getFromEl;
   el = $('#disco'); sleeve = $('#dSleeve'); vinyl = $('#dVinyl'); platter = $('#platter'); arm = $('#arm'); info = $('#dInfo');
-  gsap.set(arm, { svgOrigin: '106 18' });
+  gsap.set(arm, { transformOrigin: '46% 21.2%' });
+  addEventListener('resize', () => { if (D.open && !D.busy) posa(); });
   el.addEventListener('click', e => {
     const t = e.target.closest('[data-act]'); if (!t) return;
     const a = t.dataset.act;
@@ -46,6 +47,16 @@ export function initDetail(opts) {
   wave = $('#dWave', el) || null;
 }
 
+/* la busta e il vinile stanno già al loro posto finale: il volo è tutto in transform */
+function posa() {
+  const g = deckGeo();
+  gsap.set(sleeve, { left: g.sx, top: g.sy, width: g.ss, height: g.ss });
+  gsap.set(vinyl, { left: g.px - g.vs / 2, top: g.py - g.vs / 2, width: g.vs, height: g.vs });
+  return g;
+}
+const inBusta = g => ({ x: g.sx + g.ss / 2 - g.px, y: g.sy + g.ss / 2 - g.py });
+const versoCassetta = (g, r) => ({ x: r.left + r.width / 2 - (g.sx + g.ss / 2), y: r.top + r.height / 2 - (g.sy + g.ss / 2), scaleX: r.width / g.ss, scaleY: r.height / g.ss });
+
 export const isOpen = () => D.open;
 
 export async function openDisco(d, list, fromEl) {
@@ -54,33 +65,33 @@ export async function openDisco(d, list, fromEl) {
   el.hidden = false; document.documentElement.classList.add('modal');
   renderInfo();
   setArt(d);
-  const geo = deckGeo();
+  gsap.set([sleeve, vinyl], { clearProps: 'transform' });
+  const geo = posa();
   const fr = fromEl ? fromEl.getBoundingClientRect() : { left: innerWidth / 2 - 100, top: innerHeight, width: 200, height: 200 };
   D.from = fromEl;
   if (fromEl) fromEl.style.visibility = 'hidden';
   gsap.set(el, { autoAlpha: 1 });
-  gsap.set([sleeve, vinyl], { clearProps: 'transform' });
-  gsap.set(sleeve, { left: fr.left, top: fr.top, width: fr.width, height: fr.height, rotation: 0, x: 0, y: 0, autoAlpha: 1 });
-  gsap.set(vinyl, { width: geo.vs, height: geo.vs, left: geo.sx + (geo.ss - geo.vs) / 2, top: geo.sy + (geo.ss - geo.vs) / 2, x: 0, rotation: 0, autoAlpha: 0 });
+  gsap.set(sleeve, { ...versoCassetta(geo, fr), rotation: 0, autoAlpha: 1 });
+  gsap.set(vinyl, { ...inBusta(geo), rotation: 0, autoAlpha: 0 });
   gsap.set(arm, { rotation: 0 });
   const tl = gsap.timeline({ defaults: { ease: 'power3.inOut' }, onComplete: () => { D.busy = false; if (D.pendingClose) return close(); $('[data-act="play"]', info)?.focus({ preventScroll: true }); } });
   const dur = RM ? 0 : 1;
   tl.fromTo('.d-bg', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 * dur, ease: 'none' }, 0)
     .fromTo('.d-deck .tt', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6 * dur, ease: 'power2.out' }, 0.1 * dur)
-    .to(sleeve, { left: geo.sx, top: geo.sy, width: geo.ss, height: geo.ss, rotation: -3, duration: 0.75 * dur }, 0)
+    .to(sleeve, { x: 0, y: 0, scaleX: 1, scaleY: 1, rotation: -3, duration: 0.75 * dur }, 0)
     .fromTo(info, { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, duration: 0.6 * dur, ease: 'power2.out', clearProps: 'transform' }, 0.35 * dur)
     .set(vinyl, { autoAlpha: 1 }, 0.7 * dur)
     .add(() => slide(), 0.75 * dur)
     // il vinile esce dalla busta e scivola sul piatto
-    .to(vinyl, { left: geo.px - geo.vs / 2, top: geo.py - geo.vs / 2, duration: 0.9 * dur, ease: 'power2.inOut' }, 0.78 * dur)
+    .to(vinyl, { x: 0, y: 0, duration: 0.9 * dur, ease: 'power2.inOut' }, 0.78 * dur)
     .add(() => { vinyl.classList.add('on-platter'); spin(true); }, 1.5 * dur);
   await tl;
 }
 
 function setArt(d) {
   sleeve.querySelector('img').src = coverURL(d);
-  const cv = drawVinyl(d, 560);
-  vinyl.innerHTML = ''; vinyl.appendChild(cv);
+  const cv = drawLabel(d, 560);
+  vinyl.innerHTML = '<img src="assets/img/vinile.webp" alt="">'; vinyl.appendChild(cv);
 }
 
 /* geometria del giradischi a schermo, per sapere dove volare */
@@ -89,15 +100,15 @@ function deckGeo() {
   const px = r.left + r.width / 2, py = r.top + r.height / 2;
   const vs = r.width * 0.97;
   const mob = innerWidth < 760;
-  const ss = vs * (mob ? 0.78 : 1.02);
+  const ss = vs * (mob ? 0.86 : 1.02);
   const sx = px - vs / 2 - ss * (mob ? 0.62 : 0.78), sy = py - ss / 2 + (mob ? ss * 0.06 : ss * 0.04);
-  return { px, py, vs, ss, sx: Math.max(mob ? -ss * 0.35 : 8, sx), sy };
+  return { px, py, vs, ss, sx: Math.max(mob ? -ss * 0.35 : 24, sx), sy };
 }
 
 function spin(on) {
   if (on) {
     if (D.spin) return;
-    D.spin = gsap.to(vinyl, { rotation: '+=360', duration: 1.8, ease: 'none', repeat: -1 });
+    D.spin = gsap.to(vinyl.lastElementChild, { rotation: '+=360', duration: 1.8, ease: 'none', repeat: -1 });
     if (!RM) gsap.fromTo(D.spin, { timeScale: 0 }, { timeScale: 1, duration: 1.4, ease: 'power1.in' });
   } else if (D.spin) {
     const s = D.spin; D.spin = null;
@@ -112,14 +123,14 @@ async function toggle() {
   spin(true);
   // la puntina si sposta sul primo solco e si appoggia
   gsap.killTweensOf(arm);
-  await gsap.to(arm, { rotation: 24, duration: RM ? 0 : 0.9, ease: 'power2.inOut' });
-  gsap.fromTo('#armHead', { scale: 1.08 }, { scale: 1, duration: RM ? 0 : 0.35, ease: 'power2.in', transformOrigin: '50% 50%' });
+  await gsap.to(arm, { rotation: 42, duration: RM ? 0 : 0.9, ease: 'power2.inOut' });
+  gsap.fromTo(arm, { scale: 1.03 }, { scale: 1, duration: RM ? 0 : 0.3, ease: 'power2.in' });
   needle();
   const len = await A.play(D.d); D.len = len;
   btn.classList.remove('is-loading');
   if (!len) { btn.querySelector('.pl-t').textContent = 'Audio non disponibile'; return; }
   renderPlay();
-  D.armT = gsap.to(arm, { rotation: 31, duration: len, ease: 'none', repeat: -1 });
+  D.armT = gsap.to(arm, { rotation: 48, duration: len, ease: 'none', repeat: -1 });
   loop();
 }
 function stopPlay() {
@@ -158,7 +169,7 @@ async function drawWave(p, lv) {
     let a = pk;
     if (lv) a = Math.min(1, pk * 0.55 + (lv[(i * 3) % 60] / 255) * 0.75);
     const bh = Math.max(2, a * h * 0.9);
-    c.fillStyle = i / n <= p && lv ? '#D9622B' : 'rgba(239,235,227,.55)';
+    c.fillStyle = i / n <= p && lv ? '#D9622B' : 'rgba(17,17,16,.38)';
     c.fillRect(i * bw + 1, (h - bh) / 2, Math.max(1, bw - 2), bh);
   }
 }
@@ -172,7 +183,7 @@ async function swap(dir) {
   const geo = deckGeo(), dur = RM ? 0 : 1;
   vinyl.classList.remove('on-platter');
   await gsap.timeline()
-    .to(vinyl, { left: geo.sx + (geo.ss - geo.vs) / 2, top: geo.sy + (geo.ss - geo.vs) / 2, duration: 0.45 * dur, ease: 'power2.in' })
+    .to(vinyl, { ...inBusta(geo), duration: 0.45 * dur, ease: 'power2.in' })
     .set(vinyl, { autoAlpha: 0 })
     .to(sleeve, { x: -dir * innerWidth * 0.6, autoAlpha: 0, rotation: -dir * 12, duration: 0.45 * dur, ease: 'power2.in' })
     .to(info, { autoAlpha: 0, duration: 0.2 * dur }, '<');
@@ -184,7 +195,7 @@ async function swap(dir) {
     .to(info, { autoAlpha: 1, duration: 0.3 * dur }, '<0.2')
     .set(vinyl, { autoAlpha: 1 })
     .add(() => slide())
-    .to(vinyl, { left: geo.px - geo.vs / 2, top: geo.py - geo.vs / 2, duration: 0.7 * dur, ease: 'power2.inOut' });
+    .to(vinyl, { x: 0, y: 0, duration: 0.7 * dur, ease: 'power2.inOut' });
   vinyl.classList.add('on-platter');
   spin(true);
   D.busy = false;
@@ -204,12 +215,12 @@ export async function close() {
   vinyl.classList.remove('on-platter');
   const back = getFromEl(D.d) || D.from;
   const tl = gsap.timeline();
-  tl.to(vinyl, { left: geo.sx + (geo.ss - geo.vs) / 2, top: geo.sy + (geo.ss - geo.vs) / 2, duration: 0.5 * dur, ease: 'power2.in' })
+  tl.to(vinyl, { ...inBusta(geo), duration: 0.5 * dur, ease: 'power2.in' })
     .set(vinyl, { autoAlpha: 0 })
     .to(info, { autoAlpha: 0, duration: 0.3 * dur }, 0);
   if (back) {
     const r = back.getBoundingClientRect();
-    tl.to(sleeve, { left: r.left, top: r.top, width: r.width, height: r.height, rotation: 0, x: 0, duration: 0.65 * dur, ease: 'power3.inOut' });
+    tl.to(sleeve, { ...versoCassetta(geo, r), rotation: 0, duration: 0.65 * dur, ease: 'power3.inOut' });
   } else tl.to(sleeve, { autoAlpha: 0, y: 60, duration: 0.4 * dur });
   tl.to('.d-deck .tt', { autoAlpha: 0, duration: 0.35 * dur }, '<').to('.d-bg', { autoAlpha: 0, duration: 0.35 * dur }, '<0.15');
   await tl;
@@ -242,7 +253,7 @@ export function renderInfo() {
   const manca = t.sub >= SPEDIZIONE.sogliaGratis ? 0 : SPEDIZIONE.sogliaGratis - t.sub - (inC ? 0 : d.prezzo);
   info.innerHTML = `
     <div class="d-top">
-      <p class="d-k">${esc(g.nome)} · ${d.anno} · <span>${d.id}</span></p>
+      <p class="d-k">${esc(g.nome)}, ${d.anno} <span class="mono">${d.id}</span></p>
       <div class="d-nav">
         <button class="ui-btn sq" type="button" data-act="prev" ${D.i <= 0 ? 'disabled' : ''} aria-label="Disco precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button class="ui-btn sq" type="button" data-act="next" ${D.i >= D.list.length - 1 ? 'disabled' : ''} aria-label="Disco successivo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -250,7 +261,7 @@ export function renderInfo() {
       </div>
     </div>
     <h2 class="d-artist" id="dTitle">${esc(d.artista)}</h2>
-    <p class="d-title">${esc(d.titolo)}${d.stato === 'n' && !sold ? ' <em class="tag">Appena arrivato</em>' : ''}</p>
+    <p class="d-title">${esc(d.titolo)}${d.stato === 'n' && !sold ? ' <em class="tag">appena arrivato</em>' : ''}</p>
 
     <div class="player">
       <button class="pl-btn" type="button" data-act="play" aria-pressed="false"><span class="pl-ico" aria-hidden="true"></span><span class="pl-t">Ascolta un estratto</span></button>
@@ -260,7 +271,7 @@ export function renderInfo() {
     <p class="pl-note">Estratto dimostrativo generato dal sito: un loop di pochi secondi, non la musica del disco.</p>
 
     <div class="buy">
-      <p class="price">${sold ? `<s>${euro(d.prezzo)}</s> <small>copia unica · venduta</small>` : `${euro(d.prezzo)} <small>copia unica</small>`}</p>
+      <p class="price">${sold ? `<s>${euro(d.prezzo)}</s> <small>copia unica, venduta</small>` : `${euro(d.prezzo)} <small>copia unica</small>`}</p>
       ${sold ? `
         <p class="sold">Venduto. Ne arriva un’altra copia? Ti avvisiamo noi.</p>
         ${av ? `<p class="ok">Avviso attivo per ${esc(av.email)}. Ti scriviamo appena entra in negozio.</p>` : `
@@ -271,15 +282,15 @@ export function renderInfo() {
           <p class="err" aria-live="polite"></p>
         </form>`}` : `
         <div class="buy-row">
-          ${inC ? '<button class="btn btn-or" type="button" data-act="opencart">Nel carrello · vai alla cassa</button>'
-                : `<button class="btn btn-or" type="button" data-act="cart">Aggiungi al carrello · ${euro(d.prezzo)}</button>`}
+          ${inC ? '<button class="btn btn-or" type="button" data-act="opencart">È nel carrello: vai alla cassa</button>'
+                : `<button class="btn btn-or" type="button" data-act="cart">Metti nel carrello, ${euro(d.prezzo)}</button>`}
           <button class="btn btn-ghost sq-w ${w ? 'is-on' : ''}" type="button" data-act="wish" aria-pressed="${w}" aria-label="${w ? 'Togli dalla' : 'Aggiungi alla'} lista dei desideri">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
         </div>`}
       ${sold ? '' : `<p class="ship">${manca > 0 ? `Spedizione 8 € in scatola rinforzata. Ti mancano <b>${euro(manca)}</b> per averla gratis.` : 'Spedizione gratis in scatola rinforzata.'} Oppure ritiro in negozio, gratis.</p>`}
     </div>
     <dl class="grades">${gradeRow('Vinile', d.vinile)}${gradeRow('Copertina', d.copertina)}
-      <div class="gr"><dt>Stampa</dt><dd>${esc(d.stampa)} · ${esc(d.etichetta)}</dd></div>
+      <div class="gr"><dt>Stampa</dt><dd>${esc(d.stampa)}, etichetta ${esc(d.etichetta)}</dd></div>
     </dl>
 
 `;

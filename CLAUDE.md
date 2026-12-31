@@ -498,27 +498,31 @@ Demo per il portfolio: negozio di dischi usati e ristampe inventato ad Alessandr
 dischi, 84 online in 6 cassette-genere). "Frugare nella cassetta": niente griglia, una cassetta di legno in CSS 3D
 di 3/4; i dischi si sfogliano trascinando (InertiaPlugin), con la rotella o le frecce e si appoggiano al bordo
 mostrando il retro; di lato si cambia cassetta con rimbalzo. Il disco si "tira fuori": busta in primo piano,
-vinile che esce e gira sul giradischi SVG, puntina che si appoggia, estratto finto generato con Web Audio
+vinile che esce e gira su un giradischi vero ritagliato, braccio che si appoggia, estratto finto generato con Web Audio
 (`src/audio.js`, mai musica reale). Copertine originali disegnate su canvas (`src/covers.js`), artisti e titoli
 inventati. Carrello, desideri, avvisami, cassa finta (spedizione 8 €, gratis sopra 70 €, ritiro in negozio).
 Vite + GSAP, niente database (localStorage `solco-demo`). Leggi `solco/README.md` prima di toccarlo. Contenuti
-SOLO in `src/data.js`. Font SOLO Darker Grotesque e Space Mono. Colori: cartone #C9B79C, nero vinile #111110,
-bianco busta #EFEBE3, un solo arancio #D9622B (testo nero sopra). Foto Higgsfield in `public/assets/img/`
+SOLO in `src/data.js`. Rifatta il 31/12/2026: bancone di legno chiaro (foto `banco-*`) al posto del nero, cassetta grande
+al centro, giradischi, vinile, braccio e cuffie ritagliati, un tasto principale "Tira fuori e ascolta". Font SOLO
+Darker Grotesque e Space Mono (questo solo per prezzi, sigle, codici, tempi). Colori: legno #E3C79B, cartone, busta
+#FBF6EA, inchiostro #17140F, arancio #EE6C2C solo sul tasto principale (testo nero sopra). Vietati: sfocature, scritte
+fantasma, cursore finto, maiuscolo ovunque. Foto Higgsfield in `public/assets/img/`
 (`CREDITS.md`). Disclaimer "Attività non reale", `noindex`. Progetto Vercel `solco` (root directory `solco`, senza collegamento GitHub), online su solco-vinili.vercel.app.
 
 ## Nebbia · Profumi d'Alessandria (`nebbia/`)
 
 Demo per il portfolio: casa di profumi inventata ad Alessandria (Via San Lorenzo 21), sei profumi (Prima Nebbia,
-Cittadella, Argine, Feltro, Sabato, Brina). Rifatta il 16/12/2026 come "organo del profumiere" (scartata da Alex la
-versione a colonna unica con tasti a pillola): la home è il banco con 48 boccette di materie prime su tre gradini
-(testa, cuore, fondo; dati in `src/data/materie.ts`, geometria in `src/lib/organo.ts`), sei flaconi sul banco che
-accendono le loro note con fili, cartellino-lezione su ogni materia, cassetti (Componi l'accordo con
-`src/lib/accordo.ts`, Campioni, Regalo, Prova, Bottega) e la formula che scorre da destra (route group `(banco)`).
-Tasti = cartellini col foro (`.tag`), mai pillole. Nebbia WebGL1 a mano sopra tutto (`src/lib/nebbia-motore.ts`).
-Next.js 16 + GSAP + Lenis + zustand (localStorage `nebbia-demo`). Leggi `nebbia/README.md` prima di toccarlo. Testi e
-prezzi SOLO in `src/data/`, importi in centesimi, test con `npm test`. Font SOLO Italiana e Fragment Mono. Colori:
-nebbia #D9D8D4, latte #F5F4F0, grafite #1E1E1C, ruggine #8C4A2F solo carrello. Immagini Higgsfield con preset unico
-(`scripts/preset.py`, prompt in `CREDITS.md`). Disclaimer "Attività non reale", `noindex`. Progetto Vercel
+Cittadella, Argine, Feltro, Sabato, Brina). "Organo del profumiere" (scartata da Alex la versione a colonna unica con
+tasti a pillola), aspetto rifatto il 31/12/2026: banco di legno miele con sole basso, profumo scelto con nome, materia
+prima ritagliata, prezzo e un solo tasto; sei flaconi di vetro con ombra colorata; 48 boccette su tre gradini (testa,
+cuore, fondo; dati in `src/data/materie.ts`, geometria in `src/lib/organo.ts`: `disponiStretto` per il telefono, senza
+scorrimento laterale); cassetti di legno (Componi l'accordo con `src/lib/accordo.ts`, Campioni, Regalo, Prova, Bottega)
+e la formula che scorre da destra (route group `(banco)`). Ombre e ritagli con `scripts/ombre.py`. Tasti = cartellini
+col foro (`.tag`), mai pillole. Velo di nebbia WebGL1 a mano (`src/lib/nebbia-motore.ts`). Next.js 16 + GSAP + Lenis +
+zustand (localStorage `nebbia-demo`). Leggi `nebbia/README.md` prima di toccarlo. Testi e prezzi SOLO in `src/data/`,
+importi in centesimi, test con `npm test`. Font SOLO Italiana, Alegreya Sans (testi) e Fragment Mono (solo prezzi e
+tabelle). Colori: miele #CF9C5B, legno #B57F3E, carta #FBF3E3, inchiostro #24170F, ruggine #8C3F1E solo carrello e
+cassa. Immagini Higgsfield (`CREDITS.md`). Disclaimer "Attività non reale", `noindex`. Progetto Vercel
 `apex-demo-nebbia` (root `nebbia`), online su nebbia-profumi.vercel.app.
 
 ## Forno Alba (`forno-alba/`)
@@ -579,15 +583,16 @@ una versione `-m` (e `-xs` per le teste) per il telefono. Disclaimer "Attività 
 ## GRUCCIA – Maison (`gruccia/`)
 
 Demo per il portfolio: boutique di lusso inventata in Corso Roma 112 ad Alessandria (linea d'atelier da sette
-laboratori inventati, 18 capi 690–9.800 €, shopping privato e sartoria). Rifatta il 17/12/2026: Alex ha scartato
-lo specchio a tre ante (lento, foto poco leggibili) e voleva "una copia di Gucci": NON si copiano maison vere.
-Ora è una maison a Natale, tutta originale: campagna a tutto schermo con GRUCCIA enorme e "Boutique di lusso", idee regalo su fondo rosso, lookbook dei cappotti (foto in formati diversi sopra la scritta GRUCCIA
-rossa ferma, `Lookbook.tsx`), griglia con filtri, vetrina, confezione regalo, shopping privato. Scorrimento nativo (niente Lenis, niente cursore finto),
-GSAP solo in scheda, cassa e appuntamento. Cassa in 3 passi con apertura della scatola, appuntamenti con .ics.
+laboratori inventati, 18 capi 690–9.800 €, shopping privato e sartoria). Rifatta il 30/12/2026 come "campagna in
+studio": fondale rosso pieno, due figure intere ritagliate davanti a GRUCCIA enorme, poi i capi appesi a una stanga
+d'ottone che attraversa la pagina (`Stanga.tsx`, tre fondali: avorio, tortora, rosso), il Marengo da vicino, il nome e i
+laboratori, la scatola, la boutique. Scartati: specchio a tre ante e versione di Natale. Alex voleva "una copia di
+Gucci": NON si copiano maison vere. Scorrimento nativo (niente Lenis, niente cursore finto), GSAP solo in scheda, cassa
+e appuntamento. Cassa in 3 passi con apertura della scatola, appuntamenti con .ics.
 Next.js 16, niente database (localStorage `gruccia-demo`). Leggi `gruccia/README.md` prima di toccarlo. Dati SOLO
-in `gruccia/data/` (home in `natale.ts`), test con `npm test`. Font SOLO Bellefair e Schibsted Grotesk. Colori:
-rosso #9A1A1F (testo avorio sopra), avorio #F4F1EA, nero #0F0F0E, tortora #A39B90, ottone #8A7550 solo cornici.
-Foto Higgsfield (prompt in `CREDITS.md`, Natale in `foto/natale-*`). Disclaimer "Attività e collezione non
+in `gruccia/data/` (home in `inverno.ts`), test con `npm test`. Font SOLO Bodoni Moda e Schibsted Grotesk. Colori:
+rosso #9A1A1F (testo avorio sopra), avorio #F4F1EA, nero #0F0F0E, tortora #BFB5A7, ottone solo stanga e ganci.
+Foto Higgsfield (`CREDITS.md`), ritagli in `public/img/ritagli/`. Disclaimer "Attività e collezione non
 reali", `noindex`. Progetto Vercel `apex-demo-gruccia` (root directory `gruccia`), nel portfolio (slug `gruccia`).
 
 ## Ghilardi Viaggi (`ghilardi-viaggi/`)

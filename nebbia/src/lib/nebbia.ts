@@ -2,12 +2,12 @@
 import type { Motore } from "./nebbia-motore";
 
 let motore: Motore | null = null;
-// più fitta col mouse (si dirada col cursore), un po' meno col dito
-export let DENSITA_BASE = 0.98;
+// un velo leggero nella luce: le cose sul banco si devono leggere
+export let DENSITA_BASE = 0.2;
 export function impostaBase(v: number) {
   DENSITA_BASE = v;
 }
-export const DENSITA_MURO = 3.2; // copre tutto: usata nelle transizioni tra le viste
+export const DENSITA_MURO = 2.2; // copre tutto: usata nelle transizioni tra le viste
 
 export const nebbia = {
   collega(m: Motore | null) {

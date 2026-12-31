@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Italiana, Fragment_Mono } from "next/font/google";
+import { Italiana, Fragment_Mono, Alegreya_Sans } from "next/font/google";
 import { Guscio } from "@/components/Guscio";
 import { BOTTEGA } from "@data/bottega";
 import "./globals.css";
 
 const italiana = Italiana({ subsets: ["latin"], weight: "400", variable: "--font-italiana", display: "swap" });
-const mono = Fragment_Mono({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-fragment", display: "swap" });
+const mono = Fragment_Mono({ subsets: ["latin"], weight: "400", variable: "--font-fragment", display: "swap" });
+// i testi: un senza grazie umanista, leggibile a 16 px; il mono resta solo per prezzi, millilitri e tabelle
+const testo = Alegreya_Sans({ subsets: ["latin"], weight: ["400", "500", "700"], style: ["normal", "italic"], variable: "--font-testo", display: "swap" });
 
 const sito = process.env.NEXT_PUBLIC_SITO ?? "https://nebbia-profumi.vercel.app";
 const descrizione =
@@ -21,14 +23,14 @@ export const metadata: Metadata = {
     locale: "it_IT",
     type: "website",
     siteName: "Nebbia",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Sei flaconi di vetro spesso che emergono dalla nebbia" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "I sei flaconi di Nebbia e l'organo delle materie prime sul banco del profumiere" }],
   },
   twitter: { card: "summary_large_image", images: ["/og.jpg"] },
   // Attività inventata: fuori dai risultati di ricerca salvo NEXT_PUBLIC_INDICIZZA=1.
   robots: process.env.NEXT_PUBLIC_INDICIZZA === "1" ? { index: true, follow: true } : { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: "#F5F4F0", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#DDB47A", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 const schema = {
   "@context": "https://schema.org",
@@ -46,7 +48,7 @@ const schema = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="it" className={`${italiana.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="it" className={`${italiana.variable} ${mono.variable} ${testo.variable}`} suppressHydrationWarning>
       <head>
         {/* prima del primo disegno: i titoli che emergono partono nascosti solo se c'è JavaScript */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

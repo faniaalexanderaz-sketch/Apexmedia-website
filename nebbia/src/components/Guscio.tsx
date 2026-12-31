@@ -1,5 +1,5 @@
 "use client";
-// Guscio comune a tutte le viste: nebbia, scorrimento morbido, testata, carrello, cursore.
+// Guscio comune a tutte le viste: nebbia, scorrimento morbido, testata, carrello.
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Lenis from "lenis";
@@ -11,7 +11,6 @@ import { useNegozio } from "@/lib/negozio";
 import { useBanco } from "@/lib/banco";
 import { Testata } from "./Testata";
 import { Carrello } from "./Carrello";
-import { Cursore } from "./Cursore";
 
 export function Guscio({ children }: { children: React.ReactNode }) {
   const tela = useRef<HTMLCanvasElement>(null);
@@ -25,7 +24,7 @@ export function Guscio({ children }: { children: React.ReactNode }) {
     document.documentElement.classList.add("js");
     const ridotto = menoMovimento();
     const leggero = innerWidth < 760 || (navigator.hardwareConcurrency ?? 8) <= 4;
-    impostaBase(matchMedia("(hover: hover) and (pointer: fine)").matches ? 0.72 : 0.6);
+    impostaBase(matchMedia("(hover: hover) and (pointer: fine)").matches ? 0.24 : 0.16);
     const motore = tela.current ? creaMotore(tela.current, { statico: ridotto, leggero }) : null;
     if (!motore) setFerma(true);
     nebbia.collega(motore);
@@ -111,6 +110,7 @@ export function Guscio({ children }: { children: React.ReactNode }) {
       const s = useNegozio.getState();
       if (e.key === "Escape") {
         if (s.aperto) apri(false);
+        else useBanco.getState().guarda(null, true);
       } else if (e.key.toLowerCase() === "n") {
         const b = useBanco.getState();
         apriCassetto(b.cassetto === "bottega" ? null : "bottega");
@@ -130,7 +130,6 @@ export function Guscio({ children }: { children: React.ReactNode }) {
       <div id="contenuto">{children}</div>
       {ferma ? <div className="nebbia-ferma" aria-hidden /> : <canvas ref={tela} className="nebbia-tela" aria-hidden />}
       <Carrello />
-      <Cursore />
     </>
   );
 }

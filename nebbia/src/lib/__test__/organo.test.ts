@@ -28,3 +28,27 @@ describe("organo", () => {
     expect(completo({ testa: "limone", cuore: null, fondo: "sandalo" })).toBe(false);
   });
 });
+
+describe("organo sul telefono", () => {
+  it("tutte le 48 boccette stanno dentro lo schermo stretto, senza scorrere di lato", async () => {
+    const { disponiStretto, STRETTO } = await import("../organo");
+    const { w, h, ripiani } = disponiStretto();
+    const tutti = ripiani.flatMap((r) => r.punti);
+    expect(tutti.length).toBe(48);
+    for (const p of tutti) {
+      const largo = p.h * (150 / 420);
+      expect(p.x - largo / 2).toBeGreaterThanOrEqual(0);
+      expect(p.x + largo / 2).toBeLessThanOrEqual(w);
+      expect(p.y).toBeLessThanOrEqual(h);
+      expect(p.y - p.h).toBeGreaterThanOrEqual(0);
+    }
+    // nella stessa fila le boccette distano almeno 40 unità: c'è posto per il dito
+    for (const r of ripiani)
+      for (const z of [1, 2]) {
+        const xs = r.punti.filter((p) => p.z === z).map((p) => p.x).sort((a, b) => a - b);
+        expect(xs.length).toBe(8);
+        for (let i = 1; i < xs.length; i++) expect(xs[i] - xs[i - 1]).toBeGreaterThanOrEqual(40);
+      }
+    expect(STRETTO.w).toBe(w);
+  });
+});

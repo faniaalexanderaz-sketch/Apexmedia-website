@@ -27,11 +27,10 @@ export function buildCrates(track) {
   track.innerHTML = GENERI.map((g, gi) => `
     <div class="slot" data-gi="${gi}" aria-label="Cassetta ${esc(g.nome)}" role="group">
       <div class="cam"><div class="crate">
-        <div class="cf cf-bottom"></div><div class="cf cf-back"></div><div class="cf cf-left"></div><div class="cf cf-right"><span class="cf-side">Solco · ${esc(g.breve)}</span></div>
+        <div class="cf cf-bottom"></div><div class="cf cf-back"></div><div class="cf cf-left"></div><div class="cf cf-right"><span class="cf-side">Solco</span></div>
         <div class="recs"></div>
-        <div class="cf cf-front"><span class="cf-label">${esc(g.nome)}</span><i class="cf-handle"></i><span class="cf-num">N° ${String(gi + 1).padStart(2, '0')} · ${perGenere(g.id).length} dischi</span></div>
+        <div class="cf cf-front"><span class="cf-label">${esc(g.nome)}</span><i class="cf-handle"></i><span class="cf-num">${perGenere(g.id).length} dischi</span></div>
       </div></div>
-      <div class="c-shadow"></div>
     </div>`).join('');
   C.crates = [...track.children].map((el, gi) => {
     const dischi = perGenere(GENERI[gi].id);
@@ -47,7 +46,7 @@ export function buildRecs(gi) {
   c.built = true;
   c.recsEl.innerHTML = c.dischi.map((d, i) => `
     <button class="rec" type="button" data-i="${i}" data-id="${d.id}" tabindex="-1" aria-label="${esc(d.artista)}, ${esc(d.titolo)}, ${d.anno}, ${euro(d.prezzo)}">
-      <img src="${coverURL(d)}" alt="" draggable="false"><span class="rec-back" style="--bk:${['#C9B79C', '#EFEBE3', '#B9A585'][d.seed % 3]}"><i>${esc(d.etichetta)} · ${d.anno}</i></span>${venduto(d) ? '<b class="rec-sold">Venduto</b>' : d.stato === 'n' ? '<b class="rec-new">Appena arrivato</b>' : ''}<i class="rec-shade"></i>
+      <img src="${coverURL(d)}" alt="" draggable="false"><span class="rec-back" style="--bk:${['#D8C3A0', '#F4EFE4', '#C9B08A'][d.seed % 3]}"><i>${esc(d.etichetta)}, ${d.anno}</i></span>${venduto(d) ? '<b class="rec-sold">Venduto</b>' : d.stato === 'n' ? '<b class="rec-new">Appena arrivato</b>' : ''}<i class="rec-shade"></i>
     </button>`).join('');
   c.recs = [...c.recsEl.children];
   layoutRecs(c);
@@ -63,7 +62,7 @@ export function refreshSold() {
 /* misure della cassetta in pixel, ricalcolate al resize */
 export function geometry() {
   const mob = innerWidth < 760;
-  const R = Math.round(mob ? Math.min(innerWidth * 0.5, innerHeight * 0.27, 230) : Math.min(innerHeight * 0.38, innerWidth * 0.24, 330));
+  const R = Math.round(mob ? Math.min(innerWidth * 0.57, innerHeight * (innerHeight < 700 ? 0.235 : 0.272), 260) : Math.min(innerHeight * 0.41, innerWidth * (innerHeight > innerWidth ? 0.38 : 0.245), 400));
   const n = 14, p = R * 0.05, gap = R * (mob ? 0.05 : 0.045);
   const F = R * 0.55; // spazio davanti: i dischi sfogliati si appoggiano al bordo della cassetta
   const W = R + p * 2, D = n * gap + p * 2 + F, H = R * 0.42;
@@ -101,7 +100,7 @@ export function layoutRecs(c) {
     const z = D / 2 - p - F - (i + 0.5) * gap;
     el.style.transform = `translate3d(${-R / 2}px,${-R - lift}px,${z}px) rotateX(${-a}deg)`;
     // ombra: più scuro chi è dietro e chi è già sfogliato
-    const sh = k > 0 ? Math.min(0.45, 0.08 + Math.min(k, 6) * 0.05) : Math.min(0.6, -k * 0.09);
+    const sh = k > 0 ? Math.min(0.3, 0.05 + Math.min(k, 6) * 0.035) : Math.min(0.34, -k * 0.05);
     el.style.setProperty('--sh', sh.toFixed(3));
     el.classList.toggle('is-cur', i === Math.round(pos));
   });
@@ -221,7 +220,7 @@ export function setGenre(gi, instant) {
     gsap.to(track, { x, duration: 0.85, ease: 'back.out(1.35)' });
     gsap.fromTo(track, { '--tilt': dir * 0.9 }, { '--tilt': 0, duration: 1.1, ease: 'elastic.out(1, 0.45)' });
   }
-  C.crates.forEach((c, i) => { c.el.classList.toggle('is-on', i === gi); gsap.to(c.el.querySelector('.cam'), { opacity: i === gi ? 1 : 0.3, duration: RM || instant ? 0 : 0.5, overwrite: 'auto' }); });
+  C.crates.forEach((c, i) => { c.el.classList.toggle('is-on', i === gi); });
   if (changed && !instant) thud();
   const c = active();
   c.last = undefined; layoutRecs(c);

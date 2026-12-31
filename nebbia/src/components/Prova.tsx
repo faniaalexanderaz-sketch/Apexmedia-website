@@ -140,7 +140,7 @@ export function Prova() {
         <legend>Quali vuoi sentire per primi? (facoltativo)</legend>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem 1.2rem", paddingTop: "0.8rem" }}>
           {PROFUMI.map((p) => (
-            <label key={p.slug} className="spunta" style={{ fontSize: "var(--t-piccolo)" }}>
+            <label key={p.slug} className="spunta" style={{ fontSize: "var(--t-piccolo)", whiteSpace: "nowrap" }}>
               <input
                 type="checkbox"
                 checked={curiosita.includes(p.slug)}
