@@ -130,13 +130,13 @@ export const portfolio: PortfolioItem[] = [
     category: "clienti",
     name: "Star Clean",
     sector: "Impresa di pulizie civili e industriali",
-    work: "Sito orientato ai preventivi, con richiesta in tre domande e confronto prima e dopo",
+    work: "Sito orientato ai preventivi: le macchine al lavoro in ogni sezione, richiesta in tre domande e confronto prima e dopo",
     url: "https://star-clean-gamma.vercel.app",
     domain: "star-clean-gamma.vercel.app",
     caption: "Star Clean — sito e richieste di preventivo",
     shots: {
       ...shot("starclean"),
-      full: { src: "/work/starclean-full.webp", width: 1200, height: 6686 },
+      full: { src: "/work/starclean-full.webp", width: 1200, height: 8037 },
     },
   },
   {

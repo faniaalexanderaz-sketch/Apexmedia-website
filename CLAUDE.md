@@ -61,6 +61,17 @@ solo prezzi scontati, inchiostro #14201A. Gabarito + Albert Sans in `src/app/fon
 Sans). Ritagli Higgsfield in `public/ritagli/` (`CREDITS.md`). Contenuti in `src/lib/dati.ts`. Sito `noindex`,
 indirizzo previsto farmacia-bovone.vercel.app. Progetto Vercel `farmacia-san-rocco` (root `farmacia-san-rocco`).
 
+## Star Clean (repo `apexmedia-sites`, cartella `star-clean/`)
+
+Cliente vero: impresa di pulizie ad Alessandria. ATTENZIONE: la cartella `star-clean/` di QUESTO repo è una versione vecchia, non toccarla:
+il codice vero è nel repo `faniaalexanderaz-sketch/apexmedia-sites` (va aggiunto con `add_repo`), dove i deploy automatici sono ancora accesi e
+un push su `main` ripubblica anche il gestionale. Rifatto il 31/12/2026 come "le macchine al lavoro" (ramo `claude/laughing-keller-9d55er`):
+lavasciuga che attraversa l'apertura e lascia il pavimento lucido, una scena a tutta larghezza per servizio con la sua macchina ritagliata.
+Colori dal logo: petrolio #003B4C, turchese #2BCBDD, giallo #FFC81A solo preventivo. Font Paytone One e Nunito Sans. Area riservata `/admin`
+invariata. Senza database né chiave Resend il modulo passa a WhatsApp col messaggio pronto. Leggi il suo README prima di toccarlo. Mai "30 anni",
+"impresa di famiglia" o il nome del titolare nei testi; foto dei lavori vere, "prima" ricostruiti sempre con la nota.
+Progetto Vercel `star-clean`, online su star-clean-gamma.vercel.app, nel portfolio (slug `starclean`).
+
 ## AURUM NOIR (`aurum-noir/`)
 
 E-commerce gourmet di lusso (caviale, ibérico, eccellenze) per un cliente: Next.js 16 + Shopify headless.
