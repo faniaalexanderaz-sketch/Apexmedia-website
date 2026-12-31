@@ -27,7 +27,9 @@
 <main class="viewport" id="viewport" aria-label="Il muro dello studio. Trascina per muoverti, tocca un elemento per aprirlo. Frecce per spostarti, più e meno per avvicinarti.">
   <div class="world" id="world"></div>
 </main>
-<noscript><div class="nojs"><h1>Ago &amp; Carta</h1><p>Tatuaggi su appuntamento ad Alessandria, Vicolo del Torchio 7. Martedì – sabato, 11 – 20. Flash da 80 €, caparra 50 € scalata dal prezzo.</p><p>Per vedere il muro dei flash e prenotare serve JavaScript. Demo realizzata da Apex Media: attività non reale.</p></div></noscript>
+<!-- Riassunto fisso: subito senza JavaScript, dopo 4 secondi se lo script non arriva -->
+<noscript><style>.nojs { animation: none !important; visibility: visible !important; }</style></noscript>
+<div class="nojs" id="statico"><h1>Ago &amp; Carta</h1><p>Tatuaggi su appuntamento ad Alessandria, Vicolo del Torchio 7. Martedì – sabato, 11 – 20. Flash da 80 €, caparra 50 € scalata dal prezzo.</p><p>Per vedere il muro dei flash e prenotare serve JavaScript. Demo realizzata da Apex Media: attività non reale.</p></div>
 
 <!-- Comandi fissi -->
 <a class="mark" href="#centro" id="markHome" aria-label="Ago e Carta, torna al centro del muro">Ago <i>&amp;</i> Carta</a>

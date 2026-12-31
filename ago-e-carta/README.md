@@ -30,6 +30,9 @@ Ritagli: funzione `cut()` in `main.js`, due immagini della stessa misura (`nome-
 `nome-ombra.webp`). Mai `filter: drop-shadow` sul muro: si muove di continuo. Il mese del foglio dei flash
 si aggiorna da solo; nel calendario domenica, lunedì e feste fisse sono chiusi.
 
+Se i font non arrivano entrano `Riserva G` e `Riserva B` (caratteri di sistema ristretti con `size-adjust`), così
+niente esce dai fogli. Se lo script non parte, dopo 4 secondi compare il riassunto fisso (`#statico`).
+
 Font: Grenze Gotisch (titoli) e Grenze (testi). Colori: verde bottiglia #1E3A32 (scuro #0E1B17), carta
 #F1E7D3, rosso #C1272D (azioni e prezzi), ocra #E0A526, inchiostro #141210, lilla transfer #C9BEE0. Foto: vedi `CREDITS.md`.
 
