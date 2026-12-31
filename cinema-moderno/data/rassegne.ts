@@ -11,7 +11,7 @@ export const RASSEGNE: Rassegna[] = [
   {
     id: "notte",
     titolo: "Le città di notte",
-    quando: "Venerdì e sabato 21:15 · domenica 21:00",
+    quando: "Venerdì e sabato 21:15, domenica 21:00",
     periodo: "11 dicembre – 31 gennaio",
     testo:
       "Tre film girati quasi tutti dopo il tramonto, in tre città del Nord dove d'inverno il giorno dura sei ore. In lingua originale, con i sottotitoli: si sente la città com'è.",
@@ -20,7 +20,7 @@ export const RASSEGNE: Rassegna[] = [
   {
     id: "registe",
     titolo: "Registe italiane",
-    quando: "Lunedì 18:30 e 21:15 · sabato 16:00",
+    quando: "Lunedì 18:30 e 21:15, sabato 16:00",
     periodo: "Tutto l'inverno",
     testo:
       "Tre film diretti da donne, usciti negli ultimi due anni e rimasti in sala una settimana sola. Li teniamo il tempo che serve, e il lunedì delle 21:15 ne parliamo dopo i titoli di coda.",

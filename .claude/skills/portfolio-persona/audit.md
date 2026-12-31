@@ -16,7 +16,7 @@ Cinema), tre siti crema con serif e seconda riga in corsivo (Netto, N°9, Nebbia
 | nebbia | Banco di luce del profumiere | L'organo con flaconi di vetro veri e materie prime ritagliate, luce radente | Italiana / senza grazie leggibile | Dalla nebbia chiara alla luce calda | Flaconi e materie prime (iris, bergamotto, muschio, vetiver) con ombre lunghe | La luce che gira sul banco | Organo → formula → cassetti |
 | gruccia | Campagna di moda in studio | Modelle ritagliate a figura intera su fondale pieno | Bodoni Moda / Schibsted Grotesk | Rosso Gruccia, avorio, nero | Modelle e capi ritagliati | Passerella: le figure entrano di lato | Campagna → capi → regali → boutique |
 | solco | Il banco del negozio di dischi | La cassetta, con dischi veri e giradischi ritagliati | Darker Grotesque / Space Mono solo per i dati | Cartone e legno chiari al posto del nero | Vinili, copertine, giradischi visto dall'alto | Il disco che esce e gira | Cassetta → disco → cassa |
-| cinema-moderno | Il cartellone del cinema | Programma di oggi leggibile subito, locandine ritagliate, poltrone in basso | Antonio / testo senza monospace | Nero sala, velluto, bianco schermo | Locandine, poltrone, pellicola ritagliate | Le luci che si spengono, una volta | Cartellone → film → posti → biglietto |
+| cinema-moderno | Il cartellone del cinema | Programma di oggi leggibile subito, locandine ritagliate, poltrone in basso | Antonio / Work Sans, Azeret Mono solo per gli orari | Nero sala, velluto, bianco schermo, muro crema | Locandine di carta, poltrone, pellicola, bobina, rotolo di biglietti | Le luci che si spengono, una volta | Cartellone → film → posti → biglietto |
 
 ## I cinque difetti peggiori, sito per sito
 

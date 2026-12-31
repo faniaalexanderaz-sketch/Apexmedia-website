@@ -5,14 +5,14 @@ import Foto from "../Foto";
 
 export default function Vista({ posto, film }: { posto: Posto | null; film: Film }) {
   const v = posto ? vista(posto) : null;
-  const foto = film.locandina.tipo === "foto" ? film.locandina.foto : "pubblico";
+  const foto = film.fotogramma?.foto ?? "pubblico";
   const lato = v ? (Math.abs(v.laterale) < 1 ? "al centro" : v.laterale < 0 ? "verso sinistra" : "verso destra") : "";
   const teste = v ? Math.min(v.davanti, 6) : 0;
   return (
     <figure className="vista" aria-live="polite">
       <div className="vista-scena">
         <div className="vista-schermo" style={v ? { transform: `translateX(${v.sposta}%) rotateY(${v.ruota}deg) scale(${v.scala})` } : { transform: "scale(.55)" }}>
-          <Foto nome={foto} alt="" sizes="320px" fuoco={film.locandina.tipo === "foto" ? film.locandina.fuoco : undefined} />
+          <Foto nome={foto} alt="" sizes="320px" fuoco={film.fotogramma?.fuoco} />
         </div>
         <div className="vista-teste" aria-hidden>
           {Array.from({ length: teste }, (_, i) => (

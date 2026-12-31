@@ -44,4 +44,4 @@ export const nomeGiorno = (g: Giorno) => GG[g.dow];
 export const nomeGiornoLungo = (g: Giorno) => GG_LUNGO[g.dow];
 export const nomeMese = (g: Giorno) => MESI[g.m - 1];
 export const dataLunga = (g: Giorno) => `${GG_LUNGO[g.dow]} ${g.d} ${MESI_LUNGO[g.m - 1]}`;
-export const euro = (cent: number) => `${(cent / 100).toLocaleString("it-IT", { minimumFractionDigits: cent % 100 ? 2 : 0 })} €`;
+export const euro = (cent: number) => `${(cent / 100).toLocaleString("it-IT", { minimumFractionDigits: cent % 100 ? 2 : 0 })}\u00a0€`;
