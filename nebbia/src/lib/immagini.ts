@@ -90,7 +90,7 @@ export const RITAGLI: Record<string, { src: StaticImageData; ox: number; forma: 
 
 // Le due materie che si vedono accanto a ogni profumo (sul banco e nella formula): sono tutte nella sua formula.
 export const SIMBOLI: Record<string, [string, string]> = {
-  "prima-nebbia": ["iris", "pera-acerba"],
+  "prima-nebbia": ["pera-acerba", "iris"],
   cittadella: ["incenso", "pepe-nero"],
   argine: ["vetiver", "muschio-quercia"],
   feltro: ["tabacco", "tonka"],
