@@ -142,15 +142,15 @@ export const portfolio: PortfolioItem[] = [
   {
     slug: "farmacia",
     category: "salute",
-    name: "Farmacia San Rocco",
+    name: "Farmacia Bovone",
     sector: "Progetto dimostrativo: e-commerce di una farmacia di quartiere",
-    work: "Negozio online con carrello, ritiro in farmacia in 2 ore o consegna a casa, cassa in tre passi e prenotazione dei servizi",
-    url: "https://farmacia-san-rocco.vercel.app",
-    domain: "farmacia-san-rocco.vercel.app",
-    caption: "Farmacia San Rocco — e-commerce dimostrativo",
+    work: "Negozio online con ricerca in apertura, reparti a scaffale, carrello, ritiro in farmacia in 2 ore o consegna a casa, cassa in tre passi e prenotazione dei servizi",
+    url: "https://farmacia-bovone.vercel.app",
+    domain: "farmacia-bovone.vercel.app",
+    caption: "Farmacia Bovone — e-commerce dimostrativo",
     shots: {
       ...shot("farmacia"),
-      full: { src: "/work/farmacia-full.webp", width: 1200, height: 8078 },
+      full: { src: "/work/farmacia-full.webp", width: 1200, height: 9286 },
     },
   },
   {
@@ -224,7 +224,7 @@ export const portfolio: PortfolioItem[] = [
     caption: "Kinetica — progetto dimostrativo con app clienti e gestionale",
     shots: {
       ...shot("kinetica"),
-      full: { src: "/work/kinetica-full.webp", width: 1200, height: 10326 },
+      full: { src: "/work/kinetica-full.webp", width: 1200, height: 6472 },
     },
   },
   {
@@ -353,14 +353,14 @@ export const portfolio: PortfolioItem[] = [
     category: "persona",
     name: "Ago & Carta",
     sector: "Progetto dimostrativo: studio di tatuaggi ad Alessandria",
-    work: "Il sito è il muro dello studio: flash, foto e artisti da trascinare e aprire in primo piano, prova del tatuaggio sulla pelle e prenotazione in pochi passi",
+    work: "Il sito è la parete verde dello studio: flash con prezzo, lavori e artisti da trascinare e aprire in primo piano, prova del tatuaggio sulla pelle e prenotazione in 6 passi",
     url: "https://ago-e-carta.vercel.app",
     domain: "ago-e-carta.vercel.app",
     caption:
       "Ago & Carta — progetto dimostrativo con muro interattivo e prenotazioni",
     shots: {
       ...shot("ago"),
-      full: { src: "/work/ago-full.webp", width: 1200, height: 3782 },
+      full: { src: "/work/ago-full.webp", width: 1200, height: 3750 },
     },
   },
   {
@@ -424,15 +424,15 @@ export const portfolio: PortfolioItem[] = [
   {
     slug: "marengo",
     category: "servizi",
-    name: "Autoscuola Marengo",
+    name: "Autoscuola Ravera",
     sector: "Progetto dimostrativo: autoscuola ad Alessandria",
-    work: "Il prezzo della patente B è la prima cosa che si legge, con l’auto e i coni davanti. Poi patenti e prezzi in una tabella sola, le sette tappe, il quiz vero o falso e il foglio d’iscrizione in cinque passi",
-    url: "https://autoscuola-marengo.vercel.app",
-    domain: "autoscuola-marengo.vercel.app",
-    caption: "Autoscuola Marengo — progetto dimostrativo con quiz e iscrizione",
+    work: "Si apre con il nome e il prezzo della patente B scritto enorme, con l’auto e i coni davanti. Poi patenti e prezzi in una tabella sola, le sette tappe, il quiz vero o falso e il foglio d’iscrizione in cinque passi",
+    url: "https://autoscuola-ravera.vercel.app",
+    domain: "autoscuola-ravera.vercel.app",
+    caption: "Autoscuola Ravera — progetto dimostrativo con quiz e iscrizione",
     shots: {
       ...shot("marengo"),
-      full: { src: "/work/marengo-full.webp", width: 1200, height: 8724 },
+      full: { src: "/work/marengo-full.webp", width: 1200, height: 8761 },
     },
   },
   {

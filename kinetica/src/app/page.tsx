@@ -1,16 +1,16 @@
 import { Avvio } from "@/components/ui/Avvio";
-import { BadgeApex } from "@/components/ui/BadgeApex";
+import { Apertura } from "@/components/sito/Apertura";
 import { Calendario } from "@/components/sito/Calendario";
 import { Corsi } from "@/components/sito/Corsi";
 import { Header } from "@/components/sito/Header";
-import { Hero } from "@/components/sito/Hero";
 import { Info } from "@/components/sito/Info";
-import { Metodo } from "@/components/sito/Metodo";
 import { Movimento } from "@/components/sito/Movimento";
 import { Prezzi } from "@/components/sito/Prezzi";
 import { ProvaGratuita } from "@/components/sito/ProvaGratuita";
 import { Trainer } from "@/components/sito/Trainer";
 import { STUDIO } from "@/data/catalogo";
+import { kanit } from "./fonts";
+import "./sito.css";
 
 const URL_SITO = process.env.NEXT_PUBLIC_SITE_URL ?? "https://kinetica-demo.vercel.app";
 
@@ -21,7 +21,7 @@ const schema = {
   description: "Studio di functional training con corsi a numero chiuso (massimo 12 persone) e personal training ad Alessandria. Sito dimostrativo: attività non reale.",
   url: URL_SITO,
   telephone: "+39 0131 555042",
-  image: `${URL_SITO}/img/coach.webp`,
+  image: `${URL_SITO}/atleti/salto.webp`,
   priceRange: "€€",
   address: { "@type": "PostalAddress", streetAddress: STUDIO.via, postalCode: STUDIO.cap, addressLocality: STUDIO.citta, addressRegion: "AL", addressCountry: "IT" },
   openingHoursSpecification: [
@@ -38,7 +38,7 @@ const schema = {
 
 export default function Home() {
   return (
-    <>
+    <div className={`sito ${kanit.variable}`}>
       <a href="#contenuto" className="salta">
         Vai al contenuto
       </a>
@@ -46,17 +46,15 @@ export default function Home() {
       <Movimento />
       <Header />
       <main id="contenuto">
-        <Hero />
-        <Metodo />
-        <Corsi />
+        <Apertura />
         <Calendario />
         <Prezzi />
+        <Corsi />
         <Trainer />
         <ProvaGratuita />
         <Info />
       </main>
-      <BadgeApex />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-    </>
+    </div>
   );
 }

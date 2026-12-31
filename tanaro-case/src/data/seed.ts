@@ -12,10 +12,10 @@ import type {
 export const VERSIONE_DATI = 5;
 
 export const AGENTI: Agente[] = [
-  { id: "franco", nome: "Franco", cognome: "Bellingeri", ruolo: "Titolare", telefono: "0131 254 801", colore: "#01544D" },
-  { id: "chiara", nome: "Chiara", cognome: "Rapetti", ruolo: "Agente, vendite in centro", telefono: "0131 254 802", colore: "#CC7A00" },
-  { id: "marco", nome: "Marco", cognome: "Scarsi", ruolo: "Agente, Pista e Galimberti", telefono: "0131 254 803", colore: "#17181A" },
-  { id: "elena", nome: "Elena", cognome: "Garrone", ruolo: "Affitti e frazioni", telefono: "0131 254 804", colore: "#E942A2" },
+  { id: "franco", nome: "Franco", cognome: "Bellingeri", ruolo: "Titolare", telefono: "0131 000 801", colore: "#01544D" },
+  { id: "chiara", nome: "Chiara", cognome: "Rapetti", ruolo: "Agente, vendite in centro", telefono: "0131 000 802", colore: "#CC7A00" },
+  { id: "marco", nome: "Marco", cognome: "Scarsi", ruolo: "Agente, Pista e Galimberti", telefono: "0131 000 803", colore: "#17181A" },
+  { id: "elena", nome: "Elena", cognome: "Garrone", ruolo: "Affitti e frazioni", telefono: "0131 000 804", colore: "#E942A2" },
 ];
 
 // ---------- generatore pseudo-casuale con seme ----------

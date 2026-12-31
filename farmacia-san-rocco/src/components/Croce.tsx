@@ -1,38 +1,46 @@
 /**
- * La croce della farmacia rifatta come modulo geometrico: cinque quadrati su una griglia 3×3,
- * staccati tra loro. Ogni quadrato ha data-modulo per farlo comporre da GSAP.
+ * La croce della farmacia fatta di puntini, come l'insegna a led sopra la porta.
+ * Versione ferma: serve per logo, caricamento, conferme e piede. Quella che lampeggia e dice
+ * APERTA o CHIUSA con l'ora vera è `Insegna.tsx`.
  */
 type Props = {
   size?: number | string;
-  colori?: [string, string, string, string, string]; // alto, sinistra, centro, destra, basso
   className?: string;
-  anima?: "carica" | "scroll";
   titolo?: string;
+  /** Puntini per lato (dispari) e larghezza del braccio in puntini. */
+  lato?: number;
+  braccio?: number;
 };
 
-const POS = [
-  [1, 0],
-  [0, 1],
-  [1, 1],
-  [2, 1],
-  [1, 2],
-] as const;
+export function puntiCroce(lato: number, braccio: number) {
+  const da = (lato - braccio) / 2;
+  const a = da + braccio;
+  const punti: { x: number; y: number; d: number }[] = [];
+  const c = (lato - 1) / 2;
+  for (let y = 0; y < lato; y++) {
+    for (let x = 0; x < lato; x++) {
+      if ((x >= da && x < a) || (y >= da && y < a)) {
+        punti.push({ x, y, d: Math.max(Math.abs(x - c), Math.abs(y - c)) });
+      }
+    }
+  }
+  return punti;
+}
 
-export function Croce({ size = 40, colori, className, anima, titolo }: Props) {
-  const c = colori ?? ["currentColor", "currentColor", "currentColor", "currentColor", "currentColor"];
+export function Croce({ size = 40, className, titolo, lato = 9, braccio = 3 }: Props) {
   return (
     <svg
-      viewBox="0 0 30 30"
+      viewBox={`0 0 ${lato} ${lato}`}
       width={size}
       height={size}
-      className={className}
-      data-croce={anima}
+      className={`croce${className ? ` ${className}` : ""}`}
       role={titolo ? "img" : undefined}
       aria-hidden={titolo ? undefined : true}
       aria-label={titolo}
+      fill="currentColor"
     >
-      {POS.map(([x, y], i) => (
-        <rect key={i} data-modulo={i} x={x * 10 + 0.6} y={y * 10 + 0.6} width={8.8} height={8.8} fill={c[i]} />
+      {puntiCroce(lato, braccio).map((p) => (
+        <circle key={`${p.x}-${p.y}`} data-modulo={p.d} cx={p.x + 0.5} cy={p.y + 0.5} r={0.4} />
       ))}
     </svg>
   );

@@ -21,6 +21,21 @@ luce di lampada al tungsteno e finestra, intonaco ocra, palette inchiostro, ross
 | `pelle-schiena` (ritaglio, trasparenza nativa) | Tattoo placement reference photograph: the upper back and shoulders of an adult man seen from behind, cropped at the neck and at mid-back, arms relaxed down, no tattoos yet, natural skin texture with a few moles, shoulder blades and spine softly shaded by warm side light. Isolated on a fully transparent background, nothing else. Clinical, neutral, non-sexual, realistic, no text. |
 | `intonaco` (texture del muro, specchiata 2×2 e desaturata) | Flat top-down photograph of old lime plaster wall texture, warm ochre and sand color with subtle stains, tiny cracks, pinholes and faint tape marks, even soft daylight, no objects, no text, seamless-looking, high detail, film grain. |
 
+## Ritagli del 30/12/2026 (Higgsfield, modello automatico, 4 immagini)
+
+Generati su fondo unito chiaro con luce da studio e scontornati in locale con rembg (`ritaglia.py` della skill
+`portfolio-persona`), ombra a parte in `nome-ombra.webp`.
+
+| File | Soggetto |
+|---|---|
+| `mano` | avambraccio tatuato e mano con guanto nero che tiene una macchinetta a penna (tolta un'incisione che sembrava un marchio) |
+| `bobine` | macchinetta tradizionale a bobine, metallo brunito e ottone |
+| `boccette` | sei boccette di colore senza etichetta |
+| `studio-verde` | l'interno dello studio con la parete verde (foto intera, non ritagliata) |
+
+`braccio` è il ritaglio della foto `pelle-braccio` qui sopra. `muro-verde` è `intonaco` ricolorato.
+`intonaco` e `studio-muro` non sono più usati dal sito.
+
 Scartata: una prima versione della schiena, bloccata dal filtro di sicurezza; rifatta con il prompt qui sopra.
 
 I 16 flash sono disegni originali in SVG (`src/flash.js`), presi dal sito precedente.

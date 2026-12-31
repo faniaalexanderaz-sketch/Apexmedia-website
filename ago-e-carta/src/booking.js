@@ -25,6 +25,8 @@ function bkPrice() {
   return { lo: Math.max(80, r5(p * 0.9)), hi: r5(p * 1.15), p, h: hours(p) };
 }
 
+/* feste nazionali a data fissa: studio chiuso */
+const FESTE = ['01-01', '01-06', '04-25', '05-01', '06-02', '08-15', '11-01', '12-08', '12-25', '12-26'];
 const STEPS = [
   { t: 'Cosa tatuiamo', r() {
       return `<h3>Cosa tatuiamo</h3><div class="opts">
@@ -74,7 +76,7 @@ const STEPS = [
       const taken = store.get('taken', []);
       const h = bkPrice().h;
       const cells = days.map(d => {
-        const k = ymd(d), closed = d.getDay() === 0 || d.getDay() === 1, full = hash(bk.artist + k) < 0.3;
+        const k = ymd(d), closed = d.getDay() === 0 || d.getDay() === 1 || FESTE.includes(k.slice(5)), full = hash(bk.artist + k) < 0.3;
         return `<button type="button" data-d="${k}" ${closed || full ? 'disabled' : ''} aria-pressed="${bk.date === k}" aria-label="${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}${closed ? ', chiuso' : full ? ', pieno' : ''}">${d.getDate()}</button>`;
       });
       let slots = '';
@@ -82,7 +84,7 @@ const STEPS = [
         const opts = h > 3 ? ['11:00'] : ['11:00', '14:30', '17:30'];
         slots = `<p class="slot-h">Orario per ${fmtDate(bk.date)}</p><div class="slots">${opts.map(t => { const busy = hash(bk.artist + bk.date + t) < 0.35 || taken.includes(bk.artist + bk.date + t); return `<button type="button" data-t="${t}" ${busy ? 'disabled aria-label="' + t + ', occupato"' : ''} aria-pressed="${bk.time === t}">${t}</button>`; }).join('')}</div>${h > 3 ? '<p class="note">Seduta lunga: si parte solo al mattino.</p>' : ''}`;
       }
-      return `<h3>Quando</h3><p>${MONTHS[days[0].getMonth()]} – ${MONTHS[days[29].getMonth()]}. Domenica e lunedì chiuso.</p>
+      return `<h3>Quando</h3><p>${MONTHS[days[0].getMonth()]} – ${MONTHS[days[29].getMonth()]}. Chiuso domenica, lunedì e nei giorni di festa.</p>
         <div class="cal">${['L', 'M', 'M', 'G', 'V', 'S', 'D'].map(x => `<span class="dw" aria-hidden="true">${x}</span>`).join('')}${'<span></span>'.repeat(pad)}${cells.join('')}</div>${slots}`;
     },
     b() {

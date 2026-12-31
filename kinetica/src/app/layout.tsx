@@ -20,6 +20,8 @@ export const metadata: Metadata = {
     title: "Kinetica · Allenamento in piccoli gruppi ad Alessandria",
     description: "Massimo 12 persone per corso, tre trainer, prima lezione gratuita. Orari, prezzi e prenotazione online.",
   },
+  // Attività inventata: fuori dai motori di ricerca, come le altre demo.
+  robots: process.env.INDICIZZA === "1" ? undefined : { index: false, follow: false },
   twitter: { card: "summary_large_image" },
   appleWebApp: { capable: true, title: "Kinetica", statusBarStyle: "default" },
 };

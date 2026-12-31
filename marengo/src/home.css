@@ -1,4 +1,4 @@
-/* Autoscuola Marengo · "il foglio rosa"
+/* Autoscuola Ravera · "il foglio rosa"
    Carta rosa, blocchi asfalto, arancio dei coni solo per le azioni. Bowlby One + Rubik. */
 
 @font-face { font-family: 'Bowlby One'; src: url('/assets/fonts/bowlby-one-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
@@ -97,10 +97,13 @@ h3 { font: 700 1.25rem/1.25 var(--txt); }
 
 .ap { position: relative; z-index: 3; padding-top: clamp(1rem, 4vw, 2.5rem); }
 .ap-t { display: flex; flex-direction: column; }
-#h1 { display: flex; flex-direction: column; font: inherit; }
-.ap-cosa { font: 700 1.3125rem/1.2 var(--txt); }
-.ap-da { margin-top: .5rem; font: 500 1rem/1 var(--txt); color: var(--vino); }
-.ap-prezzo { font: 400 clamp(6rem, 33vw, 14rem)/.9 var(--tit); letter-spacing: -.02em; margin: .06em 0 0 -.04em; white-space: nowrap; }
+/* Il titolo è il nome; il prezzo della B resta il numero più grande della pagina. */
+#h1 { font: 400 clamp(2.4rem, 12.4vw, 4.75rem)/.94 var(--tit); letter-spacing: -.01em; margin-left: -.03em; }
+#h1 span { display: block; }
+.ap-cosa { margin-top: .7rem; max-width: 21rem; font: 500 1.0625rem/1.35 var(--txt); }
+.ap-b { display: flex; flex-direction: column; margin-top: 1.15rem; }
+.ap-da { font: 700 1rem/1 var(--txt); color: var(--vino); }
+.ap-prezzo { font: 400 clamp(5.2rem, 28vw, 14rem)/.9 var(--tit); letter-spacing: -.02em; margin: .08em 0 0 -.04em; white-space: nowrap; }
 .eur { font: 700 .4em/1 var(--txt); letter-spacing: 0; vertical-align: top; position: relative; top: .2em; }
 .ap-dentro { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.25rem; margin-top: .9rem; }
 .ap-dentro > div { flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: .05rem; padding: .45rem 0; }
@@ -128,8 +131,9 @@ h3 { font: 700 1.25rem/1.25 var(--txt); }
 }
 /* Tablet: stessa pila del telefono, ma con misure che non esplodono. */
 @media (min-width: 700px) and (max-width: 1099.98px) {
-  .ap-cosa { font-size: 1.625rem; }
-  .ap-prezzo { font-size: clamp(11rem, 26vw, 15rem); }
+  .ap-cosa { font-size: 1.25rem; max-width: none; }
+  .ap-da { font-size: 1.125rem; }
+  .ap-prezzo { font-size: clamp(10rem, 24vw, 14rem); }
   .ap-dentro { max-width: 38rem; }
   .ap-azione .btn { flex: 0 0 auto; min-width: 17rem; }
   .ap-scena { height: min(50vw, 26rem); margin-top: -3rem; }
@@ -140,7 +144,9 @@ h3 { font: 700 1.25rem/1.25 var(--txt); }
   .apertura { min-height: calc(6.3rem + 47 * var(--u)); }
   .ap { padding-top: 1.75rem; padding-bottom: calc(12 * var(--u) + 2rem); position: static; }
   .ap-t { max-width: min(29rem, 38 * var(--u)); }
-  .ap-cosa { font: 400 clamp(2.6rem, 3.6vw, 3.5rem)/1.02 var(--tit); text-wrap: balance; }
+  #h1 { font-size: min(4.1rem, 5.4 * var(--u)); }
+  .ap-cosa { font-size: 1.1875rem; max-width: 24rem; margin-top: .9rem; }
+  .ap-b { display: block; margin: 0; }
   .ap-da { position: absolute; left: calc(50% - 4.4 * var(--u)); top: 6.4rem; margin: 0; font-size: 1.25rem; z-index: 1; }
   .ap-prezzo { position: absolute; left: calc(50% - 5 * var(--u)); top: 7.9rem; margin: 0; font-size: calc(18.5 * var(--u)); z-index: 1; }
   .ap-dentro { margin-top: 1.75rem; column-gap: 2rem; }

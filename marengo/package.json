@@ -1,7 +1,7 @@
 {
   "name": "marengo",
   "version": "1.0.0",
-  "description": "Autoscuola Marengo, demo Apex Media",
+  "description": "Autoscuola Ravera, demo Apex Media",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

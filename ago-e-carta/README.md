@@ -4,6 +4,15 @@ Studio di tatuaggi inventato ad Alessandria. Il sito è **il muro dello studio**
 trascinabile in tutte le direzioni con flash, foto dei lavori, artisti, biglietto con gli orari e cartello
 "Prenota". Demo realizzata da Apex Media, attività non reale, `noindex`.
 
+Rifacimento visivo del 30/12/2026: il muro trascinabile è rimasto, ma ora è una **parete verniciata verde
+bottiglia** con carta chiara e oggetti veri ritagliati (mano guantata con la macchinetta, macchinetta a
+bobine appesa al chiodo, boccette di colore sulla mensola, braccio di "Provalo sulla pelle").
+
+Prima schermata sul telefono = riquadro `WALL.phone` in `data.js`: nome, cosa si fa e dove, prezzo, orari,
+la mano che entra dal bordo e UN cartello Prenota. Quando il cartello è in vista il timbro fisso sparisce
+(`onePrenota` in `main.js`): non devono mai vedersi due tasti Prenota insieme. Sul telefono le voci
+dell'indice portano l'oggetto a tutta larghezza.
+
 ## Ossatura
 - `src/main.js`: costruisce il muro (posizioni in coordinate del muro, 3600 × 2500), telecamera con
   trascinamento e inerzia, rotellina (ctrl/pinch = zoom), pinch a due dita, frecce e +/−, mini-mappa,
@@ -17,8 +26,12 @@ trascinabile in tutte le direzioni con flash, foto dei lavori, artisti, bigliett
 - `src/data.js`: TUTTI i contenuti (prezzi, orari, artisti, cura, FAQ). `src/flash.js`: i 16 disegni.
 - `src/sound.js`: ronzio della macchinetta, spento di default.
 
-Font: Grenze Gotisch (titoli) e Grenze (testi). Colori: rosso #C1272D, petrolio #1E5C57, ocra #E0A526,
-inchiostro #141210, carta #F1E7D3. Foto: vedi `CREDITS.md`.
+Ritagli: funzione `cut()` in `main.js`, due immagini della stessa misura (`nome-s/-l.webp` e
+`nome-ombra.webp`). Mai `filter: drop-shadow` sul muro: si muove di continuo. Il mese del foglio dei flash
+si aggiorna da solo; nel calendario domenica, lunedì e feste fisse sono chiusi.
+
+Font: Grenze Gotisch (titoli) e Grenze (testi). Colori: verde bottiglia #1E3A32 (scuro #0E1B17), carta
+#F1E7D3, rosso #C1272D (azioni e prezzi), ocra #E0A526, inchiostro #141210, lilla transfer #C9BEE0. Foto: vedi `CREDITS.md`.
 
 ## Comandi
 `npm run dev`, `npm run build` (Vite, uscita in `dist/`), `npm run img` per rigenerare le WebP dai PNG.

@@ -1,4 +1,4 @@
-/* Autoscuola Marengo · i disegni delle domande del quiz. */
+/* Autoscuola Ravera · i disegni delle domande del quiz. */
 /* Segnali del quiz (SVG). Disegni originali con forme e colori del Codice. */
 export const PICTO = {
   precedenza: '<svg viewBox="0 0 100 100"><path d="M6 12h88L50 90Z" fill="#fff" stroke="#C8102E" stroke-width="9" stroke-linejoin="round"/></svg>',

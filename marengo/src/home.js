@@ -1,4 +1,4 @@
-/* Autoscuola Marengo · la home "foglio rosa".
+/* Autoscuola Ravera · la home "foglio rosa".
    La pagina è già scritta in index.html (vedi render.js): qui si accendono lo stato della
    segreteria, l'argomento di oggi, il quiz, il foglio d'iscrizione e i movimenti leggeri. */
 import { gsap } from 'gsap';
