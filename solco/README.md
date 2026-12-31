@@ -11,10 +11,11 @@ i dischi si sfogliano come in negozio. Attività non reale, `noindex`, nessun or
   InertiaPlugin), rotella/trackpad con aggancio elastico, frecce; trascinamento o rotella orizzontale cambia
   cassetta con scivolamento e rimbalzo (`setGenre`). Le copertine si disegnano solo per la cassetta attiva e le
   vicine.
-- `src/covers.js`: copertine originali disegnate su canvas (9 composizioni astratte + tipografia, solo i 4
-  colori del negozio, grana e anello d'usura) e il vinile con etichetta. Mai copertine reali.
+- `src/covers.js`: copertine originali disegnate su canvas (9 composizioni astratte + tipografia, tre
+  inchiostri per volta, grana e anello d'usura) e l'etichetta del vinile, tinta sul centro della foto vera. Mai copertine reali.
 - `src/detail.js`: "Tira fuori": la busta vola dalla cassetta al primo piano, il vinile esce e scivola sul
-  piatto e gira, la puntina si appoggia quando premi "Ascolta un estratto". Scheda con condizioni Goldmine,
+  giradischi (foto ritagliate: base, vinile, braccio). Gira solo l'etichetta: i riflessi sui solchi restano fermi. Tutto il
+  volo è in transform (`posa()` mette busta e vinile al posto finale). La puntina si appoggia quando premi "Ascolta un estratto". Scheda con condizioni Goldmine,
   prezzo, carrello, desideri, "avvisami quando arriva" per i venduti.
 - `src/audio.js`: estratto finto: un loop di 4 battute generato con OfflineAudioContext per ogni disco (bpm,
   scala e timbro dal genere, fruscio di vinile), forma d'onda dai picchi veri e animata con l'AnalyserNode.
@@ -30,8 +31,16 @@ i dischi si sfogliano come in negozio. Attività non reale, `noindex`, nessun or
 Link diretto a un disco: `/?disco=SOL-0105`; a una cassetta: `/#jazz`.
 
 Font SOLO Darker Grotesque (500/700/900) e Space Mono (400/700), in `public/assets/fonts/`.
-Colori: cartone #C9B79C, nero vinile #111110, bianco busta #EFEBE3, un solo arancio #D9622B (testo nero sopra).
-Cursore a forma di puntina solo con mouse. Foto: vedi `CREDITS.md`.
+Space Mono solo per prezzi, sigle delle condizioni, codici e tempi. C'è un ripiego locale con misure corrette
+(`Solco ripiego`) per quando i font non arrivano.
+Colori: legno #E3C79B, busta #FBF6EA, inchiostro #17140F, linguette #B98F55, arancio #EE6C2C solo sul tasto principale.
+
+## Aspetto (31/12/2026)
+Il bancone del negozio: foto di legno chiaro come fondo, cassetta grande al centro, giradischi e cuffie veri appoggiati
+ai bordi (solo da 760 px in su), cartellino con artista, titolo, prezzo e un solo tasto arancio. Le cassette sono
+linguette di cartone. Sul telefono: titolo con il prezzo minimo vero, cassetta, linguette, cartellino in fondo; i
+desideri si aprono dal carrello. Senza JavaScript restano titolo, cassetta, orari e indirizzo.
+Vietati: sfocature, scritte fantasma, numeri 01–06, etichette maiuscole ovunque, cursore finto. Foto: `CREDITS.md`.
 
 ## Comandi
 `npm run dev`, `npm run build` (Vite, uscita in `dist/`), `npx vite preview --port 4180`.

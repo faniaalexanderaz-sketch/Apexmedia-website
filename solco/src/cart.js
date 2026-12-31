@@ -30,6 +30,7 @@ export function initCart(o) {
     if (t.name === 'consegna' || t.name === 'pagamento') { V.dati[t.name] = t.value; render(); }
   });
   el.addEventListener('submit', e => { e.preventDefault(); next(e.target); });
+  el.addEventListener('input', e => { if (e.target.value.trim() && e.target.checkValidity()) { e.target.removeAttribute('aria-invalid'); const er = $('#coErr'); if (er) er.textContent = ''; } });
   el.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
   St.onChange(() => { if (!el.hidden) render(); });
 }
@@ -54,10 +55,10 @@ function row(d, mode) {
   const sold = St.venduto(d);
   return `<li class="it">
     <button class="it-cov" type="button" data-a="open" data-id="${d.id}" aria-label="Apri ${esc(d.titolo)}"><img src="${coverURL(d)}" alt=""></button>
-    <div class="it-tx"><b>${esc(d.artista)}</b><span>${esc(d.titolo)}</span><small>${esc(genere(d.genere).nome)} · ${d.anno} · Vinile ${d.vinile} / Cop. ${d.copertina}</small></div>
+    <div class="it-tx"><b>${esc(d.artista)}</b><span>${esc(d.titolo)}</span><small>${esc(genere(d.genere).nome)}, ${d.anno}. Vinile ${d.vinile}, copertina ${d.copertina}</small></div>
     <div class="it-r"><b class="mono">${euro(d.prezzo)}</b>
       ${mode === 'cart' ? `<button class="lnk" type="button" data-a="rm" data-id="${d.id}">Togli</button>` : `
-        ${sold ? `<button class="lnk" type="button" data-a="open" data-id="${d.id}">${St.haAvviso(d.id) ? 'Avviso attivo' : 'Venduto · avvisami'}</button>`
+        ${sold ? `<button class="lnk" type="button" data-a="open" data-id="${d.id}">${St.haAvviso(d.id) ? 'Avviso attivo' : 'Venduto, avvisami'}</button>`
                : St.inCart(d.id) ? '<span class="lnk dim">Nel carrello</span>' : `<button class="lnk or" type="button" data-a="tocart" data-id="${d.id}">Al carrello</button>`}
         <button class="lnk" type="button" data-a="unwish" data-id="${d.id}">Togli</button>`}
     </div></li>`;
@@ -76,7 +77,7 @@ function tabs() {
     <button role="tab" type="button" data-a="tab" data-v="wish" aria-selected="${V.view === 'wish'}">Desideri <span>${s.wish.length}</span></button></div>`;
 }
 
-const EMPTY = (t, s) => `<div class="empty"><img src="assets/img/cassetta-s.webp" alt="" width="260" height="260" loading="lazy"><p><b>${t}</b>${s}</p>
+const EMPTY = (t, s) => `<div class="empty"><img src="assets/img/pila.webp" alt="" width="760" height="415" loading="lazy"><p><b>${t}</b>${s}</p>
   <button class="btn btn-or" type="button" data-a="shop">Torna a frugare</button></div>`;
 
 function render(scrollTop) {
@@ -95,7 +96,7 @@ function render(scrollTop) {
         <p class="tot"><span>Totale</span><b>${euro(St.totals().tot)}</b></p>
         <button class="btn btn-or wide" type="button" data-a="checkout">Vai alla cassa</button>
         <p class="note">Ogni disco è una copia unica: lo teniamo per te mentre completi l’ordine.</p>
-      </div>` : EMPTY('Il carrello è vuoto,', ' come questa cassetta. I dischi aspettano nelle cassette.'));
+      </div>` : EMPTY('Il carrello è vuoto,', ' i dischi ti aspettano nelle cassette.'));
   } else if (V.view === 'wish') {
     title.textContent = 'Lista dei desideri';
     const items = s.wish.map(disco).filter(Boolean);
@@ -110,7 +111,7 @@ function render(scrollTop) {
     const o = V.ordine;
     h = `<div class="done">
       <p class="big">Grazie, ${esc(o.dati.nome.split(' ')[0])}.</p>
-      <p>Ordine <b class="mono">${o.code}</b> · ${euro(o.tot)}</p>
+      <p>Ordine <b class="mono">${o.code}</b>, ${euro(o.tot)}</p>
       <p>${o.dati.consegna === 'ritiro' ? `Lo prepariamo oggi stesso: lo trovi al bancone in ${esc(NEGOZIO.indirizzo)}, lo teniamo da parte per sette giorni.` : 'Lo puliamo, lo riascoltiamo e lo imballiamo in scatola rinforzata: parte entro due giorni lavorativi.'}</p>
       <img src="assets/img/${o.dati.consegna === 'ritiro' ? 'bancone' : 'spedizione'}-s.webp" alt="" loading="lazy">
       <p class="note">Demo: nessun ordine è stato inviato e nessun pagamento è avvenuto. I dischi ora risultano venduti solo su questo dispositivo.</p>
@@ -147,12 +148,12 @@ function checkout(T) {
       <label class="opt"><input type="radio" name="pagamento" value="carta" ${d.pagamento === 'carta' ? 'checked' : ''}><span><b>Carta o Satispay</b><small>Nella demo non si inseriscono dati di pagamento: nessun addebito.</small></span></label>
       ${d.consegna === 'ritiro' ? `<label class="opt"><input type="radio" name="pagamento" value="negozio" ${d.pagamento === 'negozio' ? 'checked' : ''}><span><b>Paghi al ritiro</b><small>Contanti o carta al bancone.</small></span></label>` : ''}
     </fieldset>
-    <div class="recap">${T.items.map(x => `<p><span>${esc(x.artista)} · ${esc(x.titolo)}</span><b>${euro(x.prezzo)}</b></p>`).join('')}
+    <div class="recap">${T.items.map(x => `<p><span>${esc(x.artista)}, ${esc(x.titolo)}</span><b>${euro(x.prezzo)}</b></p>`).join('')}
       <p><span>${d.consegna === 'ritiro' ? 'Ritiro in negozio' : 'Spedizione'}</span><b>${T.sped ? euro(T.sped) : 'gratis'}</b></p>
       <p class="tot"><span>Totale</span><b>${euro(T.tot)}</b></p></div>`;
   return `${prog}<form class="co" novalidate>${f}<p class="err" id="coErr" aria-live="polite"></p>
     <div class="co-foot"><button class="btn btn-ghost" type="button" data-a="back">Indietro</button>
-    <button class="btn btn-or" type="submit">${V.step < 2 ? 'Continua' : `Conferma ordine · ${euro(T.tot)}`}</button></div></form>`;
+    <button class="btn btn-or" type="submit">${V.step < 2 ? 'Continua' : `Conferma, ${euro(T.tot)}`}</button></div></form>`;
 }
 
 const field = (n, l, t, ac, v = '', hint = '') => `<label class="fld"><span>${l}</span>

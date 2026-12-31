@@ -488,7 +488,7 @@ export const portfolio: PortfolioItem[] = [
     caption: "Solco — progetto dimostrativo di e-commerce di vinili",
     shots: {
       ...shot("solco"),
-      full: { src: "/work/solco-full.webp", width: 1200, height: 3000 },
+      full: { src: "/work/solco-full.webp", width: 1200, height: 2250 },
     },
   },
   {

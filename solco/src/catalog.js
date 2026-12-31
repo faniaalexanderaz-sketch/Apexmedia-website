@@ -15,8 +15,8 @@ export function initCatalog(o) {
   el.innerHTML = `
     <div class="el-in">
       <header class="el-head">
-        <p class="el-k">Solco · ${'1.200'} dischi in negozio, ${DISCHI.length} nelle cassette online</p>
         <h2 id="elTitle">Tutto in elenco</h2>
+        <p class="el-k">${DISCHI.length} dischi nelle cassette online, 1.200 in negozio</p>
         <button class="ui-btn" type="button" data-x>Torna alle cassette</button>
       </header>
       <nav class="el-jump" aria-label="Sezioni"><a href="#elDischi">Dischi</a><a href="#elNegozio">Il negozio</a><a href="#elCondizioni">Condizioni</a><a href="#elSpedizione">Spedizione</a><a href="#elFaq">Domande</a></nav>
@@ -41,9 +41,9 @@ export function initCatalog(o) {
         <div class="el-shop-tx">
           <h3>Il negozio</h3>
           <p>Una stanza, dodici cassette di legno e ${'1.200'} dischi scelti uno per uno. Compriamo collezioni, puliamo ogni vinile, lo ascoltiamo per intero e scriviamo com’è davvero. Online trovi una parte delle cassette: il resto ti aspetta qui.</p>
-          <p class="addr mono">${esc(NEGOZIO.indirizzo)}</p>
+          <p class="addr">${esc(NEGOZIO.indirizzo)}</p>
           <dl class="hours">${NEGOZIO.orari.map(([g, o]) => `<div><dt>${g}</dt><dd>${o}</dd></div>`).join('')}</dl>
-          <p class="mono dim">Vendi i tuoi dischi? Il sabato mattina valutiamo gratis, senza appuntamento.</p>
+          <p>Vendi i tuoi dischi? Il sabato mattina valutiamo gratis, senza appuntamento.</p>
         </div>
       </section>
       <section id="elCondizioni" class="el-sec">
@@ -94,7 +94,7 @@ function list() {
     return `<li class="row${sold ? ' is-sold' : ''}">
       <button class="r-cov" type="button" data-a="open" data-id="${d.id}" aria-label="Tira fuori ${esc(d.titolo)}"><img src="${coverURL(d)}" alt="" loading="lazy"></button>
       <button class="r-tx" type="button" data-a="open" data-id="${d.id}"><b>${esc(d.artista)}</b><span>${esc(d.titolo)}</span></button>
-      <span class="r-meta mono">${esc(genere(d.genere).nome)} · ${d.anno}</span>
+      <span class="r-meta">${esc(genere(d.genere).nome)}, ${d.anno}</span>
       <span class="r-gr mono" title="Vinile / Copertina">${d.vinile} / ${d.copertina}</span>
       <b class="r-pr mono">${sold ? 'Venduto' : euro(d.prezzo)}</b>
       <span class="r-act">
